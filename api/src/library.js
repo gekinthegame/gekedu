@@ -156,7 +156,7 @@ export function registerLibrary({ route, OPERATOR }) {
     if (reason.length < 1 || reason.length > MAX_REASON) throw new HttpError(400, 'invalid_request', { field: 'reason' });
     const row = await libraryRow(c);
     if (!row) throw new HttpError(404, 'not_found');
-    if (row.state !== 'released') throw new HttpError(409, 'not_released', { state: row.state });
+    // Whether it is released is decided by the write itself, below.
     const db = shared(c.db);
     const changeId = randomToken(12);
     await db.batch([

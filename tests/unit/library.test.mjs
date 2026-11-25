@@ -128,6 +128,7 @@ test('L3: a release names the exact bytes; a draft that changed since the look, 
   assert.deepEqual(reply(await desk.post(`/api/operator/library/${P}/1/release`, {})), [409, 'changed_since_preview']);
   assert.deepEqual(reply(await desk.post(`/api/operator/library/${P}/1/release`, { sha256: 'f'.repeat(64) })), [409, 'changed_since_preview']);
   assert.equal((await desk.post(`/api/operator/library/${P}/9/release`, { sha256: SHA })).status, 404);
+  assert.deepEqual(reply(await withdraw(desk)), [409, 'not_released'], 'a draft cannot be withdrawn');
   // A release that passed its look is paused just before its write, and the draft file is replaced in the gap.
   const { gate, slow } = slowAs(db, desk, writes("SET state = 'released'"));
   const pending = slow.post(`/api/operator/library/${P}/1/release`, { sha256: SHA });
@@ -148,6 +149,7 @@ test('L3: a release names the exact bytes; a draft that changed since the look, 
   assert.deepEqual(reply(await desk.post(`/api/operator/library/${P}/1/withdraw`, { reason: 'x'.repeat(201) })), [400, 'invalid_request']);
   assert.equal((await withdraw(desk)).json.pack.state, 'withdrawn');
   assert.deepEqual(reply(await withdraw(desk)), [409, 'not_released']);
+  assert.deepEqual(reply(await withdraw(desk, 7)), [404, 'not_found']);
   assert.deepEqual(reply(await desk.post(`/api/operator/library/${P}/1/release`, { sha256 })), [409, 'not_a_draft']);
   assert.equal(count(db, "SELECT COUNT(*) AS n FROM library_event WHERE event = 'withdrawn'"), 1);
 }, { library: 'drafts' }));
@@ -165,7 +167,8 @@ test('a draft with problems, a lesson that pins a theme, and a test lesson where
   // A lesson whose text does not pass validation.
   const broken = await draft(2, (pack) => { delete pack.stages.mastery; });
   const refused = await release(2, broken);
-  assert.deepEqual([reply(refused), refused.json.problems.length > 0], [[409, 'pack_invalid'], true]);
+  assert.deepEqual(reply(refused), [409, 'pack_invalid']);
+  assert.equal(refused.json.problems.length > 0, true);
   // A lesson that pins a theme: themes do not run yet (they join the library in Phase 2b slice 1).
   const themed = await draft(3, (pack) => { delete pack.themeExempt; pack.theme = { themeId: 'superheroes', version: 1, manifestSha256: 'a'.repeat(64) }; });
   assert.deepEqual(reply(await release(3, themed)), [409, 'themes_not_available']);
@@ -498,6 +501,19 @@ test('L9: started work stays on its version; new work uses the newest version ap
   assert.equal((await lessonOf(second)).open.packVersion, 1);
   assert.deepEqual(rows(db, 'SELECT pack_version, COUNT(*) AS n FROM learning_session WHERE child_id = ? GROUP BY pack_version', one), [{ pack_version: 1, n: 2 }, { pack_version: 2, n: 1 }]);
   assert.equal(two.length > 0, true);
+}));
+
+test("the title a child sees is of a version that child has, not a sibling's newer one", () => world(async (db) => {
+  const desk = await operatorOf(db);
+  const v2 = await addVersion(db, 2, { release: desk });
+  const { F, one, two, first, second } = await twoChildren(db, { approveFor: 'one' });
+  // The sibling has version 2, with its own title, and work on it. The first child has version 1, stopped.
+  assert.equal((await approve(F.parent, [item([two], 2, v2.sha256)])).status, 200);
+  assert.equal((await startStep(second)).json.session.title, v2.title);
+  assert.equal((await stopLesson(F.parent, one)).status, 200);
+  const mine = await lessonOf(first);
+  assert.deepEqual([mine.title, mine.action], ['Read and write numbers to 1,000', 'unavailable']);
+  assert.equal(JSON.stringify((await first.get('/api/student/today')).json).includes(v2.title), false);
 }));
 
 // ---- L10 -------------------------------------------------------------------------------------------
