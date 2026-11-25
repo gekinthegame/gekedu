@@ -1,0 +1,43 @@
+{
+  "kind": "synthetic-design-probes",
+  "node": "v25.9.0",
+  "unchangedF1TriggersWithNullableContent": {
+    "alteredApprovedContentAccepted": true,
+    "before": {
+      "content": null,
+      "sha256": "199a2d142cbbf4a7923ab93ba8e732112dda2cd397895f9e5ba911d9b3f98013",
+      "library_sha256": "199a2d142cbbf4a7923ab93ba8e732112dda2cd397895f9e5ba911d9b3f98013"
+    },
+    "after": {
+      "content": "{\"lesson\":\"altered\"}",
+      "sha256": "199a2d142cbbf4a7923ab93ba8e732112dda2cd397895f9e5ba911d9b3f98013",
+      "library_sha256": null
+    },
+    "foreignKeyViolations": []
+  },
+  "nullSafeGuard": {
+    "libraryToOwnBlocked": true,
+    "ownToLibraryBlocked": true
+  },
+  "zeroRowBatch": {
+    "changes": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "committedApprovals": [
+      {
+        "id": "a"
+      }
+    ],
+    "committedEvents": [
+      {
+        "id": "a"
+      },
+      {
+        "id": "b"
+      }
+    ]
+  }
+}

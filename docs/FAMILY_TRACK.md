@@ -358,7 +358,8 @@ A check that cannot be run stays **Pending**. None of this is checked on a hoste
 ## Slice F2 — The library and family approvals (outline; detailed before it is built)
 
 **The detailed plan, for review, is in [FAMILY_TRACK_F2.md](FAMILY_TRACK_F2.md)** (written
-2026-11-24, revised 2026-11-25; not yet reviewed or built). The outline below is what it started
+2026-11-24; revision 3 of 2026-11-25 answers Codex's [plan review](FAMILY_TRACK_F2_PLAN_REVIEW.md);
+not yet accepted or built). The outline below is what it started
 from. The parent decided on 2026-11-25, said directly: approval is per child; a stopped lesson
 can be brought back; Git commits are to be made (local only).
 
