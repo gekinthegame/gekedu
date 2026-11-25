@@ -45,6 +45,22 @@ test("a stopped lesson keeps its own family's title, though another family has i
   assert.equal((await lessonOf(B.student)).title, theirs.title, 'the other family sees its own title');
 }, { bOwn: true }));
 
+test("a stopped lesson keeps its own family's title when the other family's lesson under that number was there first", async () => {
+  // The same as above with the families in the other order, so that the other family's row is
+  // the earlier one in the database: a look-up that forgot the family would find it first.
+  const db = memoryDatabase();
+  try {
+    const B = await directFamily(db, null, { bystander: false, approve: false });
+    const theirs = privateVersion(db, B, 1);
+    const A = await directFamily(db, null, { bystander: false });
+    const mine = (await lessonOf(A.student)).title;
+    assert.notEqual(mine, theirs.title);
+    assert.equal((await stopLesson(A.parent, A.children[0])).status, 200);
+    assert.equal((await lessonOf(A.student)).title, mine);
+    assert.equal(JSON.stringify((await A.student.get('/api/student/today')).json).includes(theirs.title), false);
+  } finally { db.close(); }
+});
+
 test("a child starts a version their own family has approved for them, though another family has a newer one", () => twoFamilies(async ({ db, A, B }) => {
   const theirs = privateVersion(db, B, 2);
   const started = await A.student.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' });
