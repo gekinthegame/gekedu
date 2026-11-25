@@ -56,8 +56,12 @@ Rules:
 
 - **Versions are whole numbers that only go up.** An approved `packId` + `version` is immutable. The
   server stores the exact approved bytes and their hash; it never re-reads a "latest" file.
-- **States:** `draft` → `approved` → `retired`. Only the signed-in parent can approve or retire.
-  Retiring blocks new sessions; it deletes nothing.
+- **States.** *Implemented in family slice F2 ([FAMILY_TRACK_F2.md](FAMILY_TRACK_F2.md)).*
+  In the library: `draft` → `released` → `withdrawn`; only the operator releases or withdraws.
+  For a child: `approved` ⇄ `stopped`; only that child's signed-in parent approves, stops, or
+  brings back, and an approval names the exact version by its hash. A family's own version from
+  before the library is `approved` → `retired`. Stopping, retiring and withdrawing block new
+  sessions; they delete nothing, and started work finishes on its pinned version.
 - **`theme` is required** for any pack released to the student. Validation rejects a pack without
   one. The single exception is a pack marked `"themeExempt": "phase-2a-test"`, which can be approved
   only for synthetic testing and never assigned to the student.

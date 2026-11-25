@@ -6,9 +6,10 @@ approval is now **per child**, a stopped lesson can be **brought back**, and Git
 **Revision 3, 2026-11-25:** answers Codex's [plan review](FAMILY_TRACK_F2_PLAN_REVIEW.md) of
 revision 2: findings F2-P1 to F2-P3, its clarifications, and its six rulings (see "Changes in
 revision 3" at the end).
-**Status, 2026-11-25: revision 3 is [accepted for local implementation](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md).
-Nothing in it is built yet.** The acceptance record closes F2-P1–P3 and names the checks to retain
-while building. It details the outline in [FAMILY_TRACK.md](FAMILY_TRACK.md) ("Slice F2") and
+**Status, 2026-11-25: built, with its automated checks recorded under "Results" at the end. Not
+yet audited by Codex, not yet demonstrated to the parent, and not yet run on the real
+installation.** Revision 3 was [accepted for local implementation](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md);
+that record closes F2-P1–P3 and names the checks to retain while building. It details the outline in [FAMILY_TRACK.md](FAMILY_TRACK.md) ("Slice F2") and
 keeps everything [accepted for F1](FAMILY_TRACK_ACCEPTANCE.md) as it is.
 
 ## What F2 is for
@@ -456,3 +457,136 @@ checks L6 to L8 stand for it.
 | `pre-f2` tag and rollback test | L15 names the tag and the matching backup and must pass before the real upgrade |
 
 Not changed: the parent's three decisions, the scope, the routes' callers, and F1.
+
+## Results
+
+### Built 2026-11-25; Codex's implementation audit, the parent's demonstration and the real upgrade are pending
+
+Built from the Git tag `pre-f2` (commit `40b4b8c`), in local commits `bcba8b0` to the one named in
+the handoff. Nothing was pushed, published or deployed. The real `.local-data-v2/` was read once,
+as a scratch backup copy, to dry-run migration 0007 (see L14 below); it was not changed.
+
+**What was built, against the deliverables**
+
+| # | Deliverable | State |
+| --- | --- | --- |
+| 1 | Migration `0007_library.sql` and its upgrade tests | Built. `tests/api/library-upgrade.test.mjs` |
+| 2 | Library import at start-up; the operator's routes and page section | Built. `api/src/library.js`, `site/js/studio.js` |
+| 3 | The parent's library list, preview, approve for chosen children, approve several, stop, bring back, per-child states | Built. `api/src/learning.js`, `site/js/studio.js` |
+| 4 | The start-of-work rules; stopped and withdrawn states on the child's and parent's screens | Built |
+| 5 | `check-scope` rule, the X1 route list, the X11 additions | Built |
+| 6 | The `pre-f2` tag and its rollback test; a commit at each step | Built. Also kept as `recovery/pre-f2/` (see "Differences") |
+| 7 | README, RESTORE.md, ARCHITECTURE.md, CONTRACTS.md, these results | Updated |
+| 8 | The note in PHASE_2B.md slice 1 about theme kits | Added |
+
+**Differences from the accepted plan** (each is a choice made while building, for Codex to rule on)
+
+1. **One more table, `approval_request_pair`.** The guard has to compare every pair of a request
+   with what is now in the database. Listing up to 50 pairs inside one statement would need 200
+   values, and hosted D1 allows 100 in a statement, so the pairs are written to a table first and
+   the guard joins it. It also binds a request id to its exact pairs. It is a family table, with
+   the same append-only rule as `approval_request`.
+2. **Eligibility is decided in one place per write.** The statement that gives a child a lesson
+   checks only that the child is this family's. Whether the version may be approved (family row
+   approved, hash as named, not withdrawn) is the guard's alone. The first version checked both
+   in both places, which made each copy impossible to tell apart from the other in the removal
+   check.
+3. **The release hash is checked by the write only.** The look before the write checks that a
+   hash was given; whether it is still the draft's is decided by the conditional update. Same
+   replies as planned.
+4. **The pre-F2 application is kept twice**: as the tag `pre-f2`, and as a bundle made from the
+   tag (`recovery/pre-f2/`), because the clean-copy check runs in a folder with no Git history.
+   The test checks, where the history is present, that every bundled file is the file at the tag.
+5. **`library_event` also records imports and replaced drafts**, not only releases and withdrawals.
+6. **The first family's import problems** are now shown to the operator only. The `home_family`
+   setting is still written for a new installation's first family and is read by nothing.
+7. **The child's "today"** lists any lesson the child was given or has work on, as planned; the
+   title shown is always one of that child's own versions.
+8. **A withdrawal's "is it released?" is decided by the write only**, like the release hash (3).
+9. **The clean-copy check** now leaves out files that were committed and have since been moved or
+   removed without being committed as such (art files, moved by the art track). Before there
+   were commits this could not happen.
+10. **Two test-only switches** in the local server, both ignored unless the test control file is
+   named (which `npm start` never does): lesson files are released at once so tests that are not
+   about the library need no operator, and `GEK_TEST_PACK_DIR` names another folder of lesson
+   files (used to show an import problem in Chrome).
+
+**Automated checks, run by the builder on 2026-11-25** (Node 25.9.0, Chrome 158.0.8127.37)
+
+| Run | Result |
+| --- | --- |
+| `npm test` | 210 passed, 0 failed |
+| `npm run test:browser` | 70 steps in seven checks, all passed: 16 sign-in, 11 lesson, 8 open check, 7 states, 10 families, 7 late replies, 11 library |
+| `npm run test:clean` | Passed: 702 files copied to an empty folder; fresh start and 210 tests there |
+| `npm run check:publish` | Passed; only files under `site/` are eligible; nothing published |
+| `npm run check:scope` | Passed, with the new library-writers rule |
+| `node tools/verify-assets.mjs` | Passed (existing theme and shared assets; no game or theme approval) |
+| Removal check (X11 + L13) | **134 of 134 removals noticed by a named test's own assertion; 28 conditions claimed redundant, each removed and run, none noticed; three controls passed; no unclear runs; exit 0** (third complete run). The first complete run noticed 129 of 133 and the second 132 of 133: see below |
+| `aislop` | Not run by the builder. It is part of Codex's audit |
+
+**The checks, one by one**
+
+| # | Result |
+| --- | --- |
+| L1 A release reaches no child | Passed (automated: `library.test`, `learning.test`) |
+| L2 Approval is one child's | Passed: sibling and other family unchanged, compared row by row |
+| L2a Only the family's own children | Passed: another family's child, alone or mixed in, gets the reply of a child that does not exist; nothing written |
+| L3 Exact bytes | Passed, including a draft replaced while a release waited to write: not released, nothing recorded |
+| L4 Approve several is all or nothing | Passed, including the paused request with one lesson withdrawn in the gap (zero family rows, approvals, audit entries, recorded requests); a resent request applies once and does not undo a later Stop; two copies arriving together apply once |
+| L5 Stop is one child's | Passed |
+| L5a Bring back | Passed: records identical before, after the stop, and after the bring-back; each recorded once; no-ops record nothing; refused once withdrawn; one child and one version only |
+| L6 Withdrawal, by exact lesson | Passed with the four fixtures: pointer and same-hash own copy stop; different-hash own copy and never-in-library own copy are unaffected |
+| L7 Withdrawal writes nothing in a family | Passed: every row of four families identical |
+| L8 The moment of writing | Passed: a stop refuses that child and lets the sibling's paused start through; a withdrawal refuses both and another family's same-hash own copy; a paused approval (new, and for a child who already has the lesson) and a paused bring-back are refused with nothing written. Also: a start that had chosen a version stopped in the gap is refused though an older version is approved; a version retired in the gap (only possible in data from before the library) starts and approves nothing |
+| L9 Pinned versions | Passed |
+| L10 Frozen | Passed: every single-column change and both combined flips are refused for an own copy and a pointer; started work reads byte-identical text afterwards |
+| L11 The operator sees no family | Passed for every library reply and the operator's record; the F1 family count is still the one number |
+| L12 Only the operator's code writes the library | Passed: the ownership check fails on a write added to `learning.js` or `app.js` (also when split across lines) and on a parent route added to `library.js`; reading the library is allowed |
+| L13 Removing a condition is noticed | Passed on the third complete run (above). Every F2 condition in the plan's list is in the check, 41 written out by hand and the rest found by pattern, now including conditions written with a table alias |
+| L14 Upgrade | Passed (automated), on an F1 installation made by running the pre-F2 application with three families: every learning row identical; each existing child has exactly their own family's approved versions; the family with none has none; only drafts are in the library and nothing of a family is; sign-up and sign-ins as before; a failed upgrade changes nothing; a child added afterwards starts empty. **Dry run on a scratch backup copy of the real installation:** migration applied, integrity and foreign keys ok, the 4 sessions identical, the approved lesson an own copy, one carry-over for the one child who had it, 2 families, 2 children, 9 answers. The real upgrade itself has not been run |
+| L15 Way back | Passed (automated): backup restored, the pre-F2 application runs it unchanged with the parent still signed in, the child resumes and saves an answer, the next upgrade keeps it. The pre-F2 application refuses an upgraded database. Every bundled file equals the file at the tag `pre-f2` |
+| L16 Before-the-library lessons | Passed: a later child and a sibling can be given an own-copy lesson with the library holding nothing, a draft, or a different hash; the same hash is not offered as new; a different hash is shown as not approvable here and other families can approve it; a version retired before the library is refused |
+| L17 The pages | Passed in Chrome, 11 steps. The lesson from before the library was written into the test database directly, since no page creates one |
+| L18 Late replies | Passed in Chrome **for the same tab**: a bring-back reply delivered after sign-out, and the lesson lists delivered after moving to another screen, draw nothing. With the protection taken out, the step fails. See the limit below |
+| L19 Size | Passed: with 200 released versions and 20 families of three children, the parent's library list, the operator's list, the family's list and a child's "today" each answered in under one second (the test's limit), and none carries lesson text |
+| L20 Every earlier check | Passed (the runs above). Tests that used the family-level approve and retire routes were converted to library approval and per-child stop |
+
+**What the removal check found on the way** (three complete runs, about an hour each)
+
+- *Run 1: 129 of 133.* Not noticed: the two conditions that keep a lesson's title to a version
+  that child has (a test with a sibling on a newer version was added); the look-before-write
+  "is it released?" on withdrawal (removed as a duplicate of the write's own condition, which is
+  now the tested one). Unclear: "a lesson with problems is not released", because the test read a
+  field of the reply before asserting the reply (the test now asserts first).
+- *Run 2: 132 of 133.* Not noticed: the family condition on the title look-up, which run 1 had
+  caught only because of the order two rows happened to be in (the test now runs in both orders).
+  Wrongly listed as redundant: "a withdrawal is recorded only by the request that withdrew it";
+  a test noticed its removal, so it is now counted as a real condition.
+- *Run 3: 134 of 134, exit 0.* The 28 conditions still claimed redundant each name the fact they
+  rest on: ids that are unique across the service (U1), membership that never changes (U3), a
+  random id made new by the request (U6), a look before the write together with rows the
+  database refuses to change (L10), or the guard at the end of the same write.
+- The full output of all three runs, and the complete record of every removal in run 3, are in
+  `docs/audits/family-f2-builder-2026-11-25/`. This is the builder's evidence, not an independent
+  repeat.
+
+**Limits and things not shown**
+
+- **L18 covers one tab.** A parent page left open in another tab is not told when that parent signs
+  out, or another parent signs in, elsewhere in the same browser; a reply it was already waiting
+  for is then still drawn there. That is how parent pages have behaved since F1 (the cross-tab
+  notice exists for the child's page only). The reply holds only what that tab's own parent was
+  entitled to, but on a shared computer it can stay on screen. The plan's wording ("after another
+  parent signs in") was wider than this; it is reported as not met for other tabs.
+- **Not run:** Codex's implementation audit and scanner; the parent's demonstration; the real
+  upgrade of `.local-data-v2/`.
+- **Not checked at all:** anything hosted (the table replacement in 0007 relies on
+  `PRAGMA defer_foreign_keys`, the three-column foreign key, triggers, and D1's limits on a
+  statement); other browsers and phones; legal compliance, which I cannot certify.
+- **Theme kits, games, operator-named sets** are not in this slice. A lesson that pins a theme
+  still cannot be released.
+- **The operator of a real installation** will find the lesson file as a library draft after the
+  upgrade and has to release it before any *other* family can approve it. The first family's own
+  copy keeps working without that. Releasing it and later withdrawing it would stop the first
+  family's copy too (same file, same hash), as the demonstration notes.
+

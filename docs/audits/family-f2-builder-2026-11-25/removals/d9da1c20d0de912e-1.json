@@ -1,0 +1,91 @@
+{
+  "name": "api/src/app.js:564 family condition #17: const exists = await db.first('SELECT 1 AS x FROM passkey WHERE id = ? AND family_id = @family', c.params.id);",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "a second passkey can be added and removed, but the last passkey cannot be removed",
+    "each family's security log holds its own events, no other family's, and no secrets",
+    "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "a second passkey can be added and removed, but the last passkey cannot be removed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs:230:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "passkey_removed",
+      "stack": "AssertionError [ERR_ASSERTION]: passkey_removed\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs:384:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "remove a passkey: a real id of another family and a missing id get the same reply\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: remove a passkey: a real id of another family and a missing id get the same reply\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/families.test.mjs:195:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "a second passkey can be added and removed, but the last passkey cannot be removed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs:230:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "passkey_removed",
+      "stack": "AssertionError [ERR_ASSERTION]: passkey_removed\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs:384:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "remove a passkey: a real id of another family and a missing id get the same reply\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: remove a passkey: a real id of another family and a missing id get the same reply\n+ actual - expected\n\n  [\n+   409,\n-   404,\n    {\n+     error: 'last_passkey'\n-     error: 'not_found'\n    }\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/families.test.mjs:195:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 3,
+      "passed": 197,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"a second passkey can be added and removed, but the last passkey cannot be removed\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   409,\\n-   404,\\n    {\\n+     error: 'last_passkey'\\n-     error: 'not_found'\\n    }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   409,\\n-   404,\\n    {\\n+     error: 'last_passkey'\\n-     error: 'not_found'\\n    }\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs:230:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"each family's security log holds its own events, no other family's, and no secrets\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"passkey_removed\",\"stack\":\"AssertionError [ERR_ASSERTION]: passkey_removed\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/auth.test.mjs:384:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"remove a passkey: a real id of another family and a missing id get the same reply\\n+ actual - expected\\n\\n  [\\n+   409,\\n-   404,\\n    {\\n+     error: 'last_passkey'\\n-     error: 'not_found'\\n    }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: remove a passkey: a real id of another family and a missing id get the same reply\\n+ actual - expected\\n\\n  [\\n+   409,\\n-   404,\\n    {\\n+     error: 'last_passkey'\\n-     error: 'not_found'\\n    }\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Lcir7h/tests/api/families.test.mjs:195:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":3,\"passed\":197,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

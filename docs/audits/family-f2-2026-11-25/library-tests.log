@@ -1,0 +1,28 @@
+✔ L1, L2: a release reaches no child; an approval is for the one child named, not a sibling or another family (128.7445ms)
+✔ L2a: an approval, a stop, or a bring-back that names another family's child writes nothing and looks like a child that does not exist (56.128625ms)
+✔ L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released (16.354708ms)
+✔ a draft with problems, a lesson that pins a theme, and a test lesson where those are not allowed cannot be released (13.870541ms)
+✔ L4: approving several is all or nothing, is recorded once, and a resent request never applies again (91.734209ms)
+✔ L5, L5a: a stop is one child's; a bring-back restores new work; neither touches the child's records, and each is recorded once (133.573792ms)
+✔ L5a: a bring-back is for the one child and the one version named (94.134125ms)
+✔ L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family (170.989334ms)
+✔ L8: at the moment of writing, a stop refuses that child only; a withdrawal refuses everyone on that exact lesson (131.057708ms)
+✔ L8: an approval or a bring-back that was about to be written when the lesson was withdrawn writes nothing (80.936833ms)
+✔ L8: an approval for a child who already has the lesson, about to be recorded when the lesson was withdrawn, is refused and not recorded (40.935208ms)
+✔ L8: stopping the version a start was about to use refuses it, though an older version is still approved for that child (42.963875ms)
+✔ L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back (100.292583ms)
+✔ two families may use the same request id; each request is its own (74.941583ms)
+✔ L9: started work stays on its version; new work uses the newest version approved for that child that passes the three rules (97.563333ms)
+✔ the title a child sees is of a version that child has, not a sibling's newer one (78.5865ms)
+✔ L10: the database refuses any change to a released library version, and to a family's version, including a change of where its text comes from (61.854292ms)
+✔ L11: nothing the library tells the operator names a family, a child, an approval, or any learning record (93.267291ms)
+✔ L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one (108.825ms)
+✔ L19: with 200 released versions and 20 families of three children, the lists answer within a second and carry no lesson text (883.9335ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2620.242583

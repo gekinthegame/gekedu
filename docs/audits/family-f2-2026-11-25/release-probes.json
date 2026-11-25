@@ -1,0 +1,40 @@
+{
+  "syntheticOnly": true,
+  "findings": {
+    "releaseValidationControl": {
+      "status": 409,
+      "error": "pack_invalid",
+      "problems": [
+        "stage \"mastery\" is missing"
+      ]
+    },
+    "releaseValidatedDifferentBytes": {
+      "status": 200,
+      "validatedHash": "be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138",
+      "requestedHash": "f7a2b02a3c11804b9f3bf61cbf42f4a9d373c036511d8fadc0d56ca337ff1c43",
+      "stored": {
+        "state": "released",
+        "sha256": "f7a2b02a3c11804b9f3bf61cbf42f4a9d373c036511d8fadc0d56ca337ff1c43"
+      },
+      "reportedProblems": [
+        "stage \"mastery\" is missing"
+      ],
+      "releaseEvents": [
+        {
+          "event": "released",
+          "detail": "be36c3dd7887"
+        }
+      ],
+      "boundary": "synthetic draft replacement between the handler read/validation and its write"
+    },
+    "withdrawnAlreadyApprovedBringBack": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "state": "approved",
+        "changed": false
+      },
+      "auditRowsAdded": 0
+    }
+  }
+}

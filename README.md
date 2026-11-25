@@ -32,10 +32,15 @@ This starts two servers on this computer only:
 3. Reload any browser tab that was open on the site before the upgrade (Cmd+R), so it loads the
    new version.
 
-It backs up the database, checks the backup, and then changes the database to hold several
-families; your family becomes the first one, with everything kept. Everyone signs in again once.
-If your old passkey is not found, use the second button on the sign-in page ("Use a passkey from
-before the update"), which appears on a computer you approved, or your recovery code.
+It backs up the database, checks the backup, and then changes the database.
+
+- *From the one-family version:* your family becomes the first one, with everything kept. Everyone
+  signs in again once. If your old passkey is not found, use the second button on the sign-in page
+  ("Use a passkey from before the update"), which appears on a computer you approved, or your
+  recovery code.
+- *To the lesson library (family slice F2):* every lesson your family had approved stays approved
+  for each child you had, and all work is kept. Nobody is signed out. Lesson files that were
+  drafts become drafts of the library, for the operator to release.
 
 If you forget step 1, the new server refuses to start and changes nothing: it checks, before it
 opens the database, that no other copy is running on this data and that its two ports are free,
@@ -55,12 +60,23 @@ down the recovery code, which is shown once, add their children by first name, a
 computer, and choose each child's four pictures. A child signs in at <http://localhost:8090/>:
 with more than one child on a computer, they pick their name first.
 
-**Lessons.** Until the shared library exists (family slice F2), the lesson files in
-`content/packs/` are imported as drafts for this computer's own family only: the family that was
-here before the upgrade, or the first one created here. Other families have no lessons yet.
+**Lessons: the library.** The lesson files in `content/packs/` are imported at start-up as
+**drafts of the library**, which belongs to no family. Two people each do one thing:
 
-**The first lesson (Phase 2a).** On the parent page, under **Lessons**, press **Review** to read
-every screen of the math lesson with its answers, then approve it. Hand the computer over with
+1. *The operator releases.* On the operator page, under **Lesson library**, press **Review** to
+   read every screen with its answers, then release that exact version. A release reaches no
+   child. Later the operator can **withdraw** a version, with a reason parents will see; that
+   cannot be undone, and it stops new work on that exact lesson for every family (work already
+   started can be finished).
+2. *Each parent approves, child by child.* On the parent page, **Library** lists what is released.
+   **Preview** shows every screen with its answers; tick the children it is for and approve. The
+   last screen lists every child, lesson and version before anything is approved. Under **Your
+   family's lessons** a parent can **Stop** a lesson for one child and **Bring** it **back**.
+   A child added later has no lessons until the parent approves some for them.
+
+A family that approved lessons before the library keeps them ("From before the library").
+
+**The first lesson.** After approving it, hand the computer over with
 "Sign out and go to student sign-in"; the student signs in with the pictures and plays the lesson.
 Afterwards the parent page shows the **Learning record**: the dated activity log and every answer.
 The lesson is deliberately plain for now; themes, sound, and celebrations come in Phase 2b.
@@ -73,7 +89,7 @@ that folder.
 | Command | What it does |
 | --- | --- |
 | `npm test` | Unit tests and HTTP tests against a freshly started server |
-| `npm run test:browser` | Drives real Chrome: operator setup, sign-up and sign-in with a virtual passkey, one whole lesson, two checks of the open mastery check, two children sharing one computer, and replies that arrive after a different child has signed in (needs Google Chrome) |
+| `npm run test:browser` | Drives real Chrome: operator setup, sign-up and sign-in with a virtual passkey, one whole lesson, two checks of the open mastery check, two children sharing one computer, replies that arrive after a different child has signed in, and the lesson library (release, per-child approval, stop, bring back, withdraw) (needs Google Chrome) |
 | `npm run test:clean` | Copies tracked files to an empty folder, then starts and tests there |
 | `npm run check:standards` | Validates the standards inventory; add `-- --live` to compare with CPALMS |
 | `npm run check:publish` | Lists what could ever be published; fails on anything unsafe |

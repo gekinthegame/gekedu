@@ -1,0 +1,31 @@
+{
+  "name": "api/src/learning.js:460 family condition #16: SELECT @family, k.id, ?, ?, 'approved', ?, ?, ? FROM child k WHERE k.id = ? AND k.family_id = @family",
+  "equivalent": "U1+U3: as above, every child named was found to be this family's before the write, and that cannot change",
+  "control": false,
+  "attempt": 1,
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "passed",
+  "failed": [],
+  "why": "",
+  "assertions": [],
+  "otherFailures": [],
+  "failures": [],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 0,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": true
+  },
+  "report": "{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":0,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":true}\n",
+  "stderr": ""
+}

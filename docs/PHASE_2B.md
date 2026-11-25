@@ -163,6 +163,14 @@ are counted, their completion day stands in. Checked directly (O15).
 
 ## Slice 1 — Kits in the studio
 
+**Added by family slice F2 (Codex's ruling of 2026-11-25).** F2 built the lesson library for lesson
+packs only, and a pack that pins a theme still cannot be released (`themes_not_available`). Before
+any themed pack is released, this slice must put theme kits into the same library with the same
+rules: the operator releases an exact kit version by its manifest hash and may withdraw it; each
+parent approves it per child with a full preview; a withdrawal stops new work on that exact kit
+everywhere and lets started work finish. Where the deliverables below say "the studio ... approves
+or retires", read that as those two steps. F2's acceptance approves no theme and no game.
+
 ### Deliverables
 
 | # | Deliverable |

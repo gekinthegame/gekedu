@@ -1,0 +1,110 @@
+{
+  "name": "api/src/learning.js:143 child condition #5: \"SELECT COUNT(*) AS n FROM learning_session WHERE child_id = @child AND standard = ? AND stage = 'mastery' AND",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+    "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+    "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/api/families.test.mjs:293:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n      'learn'\n    ],\n...\n      'start',\n+     1,\n-     0,\n      null\n    ],\n    mastered: false,\n    open: null,\n    optional: false,\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n      'learn'\n    ],\n...\n      'start',\n+     1,\n-     0,\n      null\n    ],\n    mastered: false,\n    open: null,\n    optional: false,\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs:53:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'learn',\n    0,\n+   1\n-   0\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'learn',\n    0,\n+   1\n-   0\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:71:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   2,\n-   1,\n    'mastery'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   2,\n-   1,\n    'mastery'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:114:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/api/families.test.mjs:293:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n      'learn'\n    ],\n...\n      'start',\n+     1,\n-     0,\n      null\n    ],\n    mastered: false,\n    open: null,\n    optional: false,\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n      'learn'\n    ],\n...\n      'start',\n+     1,\n-     0,\n      null\n    ],\n    mastered: false,\n    open: null,\n    optional: false,\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs:53:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'learn',\n    0,\n+   1\n-   0\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'learn',\n    0,\n+   1\n-   0\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:71:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   2,\n-   1,\n    'mastery'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   2,\n-   1,\n    'mastery'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:114:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 4,
+      "passed": 196,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/api/families.test.mjs:293:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the sibling, after a first passed check\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    action: [\\n      'start',\\n      'learn'\\n    ],\\n...\\n      'start',\\n+     1,\\n-     0,\\n      null\\n    ],\\n    mastered: false,\\n    open: null,\\n    optional: false,\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the sibling, after a first passed check\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    action: [\\n      'start',\\n      'learn'\\n    ],\\n...\\n      'start',\\n+     1,\\n-     0,\\n      null\\n    ],\\n    mastered: false,\\n    open: null,\\n    optional: false,\\n\\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs:53:14)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/children.test.mjs:62:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    'learn',\\n    0,\\n+   1\\n-   0\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    'learn',\\n    0,\\n+   1\\n-   0\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:71:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   2,\\n-   1,\\n    'mastery'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   2,\\n-   1,\\n    'mastery'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:114:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-18z4U8/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":4,\"passed\":196,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

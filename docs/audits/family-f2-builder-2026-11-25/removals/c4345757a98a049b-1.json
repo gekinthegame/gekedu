@@ -1,0 +1,53 @@
+{
+  "name": "api/src/learning.js:870 child condition #41: const timing = await all(c.q, 'SELECT received_at, client_at FROM attempt WHERE child_id = @child AND session_",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "the same session id in two children: answers, completion, minutes, and the log stay with their own child"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "eight minutes of work for one child, about one for the other\n+ actual - expected\n\n  [\n    8,\n+   9\n-   1\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: eight minutes of work for one child, about one for the other\n+ actual - expected\n\n  [\n    8,\n+   9\n-   1\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs:61:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "eight minutes of work for one child, about one for the other\n+ actual - expected\n\n  [\n    8,\n+   9\n-   1\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: eight minutes of work for one child, about one for the other\n+ actual - expected\n\n  [\n    8,\n+   9\n-   1\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs:61:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 1,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"the same session id in two children: answers, completion, minutes, and the log stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"eight minutes of work for one child, about one for the other\\n+ actual - expected\\n\\n  [\\n    8,\\n+   9\\n-   1\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: eight minutes of work for one child, about one for the other\\n+ actual - expected\\n\\n  [\\n    8,\\n+   9\\n-   1\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs:61:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-TsI7xz/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":1,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

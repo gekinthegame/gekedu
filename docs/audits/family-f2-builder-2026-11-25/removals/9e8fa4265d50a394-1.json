@@ -1,0 +1,72 @@
+{
+  "name": "api/src/learning.js:564 child condition #20: const attempts = await all(c.q, 'SELECT * FROM attempt WHERE child_id = @child AND session_id = ? ORDER BY rec",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+    "the same session id in two children: answers, completion, minutes, and the log stay with their own child"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Benedikt\n+ actual - expected\n\n  [\n    '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n    'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n    'fdf11cef-f320-4338-b4e0-4afb1747a841',\n    '51cc1197-1487-4a4d-993b-a2aae942b774',\n+   '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n+   'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n+   'fdf11cef-f320-4338-b4e0-4afb1747a841',\n+   '51cc1197-1487-4a4d-993b-a2aae942b774'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Benedikt\n+ actual - expected\n\n  [\n    '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n    'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n    'fdf11cef-f320-4338-b4e0-4afb1747a841',\n    '51cc1197-1487-4a4d-993b-a2aae942b774',\n+   '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n+   'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n+   'fdf11cef-f320-4338-b4e0-4afb1747a841',\n+   '51cc1197-1487-4a4d-993b-a2aae942b774'\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/api/families.test.mjs:282:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   8,\n+   8\n-   4,\n-   4\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   8,\n+   8\n-   4,\n-   4\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs:62:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Benedikt\n+ actual - expected\n\n  [\n    '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n    'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n    'fdf11cef-f320-4338-b4e0-4afb1747a841',\n    '51cc1197-1487-4a4d-993b-a2aae942b774',\n+   '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n+   'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n+   'fdf11cef-f320-4338-b4e0-4afb1747a841',\n+   '51cc1197-1487-4a4d-993b-a2aae942b774'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Benedikt\n+ actual - expected\n\n  [\n    '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n    'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n    'fdf11cef-f320-4338-b4e0-4afb1747a841',\n    '51cc1197-1487-4a4d-993b-a2aae942b774',\n+   '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\n+   'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\n+   'fdf11cef-f320-4338-b4e0-4afb1747a841',\n+   '51cc1197-1487-4a4d-993b-a2aae942b774'\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/api/families.test.mjs:282:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   8,\n+   8\n-   4,\n-   4\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   8,\n+   8\n-   4,\n-   4\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs:62:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 2,
+      "passed": 198,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Benedikt\\n+ actual - expected\\n\\n  [\\n    '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\\n    'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\\n    'fdf11cef-f320-4338-b4e0-4afb1747a841',\\n    '51cc1197-1487-4a4d-993b-a2aae942b774',\\n+   '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\\n+   'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\\n+   'fdf11cef-f320-4338-b4e0-4afb1747a841',\\n+   '51cc1197-1487-4a4d-993b-a2aae942b774'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Benedikt\\n+ actual - expected\\n\\n  [\\n    '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\\n    'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\\n    'fdf11cef-f320-4338-b4e0-4afb1747a841',\\n    '51cc1197-1487-4a4d-993b-a2aae942b774',\\n+   '2abae2ad-8a8d-4e8c-bfb9-effb530740f7',\\n+   'bff51593-fe5a-4c3f-90ba-a163f5beb2e8',\\n+   'fdf11cef-f320-4338-b4e0-4afb1747a841',\\n+   '51cc1197-1487-4a4d-993b-a2aae942b774'\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/api/families.test.mjs:282:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session id in two children: answers, completion, minutes, and the log stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   8,\\n+   8\\n-   4,\\n-   4\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   8,\\n+   8\\n-   4,\\n-   4\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs:62:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Sl4OhU/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":2,\"passed\":198,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

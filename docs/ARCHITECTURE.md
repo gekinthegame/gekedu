@@ -118,15 +118,25 @@ rules below are what the code does today; the plan and its checks are in that do
   server unreachable, a "signed out here" mark that every page load checks before anything else.
   Separate keys prevent mix-ups on a shared computer; they do not hide anything from someone
   using the same browser profile.
-- **Lesson packs** belong to the family they were imported for until the shared library (F2).
+- **Lesson packs: the library (F2).** `library_pack` belongs to no family: lesson files are its
+  drafts, the operator releases an exact version, and may withdraw it. A family's `pack_version`
+  row means "this family has taken this version": an *own copy* (the text; approved before the
+  library) or a *pointer* (no text; the library's hash). What each child may work on is in
+  `child_lesson` (`approved` or `stopped`, per child and version). Starting work needs, at the
+  moment of writing: the child's row approved, the family's row approved, and no library version
+  with the same pack, version and hash withdrawn. Only `api/src/library.js` writes the library,
+  and it registers operator routes only (`tools/check-scope.mjs`). Details and checks:
+  [FAMILY_TRACK_F2.md](FAMILY_TRACK_F2.md). Migration: `0007_library.sql`.
 - **Upgrade.** Before a migration changes an existing database, the local server takes a verified
   backup ([RESTORE.md](RESTORE.md)).
 
 ## The lesson (Phase 2a)
 
-- **Packs** are JSON files in `content/packs/`. The local server imports them as drafts at start.
-  The parent reviews and approves a draft; approval names the exact text by its hash. An approved
-  version can never change (the database refuses), and an edit needs a new version number.
+- **Packs** are JSON files in `content/packs/`. The local server imports them as library drafts
+  at start. The operator reviews and releases a draft; each parent previews and approves a
+  released version for the children they choose. Release and approval each name the exact text by
+  its hash. A released version, and a family's version, can never change (the database refuses),
+  and an edit needs a new version number.
 - **Sessions.** Starting a stage pins the pack version and its hash, and the server chooses a seed.
   One unfinished session per lesson, so "Keep going" always returns to the same work.
 - **Grading.** The server builds the questions from the pinned pack and seed and grades every
@@ -167,7 +177,7 @@ rules below are what the code does today; the plan and its checks are in that do
 | --- | --- |
 | `npm start` | Run the site and API locally; prints the setup code on first run |
 | `npm test` | Unit tests and HTTP tests against a freshly started server |
-| `npm run test:browser` | Six Chrome checks: sign-in with a virtual passkey, one whole lesson, two for the open mastery check, two children on one computer, and late replies (needs Google Chrome) |
+| `npm run test:browser` | Seven Chrome checks: sign-in with a virtual passkey, one whole lesson, two for the open mastery check, two children on one computer, late replies, and the lesson library (needs Google Chrome) |
 | `npm run test:clean` | Copy tracked files to an empty folder; start and test there |
 | `npm run check:standards` | Validate the standards inventory (`-- --live` compares with CPALMS and rewrites the recorded report) |
 | `npm run check:publish` | List what is eligible for publishing; fail on anything unsafe under `site/` |

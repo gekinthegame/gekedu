@@ -1,0 +1,53 @@
+{
+  "name": "api/src/learning.js:874 child condition #42: ? (await all(c.q, \"SELECT DISTINCT stage FROM learning_session WHERE child_id = @child AND standard = ? AND st",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the second child did not do the lesson, whatever their sibling did\n\nfalse !== true\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the second child did not do the lesson, whatever their sibling did\n\nfalse !== true\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs:104:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the second child did not do the lesson, whatever their sibling did\n\nfalse !== true\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the second child did not do the lesson, whatever their sibling did\n\nfalse !== true\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs:104:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 1,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the second child did not do the lesson, whatever their sibling did\\n\\nfalse !== true\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the second child did not do the lesson, whatever their sibling did\\n\\nfalse !== true\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs:104:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-WzGO7j/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":1,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

@@ -59,6 +59,14 @@ and their pictures, approved computers, lessons and approvals, every session, an
 log entry. One thing is deliberately not carried over: **everyone signs in again once**, because
 signed-in sessions and half-finished sign-ins are dropped.
 
+## What changed in the upgrade to the lesson library (migration 0007)
+
+Nothing is taken away and nobody is signed out. Every lesson a family had approved or retired
+stays that family's, exactly as it was. Each child who existed keeps every lesson their family had
+approved (recorded in that family's audit log as "lesson carried over"). Lesson files that were
+still drafts become drafts of the library. Every session, answer, result and log entry is
+unchanged. The backup is `backups/before-0007_library.sqlite`.
+
 ## Restoring the backup by hand
 
 Do this only if you want to go back to the database as it was before a migration. Work done after
@@ -70,9 +78,10 @@ the migration is not in the backup and will be gone.
 3. Copy `backups/before-<migration name>.sqlite` over `gek.sqlite`.
 4. **Delete `gek.sqlite-wal` and `gek.sqlite-shm`.** They belonged to the database you just
    replaced. Leaving them would mix old and new.
-5. To roll back F1, start the preserved pre-F1 application as shown below. It understands the
-   restored database and does **not** run migration 0006. Starting the current application instead
-   would run the upgrade again.
+5. Start the application that matches the backup, as shown below: the preserved pre-F1
+   application for `before-0006_families.sqlite`, the preserved pre-F2 application for
+   `before-0007_library.sqlite`. It understands the restored database and does **not** run the
+   later migrations. Starting the current application instead would run the upgrade again.
 
 In commands, from the project folder:
 
@@ -138,6 +147,43 @@ after killing that owner. These checks do not operate on `.local-data-v2`.
 
 For future schema changes, preserve a compatible source bundle or committed revision **before**
 changing the application, and test it with the previous schema's backup.
+
+## Running the preserved pre-F2 application
+
+The application exactly as it stood before the lesson library is kept twice: as the Git tag
+`pre-f2` in this folder (commits are local; nothing is pushed anywhere), and as
+`recovery/pre-f2/application.tar.gz`, made from that tag, so the way back also works in a copy of
+the folder without its history. `recovery/pre-f2/manifest.json` records the commit and every
+file's hash. It contains code and the lesson file only; no family data or credentials.
+
+With all servers stopped and `before-0007_library.sqlite` restored as above:
+
+```sh
+shasum -a 256 -c recovery/pre-f2/SHA256SUMS
+mkdir -p .archive/pre-f2-rollback
+tar -xzf recovery/pre-f2/application.tar.gz -C .archive/pre-f2-rollback
+node .archive/pre-f2-rollback/tools/dev-server.mjs --data "$PWD/.local-data-v2"
+```
+
+Stop if the hash check fails. This application refuses a database that has already been upgraded
+to the library, and changes nothing. It takes the same installation lock as the current one, so
+the two cannot run on the same data at once. Do not run ordinary `npm start` when the intention is
+to stay on the earlier version.
+
+To upgrade again afterwards, stop it first and keep the first backup under a new name, so that a
+fresh backup is taken of the work saved since:
+
+```sh
+mv -i .local-data-v2/backups/before-0007_library.sqlite .local-data-v2/backups/original-before-0007_library.sqlite
+npm start
+```
+
+`tests/api/library-upgrade.test.mjs` checks all of this on synthetic data: it uses the preserved
+application to build a real F1 installation with three families, shows a failed upgrade changes
+nothing, upgrades, compares every learning record row by row, restores the backup, runs the
+preserved application on it (parent still signed in, child resumes, a new answer saved), and
+upgrades again without losing that answer. It also checks that every bundled file is the file at
+the tag. These checks do not operate on `.local-data-v2`.
 
 Not checked: a disk that is full or failing, or a backup moved to another computer. The backup is
 on the same disk as the database, so it protects against a failed upgrade, not against losing the

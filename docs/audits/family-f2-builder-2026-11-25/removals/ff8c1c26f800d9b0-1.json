@@ -1,0 +1,402 @@
+{
+  "name": "api/src/app.js:575 family condition #18: db.stmt('UPDATE parent SET recovery_hash = ?, recovery_created_at = ? WHERE family_id = @family', await sha256",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "the same sign-up finished twice makes one family; a signed-in parent cannot sign up again",
+    "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+    "replacing the recovery code ends a recovery that had already started with the old code",
+    "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+    "one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration",
+    "replacing the recovery code while a recovery start is mid-request leaves the stale request with nothing",
+    "replacing the recovery code while a recovery finish is mid-request leaves the stale request with nothing"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "the same sign-up finished twice makes one family; a signed-in parent cannot sign up again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:97:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:298:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code ends a recovery that had already started with the old code",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:311:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:354:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs:136:10\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code while a recovery start is mid-request leaves the stale request with nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs:38:14)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code while a recovery finish is mid-request leaves the stale request with nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs:38:14)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "X1: every route the server has is in the written list of who may call it, and the two agree",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route refuses every kind of caller it is not for, and nothing of family A changes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X5: a computer shows and admits only the children of the one family that approved it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X6: the operator can reach no family's data, and no family can reach the operator's side",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a family's lessons are its own; stopping one for a child cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is not approved for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "the same sign-up finished twice makes one family; a signed-in parent cannot sign up again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:97:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:298:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code ends a recovery that had already started with the old code",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:311:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:354:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route the server has is in the written list of who may call it, and the two agree",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route refuses every kind of caller it is not for, and nothing of family A changes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X5: a computer shows and admits only the children of the one family that approved it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X6: the operator can reach no family's data, and no family can reach the operator's side",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a family's lessons are its own; stopping one for a child cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is not approved for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs:136:10\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code while a recovery start is mid-request leaves the stale request with nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs:38:14)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code while a recovery finish is mid-request leaves the stale request with nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n500 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs:38:14)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 200,
+      "failed": 20,
+      "passed": 180,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 200,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"the same sign-up finished twice makes one family; a signed-in parent cannot sign up again\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n500 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:97:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n500 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:298:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"replacing the recovery code ends a recovery that had already started with the old code\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:311:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/auth.test.mjs:354:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1: every route the server has is in the written list of who may call it, and the two agree\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1: every route refuses every kind of caller it is not for, and nothing of family A changes\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X4: a request that says it is for one child while another is signed in is refused before anything is written\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X5: a computer shows and admits only the children of the one family that approved it\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X6: the operator can reach no family's data, and no family can reach the operator's side\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: a family's lessons are its own; stopping one for a child cannot reach another family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: a lesson approved by one family is not approved for another, whose child is offered nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/api/families.test.mjs:96:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n500 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs:136:10\\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/other-family-versions.test.mjs:33:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"replacing the recovery code while a recovery start is mid-request leaves the stale request with nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n500 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs:38:14)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"replacing the recovery code while a recovery finish is mid-request leaves the stale request with nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n500 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-kVRK4V/tests/unit/recovery-race.test.mjs:38:14)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":200,\"failed\":20,\"passed\":180,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":200,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

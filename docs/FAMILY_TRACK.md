@@ -4,8 +4,9 @@ Written 2026-11-23, before any code for this track (PLAN.md §2 rule 1). The par
 2026-11-23: "I want start building multi family track right away. First county is Polk."
 **Status, 2026-11-25:** F1 is [accepted locally](FAMILY_TRACK_ACCEPTANCE.md): its three
 implementation-audit findings are repaired and verified, and the real stopped-server upgrade
-and parent demonstration are recorded below. F2's detailed plan is
-[accepted for local implementation](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md); F2 to F5 have not been built. The
+and parent demonstration are recorded below. F2 (the lesson library and each child's approvals) is **built** from its
+[accepted plan](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md), with results in [FAMILY_TRACK_F2.md](FAMILY_TRACK_F2.md);
+it awaits Codex's implementation audit, the parent's demonstration and the real upgrade. F3 to F5 have not been built. The
 parent's five decisions and the accepted plan amendments remain recorded below. Phase 2b slice 0
 was accepted on 2026-11-23.
 
