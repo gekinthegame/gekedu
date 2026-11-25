@@ -2,10 +2,10 @@
 
 Written 2026-11-23, before any code for this track (PLAN.md §2 rule 1). The parent said on
 2026-11-23: "I want start building multi family track right away. First county is Polk."
-**Status, 2026-11-24 evening:** F1 is [accepted locally](FAMILY_TRACK_ACCEPTANCE.md): its three
+**Status, 2026-11-25:** F1 is [accepted locally](FAMILY_TRACK_ACCEPTANCE.md): its three
 implementation-audit findings are repaired and verified, and the real stopped-server upgrade
-and parent demonstration are recorded below. F2's detailed plan is next for review before
-implementation; F2 to F5 have not been built. The
+and parent demonstration are recorded below. F2's detailed plan is
+[accepted for local implementation](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md); F2 to F5 have not been built. The
 parent's five decisions and the accepted plan amendments remain recorded below. Phase 2b slice 0
 was accepted on 2026-11-23.
 
@@ -357,9 +357,9 @@ A check that cannot be run stays **Pending**. None of this is checked on a hoste
 
 ## Slice F2 — The library and family approvals (outline; detailed before it is built)
 
-**The detailed plan, for review, is in [FAMILY_TRACK_F2.md](FAMILY_TRACK_F2.md)** (written
-2026-11-24; revision 3 of 2026-11-25 answers Codex's [plan review](FAMILY_TRACK_F2_PLAN_REVIEW.md);
-not yet accepted or built). The outline below is what it started
+**The detailed plan is in [FAMILY_TRACK_F2.md](FAMILY_TRACK_F2.md)** (written
+2026-11-24; revision 3 was [accepted for local implementation](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md)
+on 2026-11-25; not yet built). The outline below is what it started
 from. The parent decided on 2026-11-25, said directly: approval is per child; a stopped lesson
 can be brought back; Git commits are to be made (local only).
 

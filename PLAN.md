@@ -1,14 +1,15 @@
 # GEK Education — Phased Rebuild Plan
 
-Updated: 2026-11-24
+Updated: 2026-11-25
 
 **Status: restarted. Phase 0 is complete. Phase 1 is built, demonstrated, and signed off by the
 independent audit on 2026-11-22 ([report](docs/PHASE_1.md)). Phase 2a passed its local audit and
 the parent's walkthrough on 2026-11-22 ([report](docs/PHASE_2A.md)). Phase 2b began on 2026-11-23
 ([docs/PHASE_2B.md](docs/PHASE_2B.md)); its first slice, the open mastery check, was accepted
 locally on 2026-11-23. Family slice F1 was [accepted locally](docs/FAMILY_TRACK_ACCEPTANCE.md)
-on 2026-11-24 after its repairs, real upgrade and parent walkthrough. Next is F2's detailed plan
-and review before implementation. All 19 theme kits exist as drafts; none has parent approval.
+on 2026-11-24 after its repairs, real upgrade and parent walkthrough. F2's revision 3 plan is
+[accepted for local implementation](docs/FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md); building F2 is next.
+All 19 theme kits exist as drafts; none has parent approval.
 Nothing is hosted or published.**
 
 The previous implementation is superseded. Its code, draft content, tests, and plan are archived in
@@ -220,7 +221,7 @@ the next phase. Keep the status table below current. Do not run the entire plan 
 | 1 | Secure foundation and an independently runnable development environment | Built and demonstrated 2026-11-22; audit findings F1–F5 fixed; Codex signed off the technical audit 2026-11-22 |
 | 2a | One trustworthy math lesson from start through mastery (plain presentation) | Local audit passed and parent walkthrough done 2026-11-22: Codex found three problems, all fixed and re-audited; the parent played the lesson as the student. Not tested: a child using it, narration by ear, other browsers, anything hosted ([report](docs/PHASE_2A.md)) |
 | 2b | The playful layer on that same lesson, with audio ordering and assessment protection | Started 2026-11-23. Slice 0 (open mastery check) built; Codex's audit found four problems; its re-audit closed three and found the fix for the fourth incomplete, which was fixed again 2026-11-23; all fixed; the parent tried it and said it works; **Codex accepted slice 0 locally on 2026-11-23** ([final re-audit](docs/PHASE_2B_SLICE_0_FINAL_REAUDIT.md)). Not covered: hosted service, a child using it, first release to the student. Slices 1–4 not started ([docs/PHASE_2B.md](docs/PHASE_2B.md)) |
-| F | Family track: many families, kept apart ([docs/FAMILY_TRACK.md](docs/FAMILY_TRACK.md)) | Started 2026-11-23 at the parent's request. **Slice F1 is accepted locally on 2026-11-24** after the implementation repairs, real stopped-server upgrade and parent demonstration ([acceptance](docs/FAMILY_TRACK_ACCEPTANCE.md)). The current source matches all 89 re-audit hashes. F2's detailed plan and review are next; F2 to F5 are not built. Sign-up is off by default; the parent enabled it on this local installation only |
+| F | Family track: many families, kept apart ([docs/FAMILY_TRACK.md](docs/FAMILY_TRACK.md)) | Started 2026-11-23 at the parent's request. **Slice F1 is accepted locally on 2026-11-24** after the implementation repairs, real stopped-server upgrade and parent demonstration ([acceptance](docs/FAMILY_TRACK_ACCEPTANCE.md)). The current source matches all 89 re-audit hashes. F2's revision 3 plan is [accepted for local implementation](docs/FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md); F2 to F5 are not built. Sign-up is off by default; the parent enabled it on this local installation only |
 | 3 | Evidence review, complete portfolio export, and tested restore | Not started |
 | 4 | A small family pilot with 3–5 approved math lessons | Not started |
 | 5 | Expand math and ELA in reviewed batches | Not started |
@@ -587,11 +588,13 @@ source tree or copy its tests as proof that rebuilt behavior is correct.
 
 ## 5. Immediate next step
 
-**Family slice F2, detailed plan and review.** F1 is
+**Family slice F2, implementation of the accepted plan.** F1 is
 [accepted locally](docs/FAMILY_TRACK_ACCEPTANCE.md) after the verified repairs and recorded real
-upgrade and parent demonstration. Detail F2's shared library, operator releases, family approvals,
-withdrawal behavior, ownership rules, migration and acceptance checks, then review the plan
-before implementation. The real walkthrough covered two families with one child each; sibling
+upgrade and parent demonstration. F2's [revision 3 plan](docs/FAMILY_TRACK_F2.md) is
+[accepted for local implementation](docs/FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md): save the `pre-f2`
+application tag, then build the library, per-child approvals, Stop/Bring back and exact-version
+withdrawal with the specified checks. F2 implementation acceptance and the real upgrade remain
+later gates. The F1 real walkthrough covered two families with one child each; sibling
 and multi-device behavior retain the automated evidence and limits in the acceptance record.
 After F2, resume Phase 2b slices 1–5, one at a time.
 

@@ -7,7 +7,8 @@ one parent; since family slice F1 the same server holds many families, each kept
 **Where things stand:** see [PLAN.md](PLAN.md) section 4. The secure foundation, one math lesson,
 and the open mastery check are built and audited. Family slice F1 is
 [accepted locally](docs/FAMILY_TRACK_ACCEPTANCE.md) after the verified repairs, real upgrade and
-parent walkthrough. Next is F2's detailed plan and review before implementation. Nothing is
+parent walkthrough. F2's plan is [accepted for local implementation](docs/FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md);
+building F2 is next. Nothing is
 deployed or published.
 
 ## Run it

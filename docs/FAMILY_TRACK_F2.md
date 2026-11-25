@@ -6,8 +6,9 @@ approval is now **per child**, a stopped lesson can be **brought back**, and Git
 **Revision 3, 2026-11-25:** answers Codex's [plan review](FAMILY_TRACK_F2_PLAN_REVIEW.md) of
 revision 2: findings F2-P1 to F2-P3, its clarifications, and its six rulings (see "Changes in
 revision 3" at the end).
-**Status: a plan for review. Nothing in it is built.** It needs Codex's review of this revision
-before building starts. It details the outline in [FAMILY_TRACK.md](FAMILY_TRACK.md) ("Slice F2") and
+**Status, 2026-11-25: revision 3 is [accepted for local implementation](FAMILY_TRACK_F2_PLAN_ACCEPTANCE.md).
+Nothing in it is built yet.** The acceptance record closes F2-P1–P3 and names the checks to retain
+while building. It details the outline in [FAMILY_TRACK.md](FAMILY_TRACK.md) ("Slice F2") and
 keeps everything [accepted for F1](FAMILY_TRACK_ACCEPTANCE.md) as it is.
 
 ## What F2 is for
@@ -240,7 +241,7 @@ the first list, where every child without it still has an Approve button (audit 
   Nothing is copied from a sibling.
 - **A newer version.** When version 2 is released, a child on version 1 keeps version 1 until the
   parent approves version 2 for that child. After that, the child's new work uses the newest
-  version that is approved for them and still released, and started work stays on the version it
+  version that is approved for them and passes rule 3, and started work stays on the version it
   began with (today's rule, now per child).
 - **Withdrawn while in use.** The family's rows are untouched (the operator wrote nothing in the
   family), but under rule 3 the version counts as not usable: no new work starts, started work
@@ -377,7 +378,7 @@ tool run. Synthetic families only.
 | L6 | **Withdrawal stops new work everywhere, by exact lesson.** Fixture: family B holds a pointer to version 1; family A holds an own copy of version 1 with the **same** hash; family C holds an own copy under the same number with a **different** hash; family D holds an own copy of a lesson the library never had. After version 1 is withdrawn: no parent can approve it or bring it back and no child of A or B can start it; every child's started work finishes and is graded from the pinned version; A's and B's parents see the date and reason. C and D are unaffected: their children start new work and their parents can approve and bring back | HTTP |
 | L7 | **Withdrawal writes nothing in a family.** Every family-owned row is identical before and after a release and after a withdrawal | HTTP + database |
 | L8 | **The moment of writing.** With child A1's start paused just before its write: a stop for A1 makes it fail and creates no session, while sibling A2's paused start on the same lesson **succeeds**. Separately, a withdrawal of that version makes **both** A1's and A2's paused starts fail, and the paused start of a child in another family holding the same hash as an own copy. With an approval or a bring-back paused just before its write, a withdrawal makes it fail with nothing written | HTTP, paused writes |
-| L9 | **Pinned versions.** Work started on version 1 stays on version 1 after version 2 is released and approved for that child, and after version 1 is stopped or withdrawn; the child's new work uses the newest version approved for them and released; with version 2 withdrawn and version 1 still approved and released, new work uses version 1; a sibling still on version 1 is unaffected throughout | HTTP |
+| L9 | **Pinned versions.** Work started on version 1 stays on version 1 after version 2 is released and approved for that child, and after version 1 is stopped or withdrawn; the child's new work uses the newest version approved for them that passes rule 3; with version 2 withdrawn and version 1 still approved and passing rule 3, new work uses version 1; a sibling still on version 1 is unaffected throughout | HTTP |
 | L10 | **Frozen.** The database refuses any change to a released or withdrawn library row's content, hash, title, standard or key, any backward state change, and any delete. On `pack_version`, for an own copy and for a pointer, each of these is refused: changing any one of family, pack, version, content, hash, pointer, title or standard; **the combined flip pointer → own copy** (set content, clear the pointer, in one update); **the combined flip own copy → pointer** (clear content, set the pointer); any state change other than approved → retired; any delete. After each refused attempt, work started earlier still reads byte-identical lesson text, compared by hash | Database |
 | L11 | **The operator sees no family.** No library reply to the operator contains a family id, child, count of approvals, or learning record, checked on every operator route's replies with two families' data present (the overview's count of registered families, accepted in F1, is the one family number anywhere); operator routes are refused for parents, children and signed-out callers; parent library and lesson routes are refused for the operator and children | HTTP (extends X1, X6) |
 | L12 | **Only the operator's code writes the library.** `check:scope` fails when a library write is added to a parent or student route (shown by adding one in a scratch copy) | Script |
