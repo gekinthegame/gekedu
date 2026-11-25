@@ -10,7 +10,9 @@ import assert from 'node:assert/strict';
 import { ROOT } from './helpers/server.mjs';
 
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: ROOT, encoding: 'utf8' })
-  .split('\0').filter(Boolean);
+  // A file that was committed and has since been moved or removed (and not yet committed as such)
+  // is not part of the folder as it stands, so it is not part of the copy.
+  .split('\0').filter((file) => file && existsSync(path.join(ROOT, file)));
 const copy = mkdtempSync(path.join(tmpdir(), 'gek-clean-'));
 let child;
 try {
