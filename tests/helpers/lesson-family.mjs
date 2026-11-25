@@ -72,8 +72,7 @@ async function busyBystander(browser) {
  * Give a family an OWN COPY of a lesson version, approved, as a family that approved it before the
  * library existed has (written directly; no route creates one any more). `childIds` get it too.
  */
-export function ownCopy(db, familyId, pack, { childIds = [], now = 1 } = {}) {
-  const text = JSON.stringify(pack);
+export function ownCopy(db, familyId, pack, { childIds = [], now = 1, text = JSON.stringify(pack) } = {}) {
   const sha256 = createHash('sha256').update(text).digest('hex');
   db.sqlite.prepare("INSERT INTO pack_version (family_id, pack_id, version, standard, title, state, content, sha256, library_sha256, imported_at, approved_at) VALUES (?, ?, ?, ?, ?, 'approved', ?, ?, NULL, ?, ?)")
     .run(familyId, pack.packId, pack.version, pack.standard ?? pack.packId, pack.title, text, sha256, now, now);
