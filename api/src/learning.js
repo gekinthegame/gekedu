@@ -126,7 +126,7 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT }) {
   const packRow = (c, packId, version) => first(c.q, `${PACK_SELECT} WHERE p.family_id = @family AND p.pack_id = ? AND p.version = ?`, packId, version);
   /** The newest version of a lesson this child may start work on now: the three rules. */
   const currentFor = (c, packId) => first(c.q,
-    `${PACK_SELECT} JOIN child_lesson cl ON cl.family_id = p.family_id AND cl.pack_id = p.pack_id AND cl.version = p.version
+    `${PACK_SELECT} JOIN child_lesson cl ON cl.pack_id = p.pack_id AND cl.version = p.version
      WHERE p.family_id = @family AND cl.child_id = @child AND p.pack_id = ? AND cl.state = 'approved' AND p.state = 'approved' AND ${NOT_WITHDRAWN}
      ORDER BY p.version DESC LIMIT 1`, packId);
   /** Every lesson this child has been given, or has work on (so history and unfinished work stay reachable). */
@@ -453,13 +453,14 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT }) {
       const changeId = randomToken(12);
       writes.push(
         stmt(c.q,
+          // For a child of this family only. Whether the lesson may be approved at all is decided
+          // once, by the guard at the end of this write. (A family that does not hold the version
+          // cannot give it to a child: the database refuses the row, and the write is undone.)
           `INSERT INTO child_lesson (family_id, child_id, pack_id, version, state, approved_at, changed_at, change_id)
-           SELECT @family, k.id, p.pack_id, p.version, 'approved', ?, ?, ?
-           FROM child k JOIN pack_version p ON p.family_id = k.family_id
-           WHERE k.id = ? AND k.family_id = @family AND p.pack_id = ? AND p.version = ? AND p.sha256 = ? AND p.state = 'approved' AND ${NOT_WITHDRAWN}
+           SELECT @family, k.id, ?, ?, 'approved', ?, ?, ? FROM child k WHERE k.id = ? AND k.family_id = @family
            ON CONFLICT (child_id, pack_id, version) DO UPDATE SET state = 'approved', changed_at = excluded.changed_at, change_id = excluded.change_id
-             WHERE child_lesson.state = 'stopped' AND child_lesson.family_id = excluded.family_id`,
-          c.now, c.now, changeId, p.childId, p.packId, p.version, p.sha256),
+             WHERE child_lesson.state = 'stopped'`,
+          p.packId, p.version, c.now, c.now, changeId, p.childId),
         auditIfChanged(c, 'lesson_approved', `${p.packId} v${p.version} ${p.sha256.slice(0, 12)} for ${p.childId}`, p.childId, p.packId, p.version, changeId),
       );
     }
@@ -468,7 +469,7 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT }) {
       `INSERT INTO approval_request (family_id, id, created_at, pairs, payload_sha256, applied)
        VALUES (@family, ?, ?, ?, ?, (
          SELECT COUNT(*) FROM approval_request_pair rp
-           JOIN child_lesson cl ON cl.family_id = rp.family_id AND cl.child_id = rp.child_id AND cl.pack_id = rp.pack_id AND cl.version = rp.version
+           JOIN child_lesson cl ON cl.child_id = rp.child_id AND cl.pack_id = rp.pack_id AND cl.version = rp.version
            JOIN pack_version p ON p.family_id = rp.family_id AND p.pack_id = rp.pack_id AND p.version = rp.version
          WHERE rp.family_id = @family AND rp.request_id = ? AND cl.state = 'approved' AND p.state = 'approved' AND p.sha256 = rp.sha256 AND ${NOT_WITHDRAWN}
        ) = ?)`,

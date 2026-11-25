@@ -130,7 +130,8 @@ export function registerLibrary({ route, OPERATOR }) {
     const row = await libraryRow(c);
     if (!row) throw new HttpError(404, 'not_found');
     if (row.state !== 'draft') throw new HttpError(409, 'not_a_draft', { state: row.state });
-    if (typeof c.body.sha256 !== 'string' || !SHA256.test(c.body.sha256) || c.body.sha256 !== row.sha256) throw new HttpError(409, 'changed_since_preview');
+    // The hash must be given; whether it is still the draft's is decided by the write itself, below.
+    if (typeof c.body.sha256 !== 'string' || !SHA256.test(c.body.sha256)) throw new HttpError(409, 'changed_since_preview');
     const { problems } = checkContent(c.config, row);
     if (problems.length) throw new HttpError(409, 'pack_invalid', { problems });
     if (packOf(row).theme) throw new HttpError(409, 'themes_not_available');
@@ -138,7 +139,7 @@ export function registerLibrary({ route, OPERATOR }) {
     const changeId = randomToken(12);
     await db.batch([
       db.stmt("UPDATE library_pack SET state = 'released', released_at = ?, change_id = ? WHERE pack_id = ? AND version = ? AND state = 'draft' AND sha256 = ?",
-        c.now, changeId, row.pack_id, row.version, row.sha256),
+        c.now, changeId, row.pack_id, row.version, c.body.sha256),
       db.stmt("INSERT INTO library_event (at, event, pack_id, version, detail) SELECT ?, 'released', ?, ?, ? WHERE EXISTS (SELECT 1 FROM library_pack WHERE pack_id = ? AND version = ? AND change_id = ?)",
         c.now, row.pack_id, row.version, row.sha256.slice(0, 12), row.pack_id, row.version, changeId),
     ]);

@@ -152,6 +152,32 @@ test('L3: a release names the exact bytes; a draft that changed since the look, 
   assert.equal(count(db, "SELECT COUNT(*) AS n FROM library_event WHERE event = 'withdrawn'"), 1);
 }, { library: 'drafts' }));
 
+test('a draft with problems, a lesson that pins a theme, and a test lesson where those are not allowed cannot be released', () => world(async (db) => {
+  const desk = await operatorOf(db);
+  const draft = async (version, change) => {
+    const pack = { ...JSON.parse(TEXT), version };
+    change(pack);
+    const text = JSON.stringify(pack);
+    await importLibraryDrafts(db, [{ name: `v${version}.json`, text }], Date.now());
+    return createHash('sha256').update(text).digest('hex');
+  };
+  const release = (version, sha256, env = {}) => { desk.env = env; return desk.post(`/api/operator/library/${P}/${version}/release`, { sha256 }); };
+  // A lesson whose text does not pass validation.
+  const broken = await draft(2, (pack) => { delete pack.stages.mastery; });
+  const refused = await release(2, broken);
+  assert.deepEqual([reply(refused), refused.json.problems.length > 0], [[409, 'pack_invalid'], true]);
+  // A lesson that pins a theme: themes do not run yet (they join the library in Phase 2b slice 1).
+  const themed = await draft(3, (pack) => { delete pack.themeExempt; pack.theme = { themeId: 'superheroes', version: 1, manifestSha256: 'a'.repeat(64) }; });
+  assert.deepEqual(reply(await release(3, themed)), [409, 'themes_not_available']);
+  // A plain test lesson, on a server that does not allow test lessons.
+  const { validateConfig } = await import('../../api/src/config.js');
+  const strict = validateConfig({ SITE_ORIGINS: 'http://localhost:8090', SIGNUP: 'allowed' });
+  assert.deepEqual(reply(await release(1, SHA, { config: strict })), [409, 'pack_invalid']);
+  assert.deepEqual(rows(db, 'SELECT version, state FROM library_pack ORDER BY version'), [{ version: 1, state: 'draft' }, { version: 2, state: 'draft' }, { version: 3, state: 'draft' }]);
+  assert.equal(count(db, "SELECT COUNT(*) AS n FROM library_event WHERE event = 'released'"), 0);
+  assert.equal((await release(1, SHA)).status, 200, 'the same lesson is released where test lessons are allowed');
+}, { library: 'drafts' }));
+
 // ---- L4 --------------------------------------------------------------------------------------------
 test('L4: approving several is all or nothing, is recorded once, and a resent request never applies again', () => world(async (db) => {
   const desk = await operatorOf(db);
@@ -183,8 +209,9 @@ test('L4: approving several is all or nothing, is recorded once, and a resent re
   const refused = await pending;
   assert.deepEqual([reply(refused), refused.json.item], [[409, 'not_available'], { packId: PACK, version: 2 }]);
   nothing();
-  // One withdrawn item among several, seen at the first look, also approves none.
-  assert.deepEqual(reply(await approve(F.parent, all)), [409, 'not_available']);
+  // One withdrawn item among several, seen at the first look, also approves none, and is named.
+  const seen = await approve(F.parent, all);
+  assert.deepEqual([reply(seen), seen.json.item], [[409, 'not_available'], { packId: PACK, version: 2 }]);
   nothing();
 
   // Without the withdrawn version: three pairs, one write, one audit entry each.
@@ -202,6 +229,7 @@ test('L4: approving several is all or nothing, is recorded once, and a resent re
   assert.equal((await stopLesson(F.parent, one)).json.state, 'stopped');
   assert.equal((await approve(F.parent, good, requestId)).json.repeated, true);
   assert.deepEqual(rows(db, 'SELECT state FROM child_lesson WHERE child_id = ? AND version = 1', one), [{ state: 'stopped' }], 'the old request did not undo the stop');
+  assert.deepEqual(rows(db, 'SELECT state FROM child_lesson WHERE child_id = ? AND version = 3', one), [{ state: 'approved' }], 'and the stop was of version 1 only');
   assert.equal(events(db, F.familyId, 'lesson_approved'), 3);
   // Two copies of one new request arriving together: applied once.
   const twin = randomUUID();
@@ -256,6 +284,18 @@ test('L5, L5a: a stop is one child\'s; a bring-back restores new work; neither t
   assert.equal(familyRows(db, F.familyId), before);
 }));
 
+test("L5a: a bring-back is for the one child and the one version named", () => world(async (db) => {
+  const desk = await operatorOf(db);
+  const v2 = await addVersion(db, 2, { release: desk });
+  const { F, one, two } = await twoChildren(db, { approveFor: 'both' });
+  assert.equal((await approve(F.parent, [item([one], 2, v2.sha256)])).status, 200);
+  for (const [child, version] of [[one, 1], [one, 2], [two, 1]]) assert.equal((await stopLesson(F.parent, child, version)).json.state, 'stopped');
+  assert.equal((await bringBack(F.parent, one, 1)).json.state, 'approved');
+  assert.deepEqual(rows(db, 'SELECT child_id, version, state FROM child_lesson ORDER BY child_id = ? DESC, version', one),
+    [{ child_id: one, version: 1, state: 'approved' }, { child_id: one, version: 2, state: 'stopped' }, { child_id: two, version: 1, state: 'stopped' }]);
+  assert.equal(events(db, F.familyId, 'lesson_brought_back'), 1);
+}));
+
 // ---- L6, L7 ----------------------------------------------------------------------------------------
 test('L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family', () => world(async (db) => {
   const desk = await operatorOf(db);
@@ -301,7 +341,8 @@ test('L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets 
   const late = await directFamily(db, null, { bystander: false, approve: false });
   assert.deepEqual((await late.parent.get('/api/parent/library')).json.packs, []);
   assert.equal((await late.parent.get(`/api/parent/library/${P}/1`)).status, 404);
-  assert.deepEqual(reply(await approve(late.parent, [item(late.children)])), [409, 'not_available']);
+  const tooLate = await approve(late.parent, [item(late.children)]);
+  assert.deepEqual([reply(tooLate), tooLate.json.item], [[409, 'not_available'], { packId: PACK, version: 1 }]);
 
   // C and D are unaffected: no notice, new work starts, stop and bring back work.
   for (const [f, version, sha] of [[C, 1, cCopy.sha256], [D, 4, dCopy.sha256]]) {
@@ -362,6 +403,74 @@ test('L8: an approval or a bring-back that was about to be written when the less
   assert.deepEqual([reply(await pendingApproval), reply(await pendingBack)], [[409, 'not_available'], [409, 'not_available']]);
   assert.equal(familyRows(db, F.familyId), before, 'nothing was written, audit entries included');
   assert.equal(count(db, 'SELECT COUNT(*) AS n FROM approval_request WHERE created_at > 1') > 1, false);
+}));
+
+test('L8: an approval for a child who already has the lesson, about to be recorded when the lesson was withdrawn, is refused and not recorded', () => world(async (db) => {
+  const desk = await operatorOf(db);
+  const F = await directFamily(db, null, { bystander: false });
+  const before = familyRows(db, F.familyId);
+  const { gate, slow } = slowAs(db, F.parent, writes('INSERT INTO approval_request '));
+  const pending = approve(slow, [item(F.children)]);
+  await waitForGate(gate);
+  assert.equal((await withdraw(desk)).status, 200);
+  gate.release();
+  const refused = await pending;
+  assert.deepEqual([reply(refused), refused.json.item], [[409, 'not_available'], { packId: PACK, version: 1 }]);
+  assert.equal(familyRows(db, F.familyId), before, 'the request is not recorded as applied, and nothing else changed');
+}));
+
+test('L8: stopping the version a start was about to use refuses it, though an older version is still approved for that child', () => world(async (db) => {
+  const desk = await operatorOf(db);
+  const v2 = await addVersion(db, 2, { release: desk });
+  const F = await directFamily(db, null, { bystander: false });
+  const child = F.children[0];
+  assert.equal((await approve(F.parent, [item([child], 2, v2.sha256)])).status, 200);
+  const { gate, slow } = slowAs(db, F.student, writes('INSERT INTO learning_session'));
+  const pending = startStep(slow);
+  await waitForGate(gate);
+  assert.equal((await stopLesson(F.parent, child, 2)).status, 200);
+  gate.release();
+  assert.equal((await pending).status, 409, 'the start that had chosen version 2 is refused');
+  assert.equal(count(db, 'SELECT COUNT(*) AS n FROM learning_session'), 0);
+  assert.equal((await startStep(F.student)).json.session.packVersion, 1, 'and the next start uses version 1');
+}));
+
+test('L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back', () => world(async (db) => {
+  const F = await directFamily(db, null, { children: ['One', 'Two'], bystander: false, approve: false });
+  const [one, two] = F.children;
+  ownCopy(db, F.familyId, JSON.parse(TEXT), { childIds: [one], text: TEXT });
+  // Another family has the library's version 1 (the same pack, version and text), approved, throughout.
+  const B = await directFamily(db, null, { bystander: false });
+  const retire = () => db.sqlite.prepare("UPDATE pack_version SET state = 'retired', retired_at = 5 WHERE family_id = ?").run(F.familyId);
+  const first = await F.ownComputer(one);
+  // A start, and an approval for the second child, have each passed their look and wait to write...
+  const starting = slowAs(db, first, writes('INSERT INTO learning_session'));
+  const pendingStart = startStep(starting.slow);
+  await waitForGate(starting.gate);
+  const approving = slowAs(db, F.parent, writes('INSERT INTO approval_request '));
+  const pendingApproval = approve(approving.slow, [item([two])]);
+  await waitForGate(approving.gate);
+  // ...when the version is retired (as only the upgrade's older data can be: no page retires any more).
+  retire();
+  starting.gate.release(); approving.gate.release();
+  assert.deepEqual([(await pendingStart).status, reply(await pendingApproval)], [409, [409, 'retired']]);
+  assert.deepEqual([count(db, 'SELECT COUNT(*) AS n FROM learning_session WHERE family_id = ?', F.familyId), count(db, 'SELECT COUNT(*) AS n FROM child_lesson WHERE child_id = ?', two), count(db, 'SELECT COUNT(*) AS n FROM approval_request WHERE family_id = ?', F.familyId)], [0, 0, 0]);
+  // Afterwards: nothing is on offer to the child, and a stopped child cannot be brought back.
+  assert.deepEqual([(await lessonOf(first)).action, (await lessonOf(first)).reason], ['unavailable', 'waiting-on-content']);
+  assert.equal((await stopLesson(F.parent, one)).json.state, 'stopped');
+  assert.deepEqual(reply(await bringBack(F.parent, one)), [409, 'not_available']);
+  assert.equal((await startStep(B.student)).status, 200, "the other family's lesson is its own");
+}));
+
+test('two families may use the same request id; each request is its own', () => world(async (db) => {
+  const A = await directFamily(db, null, { children: ['A1', 'A2'], bystander: false, approve: false });
+  const B = await directFamily(db, null, { bystander: false, approve: false });
+  const requestId = randomUUID();
+  const mine = await approve(A.parent, [item(A.children)], requestId);
+  const theirs = await approve(B.parent, [item(B.children)], requestId);
+  assert.deepEqual([mine.status, mine.json.approved, mine.json.repeated, theirs.status, theirs.json.approved, theirs.json.repeated], [200, 2, false, 200, 1, false]);
+  assert.equal((await approve(B.parent, [item(B.children)], requestId)).json.repeated, true);
+  assert.deepEqual(rows(db, 'SELECT family_id, pairs FROM approval_request ORDER BY rowid'), [{ family_id: A.familyId, pairs: 2 }, { family_id: B.familyId, pairs: 1 }]);
 }));
 
 // ---- L9 --------------------------------------------------------------------------------------------
@@ -477,6 +586,9 @@ test('L16: lessons from before the library keep working, per child; a child adde
   const other = await directFamily(db, null, { bystander: false, approve: false });
 
   assert.equal((await startStep(first)).json.session.packVersion, 5, 'the newest of its own lessons');
+  // A draft in the library is nobody's to approve, and the refusal names it.
+  const draft = await approve(other.parent, [item(other.children)]);
+  assert.deepEqual([reply(draft), draft.json.item], [[409, 'not_available'], { packId: PACK, version: 1 }]);
   // The child who has none starts empty, and every lesson the family holds offers an Approve control for them.
   const second = await F.ownComputer(two);
   assert.deepEqual((await second.get('/api/student/today')).json.lessons, []);
