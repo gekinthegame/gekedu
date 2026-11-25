@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { httpFamily, PACK, P, DAY, LESSON_STEPS, right, wrong } from '../helpers/lesson-family.mjs';
+import { httpFamily, stopLesson, PACK, P, DAY, LESSON_STEPS, right, wrong } from '../helpers/lesson-family.mjs';
 
 async function withFamily(run) {
   const family = await httpFamily();
@@ -259,7 +259,7 @@ test('O9: a screen that does not know what is open cannot set it aside', () => w
 }));
 
 // ---- O13 -----------------------------------------------------------------------------------------
-test('O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired', () => withFamily(async (f) => {
+test('O13: returning to set-aside work gives the same session, questions, answers, and version, even after the lesson is stopped for the child', () => withFamily(async (f) => {
   const practiceReady = async () => { await f.play('learn'); await f.play('guided'); };
   await practiceReady();
   const started = await f.start('practice');
@@ -271,10 +271,10 @@ test('O13: returning to set-aside work gives the same session, questions, answer
   assert.equal((await f.detail(sid)).session.state, 'set-aside');
   await f.answerAll(check.json.session.id, { wrongCount: 10 });
 
-  assert.equal((await f.parent.post(`/api/parent/packs/${P}/1/retire`, {})).json.sessionsStillOpen, 1);
+  assert.equal((await stopLesson(f.parent, f.student.childId)).json.sessionsStillOpen, 1);
   const state = await f.lesson();
   assert.deepEqual([state.action, state.stage, state.sessionId], ['resume', 'practice', sid], 'started work can still be finished');
-  assert.equal((await f.start('mastery')).status, 409, 'nothing new starts on a retired pack');
+  assert.equal((await f.start('mastery')).status, 409, 'nothing new starts on a stopped lesson');
   const back = await f.start('practice', { sessionId: sid, switchId: randomUUID() });
   assert.equal(back.status, 200);
   assert.deepEqual([back.json.session.id, back.json.session.packVersion, back.json.session.state, back.json.attempts.length], [sid, 1, 'open', 3]);
@@ -339,8 +339,8 @@ test('O16: a check started before the lesson is protected exactly like any other
   assert.deepEqual([short.status, short.json.error, short.json.missing], [409, 'stage_incomplete', 1]);
 }));
 
-test('O16: a check cannot be started on a version that is not approved', () => withFamily(async (f) => {
-  assert.equal((await f.parent.post(`/api/parent/packs/${P}/1/retire`, {})).status, 200);
+test('O16: a check cannot be started on a version that is not approved for the child', () => withFamily(async (f) => {
+  assert.equal((await stopLesson(f.parent, f.student.childId)).status, 200);
   assert.equal((await f.start('mastery')).status, 409);
   assert.equal((await f.start('learn')).status, 409);
   assert.equal((await f.overview()).sessions.length, 0);

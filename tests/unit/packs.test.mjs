@@ -7,7 +7,8 @@ import path from 'node:path';
 import { ROOT } from '../../tools/check-publishable.mjs';
 import { validatePack, materializeStage, itemForStudent, gradeAnswer, normaliseAnswer, STAGES } from '../../api/src/packs.js';
 import { numberWords, expandedForm, generate } from '../../api/src/generators.js';
-import { importPackDrafts, schoolDay, addDays } from '../../api/src/learning.js';
+import { schoolDay, addDays } from '../../api/src/learning.js';
+import { importLibraryDrafts } from '../../api/src/library.js';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate } from '../../tools/lib/migrate.mjs';
 
@@ -166,51 +167,59 @@ function database() {
   db.sqlite.prepare("INSERT INTO child (id, family_id, display_name, created_at) VALUES ('kid-1', ?, 'Synthetic', 1)").run(FAMILY);
   return db;
 }
-const rowOf = (db) => db.sqlite.prepare('SELECT state, sha256, title, content FROM pack_version WHERE pack_id = ? AND version = 1').get('math/MA.2.NSO.1.1');
+const PACK_ID = 'math/MA.2.NSO.1.1';
+const rowOf = (db) => ({ ...db.sqlite.prepare('SELECT state, sha256, title, content FROM library_pack WHERE pack_id = ? AND version = 1').get(PACK_ID) });
+const events = (db) => db.sqlite.prepare('SELECT event, version FROM library_event ORDER BY id').all().map((r) => `${r.event} v${r.version}`);
 
-test('importing: a draft can be replaced; an approved version can never change (C4, C14)', async () => {
+test('importing: lesson files become library drafts; a draft can be replaced; a released version can never change (C4, C14)', async () => {
   const db = database();
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: packText }], 1), []);
+  assert.deepEqual(await importLibraryDrafts(db, [{ name: 'pack.json', text: packText }], 1), []);
   const first = rowOf(db);
   assert.equal(first.state, 'draft');
   assert.equal(first.content, packText, 'the exact text is kept');
+  assert.equal(db.sqlite.prepare('SELECT COUNT(*) AS n FROM pack_version').get().n, 0, 'importing gives no family anything');
 
   const edited = packText.replace('Read and write numbers to 1,000', 'A changed title');
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: edited }], 2), []);
+  assert.deepEqual(await importLibraryDrafts(db, [{ name: 'pack.json', text: edited }], 2), []);
   assert.equal(rowOf(db).title, 'A changed title', 'a draft follows its file');
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: packText }], 3), []);
+  assert.deepEqual(await importLibraryDrafts(db, [{ name: 'pack.json', text: packText }], 3), []);
 
-  db.sqlite.prepare("UPDATE pack_version SET state = 'approved', approved_at = 4").run();
-  const approved = rowOf(db);
-  const problems = await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: edited }], 5);
+  db.sqlite.prepare("UPDATE library_pack SET state = 'released', released_at = 4").run();
+  const released = rowOf(db);
+  const problems = await importLibraryDrafts(db, [{ name: 'pack.json', text: edited }], 5);
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /version 1 is already approved and cannot change\. Give the edited pack a new version number/);
-  assert.deepEqual(rowOf(db), approved, 'the approved title, text, and hash are untouched');
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: packText }], 6), [], 'the identical file is accepted silently');
+  assert.match(problems[0], /version 1 is already released and cannot change\. Give the edited pack a new version number/);
+  assert.deepEqual(rowOf(db), released, 'the released title, text, and hash are untouched');
+  assert.deepEqual(await importLibraryDrafts(db, [{ name: 'pack.json', text: packText }], 6), [], 'the identical file is accepted silently');
 
-  // The edit is accepted as a new version, beside the approved one.
+  // The edit is accepted as a new version, beside the released one.
   const v2 = edited.replace('"version": 1', '"version": 2');
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack-v2.json', text: v2 }], 7), []);
-  assert.deepEqual(db.sqlite.prepare('SELECT version, state FROM pack_version ORDER BY version').all().map((r) => [r.version, r.state]), [[1, 'approved'], [2, 'draft']]);
+  assert.deepEqual(await importLibraryDrafts(db, [{ name: 'pack-v2.json', text: v2 }], 7), []);
+  assert.deepEqual(db.sqlite.prepare('SELECT version, state FROM library_pack ORDER BY version').all().map((r) => [r.version, r.state]), [[1, 'released'], [2, 'draft']]);
+
+  // A withdrawn version is as fixed as a released one.
+  db.sqlite.prepare("UPDATE library_pack SET state = 'withdrawn', withdrawn_at = 8, withdrawn_reason = 'test' WHERE version = 1").run();
+  assert.match((await importLibraryDrafts(db, [{ name: 'pack.json', text: edited }], 9))[0], /version 1 is already withdrawn and cannot change/);
 
   // Unusable files are reported, not imported.
-  const bad = await importPackDrafts(db, FAMILY, [{ name: 'broken.json', text: '{nope' }, { name: 'noid.json', text: '{"title":"x"}' }, { name: 'huge.json', text: 'x'.repeat(200_001) }], 8);
+  const bad = await importLibraryDrafts(db, [{ name: 'broken.json', text: '{nope' }, { name: 'noid.json', text: '{"title":"x"}' }, { name: 'huge.json', text: 'x'.repeat(200_001) }], 10);
   assert.equal(bad.length, 3);
-  assert.equal(db.sqlite.prepare('SELECT COUNT(*) AS n FROM pack_version').get().n, 2);
+  assert.equal(db.sqlite.prepare('SELECT COUNT(*) AS n FROM library_pack').get().n, 2);
+  // The operator's record has each import and each replaced draft once; an unchanged file adds nothing.
+  assert.deepEqual(events(db), ['imported v1', 'draft_replaced v1', 'draft_replaced v1', 'imported v2']);
 });
 
-test('the database itself refuses to alter approved packs, attempts, or completed sessions', async () => {
+test('the database itself refuses to alter a family\'s pack version, attempts, or completed sessions', async () => {
   const db = database();
-  await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: packText }], 1);
   const sql = (text, ...args) => db.sqlite.prepare(text).run(...args);
-  sql("UPDATE pack_version SET state = 'approved', approved_at = 2");
-  assert.throws(() => sql("UPDATE pack_version SET content = '{}'"), /approved pack version cannot be changed/);
-  assert.throws(() => sql("UPDATE pack_version SET title = 'Other'"), /approved pack version cannot be changed/);
-  assert.throws(() => sql("UPDATE pack_version SET sha256 = 'x'"), /approved pack version cannot be changed/);
-  assert.throws(() => sql("UPDATE pack_version SET state = 'draft'"), /only moves draft -> approved -> retired/);
+  sql("INSERT INTO pack_version (family_id, pack_id, version, standard, title, state, content, sha256, library_sha256, imported_at, approved_at) VALUES (?, ?, 1, ?, 'T', 'approved', ?, 'sha', NULL, 1, 2)", FAMILY, PACK_ID, PACK_ID, packText);
+  assert.throws(() => sql("UPDATE pack_version SET content = '{}'"), /pack version cannot be changed/);
+  assert.throws(() => sql("UPDATE pack_version SET title = 'Other'"), /pack version cannot be changed/);
+  assert.throws(() => sql("UPDATE pack_version SET sha256 = 'x'"), /pack version cannot be changed/);
+  assert.throws(() => sql("UPDATE pack_version SET state = 'draft'"), /CHECK/, 'a family row is never a draft');
   assert.throws(() => sql('DELETE FROM pack_version'), /never deleted/);
   sql("UPDATE pack_version SET state = 'retired', retired_at = 3");
-  assert.throws(() => sql("UPDATE pack_version SET state = 'approved'"), /only moves draft -> approved -> retired/);
+  assert.throws(() => sql("UPDATE pack_version SET state = 'approved'"), /only moves approved -> retired/);
 
   sql("INSERT INTO device (id, family_id, label, token_hash, approved_at) VALUES ('d1', ?, 'Laptop', 'h', 1)", FAMILY);
   const session = (id, status = 'in-progress') => sql(
@@ -235,24 +244,4 @@ test('the database itself refuses to alter approved packs, attempts, or complete
   assert.throws(() => sql("UPDATE learning_session SET passed = 1, percent = 100 WHERE id = 's1'"), /completed session cannot be changed/);
   sql("INSERT INTO mastery_day (family_id, child_id, standard, school_day, session_id, percent) VALUES (?, 'kid-1', 'm', '2026-12-01', 's1', 90)", FAMILY);
   assert.throws(() => sql("INSERT INTO mastery_day (family_id, child_id, standard, school_day, session_id, percent) VALUES (?, 'kid-1', 'm', '2026-12-01', 's1', 95)", FAMILY), /UNIQUE/, 'one counted pass per school day');
-});
-
-test("importing for one family never touches another family's copy of the same lesson", async () => {
-  const db = database();
-  db.sqlite.prepare("INSERT INTO family (id, created_at, origin) VALUES ('fam-2', 1, 'signup')").run();
-  await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: packText }], 1);
-  await importPackDrafts(db, 'fam-2', [{ name: 'pack.json', text: packText }], 1);
-  const of = (family) => ({ ...db.sqlite.prepare('SELECT state, title, sha256, imported_at FROM pack_version WHERE family_id = ? AND version = 1').get(family) });
-  const theirs = of('fam-2');
-  // The first family's draft follows its edited file; the second family's draft is as it was.
-  const edited = packText.replace('Read and write numbers to 1,000', 'A changed title');
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: edited }], 2), []);
-  assert.equal(of(FAMILY).title, 'A changed title');
-  assert.deepEqual(of('fam-2'), theirs);
-  // One family's approval does not freeze, or get in the way of, the other's draft.
-  db.sqlite.prepare("UPDATE pack_version SET state = 'approved', approved_at = 3 WHERE family_id = 'fam-2'").run();
-  assert.deepEqual(await importPackDrafts(db, FAMILY, [{ name: 'pack.json', text: packText }], 4), [], "the first family's draft can still change");
-  assert.equal(of(FAMILY).state, 'draft');
-  assert.match((await importPackDrafts(db, 'fam-2', [{ name: 'pack.json', text: edited }], 5))[0], /already approved and cannot change/);
-  assert.deepEqual(of('fam-2'), { ...theirs, state: 'approved' });
 });

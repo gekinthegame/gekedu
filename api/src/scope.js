@@ -16,10 +16,11 @@
 // other file touches the database directly.
 
 /** Tables whose rows belong to one family. */
-export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 'session', 'audit_event', 'pack_version'];
+export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 'session', 'audit_event', 'pack_version', 'approval_request', 'approval_request_pair'];
 /** Tables whose rows belong to one child of one family. */
 export const LEARNING_TABLES = [
   'learning_session', 'attempt', 'mastery_day', 'mastery', 'review_schedule', 'activity_log', 'session_switch', 'session_switch_refused',
+  'child_lesson',
 ];
 /** Why a statement may run without a family. Each is used in exactly one place in app.js. */
 export const CROSS_FAMILY_REASONS = new Set([
@@ -88,7 +89,7 @@ export function scoped(db, { familyId, childId = null }) {
   return { ...helpers(db, prepare), familyId, childId, withChild: (id) => scoped(db, { familyId, childId: id }) };
 }
 
-/** Data access for tables that belong to no family (settings, limits, challenges, the operator). */
+/** Data access for tables that belong to no family (settings, limits, challenges, the operator, the lesson library). */
 export function shared(db) {
   const prepare = (sql, args) => {
     const owned = named(sql, [...FAMILY_TABLES, ...LEARNING_TABLES]);

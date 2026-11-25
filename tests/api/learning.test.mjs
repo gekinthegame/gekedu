@@ -90,19 +90,23 @@ async function play(stage, { wrongCount = 0, finish = true } = {}) {
   return { sid, items, started: started.json, done: done?.json };
 }
 
-// ---- C13 / A3: the studio is the parent's alone --------------------------------------------------
-test('only the signed-in parent can list, preview, approve, or retire packs', async () => {
-  const list = await parent.get('/api/parent/packs');
+// ---- C13 / A3: a family's lessons are the parent's alone ---------------------------------------------
+const approveBody = (sha256, requestId = randomUUID()) => ({ requestId, items: [{ packId: PACK, version: 1, sha256, childIds: [laptop.childId] }] });
+const lessonPath = (action) => `/api/parent/children/${laptop.childId}/lessons/${P}/1/${action}`;
+
+test('only the signed-in parent can list, preview, approve, stop, or bring back lessons', async () => {
+  const mine = await parent.get('/api/parent/packs');
+  assert.equal(mine.status, 200);
+  assert.deepEqual(mine.json.packs, [], 'a family has taken nothing until its parent approves');
+  const list = await parent.get('/api/parent/library');
   assert.equal(list.status, 200);
-  const draft = list.json.packs.find((p) => p.packId === PACK);
-  assert.ok(draft, 'the local family receives its own draft, even when another family has that pack');
-  assert.equal(draft.state, 'draft');
-  assert.deepEqual(draft.problems, []);
-  assert.deepEqual(list.json.importProblems, []);
+  const released = list.json.packs.find((p) => p.packId === PACK);
+  assert.ok(released, 'the released lesson is offered to the family');
+  assert.equal(JSON.stringify(list.json).includes('stages'), false, 'the list carries no lesson text');
 
   const routes = [
-    ['GET', '/api/parent/packs'], ['GET', `/api/parent/packs/${P}/1`],
-    ['POST', `/api/parent/packs/${P}/1/approve`, { sha256: draft.sha256 }], ['POST', `/api/parent/packs/${P}/1/retire`, {}],
+    ['GET', '/api/parent/packs'], ['GET', `/api/parent/packs/${P}/1`], ['GET', '/api/parent/library'], ['GET', `/api/parent/library/${P}/1`],
+    ['POST', '/api/parent/lessons/approve', approveBody(released.sha256)], ['POST', lessonPath('stop'), {}], ['POST', lessonPath('bring-back'), {}],
     ['GET', '/api/parent/learning'], ['GET', `/api/parent/learning/sessions/${randomUUID()}`],
   ];
   const recovery = new Browser(server);
@@ -118,12 +122,12 @@ test('only the signed-in parent can list, preview, approve, or retire packs', as
   for (const origin of ['https://evil.example', null]) {
     const forged = new Browser(server, { origin });
     forged.cookies = parent.cookies; forged.as = parent.as; forged.childId = parent.childId;
-    assert.equal((await forged.post(`/api/parent/packs/${P}/1/approve`, { sha256: draft.sha256 })).status, 403, String(origin));
+    assert.equal((await forged.post('/api/parent/lessons/approve', approveBody(released.sha256))).status, 403, String(origin));
   }
-  assert.equal((await parent.get('/api/parent/packs')).json.packs.find((p) => p.packId === PACK).state, 'draft', 'nothing above changed the draft');
+  assert.deepEqual((await parent.get('/api/parent/packs')).json.packs, [], 'nothing above approved anything');
 });
 
-test('a draft is invisible to the student and cannot be started', async () => {
+test('a released lesson reaches no child until their parent approves it, and cannot be started (L1)', async () => {
   assert.equal(await lesson(), undefined);
   const res = await start('learn');
   assert.equal(res.status, 409);
@@ -131,25 +135,32 @@ test('a draft is invisible to the student and cannot be started', async () => {
   assert.equal(JSON.stringify(res.json).includes('expanded form'), false);
 });
 
-test('approval names the exact text the parent previewed, and happens once', async () => {
-  const preview = await parent.get(`/api/parent/packs/${P}/1`);
+test('approval names the exact text the parent previewed, and happens once (L3)', async () => {
+  const preview = await parent.get(`/api/parent/library/${P}/1`);
   assert.equal(preview.status, 200);
   assert.equal(preview.json.preview.mastery.items.length, 10);
   assert.equal(preview.json.preview.mastery.passPercent, 80);
   assert.ok(preview.json.preview.guided.items.every((i) => i.answer), 'the parent preview shows answers');
   const sha = preview.json.pack.sha256;
 
-  assert.equal((await parent.post(`/api/parent/packs/${P}/1/approve`, {})).status, 409);
-  const stale = await parent.post(`/api/parent/packs/${P}/1/approve`, { sha256: 'f'.repeat(64) });
+  assert.equal((await parent.post('/api/parent/lessons/approve', { requestId: randomUUID(), items: [{ packId: PACK, version: 1, childIds: [laptop.childId] }] })).status, 400, 'an approval must name a hash');
+  const stale = await parent.post('/api/parent/lessons/approve', approveBody('f'.repeat(64)));
   assert.equal(stale.status, 409);
   assert.equal(stale.json.error, 'changed_since_preview');
-  assert.equal((await parent.post(`/api/parent/packs/${P}/9/approve`, { sha256: sha })).status, 404);
+  assert.equal((await parent.post('/api/parent/lessons/approve', { requestId: randomUUID(), items: [{ packId: PACK, version: 9, sha256: sha, childIds: [laptop.childId] }] })).status, 404);
+  assert.deepEqual((await parent.get('/api/parent/packs')).json.packs, [], 'none of the refused requests wrote anything');
 
-  const ok = await parent.post(`/api/parent/packs/${P}/1/approve`, { sha256: sha });
-  assert.equal(ok.status, 200);
-  assert.equal(ok.json.pack.state, 'approved');
-  assert.equal((await parent.post(`/api/parent/packs/${P}/1/approve`, { sha256: sha })).json.error, 'not_a_draft');
-  assert.ok((await parent.get('/api/parent/audit')).json.events.some((e) => e.event === 'pack_approved'));
+  const requestId = randomUUID();
+  const ok = await parent.post('/api/parent/lessons/approve', approveBody(sha, requestId));
+  assert.equal(ok.status, 200, JSON.stringify(ok.json));
+  assert.deepEqual([ok.json.approved, ok.json.repeated], [1, false]);
+  // The same request again, and a fresh request for the same child and lesson, change nothing.
+  assert.equal((await parent.post('/api/parent/lessons/approve', approveBody(sha, requestId))).json.repeated, true);
+  assert.equal((await parent.post('/api/parent/lessons/approve', approveBody(sha))).status, 200);
+  assert.equal((await parent.get('/api/parent/audit')).json.events.filter((e) => e.event === 'lesson_approved').length, 1, 'one approval, one audit entry');
+  const [taken] = (await parent.get('/api/parent/packs')).json.packs;
+  assert.deepEqual([taken.state, taken.source, taken.children], ['approved', 'library', [{ id: laptop.childId, state: 'approved' }]]);
+  assert.equal((await parent.get('/api/parent/library')).json.packs.find((p) => p.packId === PACK), undefined, 'a lesson the family has taken is not offered again as new');
 
   const now = await lesson();
   assert.equal(now.title, 'Read and write numbers to 1,000');
@@ -400,20 +411,21 @@ test('reviews come due on schedule; a pass widens the gap, a fail narrows it, ma
   assert.match((await overview()).activityLog[0].summary, /Review: 3 of 5 .* not yet passed/);
 });
 
-// ---- C14: retirement -----------------------------------------------------------------------------
-test('retiring a pack blocks new sessions but lets started work finish; history stays', async () => {
+// ---- C14: stopping a lesson for a child ------------------------------------------------------------
+test('stopping a lesson for a child blocks new sessions but lets started work finish; history stays (L5)', async () => {
   await goToDay(6);
   const open = await start('review');
   assert.equal(open.status, 200);
   const sid = open.json.session.id;
   const sessionsBefore = (await overview()).sessions.length;
 
-  assert.equal((await student.post(`/api/parent/packs/${P}/1/retire`, {})).status, 403);
-  const retired = await parent.post(`/api/parent/packs/${P}/1/retire`, {});
-  assert.equal(retired.status, 200);
-  assert.deepEqual([retired.json.pack.state, retired.json.sessionsStillOpen], ['retired', 1]);
-  assert.equal((await parent.post(`/api/parent/packs/${P}/1/retire`, {})).status, 409);
-  assert.equal((await parent.post(`/api/parent/packs/${P}/1/approve`, { sha256: retired.json.pack.sha256 })).status, 409, 'a retired version is not re-approved');
+  assert.equal((await student.post(lessonPath('stop'), {})).status, 403);
+  const stopped = await parent.post(lessonPath('stop'), {});
+  assert.equal(stopped.status, 200);
+  assert.deepEqual([stopped.json.state, stopped.json.changed, stopped.json.sessionsStillOpen], ['stopped', true, 1]);
+  const again = await parent.post(lessonPath('stop'), {});
+  assert.deepEqual([again.status, again.json.state, again.json.changed], [200, 'stopped', false], 'stopping twice changes nothing');
+  assert.equal((await parent.get('/api/parent/audit')).json.events.filter((e) => e.event === 'lesson_stopped').length, 1);
 
   // The open session resumes on its pinned version and can be completed.
   assert.deepEqual([(await lesson()).action, (await lesson()).sessionId], ['resume', sid]);

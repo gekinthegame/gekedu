@@ -2,7 +2,7 @@
 // httpFamily() runs a separate server over real HTTP; directFamily() calls the API handler directly
 // with a database and clock the test controls (for exact interleavings).
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { runServer } from './server.mjs';
 import { Browser, setupFamily, signUp, parentLogin, approveAndSetPictures, studentLogin, bystanderFamily } from './client.mjs';
 import { SoftAuthenticator } from './soft-authenticator.mjs';
@@ -68,11 +68,35 @@ async function busyBystander(browser) {
 }
 
 
-/** The signed-in parent reads the lesson draft and approves exactly what was read. Each step is asserted. */
-async function approveLesson(parent) {
-  const draft = await parent.get(`/api/parent/packs/${P}/1`);
-  assert.equal(draft.status, 200, `the lesson draft: ${draft.status} ${JSON.stringify(draft.json)}`);
-  assert.equal((await parent.post(`/api/parent/packs/${P}/1/approve`, { sha256: draft.json.pack.sha256 })).status, 200);
+/**
+ * Give a family an OWN COPY of a lesson version, approved, as a family that approved it before the
+ * library existed has (written directly; no route creates one any more). `childIds` get it too.
+ */
+export function ownCopy(db, familyId, pack, { childIds = [], now = 1 } = {}) {
+  const text = JSON.stringify(pack);
+  const sha256 = createHash('sha256').update(text).digest('hex');
+  db.sqlite.prepare("INSERT INTO pack_version (family_id, pack_id, version, standard, title, state, content, sha256, library_sha256, imported_at, approved_at) VALUES (?, ?, ?, ?, ?, 'approved', ?, ?, NULL, ?, ?)")
+    .run(familyId, pack.packId, pack.version, pack.standard ?? pack.packId, pack.title, text, sha256, now, now);
+  for (const childId of childIds) {
+    db.sqlite.prepare("INSERT INTO child_lesson (family_id, child_id, pack_id, version, state, approved_at, changed_at, change_id) VALUES (?, ?, ?, ?, 'approved', ?, ?, 'test-own-copy')")
+      .run(familyId, childId, pack.packId, pack.version, now, now);
+  }
+  return { text, sha256 };
+}
+export const stopLesson = (parent, childId, version = 1) => parent.post(`/api/parent/children/${childId}/lessons/${P}/${version}/stop`, {});
+export const bringBack = (parent, childId, version = 1) => parent.post(`/api/parent/children/${childId}/lessons/${P}/${version}/bring-back`, {});
+
+/**
+ * The signed-in parent previews the released lesson and approves exactly what was read, for every
+ * child of the family (or the children named). Each step is asserted.
+ */
+export async function approveLesson(parent, { childIds = null, version = 1 } = {}) {
+  const preview = await parent.get(`/api/parent/library/${P}/${version}`);
+  assert.equal(preview.status, 200, `the released lesson: ${preview.status} ${JSON.stringify(preview.json)}`);
+  const children = childIds ?? (await ownData(parent.get('/api/parent/library'))).children.map((k) => k.id);
+  const approved = await parent.post('/api/parent/lessons/approve', { requestId: randomUUID(), items: [{ packId: PACK, version, sha256: preview.json.pack.sha256, childIds: children }] });
+  assert.equal(approved.status, 200, `approving the lesson: ${JSON.stringify(approved.json)}`);
+  return preview.json.pack;
 }
 /**
  * A fresh server over HTTP with one family. Remember to call stop().
@@ -130,14 +154,14 @@ export async function httpFamily({ server: existing = null, children = ['Test St
 }
 
 /** The same family against a database the test owns. `clock` is { t } or null. */
-export async function directFamily(db, clock = null, { children = ['Test Student'], bystander = true } = {}) {
+export async function directFamily(db, clock = null, { children = ['Test Student'], bystander = true, approve = true } = {}) {
   const parent = new DirectBrowser(db, clock);
   // Another family is already there, with the same lesson approved and a step under way (check X12).
   if (bystander && !db.sqlite.prepare('SELECT 1 FROM family').get()) await busyBystander(parent);
   const passkey = new SoftAuthenticator();
   await signUp(parent, passkey, { children });
   await approveAndSetPictures(parent);
-  await approveLesson(parent);
+  if (approve) await approveLesson(parent);
   const studentFor = async (childId) => {
     const client = new DirectBrowser(db, clock);
     client.cookies.set('gek_d', parent.cookies.get('gek_d'));

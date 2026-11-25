@@ -9,46 +9,44 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { DirectBrowser, gatedDatabase, waitForGate, memoryDatabase, packFiles } from '../helpers/direct.mjs';
-import { directFamily, PACK, P } from '../helpers/lesson-family.mjs';
+import { directFamily, ownCopy, stopLesson, PACK } from '../helpers/lesson-family.mjs';
 import { parentLogin } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
-import { importPackDrafts } from '../../api/src/learning.js';
 
 const lessonOf = async (who) => (await who.get('/api/student/today')).json.lessons.find((l) => l.packId === PACK);
 const rows = (db, sql, ...args) => db.sqlite.prepare(sql).all(...args).map((r) => ({ ...r }));
 
-/** Family B gets a version 2 of the same lesson, with a title and a question count of its own, approved. */
-async function privateVersionTwo(db, B, title = 'A title only family B has') {
+/** A lesson of family B's own, under the same pack id, with a title and text only family B has. */
+function privateVersion(db, B, version, title = 'A title only family B has') {
   const pack = JSON.parse(packFiles[0].text);
-  pack.version = 2;
+  pack.version = version;
   pack.title = title;
-  assert.deepEqual(await importPackDrafts(db, B.familyId, [{ name: 'private.json', text: JSON.stringify(pack) }], Date.now()), []);
-  const meta = (await B.parent.get(`/api/parent/packs/${P}/2`)).json.pack;
-  assert.equal((await B.parent.post(`/api/parent/packs/${P}/2/approve`, { sha256: meta.sha256 })).status, 200);
+  ownCopy(db, B.familyId, pack, { childIds: B.children });
   return pack;
 }
-async function twoFamilies(run) {
+/** Family A has the library's lesson. Family B has it too, unless `bOwn`: then B has only its own copy of version 1. */
+async function twoFamilies(run, { bOwn = false } = {}) {
   const db = memoryDatabase();
   try {
     const A = await directFamily(db, null, { bystander: false });
-    const B = await directFamily(db, null, { bystander: false });
+    const B = await directFamily(db, null, { bystander: false, approve: !bOwn });
     await run({ db, A, B });
   } finally { db.close(); }
 }
 
-test("a retired lesson keeps its own family's title, though another family has a newer version with another title", () => twoFamilies(async ({ db, A, B }) => {
+test("a stopped lesson keeps its own family's title, though another family has its own lesson under the same number with another title", () => twoFamilies(async ({ db, A, B }) => {
   const mine = (await lessonOf(A.student)).title;
-  const theirs = await privateVersionTwo(db, B);
-  assert.equal((await A.parent.post(`/api/parent/packs/${P}/1/retire`)).status, 200);
+  const theirs = privateVersion(db, B, 1);
+  assert.equal((await stopLesson(A.parent, A.children[0])).status, 200);
   const lesson = await lessonOf(A.student);
   assert.equal(lesson.title, mine);
   assert.notEqual(lesson.title, theirs.title);
   assert.equal(JSON.stringify((await A.student.get('/api/student/today')).json).includes(theirs.title), false, "nothing of the other family's lesson is in the reply");
   assert.equal((await lessonOf(B.student)).title, theirs.title, 'the other family sees its own title');
-}));
+}, { bOwn: true }));
 
-test("a child starts their own family's approved version, though another family has approved a newer one", () => twoFamilies(async ({ db, A, B }) => {
-  const theirs = await privateVersionTwo(db, B);
+test("a child starts a version their own family has approved for them, though another family has a newer one", () => twoFamilies(async ({ db, A, B }) => {
+  const theirs = privateVersion(db, B, 2);
   const started = await A.student.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' });
   assert.equal(started.status, 200, JSON.stringify(started.json));
   assert.equal(started.json.session.title === theirs.title, false);
@@ -56,22 +54,23 @@ test("a child starts their own family's approved version, though another family 
   // And the other family's child gets theirs.
   const other = await B.student.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' });
   assert.equal(other.status, 200, JSON.stringify(other.json));
+  assert.equal(other.json.session.title, theirs.title);
   assert.deepEqual(rows(db, 'SELECT pack_version FROM learning_session WHERE family_id = ?', B.familyId), [{ pack_version: 2 }]);
 }));
 
-test("a lesson retired between looking and writing is not started, though another family's identical lesson is still approved", () => twoFamilies(async ({ db, A, B }) => {
+test("a lesson stopped between looking and writing is not started, though another family's identical lesson is still approved", () => twoFamilies(async ({ db, A, B }) => {
   // The start is paused at the moment it is about to create the session...
   const gate = gatedDatabase(db, (statements) => statements.some((s) => s.sql.includes('INSERT INTO learning_session')));
   const slow = new DirectBrowser(gate.db);
   slow.cookies = A.student.cookies; slow.as = A.student.as; slow.childId = A.student.childId;
   const pending = slow.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' });
   await waitForGate(gate);
-  // ...and in that gap the parent retires the lesson. Family B's copy (same id, version, and text) stays approved.
-  assert.equal((await A.parent.post(`/api/parent/packs/${P}/1/retire`)).status, 200);
+  // ...and in that gap the parent stops the lesson for that child. Family B's (same id, version, and text) stays approved.
+  assert.equal((await stopLesson(A.parent, A.children[0])).status, 200);
   gate.release();
   const res = await pending;
   assert.equal(res.status, 409, JSON.stringify(res.json));
-  assert.deepEqual(rows(db, 'SELECT id FROM learning_session WHERE family_id = ?', A.familyId), [], 'no session was created for the retired lesson');
+  assert.deepEqual(rows(db, 'SELECT id FROM learning_session WHERE family_id = ?', A.familyId), [], 'no session was created for the stopped lesson');
   assert.equal((await B.student.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' })).status, 200, "the other family's lesson is unaffected");
 }));
 

@@ -6,11 +6,10 @@
 //                  connection locally, the hosting platform when hosted). Never from a request header.
 //   now            optional () => milliseconds, defaults to Date.now
 //   log            optional (message) => void for unexpected errors
-//   packFiles      optional [{ name, text }]: local draft lesson files (local server only)
-//   packImportProblems  optional list of sentences about pack files that could not be imported
-//   localHome      optional: the first family created on this database becomes the one the local
-//                  draft files are imported for (local server only)
-//   seedPacks      optional: every new family gets the local draft files as drafts (tests only)
+//   packImportProblems  optional list of sentences about lesson files that could not be imported
+//                  into the library; shown to the operator (local server only)
+//   localHome      optional: the first family created on this database is recorded as this
+//                  computer's own family (local server only; no longer decides where lessons go)
 //
 // Access rule: every route declares who may call it. Anything not declared is not reachable.
 // Ownership rule: family-owned data is reached only through scope.js (see that file).
@@ -22,7 +21,8 @@ import {
   WebAuthnError, newChallenge, registrationOptions, loginOptions, verifyRegistration, verifyAssertion,
 } from './webauthn.js';
 import { PICTURES, PICTURE_IDS, PICTURE_COUNT } from './pictures.js';
-import { registerLearning, importPackDrafts } from './learning.js';
+import { registerLearning } from './learning.js';
+import { registerLibrary } from './library.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -353,8 +353,6 @@ route('POST', '/api/signup/finish', PUBLIC, async (c) => {
     const still = await shared(c.db).first("SELECT 1 AS x FROM challenge WHERE id = ? AND used_at IS NULL AND expires_at > ?", c.body.challengeId, c.now);
     throw still ? new HttpError(429, 'signup_limited') : new HttpError(400, 'challenge_invalid');
   }
-  const home = await setting(c, 'home_family');
-  if (c.env.packFiles && (c.env.seedPacks || home === familyId)) await importPackDrafts(c.db, familyId, c.env.packFiles, c.now);
   c.setCookies.push(session.setCookie);
   return { recoveryCode };
 });
@@ -836,7 +834,7 @@ route('POST', '/api/operator/passkeys/finish', OPERATOR_OR_RECOVERY, async (c) =
   }
 });
 
-// All the operator can see about families in F1 is how many there are.
+// All the operator can see about families is how many there are.
 route('GET', '/api/operator/overview', OPERATOR, async (c) => {
   const op = crossFamily(c.db, 'operator');
   return {
@@ -879,8 +877,9 @@ route('POST', '/api/operator/recovery-code/rotate', OPERATOR, async (c) => {
   return { recoveryCode };
 });
 
-// -- lesson packs and the lesson itself --
-registerLearning({ route, PARENT, STUDENT, auditStmt });
+// -- the library (operator), each family's lessons, and the lesson itself --
+registerLibrary({ route, OPERATOR });
+registerLearning({ route, PARENT, STUDENT });
 
 // ---- request handling ---------------------------------------------------------------------------
 const SAFE_METHODS = new Set(['GET', 'HEAD']);

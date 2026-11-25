@@ -111,9 +111,8 @@ test('X3, X4: one child reaching mastery and review changes nothing for a siblin
     // The first child's open practice is still theirs, where they left it.
     const mine = await lessonOf(A.student);
     assert.deepEqual([mine.open.stage, mine.open.answers, mine.open.sessionId], ['practice', 3, openPractice.json.session.id]);
-    // Retiring family B's copy of the lesson reports B's unfinished work only.
-    const packs = (await B.parent.get('/api/parent/packs')).json.packs;
-    const retired = await B.parent.post(`/api/parent/packs/${encodeURIComponent(PACK)}/${packs[0].version}/retire`, {});
-    assert.deepEqual([retired.status, retired.json.sessionsStillOpen], [200, 2], "family B's two unfinished steps, and not family A's one");
+    // Stopping the lesson for family B's child reports that child's unfinished work only.
+    const stopped = await B.parent.post(`/api/parent/children/${other}/lessons/${encodeURIComponent(PACK)}/1/stop`, {});
+    assert.deepEqual([stopped.status, stopped.json.sessionsStillOpen], [200, 2], "family B's child's two unfinished steps, and not family A's one");
   } finally { db.close(); }
 });

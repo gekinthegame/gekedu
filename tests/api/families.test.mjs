@@ -15,7 +15,7 @@ import { FAMILY_TABLES, LEARNING_TABLES } from '../../api/src/scope.js';
 import { runServer, sleep } from '../helpers/server.mjs';
 import { Browser, signUp, setupOperator, parentLogin, studentLogin, PICTURES, WRONG_PICTURES } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
-import { httpFamily, PACK, P, right } from '../helpers/lesson-family.mjs';
+import { httpFamily, approveLesson, stopLesson, PACK, P, right } from '../helpers/lesson-family.mjs';
 
 let server;
 let A;            // family A: children Adabelle and Benedikt
@@ -116,8 +116,12 @@ const WHO = {
   'POST /api/operator/passkeys/begin': ['operator', 'operator-recovery'], 'POST /api/operator/passkeys/finish': ['operator', 'operator-recovery'],
   'GET /api/operator/overview': ['operator'], 'PUT /api/operator/signup': ['operator'],
   'DELETE /api/operator/passkeys/:id': ['operator'], 'POST /api/operator/recovery-code/rotate': ['operator'],
+  'GET /api/operator/library': ['operator'], 'GET /api/operator/library/:pack/:version': ['operator'],
+  'POST /api/operator/library/:pack/:version/release': ['operator'], 'POST /api/operator/library/:pack/:version/withdraw': ['operator'],
   'GET /api/parent/packs': ['parent'], 'GET /api/parent/packs/:pack/:version': ['parent'],
-  'POST /api/parent/packs/:pack/:version/approve': ['parent'], 'POST /api/parent/packs/:pack/:version/retire': ['parent'],
+  'GET /api/parent/library': ['parent'], 'GET /api/parent/library/:pack/:version': ['parent'],
+  'POST /api/parent/lessons/approve': ['parent'],
+  'POST /api/parent/children/:id/lessons/:pack/:version/stop': ['parent'], 'POST /api/parent/children/:id/lessons/:pack/:version/bring-back': ['parent'],
   'GET /api/parent/learning': ['parent'], 'GET /api/parent/learning/sessions/:id': ['parent'],
   'GET /api/student/today': ['student'], 'POST /api/student/sessions': ['student'], 'GET /api/student/sessions/:id': ['student'],
   'POST /api/student/sessions/:id/attempts': ['student'], 'POST /api/student/sessions/:id/complete': ['student'],
@@ -428,30 +432,30 @@ test('X13: nothing about any family is in what a signed-out visitor is told, in 
 });
 
 // ---- X14 --------------------------------------------------------------------------------------------
-test("X14: lesson packs are a family's own; approving or retiring one cannot reach another family", async () => {
-  const stateOf = async (family) => (await family.parent.get('/api/parent/packs')).json.packs.map((p) => [p.packId, p.version, p.state]);
-  assert.deepEqual(await stateOf(A), [[PACK, 1, 'approved']]);
-  assert.deepEqual(await stateOf(B), [[PACK, 1, 'approved']]);
-  // Family B retires its copy. Family A's is untouched and A's children carry on.
-  const retired = await B.parent.post(`/api/parent/packs/${P}/1/retire`, {});
-  assert.equal(retired.status, 200);
-  assert.deepEqual(await stateOf(B), [[PACK, 1, 'retired']]);
-  assert.deepEqual(await stateOf(A), [[PACK, 1, 'approved']]);
+test("X14: a family's lessons are its own; stopping one for a child cannot reach another family", async () => {
+  const stateOf = async (family) => (await family.parent.get('/api/parent/packs')).json.packs.map((p) => [p.packId, p.version, p.state, p.children.map((k) => k.state).join()]);
+  assert.deepEqual(await stateOf(A), [[PACK, 1, 'approved', 'approved,approved']]);
+  assert.deepEqual(await stateOf(B), [[PACK, 1, 'approved', 'approved']]);
+  // Family B stops the lesson for its child. Family A's is untouched and A's children carry on.
+  const stopped = await stopLesson(B.parent, B.children[0]);
+  assert.equal(stopped.status, 200);
+  assert.deepEqual(await stateOf(B), [[PACK, 1, 'approved', 'stopped']]);
+  assert.deepEqual(await stateOf(A), [[PACK, 1, 'approved', 'approved,approved']]);
   // (Earlier tests signed other children in on these computers, which ended this sign-in.)
   B.student = await B.studentFor(B.children[0]);
   const cy = (await B.student.get('/api/student/today')).json.lessons.find((l) => l.packId === PACK);
-  assert.equal(cy.lesson.steps.find((s) => s.stage === 'guided').startable, false, 'family B can start nothing new on its retired lesson');
+  assert.equal(cy.lesson.steps.find((s) => s.stage === 'guided').startable, false, "family B's child can start nothing new on the stopped lesson");
   const practice = await ben.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'guided' });
   assert.equal(practice.status, 200, "family A's child still starts a step of family A's lesson");
   const { items } = practice.json;
   const detail = (await A.parent.get(`/api/parent/learning/sessions/${practice.json.session.id}?child=${ben.childId}`)).json;
   assert.equal(items.length, detail.items.length);
   assert.equal((await ben.post(`/api/student/sessions/${practice.json.session.id}/attempts`, { attemptId: randomUUID(), itemId: detail.items[0].itemId, answer: right(detail.items[0]) })).status, 200);
-  assert.equal(JSON.stringify((await B.parent.get('/api/parent/audit')).json).includes('pack_retired'), true);
-  assert.equal(JSON.stringify((await A.parent.get('/api/parent/audit')).json).includes('pack_retired'), false);
+  assert.equal(JSON.stringify((await B.parent.get('/api/parent/audit')).json).includes('lesson_stopped'), true);
+  assert.equal(JSON.stringify((await A.parent.get('/api/parent/audit')).json).includes('lesson_stopped'), false);
 });
 
-test('X14: on an installation of its own, the first family receives the local draft lessons and a later family has none', async () => {
+test('X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved', async () => {
   // Without the test-only seeding: this is what `npm start` does.
   const plain = await runServer({ env: { GEK_TEST_SEED_PACKS: '0' } });
   try {
@@ -462,16 +466,20 @@ test('X14: on an installation of its own, the first family receives the local dr
     await signUp(first, new SoftAuthenticator(), { children: ['One'] });
     const second = new Browser(plain);
     await signUp(second, new SoftAuthenticator(), { children: ['Two'] });
-    assert.deepEqual((await first.get('/api/parent/packs')).json.packs.map((p) => [p.packId, p.state]), [[PACK, 'draft']], 'drafts only: nothing is approved for anyone');
-    const none = (await second.get('/api/parent/packs')).json;
-    assert.deepEqual([none.packs, none.importProblems], [[], []], 'a later family has no lessons until there is a library');
-    assert.equal((await second.get(`/api/parent/packs/${P}/1`)).status, 404);
-    assert.equal((await second.post(`/api/parent/packs/${P}/1/approve`, { sha256: 'x' })).status, 404);
+    const drafts = (await desk.get('/api/operator/library')).json;
+    assert.deepEqual([drafts.packs.map((p) => [p.packId, p.state]), drafts.importProblems], [[[PACK, 'draft']], []], 'drafts only: nothing is released');
+    for (const family of [first, second]) {
+      assert.deepEqual((await family.get('/api/parent/packs')).json.packs, [], 'no family has taken anything');
+      assert.deepEqual((await family.get('/api/parent/library')).json.packs, [], 'a draft is not offered to any family');
+      assert.equal((await family.get(`/api/parent/library/${P}/1`)).status, 404);
+      const refused = await family.post('/api/parent/lessons/approve', { requestId: randomUUID(), items: [{ packId: PACK, version: 1, sha256: drafts.packs[0].sha256, childIds: [family.childId] }] });
+      assert.deepEqual([refused.status, refused.json.error], [409, 'not_available'], 'a draft cannot be approved by a family');
+    }
   } finally { await plain.stop(); }
 });
 
-test("X14: a lesson approved by one family is still a draft for another, whose child is offered nothing", async () => {
-  // Two more families. Each has its own draft copy of the lesson; only the first approves it.
+test("X14: a lesson approved by one family is not approved for another, whose child is offered nothing", async () => {
+  // Two more families. Each is offered the released lesson; only the first approves it.
   const make = async (name) => {
     const parent = new Browser(server);
     await signUp(parent, new SoftAuthenticator(), { children: [name] });
@@ -485,16 +493,16 @@ test("X14: a lesson approved by one family is still a draft for another, whose c
   const C = await make('Thirdfamily');
   const D = await make('Fourthfamily');
   const stateOf = async (family) => (await family.parent.get('/api/parent/packs')).json.packs.map((p) => [p.packId, p.version, p.state]);
-  assert.deepEqual([await stateOf(C), await stateOf(D)], [[[PACK, 1, 'draft']], [[PACK, 1, 'draft']]]);
-  // With nothing approved for them, neither child is offered a lesson, though two other families have it approved or retired.
+  const offered = async (family) => (await family.parent.get('/api/parent/library')).json.packs.map((p) => [p.packId, p.version]);
+  assert.deepEqual([await stateOf(C), await stateOf(D), await offered(C), await offered(D)], [[], [], [[PACK, 1]], [[PACK, 1]]]);
+  // With nothing approved for them, neither child is offered a lesson, though two other families have it approved or stopped.
   for (const family of [C, D]) {
     assert.deepEqual((await family.child.get('/api/student/today')).json.lessons, []);
     assert.deepEqual((await family.parent.get('/api/parent/learning')).json.lessons, []);
     assert.equal((await family.child.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' })).status, 409);
   }
-  const { pack } = (await C.parent.get(`/api/parent/packs/${P}/1`)).json;
-  assert.equal((await C.parent.post(`/api/parent/packs/${P}/1/approve`, { sha256: pack.sha256 })).status, 200);
-  assert.deepEqual([await stateOf(C), await stateOf(D)], [[[PACK, 1, 'approved']], [[PACK, 1, 'draft']]], "family C's approval is family C's only");
+  await approveLesson(C.parent);
+  assert.deepEqual([await stateOf(C), await stateOf(D), await offered(C), await offered(D)], [[[PACK, 1, 'approved']], [], [], [[PACK, 1]]], "family C's approval is family C's only");
   assert.equal((await C.child.get('/api/student/today')).json.lessons.length, 1);
   assert.deepEqual((await D.child.get('/api/student/today')).json.lessons, [], "family D's child is still offered nothing");
   const refused = await D.child.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' });

@@ -14,7 +14,8 @@ import { randomBytes, createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle } from '../api/src/app.js';
-import { importPackDrafts, backfillStartDays } from '../api/src/learning.js';
+import { backfillStartDays } from '../api/src/learning.js';
+import { importLibraryDrafts } from '../api/src/library.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
@@ -232,18 +233,22 @@ const serveSite = async (req, res) => {
   }
 };
 
-// ---- lesson pack drafts ---------------------------------------------------------------------------
-// Files in content/packs/ are brought in as drafts each time the server starts, for this computer's
-// own family (the one that was here before families existed, or the first one created here). Only
-// that family's signed-in parent can approve one, and an approved version is never replaced by a
-// changed file. Until the shared library exists (family slice F2), no other family receives them.
+// ---- lesson files ---------------------------------------------------------------------------------
+// Files in content/packs/ are brought into the LIBRARY as drafts each time the server starts. The
+// library belongs to no family. The operator previews a draft and releases that exact version;
+// each parent then approves it for their own children. A released version is never replaced by a
+// changed file (docs/FAMILY_TRACK_F2.md).
 const packDir = path.join(ROOT, 'content', 'packs');
 const packFiles = existsSync(packDir)
   ? readdirSync(packDir).filter((f) => f.endsWith('.json')).sort().map((name) => ({ name, text: readFileSync(path.join(packDir, name), 'utf8') }))
   : [];
-const homeFamily = db.sqlite.prepare("SELECT value FROM setting WHERE key = 'home_family'").get()?.value ?? null;
-const packImportProblems = homeFamily ? await importPackDrafts(db, homeFamily, packFiles, Date.now()) : [];
-for (const problem of packImportProblems) console.error(`Pack not imported: ${problem}`);
+const packImportProblems = await importLibraryDrafts(db, packFiles, Date.now());
+for (const problem of packImportProblems) console.error(`Lesson file not imported: ${problem}`);
+// Tests only (never `npm start`): the imported lessons are released at once, so a test that is not
+// about the library does not have to set up an operator first.
+if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_SEED_PACKS !== '0') {
+  db.sqlite.prepare("UPDATE library_pack SET state = 'released', released_at = ? WHERE state = 'draft'").run(Date.now());
+}
 
 // ---- test controls --------------------------------------------------------------------------------
 // Only when GEK_TEST_CONTROL names a file (the automated tests do; `npm start` never does). The file
@@ -285,7 +290,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, packFiles, localHome: true, seedPacks: Boolean(controlFile) && process.env.GEK_TEST_SEED_PACKS !== '0', log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -312,6 +317,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('\n  This installation now has a lesson library. Lessons each child already had are kept; new lesson files are\n  drafts for the operator to release (open the operator page), and each parent approves them child by child.');
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
 console.log('  Press Ctrl+C to stop.\n');
 

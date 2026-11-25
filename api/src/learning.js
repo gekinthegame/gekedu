@@ -1,14 +1,23 @@
-// Phase 2a: the parent's pack studio and the student's lesson. Registered into the router by app.js.
+// The parent's lessons and the student's lesson. Registered into the router by app.js.
+//
+// Since family slice F2 (docs/FAMILY_TRACK_F2.md) a lesson reaches a child only when that child's
+// parent approved that exact version for that child. A family's pack_version row is either an own
+// copy (the text) or a pointer to the library (no text); what each child may work on is in
+// child_lesson. THE THREE RULES for starting work, checked at the moment the start is written:
+//   1. the child has a child_lesson row for the version in state 'approved';
+//   2. the family's pack_version row is 'approved';
+//   3. no library version with the same pack, version and hash is withdrawn.
 //
 // The server is the authority throughout: it pins the pack version when a session starts, chooses
 // the questions, grades every answer against the approved text, and decides what counts.
 import { HttpError } from './http.js';
 import { randomToken, sha256Hex } from './util.js';
-import { scoped, shared, crossFamily } from './scope.js';
+import { scoped, crossFamily } from './scope.js';
 import {
-  STAGES, ASSESSMENT_STAGES, TEST_EXEMPTION, MAX_PACK_BYTES, validatePack, materializeStage, passPercentOf,
+  STAGES, ASSESSMENT_STAGES, TEST_EXEMPTION, materializeStage, passPercentOf,
   itemForStudent, normaliseAnswer, gradeAnswer,
 } from './packs.js';
+import { STAGE_LABEL, packOf, checkContent, previewOf } from './library.js';
 
 /** Days after mastery (then after each passed review) until the next review is due. */
 export const REVIEW_GAPS = [1, 3, 7, 14, 30];
@@ -18,7 +27,18 @@ export const CHECKS_PER_DAY = 2;
 const LESSON_STAGES = ['learn', 'guided', 'practice'];
 const TRIES_BEFORE_ANSWER_SHOWN = 3;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const STAGE_LABEL = { learn: 'Learn', guided: 'Guided practice', practice: 'Practice', mastery: 'Mastery check', review: 'Review' };
+const SHA256 = /^[0-9a-f]{64}$/;
+/** Child-and-lesson pairs one approval request may name. */
+export const MAX_APPROVAL_PAIRS = 50;
+
+// A family's version with its text. The text is the family's own copy or, for a pointer, the
+// library's; the library row with the same pack, version and hash (if there is one) also says
+// whether that exact lesson has been withdrawn.
+const PACK_SELECT = `SELECT p.family_id, p.pack_id, p.version, p.standard, p.title, p.state, p.sha256, p.library_sha256, p.imported_at, p.approved_at, p.retired_at,
+       COALESCE(p.content, l.content) AS content, l.state AS library_state, l.withdrawn_at, l.withdrawn_reason
+  FROM pack_version p LEFT JOIN library_pack l ON l.pack_id = p.pack_id AND l.version = p.version AND l.sha256 = p.sha256`;
+/** Rule 3, for the family version aliased p. */
+const NOT_WITHDRAWN = "NOT EXISTS (SELECT 1 FROM library_pack w WHERE w.pack_id = p.pack_id AND w.version = p.version AND w.sha256 = p.sha256 AND w.state = 'withdrawn')";
 
 /** A gap longer than this between two answers is a pause (stopped, page closed, away), not learning. */
 export const IDLE_LIMIT_MS = 5 * 60 * 1000;
@@ -60,44 +80,6 @@ export function addDays(day, n) {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
-// ---- importing draft files (called by the local server at start; never by a request) ------------
-/**
- * Bring pack files in as drafts. A file whose version is already approved or retired is refused if
- * its text differs: approved versions never change, so an edit needs a new version number.
- * @param {{name: string, text: string}[]} files
- * @returns {Promise<string[]>} problems, as sentences
- */
-export async function importPackDrafts(rawDb, familyId, files, now) {
-  // Until the library (F2) a pack belongs to the family it was imported for.
-  const db = scoped(rawDb, { familyId });
-  const problems = [];
-  for (const { name, text } of files) {
-    if (text.length > MAX_PACK_BYTES) { problems.push(`${name}: larger than ${MAX_PACK_BYTES} characters`); continue; }
-    let pack;
-    try { pack = JSON.parse(text); } catch { problems.push(`${name}: is not valid JSON`); continue; }
-    if (typeof pack?.packId !== 'string' || pack.packId.length > 80 || !Number.isInteger(pack?.version) || pack.version < 1) {
-      problems.push(`${name}: needs a packId and a whole-number version before it can be listed`);
-      continue;
-    }
-    const sha256 = await sha256Hex(text);
-    const title = typeof pack.title === 'string' && pack.title.trim() ? pack.title.trim().slice(0, 80) : '(untitled)';
-    const standard = typeof pack.standard === 'string' ? pack.standard.slice(0, 80) : pack.packId;
-    const existing = await db.first('SELECT state, sha256 FROM pack_version WHERE family_id = @family AND pack_id = ? AND version = ?', pack.packId, pack.version);
-    if (!existing) {
-      await db.run('INSERT INTO pack_version (family_id, pack_id, version, standard, title, state, content, sha256, imported_at) VALUES (@family, ?, ?, ?, ?, ?, ?, ?, ?)',
-        pack.packId, pack.version, standard, title, 'draft', text, sha256, now);
-    } else if (existing.sha256 === sha256) {
-      // unchanged
-    } else if (existing.state === 'draft') {
-      await db.run("UPDATE pack_version SET content = ?, sha256 = ?, title = ?, standard = ?, imported_at = ? WHERE family_id = @family AND pack_id = ? AND version = ? AND state = 'draft'",
-        text, sha256, title, standard, now, pack.packId, pack.version);
-    } else {
-      problems.push(`${name}: ${pack.packId} version ${pack.version} is already ${existing.state} and cannot change. Give the edited pack a new version number.`);
-    }
-  }
-  return problems;
-}
-
 /**
  * Fill in the start day of unfinished sessions created before migration 0003. Completed sessions
  * are final and are not touched; for those, the completion day stands in when tries are counted.
@@ -113,7 +95,7 @@ export async function backfillStartDays(rawDb, timeZone) {
   return rows.length;
 }
 
-export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt }) {
+export function registerLearning({ route: plainRoute, PARENT, STUDENT }) {
   // Every query below goes through the request's doorway (scope.js): c.q. For a student it is that
   // child of that family. For a parent it is their family, with the child they asked about.
   const first = (q, sql, ...args) => q.first(sql, ...args);
@@ -141,15 +123,15 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt
     return handler(c);
   });
 
-  const parsed = new Map(); // sha256 -> parsed pack; content for a given hash never changes
-  const packOf = (row) => {
-    if (!parsed.has(row.sha256)) {
-      if (parsed.size > 200) parsed.clear();
-      parsed.set(row.sha256, JSON.parse(row.content));
-    }
-    return parsed.get(row.sha256);
-  };
-  const packRow = (c, packId, version) => first(c.q, 'SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND version = ?', packId, version);
+  const packRow = (c, packId, version) => first(c.q, `${PACK_SELECT} WHERE p.family_id = @family AND p.pack_id = ? AND p.version = ?`, packId, version);
+  /** The newest version of a lesson this child may start work on now: the three rules. */
+  const currentFor = (c, packId) => first(c.q,
+    `${PACK_SELECT} JOIN child_lesson cl ON cl.family_id = p.family_id AND cl.pack_id = p.pack_id AND cl.version = p.version
+     WHERE p.family_id = @family AND cl.child_id = @child AND p.pack_id = ? AND cl.state = 'approved' AND p.state = 'approved' AND ${NOT_WITHDRAWN}
+     ORDER BY p.version DESC LIMIT 1`, packId);
+  /** Every lesson this child has been given, or has work on (so history and unfinished work stay reachable). */
+  const packIdsFor = async (c) => (await all(c.q,
+    'SELECT pack_id FROM child_lesson WHERE child_id = @child UNION SELECT pack_id FROM learning_session WHERE child_id = @child ORDER BY pack_id')).map((r) => r.pack_id);
   const today = (c) => schoolDay(c.config.schoolTz, c.now);
   const usable = (c, pack) => pack.themeExempt !== TEST_EXEMPTION || c.config.allowTestPacks;
 
@@ -174,9 +156,15 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt
       packId,
     );
     const open = unfinished.find((u) => u.set_aside === 0) ?? null;
-    const current = await first(c.q, "SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND state = 'approved' ORDER BY version DESC LIMIT 1", packId);
+    const current = await currentFor(c, packId);
+    // The title is the one of a version this child has: the open work's, the current one's, or the
+    // newest this child was given or worked on. Never another family's, and never a sibling's version.
     const titleRow = open ? await packRow(c, packId, open.pack_version) : current
-      ?? await first(c.q, "SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND state <> 'draft' ORDER BY version DESC LIMIT 1", packId);
+      ?? await first(c.q,
+        `${PACK_SELECT} WHERE p.family_id = @family AND p.pack_id = ?
+           AND (EXISTS (SELECT 1 FROM child_lesson x WHERE x.child_id = @child AND x.pack_id = p.pack_id AND x.version = p.version)
+             OR EXISTS (SELECT 1 FROM learning_session s WHERE s.child_id = @child AND s.pack_id = p.pack_id AND s.pack_version = p.version))
+         ORDER BY p.version DESC LIMIT 1`, packId);
     const usableNow = Boolean(current && usable(c, packOf(current)));
     const done = await all(c.q, "SELECT stage, passed, school_day FROM learning_session WHERE child_id = @child AND standard = ? AND status = 'completed' ORDER BY completed_at, rowid", standard);
     const unfinishedOf = (stage) => unfinished.find((u) => u.stage === stage) ?? null;
@@ -290,79 +278,262 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt
     };
   }
 
-  // ================================= parent: pack studio =========================================
-  const describePack = (c, row) => {
-    let problems;
-    let exempt = false;
-    try {
-      const pack = JSON.parse(row.content);
-      problems = validatePack(pack);
-      exempt = pack?.themeExempt === TEST_EXEMPTION;
-      if (pack && typeof pack === 'object' && (pack.packId !== row.pack_id || pack.version !== row.version)) problems.push('packId or version changed since import');
-    } catch { problems = ['is not valid JSON']; }
-    if (exempt && !c.config.allowTestPacks) problems.push('this is a test pack with no theme; this server does not allow test packs');
-    return {
-      packId: row.pack_id, version: row.version, title: row.title, standard: row.standard, state: row.state, sha256: row.sha256,
-      importedAt: row.imported_at, approvedAt: row.approved_at, retiredAt: row.retired_at, testPack: exempt, problems,
-    };
+  // ================================= parent: lessons ==============================================
+  const withdrawnOf = (row) => (row.library_state === 'withdrawn' ? { at: row.withdrawn_at, reason: row.withdrawn_reason } : null);
+  const describePack = (c, row) => ({
+    packId: row.pack_id, version: row.version, title: row.title, standard: row.standard, state: row.state, sha256: row.sha256,
+    importedAt: row.imported_at, approvedAt: row.approved_at, retiredAt: row.retired_at,
+    // Where the family got it: the library, or its own copy from before the library existed.
+    source: row.library_sha256 ? 'library' : 'own', withdrawn: withdrawnOf(row),
+    ...checkContent(c.config, row),
+  });
+  const packVersion = (c) => {
+    const n = Number(c.params.version);
+    if (!Number.isInteger(n) || n < 1) throw new HttpError(404, 'not_found');
+    return n;
   };
+  const familyChildren = (c) => all(c.q, 'SELECT id, display_name FROM child WHERE family_id = @family ORDER BY created_at, rowid');
 
-  route('GET', '/api/parent/packs', PARENT, async (c) => ({
-    packs: (await all(c.q, 'SELECT * FROM pack_version WHERE family_id = @family ORDER BY pack_id, version DESC')).map((row) => describePack(c, row)),
-    // Problems with this computer's own draft files are shown only to the family they are imported for.
-    importProblems: (await shared(c.db).first("SELECT value FROM setting WHERE key = 'home_family'"))?.value === c.session.familyId ? (c.env.packImportProblems ?? []) : [],
-  }));
+  // Every version this family has taken, and for each of its children whether that child has it.
+  route('GET', '/api/parent/packs', PARENT, async (c) => {
+    const children = await familyChildren(c);
+    const given = await all(c.q, 'SELECT child_id, pack_id, version, state FROM child_lesson WHERE family_id = @family');
+    const stateOfChild = new Map(given.map((g) => [`${g.child_id}|${g.pack_id}|${g.version}`, g.state]));
+    const rows = await all(c.q, `${PACK_SELECT} WHERE p.family_id = @family ORDER BY p.pack_id, p.version DESC`);
+    return {
+      children: children.map((k) => ({ id: k.id, displayName: k.display_name })),
+      packs: rows.map((row) => ({
+        ...describePack(c, row),
+        children: children.map((k) => ({ id: k.id, state: stateOfChild.get(`${k.id}|${row.pack_id}|${row.version}`) ?? 'none' })),
+      })),
+    };
+  });
 
   route('GET', '/api/parent/packs/:pack/:version', PARENT, async (c) => {
-    const row = await packRow(c, c.params.pack, Number(c.params.version));
+    const row = await packRow(c, c.params.pack, packVersion(c));
     if (!row) throw new HttpError(404, 'not_found');
-    const meta = describePack(c, row);
-    let preview = null;
-    if (meta.problems.filter((p) => !p.startsWith('this is a test pack')).length === 0) {
-      const pack = packOf(row);
-      // The parent's preview shows every screen with its answer. Generated questions are samples.
-      preview = Object.fromEntries(STAGES.map((stage) => [stage, {
-        label: STAGE_LABEL[stage], passPercent: passPercentOf(pack, stage),
-        items: materializeStage(pack, stage, 'preview').map(({ generator, ...item }) => ({ ...item, generated: Boolean(generator) })),
-      }]));
+    // The parent's preview shows every screen with its answer.
+    return { pack: describePack(c, row), preview: previewOf(c.config, row) };
+  });
+
+  // Released library versions this family has not taken. No lesson text is in the list.
+  route('GET', '/api/parent/library', PARENT, async (c) => ({
+    children: (await familyChildren(c)).map((k) => ({ id: k.id, displayName: k.display_name })),
+    packs: (await all(c.q,
+      `SELECT l.pack_id, l.version, l.title, l.standard, l.sha256, l.released_at,
+              EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = l.pack_id AND p.version = l.version) AS different
+       FROM library_pack l
+       WHERE l.state = 'released'
+         AND NOT EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = l.pack_id AND p.version = l.version AND p.sha256 = l.sha256)
+       ORDER BY l.standard, l.pack_id, l.version DESC`,
+    )).map((r) => ({
+      packId: r.pack_id, version: r.version, title: r.title, standard: r.standard, sha256: r.sha256, releasedAt: r.released_at,
+      // The family holds another lesson under this number from before the library: not approvable here.
+      differentInFamily: r.different === 1,
+    })),
+  }));
+
+  // A parent may read released library versions; nothing of any family is in a library row.
+  const releasedRow = (c, packId, version) => first(c.q,
+    "SELECT l.* FROM library_pack l WHERE l.pack_id = ? AND l.version = ? AND l.state = 'released'", packId, version);
+
+  route('GET', '/api/parent/library/:pack/:version', PARENT, async (c) => {
+    const row = await releasedRow(c, c.params.pack, packVersion(c));
+    if (!row) throw new HttpError(404, 'not_found');
+    return {
+      pack: { packId: row.pack_id, version: row.version, title: row.title, standard: row.standard, sha256: row.sha256, releasedAt: row.released_at, ...checkContent(c.config, row) },
+      preview: previewOf(c.config, row),
+    };
+  });
+
+  // An audit entry that is written only if THIS request made the change it describes: the change
+  // stamped the child's row with `changeId` in the same atomic write.
+  const auditIfChanged = (c, event, detail, childId, packId, version, changeId) => stmt(c.q,
+    `INSERT INTO audit_event (family_id, at, event, role, device_id, detail)
+     SELECT @family, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_lesson WHERE family_id = @family AND child_id = ? AND pack_id = ? AND version = ? AND change_id = ?)`,
+    c.now, event, c.session.role, c.device?.id ?? null, detail, childId, packId, version, changeId,
+  );
+
+  // Approve lessons for children. Body: { requestId, items: [{ packId, version, sha256, childIds: [...] }] }
+  //   requestId  chosen by the browser for one press of the button; sending the same request again
+  //              changes nothing, and the same id with different contents is refused
+  //   sha256     the exact bytes the parent previewed
+  //
+  // Two paths, decided per item by what the family already has:
+  //   the family HAS this pack and version (an own copy or a pointer): the hash must be the family
+  //     row's, the row approved, and rule 3 must hold; only child_lesson rows are written;
+  //   the family does NOT have it: the library row must be released with that hash; the family's
+  //     pointer row is inserted, then the child_lesson rows.
+  //
+  // Everything is one atomic write, and all of it or none of it happens. The write ends by
+  // recording the request with `applied` computed as "every pair named is now approved for that
+  // child on an approved family version with that hash that is not withdrawn"; the table accepts
+  // only 1, so if anything did not line up the whole write, audit entries included, is undone.
+  route('POST', '/api/parent/lessons/approve', PARENT, async (c) => {
+    const { requestId, items } = c.body;
+    if (typeof requestId !== 'string' || !UUID.test(requestId)) throw new HttpError(400, 'invalid_request', { field: 'requestId' });
+    if (!Array.isArray(items) || items.length < 1 || items.length > MAX_APPROVAL_PAIRS) throw new HttpError(400, 'invalid_request', { field: 'items' });
+    const pairs = [];
+    for (const item of items) {
+      if (!item || typeof item.packId !== 'string' || item.packId.length < 1 || item.packId.length > 80 || !Number.isInteger(item.version) || item.version < 1
+        || typeof item.sha256 !== 'string' || !SHA256.test(item.sha256) || !Array.isArray(item.childIds) || item.childIds.length < 1) {
+        throw new HttpError(400, 'invalid_request', { field: 'items' });
+      }
+      for (const childId of item.childIds) {
+        if (typeof childId !== 'string' || !CHILD_ID.test(childId)) throw new HttpError(400, 'invalid_request', { field: 'childIds' });
+        pairs.push({ childId, packId: item.packId, version: item.version, sha256: item.sha256 });
+      }
     }
-    return { pack: meta, preview };
+    if (pairs.length > MAX_APPROVAL_PAIRS) throw new HttpError(400, 'too_many_pairs', { max: MAX_APPROVAL_PAIRS });
+    const keyOf = (p) => `${p.childId}|${p.packId}|${p.version}`;
+    // The same child and lesson named twice, or one lesson named with two hashes, is a malformed request.
+    if (new Set(pairs.map(keyOf)).size !== pairs.length) throw new HttpError(400, 'invalid_request', { field: 'items', reason: 'duplicate' });
+    const versions = new Map();
+    for (const p of pairs) {
+      const key = `${p.packId}|${p.version}`;
+      if (versions.has(key) && versions.get(key).sha256 !== p.sha256) throw new HttpError(400, 'invalid_request', { field: 'items', reason: 'duplicate' });
+      versions.set(key, p);
+    }
+    const payload = await sha256Hex(pairs.map((p) => `${keyOf(p)}|${p.sha256}`).sort().join('\n'));
+
+    // This exact request was already applied. Describe that; never apply it again, so an old
+    // request cannot undo a Stop made after it.
+    const recorded = async () => {
+      const row = await first(c.q, 'SELECT payload_sha256, pairs FROM approval_request WHERE family_id = @family AND id = ?', requestId);
+      if (!row) return null;
+      if (row.payload_sha256 !== payload) throw new HttpError(409, 'request_id_conflict');
+      return { ok: true, approved: row.pairs, repeated: true };
+    };
+    const before = await recorded();
+    if (before) return before;
+
+    // Another family's child and a child that does not exist get the same reply.
+    for (const childId of new Set(pairs.map((p) => p.childId))) {
+      if (!(await first(c.q, 'SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new HttpError(404, 'not_found');
+    }
+    /** Why an item cannot be approved as things stand now, or null. */
+    const refusal = async () => {
+      for (const p of versions.values()) {
+        const item = { packId: p.packId, version: p.version };
+        const held = await packRow(c, p.packId, p.version);
+        const library = await first(c.q, 'SELECT l.state, l.sha256 FROM library_pack l WHERE l.pack_id = ? AND l.version = ?', p.packId, p.version);
+        if (held) {
+          if (held.state !== 'approved') return new HttpError(409, 'retired', { item });
+          if (held.sha256 !== p.sha256) return new HttpError(409, library?.sha256 === p.sha256 ? 'different_lesson_in_family' : 'changed_since_preview', { item });
+          if (held.library_state === 'withdrawn') return new HttpError(409, 'not_available', { item });
+        } else {
+          if (!library) return new HttpError(404, 'not_found', { item });
+          if (library.state !== 'released') return new HttpError(409, 'not_available', { item });
+          if (library.sha256 !== p.sha256) return new HttpError(409, 'changed_since_preview', { item });
+        }
+      }
+      return null;
+    };
+    const stopped = await refusal();
+    if (stopped) throw stopped;
+
+    const writes = [];
+    for (const p of pairs) {
+      // The pairs of this request, each for a child of this family only.
+      writes.push(stmt(c.q,
+        'INSERT INTO approval_request_pair (family_id, request_id, child_id, pack_id, version, sha256) SELECT @family, ?, k.id, ?, ?, ? FROM child k WHERE k.id = ? AND k.family_id = @family',
+        requestId, p.packId, p.version, p.sha256, p.childId));
+    }
+    for (const p of versions.values()) {
+      // The family takes a released library version it does not have yet, as a pointer.
+      writes.push(stmt(c.q,
+        `INSERT INTO pack_version (family_id, pack_id, version, standard, title, state, content, sha256, library_sha256, imported_at, approved_at)
+         SELECT @family, l.pack_id, l.version, l.standard, l.title, 'approved', NULL, l.sha256, l.sha256, ?, ?
+         FROM library_pack l
+         WHERE l.pack_id = ? AND l.version = ? AND l.sha256 = ? AND l.state = 'released'
+           AND NOT EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = l.pack_id AND p.version = l.version)`,
+        c.now, c.now, p.packId, p.version, p.sha256));
+    }
+    for (const p of pairs) {
+      const changeId = randomToken(12);
+      writes.push(
+        stmt(c.q,
+          `INSERT INTO child_lesson (family_id, child_id, pack_id, version, state, approved_at, changed_at, change_id)
+           SELECT @family, k.id, p.pack_id, p.version, 'approved', ?, ?, ?
+           FROM child k JOIN pack_version p ON p.family_id = k.family_id
+           WHERE k.id = ? AND k.family_id = @family AND p.pack_id = ? AND p.version = ? AND p.sha256 = ? AND p.state = 'approved' AND ${NOT_WITHDRAWN}
+           ON CONFLICT (child_id, pack_id, version) DO UPDATE SET state = 'approved', changed_at = excluded.changed_at, change_id = excluded.change_id
+             WHERE child_lesson.state = 'stopped' AND child_lesson.family_id = excluded.family_id`,
+          c.now, c.now, changeId, p.childId, p.packId, p.version, p.sha256),
+        auditIfChanged(c, 'lesson_approved', `${p.packId} v${p.version} ${p.sha256.slice(0, 12)} for ${p.childId}`, p.childId, p.packId, p.version, changeId),
+      );
+    }
+    // The guard. It always runs, and `applied` is always 0 or 1.
+    writes.push(stmt(c.q,
+      `INSERT INTO approval_request (family_id, id, created_at, pairs, payload_sha256, applied)
+       VALUES (@family, ?, ?, ?, ?, (
+         SELECT COUNT(*) FROM approval_request_pair rp
+           JOIN child_lesson cl ON cl.family_id = rp.family_id AND cl.child_id = rp.child_id AND cl.pack_id = rp.pack_id AND cl.version = rp.version
+           JOIN pack_version p ON p.family_id = rp.family_id AND p.pack_id = rp.pack_id AND p.version = rp.version
+         WHERE rp.family_id = @family AND rp.request_id = ? AND cl.state = 'approved' AND p.state = 'approved' AND p.sha256 = rp.sha256 AND ${NOT_WITHDRAWN}
+       ) = ?)`,
+      requestId, c.now, pairs.length, payload, requestId, pairs.length));
+    try {
+      await c.q.batch(writes);
+    } catch (err) {
+      if (!/constraint/i.test(String(err?.message))) throw err;      // a real failure, not a lost race
+      // Nothing was written. Either a copy of this request got there first, or something changed
+      // between the look and the write: say which.
+      const replay = await recorded();
+      if (replay) return replay;
+      throw (await refusal()) ?? new HttpError(409, 'not_available');
+    }
+    return { ok: true, approved: pairs.length, repeated: false };
   });
 
-  route('POST', '/api/parent/packs/:pack/:version/approve', PARENT, async (c) => {
-    const row = await packRow(c, c.params.pack, Number(c.params.version));
+  /** The child named in the path, if it is this family's; and their row for the version named. */
+  const childLesson = async (c) => {
+    const childId = c.params.id;
+    if (!CHILD_ID.test(childId) || !(await first(c.q, 'SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new HttpError(404, 'not_found');
+    const version = packVersion(c);
+    const read = () => first(c.q, 'SELECT state, change_id FROM child_lesson WHERE family_id = @family AND child_id = ? AND pack_id = ? AND version = ?', childId, c.params.pack, version);
+    const row = await read();
     if (!row) throw new HttpError(404, 'not_found');
-    if (row.state !== 'draft') throw new HttpError(409, 'not_a_draft', { state: row.state });
-    // Approval names the exact bytes the parent looked at. If the draft changed since, look again.
-    if (c.body.sha256 !== row.sha256) throw new HttpError(409, 'changed_since_preview');
-    const meta = describePack(c, row);
-    if (meta.problems.length) throw new HttpError(409, 'pack_invalid', { problems: meta.problems });
-    if (packOf(row).theme) throw new HttpError(409, 'themes_not_available');
-    const [updated] = await c.q.batch([
-      stmt(c.q, "UPDATE pack_version SET state = 'approved', approved_at = ? WHERE family_id = @family AND pack_id = ? AND version = ? AND state = 'draft' AND sha256 = ?", c.now, row.pack_id, row.version, row.sha256),
-      auditStmt(c, 'pack_approved', `${row.pack_id} v${row.version} ${row.sha256.slice(0, 12)}`),
-    ]);
-    if (updated.meta.changes !== 1) throw new HttpError(409, 'changed_since_preview');
-    return { ok: true, pack: describePack(c, await packRow(c, row.pack_id, row.version)) };
-  });
+    return { childId, packId: c.params.pack, version, read };
+  };
 
-  route('POST', '/api/parent/packs/:pack/:version/retire', PARENT, async (c) => {
-    const row = await packRow(c, c.params.pack, Number(c.params.version));
-    if (!row) throw new HttpError(404, 'not_found');
-    if (row.state !== 'approved') throw new HttpError(409, 'not_approved', { state: row.state });
+  // Stop a lesson for one child: no new work starts for that child; started work can be finished.
+  // Nothing of the child's earlier work, mastery or reviews changes. Stopping twice changes nothing.
+  route('POST', '/api/parent/children/:id/lessons/:pack/:version/stop', PARENT, async (c) => {
+    const { childId, packId, version, read } = await childLesson(c);
+    const changeId = randomToken(12);
     await c.q.batch([
-      stmt(c.q, "UPDATE pack_version SET state = 'retired', retired_at = ? WHERE family_id = @family AND pack_id = ? AND version = ? AND state = 'approved'", c.now, row.pack_id, row.version),
-      auditStmt(c, 'pack_retired', `${row.pack_id} v${row.version}`),
+      stmt(c.q, "UPDATE child_lesson SET state = 'stopped', changed_at = ?, change_id = ? WHERE family_id = @family AND child_id = ? AND pack_id = ? AND version = ? AND state = 'approved'",
+        c.now, changeId, childId, packId, version),
+      auditIfChanged(c, 'lesson_stopped', `${packId} v${version} for ${childId}`, childId, packId, version, changeId),
     ]);
-    const open = await first(c.q, "SELECT COUNT(*) AS n FROM learning_session WHERE family_id = @family AND pack_id = ? AND pack_version = ? AND status = 'in-progress'", row.pack_id, row.version);
-    return { ok: true, pack: describePack(c, await packRow(c, row.pack_id, row.version)), sessionsStillOpen: open.n };
+    const open = await first(c.q, "SELECT COUNT(*) AS n FROM learning_session WHERE family_id = @family AND child_id = ? AND pack_id = ? AND pack_version = ? AND status = 'in-progress'", childId, packId, version);
+    const now = await read();
+    return { ok: true, state: now.state, changed: now.change_id === changeId, sessionsStillOpen: open.n };
+  });
+
+  // Bring a stopped lesson back for one child. Refused when rules 2 and 3 no longer hold, at the
+  // moment of writing. Bringing back twice changes nothing.
+  route('POST', '/api/parent/children/:id/lessons/:pack/:version/bring-back', PARENT, async (c) => {
+    const { childId, packId, version, read } = await childLesson(c);
+    const changeId = randomToken(12);
+    await c.q.batch([
+      stmt(c.q,
+        `UPDATE child_lesson SET state = 'approved', changed_at = ?, change_id = ?
+         WHERE family_id = @family AND child_id = ? AND pack_id = ? AND version = ? AND state = 'stopped'
+           AND EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = child_lesson.pack_id AND p.version = child_lesson.version AND p.state = 'approved' AND ${NOT_WITHDRAWN})`,
+        c.now, changeId, childId, packId, version),
+      auditIfChanged(c, 'lesson_brought_back', `${packId} v${version} for ${childId}`, childId, packId, version, changeId),
+    ]);
+    const now = await read();
+    if (now.state !== 'approved') throw new HttpError(409, 'not_available');
+    return { ok: true, state: now.state, changed: now.change_id === changeId };
   });
 
   // ================================= parent: what happened =======================================
   route('GET', '/api/parent/learning', PARENT, async (c) => {
-    const packIds = (await all(c.q, "SELECT DISTINCT pack_id FROM pack_version WHERE family_id = @family AND state <> 'draft'")).map((r) => r.pack_id);
     const lessons = [];
-    for (const packId of packIds) {
+    for (const packId of await packIdsFor(c)) {
       lessons.push({
         ...(await lessonState(c, packId)),
         passDayList: (await all(c.q, 'SELECT school_day, percent FROM mastery_day WHERE child_id = @child AND standard = ? ORDER BY school_day', packId)).map((r) => ({ day: r.school_day, percent: r.percent })),
@@ -414,9 +585,8 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt
 
   // ================================= student: the lesson ==========================================
   route('GET', '/api/student/today', STUDENT, async (c) => {
-    const packIds = (await all(c.q, "SELECT DISTINCT pack_id FROM pack_version WHERE family_id = @family AND state <> 'draft' ORDER BY pack_id")).map((r) => r.pack_id);
     const lessons = [];
-    for (const packId of packIds) lessons.push(await lessonState(c, packId));
+    for (const packId of await packIdsFor(c)) lessons.push(await lessonState(c, packId));
     return { today: today(c), lessons };
   });
 
@@ -551,12 +721,14 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt
     if (!allowed) throw await notAvailable(state);
     if (open && open.id !== expectOpen) throw await changed();   // as above: an out-of-date screen sets nothing aside
 
-    const row = await first(c.q, "SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND state = 'approved' ORDER BY version DESC LIMIT 1", packId);
+    const row = await currentFor(c, packId);
     if (!row) throw await notAvailable(state);
     const pack = packOf(row);
     const seed = randomToken(9);
     const required = materializeStage(pack, stage, seed).length;
     const day = today(c);
+    // The three rules are part of the write that creates the session (see the top of this file), so
+    // a Stop, a retirement or a withdrawal that lands between the look and the write stops the start.
     // The limits on a new mastery check are part of the write that creates it, so they hold across
     // pack versions, across computers, and for requests that arrive together. A check that is not
     // created uses no try.
@@ -581,9 +753,10 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT, auditStmt
       // Created set aside when other work is open, so the "one open" rule is never broken mid-write.
       `INSERT INTO learning_session (family_id, child_id, id, pack_id, pack_version, pack_sha256, standard, stage, seed, required, device_id, status, started_at, started_day, set_aside)
        SELECT @family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'in-progress', ?, ?, ?
-       WHERE EXISTS (SELECT 1 FROM pack_version WHERE family_id = @family AND pack_id = ? AND version = ? AND state = 'approved' AND sha256 = ?)${checkRule.sql}`,
+       WHERE EXISTS (SELECT 1 FROM child_lesson WHERE child_id = @child AND pack_id = ? AND version = ? AND state = 'approved')
+         AND EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = ? AND p.version = ? AND p.state = 'approved' AND p.sha256 = ? AND ${NOT_WITHDRAWN})${checkRule.sql}`,
       sessionId, packId, row.version, row.sha256, row.standard, stage, seed, required, c.session.deviceId, c.now, day, open ? 1 : 0,
-      packId, row.version, row.sha256, ...checkRule.args,
+      packId, row.version, packId, row.version, row.sha256, ...checkRule.args,
     );
     const writes = open
       ? [create, setAsideOpen(sessionId), bringForward(sessionId), recordSwitch(open.id, sessionId)]
