@@ -38,11 +38,13 @@ try {
     await familySignsUp(page, server, STUDENT, PICTURES);
   });
 
-  await step('the parent reviews the draft lesson, sees every answer, and approves it', async () => {
-    await page.waitFor('#pack-list li[data-state="draft"]');
-    assert.match(await page.text('#pack-list li'), /Read and write numbers to 1,000 — math\/MA\.2\.NSO\.1\.1, version 1\. Draft \(the student cannot see it\)/);
-    await page.click('.pack-preview');
+  await step('the parent finds the released lesson in the library, sees every answer, and approves it for the child', async () => {
+    await page.waitFor('#library-list li');
+    assert.match(await page.text('#no-packs'), /No lessons yet/);
+    assert.match(await page.text('#library-list li'), /Read and write numbers to 1,000 — math\/MA\.2\.NSO\.1\.1, version 1/);
+    await page.click('.library-preview');
     await page.waitFor('#preview-title');
+    assert.match(await page.text('#preview-state'), /Released to the library\. Not approved for any of your children/);
     const text = await page.eval('document.body.innerText');
     for (const expected of ['Learn', 'Guided practice', 'Practice', 'Mastery check (pass mark 80% of first tries)', 'Review (pass mark 80% of first tries)', 'Answer: 234', 'Answer: 517', 'sample; the numbers change each time']) {
       assert.ok(text.includes(expected), `preview shows "${expected}"`);
@@ -62,7 +64,13 @@ try {
     }
     await page.shot('10-parent-preview');
     await page.click('#approve-pack');
+    // The last step lists the child, the lesson, its version and the start of its hash.
+    await page.waitFor('#approve-confirmed');
+    assert.match(await page.text('#approve-confirm li'), new RegExp(`${STUDENT}: Read and write numbers to 1,000 — math/MA\\.2\\.NSO\\.1\\.1, version 1, [0-9a-f]{12}$`));
+    await page.click('#approve-confirmed');
     await page.waitFor('#pack-list li[data-state="approved"]');
+    assert.match(await page.text('#pack-list .lesson-child'), new RegExp(`${STUDENT}: approved`));
+    assert.match(await page.text('#no-library'), /Nothing new in the library/);
   });
 
   await step('the student signs in and finds the lesson waiting at Learn', async () => {

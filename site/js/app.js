@@ -3,7 +3,7 @@
 import { api, ApiError, onForeignReply, isSuperseded } from './api.js';
 import { h, show, when, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
-import { lessonsCard, learningCard } from './studio.js';
+import { lessonsCard, learningCard, operatorLibraryCard } from './studio.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede } from './identity.js';
 
@@ -460,7 +460,7 @@ async function operatorView() {
     );
   }
 
-  const data = await api('GET', '/api/operator/overview');
+  const [data, library] = await Promise.all([api('GET', '/api/operator/overview'), operatorLibraryCard(render)]);
   const { signup } = data;
   const setSignup = (open) => (e) => act(e.currentTarget, error, async () => { await api('PUT', '/api/operator/signup', { open }); await render(); });
   return show(
@@ -472,6 +472,7 @@ async function operatorView() {
       h('h2', {}, 'Families'),
       h('p', {}, 'Families with an account: ', h('strong', { id: 'family-count' }, String(data.families))),
       h('p', { class: 'muted' }, 'The operator can see how many families there are, and nothing else about them: no names, children, lessons, answers, or records.')),
+    library,
     h('section', { class: 'card' },
       h('h2', {}, 'New family sign-up'),
       h('p', { id: 'signup-state', class: signup.open ? 'ok' : 'error' }, signup.open ? 'Sign-up is ON: anyone who can reach this site can create a family account.' : 'Sign-up is OFF: nobody can create a family account.'),

@@ -48,10 +48,16 @@ export const MESSAGES = {
   passkey_exists: 'That passkey is already registered.',
   stage_not_available: 'That part of the lesson is not ready yet.',
   content_unavailable: 'This lesson cannot be opened right now. Please tell your grown-up.',
-  changed_since_preview: 'The draft changed after you opened it. Look at it again before approving.',
-  pack_invalid: 'This draft has problems and cannot be approved.',
-  not_a_draft: 'Only a draft can be approved.',
-  not_approved: 'Only an approved lesson can be retired.',
+  changed_since_preview: 'This lesson changed after you opened it. Look at it again first.',
+  pack_invalid: 'This draft has problems and cannot be released.',
+  not_a_draft: 'Only a draft can be released.',
+  not_released: 'Only a released version can be withdrawn.',
+  themes_not_available: 'Lessons with a theme cannot be released yet.',
+  not_available: 'This lesson is not available: it has been withdrawn, or it is not released.',
+  different_lesson_in_family: 'Your family already has a different lesson under this number from before the library.',
+  retired: 'That version was retired before the library and cannot be approved again.',
+  request_id_conflict: 'That did not go through. Go back and try again.',
+  too_many_pairs: 'That is too many at once. Approve fewer lessons or children at a time.',
 };
 export function explain(err) {
   if (err instanceof ApiError) return MESSAGES[err.code] ?? 'Something went wrong. Please try again.';

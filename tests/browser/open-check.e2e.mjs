@@ -38,8 +38,12 @@ try {
     await operatorOpensSignup(await openPage('operator'), server);
     await page.send('Page.bringToFront');
     await familySignsUp(page, server, STUDENT, PICTURES);
-    await page.click('.pack-preview');
+    await page.waitFor('.library-preview');
+    await page.click('.library-preview');
+    await page.waitFor('#approve-pack');
     await page.click('#approve-pack');
+    await page.waitFor('#approve-confirmed');
+    await page.click('#approve-confirmed');
     await page.waitFor('#pack-list li[data-state="approved"]');
   });
 
