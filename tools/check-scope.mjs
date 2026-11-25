@@ -6,6 +6,9 @@
 //      or crossFamily(), each of which checks what the statement touches.
 //   2. crossFamily() may only be called with a reason from the fixed list, written as a plain
 //      string where it is called, so each use can be read and counted.
+//   3. Only library.js may write the lesson library (library_pack, library_event), and library.js
+//      registers operator routes only: no parent or student route can change what is released
+//      (docs/FAMILY_TRACK_F2.md, "Ownership rules", check L12).
 //
 // Run: node tools/check-scope.mjs [--root <project>]. Exit code 1 lists every problem.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -35,6 +38,20 @@ export function checkScope(root) {
         }
       }
     });
+  }
+  // Rule 3. Statements may span lines, so each file is read as a whole.
+  const LIBRARY_WRITE = /\b(INSERT\s+(?:OR\s+\w+\s+)?INTO|UPDATE|DELETE\s+FROM|REPLACE\s+INTO)\s+(library_pack|library_event)\b/gi;
+  for (const name of readdirSync(dir).filter((f) => f.endsWith('.js')).sort()) {
+    const text = readFileSync(path.join(dir, name), 'utf8');
+    const lineOf = (index) => text.slice(0, index).split('\n').length;
+    if (name !== 'library.js') {
+      for (const m of text.matchAll(LIBRARY_WRITE)) problems.push(`api/src/${name}:${lineOf(m.index)}: writes ${m[2]}; only library.js (the operator's library and the start-up import) may change the library`);
+    } else {
+      for (const m of text.matchAll(/\b(PARENT|STUDENT|PUBLIC|PARENT_OR_RECOVERY)\b/g)) problems.push(`api/src/${name}:${lineOf(m.index)}: library.js may register operator routes only, and names ${m[1]}`);
+      for (const m of text.matchAll(/\broute\(\s*'[A-Z]+'\s*,\s*'([^']+)'\s*,\s*(\w+)/g)) {
+        if (m[2] !== 'OPERATOR' || !m[1].startsWith('/api/operator/')) problems.push(`api/src/${name}:${lineOf(m.index)}: route ${m[1]} is not an operator route`);
+      }
+    }
   }
   return { problems, uses, reasons: [...reasons] };
 }

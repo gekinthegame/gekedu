@@ -238,7 +238,8 @@ const serveSite = async (req, res) => {
 // library belongs to no family. The operator previews a draft and releases that exact version;
 // each parent then approves it for their own children. A released version is never replaced by a
 // changed file (docs/FAMILY_TRACK_F2.md).
-const packDir = path.join(ROOT, 'content', 'packs');
+// (Tests only, never `npm start`: GEK_TEST_PACK_DIR names another folder of lesson files.)
+const packDir = (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_PACK_DIR) || path.join(ROOT, 'content', 'packs');
 const packFiles = existsSync(packDir)
   ? readdirSync(packDir).filter((f) => f.endsWith('.json')).sort().map((name) => ({ name, text: readFileSync(path.join(packDir, name), 'utf8') }))
   : [];

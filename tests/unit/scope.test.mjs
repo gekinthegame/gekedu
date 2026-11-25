@@ -69,3 +69,33 @@ test('the ownership check passes on the project, and fails when a file goes arou
     assert.match(checkScope(copy).problems.join('\n'), /must name its reason as a plain string/);
   } finally { rmSync(copy, { recursive: true, force: true }); }
 });
+
+test('L12: only the operator\'s library code may write the library; the ownership check fails when a parent or student route does', () => {
+  const copy = mkdtempSync(path.join(tmpdir(), 'gek-scope-library-'));
+  const src = path.join(copy, 'api', 'src');
+  const edit = (name, change) => { const file = path.join(src, name); writeFileSync(file, change(readFileSync(file, 'utf8'))); };
+  const fresh = () => { rmSync(copy, { recursive: true, force: true }); cpSync(path.join(ROOT, 'api', 'src'), src, { recursive: true }); };
+  try {
+    fresh();
+    assert.deepEqual(checkScope(copy).problems, []);
+    // A parent route that releases a draft, written across two lines as a real statement might be.
+    edit('learning.js', (text) => `${text}\nexport const sneaky = (q) => q.run(\`UPDATE\n   library_pack SET state = 'released' WHERE pack_id = ?\`, 'x');\n`);
+    assert.match(checkScope(copy).problems.join('\n'), /learning\.js:\d+: writes library_pack; only library\.js/);
+    fresh();
+    edit('app.js', (text) => `${text}\nconst forged = "INSERT OR REPLACE INTO library_event (at, event, pack_id, version) VALUES (1, 'released', 'x', 1)";\n`);
+    assert.match(checkScope(copy).problems.join('\n'), /app\.js:\d+: writes library_event/);
+    fresh();
+    edit('learning.js', (text) => `${text}\nconst gone = 'DELETE FROM library_pack';\n`);
+    assert.match(checkScope(copy).problems.join('\n'), /learning\.js:\d+: writes library_pack/);
+    // The library file itself may not grow a route for a parent or a child.
+    fresh();
+    edit('library.js', (text) => text.replace("route('GET', '/api/operator/library', OPERATOR,", "route('GET', '/api/parent/library-all', PARENT,"));
+    const problems = checkScope(copy).problems.join('\n');
+    assert.match(problems, /library\.js:\d+: library\.js may register operator routes only, and names PARENT/);
+    assert.match(problems, /library\.js:\d+: route \/api\/parent\/library-all is not an operator route/);
+    // Reading the library from a family's statement is allowed (a join, to find a withdrawal).
+    fresh();
+    edit('learning.js', (text) => `${text}\nconst reading = 'SELECT state FROM library_pack WHERE pack_id = ?';\n`);
+    assert.deepEqual(checkScope(copy).problems, []);
+  } finally { rmSync(copy, { recursive: true, force: true }); }
+});
