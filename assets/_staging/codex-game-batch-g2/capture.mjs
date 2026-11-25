@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+const [id,source]=process.argv.slice(2);
+const jobs=JSON.parse(readFileSync(path.join(dir,'prompts.json'),'utf8')).jobs;
+const job=jobs.find(j=>j.id===id);
+if(!job)throw Error('Unknown job '+id);
+const sha=b=>createHash('sha256').update(b).digest('hex');
+mkdirSync(path.join(dir,'native'),{recursive:true});
+const bytes=readFileSync(source), target='native/'+id+'.png';
+writeFileSync(path.join(dir,target),bytes,{flag:'wx'});
+const file=path.join(dir,'generations.json');
+const generations=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):[];
+generations.push({id,capturedAt:new Date().toISOString(),mode:'built-in image_gen',source,target,sha256:sha(bytes),prompt:job.prompt,transparentBackground:job.transparent,references:job.refs.map(ref=>({file:ref,sha256:sha(readFileSync(path.resolve(dir,'../../..',ref)))}))});
+writeFileSync(file,JSON.stringify(generations,null,2)+'\n');
+console.log(JSON.stringify({id,target,bytes:bytes.length,sha256:sha(bytes)}));

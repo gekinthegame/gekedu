@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GEK Education — Giggle Grove Bounce (Monsters) Complete Game Art Pack Preview</title>
+<style>
+  :root {
+    --theme-primary: #6D28D9;
+    --theme-secondary: #0F766E;
+    --theme-accent: #F59E0B;
+    --theme-surface: #FFFFFF;
+    --theme-surface-soft: #F5F3FF;
+    --theme-border: #DDD6FE;
+    --theme-text: #1E1B4B;
+    --theme-text-muted: #475569;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #F1F5F9; color: #1E1B4B; }
+  header { background: #1E1B4B; color: #F8FAFC; padding: 16px 24px; }
+  header h1 { margin: 0 0 4px; font-size: 1.2rem; }
+  header p { margin: 0; color: #DDD6FE; font-size: 0.9rem; }
+  main { max-width: 1200px; margin: 22px auto 60px; padding: 0 18px; display: grid; gap: 22px; }
+  section { background: #FFF; border: 1px solid #CBD5E1; border-radius: 16px; padding: 20px; }
+  h2 { margin: 0 0 14px; font-size: 1.1rem; }
+  .notice { background: #ECFDF5; border: 1px solid #10B981; color: #065F46; padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: #F5F3FF; border: 1px solid #DDD6FE; }
+  .toolbar button { font: inherit; font-weight: 600; font-size: 0.875rem; padding: 7px 14px; border-radius: 8px; border: 1px solid #6D28D9; background: #6D28D9; color: #FFF; cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: #1E1B4B; border-color: #1E1B4B; }
+  .anim-preview { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #CBD5E1; background-color: #E2E8F0; background-image: linear-gradient(45deg, #F8FAFC 25%, transparent 25%), linear-gradient(-45deg, #F8FAFC 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #F8FAFC 75%), linear-gradient(-45deg, transparent 75%, #F8FAFC 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+  .anim-preview img { width: 88px; height: 88px; object-fit: contain; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+  .card { border: 1px solid #CBD5E1; border-radius: 12px; overflow: hidden; background: #FFF; }
+  .card img.scene { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .dual { display: grid; grid-template-columns: 1fr 1fr; }
+  .box { height: 190px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .box.light {
+    background-color: #E2E8F0;
+    background-image: linear-gradient(45deg, #F8FAFC 25%, transparent 25%), linear-gradient(-45deg, #F8FAFC 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #F8FAFC 75%), linear-gradient(-45deg, transparent 75%, #F8FAFC 75%);
+    background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .box.dark { background: #1E1B4B; }
+  .box img { max-width: 100%; max-height: 170px; object-fit: contain; }
+  .cap { padding: 10px 12px; font-size: 0.85rem; border-top: 1px solid #E2E8F0; }
+  .cap strong { display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Giggle Grove Bounce — Monsters Game Art Pack (Draft v1 · All 12 Assets Complete)</h1>
+  <p>Dev-only local preview · Excluded from publishing · Draft ready for parent visual review (no runtime release implied)</p>
+</header>
+<main>
+  <div class="notice">
+    <strong>Complete (12 of 12 assets sealed in <code>monsters/v1/game.json</code>):</strong> All 3 Giggle Grove stage backdrops, all 3 Bramble action poses (empty hands), all 3 Giant Sneeze-Bubble Blob boss poses, and all 3 custom SVGs are QA-verified on light and dark surfaces.
+  </div>
+
+  <section>
+    <h2>1. Three-Stage Gameplay Backdrops (1600×900 WebP)</h2>
+    <div class="grid-3">
+      <div class="card"><img class="scene" src="monsters/v1/stage-1.webp" alt="Stage 1 Treehouse Meadow" /><div class="cap"><strong>Stage 1 — Sunlit Treehouse Meadow</strong><code>monsters/v1/stage-1.webp</code></div></div>
+      <div class="card"><img class="scene" src="monsters/v1/stage-2.webp" alt="Stage 2 Canopy Bridges" /><div class="cap"><strong>Stage 2 — Canopy Rope Bridges</strong><code>monsters/v1/stage-2.webp</code></div></div>
+      <div class="card"><img class="scene" src="monsters/v1/stage-3-boss.webp" alt="Stage 3 Lantern Clearing Boss Arena" /><div class="cap"><strong>Stage 3 — Twilight Lantern Clearing</strong><code>monsters/v1/stage-3-boss.webp</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Bramble Action Sprites (512×512 RGBA — Empty Hands, Light &amp; Dark Check)</h2>
+    <div class="toolbar">
+      <button id="toggle-run" type="button" aria-pressed="false">Play 2-frame bounce preview</button>
+      <div class="anim-preview"><img id="run-frame" src="monsters/v1/guide-move-1.png" alt="Bramble bounce cycle preview" /></div>
+      <span style="font-size:0.85rem;color:#475569;">96px game-scale stride/hop check · animation starts only when requested</span>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="dual"><div class="box light"><img src="monsters/v1/guide-move-1.png" alt="Bramble move 1" /></div><div class="box dark"><img src="monsters/v1/guide-move-1.png" alt="Bramble move 1 dark" /></div></div><div class="cap"><strong>Move Frame 1 (Stride)</strong><code>monsters/v1/guide-move-1.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="monsters/v1/guide-move-2.png" alt="Bramble move 2" /></div><div class="box dark"><img src="monsters/v1/guide-move-2.png" alt="Bramble move 2 dark" /></div></div><div class="cap"><strong>Move Frame 2 (Mid-Hop)</strong><code>monsters/v1/guide-move-2.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="monsters/v1/guide-dash.png" alt="Bramble dash" /></div><div class="box dark"><img src="monsters/v1/guide-dash.png" alt="Bramble dash dark" /></div></div><div class="cap"><strong>Spring-Hop Super-Bounce</strong><code>monsters/v1/guide-dash.png</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. The Giant Sneeze-Bubble Blob Boss (512×512 RGBA — Light &amp; Dark Check)</h2>
+    <div class="grid-3">
+      <div class="card"><div class="dual"><div class="box light"><img src="monsters/v1/boss-idle.png" alt="Boss idle" /></div><div class="box dark"><img src="monsters/v1/boss-idle.png" alt="Boss idle dark" /></div></div><div class="cap"><strong>Boss Idle (Puffed Giggle-Sneeze)</strong><code>monsters/v1/boss-idle.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="monsters/v1/boss-hit.png" alt="Boss hit" /></div><div class="box dark"><img src="monsters/v1/boss-hit.png" alt="Boss hit dark" /></div></div><div class="cap"><strong>Boss Hit (Tickled Giggle-Tears)</strong><code>monsters/v1/boss-hit.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="monsters/v1/boss-victory.png" alt="Boss victory" /></div><div class="box dark"><img src="monsters/v1/boss-victory.png" alt="Boss victory dark" /></div></div><div class="cap"><strong>Boss Victory (2-Arm Rainbow Sparkle Finale)</strong><code>monsters/v1/boss-victory.png</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Giggle Grove Props &amp; Shared Arcade HUD SVGs</h2>
+    <div class="grid-5">
+      <div class="card"><div class="box light"><img src="monsters/v1/carrier.svg" alt="Giggle Bubble Carrier" /></div><div class="cap"><strong>Giggle Bubble Carrier</strong><code>monsters/v1/carrier.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="monsters/v1/obstacle.svg" alt="Sneeze-Puff Obstacle" /></div><div class="cap"><strong>Sneeze-Puff Obstacle</strong><code>monsters/v1/obstacle.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="monsters/v1/trophy-badge.svg" alt="Lantern-Bubble Trophy" /></div><div class="cap"><strong>Stage 3 Trophy</strong><code>monsters/v1/trophy-badge.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/catcher-scoop.svg" alt="Catcher scoop" /></div><div class="cap"><strong>Shared Catcher Scoop</strong><code>shared/v1/catcher-scoop.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/peak-burst.svg" alt="Peak burst" /></div><div class="cap"><strong>Shared Peak Burst</strong><code>shared/v1/peak-burst.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/combo-badge.svg" alt="Combo badge" /></div><div class="cap"><strong>Shared Combo Badge</strong><code>shared/v1/combo-badge.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/boss-meter-frame.svg" alt="Boss meter" /></div><div class="cap"><strong>Shared 8-Segment Meter</strong><code>shared/v1/boss-meter-frame.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/wave-pace-bar.svg" alt="Wave pace bar" /></div><div class="cap"><strong>Shared Wave Pace Bar</strong><code>shared/v1/wave-pace-bar.svg</code></div></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const btn = document.getElementById('toggle-run');
+  const img = document.getElementById('run-frame');
+  const frames = ['monsters/v1/guide-move-1.png', 'monsters/v1/guide-move-2.png'];
+  let idx = 0, timer = null;
+  btn.addEventListener('click', () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = 'Play 2-frame bounce preview';
+      img.src = frames[0];
+    } else {
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = 'Stop 2-frame bounce preview';
+      timer = setInterval(() => {
+        idx = 1 - idx;
+        img.src = frames[idx];
+      }, 240);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+> gekeducation@0.1.0 test:browser
+> node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs
+
+Browser: Chrome/157.0.8103.79
+Site: http://localhost:50322  API: http://localhost:50323
+
+  ok   a new computer shows the student "not set up yet", not a sign-in
+  ok   setup refuses a wrong setup code
+  ok   setup with the code and a passkey shows a recovery code once
+  ok   the parent approves this computer and chooses the pictures
+  ok   sign-in cookies are HttpOnly and SameSite=Lax; the page stores nothing private
+  ok   handing the computer to the student ends the parent session (audit finding F1)
+  ok   the student signs in with pictures; wrong pictures are refused
+  ok   the signed-in student cannot read or change parent records from the page
+  ok   a different browser profile cannot sign the student in, even with the right pictures
+  ok   a page on another origin cannot use the API with the family cookies
+  ok   the student signs out and the parent signs in with the passkey
+  ok   recovery: with the passkey lost, the recovery code allows only creating a new passkey
+  ok   removing this computer blocks student sign-in from it
+  ok   no script errors or security-policy violations were reported by the browser
+
+Browser check passed: 14 steps in Chrome/157.0.8103.79.
+Browser: Chrome/157.0.8103.79
+Site: http://localhost:50397  API: http://localhost:50398
+
+  ok   the parent sets up, approves this computer, and chooses the pictures
+  ok   the parent reviews the draft lesson, sees every answer, and approves it
+  ok   the student signs in and finds the lesson waiting at Learn
+  ok   Learn: four screens, one idea each, with a replay button
+  ok   guided practice: a wrong answer shows the hint, the retry is right, and both are kept (C9)
+  ok   reload and "Stop for now" both come back to the same question with earlier work kept (C10)
+  ok   practice with the server unreachable: answers wait on this computer and the page says so (C11)
+  ok   storage failing while unreachable: a plain, actionable message, and no claim of saving (C12)
+  ok   the mastery check gives the same neutral words for right and wrong, and no hint
+  ok   the parent sees a dated activity log and every answer, including the retry (C1)
+  ok   no script errors or security-policy violations were reported by the browser
+
+Lesson browser check passed: 11 steps in Chrome/157.0.8103.79.
+Browser: Chrome/157.0.8103.79
+Site: http://localhost:50541  API: http://localhost:50542
+
+  ok   the parent sets up, approves this computer and the lesson
+  ok   before any lesson step, the check is on offer beside the lesson (O1)
+  ok   in the middle of Learn, the student starts the check; Learn is set aside, not lost (O1)
+  ok   after a reload, the unfinished check comes back with the same question, not a fresh one (O5)
+  ok   a second tab goes back to Learn; the first tab's next answer is saved and that tab stands down (O11)
+  ok   Learn is finished from where it was left; then the check is taken up again at question 4 and passed
+  ok   the parent sees what was really done: Learn done, the rest not done, and the check taken early (O14)
+  ok   no script errors or security-policy violations were reported in either tab
+
+Open-check browser check passed: 8 steps in Chrome/157.0.8103.79.
+Browser: Chrome/157.0.8103.79
+
+  ok   S0-F2: with optional Learn open after mastery, a due review is offered
+  ok   S0-F2: the review starts from there, Learn is set aside, and two answers are given
+  ok   S0-F2: back in Learn, the set-aside review is offered and resumes at the same question with its answers
+  ok   S0-F4: with an answer waiting that cannot be sent, the switch is refused and nothing changes
+  ok   S0-F4: when this computer cannot read its queue, the switch is refused with a plain message; the answer stays waiting
+  ok   S0-F4: a damaged queue is not treated as empty: the switch is refused and the stored queue is left as it was
+  ok   S0-F4: once the queue can be read again, the waiting answer is saved first and then the switch happens
+
+Open-check states browser check passed: 7 steps in Chrome/157.0.8103.79.

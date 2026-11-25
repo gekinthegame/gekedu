@@ -1,0 +1,53 @@
+{
+  "name": "api/src/app.js rule: a passkey must say whose it is",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "each family's security log holds its own events, no other family's, and no secrets"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zeTUVJ/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "user handle missing",
+      "stack": "AssertionError [ERR_ASSERTION]: user handle missing\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zeTUVJ/tests/api/auth.test.mjs:389:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zeTUVJ/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "user handle missing",
+      "stack": "AssertionError [ERR_ASSERTION]: user handle missing\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zeTUVJ/tests/api/auth.test.mjs:389:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 1,
+      "passed": 176,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"each family's security log holds its own events, no other family's, and no secrets\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zeTUVJ/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"user handle missing\",\"stack\":\"AssertionError [ERR_ASSERTION]: user handle missing\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zeTUVJ/tests/api/auth.test.mjs:389:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":1,\"passed\":176,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

@@ -1,0 +1,77 @@
+// Small shared helpers for every screen: building elements, showing a screen, and turning errors
+// into sentences. Text is always set as text, never as HTML.
+import { ApiError, isSuperseded } from './api.js';
+
+const app = document.getElementById('app');
+
+/** Build an element. Text is always set as text, never as HTML. */
+export function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) {
+    if (value === false || value === null || value === undefined) continue;
+    if (name === 'onclick') el.addEventListener('click', value);
+    else if (name === 'onsubmit') el.addEventListener('submit', value);
+    else if (name === 'onchange') el.addEventListener('change', value);
+    else if (value === true) el.setAttribute(name, '');
+    else el.setAttribute(name, value);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return el;
+}
+/** Replace the screen. Lists are flattened and empty entries skipped, as in h(). */
+export const show = (...nodes) => { app.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false)); };
+export const when = (ms) => new Date(ms).toLocaleString();
+
+export const MESSAGES = {
+  offline: 'Cannot reach the server. Check that it is running, then try again.',
+  setup_code_rejected: 'That setup code is not right, or it has run out. Check the code shown in the terminal; a new one is made each time the server starts.',
+  signup_closed: 'New family accounts cannot be created here right now.',
+  signup_limited: 'Too many new accounts have been started from here. Please try again later.',
+  signed_in: 'You are already signed in.',
+  no_legacy_passkey: 'This computer has no older passkey to use. Sign in with your passkey, or use your recovery code.',
+  device_of_another_family: 'This computer is already approved by another family. It can belong to one family only.',
+  too_many_children: 'No more children can be added to this family.',
+  wrong_child: 'Someone else is signed in on this computer now.',
+  child_required: 'Choose which child first.',
+  too_many_attempts: 'Too many tries. Please wait a while before trying again.',
+  passkey_rejected: 'That passkey was not accepted.',
+  challenge_invalid: 'That took too long. Please try again.',
+  recovery_rejected: 'That recovery code is not right.',
+  already_set_up: 'Setup has already been completed.',
+  last_passkey: 'You cannot remove your only passkey. Add another one first.',
+  not_signed_in: 'Please sign in again.',
+  forbidden: 'You are not allowed to do that.',
+  invalid_request: 'Please check what you entered.',
+  passkey_exists: 'That passkey is already registered.',
+  stage_not_available: 'That part of the lesson is not ready yet.',
+  content_unavailable: 'This lesson cannot be opened right now. Please tell your grown-up.',
+  changed_since_preview: 'The draft changed after you opened it. Look at it again before approving.',
+  pack_invalid: 'This draft has problems and cannot be approved.',
+  not_a_draft: 'Only a draft can be approved.',
+  not_approved: 'Only an approved lesson can be retired.',
+};
+export function explain(err) {
+  if (err instanceof ApiError) return MESSAGES[err.code] ?? 'Something went wrong. Please try again.';
+  if (err?.name === 'NotAllowedError') return 'The passkey request was cancelled or timed out.';
+  if (err?.name === 'InvalidStateError') return 'This passkey is already registered.';
+  return 'Something went wrong. Please try again.';
+}
+
+/** Run an action from a button: disable it while running and show any error in `errorEl`. */
+export async function act(button, errorEl, fn) {
+  if (errorEl) errorEl.textContent = '';
+  if (button) button.disabled = true;
+  try {
+    await fn();
+  } catch (err) {
+    // Work overtaken by a newer screen says nothing: the newer screen is already showing.
+    if (isSuperseded(err)) return;
+    if (errorEl) errorEl.textContent = explain(err);
+    else console.error(err);
+  } finally {
+    if (button && button.isConnected) button.disabled = false;
+  }
+}

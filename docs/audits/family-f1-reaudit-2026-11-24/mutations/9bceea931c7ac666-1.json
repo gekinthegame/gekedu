@@ -1,0 +1,892 @@
+{
+  "name": "api/src/learning.js:377 child condition #13: FROM learning_session s WHERE s.child_id = @child ORDER BY s.started_at DESC, s.rowid DESC LIMIT 200`,",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "the lesson's steps are taken in order; Learn completes and is logged with its date",
+    "completing twice, or many times at once, gives one result and one log entry (C7, A1)",
+    "a mastery check reveals nothing, and forged or malformed work cannot pass it",
+    "a short check, or one padded with repeats of the same question, cannot be completed",
+    "one passed check is not mastery, and a second check cannot be taken the same day",
+    "a second pass that lands on the same school day is kept but does not count (C8)",
+    "a forced failure at any point of completion saves nothing; the retry saves everything once",
+    "reviews come due on schedule; a pass widens the gap, a fail narrows it, mastery stays",
+    "retiring a pack blocks new sessions but lets started work finish; history stays",
+    "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+    "O4: two new checks a day, per standard, across computers, and for requests that arrive together",
+    "O4: many start requests at once create one check, and it uses one try",
+    "O4: the daily limit holds when checks are finished and restarted as fast as possible",
+    "O5: an unfinished check is resumed with the same questions, never replaced, and uses no try",
+    "O5: \"Try the check\" while an unfinished check is set aside returns to that check; it never makes a second one",
+    "O6: a check begun before midnight and finished after uses the first day's try and counts for the second day",
+    "O7: a later check that is not passed removes no pass day and keeps the lesson optional",
+    "O8: after mastery the lesson can still be done, and doing it changes neither mastery nor the review schedule",
+    "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+    "O9: a screen that does not know what is open cannot set it aside",
+    "O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done",
+    "O16: a check cannot be started on a version that is not approved",
+    "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+    "steady work is counted: four screens two minutes apart is 8 minutes",
+    "a three-hour pause before any answer is not counted (the audit reproduction)",
+    "\"Stop for now\" in the middle: the time away is left out, the work on both sides is kept",
+    "answers given while the server was unreachable arrive together but keep their own spacing",
+    "a reload (answers with no browser time, or a browser clock that runs backwards) falls back to server times",
+    "a browser cannot report more time than really passed on the server"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "the lesson's steps are taken in order; Learn completes and is logged with its date",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:172:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "completing twice, or many times at once, gives one result and one log entry (C7, A1)",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:239:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a mastery check reveals nothing, and forged or malformed work cannot pass it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:289:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a short check, or one padded with repeats of the same question, cannot be completed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:310:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "one passed check is not mastery, and a second check cannot be taken the same day",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:321:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a second pass that lands on the same school day is kept but does not count (C8)",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    true,\n+   true\n-   false\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    true,\n+   true\n-   false\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:335:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a forced failure at any point of completion saves nothing; the retry saves everything once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:346:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "reviews come due on schedule; a pass widens the gap, a fail narrows it, mastery stays",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:378:15)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "retiring a pack blocks new sessions but lets started work finish; history stays",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:407:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:54:18\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: two new checks a day, per standard, across computers, and for requests that arrive together",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:81:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: many start requests at once create one check, and it uses one try",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:92:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: the daily limit holds when checks are finished and restarted as fast as possible",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:100:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O5: an unfinished check is resumed with the same questions, never replaced, and uses no try",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:123:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O5: \"Try the check\" while an unfinished check is set aside returns to that check; it never makes a second one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:138:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O6: a check begun before midnight and finished after uses the first day's try and counts for the second day",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:152:20\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O7: a later check that is not passed removes no pass day and keeps the lesson optional",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:166:18\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O8: after mastery the lesson can still be done, and doing it changes neither mastery nor the review schedule",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:178:19\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:204:19\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a screen that does not know what is open cannot set it aside",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:255:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:296:14\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O16: a check cannot be started on a version that is not approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:346:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:362:18\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "steady work is counted: four screens two minutes apart is 8 minutes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:52:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a three-hour pause before any answer is not counted (the audit reproduction)",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:58:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "\"Stop for now\" in the middle: the time away is left out, the work on both sides is kept",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:66:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "answers given while the server was unreachable arrive together but keep their own spacing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:76:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a reload (answers with no browser time, or a browser clock that runs backwards) falls back to server times",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:83:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a browser cannot report more time than really passed on the server",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:92:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "X1: every route the server has is in the written list of who may call it, and the two agree",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route refuses every kind of caller it is not for, and nothing of family A changes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X5: a computer shows and admits only the children of the one family that approved it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X6: the operator can reach no family's data, and no family can reach the operator's side",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'map')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'map')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/upgrade.test.mjs:93:38)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'length')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'length')\n    at recordOf (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:27:33)\n    at async untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:55:24)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'length')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'length')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:60:28\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading '0')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:102:60\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X1: every route the server has is in the written list of who may call it, and the two agree",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route refuses every kind of caller it is not for, and nothing of family A changes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X5: a computer shows and admits only the children of the one family that approved it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X6: the operator can reach no family's data, and no family can reach the operator's side",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the lesson's steps are taken in order; Learn completes and is logged with its date",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:172:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "completing twice, or many times at once, gives one result and one log entry (C7, A1)",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:239:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a mastery check reveals nothing, and forged or malformed work cannot pass it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:289:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a short check, or one padded with repeats of the same question, cannot be completed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:310:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "one passed check is not mastery, and a second check cannot be taken the same day",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:321:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a second pass that lands on the same school day is kept but does not count (C8)",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    true,\n+   true\n-   false\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    true,\n+   true\n-   false\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:335:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a forced failure at any point of completion saves nothing; the retry saves everything once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:346:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "reviews come due on schedule; a pass widens the gap, a fail narrows it, mastery stays",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read their own learning record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read their own learning record\n\n500 !== 200\n\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:378:15)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "retiring a pack blocks new sessions but lets started work finish; history stays",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:407:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:54:18\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: two new checks a day, per standard, across computers, and for requests that arrive together",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:81:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: many start requests at once create one check, and it uses one try",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:92:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: the daily limit holds when checks are finished and restarted as fast as possible",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:100:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O5: an unfinished check is resumed with the same questions, never replaced, and uses no try",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:123:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O5: \"Try the check\" while an unfinished check is set aside returns to that check; it never makes a second one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:138:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O6: a check begun before midnight and finished after uses the first day's try and counts for the second day",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:152:20\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O7: a later check that is not passed removes no pass day and keeps the lesson optional",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:166:18\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O8: after mastery the lesson can still be done, and doing it changes neither mastery nor the review schedule",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:178:19\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:204:19\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a screen that does not know what is open cannot set it aside",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:255:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:296:14\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O16: a check cannot be started on a version that is not approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:346:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\"error\":\"server_error\"}\n\n500 !== 200\n\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:362:18\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'map')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'map')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/upgrade.test.mjs:93:38)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "steady work is counted: four screens two minutes apart is 8 minutes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:52:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a three-hour pause before any answer is not counted (the audit reproduction)",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:58:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "\"Stop for now\" in the middle: the time away is left out, the work on both sides is kept",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:66:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "answers given while the server was unreachable arrive together but keep their own spacing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:76:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a reload (answers with no browser time, or a browser clock that runs backwards) falls back to server times",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:83:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a browser cannot report more time than really passed on the server",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the parent can read the completed lesson record\n\n500 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\n\n500 !== 200\n\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:92:16)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'length')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'length')\n    at recordOf (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:27:33)\n    at async untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:55:24)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'length')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'length')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:60:28\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading '0')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:102:60\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 46,
+      "passed": 131,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X1: every route the server has is in the written list of who may call it, and the two agree\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1: every route refuses every kind of caller it is not for, and nothing of family A changes\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X4: a request that says it is for one child while another is signed in is refused before anything is written\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X5: a computer shows and admits only the children of the one family that approved it\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X6: the operator can reach no family's data, and no family can reach the operator's side\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: lesson packs are a family's own; approving or retiring one cannot reach another family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: on an installation of its own, the first family receives the local draft lessons and a later family has none\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: a lesson approved by one family is still a draft for another, whose child is offered nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/families.test.mjs:85:17)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the lesson's steps are taken in order; Learn completes and is logged with its date\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:172:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"completing twice, or many times at once, gives one result and one log entry (C7, A1)\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:239:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a mastery check reveals nothing, and forged or malformed work cannot pass it\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:289:17)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a short check, or one padded with repeats of the same question, cannot be completed\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:310:17)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"one passed check is not mastery, and a second check cannot be taken the same day\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:321:17)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a second pass that lands on the same school day is kept but does not count (C8)\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    true,\\n+   true\\n-   false\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    true,\\n+   true\\n-   false\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:335:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a forced failure at any point of completion saves nothing; the retry saves everything once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:346:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"reviews come due on schedule; a pass widens the gap, a fail narrows it, mastery stays\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read their own learning record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read their own learning record\\n\\n500 !== 200\\n\\n    at overview (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:58:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async firstLesson (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:62:18)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:378:15)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"retiring a pack blocks new sessions but lets started work finish; history stays\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/learning.test.mjs:407:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:54:18\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O4: two new checks a day, per standard, across computers, and for requests that arrive together\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:81:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O4: many start requests at once create one check, and it uses one try\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:92:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O4: the daily limit holds when checks are finished and restarted as fast as possible\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:100:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O5: an unfinished check is resumed with the same questions, never replaced, and uses no try\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:123:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O5: \\\"Try the check\\\" while an unfinished check is set aside returns to that check; it never makes a second one\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:138:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O6: a check begun before midnight and finished after uses the first day's try and counts for the second day\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:152:20\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O7: a later check that is not passed removes no pass day and keeps the lesson optional\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:166:18\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O8: after mastery the lesson can still be done, and doing it changes neither mastery nor the review schedule\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:178:19\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:204:19\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a screen that does not know what is open cannot set it aside\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:255:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:296:14\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O16: a check cannot be started on a version that is not approved\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:346:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the signed-in family can read its own work: {\\\"error\\\":\\\"server_error\\\"}\\n\\n500 !== 200\\n\\n    at ownData (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/helpers/lesson-family.mjs:21:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:362:18\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/upgrade.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'map')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'map')\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/api/upgrade.test.mjs:93:38)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"steady work is counted: four screens two minutes apart is 8 minutes\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read the completed lesson record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\\n\\n500 !== 200\\n\\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:52:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"a three-hour pause before any answer is not counted (the audit reproduction)\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read the completed lesson record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\\n\\n500 !== 200\\n\\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:58:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"\\\"Stop for now\\\" in the middle: the time away is left out, the work on both sides is kept\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read the completed lesson record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\\n\\n500 !== 200\\n\\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:66:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"answers given while the server was unreachable arrive together but keep their own spacing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read the completed lesson record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\\n\\n500 !== 200\\n\\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:76:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a reload (answers with no browser time, or a browser clock that runs backwards) falls back to server times\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read the completed lesson record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\\n\\n500 !== 200\\n\\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:83:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a browser cannot report more time than really passed on the server\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the parent can read the completed lesson record\\n\\n500 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the parent can read the completed lesson record\\n\\n500 !== 200\\n\\n    at learnMinutes (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:41:12)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/active-minutes.test.mjs:92:16)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'length')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'length')\\n    at recordOf (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:27:33)\\n    at async untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:55:24)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/children.test.mjs:62:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session id in two children: answers, completion, minutes, and the log stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'length')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'length')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:60:28\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading '0')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading '0')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:102:60\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-Y27BkY/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":46,\"passed\":131,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

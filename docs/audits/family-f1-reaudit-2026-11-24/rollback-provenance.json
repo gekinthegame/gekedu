@@ -1,0 +1,9 @@
+{
+  "recovered_files": 39,
+  "archive": "recovery/pre-f1/application.tar.gz",
+  "archive_sha256": "53224a18d5376779a5e76402d1bf99ac94d1d2b4d5e0dd7a24d5992cfc0cc08a",
+  "method": "Recovered recorded file text and string edits from local builder history; retained only bytes matching the accepted slice-0 audit hashes. Historical shell commands were not executed. Unchanged runtime files came from the current workspace.",
+  "source_audit": "docs/audits/phase2b-slice0-final-2026-11-23/input-hashes.json",
+  "private_data_included": false,
+  "checks": "tests/api/rollback.test.mjs verifies archive contents and restore/resume/re-upgrade on synthetic data."
+}

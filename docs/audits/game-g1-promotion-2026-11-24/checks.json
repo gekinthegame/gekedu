@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-11-25T02:33:03Z",
+  "agPost": "bafyreiheamoeit4vyugodgaydnyijd733uwwdy5npyiytc7a4wxukhggna",
+  "integrity": {
+    "promotedFiles": 11,
+    "archivedFiles": 11,
+    "archiveManifestHash": "753c1794f78964f6c609c3c3a0662077fbcb858a8f1f72457ce374c0e9589994",
+    "packs": [
+      {
+        "theme": "monsters",
+        "assets": 12,
+        "sha256": "5e3d5ebb174e323aa02a8eb0f78ecd608dda50e4c45a321c578a2e01fa79f91b",
+        "dependencyHashesMatch": true
+      },
+      {
+        "theme": "animals",
+        "assets": 12,
+        "sha256": "5511c52c11796833c5bdf74f8634ad08b36901087da5aafc690a585e2896ac66",
+        "dependencyHashesMatch": true
+      },
+      {
+        "theme": "superheroes",
+        "assets": 12,
+        "sha256": "65c4ebeb4fbf7501e1ecabfa3f71055597d32513a4298faae16eccbc17bce90f",
+        "dependencyHashesMatch": true
+      }
+    ],
+    "svgCount": 15,
+    "previews": [
+      {
+        "file": "assets/games/review-monsters-game.html",
+        "localReferences": 24
+      },
+      {
+        "file": "assets/games/review-animals-game.html",
+        "localReferences": 24
+      }
+    ]
+  },
+  "assetVerifier": {
+    "exit": 0,
+    "output": "Verifying GEK Education assets...\n  OK kit animals@v1 — 683.4 KB (7 visual assets)\n  OK kit colonial-times@v1 — 690.0 KB (7 visual assets)\n  OK kit culture-egypt@v1 — 687.9 KB (7 visual assets)\n  OK kit culture-haudenosaunee-ny@v1 — 697.3 KB (7 visual assets)\n  OK kit culture-italy@v1 — 710.4 KB (7 visual assets)\n  OK kit culture-japan@v1 — 708.5 KB (7 visual assets)\n  OK kit culture-mexico@v1 — 556.5 KB (7 visual assets)\n  OK kit culture-peru@v1 — 552.8 KB (7 visual assets)\n  OK kit culture-seminole-miccosukee@v1 — 668.1 KB (7 visual assets)\n  OK kit culture-spain@v1 — 608.0 KB (7 visual assets)\n  OK kit detectives@v1 — 621.7 KB (7 visual assets)\n  OK kit dinosaurs@v1 — 858.6 KB (7 visual assets)\n  OK kit medieval-times@v1 — 670.9 KB (7 visual assets)\n  OK kit monsters@v1 — 823.6 KB (7 visual assets)\n  OK kit ocean-explorers@v1 — 531.7 KB (7 visual assets)\n  OK kit robots-and-inventors@v1 — 722.5 KB (7 visual assets)\n  OK kit space-adventures@v1 — 588.4 KB (7 visual assets)\n  OK kit superheroes@v1 — 631.7 KB (7 visual assets)\n  OK kit superheroes@v2 — 621.3 KB (7 visual assets)\n  OK kit western-cowboys@v1 — 679.0 KB (7 visual assets)\n  OK shared@v1 — 32.2 KB (32 SVGs)\n  OK assets/catalogue.json\n\nAll asset verification checks PASSED.\n"
+  },
+  "publishVerifier": {
+    "exit": 0,
+    "output": "\n> gekeducation@0.1.0 check:publish\n> node tools/check-publishable.mjs\n\nEligible for publishing (11):\n  site/config.js\n  site/index.html\n  site/js/api.js\n  site/js/app.js\n  site/js/identity.js\n  site/js/lesson.js\n  site/js/outbox.js\n  site/js/passkey.js\n  site/js/studio.js\n  site/js/ui.js\n  site/style.css\n\nNothing outside site/ is ever eligible. Nothing was copied or published.\n"
+  }
+}

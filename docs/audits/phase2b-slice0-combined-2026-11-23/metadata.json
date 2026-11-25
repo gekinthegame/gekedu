@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-23",
+  "cwd": "/Users/quinonesfam/Desktop/gekeducation",
+  "scanner": "aislop",
+  "version": "0.16.1",
+  "entrypoint": "/Users/quinonesfam/.npm/_npx/74a4a2793e1dc310/node_modules/aislop/dist/cli.js",
+  "env": {
+    "AISLOP_NO_TELEMETRY": "1",
+    "AISLOP_NO_HISTORY": "1"
+  },
+  "argv": [
+    "scan",
+    ".",
+    "--json",
+    "--exclude",
+    ".archive/**,.local-data/**,.local-data-v2/**,docs/audits/**"
+  ],
+  "exit_code": 0,
+  "score": 70,
+  "warnings": 55,
+  "info": 1,
+  "errors": 0,
+  "reported_source_files": 39,
+  "changed_input_files": [],
+  "source_manifest": "input-hashes.json",
+  "scan_limit": "Dependency audit skipped: no lockfile",
+  "handoffs": [
+    "claude-builder-gek1-0022",
+    "claude-builder-gek1-0023"
+  ]
+}

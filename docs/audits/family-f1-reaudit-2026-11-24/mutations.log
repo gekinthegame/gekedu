@@ -1,0 +1,235 @@
+93 removals to try and 13 conditions claimed equivalent, 4 at a time, with three controls.
+
+caught  api/src/app.js:392 family condition #3: : await scoped(c.db, { familyId: passkey.family_id }).first('SELECT user_handle FROM parent WHERE family_id = 
+        by 36 tests: a parent session is not a student session | wrong or malformed pictures are refused | five wrong tries lock student sign-in on that device until the parent unlocks it
+caught  api/src/app.js:370 family condition #2: ? (await scoped(c.db, { familyId: c.device.familyId }).all('SELECT id FROM passkey WHERE family_id = @family A
+        by 1 test: X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work
+control ok  control 1: nothing removed
+caught  api/src/app.js:242 family condition #1: ? await scoped(c.db, { familyId: c.device.familyId }).first('SELECT COUNT(*) AS n FROM passkey WHERE family_id
+        by 1 test: X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work
+caught  api/src/app.js:432 family condition #4: db.stmt('UPDATE passkey SET sign_count = ?, last_used_at = ? WHERE id = ? AND family_id = @family', verified.s
+        by 1 test: a sign-in that finishes after its passkey was removed never touches a passkey another family now holds under that id
+caught  api/src/app.js:480 family condition #6: const ids = (await db.all('SELECT id FROM passkey WHERE family_id = @family')).map((r) => r.id);
+        by 3 tests: X7b: a challenge works only for the purpose and the account it was made for | a second passkey can be added and removed, but the last passkey cannot be removed | each family's security log holds its own events, no other family's, and no secrets
+caught  api/src/app.js:514 family condition #8: db.stmt(`UPDATE parent SET recovery_hash = ?, recovery_created_at = ? WHERE family_id = @family AND ${made}`,
+        by 3 tests: X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched | each family's security log holds its own events, no other family's, and no secrets | one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration
+caught  api/src/app.js:479 family condition #5: const parent = await db.first('SELECT user_handle FROM parent WHERE family_id = @family');
+        by 6 tests: X7b: passkey sign-in names no credentials, and each passkey opens only its own family | a second passkey can be added and removed, but the last passkey cannot be removed | X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched
+caught  api/src/app.js:539 family condition #11: const children = await db.all('SELECT id, display_name, pictures_set_at FROM child WHERE family_id = @family O
+        by 62 tests: signing up creates a family for its parent and returns a recovery code once | O1: the check can be started with nothing done, and partway through the lesson | O1: after only Learn, the check can be started and guided practice is still the next step
+caught  api/src/app.js:516 family condition #9: db.stmt(`DELETE FROM session WHERE family_id = @family AND role IN ('parent', 'parent-recovery') AND token_has
+        by 4 tests: X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched | replacing the recovery code ends a recovery that had already started with the old code | X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers
+caught  api/src/app.js:542 family condition #12: passkeys: await db.all('SELECT id, label, legacy, created_at AS createdAt, last_used_at AS lastUsedAt FROM pas
+        by 7 tests: a signed-in student cannot read parent records or perform parent operations | signing up creates a family for its parent and returns a recovery code once | a second passkey can be added and removed, but the last passkey cannot be removed
+caught  api/src/app.js:538 family condition #10: const parent = await db.first('SELECT recovery_created_at FROM parent WHERE family_id = @family');
+        by 1 test: X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/app.js:543 family condition #13: devices: (await db.all('SELECT id, label, approved_at AS approvedAt, revoked_at AS revokedAt, last_seen_at AS 
+        by 4 tests: a signed-in student cannot read parent records or perform parent operations | the parent sees devices and can approve a second one | revoking a device ends its student session and blocks sign-in from it
+caught  api/src/app.js:558 family condition #14: events: await familyOf(c).all('SELECT at, event, role, device_id AS deviceId, detail FROM audit_event WHERE fa
+        by 4 tests: X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers | each family's security log holds its own events, no other family's, and no secrets | X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist
+caught  api/src/app.js:564 family condition #16: const meta = await db.run('DELETE FROM passkey WHERE id = ? AND family_id = @family AND (SELECT COUNT(*) FROM 
+        by 6 tests: a second passkey can be added and removed, but the last passkey cannot be removed | X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched | replacing the recovery code ends a recovery that had already started with the old code
+caught  api/src/app.js:564 family condition #15: const meta = await db.run('DELETE FROM passkey WHERE id = ? AND family_id = @family AND (SELECT COUNT(*) FROM 
+        by 2 tests: a second passkey can be added and removed, but the last passkey cannot be removed | each family's security log holds its own events, no other family's, and no secrets
+caught  api/src/app.js:566 family condition #17: const exists = await db.first('SELECT 1 AS x FROM passkey WHERE id = ? AND family_id = @family', c.params.id);
+        by 3 tests: a second passkey can be added and removed, but the last passkey cannot be removed | each family's security log holds its own events, no other family's, and no secrets | X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist
+caught  api/src/app.js:577 family condition #18: db.stmt('UPDATE parent SET recovery_hash = ?, recovery_created_at = ? WHERE family_id = @family', await sha256
+        by 7 tests: the same sign-up finished twice makes one family; a signed-in parent cannot sign up again | X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched | replacing the recovery code ends a recovery that had already started with the old code
+caught  api/src/app.js:606 family condition #20: db.stmt('UPDATE device SET revoked_at = ? WHERE id = ? AND family_id = @family AND revoked_at IS NULL', c.now,
+        by 4 tests: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist | X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X5: a computer shows and admits only the children of the one family that approved it
+caught  api/src/app.js:580 family condition #19: db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'parent-recovery'"),
+        by 2 tests: replacing the recovery code ends a recovery that had already started with the old code | X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers
+caught  api/src/app.js:607 family condition #21: db.stmt('DELETE FROM session WHERE family_id = @family AND device_id = ?', c.params.id),
+        by 2 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X5: a computer shows and admits only the children of the one family that approved it
+caught  api/src/app.js:620 family condition #22: familyOf(c).stmt('INSERT INTO child (id, family_id, display_name, created_at) SELECT ?, @family, ?, ? WHERE (S
+        by 1 test: X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/app.js:631 family condition #23: if (!(await db.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new Htt
+        by 1 test: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist
+caught  api/src/app.js:655 family condition #27: if (!(await familyOf(c).first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', c.params.id))) 
+        by 2 tests: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist | X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected
+caught  api/src/app.js:666 family condition #28: const rows = await scoped(c.db, { familyId: c.device.familyId }).all('SELECT id, display_name, pictures_set_at
+        by 1 test: X5: a computer shows and admits only the children of the one family that approved it
+caught  api/src/learning.js:85 family condition #1: const existing = await db.first('SELECT state, sha256 FROM pack_version WHERE family_id = @family AND pack_id 
+        by 74 tests: only the signed-in parent can list, preview, approve, or retire packs | approval names the exact text the parent previewed, and happens once | the lesson's steps are taken in order; Learn completes and is logged with its date
+caught  api/src/app.js:683 family condition #29: const child = childId ? await db.first('SELECT id, picture_hash, picture_salt FROM child WHERE id = ? AND fami
+        by 1 test: X5: a computer shows and admits only the children of the one family that approved it
+caught  api/src/app.js:709 family condition #33: "SELECT origin, (SELECT id FROM child WHERE family_id = @family ORDER BY created_at, rowid LIMIT 1) AS first_c
+        by 1 test: work kept from before the upgrade goes to the upgraded family's own first child, though another family has an older child
+caught  api/src/learning.js:92 family condition #2: await db.run("UPDATE pack_version SET content = ?, sha256 = ?, title = ?, standard = ?, imported_at = ? WHERE 
+        by 1 test: importing for one family never touches another family's copy of the same lesson
+caught  api/src/learning.js:129 family condition #3: if (!CHILD_ID.test(wanted) || !(await family.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @fam
+        by 1 test: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist
+caught  api/src/learning.js:132 family condition #4: const children = await family.all('SELECT id FROM child WHERE family_id = @family ORDER BY created_at, rowid L
+        by 22 tests: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist | X14: a lesson approved by one family is still a draft for another, whose child is offered nothing | the lesson's steps are taken in order; Learn completes and is logged with its date
+caught  api/src/learning.js:152 family condition #5: const packRow = (c, packId, version) => first(c.q, 'SELECT * FROM pack_version WHERE family_id = @family AND p
+        by 43 tests: approval names the exact text the parent previewed, and happens once | retiring a pack blocks new sessions but lets started work finish; history stays | steady work is counted: four screens two minutes apart is 8 minutes
+caught  api/src/learning.js:177 family condition #6: const current = await first(c.q, "SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND sta
+        by 2 tests: X14: lesson packs are a family's own; approving or retiring one cannot reach another family | a retired lesson keeps its own family's title, though another family has a newer version with another title
+caught  api/src/learning.js:179 family condition #7: ?? await first(c.q, "SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND state <> 'draft'
+        by 1 test: a retired lesson keeps its own family's title, though another family has a newer version with another title
+caught  api/src/learning.js:342 family condition #9: stmt(c.q, "UPDATE pack_version SET state = 'approved', approved_at = ? WHERE family_id = @family AND pack_id =
+        by 21 tests: X14: a lesson approved by one family is still a draft for another, whose child is offered nothing | approval names the exact text the parent previewed, and happens once | O1: the check can be started with nothing done, and partway through the lesson
+caught  api/src/learning.js:311 family condition #8: packs: (await all(c.q, 'SELECT * FROM pack_version WHERE family_id = @family ORDER BY pack_id, version DESC'))
+        by 3 tests: X14: lesson packs are a family's own; approving or retiring one cannot reach another family | X14: on an installation of its own, the first family receives the local draft lessons and a later family has none | X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/learning.js:354 family condition #10: stmt(c.q, "UPDATE pack_version SET state = 'retired', retired_at = ? WHERE family_id = @family AND pack_id = ?
+        by 2 tests: X14: lesson packs are a family's own; approving or retiring one cannot reach another family | a lesson retired between looking and writing is not started, though another family's identical lesson is still approved
+caught  api/src/learning.js:357 family condition #11: const open = await first(c.q, "SELECT COUNT(*) AS n FROM learning_session WHERE family_id = @family AND pack_i
+        by 2 tests: O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired | X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse
+caught  api/src/learning.js:363 family condition #12: const packIds = (await all(c.q, "SELECT DISTINCT pack_id FROM pack_version WHERE family_id = @family AND state
+        by 1 test: X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/learning.js:417 family condition #13: const packIds = (await all(c.q, "SELECT DISTINCT pack_id FROM pack_version WHERE family_id = @family AND state
+        by 1 test: X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/learning.js:554 family condition #14: const row = await first(c.q, "SELECT * FROM pack_version WHERE family_id = @family AND pack_id = ? AND state =
+        by 1 test: a child starts their own family's approved version, though another family has approved a newer one
+caught  api/src/learning.js:110 child condition #1: "UPDATE learning_session SET started_day = ? WHERE child_id = @child AND id = ? AND started_day IS NULL AND st
+        by 1 test: the start-up job that fills in start days updates each child's own session, also when ids are shared
+caught  api/src/learning.js:584 family condition #15: WHERE EXISTS (SELECT 1 FROM pack_version WHERE family_id = @family AND pack_id = ? AND version = ? AND state =
+        by 1 test: a lesson retired between looking and writing is not started, though another family's identical lesson is still approved
+caught  api/src/learning.js:161 child condition #2: "SELECT COUNT(*) AS n FROM learning_session WHERE child_id = @child AND standard = ? AND stage = 'mastery' AND
+        by 4 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:173 child condition #5: FROM learning_session s WHERE s.child_id = @child AND s.pack_id = ? AND s.status = 'in-progress' ORDER BY s.st
+        by 68 tests: a draft is invisible to the student and cannot be started | approval names the exact text the parent previewed, and happens once | the lesson's steps are taken in order; Learn completes and is logged with its date
+caught  api/src/learning.js:168 child condition #3: const mastered = await first(c.q, 'SELECT mastered_day FROM mastery WHERE child_id = @child AND standard = ?',
+        by 3 tests: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/learning.js:169 child condition #4: const passDays = (await all(c.q, 'SELECT school_day FROM mastery_day WHERE child_id = @child AND standard = ? 
+        by 4 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days
+caught  api/src/learning.js:181 child condition #6: const done = await all(c.q, "SELECT stage, passed, school_day FROM learning_session WHERE child_id = @child AN
+        by 1 test: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse
+caught  api/src/learning.js:206 child condition #7: const schedule = await first(c.q, 'SELECT due_day FROM review_schedule WHERE child_id = @child AND standard = 
+        by 2 tests: passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+control ok  control 2: nothing removed
+caught  api/src/learning.js:267 child condition #8: const attempts = await all(c.q, 'SELECT id, item_id, try_number, answer, correct FROM attempt WHERE child_id =
+        by 1 test: the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:282 child condition #9: return first(c.q, 'SELECT * FROM learning_session WHERE child_id = @child AND id = ?', id);
+        by 7 tests: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist | X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work | X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared
+caught  api/src/learning.js:368 child condition #10: passDayList: (await all(c.q, 'SELECT school_day, percent FROM mastery_day WHERE child_id = @child AND standard
+        by 1 test: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse
+caught  api/src/learning.js:369 child condition #11: masteredDay: (await first(c.q, 'SELECT mastered_day FROM mastery WHERE child_id = @child AND standard = ?', pa
+        by 1 test: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse
+caught  api/src/learning.js:377 child condition #13: FROM learning_session s WHERE s.child_id = @child ORDER BY s.started_at DESC, s.rowid DESC LIMIT 200`,
+        by 29 tests: the lesson's steps are taken in order; Learn completes and is logged with its date | completing twice, or many times at once, gives one result and one log entry (C7, A1) | a mastery check reveals nothing, and forged or malformed work cannot pass it
+caught  api/src/learning.js:370 child condition #12: review: await first(c.q, 'SELECT due_day AS dueDay, step FROM review_schedule WHERE child_id = @child AND stan
+        by 2 tests: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days
+caught  api/src/learning.js:381 child condition #14: FROM activity_log WHERE child_id = @child ORDER BY id DESC LIMIT 300`,
+        by 5 tests: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist | X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse
+caught  api/src/learning.js:392 child condition #15: const attempts = await all(c.q, 'SELECT * FROM attempt WHERE child_id = @child AND session_id = ? ORDER BY rec
+        by 2 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:454 child condition #17: const refused = () => (switchId ? first(c.q, 'SELECT 1 AS refused FROM session_switch_refused WHERE child_id =
+        by 1 test: the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:453 child condition #16: const switched = () => (switchId ? first(c.q, 'SELECT to_session FROM session_switch WHERE child_id = @child A
+        by 3 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X14: lesson packs are a family's own; approving or retiring one cannot reach another family | the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:463 child condition #18: SELECT @family, @child, ?, ?, NULL, ?, ?, 1 WHERE NOT EXISTS (SELECT 1 FROM session_switch_refused WHERE child
+        by 1 test: the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:493 child condition #20: if (!dest) dest = await first(c.q, "SELECT * FROM learning_session WHERE child_id = @child AND pack_id = ? AND
+        by 31 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X14: lesson packs are a family's own; approving or retiring one cannot reach another family | X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/learning.js:498 child condition #21: VALUES (@family, @child, ?, ?, ?, ?, ?, (SELECT COUNT(*) FROM learning_session WHERE child_id = @child AND id 
+        by 5 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X14: lesson packs are a family's own; approving or retiring one cannot reach another family | the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:479 child condition #19: const openNow = () => first(c.q, "SELECT * FROM learning_session WHERE child_id = @child AND pack_id = ? AND s
+        by 36 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X14: lesson packs are a family's own; approving or retiring one cannot reach another family | X14: a lesson approved by one family is still a draft for another, whose child is offered nothing
+caught  api/src/learning.js:504 child condition #22: WHERE child_id = @child AND id = ? AND status = 'in-progress' AND set_aside = 0
+        by 1 test: the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:510 child condition #24: WHERE child_id = @child AND id = ? AND status = 'in-progress' AND set_aside = 1
+        by 1 test: the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child
+caught  api/src/learning.js:511 child condition #25: AND NOT EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND pack_id = ? AND status = 'in-progre
+        by 15 tests: O5: "Try the check" while an unfinished check is set aside returns to that check; it never makes a second one | O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once | O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired
+caught  api/src/learning.js:565 child condition #26: sql: ` AND (SELECT COUNT(*) FROM learning_session WHERE child_id = @child AND standard = ? AND stage = 'master
+        by 2 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse
+caught  api/src/learning.js:566 child condition #27: AND NOT EXISTS (SELECT 1 FROM mastery_day WHERE child_id = @child AND standard = ? AND school_day = ?)
+        by 2 tests: passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/learning.js:567 child condition #28: AND NOT EXISTS (SELECT 1 FROM mastery WHERE child_id = @child AND standard = ?)`,
+        by 3 tests: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/learning.js:576 child condition #30: AND EXISTS (SELECT 1 FROM review_schedule WHERE child_id = @child AND standard = ? AND due_day <= ?)`,
+        by 1 test: a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/learning.js:628 child condition #31: const stored = () => first(c.q, 'SELECT * FROM attempt WHERE child_id = @child AND id = ?', attemptId);
+        by 1 test: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared
+caught  api/src/learning.js:655 child condition #32: FROM (SELECT COALESCE(MAX(try_number), 0) + 1 AS next FROM attempt WHERE child_id = @child AND session_id = ? 
+        by 2 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:656 child condition #33: WHERE n.next <= ? AND EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND status = '
+        by 1 test: an answer that arrives while its step is being finished is refused, even though a sibling's step with the same id is still open
+caught  api/src/learning.js:684 child condition #34: const firstTries = await all(c.q, 'SELECT item_id, correct FROM attempt WHERE child_id = @child AND session_id
+        by 1 test: the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:696 child condition #35: const timing = await all(c.q, 'SELECT received_at, client_at FROM attempt WHERE child_id = @child AND session_
+        by 1 test: the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:700 child condition #36: ? (await all(c.q, "SELECT DISTINCT stage FROM learning_session WHERE child_id = @child AND standard = ? AND st
+        by 1 test: passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days
+caught  api/src/learning.js:717 child condition #38: counted = CASE WHEN ? = 1 AND NOT EXISTS (SELECT 1 FROM mastery_day WHERE child_id = @child AND standard = ? A
+        by 2 tests: passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/learning.js:718 child condition #39: WHERE child_id = @child AND id = ? AND status = 'in-progress'
+        by 2 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:719 child condition #40: AND (SELECT COUNT(*) FROM attempt WHERE child_id = @child AND session_id = ? AND try_number = 1) = required`,
+        by 2 tests: X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared | the same session id in two children: answers, completion, minutes, and the log stay with their own child
+caught  api/src/learning.js:730 child condition #41: WHERE ${mine} AND (SELECT COUNT(*) FROM mastery_day WHERE child_id = @child AND standard = ?) >= 2 ON CONFLICT
+        by 3 tests: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/learning.js:733 child condition #42: WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE child_id = @child AND standard = ?) ON CONFLICT (child_i
+        by 2 tests: X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse | U5: a review schedule exists only for a child who has that mastery, and mastery is never taken away
+caught  api/src/learning.js:738 child condition #43: const schedule = await first(c.q, 'SELECT step FROM review_schedule WHERE child_id = @child AND standard = ?',
+        by 1 test: passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days
+caught  api/src/learning.js:740 child condition #44: writes.push(stmt(c.q, `UPDATE review_schedule SET step = ?, due_day = ?, updated_at = ?, last_session_id = ? W
+        by 2 tests: passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days | a review start delayed past its own completion creates nothing, even while a sibling's review is due
+caught  api/src/app.js rule: an operator sign-in is read only from the operator's cookie
+        by 1 test: X6: the operator can reach no family's data, and no family can reach the operator's side
+caught  api/src/app.js rule: a child's sign-in works only on the computer it was made on
+        by 1 test: X5: a computer shows and admits only the children of the one family that approved it
+caught  api/src/app.js rule: a change says which child it is for
+        by 1 test: X4: a request that says it is for one child while another is signed in is refused before anything is written
+caught  api/src/app.js rule: a computer belongs to one family
+        by 1 test: X5: a computer shows and admits only the children of the one family that approved it
+caught  api/src/app.js rule: the older-passkey path accepts only the passkeys it named
+        by 1 test: X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work
+caught  api/src/app.js rule: a passkey must say whose it is
+        by 1 test: each family's security log holds its own events, no other family's, and no secrets
+caught  api/src/app.js rule: the user handle must be the account's
+        by 2 tests: X7b: passkey sign-in names no credentials, and each passkey opens only its own family | each family's security log holds its own events, no other family's, and no secrets
+caught  api/src/app.js rule: a named sign-out ends only the sign-in it names
+        by 1 test: logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names
+caught  api/src/app.js rule: finishing a recovery cancels only this family's unfinished passkey registrations
+        by 1 test: one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration
+caught  api/src/app.js rule: replacing a recovery code cancels only this family's unfinished passkey registrations
+        by 1 test: one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration
+caught  api/src/learning.js rule: a parent may only ask about their own child
+        by 1 test: X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist
+equivalent, as claimed  api/src/app.js:509 family condition #7: const made = 'EXISTS (SELECT 1 FROM session WHERE token_hash = ? AND family_id = @family)';
+equivalent, as claimed  api/src/app.js:634 family condition #24: statements.push(db.stmt('UPDATE child SET display_name = ? WHERE id = ? AND family_id = @family', text(c.body.
+equivalent, as claimed  api/src/app.js:642 family condition #25: db.stmt('UPDATE child SET picture_hash = ?, picture_salt = ?, pictures_set_at = ? WHERE id = ? AND family_id =
+equivalent, as claimed  api/src/app.js:643 family condition #26: db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND child_id = ?", childId),
+equivalent, as claimed  api/src/app.js:696 family condition #30: db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND device_id = ?", c.device.id),
+equivalent, as claimed  api/src/app.js:698 family condition #31: db.stmt('UPDATE device SET last_seen_at = ? WHERE id = ? AND family_id = @family', c.now, c.device.id),
+equivalent, as claimed  api/src/app.js:707 family condition #32: const child = await scoped(c.db, { familyId: c.session.familyId }).first('SELECT display_name, created_at FROM
+equivalent, as claimed  api/src/learning.js:505 child condition #23: AND EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND status = 'in-progress' AND s
+equivalent, as claimed  api/src/learning.js:575 child condition #29: sql: ` AND EXISTS (SELECT 1 FROM mastery WHERE child_id = @child AND standard = ?)
+equivalent, as claimed  api/src/learning.js:711 child condition #37: const mine = 'EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND completion_token =
+equivalent, as claimed  api/src/app.js rule: a registration challenge is for the family that began it
+equivalent, as claimed  api/src/app.js rule: a recovery sign-in is made only while the code still belongs to that family
+equivalent, as claimed  api/src/app.js rule: a recovery is finished only while this family's recovery sign-in still exists
+control ok  control 3: nothing removed
+
+93 of 93 removals were noticed by a test's own assertion. All three controls passed.
+
+13 further conditions are claimed equivalent. Each was removed and run as well; "equivalent, as claimed" above means no test changed.
+They are not counted as noticed. Each rests on a fact checked by tests/unit/ownership-invariants.test.mjs:
+  - api/src/app.js:509 family condition #7: const made = 'EXISTS (SELECT 1 FROM session WHERE token_hash = ? AND family_id = @family)';
+      U1: a sign-in is found by its token, which is unique across the service, and that row was written by this same request
+  - api/src/app.js:634 family condition #24: statements.push(db.stmt('UPDATE child SET display_name = ? WHERE id = ? AND family_id = @family', text(c.body.
+      U1+U3: the line before it has refused a child that is not this family's; a child's id is unique and a child never changes family or is deleted, so nothing can change in the gap
+  - api/src/app.js:642 family condition #25: db.stmt('UPDATE child SET picture_hash = ?, picture_salt = ?, pictures_set_at = ? WHERE id = ? AND family_id =
+      U1+U3: as above, the route has refused a child that is not this family's, and that cannot change in the gap
+  - api/src/app.js:643 family condition #26: db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND child_id = ?", childId),
+      U2+U3: the database lets a sign-in name only a child of its own family, and the route has refused a child that is not this family's
+  - api/src/app.js:696 family condition #30: db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND device_id = ?", c.device.id),
+      U2+U3: the database lets a sign-in name only a computer of its own family, and this computer was found to be this family's
+  - api/src/app.js:698 family condition #31: db.stmt('UPDATE device SET last_seen_at = ? WHERE id = ? AND family_id = @family', c.now, c.device.id),
+      U1+U3: a computer's id is unique and a computer never changes family (revoking keeps the row; approving again makes a new id)
+  - api/src/app.js:707 family condition #32: const child = await scoped(c.db, { familyId: c.session.familyId }).first('SELECT display_name, created_at FROM
+      U1+U2: the child id comes from the server's own sign-in record, which the database ties to this family
+  - api/src/learning.js:505 child condition #23: AND EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND status = 'in-progress' AND s
+      U4: every write containing this ends by recording the switch, which the database rejects (undoing the whole write) unless this child's own destination is open; it can only become open in that write if it was this child's own unfinished, set-aside work
+  - api/src/learning.js:575 child condition #29: sql: ` AND EXISTS (SELECT 1 FROM mastery WHERE child_id = @child AND standard = ?)
+      U5: the next line requires this child's own review to be due, and a review schedule exists only for a child who has that mastery
+  - api/src/learning.js:711 child condition #37: const mine = 'EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND completion_token =
+      U6: the token is random and made new by this request, so no other child's step can carry it
+  - api/src/app.js rule: a registration challenge is for the family that began it
+      U1+U3: the challenge was already matched to the one sign-in that began it, by that sign-in's unique token, and a sign-in never changes family
+  - api/src/app.js rule: a recovery sign-in is made only while the code still belongs to that family
+      U7: a recovery code belongs to one family only (the database refuses a second family with the same code), so the code alone decides the family
+  - api/src/app.js rule: a recovery is finished only while this family's recovery sign-in still exists
+      U1: the recovery sign-in is found by its token, which is unique across the service

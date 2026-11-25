@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Starhop Explorers ringed planet emblem badge">
+  <defs>
+    <linearGradient id="spc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="spc-pl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="54" fill="url(#spc-bg)" stroke="#1E1B4B" stroke-width="5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#A5B4FC" stroke-width="3" stroke-dasharray="5 5"/>
+  <!-- Twinkling stars -->
+  <circle cx="36" cy="36" r="3.5" fill="#FDE047"/>
+  <circle cx="92" cy="34" r="3" fill="#FDE047"/>
+  <circle cx="88" cy="92" r="3.5" fill="#FDE047"/>
+  <!-- Back ring arc -->
+  <ellipse cx="64" cy="65" rx="42" ry="13" transform="rotate(-18 64 65)" fill="none" stroke="#F59E0B" stroke-width="7"/>
+  <!-- Planet body -->
+  <circle cx="64" cy="64" r="24" fill="url(#spc-pl)" stroke="#1E1B4B" stroke-width="4"/>
+  <!-- Front ring arc -->
+  <path d="M24 78 C36 86 92 67 104 52" fill="none" stroke="#FDE047" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M24 78 C36 86 92 67 104 52" fill="none" stroke="#1E1B4B" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+</svg>

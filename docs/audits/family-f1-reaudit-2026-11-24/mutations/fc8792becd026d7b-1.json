@@ -1,0 +1,31 @@
+{
+  "name": "api/src/app.js:698 family condition #31: db.stmt('UPDATE device SET last_seen_at = ? WHERE id = ? AND family_id = @family', c.now, c.device.id),",
+  "equivalent": "U1+U3: a computer's id is unique and a computer never changes family (revoking keeps the row; approving again makes a new id)",
+  "control": false,
+  "attempt": 1,
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "passed",
+  "failed": [],
+  "why": "",
+  "assertions": [],
+  "otherFailures": [],
+  "failures": [],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 0,
+      "passed": 177,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": true
+  },
+  "report": "{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":0,\"passed\":177,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":true}\n",
+  "stderr": ""
+}

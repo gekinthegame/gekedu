@@ -1,0 +1,29 @@
+{"acknowledgedRefusal":409,"laterChosenSession":"3bdbdb4c-752a-4bdb-994d-3e66f8d339e8","delayedReply":200,"replayStatus":200,"openAfterDelayedCopy":{"sessionId":"d8daa095-942c-48ae-85f4-c70a7231e033","stage":"mastery","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":1,"acceptedRow":{"id":"64e1c28a-7e27-4b25-86b0-8e0c7cf46673","pack_id":"math/MA.2.NSO.1.1","from_session":"3bdbdb4c-752a-4bdb-994d-3e66f8d339e8","to_session":"d8daa095-942c-48ae-85f4-c70a7231e033","created_at":1795457123357,"applied":1},"refusedRow":{"id":"64e1c28a-7e27-4b25-86b0-8e0c7cf46673","pack_id":"math/MA.2.NSO.1.1","created_at":1795457123358}}
+✖ S0-F1 re-audit: an overlapping copy cannot apply a request after its refusal was acknowledged (53.328ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.476208
+
+✖ failing tests:
+
+test at ../../../../private/tmp/gekeducation-slice0-reaudit-DjjWIE/outcome-race.mjs:15:1
+✖ S0-F1 re-audit: an overlapping copy cannot apply a request after its refusal was acknowledged (53.328ms)
+  AssertionError [ERR_ASSERTION]: a recorded refusal must win over a still-in-flight duplicate
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///private/tmp/gekeducation-slice0-reaudit-DjjWIE/outcome-race.mjs:50:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

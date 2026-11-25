@@ -1,0 +1,53 @@
+{
+  "name": "api/src/learning.js:92 family condition #2: await db.run(\"UPDATE pack_version SET content = ?, sha256 = ?, title = ?, standard = ?, imported_at = ? WHERE ",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "importing for one family never touches another family's copy of the same lesson"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "importing for one family never touches another family's copy of the same lesson",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ajhZ3v/tests/unit/packs.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   imported_at: 2,\n+   sha256: 'b377b3483cd9bb832e2587fdcbdc62a31e34d2f97a749092db0c65f98502beea',\n-   imported_at: 1,\n-   sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n    state: 'draft',\n+   title: 'A changed title'\n-   title: 'Read and write numbers to 1,000'\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   imported_at: 2,\n+   sha256: 'b377b3483cd9bb832e2587fdcbdc62a31e34d2f97a749092db0c65f98502beea',\n-   imported_at: 1,\n-   sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n    state: 'draft',\n+   title: 'A changed title'\n-   title: 'Read and write numbers to 1,000'\n  }\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ajhZ3v/tests/unit/packs.test.mjs:251:10)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "importing for one family never touches another family's copy of the same lesson",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ajhZ3v/tests/unit/packs.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   imported_at: 2,\n+   sha256: 'b377b3483cd9bb832e2587fdcbdc62a31e34d2f97a749092db0c65f98502beea',\n-   imported_at: 1,\n-   sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n    state: 'draft',\n+   title: 'A changed title'\n-   title: 'Read and write numbers to 1,000'\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   imported_at: 2,\n+   sha256: 'b377b3483cd9bb832e2587fdcbdc62a31e34d2f97a749092db0c65f98502beea',\n-   imported_at: 1,\n-   sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n    state: 'draft',\n+   title: 'A changed title'\n-   title: 'Read and write numbers to 1,000'\n  }\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ajhZ3v/tests/unit/packs.test.mjs:251:10)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 1,
+      "passed": 176,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"importing for one family never touches another family's copy of the same lesson\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ajhZ3v/tests/unit/packs.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  {\\n+   imported_at: 2,\\n+   sha256: 'b377b3483cd9bb832e2587fdcbdc62a31e34d2f97a749092db0c65f98502beea',\\n-   imported_at: 1,\\n-   sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n    state: 'draft',\\n+   title: 'A changed title'\\n-   title: 'Read and write numbers to 1,000'\\n  }\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  {\\n+   imported_at: 2,\\n+   sha256: 'b377b3483cd9bb832e2587fdcbdc62a31e34d2f97a749092db0c65f98502beea',\\n-   imported_at: 1,\\n-   sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n    state: 'draft',\\n+   title: 'A changed title'\\n-   title: 'Read and write numbers to 1,000'\\n  }\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ajhZ3v/tests/unit/packs.test.mjs:251:10)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":1,\"passed\":176,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

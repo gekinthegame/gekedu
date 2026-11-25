@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Theme-styled cardinal compass rose showing North, East, South, and West">
+  <!-- Theme-aware compass rose for Grade 2 Geography -->
+  <circle cx="70" cy="70" r="62" fill="var(--theme-surface-soft, #F0F7FF)" stroke="var(--theme-primary, #1D4ED8)" stroke-width="4"/>
+  <circle cx="70" cy="70" r="46" fill="var(--theme-surface, #FFFFFF)" stroke="var(--theme-border, #BFDBFE)" stroke-width="2.5"/>
+  <!-- Ordinal pointers -->
+  <polygon points="70,70 48,48 56,70" fill="var(--theme-border, #BFDBFE)"/>
+  <polygon points="70,70 92,48 70,56" fill="var(--theme-border, #BFDBFE)"/>
+  <polygon points="70,70 92,92 84,70" fill="var(--theme-border, #BFDBFE)"/>
+  <polygon points="70,70 48,92 70,84" fill="var(--theme-border, #BFDBFE)"/>
+  <!-- Cardinal star points -->
+  <polygon points="70,26 78,62 70,70 62,62" fill="var(--theme-accent, #F59E0B)" stroke="var(--theme-text, #0F172A)" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="70,114 78,78 70,70 62,78" fill="var(--theme-secondary, #0E7490)" stroke="var(--theme-text, #0F172A)" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="114,70 78,78 70,70 78,62" fill="var(--theme-primary, #1D4ED8)" stroke="var(--theme-text, #0F172A)" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="26,70 62,78 70,70 62,62" fill="var(--theme-primary, #1D4ED8)" stroke="var(--theme-text, #0F172A)" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="70" cy="70" r="7" fill="var(--theme-surface, #FFFFFF)" stroke="var(--theme-text, #0F172A)" stroke-width="2.5"/>
+  <!-- Readable N E S W labels -->
+  <g fill="var(--theme-text, #0F172A)" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">
+    <text x="70" y="16">N</text>
+    <text x="125" y="70">E</text>
+    <text x="70" y="125">S</text>
+    <text x="15" y="70">W</text>
+  </g>
+</svg>

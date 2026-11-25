@@ -1,0 +1,16 @@
+loser-retry: {"losingRequestStatus":200,"losingRequestReturned":"767781d1-3dcf-4fb4-a0ca-9925fbab6c4f","laterChoice":"ab823944-bb38-4664-a28a-4e576a61256f","replayStatus":200,"replayState":"set-aside","openAfterReplay":{"sessionId":"ab823944-bb38-4664-a28a-4e576a61256f","stage":"learn","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":1}
+✔ audit: retrying an acknowledged losing switch must not undo a later choice (59.2535ms)
+review-race: {"responseStatus":409,"delayedSessionCreated":false,"scheduleBeforeExtra":{"standard":"math/MA.2.NSO.1.1","due_day":"2026-11-28","step":1,"updated_at":1795626000000,"last_session_id":"b8f48b5a-61e4-4c59-b7b0-b24c8249d23e"},"scheduleAfterExtra":{"standard":"math/MA.2.NSO.1.1","due_day":"2026-11-28","step":1,"updated_at":1795626000000,"last_session_id":"b8f48b5a-61e4-4c59-b7b0-b24c8249d23e"},"reviewCompletions":1}
+✔ audit: a delayed review start must not create another review after the due review is finished (55.576042ms)
+review-ui: {"dueCheck":{"kind":"review","action":"start"},"dueButtons":[{"text":"Keep going","stage":"learn"},{"text":"Do your review","stage":"review"},{"text":"Practice together","stage":"guided"},{"text":"Practice on your own","stage":"practice"}],"asideCheck":{"kind":"review","action":"resume","sessionId":"0db597ab-621f-4b5c-9732-d3c3e5f54b8d","setAside":true},"asideButtons":[{"text":"Keep going","stage":"learn"},{"text":"Go back to your review","stage":"review"},{"text":"Practice together","stage":"guided"},{"text":"Practice on your own","stage":"practice"}]}
+✔ audit: due and set-aside reviews stay reachable while optional lesson work is open (1749.483041ms)
+flush-storage: {"networkFailureBlockedSwitch":true,"afterStorageFailure":{"openStage":"learn","checkTriesToday":0,"setAside":[]},"queuedAnswers":1,"savedLearnAttempts":0}
+✔ audit: a failed queue flush must prevent switching, including storage-read failures (2414.741ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4366.83275

@@ -1,0 +1,19 @@
+[
+  {
+    "test": "excluded title predicate",
+    "normal": "Read and write numbers to 1,000",
+    "removed": "Family B private title"
+  },
+  {
+    "test": "excluded approval-insert predicate",
+    "variant": "control",
+    "status": 409,
+    "newSessionsForRetiredPack": 0
+  },
+  {
+    "test": "excluded approval-insert predicate",
+    "variant": "removed",
+    "status": 200,
+    "newSessionsForRetiredPack": 1
+  }
+]

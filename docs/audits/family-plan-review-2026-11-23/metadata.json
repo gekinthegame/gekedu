@@ -1,0 +1,14 @@
+{
+  "scope": "Documentation-only re-audit of Claude0029; synthetic backup-method experiment",
+  "date": "2026-11-23",
+  "family_plan_sha256": "635e6aa7b1f0c74efd8709d6ce2cd049b184aaaa64942ea43b5b8714d150b909",
+  "node": "v25.9.0",
+  "command": "GEK_AUDIT_OUTPUT=<new temporary directory> node docs/audits/family-plan-review-2026-11-23/wal-backup.mjs",
+  "cwd": "repository root",
+  "exit_code": 0,
+  "application_files_unchanged": 248,
+  "new_application_files": 0,
+  "aislop": "Not applicable: documentation-only review",
+  "real_family_data_accessed": false,
+  "notes": "Only the code/log/results are retained here. Synthetic database files remain in the temporary directory. Rerun with a new writable output directory; the script refuses an existing synthetic-db directory."
+}

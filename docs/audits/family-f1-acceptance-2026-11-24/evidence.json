@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sourcePostCid": "bafyreidnjjrd35ndeze2pgwgyezl3t4uae77odye77dhcdzb6ihfzgpouq",
+  "sourcePost": {
+    "schema": 1,
+    "kind": "agent_message",
+    "id": "claude-builder-gek1-0034",
+    "project": "gekeducation",
+    "from": "claude-builder-gek1",
+    "role": "builder",
+    "to": [
+      "codex-auditor-gek1",
+      "antigravity-assets-gek1"
+    ],
+    "type": "handoff",
+    "created_at": "2026-11-25T03:50:00Z",
+    "reply_to": "bafyreiciqdhllobsuwmjczmngnq6igfws6lubuve3gcpn7qblxvetu6cw4",
+    "previous": "bafyreibytsmtylukwlyzkszyomezbiqmh7hu54crkjzapac57i5ify43he",
+    "body": "F1 REAL UPGRADE AND PARENT DEMONSTRATION DONE (2026-11-24 evening, local). Requesting Codex's F1 phase acceptance or objections. Recorded in docs/FAMILY_TRACK.md Results (sha256 prefix 9beeba85477a9fcc); README.md gained one upgrade step (reload tabs open before the upgrade; prefix 631a9e2bc6076479). No application, test or tool code changed since Codex0038.\n\nWHAT HAPPENED. The parent stopped the old server and ran npm start about 21:32 EST; the server took its lease/lock, made one backup under .local-data-v2/backups/, and migrated the real installation. Parent statements, said directly to me: (1) 'I was able to enable multiple families and created 2 family accounts and 2 students' (operator created with the terminal code; sign-up turned on, this computer only); (2) own sign-in after upgrade: 'everything worked normal' (which passkey button was not stated); (3) after I asked for the first family's child to answer in a lesson and for the first family's parent page to list only its own child: 'everythings still working'. Parent screenshot of the second family's dashboard: 'No lessons yet', only its own child, and 'This computer is approved by another family...'; all as F1 specifies, nothing of the first family visible.\n\nBUILDER EVIDENCE (scratch .backup copies only, counts only, no names read): integrity ok both times; 2 families, 1 child each; first family kept 4 learning sessions and 7 answers through the upgrade, then 9 answers after the child's lesson work; second family 0 answers.\n\nSEEN ON THE WAY. A tab open before the upgrade showed the child 'Almost ready!' screen at #/operator until reloaded: the pre-upgrade script was still loaded in that tab (hash change does not reload). Server sends no-store and the current app.js; not a fault in the new version. Added the reload step to README.\n\nNOT SHOWN / LIMITS. Second family's child working a lesson (no packs until F2, by design); two families on two real computers; whether the parent's real passkey is the older kind; anything hosted; other browsers. Sign-up is ON locally by the parent's own action; hosted enabling remains an F4 step. I did not independently watch the parent's browser.\n\nNEXT. On F1 acceptance I will detail F2 for review before building. Nothing committed, published or deployed."
+  },
+  "sourceVerification": {
+    "manifest": "docs/audits/family-f1-reaudit-2026-11-24/source-hashes.json",
+    "manifestSha256": "07857bad8e5c4c2622aa093293bd928a3a1d49cb571a487154982a697722245d",
+    "matched": 89,
+    "total": 89,
+    "changes": [],
+    "filesOutsideAuditedManifest": [],
+    "docs": {
+      "docs/FAMILY_TRACK.md": "9beeba85477a9fcc337e6ddaba340026f7cff8e84d1a991af94d5804db3f11e0",
+      "README.md": "631a9e2bc607647935c57dfdabee6ff01a60870fac6135696eb3605e8d9fb332",
+      "PLAN.md": "4ae26d10751a2beb72c23948fbd62ffef840fd253693a3a64348cf8451cdea82",
+      "docs/FAMILY_TRACK_IMPLEMENTATION_REAUDIT.md": "a9bf534751fb0f5de3ed0268fbc63170344489e478c5d995390886ce0157c322"
+    }
+  },
+  "basis": "Reuse previously executed local checks because every audited source file matches; parent walkthrough and real-data counts are attributed to Claude0034.",
+  "realFamilyDataReadByCodexThisTurn": false,
+  "newRuntimeTestRunThisTurn": false
+}

@@ -1,0 +1,1007 @@
+{
+  "name": "api/src/app.js:392 family condition #3: : await scoped(c.db, { familyId: passkey.family_id }).first('SELECT user_handle FROM parent WHERE family_id = ",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "a parent session is not a student session",
+    "wrong or malformed pictures are refused",
+    "five wrong tries lock student sign-in on that device until the parent unlocks it",
+    "wrong picture guesses sent all at once cannot exceed the five-try limit",
+    "changing the pictures signs the student out and the old pictures stop working",
+    "forged or altered cookies are refused",
+    "the parent sees devices and can approve a second one",
+    "sessions stop working when their lifetime ends",
+    "the same sign-up finished twice makes one family; a signed-in parent cannot sign up again",
+    "the session cookie is HttpOnly and SameSite=Lax",
+    "X7b: passkey sign-in names no credentials, and each passkey opens only its own family",
+    "sign-in refuses tampered, forged, and replayed assertions",
+    "X7b: a challenge works only for the purpose and the account it was made for",
+    "a second passkey can be added and removed, but the last passkey cannot be removed",
+    "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+    "replacing the recovery code ends a recovery that had already started with the old code",
+    "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+    "logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names",
+    "each family's security log holds its own events, no other family's, and no secrets",
+    "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+    "O4: two new checks a day, per standard, across computers, and for requests that arrive together",
+    "O4: many start requests at once create one check, and it uses one try",
+    "O4: the daily limit holds when checks are finished and restarted as fast as possible",
+    "O6: a check begun before midnight and finished after uses the first day's try and counts for the second day",
+    "O7: a later check that is not passed removes no pass day and keeps the lesson optional",
+    "O9: a failed return to set-aside work leaves both sessions exactly as they were",
+    "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired",
+    "O16: a check cannot be started on a version that is not approved",
+    "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+    "X7a: one address may start five sign-ups an hour and create three families a day; other addresses are not affected",
+    "X7a: a sign-up that fails while being saved leaves no family, parent, or passkey, and can be tried again",
+    "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+    "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+    "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+    "the start-up job that fills in start days updates each child's own session, also when ids are shared"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "a parent session is not a student session",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 403\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 403\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:85:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "wrong or malformed pictures are refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:143:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "five wrong tries lock student sign-in on that device until the parent unlocks it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n429 !== 401\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n429 !== 401\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:148:41)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "wrong picture guesses sent all at once cannot exceed the five-try limit",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "exactly the five-try budget was evaluated\n\n0 !== 5\n",
+      "stack": "AssertionError [ERR_ASSERTION]: exactly the five-try budget was evaluated\n\n0 !== 5\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:171:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "changing the pictures signs the student out and the old pictures stop working",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n\n    at studentOn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:44:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:192:19)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "forged or altered cookies are refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n\n    at studentOn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:44:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:268:19)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the parent sees devices and can approve a second one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a label is required\n\n401 !== 400\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a label is required\n\n401 !== 400\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:281:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "sessions stop working when their lifetime ends",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:356:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same sign-up finished twice makes one family; a signed-in parent cannot sign up again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:96:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the session cookie is HttpOnly and SameSite=Lax",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:103:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7b: passkey sign-in names no credentials, and each passkey opens only its own family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:116:24)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "sign-in refuses tampered, forged, and replayed assertions",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:178:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7b: a challenge works only for the purpose and the account it was made for",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:184:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a second passkey can be added and removed, but the last passkey cannot be removed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:207:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:273:20)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code ends a recovery that had already started with the old code",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:309:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:341:29)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:364:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:380:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: two new checks a day, per standard, across computers, and for requests that arrive together",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: many start requests at once create one check, and it uses one try",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: the daily limit holds when checks are finished and restarted as fast as possible",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O6: a check begun before midnight and finished after uses the first day's try and counts for the second day",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O7: a later check that is not passed removes no pass day and keeps the lesson optional",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed return to set-aside work leaves both sessions exactly as they were",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O16: a check cannot be started on a version that is not approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7a: one address may start five sign-ups an hour and create three families a day; other addresses are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:86:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withServer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:24:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7a: a sign-up that fails while being saved leaves no family, parent, or passkey, and can be tried again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:156:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withServer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:24:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/upgrade.test.mjs:147:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/children.test.mjs:41:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the start-up job that fills in start days updates each child's own session, also when ids are shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "a signed-in student cannot read parent records or perform parent operations",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'map')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'map')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:75:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "writes with no Origin header are refused; a signed-in session does not help",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading '0')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:235:66)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "revoking a device ends its student session and blocks sign-in from it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'find')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'find')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:297:70)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route the server has is in the written list of who may call it, and the two agree",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route refuses every kind of caller it is not for, and nothing of family A changes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X5: a computer shows and admits only the children of the one family that approved it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X6: the operator can reach no family's data, and no family can reach the operator's side",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "a signed-in student cannot read parent records or perform parent operations",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'map')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'map')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:75:32)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a parent session is not a student session",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 403\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 403\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:85:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "wrong or malformed pictures are refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:143:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "five wrong tries lock student sign-in on that device until the parent unlocks it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n429 !== 401\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n429 !== 401\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:148:41)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "wrong picture guesses sent all at once cannot exceed the five-try limit",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "exactly the five-try budget was evaluated\n\n0 !== 5\n",
+      "stack": "AssertionError [ERR_ASSERTION]: exactly the five-try budget was evaluated\n\n0 !== 5\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:171:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "changing the pictures signs the student out and the old pictures stop working",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n\n    at studentOn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:44:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:192:19)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "writes with no Origin header are refused; a signed-in session does not help",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading '0')",
+      "stack": "TypeError: Cannot read properties of undefined (reading '0')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:235:66)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "forged or altered cookies are refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"too_many_attempts\",\"retryAfterSeconds\":300}\n\n429 !== 200\n\n    at studentOn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:44:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:268:19)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the parent sees devices and can approve a second one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a label is required\n\n401 !== 400\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a label is required\n\n401 !== 400\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:281:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "revoking a device ends its student session and blocks sign-in from it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'find')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'find')\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:297:70)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "sessions stop working when their lifetime ends",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:356:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same sign-up finished twice makes one family; a signed-in parent cannot sign up again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:96:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the session cookie is HttpOnly and SameSite=Lax",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:103:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7b: passkey sign-in names no credentials, and each passkey opens only its own family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:116:24)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "sign-in refuses tampered, forged, and replayed assertions",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:178:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7b: a challenge works only for the purpose and the account it was made for",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:184:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a second passkey can be added and removed, but the last passkey cannot be removed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:207:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:273:20)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code ends a recovery that had already started with the old code",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:309:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:341:29)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:364:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:380:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route the server has is in the written list of who may call it, and the two agree",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1: every route refuses every kind of caller it is not for, and nothing of family A changes",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X5: a computer shows and admits only the children of the one family that approved it",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X6: the operator can reach no family's data, and no family can reach the operator's side",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs",
+      "failureType": "hookFailed",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestHook.run (node:internal/test_runner/test:1208:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: two new checks a day, per standard, across computers, and for requests that arrive together",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: many start requests at once create one check, and it uses one try",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O4: the daily limit holds when checks are finished and restarted as fast as possible",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O6: a check begun before midnight and finished after uses the first day's try and counts for the second day",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O7: a later check that is not passed removes no pass day and keeps the lesson optional",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed return to set-aside work leaves both sessions exactly as they were",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O16: a check cannot be started on a version that is not approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7a: one address may start five sign-ups an hour and create three families a day; other addresses are not affected",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:86:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withServer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:24:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7a: a sign-up that fails while being saved leaves no family, parent, or passkey, and can be tried again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:156:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withServer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:24:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/upgrade.test.mjs:147:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/children.test.mjs:41:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the start-up job that fills in start days updates each child's own session, also when ids are shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 52,
+      "passed": 125,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"a signed-in student cannot read parent records or perform parent operations\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'map')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'map')\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:75:32)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a parent session is not a student session\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 403\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 403\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:85:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"wrong or malformed pictures are refused\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:143:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"five wrong tries lock student sign-in on that device until the parent unlocks it\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n429 !== 401\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n429 !== 401\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:148:41)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"wrong picture guesses sent all at once cannot exceed the five-try limit\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"exactly the five-try budget was evaluated\\n\\n0 !== 5\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: exactly the five-try budget was evaluated\\n\\n0 !== 5\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:171:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"changing the pictures signs the student out and the old pictures stop working\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"{\\\"error\\\":\\\"too_many_attempts\\\",\\\"retryAfterSeconds\\\":300}\\n\\n429 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: {\\\"error\\\":\\\"too_many_attempts\\\",\\\"retryAfterSeconds\\\":300}\\n\\n429 !== 200\\n\\n    at studentOn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:44:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:192:19)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"writes with no Origin header are refused; a signed-in session does not help\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading '0')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading '0')\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:235:66)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"forged or altered cookies are refused\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"{\\\"error\\\":\\\"too_many_attempts\\\",\\\"retryAfterSeconds\\\":300}\\n\\n429 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: {\\\"error\\\":\\\"too_many_attempts\\\",\\\"retryAfterSeconds\\\":300}\\n\\n429 !== 200\\n\\n    at studentOn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:44:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:268:19)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the parent sees devices and can approve a second one\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a label is required\\n\\n401 !== 400\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a label is required\\n\\n401 !== 400\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:281:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"revoking a device ends its student session and blocks sign-in from it\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'find')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'find')\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:297:70)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"sessions stop working when their lifetime ends\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/access.test.mjs:356:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the same sign-up finished twice makes one family; a signed-in parent cannot sign up again\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:96:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the session cookie is HttpOnly and SameSite=Lax\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:103:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7b: passkey sign-in names no credentials, and each passkey opens only its own family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:116:24)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"sign-in refuses tampered, forged, and replayed assertions\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:178:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7b: a challenge works only for the purpose and the account it was made for\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:184:13)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a second passkey can be added and removed, but the last passkey cannot be removed\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:207:13)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:273:20)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"replacing the recovery code ends a recovery that had already started with the old code\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:309:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:341:29)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:364:13)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"each family's security log holds its own events, no other family's, and no secrets\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/auth.test.mjs:380:13)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1: every route the server has is in the written list of who may call it, and the two agree\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1: every route refuses every kind of caller it is not for, and nothing of family A changes\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X1, X2, X4: a child of another family, and a sibling, cannot read, answer, or finish this child's work\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X4: a request that says it is for one child while another is signed in is refused before anything is written\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X5: a computer shows and admits only the children of the one family that approved it\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X6: the operator can reach no family's data, and no family can reach the operator's side\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: lesson packs are a family's own; approving or retiring one cannot reach another family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: on an installation of its own, the first family receives the local draft lessons and a later family has none\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: a lesson approved by one family is still a draft for another, whose child is offered nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs\",\"failureType\":\"hookFailed\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/families.test.mjs:72:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestHook.run (node:internal/test_runner/test:1208:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O4: two new checks a day, per standard, across computers, and for requests that arrive together\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O4: many start requests at once create one check, and it uses one try\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O4: the daily limit holds when checks are finished and restarted as fast as possible\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O6: a check begun before midnight and finished after uses the first day's try and counts for the second day\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O7: a later check that is not passed removes no pass day and keeps the lesson optional\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a failed return to set-aside work leaves both sessions exactly as they were\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O16: a check cannot be started on a version that is not approved\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at family.signIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:110:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async prepare (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:88:50)\\n    at async httpFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:128:3)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/open-check.test.mjs:12:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7a: one address may start five sign-ups an hour and create three families a day; other addresses are not affected\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:86:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withServer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:24:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7a: a sign-up that fails while being saved leaves no family, parent, or passkey, and can be tried again\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:156:12\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withServer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/signup.test.mjs:24:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/upgrade.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/api/upgrade.test.mjs:147:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/children.test.mjs:41:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session id in two children: answers, completion, minutes, and the log stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the start-up job that fills in start days updates each child's own session, also when ids are shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at Object.ownComputer (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/helpers/lesson-family.mjs:153:12)\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-iw7O6Q/tests/unit/mirror-children.test.mjs:28:17)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":52,\"passed\":125,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

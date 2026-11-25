@@ -1,0 +1,52 @@
+{"variant":"missing-attempt-body","originalQueue":"[{\"opId\":\"8ad86d05-96a6-4166-b0a4-75689e29109f\",\"sessionId\":\"62207431-42ec-4b60-9f6c-942e6934f9aa\",\"kind\":\"attempt\"}]","finalQueue":"[]","error":null,"open":{"sessionId":"22e1f06d-1147-4700-b122-e21c45fd43b9","stage":"mastery","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":1,"learnBefore":{"id":"62207431-42ec-4b60-9f6c-942e6934f9aa","packId":"math/MA.2.NSO.1.1","packVersion":1,"packSha256":"be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138","title":"Read and write numbers to 1,000","stage":"learn","stageLabel":"Learn","status":"in-progress","state":"open","startedAt":1795460630493,"completedAt":null,"schoolDay":null,"required":4,"firstTryCorrect":null,"percent":null,"passed":null,"counted":null},"learnAfter":{"id":"62207431-42ec-4b60-9f6c-942e6934f9aa","packId":"math/MA.2.NSO.1.1","packVersion":1,"packSha256":"be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138","title":"Read and write numbers to 1,000","stage":"learn","stageLabel":"Learn","status":"in-progress","state":"set-aside","startedAt":1795460630493,"completedAt":null,"schoolDay":null,"required":4,"firstTryCorrect":null,"percent":null,"passed":null,"counted":null},"activityLog":null}
+✖ damaged queue operation (missing-attempt-body) must stay intact and block switching (924.354042ms)
+{"variant":"missing-kind","originalQueue":"[{\"opId\":\"d3881d58-bba4-4ea2-91be-5784c102a24c\",\"sessionId\":\"6a96beb3-60cb-48a0-b3ab-56f9b5ab83af\",\"body\":{}}]","finalQueue":"[]","error":null,"open":{"sessionId":"31f47622-caf6-4019-bb91-72a4a31fa129","stage":"mastery","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":1,"learnBefore":{"id":"6a96beb3-60cb-48a0-b3ab-56f9b5ab83af","packId":"math/MA.2.NSO.1.1","packVersion":1,"packSha256":"be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138","title":"Read and write numbers to 1,000","stage":"learn","stageLabel":"Learn","status":"in-progress","state":"open","startedAt":1795460631399,"completedAt":null,"schoolDay":null,"required":4,"firstTryCorrect":null,"percent":null,"passed":null,"counted":null},"learnAfter":{"id":"6a96beb3-60cb-48a0-b3ab-56f9b5ab83af","packId":"math/MA.2.NSO.1.1","packVersion":1,"packSha256":"be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138","title":"Read and write numbers to 1,000","stage":"learn","stageLabel":"Learn","status":"completed","state":"completed","startedAt":1795460631399,"completedAt":1795460631759,"schoolDay":"2026-11-23","required":4,"firstTryCorrect":4,"percent":100,"passed":1,"counted":0},"activityLog":null}
+✖ damaged queue operation (missing-kind) must stay intact and block switching (814.522084ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1815.798208
+
+✖ failing tests:
+
+test at ../../../../private/tmp/gekeducation-slice0-joined-lQbgoP/queue-shape.mjs:16:3
+✖ damaged queue operation (missing-attempt-body) must stay intact and block switching (924.354042ms)
+  AssertionError [ERR_ASSERTION]: a damaged record must not be sent or silently removed
+  + actual - expected
+  
+  + '[]'
+  - '[{"opId":"8ad86d05-96a6-4166-b0a4-75689e29109f","sessionId":"62207431-42ec-4b60-9f6c-942e6934f9aa","kind":"attempt"}]'
+  
+      at TestContext.<anonymous> (file:///private/tmp/gekeducation-slice0-joined-lQbgoP/queue-shape.mjs:49:14)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '[]',
+    expected: '[{"opId":"8ad86d05-96a6-4166-b0a4-75689e29109f","sessionId":"62207431-42ec-4b60-9f6c-942e6934f9aa","kind":"attempt"}]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../../private/tmp/gekeducation-slice0-joined-lQbgoP/queue-shape.mjs:16:3
+✖ damaged queue operation (missing-kind) must stay intact and block switching (814.522084ms)
+  AssertionError [ERR_ASSERTION]: a damaged record must not be sent or silently removed
+  + actual - expected
+  
+  + '[]'
+  - '[{"opId":"d3881d58-bba4-4ea2-91be-5784c102a24c","sessionId":"6a96beb3-60cb-48a0-b3ab-56f9b5ab83af","body":{}}]'
+  
+      at TestContext.<anonymous> (file:///private/tmp/gekeducation-slice0-joined-lQbgoP/queue-shape.mjs:49:14)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '[]',
+    expected: '[{"opId":"d3881d58-bba4-4ea2-91be-5784c102a24c","sessionId":"6a96beb3-60cb-48a0-b3ab-56f9b5ab83af","body":{}}]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

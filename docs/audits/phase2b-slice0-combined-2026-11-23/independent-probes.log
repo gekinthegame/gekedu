@@ -1,0 +1,18 @@
+loser-retry: {"losingRequestStatus":200,"losingRequestReturned":"791c65a2-3d31-4c9e-b0ff-6c3e144dab90","laterChoice":"84e8d2b5-3807-4bbe-84ff-bdf4242967be","replayStatus":200,"replayState":"set-aside","openAfterReplay":{"sessionId":"84e8d2b5-3807-4bbe-84ff-bdf4242967be","stage":"learn","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":1}
+✔ audit: retrying an acknowledged losing switch must not undo a later choice (60.64075ms)
+review-race: {"responseStatus":409,"delayedSessionCreated":false,"scheduleBeforeExtra":{"standard":"math/MA.2.NSO.1.1","due_day":"2026-11-28","step":1,"updated_at":1795626000000,"last_session_id":"8808e8fb-3bf3-4c6a-bb0d-114cc0d55c7e"},"scheduleAfterExtra":{"standard":"math/MA.2.NSO.1.1","due_day":"2026-11-28","step":1,"updated_at":1795626000000,"last_session_id":"8808e8fb-3bf3-4c6a-bb0d-114cc0d55c7e"},"reviewCompletions":1}
+✔ audit: a delayed review start must not create another review after the due review is finished (56.858416ms)
+review-ui: {"dueCheck":{"kind":"review","action":"start"},"dueButtons":[{"text":"Keep going","stage":"learn"},{"text":"Do your review","stage":"review"},{"text":"Practice together","stage":"guided"},{"text":"Practice on your own","stage":"practice"}],"asideCheck":{"kind":"review","action":"resume","sessionId":"b683c078-77d1-4b2b-b163-17dbc84fd983","setAside":true},"asideButtons":[{"text":"Keep going","stage":"learn"},{"text":"Go back to your review","stage":"review"},{"text":"Practice together","stage":"guided"},{"text":"Practice on your own","stage":"practice"}]}
+✔ audit: due and set-aside reviews stay reachable while optional lesson work is open (1316.567583ms)
+flush-storage: {"networkFailureBlockedSwitch":true,"afterStorageFailure":{"openStage":"learn","checkTriesToday":0,"setAside":[]},"queuedAnswers":1,"savedLearnAttempts":0}
+✔ audit: a failed queue flush must prevent switching, including storage-read failures (2385.477833ms)
+{"acknowledgedRefusal":409,"laterChosenSession":"a65fac5e-5e0c-4e1b-a74c-845a1efb92b4","delayedReply":409,"replayStatus":409,"openAfterDelayedCopy":{"sessionId":"a65fac5e-5e0c-4e1b-a74c-845a1efb92b4","stage":"learn","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":0,"acceptedRow":null,"refusedRow":{"id":"423ae7cb-eefd-4bae-abed-f4b6851b587c","pack_id":"math/MA.2.NSO.1.1","created_at":1795460537281}}
+✔ S0-F1 re-audit: an overlapping copy cannot apply a request after its refusal was acknowledged (63.521542ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3915.911458

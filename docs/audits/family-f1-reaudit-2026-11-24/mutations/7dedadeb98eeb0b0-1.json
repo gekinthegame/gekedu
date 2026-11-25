@@ -1,0 +1,53 @@
+{
+  "name": "api/src/learning.js:181 child condition #6: const done = await all(c.q, \"SELECT stage, passed, school_day FROM learning_session WHERE child_id = @child AN",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n+     'mastery'\n-     'learn'\n    ],\n    check: [\n      'mastery',\n      'start',\n      0,\n...\n        'learn',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'guided',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'practice',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ]\n    ]\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n+     'mastery'\n-     'learn'\n    ],\n    check: [\n      'mastery',\n      'start',\n      0,\n...\n        'learn',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'guided',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'practice',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ]\n    ]\n  }\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs:53:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n+     'mastery'\n-     'learn'\n    ],\n    check: [\n      'mastery',\n      'start',\n      0,\n...\n        'learn',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'guided',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'practice',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ]\n    ]\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    action: [\n      'start',\n+     'mastery'\n-     'learn'\n    ],\n    check: [\n      'mastery',\n      'start',\n      0,\n...\n        'learn',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'guided',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ],\n      [\n        'practice',\n+       1,\n+       'done'\n-       0,\n-       'not-done'\n      ]\n    ]\n  }\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs:53:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 1,
+      "passed": 176,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the sibling, after a first passed check\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    action: [\\n      'start',\\n+     'mastery'\\n-     'learn'\\n    ],\\n    check: [\\n      'mastery',\\n      'start',\\n      0,\\n...\\n        'learn',\\n+       1,\\n+       'done'\\n-       0,\\n-       'not-done'\\n      ],\\n      [\\n        'guided',\\n+       1,\\n+       'done'\\n-       0,\\n-       'not-done'\\n      ],\\n      [\\n        'practice',\\n+       1,\\n+       'done'\\n-       0,\\n-       'not-done'\\n      ]\\n    ]\\n  }\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the sibling, after a first passed check\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    action: [\\n      'start',\\n+     'mastery'\\n-     'learn'\\n    ],\\n    check: [\\n      'mastery',\\n      'start',\\n      0,\\n...\\n        'learn',\\n+       1,\\n+       'done'\\n-       0,\\n-       'not-done'\\n      ],\\n      [\\n        'guided',\\n+       1,\\n+       'done'\\n-       0,\\n-       'not-done'\\n      ],\\n      [\\n        'practice',\\n+       1,\\n+       'done'\\n-       0,\\n-       'not-done'\\n      ]\\n    ]\\n  }\\n\\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs:53:14)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-gGF1VM/tests/unit/children.test.mjs:62:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":1,\"passed\":176,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

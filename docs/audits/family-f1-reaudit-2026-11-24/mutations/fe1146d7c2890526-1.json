@@ -1,0 +1,91 @@
+{
+  "name": "api/src/learning.js:311 family condition #8: packs: (await all(c.q, 'SELECT * FROM pack_version WHERE family_id = @family ORDER BY pack_id, version DESC'))",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+    "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+    "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'math/MA.2.NSO.1.1',\n      1,\n      'approved'\n    ],\n+   [\n+     'math/MA.2.NSO.1.1',\n+     1,\n+     'approved'\n+   ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'math/MA.2.NSO.1.1',\n      1,\n      'approved'\n    ],\n+   [\n+     'math/MA.2.NSO.1.1',\n+     1,\n+     'approved'\n+   ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:433:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a later family has no lessons until there is a library\n+ actual - expected\n\n  [\n+   [\n+     {\n+       approvedAt: null,\n+       importedAt: 1795555457950,\n+       packId: 'math/MA.2.NSO.1.1',\n+       problems: [],\n+       retiredAt: null,\n+       sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+       standard: 'math/MA.2.NSO.1.1',\n+       state: 'draft',\n+       testPack: true,\n+       title: 'Read and write numbers to 1,000',\n+       version: 1\n+     }\n+   ],\n    [],\n-   []\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a later family has no lessons until there is a library\n+ actual - expected\n\n  [\n+   [\n+     {\n+       approvedAt: null,\n+       importedAt: 1795555457950,\n+       packId: 'math/MA.2.NSO.1.1',\n+       problems: [],\n+       retiredAt: null,\n+       sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+       standard: 'math/MA.2.NSO.1.1',\n+       state: 'draft',\n+       testPack: true,\n+       title: 'Read and write numbers to 1,000',\n+       version: 1\n+     }\n+   ],\n    [],\n-   []\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:467:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ],\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ],\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:488:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'math/MA.2.NSO.1.1',\n      1,\n      'approved'\n    ],\n+   [\n+     'math/MA.2.NSO.1.1',\n+     1,\n+     'approved'\n+   ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'math/MA.2.NSO.1.1',\n      1,\n      'approved'\n    ],\n+   [\n+     'math/MA.2.NSO.1.1',\n+     1,\n+     'approved'\n+   ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:433:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, the first family receives the local draft lessons and a later family has none",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a later family has no lessons until there is a library\n+ actual - expected\n\n  [\n+   [\n+     {\n+       approvedAt: null,\n+       importedAt: 1795555457950,\n+       packId: 'math/MA.2.NSO.1.1',\n+       problems: [],\n+       retiredAt: null,\n+       sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+       standard: 'math/MA.2.NSO.1.1',\n+       state: 'draft',\n+       testPack: true,\n+       title: 'Read and write numbers to 1,000',\n+       version: 1\n+     }\n+   ],\n    [],\n-   []\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a later family has no lessons until there is a library\n+ actual - expected\n\n  [\n+   [\n+     {\n+       approvedAt: null,\n+       importedAt: 1795555457950,\n+       packId: 'math/MA.2.NSO.1.1',\n+       problems: [],\n+       retiredAt: null,\n+       sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+       standard: 'math/MA.2.NSO.1.1',\n+       state: 'draft',\n+       testPack: true,\n+       title: 'Read and write numbers to 1,000',\n+       version: 1\n+     }\n+   ],\n    [],\n-   []\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:467:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: a lesson approved by one family is still a draft for another, whose child is offered nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ],\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ],\n    [\n      [\n        'math/MA.2.NSO.1.1',\n        1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'approved'\n+     ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n        'draft'\n      ],\n+     [\n+       'math/MA.2.NSO.1.1',\n+       1,\n+       'draft'\n+     ]\n    ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:488:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 3,
+      "passed": 174,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X14: lesson packs are a family's own; approving or retiring one cannot reach another family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      'math/MA.2.NSO.1.1',\\n      1,\\n      'approved'\\n    ],\\n+   [\\n+     'math/MA.2.NSO.1.1',\\n+     1,\\n+     'approved'\\n+   ]\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      'math/MA.2.NSO.1.1',\\n      1,\\n      'approved'\\n    ],\\n+   [\\n+     'math/MA.2.NSO.1.1',\\n+     1,\\n+     'approved'\\n+   ]\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:433:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: on an installation of its own, the first family receives the local draft lessons and a later family has none\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a later family has no lessons until there is a library\\n+ actual - expected\\n\\n  [\\n+   [\\n+     {\\n+       approvedAt: null,\\n+       importedAt: 1795555457950,\\n+       packId: 'math/MA.2.NSO.1.1',\\n+       problems: [],\\n+       retiredAt: null,\\n+       sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n+       standard: 'math/MA.2.NSO.1.1',\\n+       state: 'draft',\\n+       testPack: true,\\n+       title: 'Read and write numbers to 1,000',\\n+       version: 1\\n+     }\\n+   ],\\n    [],\\n-   []\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a later family has no lessons until there is a library\\n+ actual - expected\\n\\n  [\\n+   [\\n+     {\\n+       approvedAt: null,\\n+       importedAt: 1795555457950,\\n+       packId: 'math/MA.2.NSO.1.1',\\n+       problems: [],\\n+       retiredAt: null,\\n+       sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n+       standard: 'math/MA.2.NSO.1.1',\\n+       state: 'draft',\\n+       testPack: true,\\n+       title: 'Read and write numbers to 1,000',\\n+       version: 1\\n+     }\\n+   ],\\n    [],\\n-   []\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:467:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: a lesson approved by one family is still a draft for another, whose child is offered nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      [\\n        'math/MA.2.NSO.1.1',\\n        1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n        'draft'\\n      ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'draft'\\n+     ]\\n    ],\\n    [\\n      [\\n        'math/MA.2.NSO.1.1',\\n        1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n        'draft'\\n      ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'draft'\\n+     ]\\n    ]\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      [\\n        'math/MA.2.NSO.1.1',\\n        1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n        'draft'\\n      ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'draft'\\n+     ]\\n    ],\\n    [\\n      [\\n        'math/MA.2.NSO.1.1',\\n        1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'approved'\\n+     ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n        'draft'\\n      ],\\n+     [\\n+       'math/MA.2.NSO.1.1',\\n+       1,\\n+       'draft'\\n+     ]\\n    ]\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MCnSH5/tests/api/families.test.mjs:488:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":3,\"passed\":174,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

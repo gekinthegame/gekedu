@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "gameId": "animals-river-raft",
+  "themeId": "animals",
+  "version": 1,
+  "title": "Springs River Raft",
+  "category": "adventure",
+  "requiresAccuracyReview": false,
+  "dependencies": {
+    "themeId": "animals",
+    "themeVersion": 1,
+    "themeManifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071",
+    "sharedGamePackId": "shared-game-hud-svgs",
+    "sharedGameVersion": 1,
+    "sharedGameManifestSha256": "10e16b650c36485e9da484a9342df988d3eec8fbc90f668a941df2d96f6f6add"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "crystal-headwaters",
+      "title": "Stage 1: Crystal Spring Headwaters",
+      "backdrop": "stage1",
+      "storyIntro": "Lily-pad answer clues are drifting down the crystal spring! Work through each question with Pip to steer smoothly downstream!",
+      "calmStoryIntro": "Lily-pad answer clues are resting calmly along the crystal spring! Work through each question with Pip at your own pace!"
+    },
+    {
+      "stage": 2,
+      "id": "cypress-rapids",
+      "title": "Stage 2: Sunlit Cypress Rapids",
+      "backdrop": "stage2",
+      "storyIntro": "Into the Sunlit Cypress Rapids! Sparkling ripples ahead—keep solving each trail question together with Pip!",
+      "calmStoryIntro": "Welcome to the Sunlit Cypress Rapids! Take your time with Pip as you solve the next set of trail questions!"
+    },
+    {
+      "stage": 3,
+      "id": "beaver-lagoon-boss",
+      "title": "Stage 3: Barnaby Beaver’s Great Logjam Splash",
+      "backdrop": "stage3Boss",
+      "storyIntro": "Splash alert! Friendly Barnaby Beaver built a giant flower-logjam across the Golden Lagoon! Finish the final questions together to open the water gates!",
+      "calmStoryIntro": "Friendly Barnaby Beaver is waiting by his flower-logjam in the Golden Lagoon! Work through the final questions calmly to open the water gates!",
+      "victoryText": "Splash-tastic! The spring water is flowing clear and bright, and Barnaby Beaver is cheering with a rainbow mist!"
+    }
+  ],
+  "celebration": {
+    "motion": "peak-burst",
+    "reducedMotion": "boss-victory.png"
+  },
+  "audio": {},
+  "sources": [],
+  "provenance": {
+    "illustrations": "original-generated",
+    "vectors": "original-svg",
+    "licensedIp": false,
+    "studentDataIncluded": false
+  },
+  "assets": {
+    "stage1": {
+      "path": "stage-1.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 208640,
+      "alt": "Stage 1 sunlit Florida crystal freshwater spring headwaters framed by mossy cypress trees, green ferns, and water lilies with a wide open sky and turquoise water playfield.",
+      "sha256": "cc8b271506520851eaea1c492a8ff2f959dfcf6c7d64a7c5794ec59e27c2fd2d"
+    },
+    "stage2": {
+      "path": "stage-2.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 202188,
+      "alt": "Stage 2 sunlit cypress rapids bend framed by mossy cypress knees, river boulders, and wooden trail posts with sparkling turquoise ripples and a wide open sky playfield.",
+      "sha256": "7e8b177984d4754f46ec6736dbdc9458d234e85d164809ce4ca72596b6d70147"
+    },
+    "stage3Boss": {
+      "path": "stage-3-boss.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 272872,
+      "alt": "Stage 3 golden-hour meadow spring lagoon framed by flowering cypress banks, wooden overlooks, and woven wildflower water gates along the foreground.",
+      "sha256": "ba80a9f4c10d50a71414f42b6de61a9c5682f6c4c53eb6328e75def10d1dbd74"
+    },
+    "guideMove1": {
+      "path": "guide-move-1.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 198376,
+      "alt": "Pip the friendly brown river otter in a green explorer vest with leaf pin and close satchel running right in stride frame one with empty paws.",
+      "sha256": "42591b58325ab586e158638396c57b7b37c6d58629fbac3b3589348f92b11c41"
+    },
+    "guideMove2": {
+      "path": "guide-move-2.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 182400,
+      "alt": "Pip the river otter running right in opposite-stride frame two with lifted near knee, reversed arm swing, joyful grin, and empty paws.",
+      "sha256": "b1f969624af50b4461da7e6d624953284ee9e688289397ba1cdb440a1dab7b39"
+    },
+    "guideDash": {
+      "path": "guide-dash.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 161787,
+      "alt": "Pip the river otter bounding forward to the right in a cheerful river-hop glide with empty paws reaching ahead and turquoise water droplets behind.",
+      "sha256": "f5554d9a0fbaf8271f68001994af205d319811143e1e123c544771e31e3a58b5"
+    },
+    "bossIdle": {
+      "path": "boss-idle.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 332754,
+      "alt": "Barnaby the Master Builder Beaver in a yellow acorn-cap hat and blue-striped overalls grinning proudly with paws on his hips behind a bundle of wildflower-decked river logs.",
+      "sha256": "eb63d2dec95d741b248a9ab14187e4248c2ecc4aa03f9a2d9e773562c2c26642"
+    },
+    "bossHit": {
+      "path": "boss-hit.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 326343,
+      "alt": "Barnaby Beaver in a comical delighted splash reaction with two paws raised, turquoise water droplets, and a floating green lily pad beside his wildflower logs.",
+      "sha256": "e516f8f981649e56dd00fcb8746e4e721c97a9892d4a53b00141471767ad8cca"
+    },
+    "bossVictory": {
+      "path": "boss-victory.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 330238,
+      "alt": "Barnaby Beaver beaming with happy crescent eyes and two paws raised in celebration above sparkling clear spring swirls and a cheerful rainbow arc (Calm Mode static finale).",
+      "sha256": "3771edde6d7ac456016ed98605971ae4b17586b9204a38d1515849fc2534887b"
+    },
+    "carrier": {
+      "path": "carrier.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1095,
+      "alt": "Floating green water-lily pad and warm blossom answer carrier.",
+      "sha256": "5bd80872d3359d9e5e9ec245835ea08e444b07ce2980c14e4103f43bb8795c73"
+    },
+    "obstacle": {
+      "path": "obstacle.svg",
+      "mimeType": "image/svg+xml",
+      "width": 96,
+      "height": 96,
+      "bytes": 902,
+      "alt": "Playful bobbing pine-cone and swirling spring eddy obstacle (hidden in Calm Mode).",
+      "sha256": "6d711fdbd25a530a5104c182e9d2124f42386cbe6f3174586f79b61726c5d88c"
+    },
+    "trophyBadge": {
+      "path": "trophy-badge.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1159,
+      "alt": "Golden Springs River Raft Stage 3 champion leaf-and-wave medallion.",
+      "sha256": "ccc04216d21e666f5f85a383aeb1b77b39007f3d99ad625ac0d786324af76e2e"
+    }
+  }
+}

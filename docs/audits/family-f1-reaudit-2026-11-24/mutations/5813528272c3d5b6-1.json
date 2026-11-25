@@ -1,0 +1,72 @@
+{
+  "name": "api/src/learning.js:733 child condition #42: WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE child_id = @child AND standard = ?) ON CONFLICT (child_i",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+    "U5: a review schedule exists only for a child who has that mastery, and mastery is never taken away"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        1,\n        false,\n        null,\n+       '2026-12-04',\n-       null,\n        1\n      ]\n    ],\n    log: 1,\n    sessions: 3\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        1,\n        false,\n        null,\n+       '2026-12-04',\n-       null,\n        1\n      ]\n    ],\n    log: 1,\n    sessions: 3\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/children.test.mjs:95:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "U5: a review schedule exists only for a child who has that mastery, and mastery is never taken away",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/ownership-invariants.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "The input did not match the regular expression /EXISTS \\(SELECT 1 FROM mastery WHERE child_id = @child AND standard = \\?\\)/. Input:\n\n'INSERT INTO review_schedule (family_id, child_id, standard, due_day, step, updated_at) SELECT @family, @child, ?, ?, 0, ?\\n' +\n  '                    WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE @child IS NOT NULL AND standard = ?) ON CONFLICT'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /EXISTS \\(SELECT 1 FROM mastery WHERE child_id = @child AND standard = \\?\\)/. Input:\n\n'INSERT INTO review_schedule (family_id, child_id, standard, due_day, step, updated_at) SELECT @family, @child, ?, ?, 0, ?\\n' +\n  '                    WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE @child IS NOT NULL AND standard = ?) ON CONFLICT'\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/ownership-invariants.test.mjs:66:10)\n    at Test.runInAsyncScope (node:async_hooks:226:14)\n    at Test.run (node:internal/test_runner/test:1201:25)\n    at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\n    at Test.postRun (node:internal/test_runner/test:1330:19)\n    at Test.run (node:internal/test_runner/test:1258:12)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        1,\n        false,\n        null,\n+       '2026-12-04',\n-       null,\n        1\n      ]\n    ],\n    log: 1,\n    sessions: 3\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        1,\n        false,\n        null,\n+       '2026-12-04',\n-       null,\n        1\n      ]\n    ],\n    log: 1,\n    sessions: 3\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/children.test.mjs:95:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "U5: a review schedule exists only for a child who has that mastery, and mastery is never taken away",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/ownership-invariants.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "The input did not match the regular expression /EXISTS \\(SELECT 1 FROM mastery WHERE child_id = @child AND standard = \\?\\)/. Input:\n\n'INSERT INTO review_schedule (family_id, child_id, standard, due_day, step, updated_at) SELECT @family, @child, ?, ?, 0, ?\\n' +\n  '                    WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE @child IS NOT NULL AND standard = ?) ON CONFLICT'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /EXISTS \\(SELECT 1 FROM mastery WHERE child_id = @child AND standard = \\?\\)/. Input:\n\n'INSERT INTO review_schedule (family_id, child_id, standard, due_day, step, updated_at) SELECT @family, @child, ?, ?, 0, ?\\n' +\n  '                    WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE @child IS NOT NULL AND standard = ?) ON CONFLICT'\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/ownership-invariants.test.mjs:66:10)\n    at Test.runInAsyncScope (node:async_hooks:226:14)\n    at Test.run (node:internal/test_runner/test:1201:25)\n    at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\n    at Test.postRun (node:internal/test_runner/test:1330:19)\n    at Test.run (node:internal/test_runner/test:1258:12)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 2,
+      "passed": 175,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  {\\n    lesson: [\\n      [\\n        1,\\n        false,\\n        null,\\n+       '2026-12-04',\\n-       null,\\n        1\\n      ]\\n    ],\\n    log: 1,\\n    sessions: 3\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  {\\n    lesson: [\\n      [\\n        1,\\n        false,\\n        null,\\n+       '2026-12-04',\\n-       null,\\n        1\\n      ]\\n    ],\\n    log: 1,\\n    sessions: 3\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/children.test.mjs:95:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"U5: a review schedule exists only for a child who has that mastery, and mastery is never taken away\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/ownership-invariants.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"The input did not match the regular expression /EXISTS \\\\(SELECT 1 FROM mastery WHERE child_id = @child AND standard = \\\\?\\\\)/. Input:\\n\\n'INSERT INTO review_schedule (family_id, child_id, standard, due_day, step, updated_at) SELECT @family, @child, ?, ?, 0, ?\\\\n' +\\n  '                    WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE @child IS NOT NULL AND standard = ?) ON CONFLICT'\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: The input did not match the regular expression /EXISTS \\\\(SELECT 1 FROM mastery WHERE child_id = @child AND standard = \\\\?\\\\)/. Input:\\n\\n'INSERT INTO review_schedule (family_id, child_id, standard, due_day, step, updated_at) SELECT @family, @child, ?, ?, 0, ?\\\\n' +\\n  '                    WHERE ${mine} AND EXISTS (SELECT 1 FROM mastery WHERE @child IS NOT NULL AND standard = ?) ON CONFLICT'\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-b0FeJX/tests/unit/ownership-invariants.test.mjs:66:10)\\n    at Test.runInAsyncScope (node:async_hooks:226:14)\\n    at Test.run (node:internal/test_runner/test:1201:25)\\n    at Test.processPendingSubtests (node:internal/test_runner/test:831:18)\\n    at Test.postRun (node:internal/test_runner/test:1330:19)\\n    at Test.run (node:internal/test_runner/test:1258:12)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":2,\"passed\":175,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

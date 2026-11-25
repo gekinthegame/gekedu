@@ -1,0 +1,72 @@
+{
+  "name": "api/src/learning.js:357 family condition #11: const open = await first(c.q, \"SELECT COUNT(*) AS n FROM learning_session WHERE family_id = @family AND pack_i",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired",
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n2 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs:274:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "family B's two unfinished steps, and not family A's one\n+ actual - expected\n\n  [\n    200,\n+   4\n-   2\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: family B's two unfinished steps, and not family A's one\n+ actual - expected\n\n  [\n    200,\n+   4\n-   2\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/unit/children.test.mjs:117:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n2 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs:274:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "family B's two unfinished steps, and not family A's one\n+ actual - expected\n\n  [\n    200,\n+   4\n-   2\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: family B's two unfinished steps, and not family A's one\n+ actual - expected\n\n  [\n    200,\n+   4\n-   2\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/unit/children.test.mjs:117:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 2,
+      "passed": 175,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"O13: returning to set-aside work gives the same session, questions, answers, and version, even after the pack is retired\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n2 !== 1\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n2 !== 1\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs:274:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"family B's two unfinished steps, and not family A's one\\n+ actual - expected\\n\\n  [\\n    200,\\n+   4\\n-   2\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: family B's two unfinished steps, and not family A's one\\n+ actual - expected\\n\\n  [\\n    200,\\n+   4\\n-   2\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-mbaIaj/tests/unit/children.test.mjs:117:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":2,\"passed\":175,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

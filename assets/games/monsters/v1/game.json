@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "gameId": "monsters-giggle-bounce",
+  "themeId": "monsters",
+  "version": 1,
+  "title": "Giggle Grove Bounce",
+  "category": "adventure",
+  "requiresAccuracyReview": false,
+  "dependencies": {
+    "themeId": "monsters",
+    "themeVersion": 1,
+    "themeManifestSha256": "f1476c35aee95f059fad1508c7460a5e726bef6d06c53d679d841996f260e68e",
+    "sharedGamePackId": "shared-game-hud-svgs",
+    "sharedGameVersion": 1,
+    "sharedGameManifestSha256": "10e16b650c36485e9da484a9342df988d3eec8fbc90f668a941df2d96f6f6add"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "treehouse-meadow",
+      "title": "Stage 1: Sunlit Treehouse Meadow",
+      "backdrop": "stage1",
+      "storyIntro": "Giggle bubbles are floating across the Treehouse Meadow! Work through each question with Bramble to light up the grove lanterns!",
+      "calmStoryIntro": "Giggle bubbles are resting gently in the Treehouse Meadow! Work through each question calmly with Bramble to light up the grove lanterns!"
+    },
+    {
+      "stage": 2,
+      "id": "canopy-bridges",
+      "title": "Stage 2: High Canopy Rope Bridges",
+      "backdrop": "stage2",
+      "storyIntro": "Up on the Canopy Rope Bridges! Bouncy breezes ahead—keep solving each puzzle together to brighten the treetop trail!",
+      "calmStoryIntro": "Welcome to the Canopy Rope Bridges! Take your time with Bramble and brighten the treetop trail!"
+    },
+    {
+      "stage": 3,
+      "id": "lantern-clearing-boss",
+      "title": "Stage 3: The Giant Sneeze-Bubble Blob",
+      "backdrop": "stage3Boss",
+      "storyIntro": "Achoo-hoo! The goofy Giant Sneeze-Bubble Blob is puffing up in the Lantern Clearing! Finish the final questions together to help it relax into happy sparkles!",
+      "calmStoryIntro": "The goofy Giant Sneeze-Bubble Blob is waiting in the Lantern Clearing! Work through the final questions calmly to help it relax into happy sparkles!",
+      "victoryText": "Hooray! Every Giggle Grove lantern is glowing warm, and the Giant Bubble Blob is all giggles and rainbow sparkles!"
+    }
+  ],
+  "celebration": {
+    "motion": "peak-burst",
+    "reducedMotion": "boss-victory.png"
+  },
+  "audio": {},
+  "sources": [],
+  "provenance": {
+    "illustrations": "original-generated",
+    "vectors": "original-svg",
+    "licensedIp": false,
+    "studentDataIncluded": false
+  },
+  "assets": {
+    "stage1": {
+      "path": "stage-1.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 105540,
+      "alt": "Stage 1 sunlit Giggle Grove treehouse meadow framed by cozy wooden treehouses, glowing cream paper lanterns, wildflowers, and spotted mushrooms with a wide open pastel sky playfield.",
+      "sha256": "eb4e0e97cb32b451263a3678e49270de5478f2be8c5c58530ddf948bf0fd399d"
+    },
+    "stage2": {
+      "path": "stage-2.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 142610,
+      "alt": "Stage 2 elevated Giggle Grove canopy rope bridge strung with pastel pennants and paper lanterns between treetop decks beneath a wide open pastel sky.",
+      "sha256": "ea802bbe14bd34779d21b81ea8ab4b6981ddb4a641b5a1f6ef82dcfc1f8d28c1"
+    },
+    "stage3Boss": {
+      "path": "stage-3-boss.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 117196,
+      "alt": "Stage 3 twilight golden-hour Giggle Grove lantern clearing framed by star garlands, glowing treehouses, and spotted mushrooms with a wide open peach-and-lavender sky arena.",
+      "sha256": "35e0d2207f59fa1160b4a5c258d7daa4f02371572668df69143751714ff76eb0"
+    },
+    "guideMove1": {
+      "path": "guide-move-1.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 248292,
+      "alt": "Bramble the fuzzy lavender monster with round yellow glasses and teal-and-cream striped scarf running cheerfully in stride frame one with empty mint hands.",
+      "sha256": "c381aa6c85b9b812a2218f866fe09afbbb4bbea0db5d3f44225b30eb42ed7221"
+    },
+    "guideMove2": {
+      "path": "guide-move-2.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 236684,
+      "alt": "Bramble the fuzzy lavender monster in bouncy mid-hop stride frame two with raised leg, fluttering scarf, happy open smile, and empty mint hands.",
+      "sha256": "4c9903d3704d6ae2717b30f1b99de82bfb9c05b24572aaaa7b898378220af77e"
+    },
+    "guideDash": {
+      "path": "guide-dash.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 265065,
+      "alt": "Bramble leaping joyfully upward and right in a spring-hop bounce toward a floating soap bubble with empty mint hands, streaming scarf, and golden star sparkles near the feet.",
+      "sha256": "4c9fc8b3e5db573d39398cbf3482141cc26f90f2cac031bf317450cc97de805a"
+    },
+    "bossIdle": {
+      "path": "boss-idle.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 271284,
+      "alt": "The Giant Sneeze-Bubble Blob: a plump iridescent lavender-and-mint cartoon soap-bubble blob with puffed rosy cheeks, squinting sneeze-giggle eyes, two stubby bubble arms, and a yellow polka-dot neckerchief bow.",
+      "sha256": "1bd8ea27d66a5cb64e47bce054a36d953f91c950006e76974918d292aa7f24ce"
+    },
+    "bossHit": {
+      "path": "boss-hit.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 305892,
+      "alt": "The Giant Sneeze-Bubble Blob wobbling with comical tickled giggles, sparkling laughing eyes, yellow polka-dot neckerchief bow, and small pastel soap bubbles popping around its rim.",
+      "sha256": "c30498041b125eac9a2e40375242614ea21544531b4b8985ef0288d19d4b26a2"
+    },
+    "bossVictory": {
+      "path": "boss-victory.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 249174,
+      "alt": "The Giant Sneeze-Bubble Blob calm and beaming with happy crescent eyes, two raised cheering bubble arms, yellow polka-dot neckerchief bow, and a cheerful rainbow-and-star shimmer arc above its head (Calm Mode static finale).",
+      "sha256": "e2f32b4ab234c5006fc6d2e611a987b42cfe23142b8dc8fea485cf8c5a79e7e3"
+    },
+    "carrier": {
+      "path": "carrier.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1231,
+      "alt": "Iridescent lavender-and-mint Giggle Grove floating soap bubble answer carrier.",
+      "sha256": "5bd91dffb294368d6e3ea26b871f327912b5e55f59188c74be6774cdc4761220"
+    },
+    "obstacle": {
+      "path": "obstacle.svg",
+      "mimeType": "image/svg+xml",
+      "width": 96,
+      "height": 96,
+      "bytes": 1261,
+      "alt": "Playful pastel purple Giggle Grove sneeze-puff cloud obstacle (hidden in Calm Mode).",
+      "sha256": "490c0eab7651673a671253ab8cb9d145c6f74b5e65b161537eaef473c246e49b"
+    },
+    "trophyBadge": {
+      "path": "trophy-badge.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1848,
+      "alt": "Golden Giggle Grove Bounce Stage 3 champion paper-lantern and bubble medallion.",
+      "sha256": "f215102b1b6e1ed8ea0eb2c098fe2e0cff37ef88d5aa3f29dba11df1d428f9c9"
+    }
+  }
+}

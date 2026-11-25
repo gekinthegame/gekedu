@@ -1,0 +1,31 @@
+loser-retry: {"losingRequestStatus":200,"losingRequestReturned":"57bb2faf-3142-4b49-b714-4d6bcf88ae0e","laterChoice":"ae37d8d3-c36a-4fe3-af06-ab474eb4357b","replayStatus":200,"replayState":"open","openAfterReplay":{"sessionId":"57bb2faf-3142-4b49-b714-4d6bcf88ae0e","stage":"mastery","packVersion":1,"setAside":false,"answers":0},"checkTriesToday":1}
+✖ audit: retrying an acknowledged losing switch must not undo a later choice (52.215125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.990583
+
+✖ failing tests:
+
+test at ../../../../private/tmp/gekeducation-slice0-audit-81V7OH/probes.mjs:46:1
+✖ audit: retrying an acknowledged losing switch must not undo a later choice (52.215125ms)
+  AssertionError [ERR_ASSERTION]: an old acknowledged tap must not set Learn aside again
+  + actual - expected
+  
+  + '57bb2faf-3142-4b49-b714-4d6bcf88ae0e'
+  - 'ae37d8d3-c36a-4fe3-af06-ab474eb4357b'
+  
+      at TestContext.<anonymous> (file:///private/tmp/gekeducation-slice0-audit-81V7OH/probes.mjs:70:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '57bb2faf-3142-4b49-b714-4d6bcf88ae0e',
+    expected: 'ae37d8d3-c36a-4fe3-af06-ab474eb4357b',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

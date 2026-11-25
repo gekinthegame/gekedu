@@ -1,0 +1,35 @@
+{
+  "preliminary_runs": [
+    {
+      "directory": "/private/tmp/gek-f1-fix-ilm78xml/mutations",
+      "state": "interrupted",
+      "reason": "Reporter rejected asserted setup hooks alongside body assertions; dependent auth setup and early sign-in failure obscured the intended assertions."
+    },
+    {
+      "directory": "/private/tmp/gek-f1-fix-ilm78xml/mutations-final",
+      "state": "interrupted",
+      "reason": "Stricter classification exposed missing success/record-presence assertions in dependent tests. These were fixed without changing the production API."
+    },
+    {
+      "directory": "/private/tmp/gek-f1-fix-ilm78xml/mutations-verified",
+      "state": "completed, exit 2",
+      "result": "87 catches, 6 assertion-plus-secondary-error runs called unclear by the preliminary all-errors-must-be-assertions rule; 13 equivalent cases and all 3 controls passed.",
+      "reason": "Final rule counts only actual test-body assertions as evidence and retains dependent errors separately. The entire matrix was then rerun with that rule."
+    }
+  ],
+  "other_retries": [
+    "Initial sandboxed HTTP/browser commands were refused by OS permissions and rerun with approved permissions.",
+    "The first clean-copy check expected no lease journal. Its expected private-file inventory was corrected; final clean check passed.",
+    "The rollback test initially showed that re-upgrade refuses the original backup after new work is saved. The documented and tested procedure preserves that backup under a new name before a new verified backup is taken."
+  ],
+  "preliminary_results_are_acceptance_evidence": false,
+  "final_source_manifest": "source-hashes.json",
+  "changes_during_final_matrix": {
+    "files": [
+      "tests/helpers/mutation-result.mjs",
+      "tests/unit/mutation-result.test.mjs"
+    ],
+    "reason": "Added a guard and negative control for a test-file process crash alongside an assertion in another file. Production and mutation target files did not change.",
+    "recheck": "All 109 raw reports replayed through the final classifier, plus a real process-exit negative control and the full ordinary/clean suites."
+  }
+}

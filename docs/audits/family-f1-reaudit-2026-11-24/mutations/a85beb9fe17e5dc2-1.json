@@ -1,0 +1,148 @@
+{
+  "name": "api/src/learning.js:498 child condition #21: VALUES (@family, @child, ?, ?, ?, ?, ?, (SELECT COUNT(*) FROM learning_session WHERE child_id = @child AND id ",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+    "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+    "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+    "an answer that arrives while its step is being finished is refused, even though a sibling's step with the same id is still open",
+    "the start-up job that fills in start days updates each child's own session, also when ids are shared"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Cyprian: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-11-24\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"learn\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Cyprian: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-11-24\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"learn\",\"packVersion\":1}}\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs:260:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "family A's child still starts a step of family A's lesson\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: family A's child still starts a step of family A's lesson\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs:445:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:68:40\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "an answer that arrives while its step is being finished is refused, even though a sibling's step with the same id is still open",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:178:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the start-up job that fills in start days updates each child's own session, also when ids are shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:208:40\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:39:75\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Cyprian: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-11-24\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"learn\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Cyprian: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-11-24\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"learn\",\"packVersion\":1}}\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs:260:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X14: lesson packs are a family's own; approving or retiring one cannot reach another family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "family A's child still starts a step of family A's lesson\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: family A's child still starts a step of family A's lesson\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs:445:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session id in two children: answers, completion, minutes, and the log stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:39:75\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:68:40\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "an answer that arrives while its step is being finished is refused, even though a sibling's step with the same id is still open",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:178:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the start-up job that fills in start days updates each child's own session, also when ids are shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:208:40\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 177,
+      "failed": 6,
+      "passed": 171,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 177,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Cyprian: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-11-24\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":null,\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"start\\\",\\\"stage\\\":\\\"learn\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Cyprian: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-11-24\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":null,\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"start\\\",\\\"stage\\\":\\\"learn\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs:260:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X14: lesson packs are a family's own; approving or retiring one cannot reach another family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"family A's child still starts a step of family A's lesson\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: family A's child still starts a step of family A's lesson\\n\\n409 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/api/families.test.mjs:445:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session id in two children: answers, completion, minutes, and the log stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:39:75\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:68:40\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"an answer that arrives while its step is being finished is refused, even though a sibling's step with the same id is still open\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:178:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"the start-up job that fills in start days updates each child's own session, also when ids are shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:208:40\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-tLzi5d/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":177,\"failed\":6,\"passed\":171,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":177,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

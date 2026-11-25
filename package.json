@@ -1,0 +1,17 @@
+{
+  "name": "gekeducation",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Get Every Kid Education: guided Grade 2 learning site (phased rebuild).",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node tools/dev-server.mjs",
+    "test": "node --test tests/unit/*.test.mjs tests/api/*.test.mjs",
+    "test:browser": "node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs && node tests/browser/families.e2e.mjs && node tests/browser/late-replies.e2e.mjs",
+    "test:clean": "node tests/clean-checkout.mjs",
+    "check:standards": "node tools/validate-standards.mjs",
+    "check:publish": "node tools/check-publishable.mjs",
+    "check:scope": "node tools/check-scope.mjs"
+  }
+}

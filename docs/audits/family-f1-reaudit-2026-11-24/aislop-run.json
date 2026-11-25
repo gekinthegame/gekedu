@@ -1,0 +1,57 @@
+{
+  "command": "AISLOP_NO_TELEMETRY=1 AISLOP_NO_HISTORY=1 node /Users/quinonesfam/.npm/_npx/74a4a2793e1dc310/node_modules/aislop/dist/cli.js scan . --json --exclude '.archive/**,.local-data/**,.local-data-v2/**,docs/audits/**'",
+  "version": "0.16.1",
+  "exit_code": 0,
+  "score": 73,
+  "coverage": {
+    "supportedFiles": 55,
+    "unsupportedFiles": 0,
+    "dominantUnsupported": null,
+    "scoreable": true
+  },
+  "severities": {
+    "warning": 61,
+    "info": 2
+  },
+  "rules": {
+    "eslint/no-unused-vars": 1,
+    "unicorn/no-invalid-fetch-options": 1,
+    "eslint/no-useless-escape": 1,
+    "complexity/file-too-large": 5,
+    "complexity/function-too-long": 10,
+    "code-quality/duplicate-block": 2,
+    "ai-slop/empty-function": 1,
+    "ai-slop/narrative-comment": 37,
+    "ai-slop/hardcoded-url": 2,
+    "ai-slop/hidden-fallback": 2,
+    "security/dependency-audit-skipped": 1
+  },
+  "engines": {
+    "format": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 916.6732910000001
+    },
+    "lint": {
+      "issues": 3,
+      "skipped": false,
+      "elapsed": 934.7916670000002
+    },
+    "code-quality": {
+      "issues": 17,
+      "skipped": false,
+      "elapsed": 826.8417089999998
+    },
+    "ai-slop": {
+      "issues": 42,
+      "skipped": false,
+      "elapsed": 730.2359590000001
+    },
+    "security": {
+      "issues": 1,
+      "skipped": false,
+      "elapsed": 412.6156669999998
+    }
+  },
+  "skip": "Dependency audit was skipped because the project has no lockfile; package.json declares no third-party dependencies. Architecture has no configured engine result. The archive is compressed and is verified separately by rollback.test.mjs."
+}

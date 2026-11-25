@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "gameId": "superheroes-sky-catch",
+  "themeId": "superheroes",
+  "version": 1,
+  "title": "Skybridge Sky-Catch",
+  "category": "adventure",
+  "requiresAccuracyReview": false,
+  "dependencies": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "themeManifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4",
+    "sharedGamePackId": "shared-game-hud-svgs",
+    "sharedGameVersion": 1,
+    "sharedGameManifestSha256": "10e16b650c36485e9da484a9342df988d3eec8fbc90f668a941df2d96f6f6add"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "rooftop-workshop",
+      "title": "Stage 1: Sunlit Rooftop Workshop",
+      "backdrop": "stage1",
+      "storyIntro": "The Skybridge power cores are drifting down! Work through each question with Nova to power up the bridge!",
+      "calmStoryIntro": "The Skybridge power cores are docked and ready! Work through each question calmly with Nova to power up the bridge!"
+    },
+    {
+      "stage": 2,
+      "id": "high-cloud-bridge",
+      "title": "Stage 2: High Cloud-Bridge",
+      "backdrop": "stage2",
+      "storyIntro": "Up on the High Cloud-Bridge! Steady breezes ahead—keep lighting the arches as you solve each question together!",
+      "calmStoryIntro": "Welcome to the High Cloud-Bridge! Take your time and light the next bridge arches with Nova!"
+    },
+    {
+      "stage": 3,
+      "id": "skybridge-spire-boss",
+      "title": "Stage 3: Captain Static's Runaway Storm Cloud",
+      "backdrop": "stage3Boss",
+      "storyIntro": "Uh-oh! Captain Static’s goofy Runaway Storm Cloud is hogging the Skybridge Spire! Finish the final questions together to light the arches and turn it sunny!",
+      "calmStoryIntro": "Captain Static’s goofy Runaway Storm Cloud is waiting at the Skybridge Spire! Work through the final questions calmly to light the arches and turn it sunny!",
+      "victoryText": "Hooray! Every Skybridge arch is glowing bright, and the Storm Cloud is all smiles and sunshine!"
+    }
+  ],
+  "celebration": {
+    "motion": "peak-burst",
+    "reducedMotion": "boss-victory.png"
+  },
+  "audio": {},
+  "sources": [],
+  "provenance": {
+    "illustrations": "original-generated",
+    "vectors": "original-svg",
+    "licensedIp": false,
+    "studentDataIncluded": false
+  },
+  "assets": {
+    "stage1": {
+      "path": "stage-1.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 69202,
+      "alt": "Stage 1 sunlit rooftop workshop terrace with blueprints, pinwheels, arched Skybridge entrance, and wide open blue sky playfield.",
+      "sha256": "1ce412969a89d5fd8b3bb929f539149210e1ba4354868d701bb102eb83526fab"
+    },
+    "stage2": {
+      "path": "stage-2.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 46446,
+      "alt": "Stage 2 high cloud-bridge walkway suspended above fluffy clouds between pennant-topped sky towers with a wide open luminous sky playfield.",
+      "sha256": "8097a05d1726e67cdd8479a13e7b93188c9aae5b18f905eee99b850068efc7d5"
+    },
+    "stage3Boss": {
+      "path": "stage-3-boss.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 69502,
+      "alt": "Stage 3 golden sunset Skybridge Spire boss arena flanked by warm lantern towers with a wide open golden-lavender sky center.",
+      "sha256": "6d1a49198000a093f599bc565acac80fcd255ed47c228167c598ffe7961023f0"
+    },
+    "guideMove1": {
+      "path": "guide-move-1.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 176638,
+      "alt": "Nova wearing full-length royal-blue superhero pants tucked into her blue boots, running right in stride frame one with fluttering yellow cape and empty hands.",
+      "sha256": "b92cb4a12bd0da536b255344d2e70fa52dbd49745ba6a5fee7b40ae11c91563f"
+    },
+    "guideMove2": {
+      "path": "guide-move-2.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 173873,
+      "alt": "Nova wearing full-length royal-blue superhero pants tucked into her blue boots, running right in opposite-stride frame two with lifted front knee, reversed arm swing, fluttering yellow cape, and empty hands.",
+      "sha256": "c37e416d63a10042295c1fb2b35629fa8cf75ee9ed324fa0fcda8558e38c5b0a"
+    },
+    "guideDash": {
+      "path": "guide-dash.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 174357,
+      "alt": "Nova wearing full-length royal-blue superhero pants tucked into her blue boots, soaring forward to the right in a joyful superhero glide dash with empty hands and golden wind wisps.",
+      "sha256": "5855fe2942d3b5f67f29bc5a6960a5a2ecbc90afd212860f672670e02270fc20"
+    },
+    "bossIdle": {
+      "path": "boss-idle.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 249478,
+      "alt": "Captain Static runaway storm cloud: a plump comical periwinkle cartoon cloud with brass inventor goggles, coiled lightbulb antennae, and a playful smirk.",
+      "sha256": "0c1f347351143b0e176026243c5387e56b717b56f53305c56e60b0180d89c7e1"
+    },
+    "bossHit": {
+      "path": "boss-hit.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 212727,
+      "alt": "Captain Static runaway storm cloud in a comical surprised reaction with goggles tilted askew, rosy golden cheeks, and arms flung wide.",
+      "sha256": "f465da4d7cd06aecd25505ec17c2f5ea63b30eec66370e215252c6e8f029c2e0"
+    },
+    "bossVictory": {
+      "path": "boss-victory.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 272131,
+      "alt": "Captain Static runaway storm cloud transformed into a beaming happy sunny cloud with two raised cheering cloud arms, brass goggles, glowing lightbulb coils, golden sun rays, and a cheerful rainbow arc (Calm Mode static finale).",
+      "sha256": "d7b88b35f09139a923419e8c0d2e350c40aa7108b1d63affb8d80ec82722e50d"
+    },
+    "carrier": {
+      "path": "carrier.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1437,
+      "alt": "Blue and gold Skybridge Helpers parachute canopy carrying falling answer cards.",
+      "sha256": "3af1ba93824937e927967a123670a0f8c61da3255af9c024950bba8e8878cc66"
+    },
+    "obstacle": {
+      "path": "obstacle.svg",
+      "mimeType": "image/svg+xml",
+      "width": 96,
+      "height": 96,
+      "bytes": 759,
+      "alt": "Playful cartoon periwinkle static cloud puff obstacle (hidden in Calm Mode).",
+      "sha256": "9d07e3bab679bb904223ef3cd3dd6d32ca682f9e717cfe80c26e453eaf75b2cd"
+    },
+    "trophyBadge": {
+      "path": "trophy-badge.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 900,
+      "alt": "Golden Skybridge Sky-Catch Stage 3 champion sun-star trophy emblem.",
+      "sha256": "e9a5a59c548ddfb128a7218ffa431723d178648eeec80256b46d4b2eb3ec6d6e"
+    }
+  }
+}

@@ -1,0 +1,318 @@
+#!/usr/bin/env node
+// Local development server. Runs the public site and the private API as two separate origins on
+// this computer only, mirroring the hosted arrangement (site on one origin, API on another).
+//
+//   node tools/dev-server.mjs [--site-port 8090] [--api-port 8787] [--data .local-data-v2]
+//
+// Settings may also come from the environment (SITE_PORT, API_PORT, GEK_DATA_DIR, OPERATOR_SETUP_CODE,
+// SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
+// Port 0 picks a free port. When ready, prints one line starting with "GEK_READY " and JSON.
+import http from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, realpathSync, readdirSync, openSync, closeSync, rmSync } from 'node:fs';
+import { randomBytes, createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { handle } from '../api/src/app.js';
+import { importPackDrafts, backfillStartDays } from '../api/src/learning.js';
+import { validateConfig, ConfigError } from '../api/src/config.js';
+import { LocalD1 } from './lib/sqlite-d1.mjs';
+import { migrate } from './lib/migrate.mjs';
+import { backupBefore, pendingMigrations } from './lib/backup.mjs';
+import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
+
+function fail(message) {
+  console.error(`\nCannot start: ${message}\n`);
+  process.exit(2);
+}
+
+function option(name, envName, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  if (i !== -1) {
+    if (process.argv[i + 1] === undefined) fail(`--${name} needs a value`);
+    return process.argv[i + 1];
+  }
+  return process.env[envName] ?? fallback;
+}
+function port(value, name) {
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0 || n > 65535) fail(`${name} must be a port number from 0 to 65535 (got "${value}")`);
+  return n;
+}
+
+const sitePortWanted = port(option('site-port', 'SITE_PORT', '8090'), 'site port');
+const apiPortWanted = port(option('api-port', 'API_PORT', '8787'), 'API port');
+const dataDir = path.resolve(ROOT, option('data', 'GEK_DATA_DIR', '.local-data-v2'));
+
+// The superseded build's data must never be opened or migrated by this application.
+const oldData = path.join(ROOT, '.local-data');
+const oldRoots = [oldData, ...(existsSync(oldData) ? [realpathSync(oldData)] : [])];
+const insideOld = (dir) => oldRoots.some((old) => dir === old || dir.startsWith(`${old}${path.sep}`));
+// Checked both as written and with symbolic links resolved, before anything is created.
+const nearestExisting = (dir) => (existsSync(dir) ? realpathSync(dir) : path.join(nearestExisting(path.dirname(dir)), path.basename(dir)));
+if (insideOld(dataDir) || insideOld(nearestExisting(dataDir))) {
+  fail(`the data directory "${dataDir}" belongs to the superseded build. This application uses .local-data-v2/ and never opens the old data.`);
+}
+mkdirSync(dataDir, { recursive: true, mode: 0o700 });
+
+// ---- one server per installation (audit finding F1-I3) -------------------------------------------
+// Everything below that can refuse to start does so BEFORE the database is opened, backed up, or
+// migrated, in this order:
+//   1. the lock: another copy of this version is already running on this data;
+//   2. the two ports: something (for instance the previous version, still running) is using them;
+//   3. the database is open in another program (checked just before a migration, further down).
+// A start that is refused changes nothing.
+const lockFile = path.join(dataDir, 'server.lock');
+let lockHeld = false;
+let lease;
+process.on('exit', () => {
+  if (lockHeld) { try { rmSync(lockFile); } catch { /* already gone */ } }
+  if (lease) lease.close();
+});
+// Ctrl+C at any point, including during start-up, ends through the 'exit' step above.
+let shutdown = () => process.exit(0);
+process.on('SIGINT', () => shutdown());
+process.on('SIGTERM', () => shutdown());
+const running = (pid) => { try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; } };
+function takeLock() {
+  for (let tries = 0; tries < 2; tries += 1) {
+    try {
+      const fd = openSync(lockFile, 'wx', 0o600);
+      writeFileSync(fd, JSON.stringify({ pid: process.pid, startedAt: Date.now() }));
+      closeSync(fd);
+      lockHeld = true;
+      return;
+    } catch (err) {
+      if (err.code !== 'EEXIST') fail(`cannot write ${lockFile}: ${err.message}`);
+    }
+    let holder = null;
+    try { holder = JSON.parse(readFileSync(lockFile, 'utf8')).pid; } catch { /* unreadable: treated as held */ }
+    if (Number.isInteger(holder) && !running(holder)) { try { rmSync(lockFile); } catch { /* someone else removed it */ } continue; }
+    fail(`this application is already running on this data${Number.isInteger(holder) ? ` (process ${holder})` : ''}. Stop it first (Ctrl+C in its terminal), then start again.
+`
+      + `Nothing was changed. If you are sure it is not running, delete the file ${lockFile} and start again.`);
+  }
+  fail(`cannot take ${lockFile}. Nothing was changed.`);
+}
+// Hold a kernel-managed SQLite lock for the process lifetime, separately from the family database.
+// Without it, two starts can both read a dead PID and one can unlink the other's replacement lock.
+// This file must remain in place, even after a crash; the OS releases the lock when its owner dies.
+try {
+  lease = new DatabaseSync(path.join(dataDir, 'server-lease.sqlite'));
+  lease.exec('PRAGMA busy_timeout = 0; BEGIN EXCLUSIVE');
+} catch (err) {
+  if (err.errcode === 5 || err.errcode === 6) fail('this application is already running on this data. Stop it first. Nothing was changed.');
+  fail(`cannot take the installation lease: ${err.message}. Nothing was changed.`);
+}
+takeLock();
+
+const listen = (server, wanted) => new Promise((resolve, reject) => {
+  server.once('error', reject);
+  server.listen(wanted, HOST, () => resolve(server.address().port));
+});
+const listenOrFail = (server, wanted, name) => listen(server, wanted).catch((err) => fail(
+  err.code === 'EADDRINUSE'
+    ? `${name} port ${wanted} is already in use. If this application is already running (an earlier version included), stop it first (Ctrl+C in its terminal). Nothing was changed.`
+    : err.message,
+));
+// The ports are taken now; the servers answer "starting" until everything below is ready.
+const starting = (req, res) => { res.writeHead(503, { 'content-type': 'text/plain', 'retry-after': '1' }); res.end('starting'); };
+let siteHandler = starting;
+let apiHandler = starting;
+const siteServer = http.createServer((req, res) => siteHandler(req, res));
+const apiServer = http.createServer((req, res) => apiHandler(req, res));
+const sitePort = await listenOrFail(siteServer, sitePortWanted, 'site');
+const apiPort = await listenOrFail(apiServer, apiPortWanted, 'API');
+const siteOrigin = `http://localhost:${sitePort}`;
+const apiOrigin = `http://localhost:${apiPort}`;
+
+// Settings are checked before the database is opened: a wrong setting changes nothing either.
+let config;
+try {
+  config = validateConfig({
+    SITE_ORIGINS: siteOrigin,
+    // This computer's own server allows sign-up; the operator's switch still has to be turned on.
+    SIGNUP: process.env.SIGNUP ?? 'allowed',
+    SCHOOL_TZ: process.env.SCHOOL_TZ,
+    PARENT_SESSION_SECONDS: process.env.PARENT_SESSION_SECONDS,
+    STUDENT_SESSION_SECONDS: process.env.STUDENT_SESSION_SECONDS,
+    RECOVERY_SESSION_SECONDS: process.env.RECOVERY_SESSION_SECONDS,
+    // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.
+    ALLOW_TEST_PACKS: process.argv.includes('--no-test-packs') ? '0' : (process.env.ALLOW_TEST_PACKS ?? '1'),
+  });
+} catch (err) {
+  fail(err instanceof ConfigError ? err.message : String(err));
+}
+
+const db = new LocalD1(path.join(dataDir, 'gek.sqlite'));
+/**
+ * True if no other program has this database open. Leaving write-ahead mode needs the database to
+ * itself, so SQLite refuses while any other connection is open; the mode is put back at once.
+ * This also catches a copy of this application that does not use the lock above (an earlier
+ * version) running on other ports.
+ */
+function databaseIsOursAlone() {
+  db.sqlite.exec('PRAGMA busy_timeout = 400');
+  try {
+    return db.sqlite.prepare('PRAGMA journal_mode = DELETE').get().journal_mode === 'delete';
+  } catch {
+    return false;
+  } finally {
+    db.sqlite.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000');
+  }
+}
+const migrationDir = path.join(ROOT, 'api', 'migrations');
+let migration;
+let backupTaken = null;
+try {
+  // A database that already holds data is backed up, and the backup checked, before any migration
+  // changes it (docs/FAMILY_TRACK.md, "Operator and upgrade"). A fresh database has nothing to keep.
+  const pending = pendingMigrations(db, migrationDir);
+  const hasData = pending.length > 0 && Boolean(db.sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_migration'").get());
+  if (hasData && !databaseIsOursAlone()) {
+    throw new Error('the database is open in another program, and it has to be changed for this version. Stop every other copy of this application (Ctrl+C in its terminal) and anything else that has the database open, then start again.');
+  }
+  if (hasData) backupTaken = await backupBefore(db, dataDir, pending[0]);
+  // GEK_TEST_FAIL_MIGRATION (tests only) makes the named migration fail partway, to prove the
+  // database is left as it was.
+  migration = migrate(db, migrationDir, { failAfter: process.env.GEK_TEST_FAIL_MIGRATION });
+} catch (err) {
+  fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
+}
+
+// The operator is created with a one-time code shown in this terminal. While there is no operator, a
+// new code is made each time the server starts. It is valid for 15 minutes, works once, and only
+// its hash is stored. (Tests may fix it with OPERATOR_SETUP_CODE.)
+const operatorExists = Boolean(db.sqlite.prepare('SELECT 1 FROM operator WHERE id = 1').get());
+let operatorSetupCode = null;
+if (!operatorExists) {
+  operatorSetupCode = process.env.OPERATOR_SETUP_CODE ?? randomBytes(15).toString('base64url');
+  db.sqlite.prepare('INSERT INTO operator_setup_code (id, code_hash, expires_at, used_at) VALUES (1, ?, ?, NULL) ON CONFLICT (id) DO UPDATE SET code_hash = excluded.code_hash, expires_at = excluded.expires_at, used_at = NULL')
+    .run(createHash('sha256').update(operatorSetupCode).digest('hex'), Date.now() + 15 * 60 * 1000);
+}
+
+const allowlist = loadAllowlist(ROOT);
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg',
+};
+
+// A request whose Host header is not this server's own name is refused (DNS-rebinding defence).
+const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.headers.host);
+
+// ---- site (public, static) ----------------------------------------------------------------------
+const serveSite = async (req, res) => {
+  const send = (status, type, body) => {
+    res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+    res.end(req.method === 'HEAD' ? undefined : body);
+  };
+  if (!hostOk(req, siteServer.address().port)) return send(421, 'text/plain', 'wrong host');
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'text/plain', 'method not allowed');
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { return send(400, 'text/plain', 'bad request'); }
+  if (pathname === '/') pathname = '/index.html';
+  // The one difference from the published files: the API address is this computer's, not the hosted one.
+  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(apiOrigin)};\n`);
+  // Serve a file only if it passes the publish check's hard rules right now: no symbolic links or
+  // hidden folders anywhere in the path, allowed type and size, no secret (including this
+  // computer's setup code) in its text. Checked on every request, so a file that becomes unsafe
+  // during development stops being served. The student's name is deliberately not part of this:
+  // names collide with ordinary code ("Max" / max-width), and the publish check handles them as a
+  // question for a person instead.
+  try {
+    const verdict = checkPublishableFile(ROOT, pathname, allowlist, { secrets: operatorSetupCode ? [operatorSetupCode] : [] });
+    if (!verdict.ok) return send(404, 'text/plain', 'not found');
+    return send(200, TYPES[path.extname(verdict.full).toLowerCase()] ?? 'application/octet-stream', readFileSync(verdict.full));
+  } catch {
+    return send(404, 'text/plain', 'not found');
+  }
+};
+
+// ---- lesson pack drafts ---------------------------------------------------------------------------
+// Files in content/packs/ are brought in as drafts each time the server starts, for this computer's
+// own family (the one that was here before families existed, or the first one created here). Only
+// that family's signed-in parent can approve one, and an approved version is never replaced by a
+// changed file. Until the shared library exists (family slice F2), no other family receives them.
+const packDir = path.join(ROOT, 'content', 'packs');
+const packFiles = existsSync(packDir)
+  ? readdirSync(packDir).filter((f) => f.endsWith('.json')).sort().map((name) => ({ name, text: readFileSync(path.join(packDir, name), 'utf8') }))
+  : [];
+const homeFamily = db.sqlite.prepare("SELECT value FROM setting WHERE key = 'home_family'").get()?.value ?? null;
+const packImportProblems = homeFamily ? await importPackDrafts(db, homeFamily, packFiles, Date.now()) : [];
+for (const problem of packImportProblems) console.error(`Pack not imported: ${problem}`);
+
+// ---- test controls --------------------------------------------------------------------------------
+// Only when GEK_TEST_CONTROL names a file (the automated tests do; `npm start` never does). The file
+// may hold {"clockOffsetMs": n, "failSql": "text", "failTimes": n}: the clock offset lets a test
+// reach "the next school day", and failSql makes the next statements containing that text fail, to
+// prove a failed write leaves nothing half-saved.
+const controlFile = process.env.GEK_TEST_CONTROL;
+const readControl = () => {
+  if (!controlFile || !existsSync(controlFile)) return {};
+  try { return JSON.parse(readFileSync(controlFile, 'utf8')); } catch { return {}; }
+};
+const testControl = { now: () => Date.now() + (Number(readControl().clockOffsetMs) || 0) };
+if (controlFile) {
+  db.beforeExecute = (sql) => {
+    const control = readControl();
+    if (!control.failSql || !(control.failTimes > 0) || !sql.includes(control.failSql)) return;
+    writeFileSync(controlFile, JSON.stringify({ ...control, failTimes: control.failTimes - 1 }));
+    throw new Error(`forced test failure on: ${control.failSql}`);
+  };
+}
+
+// ---- API (private) ------------------------------------------------------------------------------
+const serveApi = async (req, res) => {
+  try {
+    if (!hostOk(req, apiServer.address().port)) { res.writeHead(421).end('wrong host'); return; }
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of req) {
+      size += chunk.length;
+      if (size > 1024 * 1024) { res.writeHead(413).end(); return; }
+      chunks.push(chunk);
+    }
+    const headers = new Headers();
+    for (const [name, value] of Object.entries(req.headers)) headers.set(name, Array.isArray(value) ? value.join(', ') : value);
+    const hasBody = !['GET', 'HEAD'].includes(req.method);
+    const request = new Request(new URL(req.url, apiOrigin), { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
+    // Who is calling, for the sign-up and recovery limits: the address of the connection itself.
+    // Headers such as X-Forwarded-For are never read. Under test control only, a test may name an
+    // address so that it can act as several different callers.
+    const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
+    const response = await handle(request, {
+      db, config, clientAddress, now: testControl.now, packImportProblems, packFiles, localHome: true, seedPacks: Boolean(controlFile) && process.env.GEK_TEST_SEED_PACKS !== '0', log: (m) => console.error(m),
+    });
+    const out = {};
+    response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
+    const cookies = response.headers.getSetCookie();
+    if (cookies.length) out['set-cookie'] = cookies;
+    res.writeHead(response.status, out);
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch (err) {
+    console.error(err);
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  }
+};
+
+// Unfinished sessions from before the open-check change get their start day (docs/PHASE_2B.md, slice 0).
+await backfillStartDays(db, config.schoolTz);
+
+// Everything is ready: the two servers start answering.
+siteHandler = serveSite;
+apiHandler = serveApi;
+
+// Nothing about any family is printed here.
+console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
+console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
+if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
+if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
+console.log('  Press Ctrl+C to stop.\n');
+
+shutdown = () => { siteServer.close(); apiServer.close(); db.close(); process.exit(0); };

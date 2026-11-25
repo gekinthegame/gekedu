@@ -1,0 +1,6 @@
+{
+  "comment": "The only files that may ever be published. Everything is denied unless it is under `root`, has an allowed extension, and passes the checks in tools/check-publishable.mjs. The local development server applies the same hard rules to every request. A file in which a family member's name appears as a whole word is held for a person to review; if it is a coincidence, record the file's SHA-256 under reviewedNameMatches (path -> sha256) and it becomes eligible until the file changes.",
+  "root": "site",
+  "extensions": [".html", ".css", ".js", ".json", ".webmanifest", ".svg", ".png", ".webp", ".ico", ".woff2", ".mp3"],
+  "maxFileBytes": 2000000
+}
