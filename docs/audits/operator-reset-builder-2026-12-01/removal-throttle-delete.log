@@ -1,0 +1,39 @@
+✖ a lost operator is removed with the server stopped, and nothing else changes (327.284917ms)
+✔ the reset refuses the superseded data folder and a folder with no database (100.189667ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 491.555333
+
+✖ failing tests:
+
+test at tests/api/reset-operator.test.mjs:41:1
+✖ a lost operator is removed with the server stopped, and nothing else changes (327.284917ms)
+  AssertionError [ERR_ASSERTION]: no operator rows left in throttle
+  + actual - expected
+  
+  + [
+  +   [Object: null prototype] {
+  +     failures: 1,
+  +     key: 'oprecover:92889ed1a60c44da129e209dfe1b7eb93612f9811a1383afef8decfe37e0119d',
+  +     locked_until: 0,
+  +     updated_at: 1796186690880
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/api/reset-operator.test.mjs:84:72)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { key: 'oprecover:92889ed1a60c44da129e209dfe1b7eb93612f9811a1383afef8decfe37e0119d', failures: 1, locked_until: 0, updated_at: 1796186690880 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

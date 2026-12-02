@@ -1,0 +1,43 @@
+✖ a lost operator is removed with the server stopped, and nothing else changes (273.92125ms)
+✔ the reset refuses the superseded data folder and a folder with no database (102.65875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 441.693083
+
+✖ failing tests:
+
+test at tests/api/reset-operator.test.mjs:41:1
+✖ a lost operator is removed with the server stopped, and nothing else changes (273.92125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nothing was changed/. Input:
+  
+  '\n' +
+    'Operator found on /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-RJ7jRd: 1 passkey(s), 1 sign-in(s).\n' +
+    '\n' +
+    'Done. The operator account was removed.\n' +
+    '\n' +
+    '  Backup taken first: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-RJ7jRd/backups/before-operator-reset-2026-12-02T04-44-51-588Z.sqlite\n' +
+    '\n' +
+    'Next:\n' +
+    '  1. npm start\n' +
+    '  2. Open the operator page it names and enter the one-time code it prints (valid for 15 minutes).\n' +
+    '  3. Save the new passkey, and write the new recovery code down somewhere safe.\n' +
+    '\n' +
+    'To undo this instead, see docs/RESTORE.md ("Removing a lost operator").\n' +
+    '\n'
+  
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/api/reset-operator.test.mjs:77:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\nOperator found on /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-RJ7jRd: 1 passkey(s), 1 sign-in(s).\n\nDone. The operator account was removed.\n\n  Backup taken first: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-RJ7jRd/backups/before-operator-reset-2026-12-02T04-44-51-588Z.sqlite\n\nNext:\n  1. npm start\n  2. Open the operator page it names and enter the one-time code it prints (valid for 15 minutes).\n  3. Save the new passkey, and write the new recovery code down somewhere safe.\n\nTo undo this instead, see docs/RESTORE.md ("Removing a lost operator").\n\n',
+    expected: /Nothing was changed/,
+    operator: 'match',
+    diff: 'simple'
+  }
