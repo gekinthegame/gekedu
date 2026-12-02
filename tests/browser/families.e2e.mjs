@@ -79,7 +79,7 @@ try {
     await page.click('#not-me');
     await page.waitFor('#who-title');
     await signIn('Adabelle');
-    assert.deepEqual(await keys(page), ['gek_identity_v1']);
+    assert.deepEqual(await keys(page), ['gek_identity_v1', 'gek_signin_v1']);
     const identity = await stored(page, 'gek_identity_v1');
     assert.deepEqual([identity.family, identity.child], [f.familyId, ada]);
     adaSession = identity.session;

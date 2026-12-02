@@ -1,0 +1,10 @@
+file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/direct.mjs:94
+    await Promise.race([gate.stopped, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('the paused write was never reached')), 5000); })]);
+                                                                                                   ^
+
+Error: the paused write was never reached
+    at Timeout.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/direct.mjs:94:100)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v25.9.0

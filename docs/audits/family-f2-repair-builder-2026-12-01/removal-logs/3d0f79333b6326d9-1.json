@@ -1,0 +1,53 @@
+{
+  "name": "api/src/app.js:707 family condition #33: \"SELECT origin, (SELECT id FROM child WHERE family_id = @family ORDER BY created_at, rowid LIMIT 1) AS first_c",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "work kept from before the upgrade goes to the upgraded family's own first child, though another family has an older child"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "work kept from before the upgrade goes to the upgraded family's own first child, though another family has an older child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-T3l5xD/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-T3l5xD/tests/unit/other-family-versions.test.mjs:126:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "work kept from before the upgrade goes to the upgraded family's own first child, though another family has an older child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-T3l5xD/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-T3l5xD/tests/unit/other-family-versions.test.mjs:126:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"work kept from before the upgrade goes to the upgraded family's own first child, though another family has an older child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-T3l5xD/tests/unit/other-family-versions.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\nfalse !== true\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\nfalse !== true\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-T3l5xD/tests/unit/other-family-versions.test.mjs:126:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

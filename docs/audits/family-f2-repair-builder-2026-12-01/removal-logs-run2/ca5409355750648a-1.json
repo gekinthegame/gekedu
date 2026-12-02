@@ -1,0 +1,91 @@
+{
+  "name": "api/src/learning.js rule: a parent is offered only released library versions",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved",
+    "L14, L15: an F1 installation with three families is upgraded with every record kept; the backup and the pre-F2 application are a working way back",
+    "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a draft is not offered to any family\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a draft is not offered to any family\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/families.test.mjs:473:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L14, L15: an F1 installation with three families is upgraded with every record kept; the backup and the pre-F2 application are a working way back",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/library-upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a draft is offered to nobody\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: '42c461b9d0d0b4c2990dc9551e517279200fd900f8d907adb6fd1d8a76937314',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Version 3, from before the library',\n+     version: 3\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a draft is offered to nobody\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: '42c461b9d0d0b4c2990dc9551e517279200fd900f8d907adb6fd1d8a76937314',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Version 3, from before the library',\n+     version: 3\n+   }\n+ ]\n- []\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/library-upgrade.test.mjs:174:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: 1,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: 1,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs:401:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a draft is not offered to any family\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a draft is not offered to any family\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/families.test.mjs:473:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L14, L15: an F1 installation with three families is upgraded with every record kept; the backup and the pre-F2 application are a working way back",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/library-upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a draft is offered to nobody\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: '42c461b9d0d0b4c2990dc9551e517279200fd900f8d907adb6fd1d8a76937314',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Version 3, from before the library',\n+     version: 3\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a draft is offered to nobody\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: null,\n+     sha256: '42c461b9d0d0b4c2990dc9551e517279200fd900f8d907adb6fd1d8a76937314',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Version 3, from before the library',\n+     version: 3\n+   }\n+ ]\n- []\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/library-upgrade.test.mjs:174:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: 1,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     differentInFamily: false,\n+     packId: 'math/MA.2.NSO.1.1',\n+     releasedAt: 1,\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\n+     standard: 'math/MA.2.NSO.1.1',\n+     title: 'Read and write numbers to 1,000',\n+     version: 1\n+   }\n+ ]\n- []\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs:401:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 3,
+      "passed": 198,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X14: on an installation of its own, lesson files are library drafts, and no family has a lesson until one is released and approved\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a draft is not offered to any family\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     differentInFamily: false,\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     releasedAt: null,\\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n+     standard: 'math/MA.2.NSO.1.1',\\n+     title: 'Read and write numbers to 1,000',\\n+     version: 1\\n+   }\\n+ ]\\n- []\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a draft is not offered to any family\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     differentInFamily: false,\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     releasedAt: null,\\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n+     standard: 'math/MA.2.NSO.1.1',\\n+     title: 'Read and write numbers to 1,000',\\n+     version: 1\\n+   }\\n+ ]\\n- []\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/families.test.mjs:473:14)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L14, L15: an F1 installation with three families is upgraded with every record kept; the backup and the pre-F2 application are a working way back\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/library-upgrade.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a draft is offered to nobody\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     differentInFamily: false,\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     releasedAt: null,\\n+     sha256: '42c461b9d0d0b4c2990dc9551e517279200fd900f8d907adb6fd1d8a76937314',\\n+     standard: 'math/MA.2.NSO.1.1',\\n+     title: 'Version 3, from before the library',\\n+     version: 3\\n+   }\\n+ ]\\n- []\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a draft is offered to nobody\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     differentInFamily: false,\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     releasedAt: null,\\n+     sha256: '42c461b9d0d0b4c2990dc9551e517279200fd900f8d907adb6fd1d8a76937314',\\n+     standard: 'math/MA.2.NSO.1.1',\\n+     title: 'Version 3, from before the library',\\n+     version: 3\\n+   }\\n+ ]\\n- []\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/api/library-upgrade.test.mjs:174:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     differentInFamily: false,\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     releasedAt: 1,\\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n+     standard: 'math/MA.2.NSO.1.1',\\n+     title: 'Read and write numbers to 1,000',\\n+     version: 1\\n+   }\\n+ ]\\n- []\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     differentInFamily: false,\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     releasedAt: 1,\\n+     sha256: 'be36c3dd78875a46f5b268507c6bf2816a863f535f3377e04b745616c86b9138',\\n+     standard: 'math/MA.2.NSO.1.1',\\n+     title: 'Read and write numbers to 1,000',\\n+     version: 1\\n+   }\\n+ ]\\n- []\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs:401:10\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-oAV3Ny/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":3,\"passed\":198,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

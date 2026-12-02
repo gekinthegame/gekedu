@@ -1,0 +1,72 @@
+{
+  "name": "api/src/library.js rule: a release is recorded only by the request that released it",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+    "L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "nothing was recorded as released\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: nothing was recorded as released\n\n1 !== 0\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:141:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a valid edit: nothing is recorded as released\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a valid edit: nothing is recorded as released\n\n1 !== 0\n\n    at stillDraft (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:170:14)\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:181:7)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:68:9)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:173:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "nothing was recorded as released\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: nothing was recorded as released\n\n1 !== 0\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:141:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a valid edit: nothing is recorded as released\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a valid edit: nothing is recorded as released\n\n1 !== 0\n\n    at stillDraft (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:170:14)\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:181:7)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:68:9)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:173:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 2,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"nothing was recorded as released\\n\\n1 !== 0\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: nothing was recorded as released\\n\\n1 !== 0\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:141:10)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a valid edit: nothing is recorded as released\\n\\n1 !== 0\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a valid edit: nothing is recorded as released\\n\\n1 !== 0\\n\\n    at stillDraft (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:170:14)\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:181:7)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:68:9)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-46irEF/tests/unit/library.test.mjs:173:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":2,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

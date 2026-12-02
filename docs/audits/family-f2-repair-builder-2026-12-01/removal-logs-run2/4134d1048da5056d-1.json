@@ -1,0 +1,72 @@
+{
+  "name": "api/src/learning.js rule: a bring-back of a withdrawn or retired version is refused whatever the child's state",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L5, L5a: a stop is one child's; a bring-back restores new work; neither touches the child's records, and each is recorded once",
+    "L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L5, L5a: a stop is one child's; a bring-back restores new work; neither touches the child's records, and each is recorded once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:341:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the other family's approved version does not make this family's retired one usable\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the other family's approved version does not make this family's retired one usable\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:521:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L5, L5a: a stop is one child's; a bring-back restores new work; neither touches the child's records, and each is recorded once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:341:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the other family's approved version does not make this family's retired one usable\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the other family's approved version does not make this family's retired one usable\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'not_available'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:521:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 2,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L5, L5a: a stop is one child's; a bring-back restores new work; neither touches the child's records, and each is recorded once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'not_available'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'not_available'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:341:10\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the other family's approved version does not make this family's retired one usable\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'not_available'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the other family's approved version does not make this family's retired one usable\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'not_available'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:521:10\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-ALT0Cm/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":2,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

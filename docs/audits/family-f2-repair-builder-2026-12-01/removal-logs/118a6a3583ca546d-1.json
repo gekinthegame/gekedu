@@ -1,0 +1,53 @@
+{
+  "name": "api/src/app.js rule: a change says which child it is for",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X4: a request that says it is for one child while another is signed in is refused before anything is written"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MJUGdU/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Adabelle's sibling: an answer\n+ actual - expected\n\n  [\n+   404,\n-   409,\n    {\n+     error: 'not_found'\n-     error: 'wrong_child'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Adabelle's sibling: an answer\n+ actual - expected\n\n  [\n+   404,\n-   409,\n    {\n+     error: 'not_found'\n-     error: 'wrong_child'\n    }\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MJUGdU/tests/api/families.test.mjs:246:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X4: a request that says it is for one child while another is signed in is refused before anything is written",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MJUGdU/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Adabelle's sibling: an answer\n+ actual - expected\n\n  [\n+   404,\n-   409,\n    {\n+     error: 'not_found'\n-     error: 'wrong_child'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Adabelle's sibling: an answer\n+ actual - expected\n\n  [\n+   404,\n-   409,\n    {\n+     error: 'not_found'\n-     error: 'wrong_child'\n    }\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MJUGdU/tests/api/families.test.mjs:246:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X4: a request that says it is for one child while another is signed in is refused before anything is written\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MJUGdU/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Adabelle's sibling: an answer\\n+ actual - expected\\n\\n  [\\n+   404,\\n-   409,\\n    {\\n+     error: 'not_found'\\n-     error: 'wrong_child'\\n    }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Adabelle's sibling: an answer\\n+ actual - expected\\n\\n  [\\n+   404,\\n-   409,\\n    {\\n+     error: 'not_found'\\n-     error: 'wrong_child'\\n    }\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-MJUGdU/tests/api/families.test.mjs:246:14)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

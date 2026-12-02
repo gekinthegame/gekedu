@@ -10,10 +10,17 @@
 //                      so until the server confirms, every page load checks this mark first and
 //                      shows the sign-in screen instead of putting the previous child back in.
 //
+//   gek_signin_v1      a random value that is replaced whenever anyone signs in or out in this
+//                      browser: a parent, a child or the operator. It names nobody. A grown-up's page
+//                      open in another tab sees it change and stops showing what it had (audit
+//                      finding F2-I1): the sign-in cookie is shared by every tab, so a page drawn
+//                      for one parent must not stay, or be finished, once another has signed in.
+//
 // Anyone using this same browser profile can read or remove these by hand; they are a safeguard
 // against mix-ups on a shared computer, not secrecy (docs/FAMILY_TRACK.md, "Browser storage").
 const IDENTITY_KEY = 'gek_identity_v1';
 const MARK_KEY = 'gek_signed_out_v1';
+const SIGNIN_KEY = 'gek_signin_v1';
 const ID = /^[A-Za-z0-9_-]{8,64}$/;
 
 let current = null;
@@ -77,4 +84,22 @@ export function onIdentityChange(handler) {
     }
     handler();
   });
+}
+
+// The sign-in value this tab last set itself or has already acted on. A different value in storage
+// means another tab signed someone in or out since.
+const readSignIn = () => { try { return localStorage.getItem(SIGNIN_KEY); } catch { return null; } };
+let seenSignIn = readSignIn();
+/** Say, to every other tab, that who is signed in here is changing or has changed. Says nothing about who. */
+export function announceSignInChange() {
+  try { localStorage.setItem(SIGNIN_KEY, crypto.randomUUID()); } catch { /* storage refused: other tabs are not told */ }
+  seenSignIn = readSignIn();
+}
+/** True if another tab signed someone in or out and this tab has not yet acted on it. */
+export const signInChangedElsewhere = () => readSignIn() !== seenSignIn;
+/** This tab has acted on the latest change: what it draws from now on is asked for afresh. */
+export function acceptSignIn() { seenSignIn = readSignIn(); }
+/** Call `handler` when another tab announces a sign-in or sign-out (or this browser's storage is cleared). */
+export function onSignInChange(handler) {
+  window.addEventListener('storage', (event) => { if ((event.key === SIGNIN_KEY || event.key === null) && signInChangedElsewhere()) handler(); });
 }

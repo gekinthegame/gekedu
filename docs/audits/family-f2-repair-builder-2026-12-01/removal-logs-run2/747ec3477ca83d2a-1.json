@@ -1,0 +1,72 @@
+{
+  "name": "api/src/learning.js rule: what is offered to a child: a withdrawn lesson is not offered",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:395:12\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "L9: started work stays on its version; new work uses the newest version approved for that child that passes the three rules",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'packVersion')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'packVersion')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:557:61\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:395:12\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L9: started work stays on its version; new work uses the newest version approved for that child that passes the three rules",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'packVersion')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'packVersion')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:557:61\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 2,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   'start',\\n+   undefined\\n-   'unavailable',\\n-   'waiting-on-content'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   'start',\\n+   undefined\\n-   'unavailable',\\n-   'waiting-on-content'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:395:12\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L9: started work stays on its version; new work uses the newest version approved for that child that passes the three rules\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'packVersion')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'packVersion')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:557:61\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pllLq6/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":2,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

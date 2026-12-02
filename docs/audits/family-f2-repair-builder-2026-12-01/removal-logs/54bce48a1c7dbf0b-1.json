@@ -1,0 +1,53 @@
+{
+  "name": "api/src/library.js rule: only a released version is withdrawn",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a draft cannot be withdrawn\n+ actual - expected\n\n  [\n+   500,\n+   'server_error'\n-   409,\n-   'not_released'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a draft cannot be withdrawn\n+ actual - expected\n\n  [\n+   500,\n+   'server_error'\n-   409,\n-   'not_released'\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs:131:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a draft cannot be withdrawn\n+ actual - expected\n\n  [\n+   500,\n+   'server_error'\n-   409,\n-   'not_released'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a draft cannot be withdrawn\n+ actual - expected\n\n  [\n+   500,\n+   'server_error'\n-   409,\n-   'not_released'\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs:131:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a draft cannot be withdrawn\\n+ actual - expected\\n\\n  [\\n+   500,\\n+   'server_error'\\n-   409,\\n-   'not_released'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a draft cannot be withdrawn\\n+ actual - expected\\n\\n  [\\n+   500,\\n+   'server_error'\\n-   409,\\n-   'not_released'\\n  ]\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs:131:10)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-EKd2qT/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

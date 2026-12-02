@@ -1,0 +1,12 @@
+Created synthetic parent A and child through the real UI.
+Held both real lesson-list responses in parent A tab.
+The shared cookies now authenticate parent B, verified from parent A tab.
+file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:105
+      if (Date.now() - started > timeout) throw new Error(`${this.name}: ${selector} never matched ${pattern}; it shows "${text}"`);
+                                                ^
+
+Error: parent A tab: #dash-student-name never matched /^AuditAlpha$/; it shows ""
+    at Page.waitForText (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:105:49)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/docs/audits/family-f2-2026-11-25/cross-parent-replies.mjs:66:3
+
+Node.js v25.9.0

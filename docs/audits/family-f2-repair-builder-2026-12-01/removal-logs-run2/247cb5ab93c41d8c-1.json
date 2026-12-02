@@ -1,0 +1,186 @@
+{
+  "name": "api/src/learning.js:557 child condition #18: FROM learning_session s WHERE s.child_id = @child ORDER BY s.started_at DESC, s.rowid DESC LIMIT 200`,",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+    "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+    "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+    "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+    "O9: a screen that does not know what is open cannot set it aside",
+    "O16: a check cannot be started on a version that is not approved for the child",
+    "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "227482f2-38f5-4118-ac53-021b0f9871f6\n\ntrue !== false\n",
+      "stack": "AssertionError [ERR_ASSERTION]: 227482f2-38f5-4118-ac53-021b0f9871f6\n\ntrue !== false\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs:203:152)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Benedikt\n+ actual - expected\n\n  [\n    [\n      '011e38ab-a7de-499d-a3ae-d21411a5c464',\n      'learn',\n      'completed',\n      4\n    ],\n+   [\n+     '011e38ab-a7de-499d-a3ae-d21411a5c464',\n+     'learn',\n+     'completed',\n+     4\n+   ],\n+   [\n+     'f16a647f-400a-47ce-b5ad-fdbe176c03d0',\n+     'mastery',\n+     'in-progress',\n+     0\n+   ],\n+   [\n+     '227482f2-38f5-4118-ac53-021b0f9871f6',\n+     'guided',\n+     'in-progress',\n+     2\n+   ],\n+   [\n+     'eb664822-fd2f-4ab2-922d-f73d4395f177',\n+     'learn',\n+     'completed',\n+     4\n+   ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Benedikt\n+ actual - expected\n\n  [\n    [\n      '011e38ab-a7de-499d-a3ae-d21411a5c464',\n      'learn',\n      'completed',\n      4\n    ],\n+   [\n+     '011e38ab-a7de-499d-a3ae-d21411a5c464',\n+     'learn',\n+     'completed',\n+     4\n+   ],\n+   [\n+     'f16a647f-400a-47ce-b5ad-fdbe176c03d0',\n+     'mastery',\n+     'in-progress',\n+     0\n+   ],\n+   [\n+     '227482f2-38f5-4118-ac53-021b0f9871f6',\n+     'guided',\n+     'in-progress',\n+     2\n+   ],\n+   [\n+     'eb664822-fd2f-4ab2-922d-f73d4395f177',\n+     'learn',\n+     'completed',\n+     4\n+   ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs:279:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "no lesson-step sessions were invented\n+ actual - expected\n\n  [\n+   'learn',\n    'mastery',\n    'mastery',\n    'practice'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: no lesson-step sessions were invented\n+ actual - expected\n\n  [\n+   'learn',\n    'mastery',\n    'mastery',\n    'practice'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:59:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n2 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:204:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a screen that does not know what is open cannot set it aside",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "no check was created and no try was used\n\n2 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: no check was created and no try was used\n\n2 !== 1\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:255:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O16: a check cannot be started on a version that is not approved for the child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:346:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the new family sees none of the first family's work\n+ actual - expected\n\n+ [\n+   {\n+     attempts: 5,\n+     completedAt: 1796173389467,\n+     counted: 0,\n+     firstTryCorrect: 5,\n+     id: '59d0c784-8d3c-4c8a-8d78-d9060d35b46a',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 5,\n+     schoolDay: '2026-12-01',\n+     setAside: 0,\n+     stage: 'guided',\n+     startedAt: 1795914689042,\n+     startedDay: '2026-11-28',\n+     status: 'completed'\n+   },\n+   {\n+     attempts: 4,\n+     completedAt: 1795914429042,\n+     counted: 0,\n+     firstTryCorrect: 4,\n+     id: '9ba1005a-aa12-4e9e-9f3a-128577e6e0be',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 4,\n+     schoolDay: '2026-11-20',\n+     setAside: 0,\n+     stage: 'learn',\n+     startedAt: 1795914190042,\n+     startedDay: '2026-11-20',\n+     status: 'completed'\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the new family sees none of the first family's work\n+ actual - expected\n\n+ [\n+   {\n+     attempts: 5,\n+     completedAt: 1796173389467,\n+     counted: 0,\n+     firstTryCorrect: 5,\n+     id: '59d0c784-8d3c-4c8a-8d78-d9060d35b46a',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 5,\n+     schoolDay: '2026-12-01',\n+     setAside: 0,\n+     stage: 'guided',\n+     startedAt: 1795914689042,\n+     startedDay: '2026-11-28',\n+     status: 'completed'\n+   },\n+   {\n+     attempts: 4,\n+     completedAt: 1795914429042,\n+     counted: 0,\n+     firstTryCorrect: 4,\n+     id: '9ba1005a-aa12-4e9e-9f3a-128577e6e0be',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 4,\n+     schoolDay: '2026-11-20',\n+     setAside: 0,\n+     stage: 'learn',\n+     startedAt: 1795914190042,\n+     startedDay: '2026-11-20',\n+     status: 'completed'\n+   }\n+ ]\n- []\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/upgrade.test.mjs:134:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling's record, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n...\n    log: 0,\n+   sessions: 5\n-   sessions: 0\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling's record, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n...\n    log: 0,\n+   sessions: 5\n-   sessions: 0\n  }\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs:55:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "227482f2-38f5-4118-ac53-021b0f9871f6\n\ntrue !== false\n",
+      "stack": "AssertionError [ERR_ASSERTION]: 227482f2-38f5-4118-ac53-021b0f9871f6\n\ntrue !== false\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs:203:152)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Benedikt\n+ actual - expected\n\n  [\n    [\n      '011e38ab-a7de-499d-a3ae-d21411a5c464',\n      'learn',\n      'completed',\n      4\n    ],\n+   [\n+     '011e38ab-a7de-499d-a3ae-d21411a5c464',\n+     'learn',\n+     'completed',\n+     4\n+   ],\n+   [\n+     'f16a647f-400a-47ce-b5ad-fdbe176c03d0',\n+     'mastery',\n+     'in-progress',\n+     0\n+   ],\n+   [\n+     '227482f2-38f5-4118-ac53-021b0f9871f6',\n+     'guided',\n+     'in-progress',\n+     2\n+   ],\n+   [\n+     'eb664822-fd2f-4ab2-922d-f73d4395f177',\n+     'learn',\n+     'completed',\n+     4\n+   ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Benedikt\n+ actual - expected\n\n  [\n    [\n      '011e38ab-a7de-499d-a3ae-d21411a5c464',\n      'learn',\n      'completed',\n      4\n    ],\n+   [\n+     '011e38ab-a7de-499d-a3ae-d21411a5c464',\n+     'learn',\n+     'completed',\n+     4\n+   ],\n+   [\n+     'f16a647f-400a-47ce-b5ad-fdbe176c03d0',\n+     'mastery',\n+     'in-progress',\n+     0\n+   ],\n+   [\n+     '227482f2-38f5-4118-ac53-021b0f9871f6',\n+     'guided',\n+     'in-progress',\n+     2\n+   ],\n+   [\n+     'eb664822-fd2f-4ab2-922d-f73d4395f177',\n+     'learn',\n+     'completed',\n+     4\n+   ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs:279:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "no lesson-step sessions were invented\n+ actual - expected\n\n  [\n+   'learn',\n    'mastery',\n    'mastery',\n    'practice'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: no lesson-step sessions were invented\n+ actual - expected\n\n  [\n+   'learn',\n    'mastery',\n    'mastery',\n    'practice'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:59:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n2 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:204:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a screen that does not know what is open cannot set it aside",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "no check was created and no try was used\n\n2 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: no check was created and no try was used\n\n2 !== 1\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:255:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O16: a check cannot be started on a version that is not approved for the child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:346:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/upgrade.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the new family sees none of the first family's work\n+ actual - expected\n\n+ [\n+   {\n+     attempts: 5,\n+     completedAt: 1796173389467,\n+     counted: 0,\n+     firstTryCorrect: 5,\n+     id: '59d0c784-8d3c-4c8a-8d78-d9060d35b46a',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 5,\n+     schoolDay: '2026-12-01',\n+     setAside: 0,\n+     stage: 'guided',\n+     startedAt: 1795914689042,\n+     startedDay: '2026-11-28',\n+     status: 'completed'\n+   },\n+   {\n+     attempts: 4,\n+     completedAt: 1795914429042,\n+     counted: 0,\n+     firstTryCorrect: 4,\n+     id: '9ba1005a-aa12-4e9e-9f3a-128577e6e0be',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 4,\n+     schoolDay: '2026-11-20',\n+     setAside: 0,\n+     stage: 'learn',\n+     startedAt: 1795914190042,\n+     startedDay: '2026-11-20',\n+     status: 'completed'\n+   }\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the new family sees none of the first family's work\n+ actual - expected\n\n+ [\n+   {\n+     attempts: 5,\n+     completedAt: 1796173389467,\n+     counted: 0,\n+     firstTryCorrect: 5,\n+     id: '59d0c784-8d3c-4c8a-8d78-d9060d35b46a',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 5,\n+     schoolDay: '2026-12-01',\n+     setAside: 0,\n+     stage: 'guided',\n+     startedAt: 1795914689042,\n+     startedDay: '2026-11-28',\n+     status: 'completed'\n+   },\n+   {\n+     attempts: 4,\n+     completedAt: 1795914429042,\n+     counted: 0,\n+     firstTryCorrect: 4,\n+     id: '9ba1005a-aa12-4e9e-9f3a-128577e6e0be',\n+     packId: 'math/MA.2.NSO.1.1',\n+     packVersion: 1,\n+     passed: 1,\n+     percent: 100,\n+     required: 4,\n+     schoolDay: '2026-11-20',\n+     setAside: 0,\n+     stage: 'learn',\n+     startedAt: 1795914190042,\n+     startedDay: '2026-11-20',\n+     status: 'completed'\n+   }\n+ ]\n- []\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/upgrade.test.mjs:134:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling's record, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n...\n    log: 0,\n+   sessions: 5\n-   sessions: 0\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling's record, after a first passed check\n+ actual - expected\n... Skipped lines\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n...\n    log: 0,\n+   sessions: 5\n-   sessions: 0\n  }\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs:55:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs:62:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 8,
+      "passed": 193,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"227482f2-38f5-4118-ac53-021b0f9871f6\\n\\ntrue !== false\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: 227482f2-38f5-4118-ac53-021b0f9871f6\\n\\ntrue !== false\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs:203:152)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Benedikt\\n+ actual - expected\\n\\n  [\\n    [\\n      '011e38ab-a7de-499d-a3ae-d21411a5c464',\\n      'learn',\\n      'completed',\\n      4\\n    ],\\n+   [\\n+     '011e38ab-a7de-499d-a3ae-d21411a5c464',\\n+     'learn',\\n+     'completed',\\n+     4\\n+   ],\\n+   [\\n+     'f16a647f-400a-47ce-b5ad-fdbe176c03d0',\\n+     'mastery',\\n+     'in-progress',\\n+     0\\n+   ],\\n+   [\\n+     '227482f2-38f5-4118-ac53-021b0f9871f6',\\n+     'guided',\\n+     'in-progress',\\n+     2\\n+   ],\\n+   [\\n+     'eb664822-fd2f-4ab2-922d-f73d4395f177',\\n+     'learn',\\n+     'completed',\\n+     4\\n+   ]\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Benedikt\\n+ actual - expected\\n\\n  [\\n    [\\n      '011e38ab-a7de-499d-a3ae-d21411a5c464',\\n      'learn',\\n      'completed',\\n      4\\n    ],\\n+   [\\n+     '011e38ab-a7de-499d-a3ae-d21411a5c464',\\n+     'learn',\\n+     'completed',\\n+     4\\n+   ],\\n+   [\\n+     'f16a647f-400a-47ce-b5ad-fdbe176c03d0',\\n+     'mastery',\\n+     'in-progress',\\n+     0\\n+   ],\\n+   [\\n+     '227482f2-38f5-4118-ac53-021b0f9871f6',\\n+     'guided',\\n+     'in-progress',\\n+     2\\n+   ],\\n+   [\\n+     'eb664822-fd2f-4ab2-922d-f73d4395f177',\\n+     'learn',\\n+     'completed',\\n+     4\\n+   ]\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/families.test.mjs:279:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O2, O3: passing without the lesson counts one day, frees the lesson, and two days give mastery\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"no lesson-step sessions were invented\\n+ actual - expected\\n\\n  [\\n+   'learn',\\n    'mastery',\\n    'mastery',\\n    'practice'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: no lesson-step sessions were invented\\n+ actual - expected\\n\\n  [\\n+   'learn',\\n    'mastery',\\n    'mastery',\\n    'practice'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:59:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n2 !== 1\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n2 !== 1\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:204:12\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a screen that does not know what is open cannot set it aside\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"no check was created and no try was used\\n\\n2 !== 1\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: no check was created and no try was used\\n\\n2 !== 1\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:255:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O16: a check cannot be started on a version that is not approved for the child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n1 !== 0\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n1 !== 0\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:346:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/upgrade.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the new family sees none of the first family's work\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     attempts: 5,\\n+     completedAt: 1796173389467,\\n+     counted: 0,\\n+     firstTryCorrect: 5,\\n+     id: '59d0c784-8d3c-4c8a-8d78-d9060d35b46a',\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     packVersion: 1,\\n+     passed: 1,\\n+     percent: 100,\\n+     required: 5,\\n+     schoolDay: '2026-12-01',\\n+     setAside: 0,\\n+     stage: 'guided',\\n+     startedAt: 1795914689042,\\n+     startedDay: '2026-11-28',\\n+     status: 'completed'\\n+   },\\n+   {\\n+     attempts: 4,\\n+     completedAt: 1795914429042,\\n+     counted: 0,\\n+     firstTryCorrect: 4,\\n+     id: '9ba1005a-aa12-4e9e-9f3a-128577e6e0be',\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     packVersion: 1,\\n+     passed: 1,\\n+     percent: 100,\\n+     required: 4,\\n+     schoolDay: '2026-11-20',\\n+     setAside: 0,\\n+     stage: 'learn',\\n+     startedAt: 1795914190042,\\n+     startedDay: '2026-11-20',\\n+     status: 'completed'\\n+   }\\n+ ]\\n- []\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the new family sees none of the first family's work\\n+ actual - expected\\n\\n+ [\\n+   {\\n+     attempts: 5,\\n+     completedAt: 1796173389467,\\n+     counted: 0,\\n+     firstTryCorrect: 5,\\n+     id: '59d0c784-8d3c-4c8a-8d78-d9060d35b46a',\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     packVersion: 1,\\n+     passed: 1,\\n+     percent: 100,\\n+     required: 5,\\n+     schoolDay: '2026-12-01',\\n+     setAside: 0,\\n+     stage: 'guided',\\n+     startedAt: 1795914689042,\\n+     startedDay: '2026-11-28',\\n+     status: 'completed'\\n+   },\\n+   {\\n+     attempts: 4,\\n+     completedAt: 1795914429042,\\n+     counted: 0,\\n+     firstTryCorrect: 4,\\n+     id: '9ba1005a-aa12-4e9e-9f3a-128577e6e0be',\\n+     packId: 'math/MA.2.NSO.1.1',\\n+     packVersion: 1,\\n+     passed: 1,\\n+     percent: 100,\\n+     required: 4,\\n+     schoolDay: '2026-11-20',\\n+     setAside: 0,\\n+     stage: 'learn',\\n+     startedAt: 1795914190042,\\n+     startedDay: '2026-11-20',\\n+     status: 'completed'\\n+   }\\n+ ]\\n- []\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/api/upgrade.test.mjs:134:12)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the sibling's record, after a first passed check\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    lesson: [\\n      [\\n        0,\\n        false,\\n...\\n    log: 0,\\n+   sessions: 5\\n-   sessions: 0\\n  }\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the sibling's record, after a first passed check\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    lesson: [\\n      [\\n        0,\\n        false,\\n...\\n    log: 0,\\n+   sessions: 5\\n-   sessions: 0\\n  }\\n\\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs:55:14)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-OQqjyR/tests/unit/children.test.mjs:62:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":8,\"passed\":193,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

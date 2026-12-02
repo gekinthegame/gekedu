@@ -154,6 +154,57 @@ test('L3: a release names the exact bytes; a draft that changed since the look, 
   assert.equal(count(db, "SELECT COUNT(*) AS n FROM library_event WHERE event = 'withdrawn'"), 1);
 }, { library: 'drafts' }));
 
+// Audit finding F2-I2: the hash a release names, the draft that is checked, and the write are bound to
+// the same bytes. Each case replaces the draft while the release waits to write.
+test('L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ', async () => {
+  const variant = (change) => { const pack = JSON.parse(TEXT); change(pack); const text = JSON.stringify(pack); return { text, sha256: createHash('sha256').update(text).digest('hex') }; };
+  const replacements = {
+    'a valid edit': variant((pack) => { pack.title = 'Edited after the look'; }),
+    'an invalid lesson': variant((pack) => { delete pack.stages.mastery; }),
+    'a lesson that pins a theme': variant((pack) => { delete pack.themeExempt; pack.theme = { themeId: 'superheroes', version: 1, manifestSha256: 'a'.repeat(64) }; }),
+  };
+  for (const [what, B] of Object.entries(replacements)) {
+    assert.notEqual(B.sha256, SHA);
+    const stillDraft = (db, sha256, message) => {
+      assert.deepEqual(rows(db, 'SELECT state, sha256, released_at FROM library_pack'), [{ state: 'draft', sha256, released_at: null }], `${what}: ${message}`);
+      assert.equal(count(db, "SELECT COUNT(*) AS n FROM library_event WHERE event = 'released'"), 0, `${what}: nothing is recorded as released`);
+    };
+    // The request names A, A is stored and checked; B replaces it before the write.
+    await world(async (db) => {
+      const desk = await operatorOf(db);
+      const { gate, slow } = slowAs(db, desk, writes("SET state = 'released'"));
+      const pending = slow.post(`/api/operator/library/${P}/1/release`, { sha256: SHA });
+      await waitForGate(gate);
+      assert.deepEqual(await importLibraryDrafts(db, [{ name: 'replacement.json', text: B.text }], Date.now()), []);
+      gate.release();
+      assert.deepEqual(reply(await pending), [409, 'changed_since_preview'], `${what}: asked for A, replaced by B`);
+      stillDraft(db, B.sha256, 'the replacement is still a draft');
+      // Released only by a request that names what is stored and passes the check on it.
+      const res = await desk.post(`/api/operator/library/${P}/1/release`, { sha256: B.sha256 });
+      if (what === 'a valid edit') {
+        assert.equal(res.status, 200);
+        assert.deepEqual(rows(db, "SELECT detail FROM library_event WHERE event = 'released'"), [{ detail: B.sha256.slice(0, 12) }], 'the record names the bytes that were checked and released');
+        assert.deepEqual(res.json.pack.problems, []);
+      } else {
+        assert.deepEqual(reply(res), [409, what === 'an invalid lesson' ? 'pack_invalid' : 'themes_not_available']);
+        stillDraft(db, B.sha256, 'a replacement that fails the check is never released');
+      }
+    }, { library: 'drafts' });
+    // The request names B while A is stored: refused at the look, before anything is checked or written.
+    await world(async (db) => {
+      const desk = await operatorOf(db);
+      let reachedTheWrite = false;
+      const { slow } = slowAs(db, desk, (statements) => { if (writes("SET state = 'released'")(statements)) reachedTheWrite = true; return false; });
+      assert.deepEqual(reply(await slow.post(`/api/operator/library/${P}/1/release`, { sha256: B.sha256 })), [409, 'changed_since_preview'], `${what}: asked for B while A is stored`);
+      assert.equal(reachedTheWrite, false, `${what}: a request naming other bytes does not reach the write`);
+      stillDraft(db, SHA, 'the stored draft is untouched');
+      // ...and still refused when B then replaces A: B was never looked at as the stored draft by this request.
+      assert.deepEqual(await importLibraryDrafts(db, [{ name: 'replacement.json', text: B.text }], Date.now()), []);
+      stillDraft(db, B.sha256, 'the replacement is a draft');
+    }, { library: 'drafts' });
+  }
+});
+
 test('a draft with problems, a lesson that pins a theme, and a test lesson where those are not allowed cannot be released', () => world(async (db) => {
   const desk = await operatorOf(db);
   const draft = async (version, change) => {
@@ -284,7 +335,12 @@ test('L5, L5a: a stop is one child\'s; a bring-back restores new work; neither t
   assert.equal((await withdraw(desk)).status, 200);
   const before = familyRows(db, F.familyId);
   assert.deepEqual(reply(await bringBack(F.parent, two)), [409, 'not_available']);
-  assert.equal(familyRows(db, F.familyId), before);
+  // The refusal comes first, whatever the child's state: the first child still has it approved,
+  // and is not told "nothing to do" about a lesson that can no longer be brought back.
+  assert.equal(rows(db, 'SELECT state FROM child_lesson WHERE child_id = ?', one)[0].state, 'approved');
+  assert.deepEqual(reply(await bringBack(F.parent, one)), [409, 'not_available']);
+  assert.equal(familyRows(db, F.familyId), before, 'neither refusal wrote anything');
+  assert.equal(events(db, F.familyId, 'lesson_brought_back'), 1);
 }));
 
 test("L5a: a bring-back is for the one child and the one version named", () => world(async (db) => {
@@ -460,6 +516,10 @@ test('L8, L16: a version retired under the old rule starts no new work, even at 
   assert.deepEqual([count(db, 'SELECT COUNT(*) AS n FROM learning_session WHERE family_id = ?', F.familyId), count(db, 'SELECT COUNT(*) AS n FROM child_lesson WHERE child_id = ?', two), count(db, 'SELECT COUNT(*) AS n FROM approval_request WHERE family_id = ?', F.familyId)], [0, 0, 0]);
   // Afterwards: nothing is on offer to the child, and a stopped child cannot be brought back.
   assert.deepEqual([(await lessonOf(first)).action, (await lessonOf(first)).reason], ['unavailable', 'waiting-on-content']);
+  // A retired version is refused first, whatever the child's state: here the child still has it approved.
+  const untouched = familyRows(db, F.familyId);
+  assert.deepEqual(reply(await bringBack(F.parent, one)), [409, 'not_available'], "the other family's approved version does not make this family's retired one usable");
+  assert.equal(familyRows(db, F.familyId), untouched);
   assert.equal((await stopLesson(F.parent, one)).json.state, 'stopped');
   assert.deepEqual(reply(await bringBack(F.parent, one)), [409, 'not_available']);
   assert.equal((await startStep(B.student)).status, 200, "the other family's lesson is its own");

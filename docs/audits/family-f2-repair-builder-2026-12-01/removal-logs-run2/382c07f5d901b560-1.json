@@ -1,0 +1,72 @@
+{
+  "name": "api/src/library.js rule: a release is refused unless the request names the hash of the draft that is read and checked",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+    "L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:129:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a valid edit: asked for B while A is stored\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a valid edit: asked for B while A is stored\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:198:14)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:68:9)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:194:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:129:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a valid edit: asked for B while A is stored\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a valid edit: asked for B while A is stored\n+ actual - expected\n\n  [\n+   200,\n+   null\n-   409,\n-   'changed_since_preview'\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:198:14)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:68:9)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:194:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 2,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L3: a release names the exact bytes; a draft that changed since the look, even at the last moment, is not released\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'changed_since_preview'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'changed_since_preview'\\n  ]\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:129:10)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L3: a release never releases bytes it did not check, whichever way the request and a replaced draft differ\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a valid edit: asked for B while A is stored\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'changed_since_preview'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a valid edit: asked for B while A is stored\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   null\\n-   409,\\n-   'changed_since_preview'\\n  ]\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:198:14)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:68:9)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JLQORk/tests/unit/library.test.mjs:194:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":2,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

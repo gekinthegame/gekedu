@@ -1,0 +1,91 @@
+{
+  "name": "api/src/learning.js rule: an approval of a library version that is not released is refused, and named",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L4: approving several is all or nothing, is recorded once, and a resent request never applies again",
+    "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+    "L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L4: approving several is all or nothing, is recorded once, and a resent request never applies again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 2\n-   }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 2\n-   }\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:264:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:404:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:667:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L4: approving several is all or nothing, is recorded once, and a resent request never applies again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 2\n-   }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 2\n-   }\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:264:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:404:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      409,\n      'not_available'\n    ],\n+   undefined\n-   {\n-     packId: 'math/MA.2.NSO.1.1',\n-     version: 1\n-   }\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:667:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 3,
+      "passed": 198,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L4: approving several is all or nothing, is recorded once, and a resent request never applies again\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      409,\\n      'not_available'\\n    ],\\n+   undefined\\n-   {\\n-     packId: 'math/MA.2.NSO.1.1',\\n-     version: 2\\n-   }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      409,\\n      'not_available'\\n    ],\\n+   undefined\\n-   {\\n-     packId: 'math/MA.2.NSO.1.1',\\n-     version: 2\\n-   }\\n  ]\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:264:10)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      409,\\n      'not_available'\\n    ],\\n+   undefined\\n-   {\\n-     packId: 'math/MA.2.NSO.1.1',\\n-     version: 1\\n-   }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      409,\\n      'not_available'\\n    ],\\n+   undefined\\n-   {\\n-     packId: 'math/MA.2.NSO.1.1',\\n-     version: 1\\n-   }\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:404:10\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      409,\\n      'not_available'\\n    ],\\n+   undefined\\n-   {\\n-     packId: 'math/MA.2.NSO.1.1',\\n-     version: 1\\n-   }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    [\\n      409,\\n      'not_available'\\n    ],\\n+   undefined\\n-   {\\n-     packId: 'math/MA.2.NSO.1.1',\\n-     version: 1\\n-   }\\n  ]\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:667:10)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-cLUAbm/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":3,\"passed\":198,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

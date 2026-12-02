@@ -1,0 +1,129 @@
+{
+  "name": "api/src/learning.js:130 family condition #4: WHERE p.family_id = @family AND cl.child_id = @child AND p.pack_id = ? AND cl.state = 'approved' AND p.state =",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+    "L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back",
+    "L10: the database refuses any change to a released library version, and to a family's version, including a change of where its text comes from",
+    "a stopped lesson keeps its own family's title, though another family has its own lesson under the same number with another title"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:395:12\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:518:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L10: the database refuses any change to a released library version, and to a family's version, including a change of where its text comes from",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:584:34\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a stopped lesson keeps its own family's title, though another family has its own lesson under the same number with another title",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the other family sees its own title\n+ actual - expected\n\n+ 'Read and write numbers to 1,000'\n- 'A title only family B has'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the other family sees its own title\n+ actual - expected\n\n+ 'Read and write numbers to 1,000'\n- 'A title only family B has'\n\n    at twoFamilies.bOwn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs:45:10)\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'title')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'title')\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:701:62)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:395:12\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'start',\n+   undefined\n-   'unavailable',\n-   'waiting-on-content'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:518:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L10: the database refuses any change to a released library version, and to a family's version, including a change of where its text comes from",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:584:34\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'title')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'title')\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:701:62)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a stopped lesson keeps its own family's title, though another family has its own lesson under the same number with another title",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the other family sees its own title\n+ actual - expected\n\n+ 'Read and write numbers to 1,000'\n- 'A title only family B has'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the other family sees its own title\n+ actual - expected\n\n+ 'Read and write numbers to 1,000'\n- 'A title only family B has'\n\n    at twoFamilies.bOwn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs:45:10)\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 5,
+      "passed": 196,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L6, L7: a withdrawal stops new work on that exact lesson everywhere, lets started work finish, and writes nothing in any family\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   'start',\\n+   undefined\\n-   'unavailable',\\n-   'waiting-on-content'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   'start',\\n+   undefined\\n-   'unavailable',\\n-   'waiting-on-content'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:395:12\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L8, L16: a version retired under the old rule starts no new work, even at the moment of writing, and cannot be approved or brought back\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   'start',\\n+   undefined\\n-   'unavailable',\\n-   'waiting-on-content'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   'start',\\n+   undefined\\n-   'unavailable',\\n-   'waiting-on-content'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:518:10\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L10: the database refuses any change to a released library version, and to a family's version, including a change of where its text comes from\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:584:34\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L16: lessons from before the library keep working, per child; a child added later starts empty and can be given one\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'title')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'title')\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:701:62)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a stopped lesson keeps its own family's title, though another family has its own lesson under the same number with another title\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the other family sees its own title\\n+ actual - expected\\n\\n+ 'Read and write numbers to 1,000'\\n- 'A title only family B has'\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the other family sees its own title\\n+ actual - expected\\n\\n+ 'Read and write numbers to 1,000'\\n- 'A title only family B has'\\n\\n    at twoFamilies.bOwn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs:45:10)\\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-VK8FF8/tests/unit/other-family-versions.test.mjs:33:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":5,\"passed\":196,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

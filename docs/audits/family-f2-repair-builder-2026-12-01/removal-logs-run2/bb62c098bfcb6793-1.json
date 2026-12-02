@@ -1,0 +1,148 @@
+{
+  "name": "api/src/app.js:562 family condition #16: const meta = await db.run('DELETE FROM passkey WHERE id = ? AND family_id = @family AND (SELECT COUNT(*) FROM ",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "a second passkey can be added and removed, but the last passkey cannot be removed",
+    "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+    "replacing the recovery code ends a recovery that had already started with the old code",
+    "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+    "logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names",
+    "each family's security log holds its own events, no other family's, and no secrets"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "a second passkey can be added and removed, but the last passkey cannot be removed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a family's last passkey stays, however many other families have\n+ actual - expected\n\n  [\n+   200,\n+   undefined\n-   409,\n-   'last_passkey'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a family's last passkey stays, however many other families have\n+ actual - expected\n\n  [\n+   200,\n+   undefined\n-   409,\n-   'last_passkey'\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:236:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:273:20)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code ends a recovery that had already started with the old code",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:309:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:341:29)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:364:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:380:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "a second passkey can be added and removed, but the last passkey cannot be removed",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "a family's last passkey stays, however many other families have\n+ actual - expected\n\n  [\n+   200,\n+   undefined\n-   409,\n-   'last_passkey'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: a family's last passkey stays, however many other families have\n+ actual - expected\n\n  [\n+   200,\n+   undefined\n-   409,\n-   'last_passkey'\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:236:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:273:20)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "replacing the recovery code ends a recovery that had already started with the old code",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:309:18)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:341:29)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:364:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "each family's security log holds its own events, no other family's, and no secrets",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n401 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n401 !== 200\n\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:380:13)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 6,
+      "passed": 195,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"a second passkey can be added and removed, but the last passkey cannot be removed\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"a family's last passkey stays, however many other families have\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   undefined\\n-   409,\\n-   'last_passkey'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: a family's last passkey stays, however many other families have\\n+ actual - expected\\n\\n  [\\n+   200,\\n+   undefined\\n-   409,\\n-   'last_passkey'\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:236:10)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7c: finishing recovery replaces the code and ends that family's other sessions; the other family is untouched\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:273:20)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"replacing the recovery code ends a recovery that had already started with the old code\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:309:18)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X7c: wrong recovery codes are limited by who is asking; a parent somewhere else still recovers\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:341:29)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"logout ends the session; the old cookie stops working; a named sign-out ends only the sign-in it names\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:364:13)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"each family's security log holds its own events, no other family's, and no secrets\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n401 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n401 !== 200\\n\\n    at signedIn (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:17:83)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-zcZMx0/tests/api/auth.test.mjs:380:13)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":6,\"passed\":195,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

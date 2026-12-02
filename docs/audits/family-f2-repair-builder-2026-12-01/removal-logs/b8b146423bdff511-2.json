@@ -1,0 +1,53 @@
+{
+  "name": "api/src/app.js:430 family condition #4: db.stmt('UPDATE passkey SET sign_count = ?, last_used_at = ? WHERE id = ? AND family_id = @family', verified.s",
+  "equivalent": null,
+  "control": false,
+  "attempt": 2,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "a sign-in that finishes after its passkey was removed never touches a passkey another family now holds under that id"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "a sign-in that finishes after its passkey was removed never touches a passkey another family now holds under that id",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the other family's passkey is exactly as it was\n+ actual - expected\n\n  [\n    {\n      family_id: 'ZwRpTyX4XrPniq-V',\n+     last_used_at: 1796171869787,\n+     sign_count: 1\n-     last_used_at: null,\n-     sign_count: 41\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the other family's passkey is exactly as it was\n+ actual - expected\n\n  [\n    {\n      family_id: 'ZwRpTyX4XrPniq-V',\n+     last_used_at: 1796171869787,\n+     sign_count: 1\n-     last_used_at: null,\n-     sign_count: 41\n    }\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs:111:10\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "a sign-in that finishes after its passkey was removed never touches a passkey another family now holds under that id",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the other family's passkey is exactly as it was\n+ actual - expected\n\n  [\n    {\n      family_id: 'ZwRpTyX4XrPniq-V',\n+     last_used_at: 1796171869787,\n+     sign_count: 1\n-     last_used_at: null,\n-     sign_count: 41\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the other family's passkey is exactly as it was\n+ actual - expected\n\n  [\n    {\n      family_id: 'ZwRpTyX4XrPniq-V',\n+     last_used_at: 1796171869787,\n+     sign_count: 1\n-     last_used_at: null,\n-     sign_count: 41\n    }\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs:111:10\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"a sign-in that finishes after its passkey was removed never touches a passkey another family now holds under that id\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the other family's passkey is exactly as it was\\n+ actual - expected\\n\\n  [\\n    {\\n      family_id: 'ZwRpTyX4XrPniq-V',\\n+     last_used_at: 1796171869787,\\n+     sign_count: 1\\n-     last_used_at: null,\\n-     sign_count: 41\\n    }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the other family's passkey is exactly as it was\\n+ actual - expected\\n\\n  [\\n    {\\n      family_id: 'ZwRpTyX4XrPniq-V',\\n+     last_used_at: 1796171869787,\\n+     sign_count: 1\\n-     last_used_at: null,\\n-     sign_count: 41\\n    }\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs:111:10\\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-sOtITb/tests/unit/other-family-versions.test.mjs:33:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

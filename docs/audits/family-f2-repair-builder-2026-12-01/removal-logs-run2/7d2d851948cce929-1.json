@@ -1,0 +1,31 @@
+{
+  "name": "api/src/app.js rule: a recovery sign-in is made only while the code still belongs to that family",
+  "equivalent": "U7: a recovery code belongs to one family only (the database refuses a second family with the same code), so the code alone decides the family",
+  "control": false,
+  "attempt": 1,
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "passed",
+  "failed": [],
+  "why": "",
+  "assertions": [],
+  "otherFailures": [],
+  "failures": [],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 0,
+      "passed": 201,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": true
+  },
+  "report": "{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":0,\"passed\":201,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":true}\n",
+  "stderr": ""
+}

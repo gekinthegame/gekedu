@@ -1,0 +1,59 @@
+Browser: Chrome/158.0.8127.107
+
+  ok   set-up: the operator opens sign-up; parent A has two children and one released lesson to approve
+  ok   the lesson lists is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  FAIL the lesson lists is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+       first tab (parent A): timed out waiting for #signin-changed-title. Page shows: Parent
+Sign out
+
+Your family's lessons
+
+No lessons yet. Lessons you approve from the library appear here.
+
+Library
+
+Lessons GEK has released. None reaches a child until you approve it for that child.
+
+Read and write numbers to 1,000
+— math/MA.2.NSO.1.1, version 1
+Preview
+
+Approve the lessons ticked above for:
+
+Adabelle
+Benedikt
+Approve these lessons
+
+Show the learning record of: AdabelleBenedikt
+
+
+
+Parent tabs browser check FAILED: Error: first tab (parent A): timed out waiting for #signin-changed-title. Page shows: Parent
+Sign out
+
+Your family's lessons
+
+No lessons yet. Lessons you approve from the library appear here.
+
+Library
+
+Lessons GEK has released. None reaches a child until you approve it for that child.
+
+Read and write numbers to 1,000
+— math/MA.2.NSO.1.1, version 1
+Preview
+
+Approve the lessons ticked above for:
+
+Adabelle
+Benedikt
+Approve these lessons
+
+Show the learning record of: AdabelleBenedikt
+
+
+    at Page.waitFor (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:94:15)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/parent-tabs.e2e.mjs:174:7
+    at async step (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:182:11)
+    at async scenario (file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/parent-tabs.e2e.mjs:157:5)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/parent-tabs.e2e.mjs:215:3

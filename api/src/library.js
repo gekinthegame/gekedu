@@ -124,14 +124,20 @@ export function registerLibrary({ route, OPERATOR }) {
     return { pack: describe(c.config, row), preview: previewOf(c.config, row) };
   });
 
-  // A release names the exact bytes the operator looked at. The state change and its record are one
-  // atomic write, and the record is written only if this request made the change.
+  // A release names the exact bytes the operator looked at. Three things are bound to the same
+  // bytes: the hash the request names, the draft that is read and checked here, and the write.
+  //   1. The request's hash must be the hash of the draft that was read: otherwise nothing is checked
+  //      and nothing is written.
+  //   2. The write releases only a draft that still has that same hash, so a draft replaced after
+  //      the check (even by the very text the request named) is not released.
+  // Each of the two is needed: (1) alone would release a draft replaced after the check; (2) alone
+  // would let a request naming other bytes pass the check on these. The record is written only if
+  // this request made the change, and names the hash that was checked and released.
   route('POST', '/api/operator/library/:pack/:version/release', OPERATOR, async (c) => {
     const row = await libraryRow(c);
     if (!row) throw new HttpError(404, 'not_found');
     if (row.state !== 'draft') throw new HttpError(409, 'not_a_draft', { state: row.state });
-    // The hash must be given; whether it is still the draft's is decided by the write itself, below.
-    if (typeof c.body.sha256 !== 'string' || !SHA256.test(c.body.sha256)) throw new HttpError(409, 'changed_since_preview');
+    if (typeof c.body.sha256 !== 'string' || !SHA256.test(c.body.sha256) || c.body.sha256 !== row.sha256) throw new HttpError(409, 'changed_since_preview');
     const { problems } = checkContent(c.config, row);
     if (problems.length) throw new HttpError(409, 'pack_invalid', { problems });
     if (packOf(row).theme) throw new HttpError(409, 'themes_not_available');
@@ -139,12 +145,12 @@ export function registerLibrary({ route, OPERATOR }) {
     const changeId = randomToken(12);
     await db.batch([
       db.stmt("UPDATE library_pack SET state = 'released', released_at = ?, change_id = ? WHERE pack_id = ? AND version = ? AND state = 'draft' AND sha256 = ?",
-        c.now, changeId, row.pack_id, row.version, c.body.sha256),
+        c.now, changeId, row.pack_id, row.version, row.sha256),
       db.stmt("INSERT INTO library_event (at, event, pack_id, version, detail) SELECT ?, 'released', ?, ?, ? WHERE EXISTS (SELECT 1 FROM library_pack WHERE pack_id = ? AND version = ? AND change_id = ?)",
         c.now, row.pack_id, row.version, row.sha256.slice(0, 12), row.pack_id, row.version, changeId),
     ]);
     const now = await libraryRow(c);
-    // The draft was replaced, or another request released it, between the look and the write.
+    // The draft was replaced, or another request released it, between the check and the write.
     if (now.change_id !== changeId) throw new HttpError(409, now.state === 'draft' ? 'changed_since_preview' : 'not_a_draft', { state: now.state });
     return { ok: true, pack: describe(c.config, now) };
   });

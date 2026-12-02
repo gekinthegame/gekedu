@@ -1,11 +1,11 @@
 // Sign-in, sign-up, recovery, the parent dashboard, and the operator's page. The lesson itself is in
 // lesson.js and the parent's lesson studio is in studio.js.
-import { api, ApiError, onForeignReply, isSuperseded } from './api.js';
+import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded } from './api.js';
 import { h, show, when, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
 import { lessonsCard, learningCard, operatorLibraryCard } from './studio.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
-import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede } from './identity.js';
+import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, acceptSignIn } from './identity.js';
 
 // ---- student ------------------------------------------------------------------------------------
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -27,6 +27,19 @@ function someoneElseScreen() {
     h('p', { id: 'someone-else-text' }, 'This computer was signed in again in another window. Nothing here was changed.'),
     h('button', { id: 'someone-else-continue', onclick: () => render() }, 'Continue'),
   ));
+}
+
+/**
+ * Someone signed in or out in another tab while this tab showed a parent's or the operator's page.
+ * The page is cleared at once, without waiting for the server; "Continue" asks who is signed in now.
+ */
+function signInChangedScreen() {
+  show(
+    h('h1', { id: 'signin-changed-title' }, 'The sign-in on this computer changed'),
+    h('div', { class: 'card' },
+      h('p', { id: 'signin-changed-text' }, 'Someone signed in or out in another window, so this page was cleared. Nothing was changed by clearing it.'),
+      h('button', { id: 'signin-changed-continue', onclick: () => render() }, 'Continue')),
+  );
 }
 
 async function picturesScreen(child, { pictures, count }, many) {
@@ -496,8 +509,10 @@ async function operatorView() {
 
 // ---- router -------------------------------------------------------------------------------------
 async function render(retry = true) {
-  // A new screen: whatever an earlier screen was still waiting for is no longer wanted.
+  // A new screen: whatever an earlier screen was still waiting for is no longer wanted, and who is
+  // signed in is asked afresh, so a change made in another tab before now is already accounted for.
   supersede();
+  acceptSignIn();
   try {
     if (location.hash.startsWith('#/operator')) await operatorView();
     else if (location.hash.startsWith('#/parent') || location.hash.startsWith('#/signup')) await parentView();
@@ -519,5 +534,19 @@ const onStudentPage = () => !['#/parent', '#/signup', '#/operator'].some((prefix
 const standAside = () => { if (onStudentPage()) { forgetPageIdentity(); someoneElseScreen(); } };
 onIdentityChange(standAside);
 onForeignReply(standAside);
+// Another tab signed someone in or out (a parent, a child or the operator) while this tab showed a
+// grown-up's page. The sign-in cookies are shared by every tab, so what this page shows, and
+// whatever it is waiting for, belonged to a sign-in that may no longer be the one in force: the
+// page is cleared and everything begun before now is dropped when it arrives (F2-I1). A child's
+// page is not touched by this; it has its own rule just above.
+const signInMovedElsewhere = () => {
+  if (onStudentPage()) return;
+  acceptSignIn();
+  supersede();
+  shownChild = null;
+  signInChangedScreen();
+};
+onSignInChange(signInMovedElsewhere);
+onSignInMoved(signInMovedElsewhere);
 window.addEventListener('hashchange', () => render());
 render();

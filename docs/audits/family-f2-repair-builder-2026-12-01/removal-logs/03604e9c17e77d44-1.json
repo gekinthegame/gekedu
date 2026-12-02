@@ -1,0 +1,72 @@
+{
+  "name": "api/src/learning.js rule: a stop is for the one version named",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L4: approving several is all or nothing, is recorded once, and a resent request never applies again"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L4: approving several is all or nothing, is recorded once, and a resent request never applies again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "and the stop was of version 1 only\n+ actual - expected\n\n  [\n    {\n+     state: 'stopped'\n-     state: 'approved'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: and the stop was of version 1 only\n+ actual - expected\n\n  [\n    {\n+     state: 'stopped'\n-     state: 'approved'\n    }\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:286:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "L8: stopping the version a start was about to use refuses it, though an older version is still approved for that child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'packVersion')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'packVersion')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:494:58\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L4: approving several is all or nothing, is recorded once, and a resent request never applies again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "and the stop was of version 1 only\n+ actual - expected\n\n  [\n    {\n+     state: 'stopped'\n-     state: 'approved'\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: and the stop was of version 1 only\n+ actual - expected\n\n  [\n    {\n+     state: 'stopped'\n-     state: 'approved'\n    }\n  ]\n\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:286:10)\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "L8: stopping the version a start was about to use refuses it, though an older version is still approved for that child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'packVersion')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'packVersion')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:494:58\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 2,
+      "passed": 199,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L4: approving several is all or nothing, is recorded once, and a resent request never applies again\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"and the stop was of version 1 only\\n+ actual - expected\\n\\n  [\\n    {\\n+     state: 'stopped'\\n-     state: 'approved'\\n    }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: and the stop was of version 1 only\\n+ actual - expected\\n\\n  [\\n    {\\n+     state: 'stopped'\\n-     state: 'approved'\\n    }\\n  ]\\n\\n    at world.library (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:286:10)\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"L8: stopping the version a start was about to use refuses it, though an older version is still approved for that child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'packVersion')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'packVersion')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:494:58\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-M06FvJ/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":2,\"passed\":199,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

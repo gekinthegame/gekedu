@@ -1,0 +1,53 @@
+{
+  "name": "api/src/app.js rule: finishing a recovery cancels only this family's unfinished passkey registrations",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "family B's registration was not cancelled by family A's recovery\n\n400 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: family B's registration was not cancelled by family A's recovery\n\n400 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs:145:10\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "family B's registration was not cancelled by family A's recovery\n\n400 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: family B's registration was not cancelled by family A's recovery\n\n400 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs:145:10\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs:33:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"family B's registration was not cancelled by family A's recovery\\n\\n400 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: family B's registration was not cancelled by family A's recovery\\n\\n400 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs:145:10\\n    at async twoFamilies (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-pAxepu/tests/unit/other-family-versions.test.mjs:33:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

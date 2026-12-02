@@ -1,0 +1,53 @@
+{
+  "name": "api/src/learning.js rule: a bring-back is for the one child named",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "L5a: a bring-back is for the one child and the one version named"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "L5a: a bring-back is for the one child and the one version named",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      child_id: '8usT1-Bf8al6lQbi',\n      state: 'approved',\n      version: 1\n...\n      child_id: 'Jbh3ymmC09a6wp5S',\n+     state: 'approved',\n-     state: 'stopped',\n      version: 1\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      child_id: '8usT1-Bf8al6lQbi',\n      state: 'approved',\n      version: 1\n...\n      child_id: 'Jbh3ymmC09a6wp5S',\n+     state: 'approved',\n-     state: 'stopped',\n      version: 1\n    }\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs:353:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "L5a: a bring-back is for the one child and the one version named",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      child_id: '8usT1-Bf8al6lQbi',\n      state: 'approved',\n      version: 1\n...\n      child_id: 'Jbh3ymmC09a6wp5S',\n+     state: 'approved',\n-     state: 'stopped',\n      version: 1\n    }\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      child_id: '8usT1-Bf8al6lQbi',\n      state: 'approved',\n      version: 1\n...\n      child_id: 'Jbh3ymmC09a6wp5S',\n+     state: 'approved',\n-     state: 'stopped',\n      version: 1\n    }\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs:353:10\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs:68:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"L5a: a bring-back is for the one child and the one version named\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  [\\n    {\\n      child_id: '8usT1-Bf8al6lQbi',\\n      state: 'approved',\\n      version: 1\\n...\\n      child_id: 'Jbh3ymmC09a6wp5S',\\n+     state: 'approved',\\n-     state: 'stopped',\\n      version: 1\\n    }\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  [\\n    {\\n      child_id: '8usT1-Bf8al6lQbi',\\n      state: 'approved',\\n      version: 1\\n...\\n      child_id: 'Jbh3ymmC09a6wp5S',\\n+     state: 'approved',\\n-     state: 'stopped',\\n      version: 1\\n    }\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs:353:10\\n    at async world (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-AiI96I/tests/unit/library.test.mjs:68:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

@@ -1,0 +1,31 @@
+{
+  "name": "api/src/app.js:640 family condition #25: db.stmt('UPDATE child SET picture_hash = ?, picture_salt = ?, pictures_set_at = ? WHERE id = ? AND family_id =",
+  "equivalent": "U1+U3: as above, the route has refused a child that is not this family's, and that cannot change in the gap",
+  "control": false,
+  "attempt": 1,
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "passed",
+  "failed": [],
+  "why": "",
+  "assertions": [],
+  "otherFailures": [],
+  "failures": [],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 0,
+      "passed": 201,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": true
+  },
+  "report": "{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":0,\"passed\":201,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":true}\n",
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+1 removals to try and 0 conditions claimed equivalent, 2 at a time, with three controls.
+
+caught  api/src/app.js:242 family condition #1: ? await scoped(c.db, { familyId: c.device.familyId }).first('SELECT COUNT(*) AS n FROM passkey WHERE family_id
+        by 1 test: X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work
+control ok  control 1: nothing removed
+control ok  control 3: nothing removed
+control ok  control 2: nothing removed
+
+1 of 1 removals were noticed by a test's own assertion. All three controls passed.

@@ -513,8 +513,12 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT }) {
     return { ok: true, state: now.state, changed: now.change_id === changeId, sessionsStillOpen: open.n };
   });
 
-  // Bring a stopped lesson back for one child. Refused when rules 2 and 3 no longer hold, at the
-  // moment of writing. Bringing back twice changes nothing.
+  // Bring a stopped lesson back for one child. Rules 2 and 3 are checked at the moment of writing.
+  // The order of the answers:
+  //   1. A version that is withdrawn, or retired in this family, is refused (409 not_available)
+  //      whatever the child's state, including a child for whom it is still approved. Nothing is written.
+  //   2. Otherwise a stopped lesson becomes approved (changed: true), recorded once.
+  //   3. Otherwise it was already approved: nothing changes and nothing is recorded (changed: false).
   route('POST', '/api/parent/children/:id/lessons/:pack/:version/bring-back', PARENT, async (c) => {
     const { childId, packId, version, read } = await childLesson(c);
     const changeId = randomToken(12);
@@ -527,8 +531,12 @@ export function registerLearning({ route: plainRoute, PARENT, STUDENT }) {
       auditIfChanged(c, 'lesson_brought_back', `${packId} v${version} for ${childId}`, childId, packId, version, changeId),
     ]);
     const now = await read();
-    if (now.state !== 'approved') throw new HttpError(409, 'not_available');
-    return { ok: true, state: now.state, changed: now.change_id === changeId };
+    const changed = now.change_id === changeId;
+    if (!changed) {
+      const usable = await first(c.q, `SELECT 1 AS x FROM pack_version p WHERE p.family_id = @family AND p.pack_id = ? AND p.version = ? AND p.state = 'approved' AND ${NOT_WITHDRAWN}`, packId, version);
+      if (!usable || now.state !== 'approved') throw new HttpError(409, 'not_available');
+    }
+    return { ok: true, state: now.state, changed };
   });
 
   // ================================= parent: what happened =======================================

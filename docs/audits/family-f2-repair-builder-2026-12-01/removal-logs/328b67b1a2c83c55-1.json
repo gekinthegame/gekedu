@@ -1,0 +1,91 @@
+{
+  "name": "api/src/learning.js:912 child condition #47: WHERE ${mine} AND (SELECT COUNT(*) FROM mastery_day WHERE child_id = @child AND standard = ?) >= 2 ON CONFLICT",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+    "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+    "a review start delayed past its own completion creates nothing, even while a sibling's review is due"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   true,\n-   false,\n    1,\n    'guided',\n    [\n      'learn'\n    ],\n    true,\n    [\n+     'review',\n-     'mastery',\n      'wait',\n+     null,\n+     'review-not-due'\n-     1,\n-     'next-check-another-day'\n    ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   true,\n-   false,\n    1,\n    'guided',\n    [\n      'learn'\n    ],\n    true,\n    [\n+     'review',\n-     'mastery',\n      'wait',\n+     null,\n+     'review-not-due'\n-     1,\n-     'next-check-another-day'\n    ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/children.test.mjs:93:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'next-check-another-day',\n+   'review-not-due'\n-   'next-check-another-day'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'next-check-another-day',\n+   'review-not-due'\n-   'next-check-another-day'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:106:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a review start delayed past its own completion creates nothing, even while a sibling's review is due",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-02\",\"mastered\":true,\"passDays\":1,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":true,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true}]},\"check\":{\"kind\":\"review\",\"action\":\"start\"},\"action\":\"start\",\"stage\":\"review\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-02\",\"mastered\":true,\"passDays\":1,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":true,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true}]},\"check\":{\"kind\":\"review\",\"action\":\"start\"},\"action\":\"start\",\"stage\":\"review\",\"packVersion\":1}}\n\n409 !== 200\n\n    at Object.play (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/helpers/lesson-family.mjs:52:14)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:156:19\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   true,\n-   false,\n    1,\n    'guided',\n    [\n      'learn'\n    ],\n    true,\n    [\n+     'review',\n-     'mastery',\n      'wait',\n+     null,\n+     'review-not-due'\n-     1,\n-     'next-check-another-day'\n    ]\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   true,\n-   false,\n    1,\n    'guided',\n    [\n      'learn'\n    ],\n    true,\n    [\n+     'review',\n-     'mastery',\n      'wait',\n+     null,\n+     'review-not-due'\n-     1,\n-     'next-check-another-day'\n    ]\n  ]\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/children.test.mjs:93:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'next-check-another-day',\n+   'review-not-due'\n-   'next-check-another-day'\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'next-check-another-day',\n+   'review-not-due'\n-   'next-check-another-day'\n  ]\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:106:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "a review start delayed past its own completion creates nothing, even while a sibling's review is due",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-02\",\"mastered\":true,\"passDays\":1,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":true,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true}]},\"check\":{\"kind\":\"review\",\"action\":\"start\"},\"action\":\"start\",\"stage\":\"review\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-02\",\"mastered\":true,\"passDays\":1,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":true,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true}]},\"check\":{\"kind\":\"review\",\"action\":\"start\"},\"action\":\"start\",\"stage\":\"review\",\"packVersion\":1}}\n\n409 !== 200\n\n    at Object.play (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/helpers/lesson-family.mjs:52:14)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:156:19\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 3,
+      "passed": 198,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   true,\\n-   false,\\n    1,\\n    'guided',\\n    [\\n      'learn'\\n    ],\\n    true,\\n    [\\n+     'review',\\n-     'mastery',\\n      'wait',\\n+     null,\\n+     'review-not-due'\\n-     1,\\n-     'next-check-another-day'\\n    ]\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n+   true,\\n-   false,\\n    1,\\n    'guided',\\n    [\\n      'learn'\\n    ],\\n    true,\\n    [\\n+     'review',\\n-     'mastery',\\n      'wait',\\n+     null,\\n+     'review-not-due'\\n-     1,\\n-     'next-check-another-day'\\n    ]\\n  ]\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/children.test.mjs:93:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"passes, tries, mastery, the lesson-not-finished note, and review dates are each child's own, on the same days\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    'next-check-another-day',\\n+   'review-not-due'\\n-   'next-check-another-day'\\n  ]\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n\\n  [\\n    'next-check-another-day',\\n+   'review-not-due'\\n-   'next-check-another-day'\\n  ]\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:106:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"a review start delayed past its own completion creates nothing, even while a sibling's review is due\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"mastery: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-02\\\",\\\"mastered\\\":true,\\\"passDays\\\":1,\\\"open\\\":null,\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":true,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true}]},\\\"check\\\":{\\\"kind\\\":\\\"review\\\",\\\"action\\\":\\\"start\\\"},\\\"action\\\":\\\"start\\\",\\\"stage\\\":\\\"review\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: mastery: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-02\\\",\\\"mastered\\\":true,\\\"passDays\\\":1,\\\"open\\\":null,\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":true,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true}]},\\\"check\\\":{\\\"kind\\\":\\\"review\\\",\\\"action\\\":\\\"start\\\"},\\\"action\\\":\\\"start\\\",\\\"stage\\\":\\\"review\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\\n    at Object.play (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/helpers/lesson-family.mjs:52:14)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:156:19\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-JKA93W/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":3,\"passed\":198,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

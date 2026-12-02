@@ -126,7 +126,9 @@ try {
       assert.equal(byName[name].sameSite, 'Lax', `${name} is SameSite=Lax`);
     }
     assert.equal(await laptop.eval('document.cookie'), '', 'page script cannot read the cookies');
-    assert.equal(await laptop.eval('localStorage.length + sessionStorage.length'), 0, 'nothing is kept in browser storage');
+    // The one thing kept: a random value that changes at each sign-in or sign-out, so other tabs notice (F2-I1). It names nobody.
+    assert.deepEqual(await laptop.eval('[Object.keys(localStorage), sessionStorage.length]'), [['gek_signin_v1'], 0], 'nothing else is kept in browser storage');
+    assert.match(await laptop.eval("localStorage.getItem('gek_signin_v1')"), /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
   });
 
   await step('handing the computer to the student ends the parent session (audit finding F1)', async () => {

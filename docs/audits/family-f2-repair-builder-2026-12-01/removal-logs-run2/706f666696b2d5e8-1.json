@@ -1,0 +1,428 @@
+{
+  "name": "api/src/learning.js:690 child condition #30: AND NOT EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND pack_id = ? AND status = 'in-progre",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "O5: \"Try the check\" while an unfinished check is set aside returns to that check; it never makes a second one",
+    "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+    "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the lesson is stopped for the child",
+    "O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done",
+    "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+    "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+    "O10: two switches away from the same open work at once: one wins, the other changes nothing",
+    "O10: two switches to DIFFERENT work at once: one wins, the loser is refused and nothing of it remains",
+    "S0-F3: an unfinished review can still be returned to after its due day has passed into the schedule",
+    "O11: an answer that arrives while its session is being set aside is stored once, not refused",
+    "O11: a switch that arrives while an answer is being stored does not lose the answer",
+    "O12: completion racing a switch gives one result and one log entry, and the switch still succeeds",
+    "O12: a switch whose open work is completed mid-request ends consistently: the work is completed, the check is open",
+    "O17: two overlapping completions of set-aside work give one result, written once"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "O5: \"Try the check\" while an unfinished check is set aside returns to that check; it never makes a second one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:131:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:211:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the lesson is stopped for the child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:270:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"stage\":\"guided\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"answers\":2,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"guided\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"stage\":\"guided\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"answers\":2,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"guided\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"packVersion\":1}}\n\n409 !== 200\n\n    at Object.play (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/helpers/lesson-family.mjs:52:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:293:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:356:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/children.test.mjs:89:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs:70:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O10: two switches away from the same open work at once: one wins, the other changes nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"stage\":\"learn\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"answers\":2,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"learn\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"stage\":\"learn\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"answers\":2,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"learn\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"packVersion\":1}}\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:62:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O10: two switches to DIFFERENT work at once: one wins, the loser is refused and nothing of it remains",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:140:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F3: an unfinished review can still be returned to after its due day has passed into the schedule",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:260:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O11: an answer that arrives while its session is being set aside is stored once, not refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:278:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O11: a switch that arrives while an answer is being stored does not lose the answer",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:313:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O12: completion racing a switch gives one result and one log entry, and the switch still succeeds",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:333:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O12: a switch whose open work is completed mid-request ends consistently: the work is completed, the check is open",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"guided\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"guided\",\"packVersion\":1}}\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:356:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: two overlapping completions of set-aside work give one result, written once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:368:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "otherFailures": [
+    {
+      "type": "test:fail",
+      "name": "O9: a failed return to set-aside work leaves both sessions exactly as they were",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:223:35\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1: a request answered with \"already open\" cannot switch later when it is sent again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:90:102\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O10: a switch repeated after a lost reply returns the same result, and an old switch cannot undo a later one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:153:36\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1 re-audit: a copy still waiting to write cannot be carried out after its twin was refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:434:98\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1 re-audit, the other order: a copy about to record a refusal after its twin was carried out reports the session",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:457:102\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1 re-audit: a \"nothing to do\" answer still waiting to be recorded gives way to a recorded refusal",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:481:102\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "O5: \"Try the check\" while an unfinished check is set aside returns to that check; it never makes a second one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:131:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:211:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O9: a failed return to set-aside work leaves both sessions exactly as they were",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:223:35\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O13: returning to set-aside work gives the same session, questions, answers, and version, even after the lesson is stopped for the child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:270:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"stage\":\"guided\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"answers\":2,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"guided\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: mastery: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"stage\":\"guided\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"answers\":2,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"guided\",\"sessionId\":\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\",\"packVersion\":1}}\n\n409 !== 200\n\n    at Object.play (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/helpers/lesson-family.mjs:52:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:293:17\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:356:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/children.test.mjs:89:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs:70:10\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs:32:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O10: two switches away from the same open work at once: one wins, the other changes nothing",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"stage\":\"learn\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"answers\":2,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"learn\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":{\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"stage\":\"learn\",\"packVersion\":1,\"setAside\":false,\"answers\":2},\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":0,\"state\":\"open\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"answers\":2,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"resume\",\"stage\":\"learn\",\"sessionId\":\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\",\"packVersion\":1}}\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:62:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1: a request answered with \"already open\" cannot switch later when it is sent again",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:90:102\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O10: two switches to DIFFERENT work at once: one wins, the loser is refused and nothing of it remains",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:140:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O10: a switch repeated after a lost reply returns the same result, and an old switch cannot undo a later one",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:153:36\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F3: an unfinished review can still be returned to after its due day has passed into the schedule",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:260:12)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O11: an answer that arrives while its session is being set aside is stored once, not refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:278:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O11: a switch that arrives while an answer is being stored does not lose the answer",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:313:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O12: completion racing a switch gives one result and one log entry, and the switch still succeeds",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:333:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O12: a switch whose open work is completed mid-request ends consistently: the work is completed, the check is open",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "{\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"guided\",\"packVersion\":1}}\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"error\":\"stage_not_available\",\"next\":{\"packId\":\"math/MA.2.NSO.1.1\",\"standard\":\"math/MA.2.NSO.1.1\",\"title\":\"Read and write numbers to 1,000\",\"today\":\"2026-12-01\",\"mastered\":false,\"passDays\":0,\"open\":null,\"setAside\":[],\"lesson\":{\"optional\":false,\"steps\":[{\"stage\":\"learn\",\"timesDone\":1,\"state\":\"done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"guided\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":true},{\"stage\":\"practice\",\"timesDone\":0,\"state\":\"not-done\",\"sessionId\":null,\"answers\":0,\"startable\":false}]},\"check\":{\"kind\":\"mastery\",\"action\":\"start\",\"triesToday\":0,\"triesLeft\":2,\"triesPerDay\":2},\"action\":\"start\",\"stage\":\"guided\",\"packVersion\":1}}\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:356:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "O17: two overlapping completions of set-aside work give one result, written once",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "Expected values to be strictly equal:\n\n409 !== 200\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n409 !== 200\n\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:368:10\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1 re-audit: a copy still waiting to write cannot be carried out after its twin was refused",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:434:98\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1 re-audit, the other order: a copy about to record a refusal after its twin was carried out reports the session",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:457:102\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    },
+    {
+      "type": "test:fail",
+      "name": "S0-F1 re-audit: a \"nothing to do\" answer still waiting to be recorded gives way to a recorded refusal",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_TEST_FAILURE",
+      "message": "Cannot read properties of undefined (reading 'id')",
+      "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:481:102\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 21,
+      "passed": 180,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"O5: \\\"Try the check\\\" while an unfinished check is set aside returns to that check; it never makes a second one\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:131:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a failed switch to a NEW check changes nothing and uses no try; the retry works once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:211:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O9: a failed return to set-aside work leaves both sessions exactly as they were\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:223:35\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O13: returning to set-aside work gives the same session, questions, answers, and version, even after the lesson is stopped for the child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:270:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O14: set-aside work has no completion and no log entry; the record shows done, set aside, and not done\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"mastery: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-01\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":{\\\"sessionId\\\":\\\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\\\",\\\"stage\\\":\\\"guided\\\",\\\"packVersion\\\":1,\\\"setAside\\\":false,\\\"answers\\\":2},\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":1,\\\"state\\\":\\\"done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"open\\\",\\\"sessionId\\\":\\\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\\\",\\\"answers\\\":2,\\\"startable\\\":true},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"resume\\\",\\\"stage\\\":\\\"guided\\\",\\\"sessionId\\\":\\\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: mastery: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-01\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":{\\\"sessionId\\\":\\\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\\\",\\\"stage\\\":\\\"guided\\\",\\\"packVersion\\\":1,\\\"setAside\\\":false,\\\"answers\\\":2},\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":1,\\\"state\\\":\\\"done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"open\\\",\\\"sessionId\\\":\\\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\\\",\\\"answers\\\":2,\\\"startable\\\":true},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"resume\\\",\\\"stage\\\":\\\"guided\\\",\\\"sessionId\\\":\\\"b53d6014-d44a-462b-a6c7-ae88ad86e00f\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\\n    at Object.play (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/helpers/lesson-family.mjs:52:14)\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:293:17\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O17: completing set-aside work: a failure at each statement saves nothing, and the retry saves it once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:356:10\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/api/open-check.test.mjs:13:9)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/children.test.mjs:89:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"the same session and switch ids in two children: setting aside, returning, and refusals stay with their own child\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs:70:10\\n    at async household (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/mirror-children.test.mjs:32:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O10: two switches away from the same open work at once: one wins, the other changes nothing\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"{\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-01\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":{\\\"sessionId\\\":\\\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\\\",\\\"stage\\\":\\\"learn\\\",\\\"packVersion\\\":1,\\\"setAside\\\":false,\\\"answers\\\":2},\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"open\\\",\\\"sessionId\\\":\\\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\\\",\\\"answers\\\":2,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"resume\\\",\\\"stage\\\":\\\"learn\\\",\\\"sessionId\\\":\\\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-01\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":{\\\"sessionId\\\":\\\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\\\",\\\"stage\\\":\\\"learn\\\",\\\"packVersion\\\":1,\\\"setAside\\\":false,\\\"answers\\\":2},\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"open\\\",\\\"sessionId\\\":\\\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\\\",\\\"answers\\\":2,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"resume\\\",\\\"stage\\\":\\\"learn\\\",\\\"sessionId\\\":\\\"b169bf73-9ce5-4da4-a1ed-bee078976dfa\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:62:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:fail\",\"name\":\"S0-F1: a request answered with \\\"already open\\\" cannot switch later when it is sent again\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:90:102\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O10: two switches to DIFFERENT work at once: one wins, the loser is refused and nothing of it remains\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:140:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O10: a switch repeated after a lost reply returns the same result, and an old switch cannot undo a later one\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:153:36\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"S0-F3: an unfinished review can still be returned to after its due day has passed into the schedule\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:260:12)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O11: an answer that arrives while its session is being set aside is stored once, not refused\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:278:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O11: a switch that arrives while an answer is being stored does not lose the answer\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:313:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O12: completion racing a switch gives one result and one log entry, and the switch still succeeds\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:333:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O12: a switch whose open work is completed mid-request ends consistently: the work is completed, the check is open\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"{\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-01\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":null,\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":1,\\\"state\\\":\\\"done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"start\\\",\\\"stage\\\":\\\"guided\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: {\\\"error\\\":\\\"stage_not_available\\\",\\\"next\\\":{\\\"packId\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"standard\\\":\\\"math/MA.2.NSO.1.1\\\",\\\"title\\\":\\\"Read and write numbers to 1,000\\\",\\\"today\\\":\\\"2026-12-01\\\",\\\"mastered\\\":false,\\\"passDays\\\":0,\\\"open\\\":null,\\\"setAside\\\":[],\\\"lesson\\\":{\\\"optional\\\":false,\\\"steps\\\":[{\\\"stage\\\":\\\"learn\\\",\\\"timesDone\\\":1,\\\"state\\\":\\\"done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"guided\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":true},{\\\"stage\\\":\\\"practice\\\",\\\"timesDone\\\":0,\\\"state\\\":\\\"not-done\\\",\\\"sessionId\\\":null,\\\"answers\\\":0,\\\"startable\\\":false}]},\\\"check\\\":{\\\"kind\\\":\\\"mastery\\\",\\\"action\\\":\\\"start\\\",\\\"triesToday\\\":0,\\\"triesLeft\\\":2,\\\"triesPerDay\\\":2},\\\"action\\\":\\\"start\\\",\\\"stage\\\":\\\"guided\\\",\\\"packVersion\\\":1}}\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:356:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"O17: two overlapping completions of set-aside work give one result, written once\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"Expected values to be strictly equal:\\n\\n409 !== 200\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n409 !== 200\\n\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:368:10\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"S0-F1 re-audit: a copy still waiting to write cannot be carried out after its twin was refused\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:434:98\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"S0-F1 re-audit, the other order: a copy about to record a refusal after its twin was carried out reports the session\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:457:102\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:fail\",\"name\":\"S0-F1 re-audit: a \\\"nothing to do\\\" answer still waiting to be recorded gives way to a recorded refusal\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_TEST_FAILURE\",\"message\":\"Cannot read properties of undefined (reading 'id')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading 'id')\\n    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:481:102\\n    at async withFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-XQzHLU/tests/unit/switch-race.test.mjs:38:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":21,\"passed\":180,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

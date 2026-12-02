@@ -1,0 +1,53 @@
+{
+  "name": "api/src/learning.js:549 child condition #16: masteredDay: (await first(c.q, 'SELECT mastered_day FROM mastery WHERE child_id = @child AND standard = ?', pa",
+  "equivalent": null,
+  "control": false,
+  "attempt": 1,
+  "code": 1,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "caught",
+  "failed": [
+    "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse"
+  ],
+  "why": "",
+  "assertions": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling's record, after mastery\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n+       '2026-12-02',\n        null,\n-       null,\n        0\n      ]\n    ],\n    log: 0,\n    sessions: 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling's record, after mastery\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n+       '2026-12-02',\n        null,\n-       null,\n        0\n      ]\n    ],\n    log: 0,\n    sessions: 0\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs:55:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs:67:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "otherFailures": [],
+  "failures": [
+    {
+      "type": "test:fail",
+      "name": "X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse",
+      "file": "/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs",
+      "failureType": "testCodeFailure",
+      "code": "ERR_ASSERTION",
+      "message": "the sibling's record, after mastery\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n+       '2026-12-02',\n        null,\n-       null,\n        0\n      ]\n    ],\n    log: 0,\n    sessions: 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: the sibling's record, after mastery\n+ actual - expected\n\n  {\n    lesson: [\n      [\n        0,\n        false,\n+       '2026-12-02',\n        null,\n-       null,\n        0\n      ]\n    ],\n    log: 0,\n    sessions: 0\n\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs:55:14)\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs:67:5)\n    at async Test.run (node:internal/test_runner/test:1208:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)"
+    }
+  ],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 1,
+      "passed": 200,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": false
+  },
+  "report": "{\"type\":\"test:fail\",\"name\":\"X3, X4: one child reaching mastery and review changes nothing for a sibling or for another family, and the reverse\",\"file\":\"/private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs\",\"failureType\":\"testCodeFailure\",\"code\":\"ERR_ASSERTION\",\"message\":\"the sibling's record, after mastery\\n+ actual - expected\\n\\n  {\\n    lesson: [\\n      [\\n        0,\\n        false,\\n+       '2026-12-02',\\n        null,\\n-       null,\\n        0\\n      ]\\n    ],\\n    log: 0,\\n    sessions: 0\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: the sibling's record, after mastery\\n+ actual - expected\\n\\n  {\\n    lesson: [\\n      [\\n        0,\\n        false,\\n+       '2026-12-02',\\n        null,\\n-       null,\\n        0\\n      ]\\n    ],\\n    log: 0,\\n    sessions: 0\\n\\n    at untouched (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs:55:14)\\n    at async TestContext.<anonymous> (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-mutate-yt9Sqz/tests/unit/children.test.mjs:67:5)\\n    at async Test.run (node:internal/test_runner/test:1208:7)\\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)\"}\n{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":1,\"passed\":200,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":false}\n",
+  "stderr": ""
+}

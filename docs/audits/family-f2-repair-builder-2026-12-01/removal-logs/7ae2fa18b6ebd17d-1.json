@@ -1,0 +1,31 @@
+{
+  "name": "api/src/app.js:694 family condition #30: db.stmt(\"DELETE FROM session WHERE family_id = @family AND role = 'student' AND device_id = ?\", c.device.id),",
+  "equivalent": "U2+U3: the database lets a sign-in name only a computer of its own family, and this computer was found to be this family's",
+  "control": false,
+  "attempt": 1,
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "passed",
+  "failed": [],
+  "why": "",
+  "assertions": [],
+  "otherFailures": [],
+  "failures": [],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 0,
+      "passed": 201,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": true
+  },
+  "report": "{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":0,\"passed\":201,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":true}\n",
+  "stderr": ""
+}

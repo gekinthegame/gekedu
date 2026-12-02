@@ -1,0 +1,31 @@
+{
+  "name": "api/src/learning.js:684 child condition #28: AND EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND status = 'in-progress' AND s",
+  "equivalent": "U4: every write containing this ends by recording the switch, which the database rejects (undoing the whole write) unless this child's own destination is open; it can only become open in that write if it was this child's own unfinished, set-aside work",
+  "control": false,
+  "attempt": 1,
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "outcome": "passed",
+  "failed": [],
+  "why": "",
+  "assertions": [],
+  "otherFailures": [],
+  "failures": [],
+  "summary": {
+    "type": "test:summary",
+    "counts": {
+      "tests": 201,
+      "failed": 0,
+      "passed": 201,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 201,
+      "suites": 0
+    },
+    "success": true
+  },
+  "report": "{\"type\":\"test:summary\",\"counts\":{\"tests\":201,\"failed\":0,\"passed\":201,\"cancelled\":0,\"skipped\":0,\"todo\":0,\"topLevel\":201,\"suites\":0},\"success\":true}\n",
+  "stderr": ""
+}

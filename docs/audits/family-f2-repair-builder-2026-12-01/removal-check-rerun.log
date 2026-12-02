@@ -1,0 +1,11 @@
+2 removals to try and 0 conditions claimed equivalent, 2 at a time, with three controls.
+
+control ok  control 1: nothing removed
+caught  api/src/app.js:368 family condition #2: ? (await scoped(c.db, { familyId: c.device.familyId }).all('SELECT id FROM passkey WHERE family_id = @family A
+        by 1 test: X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work
+caught  api/src/app.js:478 family condition #6: const ids = (await db.all('SELECT id FROM passkey WHERE family_id = @family')).map((r) => r.id);
+        by 3 tests: X7b: a challenge works only for the purpose and the account it was made for | a second passkey can be added and removed, but the last passkey cannot be removed | each family's security log holds its own events, no other family's, and no secrets
+control ok  control 2: nothing removed
+control ok  control 3: nothing removed
+
+2 of 2 removals were noticed by a test's own assertion. All three controls passed.
