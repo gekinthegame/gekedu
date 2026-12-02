@@ -1,0 +1,41 @@
+✔ a lost operator is removed with the server stopped, and nothing else changes (519.4535ms)
+✔ the reset refuses the superseded data folder and a folder with no database (106.513708ms)
+✖ OR-I1: the tool works only on the installation it was told, and refuses arguments it could misread (304.598834ms)
+✔ each sign of a running server refuses the reset on its own (429.41125ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1431.85175
+
+✖ failing tests:
+
+test at tests/api/reset-operator.test.mjs:164:1
+✖ OR-I1: the tool works only on the installation it was told, and refuses arguments it could misread (304.598834ms)
+  AssertionError [ERR_ASSERTION]: ["--data"]: 
+  Operator found on /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-tYNKFi: 1 passkey(s), 1 sign-in(s).
+  
+  This would remove the operator account, its passkeys, its recovery code and its sign-ins,
+  after taking a checked backup. Families, children, work, lessons and the library are not touched.
+  The next `npm start` would print a new one-time operator setup code.
+  
+  Nothing was changed. To do it, run this again with --yes
+  
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/api/reset-operator.test.mjs:183:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

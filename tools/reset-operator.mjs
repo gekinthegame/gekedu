@@ -28,10 +28,28 @@ function refuse(message) {
   process.exit(2);
 }
 
-const dataAt = process.argv.indexOf('--data');
-if (dataAt !== -1 && process.argv[dataAt + 1] === undefined) refuse('--data needs a value');
-const dataDir = path.resolve(ROOT, dataAt !== -1 ? process.argv[dataAt + 1] : (process.env.GEK_DATA_DIR ?? '.local-data-v2'));
-const confirmed = process.argv.includes('--yes');
+// Every argument is checked before any folder is resolved, opened or locked (audit finding OR-I1):
+// an argument this tool does not know, or a data folder given in a way it could misread, must
+// never leave it working on the default installation instead of the one that was meant.
+const USAGE = 'Use: node tools/reset-operator.mjs [--data <folder> | --data=<folder>] [--yes]';
+let dataGiven = null;
+let confirmed = false;
+const args = process.argv.slice(2);
+for (let i = 0; i < args.length; i += 1) {
+  const arg = args[i];
+  if (arg === '--yes') {
+    if (confirmed) refuse(`--yes was given twice.\n${USAGE}`);
+    confirmed = true;
+  } else if (arg === '--data' || arg.startsWith('--data=')) {
+    if (dataGiven !== null) refuse(`the data folder was given more than once.\n${USAGE}`);
+    const value = arg === '--data' ? args[i += 1] : arg.slice('--data='.length);
+    if (value === undefined || value === '' || value.startsWith('-')) refuse(`--data needs a folder.\n${USAGE}`);
+    dataGiven = value;
+  } else {
+    refuse(`"${arg}" is not something this tool understands.\n${USAGE}`);
+  }
+}
+const dataDir = path.resolve(ROOT, dataGiven ?? process.env.GEK_DATA_DIR ?? '.local-data-v2');
 
 // The superseded build's data is never opened (the same rule as the server).
 const oldData = path.join(ROOT, '.local-data');

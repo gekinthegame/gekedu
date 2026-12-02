@@ -144,3 +144,99 @@ test('the reset refuses the superseded data folder and a folder with no database
     assert.match(old.out, /superseded build/);
   } finally { rmSync(empty, { recursive: true, force: true }); }
 });
+
+// ---- audit finding OR-I1 and the isolated refusals ---------------------------------------------
+/** A stopped installation with an operator, made by the real server. */
+async function stoppedInstallation() {
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-opreset-'));
+  const server = await runServer({ args: ['--site-port', '0', '--api-port', '0', '--data', dataDir] });
+  try { await setupOperator(new Browser(server)); } finally { server.child.kill('SIGTERM'); await server.exited; }
+  return dataDir;
+}
+const toolWith = (args, env = {}) => {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'reset-operator.mjs'), ...args], { cwd: ROOT, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+  return { code: r.status, out: r.stdout + r.stderr };
+};
+const operators = (dataDir) => snapshot(dataDir).operator.operator.length;
+/** Everything in the folder that a run could add or change: rows, backups, and the files present. */
+const state = (dataDir) => ({ rows: snapshot(dataDir), backups: backups(dataDir), files: readdirSync(dataDir).filter((f) => !/-(wal|shm|journal)$/.test(f)).sort() });
+
+test('OR-I1: the tool works only on the installation it was told, and refuses arguments it could misread', async () => {
+  const named = await stoppedInstallation();
+  const fallback = await stoppedInstallation();
+  const env = { GEK_DATA_DIR: fallback };
+  try {
+    const before = { named: state(named), fallback: state(fallback) };
+    const untouched = (what) => {
+      assert.deepEqual(state(named), before.named, `${what}: the named installation is untouched`);
+      assert.deepEqual(state(fallback), before.fallback, `${what}: the other installation is untouched`);
+    };
+    // Each of these is refused before any folder is opened or locked.
+    const malformed = [
+      ['--data'], ['--data', '--yes'], ['--data=', '--yes'], ['--data', '', '--yes'], ['--yes', '--data'],
+      ['--data', named, '--data', fallback, '--yes'], [`--data=${named}`, '--data', named, '--yes'], [`--data=${named}`, `--data=${named}`, '--yes'],
+      ['--yes', '--yes'], [named, '--yes'], ['--data', named, 'extra', '--yes'], ['--Data', named, '--yes'], ['--data-dir', named, '--yes'],
+      [`--dat=${named}`, '--yes'], ['-data', named, '--yes'], ['--yes=true'], ['--force'], ['--data', named, '--yes', '--dry-run'], ['-y'],
+    ];
+    for (const args of malformed) {
+      const r = toolWith(args, env);
+      assert.equal(r.code, 2, `${JSON.stringify(args)}: ${r.out}`);
+      assert.match(r.out, /Nothing was changed/);
+      untouched(JSON.stringify(args));
+    }
+    // --data=<folder> names the installation: that one is reset, the environment's one is not.
+    const equals = toolWith([`--data=${named}`, '--yes'], env);
+    assert.equal(equals.code, 0, equals.out);
+    assert.ok(equals.out.includes(named));
+    assert.equal(operators(named), 0);
+    assert.deepEqual(state(fallback), before.fallback, 'the installation named only by the environment is untouched');
+    // With no --data, the environment's folder is the one used (as the server does).
+    const byEnv = toolWith(['--yes'], env);
+    assert.equal(byEnv.code, 0, byEnv.out);
+    assert.ok(byEnv.out.includes(fallback));
+    assert.equal(operators(fallback), 0);
+  } finally {
+    rmSync(named, { recursive: true, force: true });
+    rmSync(fallback, { recursive: true, force: true });
+  }
+});
+
+test('each sign of a running server refuses the reset on its own', async () => {
+  const dataDir = await stoppedInstallation();
+  const { writeFileSync } = await import('node:fs');
+  try {
+    const before = state(dataDir);
+    const refusedUntouched = (what, pattern) => {
+      const r = tool(dataDir, '--yes');
+      assert.equal(r.code, 2, `${what}: ${r.out}`);
+      assert.match(r.out, pattern, what);
+      assert.match(r.out, /Nothing was changed/);
+      assert.deepEqual(state(dataDir).rows, before.rows, `${what}: no row changed`);
+      assert.deepEqual(state(dataDir).backups, [], `${what}: no backup made`);
+    };
+    // 1. The lease alone: no lock file, nobody has the family database open.
+    const lease = new DatabaseSync(path.join(dataDir, 'server-lease.sqlite'));
+    lease.exec('BEGIN EXCLUSIVE');
+    refusedUntouched('lease held', /server is running/);
+    lease.exec('ROLLBACK');
+    lease.close();
+    // 2. The lock file alone, naming a process that is alive (this one).
+    writeFileSync(path.join(dataDir, 'server.lock'), JSON.stringify({ pid: process.pid, startedAt: Date.now() }));
+    refusedUntouched('live lock file', /server is running/);
+    // An unreadable lock file is treated as held.
+    writeFileSync(path.join(dataDir, 'server.lock'), 'not json');
+    refusedUntouched('unreadable lock file', /server is running/);
+    rmSync(path.join(dataDir, 'server.lock'));
+    // 3. Another program with the database open, and neither lock.
+    const reader = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
+    reader.exec('BEGIN');
+    reader.prepare('SELECT COUNT(*) AS n FROM operator').get();
+    refusedUntouched('database open elsewhere', /open in another program/);
+    reader.exec('ROLLBACK');
+    reader.close();
+    // With all three gone it runs.
+    const done = tool(dataDir, '--yes');
+    assert.equal(done.code, 0, done.out);
+    assert.equal(operators(dataDir), 0);
+  } finally { rmSync(dataDir, { recursive: true, force: true }); }
+});

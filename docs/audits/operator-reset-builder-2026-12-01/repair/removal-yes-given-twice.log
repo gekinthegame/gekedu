@@ -1,0 +1,46 @@
+✔ a lost operator is removed with the server stopped, and nothing else changes (545.274875ms)
+✔ the reset refuses the superseded data folder and a folder with no database (110.438ms)
+✖ OR-I1: the tool works only on the installation it was told, and refuses arguments it could misread (775.042041ms)
+✔ each sign of a running server refuses the reset on its own (408.307167ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1912.334667
+
+✖ failing tests:
+
+test at tests/api/reset-operator.test.mjs:164:1
+✖ OR-I1: the tool works only on the installation it was told, and refuses arguments it could misread (775.042041ms)
+  AssertionError [ERR_ASSERTION]: ["--yes","--yes"]: 
+  Operator found on /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-rDq7dh: 1 passkey(s), 1 sign-in(s).
+  
+  Done. The operator account was removed.
+  
+    Backup taken first: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-opreset-rDq7dh/backups/before-operator-reset-2026-12-02T04-58-36-703Z.sqlite
+  
+  Next:
+    1. npm start
+    2. Open the operator page it names and enter the one-time code it prints (valid for 15 minutes).
+    3. Save the new passkey, and write the new recovery code down somewhere safe.
+  
+  To undo this instead, see docs/RESTORE.md ("Removing a lost operator").
+  
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/api/reset-operator.test.mjs:183:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
