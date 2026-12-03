@@ -1,13 +1,15 @@
 # Game and map integration contract
 
-**Draft 2, 2026-12-02, by the builder (Claude). A proposal. Nothing in it is built, and nothing in
+**Draft 3, 2026-12-03, by the builder (Claude). A proposal. Nothing in it is built, and nothing in
 it has been tested except where a named audit probe is cited.** It becomes binding for a piece of
-work only after Codex has reviewed this draft and the parent has agreed.
+work only when the parent has agreed.
 
 Draft 1 (commit `5472122`) was reviewed by Codex
 ([GAME_INTEGRATION_CONTRACT_REVIEW.md](GAME_INTEGRATION_CONTRACT_REVIEW.md), findings GIC-1 to
-GIC-7) and by Antigravity (message AG0030). This draft answers both. Section 16 lists what changed
-and where each finding is answered. The protocol number stays `1`, because nothing was built
+GIC-7) and by Antigravity (message AG0030). Draft 2 (commit `9bf5d21`) was reviewed again by Codex
+([GAME_INTEGRATION_CONTRACT_REVIEW_2.md](GAME_INTEGRATION_CONTRACT_REVIEW_2.md), findings R2-1 to
+R2-3) and by AG (AG0031). This draft answers them. Section 16 lists what changed and where each
+finding is answered. The protocol number stays `1`, because nothing was built
 against draft 1.
 
 Who does what (parent, 2026-12-02, direct): Antigravity (AG) creates every game and the map, using
@@ -63,7 +65,7 @@ A folder with:
 - `manifest.json` (section 10);
 - one entry page, `index.html`, that loads its own script and style files;
 - its own art and sound files;
-- an `engine/` folder holding the pinned engine files it needs, if any (section 4).
+- the pinned engine files it needs, if any, at the paths its manifest names (section 4).
 
 Rules for every file AG writes in a bundle:
 
@@ -104,9 +106,12 @@ Rules for every file AG writes in a bundle:
   add-on where a map needs it, and Phaser (MIT) for 2D. A bundle may also use no engine at all.
   The manifest lists `engines`, zero or more, each with name, exact version, file name, SHA-256,
   licence and where the copy came from.
-- **Where engine files sit.** In the bundle's own `engine/` folder, in development and when
-  served. `index.html` refers to `engine/<file>` in both, so no file is ever rewritten on the way
-  from AG to the application. The server keeps one stored copy of each engine file by its hash and
+- **Where engine files sit.** Inside the bundle's own folder, at whatever relative path the
+  manifest names for each one, in development and when served. Concierge puts engine files at the
+  top of a project folder and offers no subfolder (AG0031, tested by AG), so in practice that is
+  the top of the bundle: `index.html` loads `babylon.js` or `phaser.min.js` beside it. The same
+  page works unchanged in both places, so no file is ever rewritten on the way from AG to the
+  application. Files Concierge adds that a bundle does not use (its movie helpers) are left out. The server keeps one stored copy of each engine file by its hash and
   serves it at that path for every bundle that pins it.
 - **Shared theme kits.** A game is not copied once per world. The lesson release pins one theme
   kit version (CONTRACTS.md section 3); the host, not the bundle, chooses it from that pin and
@@ -125,13 +130,29 @@ on both sides. All of it is requirement; none of it is proven until checks B2, B
 against the real engines.
 
 **A separate place for bundles.** Bundles, engines and theme kits are served from their own
-origin, which is neither the application's page nor the API. Locally that is a third port on this
-computer. (A hosted address is a later, online decision and is not chosen here.) That origin:
+origin, which is neither the application's page nor the API, **and under a different host name, so
+that the browser does not send it the application's sign-in cookies.** A different port alone is
+not enough: Codex's second probe
+([evidence](audits/game-integration-contract-review-2-2026-12-03/browser-boundary-probe.json))
+showed a sign-in cookie made the way this application makes them being sent to another port on the
+same host name, and not being sent to a different host name. Locally the application is at
+`localhost`, so the bundle server is at `127.0.0.1` on its own port. The application's cookies are
+not weakened or changed to achieve this. (A hosted address, and the cookie scope there, is a later
+online decision and is not chosen here.) That origin:
 
 - serves only released, hash-verified files, read-only, for `GET` and `HEAD`; anything else, any
   path not in a released manifest, and any path with unusual encoding gets a plain refusal;
-- never redirects, never sets or reads a cookie, never sees a sign-in, and has no route into the
-  API or the database;
+- never redirects, never sets a cookie, is never sent a sign-in cookie (checked in B14 on the
+  first frame request, on every file request and when its address is opened directly; merely
+  ignoring a cookie that arrived would not count), and has no route into the API or the database;
+- accepts, on a bundle's entry page, at most one extra piece of address: the theme kit, as
+  `?t=<theme id>.<version>`, and only when that names a released, public theme kit version. Any
+  other addition to any address is refused. It is the server's own list of released kits that
+  decides what the page's policy allows, never text copied from the address. Addresses are not
+  written to any log beyond the path;
+- says, on every bundle page, which pages may frame it: the application's page origin and nothing
+  else (the test host's, in the harness). Another website can therefore not show a bundle inside
+  itself, and could learn nothing from one if it did;
 - sends, on every file: no-sniff, no-referrer, a permissions policy that denies every device
   feature, and permission for any page to read the file without credentials (needed because a
   sandboxed frame has no origin of its own and the engines read textures and models as data).
@@ -152,12 +173,23 @@ the manifest and reviewed.
 
 - creates the frame with `sandbox="allow-scripts"` and nothing else, and a title a screen reader
   can announce;
-- carries its own policy that lets frames load **only from the bundle origin**, so a bundle
-  cannot navigate itself anywhere that could receive data;
+- carries its own policy that lets frames load **only from bundle entry pages on the bundle
+  origin**, narrowed to the one entry page being shown wherever the host page can be served with
+  a policy of its own for that mount (to be settled in the harness);
 - treats **any second load of the frame** as a failure: the channel is closed, the frame is
   removed, and the child sees the host's own "the game stopped" message with a way to start again;
 - keeps its own controls outside the frame at all times: pause, leave, sound, calm mode. A bundle
   cannot hide or disable them.
+
+**What this boundary does and does not promise.** A bundle can only cause requests to the bundle
+server, a static, read-only service that this project runs, that holds only public released files,
+and that has no sign-in, no private data and no authority. It cannot reach any other address, the
+API, or the application's page, and a page that replaces it cannot use its channel. It is **not**
+promised that "nothing leaves the frame": Codex's probe showed a bundle navigating to another
+bundle's page, or back to its own page with extra text in the address, and that request reaching
+the bundle server before the host removed the frame. Removing the frame cannot take back a request
+already sent. That is why the bundle server keeps no record of such text, why a bundle is given
+nothing that identifies a child, and why it only ever talks to a server the project itself runs.
 
 **The API** is unchanged in principle and restated so it is tested: it accepts state-changing
 requests only from the application's page origin with that child's sign-in; it never accepts the
@@ -175,7 +207,8 @@ That says nothing about worksheets on a device, which keep their own requirement
 2. The host creates a private two-ended channel and hands one end to the frame in a single
    `connect` message. That message carries nothing else: no token, no id, no data.
 3. The bundle accepts `connect` only from its parent window, once, and from then on talks only
-   over the channel. It sends `ready`.
+   over the channel. It sends `ready`. (Which pages may be that parent is fixed by the bundle
+   page's own header, section 5.)
 4. The host answers `init`.
 
 From that point the host does not listen to anything the frame says outside the channel. A page
@@ -197,7 +230,10 @@ known type is accepted only if all of this holds; otherwise it is dropped and co
 - it is no larger than 16 KB when written out, no deeper than six levels;
 - the bundle has sent no more than 30 messages in the last second.
 
-Twenty dropped messages in one mount end the mount with the host's error message. Text from a
+A message that cannot be read as plain data at all (not JSON-like, or referring to itself) is
+dropped the same way and must not break the host. Twenty dropped messages in one mount end the
+mount with the host's error message. Messages still queued on a channel when it is closed are
+discarded. Text from a
 bundle (`error`, `announce`) is shown as plain text only, never as markup.
 
 | From | Type | Carries | Legal when | Meaning |
@@ -205,7 +241,7 @@ bundle (`error`, `announce`) is shown as plain text only, never as markup.
 | host | `connect` | the channel | once, after load | Use this channel |
 | bundle | `ready` | `contract: 1`, `id`, `version` | once, after `connect` | Loaded. If it has not arrived in 15 seconds the host shows its own message: try again, leave, or do the worksheet |
 | host | `init` | `mode`: `"fast"` or `"calm"`; `reducedMotion`; `sound`; `preview`; `theme`: `{ id, version, base, files }` or `null`; `state` (what this bundle last saved, or `null`); plus the game or map fields below | once, after `ready` | Start, or start again where it left off |
-| host | `pause` / `resume` | — | running / paused | Freeze everything, including timers and sound; continue |
+| host | `pause` / `resume` | — | running, **including while an answer is pending** / paused | Freeze everything, including timers and sound; continue. A `result` that arrives while paused is recorded and shown, but starts no timer, motion or sound until `resume` |
 | host | `settings` | `mode`, `reducedMotion`, `sound` | running or paused | A setting changed. `sound` and `reducedMotion` apply at once; `mode` from the next item at the latest |
 | host | `stop` | — | any time | Stop drawing and sound now; the frame is about to be removed |
 | bundle | `pause-request` | — | running | The child pressed Escape or the bundle's pause control. The host decides, answers `pause`, and moves keyboard focus to its own controls |
@@ -292,11 +328,14 @@ Rules that matter most:
 ## 8. Answers that survive: who holds what, and when
 
 Draft 1 did not separate "the host received it" from "the server recorded it". This is the
-proposed rule. It reuses what the application already does for lessons (an attempt id chosen in
-the browser, a per-child queue, a server that stores a repeated attempt once).
+proposed rule. It builds on what the application already does for lessons (an attempt id chosen in
+the browser, a per-child queue, a server that stores a repeated attempt once), **after that queue
+is repaired** as described at the end of this section.
 
-1. On `answer`, the host checks the value is a possible answer for the current item. If not:
-   `rejected: not-valid`, no attempt.
+1. On `answer`, the host checks only that the value has the right **shape**: the listed fields,
+   numbers in range, ids the host issued. If not: `rejected: not-valid`, no attempt. The host
+   never judges whether an answer is good. Blocks that add up to the wrong number, or a make-up
+   the lesson forbids, are answers: they are sent, kept, and graded wrong by the server.
 2. The host gives the answer an **attempt id** and writes it, with the child, session, item and
    value, to the application's own per-child queue on the device. If that write fails (storage
    full, blocked, damaged): `rejected: not-kept`, the game pauses, the host says so in its own
@@ -317,10 +356,41 @@ the browser, a per-child queue, a server that stores a repeated attempt once).
 8. If sign-in has expired, the host pauses and asks for sign-in. If someone else signs in, the
    queued answer stays under the child who gave it and is sent when that child is next signed in
    on this device. Its result never reaches another child's frame.
-9. Errors the host retries: no connection, a timeout, a server fault. Errors it does not: the
-   session is completed, the lesson is no longer available, the answer is refused. Those end the
-   wait with the host's own explanation.
+9. Each queued answer ends in exactly one of three recorded states: **waiting**, **stored by the
+   server**, or **refused for good**. An empty queue is never read as "everything was stored".
+   Errors the host retries (still waiting): no connection, a timeout, a server fault. A refusal
+   for good (for example, the lesson's files are no longer available) ends the wait with the
+   host's own explanation; the refusal and its reason are kept on the device under the child it
+   belongs to, so it can still be explained after leaving or reloading, and it is never presented
+   as a stored attempt. An answer already stored is still reported as stored when it is asked
+   about again after its session has completed. Stopping or withdrawing a lesson blocks new
+   sessions only; work already started on its pinned version is still accepted, as slice F2
+   established.
 10. Lesson time, roaming time and race time do not run while a game is waiting or paused.
+
+**The queue repair this depends on (existing application; a separate, scoped piece of work).**
+Codex's second review tested the application's present queue
+([evidence](audits/game-integration-contract-review-2-2026-12-03/outbox-probe.json)) and found two
+weaknesses. They exist today, for lessons, apart from any game. Both were shown by arranged
+timing and a simulated server, not seen happening to real work.
+
+- *An answer can be overwritten.* The queue is one list that is read, added to and written back.
+  If two pages for the same child do that at the same moment, the second write can drop the
+  first page's answer after both believed it kept. Proposed repair: each waiting answer is kept
+  as its own separate entry, written in one step and removed in one step, so no writer ever
+  rewrites another's. Every page that uses the queue (lessons, checks and games) uses the same
+  code. Answers already waiting in the old list are carried over, and a damaged or busy list is
+  never replaced by an empty one.
+- *A refusal for good leaves no trace.* The answer is removed and the reason is reported once to
+  whichever page was waiting. Proposed repair: rule 9 above.
+
+Checks for that repair, in a real browser: two pages adding at once; adding while another page
+is removing; a page closed mid-write; a change of child mid-send; old waiting answers carried
+over; each with the protection removed to see it fail. The server-side half (comparing the value
+of a repeated attempt id, rule 5, without ever changing the first record, and looking up a
+repeated attempt before refusing a completed session) is checked against the real server and
+database. The test host's simulated server is evidence about the queue and the sending only; it
+is not evidence that the real server stores an attempt exactly once.
 
 **Offline (decided by the parent, 2026-12-03, direct: games require a connection).** A game needs
 a connection, because it waits for each result. When the connection drops the game pauses, keeps
@@ -341,7 +411,6 @@ bundle does not list is refused at release.
 | `number-entry` | `maxDigits` (1 to 4); optional picture description | `{ "number": n }`, a whole number from 0 to 9,999. Blank is not an answer | Equal to the item's answer |
 | `choose-one` | `options`: 2 to 6 of `{ id, label }` | `{ "option": id }`, one of the ids issued | The chosen id is the item's answer |
 | `build-number` | `shown`: `"digits"`, `"words"` or `"expanded"` (the prompt text carries the number in that form); `pieces`: which of hundreds, tens, ones are available; `caps`: the most of each, 0 to 30 | `{ "hundreds": h, "tens": t, "ones": o }`, each a whole number from 0 to its cap | The pieces add up to the item's number. **Any correct make-up is accepted** unless the item's reviewed rule requires or forbids one, in which case the prompt says so in words |
-| `pick-target` | `targets`: 2 to 12 of `{ id, label }` on screen; the rule in the prompt ("pop the odd numbers") | `{ "target": id }`, one target per answer | See below |
 
 Points settled in answer to the reviews:
 
@@ -351,18 +420,24 @@ Points settled in answer to the reviews:
 - **No constraint that gives the answer away.** A rule such as "not the usual way" is enforced by
   the server and stated in the prompt. It is not sent as the forbidden hundreds-tens-ones values,
   because that would be the answer.
-- **`pick-target` and "only the first try bears score".** A round is one item; **each target is
-  its own graded thing** with its own identity (`itemId` plus target id). Picking a target is the
-  first and only try for that target, right or wrong, and bears score. Picking the same target
-  again is `rejected: not-valid` and no attempt. A target the child rightly leaves alone produces
-  no record. `done` becomes true when every target that fits the rule has been picked, or when
-  the server's limit on picks for the round is reached; the server decides, and says so in
-  `result`. A target only bursts or bounces when `result` arrives.
 - **Tries and retries** on the other types follow CONTRACTS.md section 6 unchanged: every try is
   kept, only try 1 bears score, the server counts. Asking for the item again or saving state
   cannot reset a first try.
 
-**Candidates, not yet accepted** (each needs its grading rule and tests in step 4 first):
+**`pick-target` ("the answers are the targets") is not accepted yet.** The direction is agreed:
+the game shows 2 to 12 labelled targets and a rule ("pop the odd numbers"), each pick is sent as
+one answer, each target is graded once by the server as its own first try, and a target only
+bursts when `result` arrives. But Codex's second review (R2-3) is right that this does not fit
+how a stage is completed today, which expects exactly one first try for every item. Before any
+lesson may use it, step 4 must define, with AG: how a round and its targets are identified and
+how they count toward finishing the stage; what the score is out of, given that a target rightly
+left alone produces no record and is not evidence of anything; what the server remembers about a
+round (targets already picked and their outcomes, picks left, whether it is over) and how two
+picks at once or a replay are handled; and what a resumed round sends, so that targets already
+settled are shown as settled without revealing which of the rest are right. The first stand-in
+game and the first harness do not use it.
+
+**Other candidates, not yet accepted** (each needs its grading rule and tests in step 4 first):
 `assemble-tokens` for writing a number in words or expanded form from a bank of tiles (AG0030;
 needs rules for order, repeated tiles and equivalent answers such as addends in another order);
 `plot-point` for a number line; `order-sequence` for putting things in order. Until
@@ -380,7 +455,7 @@ reading and building them. That limit belongs in the first lesson's review, not 
   "title": "Crane and Forge Constructor",
   "entry": "index.html",
   "engines": [
-    { "name": "phaser", "version": "…", "file": "engine/phaser.min.js", "bytes": 0, "sha256": "…", "licence": "MIT", "source": "Concierge copy, 2026-12" }
+    { "name": "phaser", "version": "…", "file": "phaser.min.js", "bytes": 0, "sha256": "…", "licence": "MIT", "source": "Concierge copy, 2026-12" }
   ],
   "modes": ["fast", "calm"],
   "itemTypes": ["build-number", "number-entry"],
@@ -505,7 +580,7 @@ behind B14.
 | B11 | No script errors; no message outside this contract's shapes |
 | B12 | Map: places drawn in all four states; `enter-place` only on confirmation; the same world in both views; `race-stop` obeyed within one second |
 | B13 | **Measured, not judged:** time to first picture, typical frame rate, file sizes, on this computer only. No claim follows about older computers (D7 is unmeasured) or about 60 frames a second |
-| B14 | **Boundary.** A hostile bundle tries to navigate itself, follow a redirect, call the API, load from elsewhere, nest a frame, start a worker, use storage and ask for device permissions. Nothing leaves; only the approved files are served; the API accepts nothing from it |
+| B14 | **Boundary.** A hostile bundle tries to navigate itself, follow a redirect, call the API, load from elsewhere, nest a frame, start a worker, use storage and ask for device permissions. It is tried before the first load finishes and after `ready`, towards another bundle, towards its own page with added text, and by opening its address directly. No request reaches anywhere but the bundle server; that server is sent no sign-in cookie, serves only approved files and refuses everything else; another site cannot frame it; the API accepts nothing from it |
 | B15 | **Channel.** Messages from another window, from a page that replaced the bundle, from an ended mount, a second `connect`, oversized, malformed and flooding messages are all refused. Signing out or switching child while a reply is held never paints or changes anything for the next child |
 | B16 | **Answers survive.** Reply dropped after the server stored the answer; connection lost before sending; reload or leaving while waiting; the device unable to keep the answer; replay. Each time: the right child keeps exactly one attempt with one outcome, and nothing unsaved is shown as saved |
 | B17 | **Who decides.** An unknown item or target, a repeated target, a reused attempt id with a different value, a forged try number or "assisted" flag, asking for items early and announcing completion early all fail to get past the pinned lesson. Every correct make-up of a number passes |
@@ -518,7 +593,8 @@ behind B14.
 For each protection, the test is also run with that one protection removed, and must then fail
 for the right reason, alongside an unmodified run that passes.
 
-B1 to B13 and B14 to B16 need only the test host. B17 to B20 and B22 need the real server and the
+B1 to B11 and B14 to B16 need only the test host; there, B16 is evidence about the queue and the
+sending against a simulated server, and is run again against the real server at integration. B17 to B20 and B22 need the real server and the
 lesson format, so they come with integration, not with the first stand-in game. B21 needs AG's
 first real bundle.
 
@@ -536,9 +612,9 @@ Those are never filled in by an agent.
 4. **Engines behind the strict policy** (B21) is untried. AG0030 expects it to work with offline
    support off; that is AG's expectation, not a result.
 5. **Release design** (section 11) is rules only, not a design.
-6. **Whether Concierge lets AG keep engines in an `engine/` subfolder** while developing. If not,
-   the layout in section 4 needs another answer that still rewrites no file. Question for AG.
-7. **How mastery checks and reviews are presented** (P1) and reward rules (D1 to D6) are outside
+6. **Engine folder: closed.** Concierge has no subfolder for engines (AG0031), so engine files sit
+   wherever the manifest says, normally beside `index.html` (section 4).
+7. **`pick-target`** waits for step 4 (section 9). **How mastery checks and reviews are presented** (P1) and reward rules (D1 to D6) are outside
    this contract.
 8. **A hosted address for the bundle origin** is an online step for later, with its own review.
 
@@ -555,18 +631,35 @@ Those are never filled in by an agent.
 | GIC-7 audio, worksheets, access | 5, 7, 13, B13, B22 | Game sound optional, essential audio excluded for now; worksheet route independent; focus, `announce`, recovery; supported size stated |
 | AG0030 | 3, 4, 7, 9, 10 | Engine loaders allowed within pinned files; `engines` list; host-chosen shared theme; no hidden number; decoration roles; animation while waiting; 4,096 UTF-8 bytes; new item types as candidates |
 
+Draft 3, after the second reviews:
+
+| Finding | Answered in | In short |
+| --- | --- | --- |
+| R2-1 cookies and the navigation claim | 5, 6, B14 | Bundle server on a different host name so no sign-in cookie is sent; which pages may frame a bundle; one checked theme parameter; frames limited to entry pages; the promise restated honestly |
+| R2-2 the queue | 8, B16 | Shape-only checking by the host; three recorded outcomes; refusals kept with their owner; repair of the existing queue as its own piece of work; simulated-server evidence labelled as such |
+| R2-3 target rounds | 9, 15 | `pick-target` withdrawn from the accepted types until step 4 defines it |
+| Harness details | 6, 17 | Pause while waiting; unreadable messages; exact shapes published with the harness |
+| AG0031 | 4, 10 | Engine files at the manifest's path, normally the top of the bundle |
+
 Not taken from AG0030: sending forbidden hundreds-tens-ones values with an item (it reveals the
 answer), and a theme path chosen by the bundle.
 
 ## 17. Order of work proposed (each step needs the parent's word)
 
-1. Codex reviews this draft; AG answers question 6 in section 15; the parent agrees or changes it.
-2. Claude builds the validator, the test host, and one plain stand-in game of his own (no art, no
-   engine), with deliberately bad bundles, to run B1 to B11 and B14 to B16. That proves the seam
-   before AG adapts real work to it.
-3. AG adapts the first game (numbers to 1,000) and a first small map; B12, B13 and B21 run on
+1. The parent agrees to this contract or changes it.
+2. **The harness.** Claude builds the validator, the test host (with its own bundle server at
+   `127.0.0.1` and a simulated lesson server), and one plain stand-in game of his own (no art, no
+   engine, `number-entry` and `build-number` only), with deliberately bad bundles, to run B1 to
+   B11 and B14 to B16. It uses invented manifests and items, a fresh browser profile, and no real
+   data, sign-in, approval or release. With it Claude publishes the exact shape of every message
+   (every field, size and limit) and the table of what is legal when, for games and for maps.
+   Nothing under `site/` or `api/` changes. That proves the seam before AG adapts real work.
+3. **The queue repair** (section 8), in the application itself, as its own small piece of work
+   with its own checks and Codex's audit. It can be done before, after or alongside step 2, and
+   must be done before any game is connected to the real application.
+4. AG adapts the first game (numbers to 1,000) and a first small map; B12, B13 and B21 run on
    them.
-4. In parallel: the lesson format (step 4), with the grading rules for the first item types, and
+5. In parallel: the lesson format (step 4), with the grading rules for the first item types, and
    the release design (section 11).
-5. First slice (step 5): one approved lesson played end to end through the real application, with
+6. First slice (step 5): one approved lesson played end to end through the real application, with
    B17 to B20 and B22.
