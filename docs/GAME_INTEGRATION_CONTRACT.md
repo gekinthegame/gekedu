@@ -322,10 +322,11 @@ the browser, a per-child queue, a server that stores a repeated attempt once).
    wait with the host's own explanation.
 10. Lesson time, roaming time and race time do not run while a game is waiting or paused.
 
-**Offline (proposed; the parent decides).** A game needs a connection, because it waits for each
-result. When the connection drops the game pauses, keeps the committed answer, and continues when
-the connection returns. This is a change from CONTRACTS.md section 5, where work can be done
-offline and sent later, so it applies to games only if the parent agrees. The existing lesson and
+**Offline (decided by the parent, 2026-12-03, direct: games require a connection).** A game needs
+a connection, because it waits for each result. When the connection drops the game pauses, keeps
+the committed answer, and continues when the connection returns. This is a change from
+CONTRACTS.md section 5, where work can be done offline and sent later; it applies to games and
+maps only. The existing lesson and
 check queues are not altered, and nothing here promises offline worksheets, whose saving rules are
 step 4's.
 
@@ -526,7 +527,8 @@ Those are never filled in by an agent.
 
 ## 15. Open questions
 
-1. **Offline (parent).** May games require a connection? Section 8, last paragraph.
+1. **Offline: closed.** The parent decided on 2026-12-03 that games require a connection
+   (section 8, last paragraph). Worksheets and checks are not affected.
 2. **Speed on older computers is unmeasured** (D7; the Lenovo test was skipped by the parent on
    2026-12-02). B13 measures this computer only.
 3. **The wait for `result` in fast games** may feel slow once hosted. Sending answers ahead to the
@@ -558,8 +560,7 @@ answer), and a theme path chosen by the bundle.
 
 ## 17. Order of work proposed (each step needs the parent's word)
 
-1. Codex reviews this draft; AG answers question 6 in section 15; the parent agrees or changes it
-   and decides question 1.
+1. Codex reviews this draft; AG answers question 6 in section 15; the parent agrees or changes it.
 2. Claude builds the validator, the test host, and one plain stand-in game of his own (no art, no
    engine), with deliberately bad bundles, to run B1 to B11 and B14 to B16. That proves the seam
    before AG adapts real work to it.
