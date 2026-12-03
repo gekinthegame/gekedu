@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-in game</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="stage">
+  <p id="label" hidden>Preview</p>
+  <p id="progress"></p>
+  <p id="timer" hidden></p>
+  <p id="mover" hidden aria-hidden="true">&gt;</p>
+  <img id="badge" alt="" hidden>
+  <h1 id="prompt">Waiting for the host.</h1>
+  <div id="work"></div>
+  <p id="feedback" role="status"></p>
+  <p id="hint"></p>
+  <p id="streak"></p>
+  <div id="actions">
+    <button id="ask-hint" type="button" hidden>Help</button>
+    <button id="next" type="button" hidden>Next</button>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

@@ -9,9 +9,11 @@
     "start": "node tools/dev-server.mjs",
     "test": "node --test tests/unit/*.test.mjs tests/api/*.test.mjs",
     "test:browser": "node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs && node tests/browser/families.e2e.mjs && node tests/browser/late-replies.e2e.mjs && node tests/browser/library.e2e.mjs && node tests/browser/parent-tabs.e2e.mjs",
+    "test:harness": "node tests/browser/harness.e2e.mjs",
     "test:clean": "node tests/clean-checkout.mjs",
     "check:standards": "node tools/validate-standards.mjs",
     "check:publish": "node tools/check-publishable.mjs",
-    "check:scope": "node tools/check-scope.mjs"
+    "check:scope": "node tools/check-scope.mjs",
+    "check:bundle": "node tools/check-bundle.mjs"
   }
 }

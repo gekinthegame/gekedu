@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEK test host</title>
+<link rel="stylesheet" href="/host.css">
+</head>
+<body>
+<header>
+  <strong>Test host (invented data only)</strong>
+  <span id="who"></span>
+  <button id="pause" type="button">Pause</button>
+  <button id="resume" type="button" hidden>Continue</button>
+  <button id="leave" type="button">Leave</button>
+  <button id="sound" type="button" aria-pressed="true">Sound</button>
+  <button id="calm" type="button" aria-pressed="false">Calm mode</button>
+  <button id="reduced" type="button" aria-pressed="false">Less motion</button>
+</header>
+<p id="notice" role="alert"></p>
+<p id="actions"><button id="again" type="button" hidden>Try again</button> <button id="worksheet" type="button" hidden>Do the worksheet instead</button></p>
+<p id="live" class="quiet" aria-live="polite"></p>
+<div id="frame-holder"></div>
+<script type="module" src="/host.js"></script>
+</body>
+</html>

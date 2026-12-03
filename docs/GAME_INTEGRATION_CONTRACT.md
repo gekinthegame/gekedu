@@ -1,8 +1,12 @@
 # Game and map integration contract
 
-**Draft 3, 2026-12-03, by the builder (Claude). A proposal. Nothing in it is built, and nothing in
-it has been tested except where a named audit probe is cited.** It becomes binding for a piece of
-work only when the parent has agreed.
+**Draft 3, 2026-12-03, by the builder (Claude). Agreed by the parent on 2026-12-03 (direct), after
+Codex accepted it at plan level
+([GAME_INTEGRATION_CONTRACT_PLAN_ACCEPTANCE.md](GAME_INTEGRATION_CONTRACT_PLAN_ACCEPTANCE.md)).**
+The test harness of section 17 step 2 has been built and is waiting for Codex's audit; what it
+showed and did not show is in [GAME_HARNESS.md](GAME_HARNESS.md). Nothing in the application is
+built to this contract yet. One correction since the agreement, found by building the harness:
+the `item` message's field for the kind of item is `itemType`, not `type` (sections 7 and 9).
 
 Draft 1 (commit `5472122`) was reviewed by Codex
 ([GAME_INTEGRATION_CONTRACT_REVIEW.md](GAME_INTEGRATION_CONTRACT_REVIEW.md), findings GIC-1 to
@@ -289,7 +293,7 @@ and starts nothing new.
 | --- | --- | --- | --- | --- |
 | host | `init` (extra fields) | `itemTypes` the stage will use; `total` items, or `null`; `done` items already finished | — | — |
 | bundle | `need-item` | — | no item showing | I am ready to show the current item |
-| host | `item` | `itemId`; `type`; `prompt` (text, at most 300 characters); `narration` (optional text); `data` (by type, section 9); `tryNumber` (the server's count); `role`, `index`, `of` (decoration, below) | after `need-item` | Show this. It contains no answer |
+| host | `item` | `itemId`; `itemType` (one of section 9's; not called `type`, which is every message's own name); `prompt` (text, at most 300 characters); `narration` (optional text); `data` (by type, section 9); `tryNumber` (the server's count); `role`, `index`, `of` (decoration, below) | after `need-item` | Show this. It contains no answer |
 | bundle | `answer` | `itemId`; `value` (by type) | an item is showing and no answer is pending | The child committed to this answer |
 | host | `rejected` | `itemId`; `reason`: `"not-kept"` or `"not-valid"` | an answer is pending | This was **not** recorded as an attempt (the device could not keep it safely, or it was not a possible answer for this item). Show the item again; the host tells the child why |
 | host | `waiting` | `itemId` | an answer is pending | The answer is safely held but the server has not confirmed it. Show "saving…" |
@@ -406,7 +410,7 @@ Only types the server can grade are allowed, and each type's grading rule is wri
 before a lesson may use it. A bundle lists the types it can show; a lesson that needs a type its
 bundle does not list is refused at release.
 
-| `type` | `data` the game receives | `value` the game sends | How the server grades |
+| `itemType` | `data` the game receives | `value` the game sends | How the server grades |
 | --- | --- | --- | --- |
 | `number-entry` | `maxDigits` (1 to 4); optional picture description | `{ "number": n }`, a whole number from 0 to 9,999. Blank is not an answer | Equal to the item's answer |
 | `choose-one` | `options`: 2 to 6 of `{ id, label }` | `{ "option": id }`, one of the ids issued | The chosen id is the item's answer |
@@ -646,7 +650,7 @@ answer), and a theme path chosen by the bundle.
 
 ## 17. Order of work proposed (each step needs the parent's word)
 
-1. The parent agrees to this contract or changes it.
+1. The parent agrees to this contract or changes it. *Done 2026-12-03: agreed.*
 2. **The harness.** Claude builds the validator, the test host (with its own bundle server at
    `127.0.0.1` and a simulated lesson server), and one plain stand-in game of his own (no art, no
    engine, `number-entry` and `build-number` only), with deliberately bad bundles, to run B1 to
@@ -654,9 +658,11 @@ answer), and a theme path chosen by the bundle.
    data, sign-in, approval or release. With it Claude publishes the exact shape of every message
    (every field, size and limit) and the table of what is legal when, for games and for maps.
    Nothing under `site/` or `api/` changes. That proves the seam before AG adapts real work.
+   *Built 2026-12-03; results in [GAME_HARNESS.md](GAME_HARNESS.md); Codex's audit pending.*
 3. **The queue repair** (section 8), in the application itself, as its own small piece of work
    with its own checks and Codex's audit. It can be done before, after or alongside step 2, and
-   must be done before any game is connected to the real application.
+   must be done before any game is connected to the real application. *Plan written 2026-12-03:
+   [ANSWER_QUEUE_REPAIR.md](ANSWER_QUEUE_REPAIR.md); no code changed.*
 4. AG adapts the first game (numbers to 1,000) and a first small map; B12, B13 and B21 run on
    them.
 5. In parallel: the lesson format (step 4), with the grading rules for the first item types, and
