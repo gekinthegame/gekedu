@@ -8,7 +8,10 @@ accepted at plan level by Codex in
 **This is a test setup, not part of the application.** Nothing under `site/` or `api/` changed. It
 uses invented bundles, invented questions and an invented sign-in. It does not open the
 application's database, sign-in, lessons or content, and it releases and publishes nothing. It is
-waiting for Codex's audit; nothing below is accepted until then.
+Codex's audit of 2026-12-03 did not accept it ([GAME_HARNESS_AUDIT.md](GAME_HARNESS_AUDIT.md)).
+The repairs are described in [the last section](#repairs-after-codexs-audit-2026-12-03) and are
+waiting for Codex's re-audit; nothing here is accepted until then. The results table below is the
+first build's; the repair section gives the current numbers.
 
 ## What was built
 
@@ -22,7 +25,7 @@ waiting for Codex's audit; nothing below is accepted until then.
 | Simulated lesson server | `harness/servers.mjs` | Stands in for the application's server: issues invented items, grades, stores each attempt once, and can be told to be slow, unreachable, or to refuse |
 | Deliberately bad bundles | written by `tests/browser/harness.e2e.mjs` into a temporary folder | Eleven bundles that try to get out of the frame, break the message rules, flood, navigate away, cheat, or pose as another bundle |
 
-To see the stand-in game yourself: `node harness/servers.mjs`, then open
+To see the stand-in game yourself: `npm run harness:demo` (`node harness/demo.mjs`), then open
 `http://localhost:8190/demo` in Chrome. Ctrl+C stops it.
 
 ## What was run, and the result
@@ -108,3 +111,67 @@ the log line says which.
   application's server.
 - No human check: nobody has played it as a child would. That is step 6 and is never filled in
   by an agent.
+
+## Repairs after Codex's audit, 2026-12-03
+
+Made on the parent's word of 2026-12-03 ("Start the harness repair"). Still nothing under `site/`
+or `api/` changed. Each new check was written first and run against the unrepaired code, where it
+failed; those runs are kept as `before-unit.log` and `before-browser.log` in
+[audits/game-harness-repair-2026-12-03](audits/game-harness-repair-2026-12-03/).
+
+| Finding | What was wrong | What changed | New checks |
+| --- | --- | --- | --- |
+| GH-I1 | A reply held by the server could be shown after another child signed in. Only answer results were protected | Every reply that puts something in front of a child (the start, an item, help, a result) now passes one check of who is signed in before anything is sent to the frame (`sameChild` in `harness/host/host.js`). If the server cannot be asked, the mount ends with the lost-connection message instead of guessing | Three browser checks, one each for a held start-up, item and help reply. Each runs five cases: sign-in unchanged (the reply is delivered), another child signs in (page told, page not told), the child signs out (told, not told) |
+| GH-I2 | The bundle checker looked at a page's references before it had finished reading the manifest's lists, so the order of the lists changed the answer, and a declared engine file was always refused | The checker builds the whole index of files and engines first, then checks bytes, then references (`indexEntries` in `tools/check-bundle.mjs`) | Unit tests: all six orders of a three-file bundle pass; a page that loads a declared engine passes in either order; an undeclared engine, an engine listed twice, changed engine bytes, an unsafe engine path and a missing file are still refused |
+| GH-I3 | The stand-in game could be left with no way on after a pause or a change of mode between items | One rule for "between items": fast mode asks for the next item by itself, calm mode shows Next, and the rule is applied again whenever the mode changes. Next is disabled and does nothing while paused | Three browser checks: pause between items in calm mode, through to the end of the stage; a result that arrives while paused, then a change to calm; calm to fast between items, and a time-out followed by calm |
+| GH-I4 | The data inside an item was not checked against the shape published for its type | The check is part of `checkMessage` in `harness/protocol.mjs`, so it applies to the message the host is about to send. Missing, extra and wrong-kind fields are refused for all three item types | One unit test with accepted and refused cases for each type; one browser check that an item carrying an answer, a wrong kind of value or nothing is never put in the frame |
+| GH-I4, error behaviour | A host message that failed its own check was dropped silently and the game waited for ever | The host ends the mount with reason `host-error`, says "The game stopped because of a problem on our side. Nothing you finished is lost.", and offers "try again" and the worksheet. This is written at the top of the host's table in `harness/protocol.mjs`. **It is not yet in the contract; a sentence for section 6 is proposed below** | The same browser check |
+| GH-Q1 | AIslop 61 | See below | — |
+| Codex's note on test-only switches | `w=` could be typed into the demonstration | The host server refuses any address with `w=` unless it was started by the automated checks | One check |
+
+### Results
+
+Chrome 158.0.8127.108 on this computer, 2026-12-03. Invented data only.
+
+| Run | Result |
+| --- | --- |
+| `npm run test:harness`, twice | 65 of 65 both times: 43 checks, then 22 runs with one protection switched off |
+| `npm test` | 232 of 232 (229 before; three new) |
+| `npm run check:scope`, `npm run check:publish`, `npm run test:clean` | Pass |
+| AIslop 0.16.1, Codex's exact command and scope | **99 of 100**: 8 files, no errors, no warnings. The one notice is that the dependency audit was skipped because the project has no lockfile (it has no dependencies) |
+| AIslop 0.16.1, byte-identical copy of the stand-in's `game.js` | 100 of 100 |
+
+The scanner was run from the copy already on this computer (the one Codex's audit recorded), with
+telemetry and history off; nothing was downloaded. No rule was switched off and no file was left
+out. What changed the score: three long functions were split into smaller ones (the test host's
+mount, the simulated server, the bundle checker); banner comments became plain comments; the
+by-hand runner moved out of `harness/servers.mjs` into its own command file, `harness/demo.mjs`;
+an empty error handler in the "anywhere else" page, an unused name and a needless request field
+were removed. The eighth file in the count is `harness/demo.mjs`. As Codex noted, the scanner does
+not count the browser check file, its helper, or any HTML, CSS or data file, so 99 says nothing
+about those.
+
+Four new removal runs: the check of who is signed in, removed, fails each of the three held-reply
+checks on its own assertion; the host's check of its own messages, removed, fails the item-data
+check on its own assertion. A wait in the new held-reply check first counted other pages'
+requests and made two removal runs fail by timing out for the wrong reason; it now counts its own
+session's requests only.
+
+### Limits of the repair
+
+- Between the check of who is signed in and the message being posted there is no further check.
+  The two happen one after the other in the same step of the page, so nothing else in the page
+  can run between them, but the check is an extra request, not a guarantee from the server. The
+  real application should also make a reply useless to another child at integration.
+- The simulated server holds a reply only after it has checked who asked. That is the case Codex
+  reproduced. Nothing here is evidence about the real server.
+- The "time-out, then calm" case depends on calm arriving within about half a second; if it
+  arrives late the check still passes, having shown only that the item is given again.
+- `choose-one` items are checked for shape in unit tests only. The stand-in does not draw them.
+- Everything in the earlier "Limits" list still holds.
+
+### Proposed sentence for contract section 6 (needs the parent's agreement; not added)
+
+"If the host cannot build a message that fits this contract, it sends nothing, ends the mount, and
+shows its own message with the ways out. A bundle is never sent a message that does not fit."
+

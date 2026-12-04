@@ -65,36 +65,24 @@ const FORBIDDEN_TEXT = [
   [/\b(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/i, 'names an outside address'],
 ];
 
-/**
- * @param {string} dir the bundle folder
- * @returns {{ problems: string[], notes: string[], manifest: object|null, manifestSha256: string|null }}
- */
-export function checkBundle(dir) {
-  const problems = [];
-  const notes = [];
-  const result = (manifest = null, manifestSha256 = null) => ({ problems, notes, manifest, manifestSha256 });
-  if (!existsSync(dir) || !lstatSync(dir).isDirectory()) { problems.push(`${dir} is not a folder`); return result(); }
-  const manifestFile = path.join(dir, 'manifest.json');
-  if (!existsSync(manifestFile) || !lstatSync(manifestFile).isFile()) { problems.push('there is no manifest.json'); return result(); }
-  const manifestBytes = readFileSync(manifestFile);
-  let m;
-  try { m = JSON.parse(manifestBytes.toString('utf8')); } catch { problems.push('manifest.json is not JSON'); return result(); }
-  if (m === null || typeof m !== 'object' || Array.isArray(m)) { problems.push('manifest.json is not an object'); return result(); }
-  const bad = (message) => problems.push(`manifest: ${message}`);
+const list = (v) => (Array.isArray(v) ? v : null);
+const distinct = (v) => new Set(v).size === v.length;
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const FILE_FIELDS = ['path', 'bytes', 'sha256', 'type', 'origin', 'licence'];
+const ENGINE_FIELDS = ['name', 'version', 'file', 'bytes', 'sha256', 'licence', 'source'];
 
-  // ---- the manifest's own fields
+/** The manifest's own fields: everything except its lists of files and engines. */
+function checkFields(m, bad) {
   const isMap = m.kind === 'map';
-  const KNOWN = ['contract', 'kind', 'id', 'version', 'title', 'entry', 'engines', 'modes', 'input', 'audio', 'policy', 'files',
+  const known = ['contract', 'kind', 'id', 'version', 'title', 'entry', 'engines', 'modes', 'input', 'audio', 'policy', 'files',
     ...(isMap ? ['views'] : ['itemTypes', 'roles'])];
-  for (const key of Object.keys(m)) if (!KNOWN.includes(key)) bad(`"${key}" is not a field of the manifest`);
+  for (const key of Object.keys(m)) if (!known.includes(key)) bad(`"${key}" is not a field of the manifest`);
   if (m.contract !== 1) bad('contract must be 1');
   if (m.kind !== 'game' && m.kind !== 'map') bad('kind must be "game" or "map"');
   if (typeof m.id !== 'string' || !ID_OK.test(m.id)) bad('id must be lower-case letters, digits and -, at most 40 characters');
   if (!wholeNumber(m.version, 1, 999999)) bad('version must be a whole number, 1 or more');
   if (!text(m.title, 80)) bad('title is missing');
   if (m.entry !== 'index.html') bad('entry must be "index.html"');
-  const list = (v) => (Array.isArray(v) ? v : null);
-  const distinct = (v) => new Set(v).size === v.length;
   const modes = list(m.modes);
   if (!modes || modes.length === 0 || !modes.every((x) => MODES.includes(x)) || !distinct(modes)) bad('modes must list "fast", "calm" or both');
   else if (!modes.includes('calm')) bad('a fast game must also offer "calm"');
@@ -113,14 +101,22 @@ export function checkBundle(dir) {
   }
   const policy = list(m.policy);
   if (!policy) bad('policy must be a list (normally empty)');
-  else for (const entry of policy) {
-    const fine = entry && typeof entry === 'object' && !Array.isArray(entry) && Object.keys(entry).sort().join() === 'directive,reason,source'
+  for (const entry of policy ?? []) {
+    const fine = isObject(entry) && Object.keys(entry).sort().join() === 'directive,reason,source'
       && POLICY_DIRECTIVES.includes(entry.directive) && POLICY_SOURCES.includes(entry.source) && text(entry.reason);
     if (!fine) bad(`policy entry ${JSON.stringify(entry)} is not one of the allowances that can be asked for`);
   }
+}
 
-  // ---- files and engines against the folder
-  const listed = new Map();   // path -> 'file' | 'engine'
+/**
+ * The whole index of what the manifest lists, files and engines together, built before anything is
+ * looked at. A reference in a page is checked against this complete index, so neither the order of
+ * the lists nor which list a file is in changes the answer.
+ * @returns {{ listed: Map<string, 'file' | 'engine'>, files: object[], engines: object[] }} the
+ *   entries whose paths were accepted; an entry with a bad or repeated path is reported and left out.
+ */
+function indexEntries(m, bad) {
+  const listed = new Map();
   const claim = (p, as, where) => {
     const why = pathProblem(p);
     if (why) { bad(`${where} path ${JSON.stringify(p)} ${why}`); return false; }
@@ -129,73 +125,111 @@ export function checkBundle(dir) {
     listed.set(p, as);
     return true;
   };
-  const checkBytes = (p, entry, where) => {
-    const full = path.join(dir, ...p.split('/'));
-    if (!existsSync(full)) { problems.push(`${p}: listed in the manifest but not in the folder`); return null; }
-    const stat = lstatSync(full);
-    if (!stat.isFile()) { problems.push(`${p}: is not a regular file`); return null; }
-    if (stat.nlink > 1) problems.push(`${p}: is a hard link to another file`);
-    const bytes = readFileSync(full);
-    if (!wholeNumber(entry.bytes, 0, 2 ** 31) || entry.bytes !== bytes.length) problems.push(`${p}: the manifest says ${entry.bytes} bytes, the file has ${bytes.length}`);
-    if (typeof entry.sha256 !== 'string' || !HEX64.test(entry.sha256)) bad(`${where} ${p} needs a SHA-256`);
-    else if (entry.sha256 !== sha256(bytes)) problems.push(`${p}: the file does not match the manifest's SHA-256`);
-    return bytes;
-  };
-
   const files = list(m.files);
   if (!files || files.length === 0) bad('files must list the bundle\'s files');
-  for (const entry of files ?? []) {
-    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { bad('a files entry is not an object'); continue; }
-    for (const key of Object.keys(entry)) if (!['path', 'bytes', 'sha256', 'type', 'origin', 'licence'].includes(key)) bad(`files entry ${entry.path}: "${key}" is not a field`);
-    if (!claim(entry.path, 'file', 'files')) continue;
-    const ext = path.extname(entry.path);
-    if (!Object.hasOwn(TYPES, ext)) bad(`${entry.path}: ${ext || 'no extension'} is not a file type a bundle may contain`);
-    else if (entry.type !== TYPES[ext]) bad(`${entry.path}: type must be "${TYPES[ext]}"`);
-    if (!text(entry.origin)) bad(`${entry.path}: origin is missing`);
-    if (!text(entry.licence)) bad(`${entry.path}: licence is missing`);
-    const bytes = checkBytes(entry.path, entry, 'file');
-    if (bytes && TEXT.has(ext)) inspectText(entry.path, ext, bytes.toString('utf8'));
-  }
-  if (files && !listed.has('index.html')) bad('files must include index.html');
-
   const engines = list(m.engines);
   if (!engines) bad('engines must be a list (empty if no engine is used)');
-  for (const entry of engines ?? []) {
-    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { bad('an engines entry is not an object'); continue; }
-    for (const key of Object.keys(entry)) if (!['name', 'version', 'file', 'bytes', 'sha256', 'licence', 'source'].includes(key)) bad(`engines entry ${entry.file}: "${key}" is not a field`);
-    if (!claim(entry.file, 'engine', 'engines')) continue;
-    if (path.extname(entry.file) !== '.js') bad(`${entry.file}: an engine file is a .js file`);
-    for (const key of ['name', 'version', 'licence', 'source']) if (!text(entry[key])) bad(`engine ${entry.file}: ${key} is missing`);
-    checkBytes(entry.file, entry, 'engine');
+  const accepted = { listed, files: [], engines: [] };
+  for (const entry of files ?? []) {
+    if (!isObject(entry)) { bad('a files entry is not an object'); continue; }
+    for (const key of Object.keys(entry)) if (!FILE_FIELDS.includes(key)) bad(`files entry ${entry.path}: "${key}" is not a field`);
+    if (claim(entry.path, 'file', 'files')) accepted.files.push(entry);
   }
+  for (const entry of engines ?? []) {
+    if (!isObject(entry)) { bad('an engines entry is not an object'); continue; }
+    for (const key of Object.keys(entry)) if (!ENGINE_FIELDS.includes(key)) bad(`engines entry ${entry.file}: "${key}" is not a field`);
+    if (claim(entry.file, 'engine', 'engines')) accepted.engines.push(entry);
+  }
+  if (files && !listed.has('index.html')) bad('files must include index.html');
+  return accepted;
+}
 
-  // ---- nothing in the folder that the manifest does not list
+/** One listed file against the folder: there, a regular file, the stated size and SHA-256. */
+function checkBytes(c, p, entry, where) {
+  const full = path.join(c.dir, ...p.split('/'));
+  if (!existsSync(full)) { c.problems.push(`${p}: listed in the manifest but not in the folder`); return null; }
+  const stat = lstatSync(full);
+  if (!stat.isFile()) { c.problems.push(`${p}: is not a regular file`); return null; }
+  if (stat.nlink > 1) c.problems.push(`${p}: is a hard link to another file`);
+  const bytes = readFileSync(full);
+  if (!wholeNumber(entry.bytes, 0, 2 ** 31) || entry.bytes !== bytes.length) c.problems.push(`${p}: the manifest says ${entry.bytes} bytes, the file has ${bytes.length}`);
+  if (typeof entry.sha256 !== 'string' || !HEX64.test(entry.sha256)) c.bad(`${where} ${p} needs a SHA-256`);
+  else if (entry.sha256 !== sha256(bytes)) c.problems.push(`${p}: the file does not match the manifest's SHA-256`);
+  return bytes;
+}
+
+function inspectText(c, p, ext, body) {
+  if (ext === '.html') {
+    if (/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(body)) c.problems.push(`${p}: has an inline script; scripts live in files`);
+    if (/<style\b/i.test(body) || /\sstyle\s*=/i.test(body)) c.problems.push(`${p}: has inline style; styles live in files`);
+    if (/\son[a-z]+\s*=/i.test(body)) c.problems.push(`${p}: has an inline event handler`);
+    if (/<(iframe|object|embed|form|base)\b/i.test(body)) c.problems.push(`${p}: uses a frame, object, form or base element`);
+    for (const ref of body.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+      const target = ref[1].replace(/^\.\//, '');
+      if (pathProblem(target) || !c.listed.has(target)) c.problems.push(`${p}: refers to ${JSON.stringify(ref[1])}, which is not a file listed in the manifest`);
+    }
+  }
+  if (ext === '.svg' && /<script\b|\son[a-z]+\s*=|<foreignObject\b/i.test(body)) c.problems.push(`${p}: an SVG may not contain script, event handlers or foreign content`);
+  for (const [pattern, what] of FORBIDDEN_TEXT) if (pattern.test(body)) c.notes.push(`${p}: ${what} (text search only)`);
+}
+
+function checkFiles(c, files) {
+  for (const entry of files) {
+    const ext = path.extname(entry.path);
+    if (!Object.hasOwn(TYPES, ext)) c.bad(`${entry.path}: ${ext || 'no extension'} is not a file type a bundle may contain`);
+    else if (entry.type !== TYPES[ext]) c.bad(`${entry.path}: type must be "${TYPES[ext]}"`);
+    if (!text(entry.origin)) c.bad(`${entry.path}: origin is missing`);
+    if (!text(entry.licence)) c.bad(`${entry.path}: licence is missing`);
+    const bytes = checkBytes(c, entry.path, entry, 'file');
+    if (bytes && TEXT.has(ext)) inspectText(c, entry.path, ext, bytes.toString('utf8'));
+  }
+}
+
+function checkEngines(c, engines) {
+  for (const entry of engines) {
+    if (path.extname(entry.file) !== '.js') c.bad(`${entry.file}: an engine file is a .js file`);
+    for (const key of ['name', 'version', 'licence', 'source']) if (!text(entry[key])) c.bad(`engine ${entry.file}: ${key} is missing`);
+    checkBytes(c, entry.file, entry, 'engine');
+  }
+}
+
+/** Nothing may be in the folder that the manifest does not list. */
+function checkFolder(c) {
   const lower = new Map();
-  for (const found of walk(dir)) {
-    if (found.kind === 'link') { problems.push(`${found.rel}: links are not allowed in a bundle`); continue; }
-    if (found.kind !== 'file') { problems.push(`${found.rel}: is not a regular file`); continue; }
+  for (const found of walk(c.dir)) {
+    if (found.kind === 'link') { c.problems.push(`${found.rel}: links are not allowed in a bundle`); continue; }
+    if (found.kind !== 'file') { c.problems.push(`${found.rel}: is not a regular file`); continue; }
     if (found.rel === 'manifest.json') continue;
-    if (!listed.has(found.rel)) problems.push(`${found.rel}: is in the folder but not in the manifest`);
+    if (!c.listed.has(found.rel)) c.problems.push(`${found.rel}: is in the folder but not in the manifest`);
     const key = found.rel.toLowerCase();
-    if (lower.has(key)) problems.push(`${found.rel} and ${lower.get(key)} differ only by upper and lower case`);
+    if (lower.has(key)) c.problems.push(`${found.rel} and ${lower.get(key)} differ only by upper and lower case`);
     lower.set(key, found.rel);
   }
+}
 
-  function inspectText(p, ext, body) {
-    if (ext === '.html') {
-      if (/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(body)) problems.push(`${p}: has an inline script; scripts live in files`);
-      if (/<style\b/i.test(body) || /\sstyle\s*=/i.test(body)) problems.push(`${p}: has inline style; styles live in files`);
-      if (/\son[a-z]+\s*=/i.test(body)) problems.push(`${p}: has an inline event handler`);
-      if (/<(iframe|object|embed|form|base)\b/i.test(body)) problems.push(`${p}: uses a frame, object, form or base element`);
-      for (const ref of body.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
-        const target = ref[1].replace(/^\.\//, '');
-        if (pathProblem(target) || !listed.has(target)) problems.push(`${p}: refers to ${JSON.stringify(ref[1])}, which is not a file listed in the manifest`);
-      }
-    }
-    if (ext === '.svg' && /<script\b|\son[a-z]+\s*=|<foreignObject\b/i.test(body)) problems.push(`${p}: an SVG may not contain script, event handlers or foreign content`);
-    for (const [pattern, what] of FORBIDDEN_TEXT) if (pattern.test(body)) notes.push(`${p}: ${what} (text search only)`);
-  }
+/**
+ * @param {string} dir the bundle folder
+ * @returns {{ problems: string[], notes: string[], manifest: object|null, manifestSha256: string|null }}
+ */
+export function checkBundle(dir) {
+  const problems = [];
+  const notes = [];
+  const result = (manifest = null, manifestSha256 = null) => ({ problems, notes, manifest, manifestSha256 });
+  if (!existsSync(dir) || !lstatSync(dir).isDirectory()) { problems.push(`${dir} is not a folder`); return result(); }
+  const manifestFile = path.join(dir, 'manifest.json');
+  if (!existsSync(manifestFile) || !lstatSync(manifestFile).isFile()) { problems.push('there is no manifest.json'); return result(); }
+  const manifestBytes = readFileSync(manifestFile);
+  let m;
+  try { m = JSON.parse(manifestBytes.toString('utf8')); } catch { problems.push('manifest.json is not JSON'); return result(); }
+  if (!isObject(m)) { problems.push('manifest.json is not an object'); return result(); }
+  const bad = (message) => problems.push(`manifest: ${message}`);
 
+  checkFields(m, bad);
+  const { listed, files, engines } = indexEntries(m, bad);
+  const c = { dir, problems, notes, bad, listed };
+  checkFiles(c, files);
+  checkEngines(c, engines);
+  checkFolder(c);
   return result(m, sha256(manifestBytes));
 }
 

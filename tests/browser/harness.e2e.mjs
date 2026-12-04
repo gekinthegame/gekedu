@@ -17,7 +17,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { requireChrome, launchChrome } from '../helpers/chrome.mjs';
-import { sleep } from '../helpers/server.mjs';
+import { sleep, ROOT } from '../helpers/server.mjs';
 import { watchFrames, until, buildRegistry } from '../helpers/harness.mjs';
 import { startHarness } from '../../harness/servers.mjs';
 
@@ -125,7 +125,7 @@ async function env(weakServer = []) {
   if (!envs.has(key)) {
     const dir = mkdtempSync(path.join(tmpdir(), 'gek-bundles-'));
     temp.push(dir);
-    envs.set(key, await startHarness({ registryDir: (origins) => buildRegistry(dir, bad(origins)), weak: new Set(weakServer) }));
+    envs.set(key, await startHarness({ registryDir: (origins) => buildRegistry(dir, bad(origins)), weak: new Set(weakServer), switches: true }));
   }
   return envs.get(key);
 }
@@ -173,6 +173,89 @@ const buildNumber = async (frames, h, t, o) => {
 const feedback = (frames) => frames.text('feedback');
 const ticks = (frames) => frames.eval(`Number(document.getElementById('timer').dataset.ticks)`);
 const keys = (page, prefix) => page.eval(`Object.keys(localStorage).filter((k) => k.startsWith(${JSON.stringify(prefix)})).length`);
+const waitFor = async (fn, what, timeout = 8000) => {
+  const started = Date.now();
+  while (!fn()) { if (Date.now() - started > timeout) throw new Error(`timed out waiting for ${what}`); await sleep(40); }
+};
+const asked = (E, method, suffix) => E.sim.requests.filter((q) => q.method === method && q.path.endsWith(suffix)).length;
+
+/**
+ * Codex audit GH-I1. A reply the server has already authorised for one child is held; who is signed
+ * in then changes in another tab (this page told, or not told); the reply is released. Whatever the
+ * reply would have put in front of the first child must never reach the frame. With an unchanged
+ * sign-in (the control) the same reply is delivered as usual.
+ */
+const HELD = {
+  start: { type: 'init', before: 0, text: /Fixture i1/ },
+  item: { type: 'item', before: 1, text: /Fixture i2/ },
+  hint: { type: 'hint', before: 0, text: /A hint for ada/ },
+};
+async function heldReply(w, route) {
+  const { type, before, text } = HELD[route];
+  const variants = [['same', false], ['ben', true], ['ben', false], ['out', true], ['out', false]];
+  for (const [change, told] of variants) {
+    const label = `held ${type}, ${change === 'same' ? 'sign-in unchanged' : change === 'ben' ? 'another child signs in' : 'the child signs out'}, this page ${told ? 'told' : 'not told'}`;
+    const E = await env(w.server);
+    E.sim.reset();
+    const ben = E.sim.createSession({ child: 'ben', items: [num('b1', 5), num('b2', 6)] });
+    if (route === 'start') E.sim.hold('state');
+    const x = await play(w, { sessions: { ben }, mode: 'calm', items: [num('i1', 42, { hint: 'A hint for ada.' }), num('i2', 7)] });
+    const count = () => x.page.eval(`window.harness.sent.filter((s) => s.mount === 1 && s.type === ${JSON.stringify(type)}).length`);
+    // Counted for this session only: pages left open by earlier checks may still be asking.
+    const mine = (method, what) => asked(E, method, `/sessions/${x.session}/${what}`);
+    if (route === 'start') await waitFor(() => mine('GET', 'state') >= 1, 'the first request for the session');
+    if (route === 'item') {
+      await untilState(x.page, 'showing');
+      E.sim.hold('state');
+      await typeNumber(x.frames, 42);
+      await x.frames.waitFor(`!document.getElementById('next').hidden`);
+      await x.frames.click('next');
+      await waitFor(() => mine('GET', 'state') >= 3, 'the request for the second item');
+    }
+    if (route === 'hint') {
+      await untilState(x.page, 'showing');
+      E.sim.hold('hint');
+      await x.frames.click('ask-hint');
+      await waitFor(() => mine('POST', 'hint') >= 1, 'the request for help');
+    }
+    assert.equal(await count(), before, label);
+
+    const other = await browser.openPage('other-tab', x.ctx);
+    await other.send('Page.navigate', { url: `${E.origins.host}/config` });
+    await sleep(150);
+    if (change === 'out') assert.equal(await other.eval(`fetch('/sim/signout', { method: 'POST' }).then((r) => r.status)`), 200);
+    else assert.equal(await signIn(other, change === 'ben' ? 'ben' : 'ada'), 200);
+    if (told) { await other.eval(`localStorage.setItem('harness_signin', String(Date.now()))`); await until(x.page, 'window.harness.mounts === 2 || window.harness.owner === null'); }
+    await sleep(300);
+    E.sim.release();
+
+    const leaked = `window.harness.sent.filter((s) => s.mount === 1 && s.type === ${JSON.stringify(type)}).length > ${before}`;
+    if (change === 'same') {
+      await until(x.page, leaked);
+      await x.frames.waitFor(`${text}.test(document.body.innerText)`);
+      assert.deepEqual(await x.page.eval('[window.harness.mounts, window.harness.owner]'), [1, 'ada'], `${label}: the reply is delivered to the same child as usual`);
+      await noProblems(x);
+      continue;
+    }
+    const settled = change === 'ben' ? 'window.harness.owner === "ben" && window.harness.mounts === 2 && window.harness.mount.state === "showing"' : 'window.harness.owner === null';
+    await until(x.page, `(${settled}) || (${leaked})`);
+    await sleep(400);
+    assert.equal(await count(), before, `${label}: the held reply was not passed to the frame`);
+    assert.equal(await x.page.eval('window.harness.owner'), change === 'ben' ? 'ben' : null, label);
+    if (change === 'ben') {
+      const seen = await x.frames.eval('document.body.innerText');
+      assert.match(seen, /Fixture b1/, `${label}: the next child is shown their own item`);
+      assert.doesNotMatch(seen, /Fixture i[12]|A hint for ada/, `${label}: and nothing of the first child's`);
+      assert.match(await x.page.text('#who'), /ben/);
+      assert.equal(E.sim.sessions.get(ben).attempts.length, 0);
+    } else {
+      assert.equal(await x.page.eval(`document.querySelector('#frame-holder iframe')`), null, `${label}: no frame is left showing`);
+      assert.match(await x.page.text('#notice'), /Nobody is signed in/);
+    }
+    assert.deepEqual(x.page.problems, []);
+  }
+}
+
 const noProblems = async (x) => {
   assert.deepEqual(x.page.problems, [], 'no script errors in the host page');
   for (const f of x.frames.frames) assert.deepEqual(f.problems, [], 'no script errors in the bundle');
@@ -764,6 +847,109 @@ const checks = {
     assert.equal(entries.length, 80);
     assert.equal(damaged, 0);
   },
+
+  // Codex audit GH-I1: every reply that puts something in front of a child, not only a result.
+  'B15 a held start-up reply never crosses a change of child': (w) => heldReply(w, 'start'),
+  'B15 a held item reply never crosses a change of child': (w) => heldReply(w, 'item'),
+  'B15 a held help reply never crosses a change of child': (w) => heldReply(w, 'hint'),
+
+  // Codex audit GH-I3.
+  async 'B8 pausing between items, in calm mode, leaves the next step reachable, up to the end of the stage'(w) {
+    const x = await play(w, { mode: 'calm', items: [num('i1', 42), num('i2', 7)] });
+    for (const [answer, after] of [[42, 'showing'], [7, 'finished']]) {
+      await typeNumber(x.frames, answer);
+      await untilState(x.page, 'idle');
+      await x.frames.waitFor(`!document.getElementById('next').hidden`);
+      await x.page.click('#pause');
+      await x.frames.waitFor(`document.getElementById('next').disabled`);
+      // Pressed while paused, and pressed again with the button forced back on: nothing is asked for.
+      await x.frames.eval(`(() => { const b = document.getElementById('next'); b.click(); b.disabled = false; b.click(); })()`);
+      await sleep(300);
+      assert.equal(await x.page.eval('window.harness.drops.length'), 0, 'the game sent nothing while paused');
+      assert.equal(await x.frames.eval(`document.getElementById('next').hidden`), false, 'the next step is still on screen');
+      await x.page.click('#resume');
+      await x.frames.waitFor(`!document.getElementById('next').disabled`);
+      await x.frames.click('next');
+      await untilState(x.page, after);
+    }
+    assert.equal(x.s.finished, true);
+    await noProblems(x);
+  },
+
+  async 'B8 a result that arrives while paused, then a change to calm mode, leaves the next step reachable'(w) {
+    const x = await play(w, { items: [num('i1', 42), num('i2', 7)] });
+    for (const [answer, after, switchMode] of [[42, 'showing', true], [7, 'finished', false]]) {
+      await untilState(x.page, 'showing');
+      x.E.sim.hold();
+      await typeNumber(x.frames, answer);
+      await untilState(x.page, 'pending');
+      await x.page.click('#pause');
+      x.E.sim.release();
+      await x.frames.waitFor(`/✓/.test(document.getElementById('feedback').textContent)`);
+      if (switchMode) await x.page.click('#calm');           // fast to calm, while paused, between items
+      await x.page.click('#resume');
+      await x.frames.waitFor(`(() => { const b = document.getElementById('next'); return !b.hidden && !b.disabled; })()`);
+      await sleep(900);
+      assert.equal(await state(x.page), 'idle', 'calm mode asks for nothing by itself');
+      await x.frames.click('next');
+      await untilState(x.page, after);
+    }
+    assert.equal(x.s.finished, true);
+    await noProblems(x);
+  },
+
+  async 'B8 a change from calm to fast between items carries on by itself, and a time-out followed by calm does not strand'(w) {
+    const x = await play(w, { mode: 'calm', items: [num('i1', 42), num('i2', 7)] });
+    await typeNumber(x.frames, 42);
+    await untilState(x.page, 'idle');
+    await x.frames.waitFor(`!document.getElementById('next').hidden`);
+    await x.page.click('#calm');                              // calm to fast
+    await untilState(x.page, 'showing');
+    assert.equal(await x.page.eval('window.harness.mount.item'), 'i2');
+    assert.equal(await x.frames.eval(`document.getElementById('next').hidden`), true);
+    await noProblems(x);
+    // Fast: the two-second item runs out; calm is chosen before the game asks again.
+    const y = await play(w, { items: [num('i1', 42, { role: 'bonus' })] });
+    await untilState(y.page, 'showing');
+    await y.frames.waitFor(`/Time ran out/.test(document.getElementById('feedback').textContent)`, 6000);
+    await y.page.click('#calm');
+    await until(y.page, 'window.harness.mount.state === "showing" || window.harness.sent.filter((s) => s.type === "settings").length === 1');
+    await sleep(900);
+    if (await state(y.page) !== 'showing') {                  // the usual case: calm arrived first
+      assert.equal(await y.frames.eval(`(() => { const b = document.getElementById('next'); return !b.hidden && !b.disabled; })()`), true, 'calm mode offers the next step after a time-out');
+      await y.frames.click('next');
+    }
+    await untilState(y.page, 'showing');
+    assert.equal(await y.page.eval('window.harness.mount.item'), 'i1', 'the same item is given again');
+    assert.equal(y.s.attempts.length, 0);
+    await noProblems(y);
+  },
+
+  async 'B11 the switches that weaken the host page are refused unless the checks turned them on'() {
+    const plain = await startHarness({ registryDir: path.join(ROOT, 'harness', 'fixtures') });      // as the demonstration starts it
+    try {
+      const status = async (query) => (await fetch(`${plain.origins.host}/play?${query}`)).status;
+      assert.equal(await status('b=standin.1'), 200);
+      for (const w of ['no-sandbox', 'no-owner-check', 'no-self-check,no-validate', '']) assert.equal(await status(`b=standin.1&w=${w}`), 404, `w=${w} is refused`);
+    } finally { await plain.stop(); }
+    const E = await env([]);
+    assert.equal((await fetch(`${E.origins.host}/play?b=standin.1&w=no-sandbox`)).status, 200, 'the checks\' own harness accepts them');
+  },
+
+  // Codex audit GH-I4.
+  async 'B11 an item whose data does not fit its published shape is never put in the frame, and the game stops with a way out'(w) {
+    for (const data of [{ maxDigits: 2, answer: 42 }, { maxDigits: 'two' }, {}]) {
+      const x = await play(w, { items: [{ ...num('i1', 42), data }] });
+      await until(x.page, 'window.harness.mount.state === "ended" || window.harness.sent.some((s) => s.type === "item")');
+      assert.equal(await sent(x.page, 'item'), 0, `${JSON.stringify(data)} was not sent to the frame`);
+      assert.equal(await x.page.eval('window.harness.mount.ended'), 'host-error');
+      assert.match(await x.page.text('#notice'), /problem on our side/);
+      assert.equal(await x.page.eval(`document.getElementById('again').hidden || document.getElementById('worksheet').hidden`), false, 'try again and the worksheet are offered');
+      assert.equal(await x.page.eval(`document.querySelector('#frame-holder iframe')`), null);
+      assert.equal(await x.page.eval('window.harness.hostBugs.length'), 1, 'the fault is recorded as the host\'s own');
+      assert.deepEqual(x.page.problems, []);
+    }
+  },
 };
 
 // ---- protections switched off, and the check that must then fail ---------------------------------
@@ -781,6 +967,10 @@ const removals = [
   ['the limit on messages per second', { host: ['no-rate-limit'] }, 'B15 a flood of messages ends the mount'],
   ['the limit on saved state', { host: ['no-state-limit'] }, 'B15 broken, oversized, mistimed and unlisted messages are dropped, and the honest answer still counts'],
   ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 another child signing in while a reply is held: nothing is shown to, or changed for, the next child', { told: false }],
+  ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 a held start-up reply never crosses a change of child'],
+  ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 a held item reply never crosses a change of child'],
+  ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 a held help reply never crosses a change of child'],
+  ['the host checking its own messages before it sends them', { host: ['no-self-check'] }, 'B11 an item whose data does not fit its published shape is never put in the frame, and the game stops with a way out'],
   ['keeping the answer before acknowledging it', { host: ['ack-before-keep'] }, 'B16 a reload while an answer waits: it is sent first, and the game continues from the server\'s record'],
   ['keeping the answer before acknowledging it', { host: ['ack-before-keep'] }, 'B16 the device cannot keep the answer: it is refused out loud, never recorded, never shown as saved'],
   ['sending what waits before asking where the session stands', { host: ['no-flush-on-resume'] }, 'B16 a reload while an answer waits: it is sent first, and the game continues from the server\'s record'],
@@ -798,6 +988,7 @@ try {
   const all = [...Object.keys(checks).map((name) => [name, name, undefined]), ...Object.entries(extra).map(([name, [of, options]]) => [name, of, options])];
   for (const [name, of, options] of all) {
     if (ONLY && !name.includes(ONLY)) continue;
+    for (const E of envs.values()) E.sim.reset();
     try { await checks[of]({ server: [], host: [] }, options); done.push(name); console.log(`  ok   ${name}`); } catch (err) { failed += 1; console.log(`  FAIL ${name}\n       ${String(err.message).split('\n').join('\n       ')}`); }
   }
   if (REMOVALS) {
@@ -805,6 +996,7 @@ try {
     for (const [what, off, check, options] of removals) {
       if (ONLY && !check.includes(ONLY) && !what.includes(ONLY)) continue;
       let outcome = null;
+      for (const E of envs.values()) E.sim.reset();
       try { await checks[check]({ server: off.server ?? [], host: off.host ?? [] }, options); } catch (err) { outcome = String(err.message).split('\n')[0]; }
       if (outcome === null) { failed += 1; console.log(`  FAIL without ${what}, "${check}" still passed`); } else { done.push(`removal: ${what}`); console.log(`  ok   without ${what}: ${check.slice(0, 3)} fails (${outcome.slice(0, 110)})`); }
     }

@@ -109,3 +109,38 @@ test('an answer is checked for shape only, never for being right', () => {
   assert.equal(answerShape(choice, { option: 'b' }).ok, true);
   assert.equal(answerShape(choice, { option: 'c' }).ok, false, 'only an option that was offered');
 });
+
+// Codex audit GH-I4: what an item carries is checked against the shape published for its type, on
+// the message itself, not only by a separate table.
+test('an item message carries exactly the data published for its type', () => {
+  const item = (itemType, data) => ({ gek: 1, type: 'item', itemId: 'i1', itemType, prompt: 'A fixture.', data, tryNumber: 1 });
+  const options = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }];
+  const blocks = { shown: 'digits', pieces: ['tens', 'ones'], caps: { hundreds: 9, tens: 20, ones: 20 } };
+
+  ok(FROM_HOST, item('number-entry', { maxDigits: 3 }));
+  ok(FROM_HOST, item('number-entry', { maxDigits: 3, picture: 'three hundreds blocks' }));
+  no(FROM_HOST, item('number-entry', {}), /"maxDigits"/);
+  no(FROM_HOST, item('number-entry', { maxDigits: 'two' }), /"maxDigits"/);
+  no(FROM_HOST, item('number-entry', { maxDigits: 5 }), /"maxDigits"/);
+  no(FROM_HOST, item('number-entry', { maxDigits: 2, answer: 42 }), /no field "answer"/);
+  no(FROM_HOST, item('number-entry', null), /data/);
+  no(FROM_HOST, item('number-entry', [3]), /data/);
+
+  ok(FROM_HOST, item('choose-one', { options }));
+  no(FROM_HOST, item('choose-one', {}), /"options"/);
+  no(FROM_HOST, item('choose-one', { options: [options[0]] }), /"options"/);
+  no(FROM_HOST, item('choose-one', { options: [options[0], { id: 'b', label: 'B', correct: true }] }), /"options"/);
+  no(FROM_HOST, item('choose-one', { options, answer: 'a' }), /no field "answer"/);
+  no(FROM_HOST, item('choose-one', { options: 'a,b' }), /"options"/);
+
+  ok(FROM_HOST, item('build-number', blocks));
+  no(FROM_HOST, item('build-number', { ...blocks, total: 134 }), /no field "total"/);
+  no(FROM_HOST, item('build-number', { shown: 'digits', pieces: ['tens'] }), /"caps"/);
+  no(FROM_HOST, item('build-number', { ...blocks, pieces: ['thousands'] }), /"pieces"/);
+  no(FROM_HOST, item('build-number', { ...blocks, caps: { hundreds: 9, tens: 20 } }), /"caps"/);
+  no(FROM_HOST, item('build-number', { ...blocks, shown: 'picture' }), /"shown"/);
+
+  // Data that fits another type does not fit this one.
+  no(FROM_HOST, item('number-entry', { options }));
+  no(FROM_HOST, item('choose-one', { maxDigits: 3 }));
+});

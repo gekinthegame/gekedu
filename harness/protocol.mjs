@@ -28,7 +28,7 @@ export const ITEM_TYPES = Object.freeze(['number-entry', 'choose-one', 'build-nu
 export const MODES = Object.freeze(['fast', 'calm']);
 export const PLACE_STATES = Object.freeze(['open', 'done', 'locked', 'not-approved']);
 
-// ---- A very small shape language ------------------------------------------------------------
+// A very small shape language.
 const fail = (why) => ({ ok: false, why });
 const OK = Object.freeze({ ok: true });
 const isPlain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
@@ -62,7 +62,7 @@ export const t = {
   },
 };
 
-// ---- What an item carries, and what an answer to it carries (section 9) ----------------------
+// What an item carries, and what an answer to it carries (section 9).
 const option = t.obj({ id: t.id(), label: t.str(60, 1) });
 export const ITEM_DATA = {
   'number-entry': t.obj({ maxDigits: t.int(1, 4), 'picture?': t.str(LIMITS.textChars) }),
@@ -96,7 +96,7 @@ export function answerShape(item, value) {
   return fail('a known item type');
 }
 
-// ---- Every message, by who sends it ----------------------------------------------------------
+// Every message, by who sends it.
 const settings = { mode: t.one(...MODES), reducedMotion: t.bool(), sound: t.bool() };
 const theme = t.nullable(t.obj({ id: t.id(), version: t.int(1, 9999), base: t.str(300, 1), files: t.list(t.str(120, 1), 0, 200) }));
 const place = t.obj({ id: t.id(), label: t.str(60), state: t.one(...PLACE_STATES) });
@@ -104,7 +104,7 @@ const track = t.list(t.id(), 0, 200);
 const vehicle = t.obj({ shape: t.id(), upgrades: t.list(t.id(), 0, 20) });
 const item = {
   itemId: t.id(), itemType: t.one(...ITEM_TYPES), prompt: t.str(LIMITS.promptChars, 1), 'narration?': t.str(LIMITS.promptChars),
-  data: t.any(), tryNumber: t.int(1, 99), 'role?': t.id(), 'index?': t.int(1, 999), 'of?': t.int(1, 999),
+  data: t.any() /* checked against ITEM_DATA[itemType]; see ACROSS */, tryNumber: t.int(1, 99), 'role?': t.id(), 'index?': t.int(1, 999), 'of?': t.int(1, 999),
 };
 
 export const FROM_HOST = {
@@ -149,6 +149,13 @@ export const FROM_BUNDLE = {
   'race-lap': { lap: t.int(1, 99), ms: t.int(0, 3600000) },
   'race-end': { laps: t.int(0, 99), ms: t.int(0, 3600000) },
 };
+
+// Checks that reach across the fields of one message. An item's `data` must be exactly what is
+// published for its `itemType`: nothing missing, nothing extra, nothing of the wrong kind. This is
+// part of checkMessage, so it applies wherever a message is checked before it is sent or acted on.
+const ACROSS = new Map([
+  [FROM_HOST.item, (m) => { const r = ITEM_DATA[m.itemType](m.data); return r.ok ? OK : fail(`"data" to be ${r.why}`); }],
+]);
 
 /** UTF-8 bytes of a value written out as JSON, or -1 if it cannot be written out. */
 export function jsonBytes(value) {
@@ -198,8 +205,9 @@ export function checkMessage(table, message) {
   if (bytes < 0 || bytes > LIMITS.messageBytes) return fail('too large');
   if (message.gek !== PROTOCOL || typeof message.type !== 'string') return fail('not a message of this contract');
   if (!Object.hasOwn(table, message.type)) return { ok: false, why: 'unknown type', unknown: true };
-  const { gek, type, ...rest } = message;
-  const r = t.obj(table[type])(rest);
+  const { gek: _protocol, type, ...rest } = message;
+  let r = t.obj(table[type])(rest);
+  if (r.ok && ACROSS.has(table[type])) r = ACROSS.get(table[type])(rest);
   return r.ok ? { ok: true, type } : fail(`${type}: expected ${r.why}`);
 }
 
@@ -210,7 +218,7 @@ export function stateOk(state) {
   return bytes >= 0 && bytes <= LIMITS.stateBytes;
 }
 
-// ---- What a bundle may send, and when ---------------------------------------------------------
+// What a bundle may send, and when.
 // The host's states for one mount:
 //   connecting  `connect` sent; nothing but `ready` is legal
 //   starting    `ready` received; the host is building `init`
@@ -248,7 +256,10 @@ export function legalNow(type, { state, paused, kind, mode }) {
   return true;
 }
 
-// What the host may send, and when. The host checks itself against this before every send.
+// What the host may send, and when. The host checks itself against this, and against the shapes
+// above, before every send. A message of its own that fails either check is never sent: the host
+// ends the mount with reason `host-error`, shows its own message, and offers "try again" and the
+// worksheet. Nothing is left waiting for a message that will not come.
 export const HOST_LEGAL = Object.freeze({
   connect: ['connecting'],
   init: ['starting'],

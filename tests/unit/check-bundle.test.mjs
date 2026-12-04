@@ -108,3 +108,32 @@ test('the text search only notes; it never fails a bundle', () => {
   assert.deepEqual(r.problems, []);
   for (const what of [/calls fetch/, /uses localStorage/, /calls eval/, /names an outside address/]) assert.ok(r.notes.some((n) => what.test(n)), String(what));
 });
+
+// Codex audit GH-I2: the order of the manifest's lists must not change the answer, and a page may
+// load an engine file that is declared under `engines`.
+test('the same bundle passes whatever order its files are listed in', () => {
+  const orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+  for (const order of orders) {
+    const r = bundle(() => ({ after: (d) => edit(d, (m) => { m.files = order.map((i) => m.files[i]); }) }));
+    assert.deepEqual(r.problems, [], `files in the order ${order.join(', ')}`);
+  }
+});
+
+test('a page may load a declared engine file, in either order, and nothing else', () => {
+  const ENGINE_PAGE = PAGE.replace('<script src="game.js">', '<script src="engine.min.js"></script><script src="game.js">');
+  const toEngine = (m) => { const i = m.files.findIndex((f) => f.path === 'engine.min.js'); const [e] = m.files.splice(i, 1); m.engines = [{ name: 'invented', version: '1.0.0', file: e.path, bytes: e.bytes, sha256: e.sha256, licence: 'MIT', source: 'made up for this check' }]; };
+  const withEngine = (after) => bundle((d) => {
+    writeFileSync(path.join(d, 'index.html'), ENGINE_PAGE);
+    writeFileSync(path.join(d, 'engine.min.js'), '/* an invented engine */\n');
+    return { after: (dir) => { edit(dir, toEngine); after?.(dir); } };
+  });
+  assert.deepEqual(withEngine().problems, [], 'the page refers to an engine listed under engines');
+  assert.deepEqual(withEngine((d) => edit(d, (m) => { m.files.reverse(); })).problems, [], 'and with the files listed the other way round');
+  // The controls: what was refused before is still refused.
+  refuses(withEngine((d) => edit(d, (m) => { m.engines = []; })), /engine\.min\.js: is in the folder but not in the manifest/);
+  refuses(withEngine((d) => edit(d, (m) => { m.engines = []; })), /refers to "engine\.min\.js", which is not a file listed/);
+  refuses(withEngine((d) => edit(d, (m) => { m.files.push({ path: 'engine.min.js', bytes: m.engines[0].bytes, sha256: m.engines[0].sha256, type: 'text/javascript', origin: 'x', licence: 'x' }); })), /engine\.min\.js is listed more than once/);
+  refuses(withEngine((d) => appendFileSync(path.join(d, 'engine.min.js'), '1;')), /engine\.min\.js: the manifest says/);
+  refuses(withEngine((d) => edit(d, (m) => { m.engines[0].file = '../engine.min.js'; })), /engines path "\.\.\/engine\.min\.js"/);
+  refuses(bundle((d) => { writeFileSync(path.join(d, 'index.html'), PAGE.replace('src="game.js"', 'src="missing.js"')); }), /refers to "missing\.js"/);
+});

@@ -1,0 +1,99 @@
+✔ a correct bundle passes, and the stand-in game is one (8.44025ms)
+✔ the command line reports a good and a bad folder (163.9735ms)
+✔ files must match the manifest byte for byte, and nothing may be unlisted or missing (8.849084ms)
+✔ links, odd paths and file types that do not belong are refused (9.287958ms)
+✔ inline script, inline style, references to unlisted files and scripted SVG are refused (5.427667ms)
+✔ the manifest's own fields are checked (12.28425ms)
+✔ engine files are listed apart from the bundle's own files, and must match too (4.126125ms)
+✔ the text search only notes; it never fails a bundle (1.270333ms)
+✖ the same bundle passes whatever order its files are listed in (4.149542ms)
+✖ a page may load a declared engine file, in either order, and nothing else (1.641458ms)
+✔ every message a bundle may send, in its exact shape (2.054709ms)
+✔ a bundle message with a wrong, missing or extra field is refused (0.295542ms)
+✔ size, depth and things that are not plain data (1.555834ms)
+✔ every message the host may send, in its exact shape (0.329292ms)
+✔ what a bundle may send, and when (0.152041ms)
+✔ an answer is checked for shape only, never for being right (0.17975ms)
+✖ an item message carries exactly the data published for its type (0.837458ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 14
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.646084
+
+✖ failing tests:
+
+test at tests/unit/check-bundle.test.mjs:114:1
+✖ the same bundle passes whatever order its files are listed in (4.149542ms)
+  AssertionError [ERR_ASSERTION]: files in the order 0, 2, 1
+  + actual - expected
+  
+  + [
+  +   'index.html: refers to "game.js", which is not a file listed in the manifest'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/check-bundle.test.mjs:118:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'index.html: refers to "game.js", which is not a file listed in the manifest' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/check-bundle.test.mjs:122:1
+✖ a page may load a declared engine file, in either order, and nothing else (1.641458ms)
+  AssertionError [ERR_ASSERTION]: the page refers to an engine listed under engines
+  + actual - expected
+  
+  + [
+  +   'index.html: refers to "engine.min.js", which is not a file listed in the manifest'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/check-bundle.test.mjs:130:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'index.html: refers to "engine.min.js", which is not a file listed in the manifest' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/game-protocol.test.mjs:115:1
+✖ an item message carries exactly the data published for its type (0.837458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at no (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/game-protocol.test.mjs:8:74)
+      at TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/game-protocol.test.mjs:122:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -8,7 +8,7 @@
 // The bundle server is under a different host name from the host page on purpose: a different port
 // alone would still be sent the host's sign-in cookie (Codex review 2, R2-1).
 //
-//   node harness/servers.mjs      run it by hand, with a demonstration session
+// To run it by hand with a demonstration session: node harness/demo.mjs
 import http from 'node:http';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
@@ -20,7 +20,7 @@ import { answerShape } from './protocol.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const listen = (server, port) => new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve(server.address().port)); });
 
-// ---- the bundle server ---------------------------------------------------------------------------
+// The bundle server.
 /** Load every bundle under `registryDir/<id>/<version>/` after checking it; refuse the lot if one fails. */
 export function loadRegistry(registryDir, themesDir) {
   const files = new Map();     // '/b/<id>/<version>/<path>' -> { bytes, type, entry, bundle }
@@ -104,43 +104,108 @@ function createSink() {
   const server = http.createServer((req, res) => {
     log.push({ method: req.method, url: req.url, cookie: req.headers.cookie !== undefined });
     res.writeHead(200, { 'content-type': 'text/html', 'access-control-allow-origin': '*' });
-    res.end('<!doctype html><title>sink</title><script>try { parent.postMessage({ gek: 1, type: "ready", contract: 1, id: "standin", version: 1 }, "*"); } catch (e) {}</script>');
+    // If a frame ever does load this page, it poses as a game. Posting to the parent cannot throw.
+    res.end('<!doctype html><title>sink</title><script>parent.postMessage({ gek: 1, type: "ready", contract: 1, id: "standin", version: 1 }, "*");</script>');
   });
   return { server, log };
 }
 
-// ---- the simulated lesson server -------------------------------------------------------------------
+// The simulated lesson server.
 // It stands in for the application's server so that the queue and the sending can be exercised. It
 // is NOT evidence about the real server: what the real API and database do is checked at integration.
+function grade(item, value) {
+  if (item.type === 'number-entry') return value.number === item.answer;
+  if (item.type === 'choose-one') return value.option === item.answer;
+  const total = value.hundreds * 100 + value.tens * 10 + value.ones;
+  if (total !== item.answer.total) return false;
+  // A reviewed rule may forbid one make-up (for example the usual one). The server enforces it;
+  // it is never sent to the bundle.
+  const f = item.answer.forbid;
+  return !(f && f.hundreds === value.hundreds && f.tens === value.tens && f.ones === value.ones);
+}
+
+/** The current item as it is issued: never its answer, its hint or its feedback. */
+function issued(s) {
+  const item = s.items[s.at];
+  return { itemId: item.itemId, type: item.type, prompt: item.prompt, data: item.data, tryNumber: s.tries + 1, ...(item.role ? { role: item.role } : {}), index: s.at + 1, of: s.items.length };
+}
+
+const sameValue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const attemptReply = (a) => ({ saved: true, attemptId: a.attemptId, tryNumber: a.tryNumber, correct: a.correct, done: a.done, ...(a.feedback ? { feedback: a.feedback } : {}) });
+
+/** Store one attempt, once. Returns { status, body } and, when it was stored or already held, `stored: true`. */
+function takeAttempt(s, body) {
+  const { attemptId, itemId, value } = body;
+  if (typeof attemptId !== 'string' || typeof itemId !== 'string' || value === null || typeof value !== 'object') return { status: 400, body: { error: 'invalid_request' } };
+  // A repeated id is looked up first, before anything about the session's state.
+  const already = s.attempts.find((a) => a.attemptId === attemptId);
+  if (already) {
+    if (already.itemId !== itemId || !sameValue(already.value, value)) return { status: 409, body: { error: 'attempt_id_conflict' } };
+    return { status: 200, body: attemptReply(already), stored: true };
+  }
+  if (s.finished) return { status: 409, body: { error: 'session_completed' } };
+  const item = s.items[s.at];
+  if (item.itemId !== itemId) return { status: 409, body: { error: 'not_the_current_item' } };
+  if (!answerShape(issued(s), value).ok) return { status: 400, body: { error: 'invalid_answer' } };
+  const correct = grade(item, value);
+  s.tries += 1;
+  const done = correct || s.tries >= s.maxTries;
+  const attempt = { attemptId, itemId, value, correct, tryNumber: s.tries, scoreBearing: s.tries === 1, assisted: s.hints.has(itemId), done, feedback: correct ? null : (item.wrong ?? null) };
+  s.attempts.push(attempt);
+  if (done) { s.at += 1; s.tries = 0; if (s.at >= s.items.length) { s.finished = true; s.completions += 1; } }
+  return { status: 200, body: attemptReply(attempt), stored: true };
+}
+
+/** One request about a session, already known to come from the signed-in child it belongs to. */
+async function sessionRequest(sim, s, route, method, body, send) {
+  const held = async () => { const h = sim.faults.hold; if (h && h.routes.includes(route)) await h.gate; };
+  if (route === 'state' && method === 'GET') {
+    const types = [...new Set(s.items.map((i) => i.type))];
+    const reply = { done: s.at, total: s.items.length, finished: s.finished, itemTypes: types, item: s.finished ? null : issued(s) };
+    await held();
+    return send(200, reply);
+  }
+  if (route === 'skip' && method === 'POST') { s.skips.push({ itemId: body.itemId }); return send(200, { noted: true }); }
+  if (route === 'hint' && method === 'POST') {
+    const item = s.items[s.at];
+    if (s.finished || !item || item.itemId !== body.itemId || !item.hint) return send(200, { text: null });
+    s.hints.add(item.itemId);              // the server's record that help was given
+    await held();
+    return send(200, { text: item.hint });
+  }
+  if (route === 'attempts' && method === 'POST') {
+    if (sim.faults.refuse) return send(409, { error: sim.faults.refuse });
+    const outcome = takeAttempt(s, body);
+    if (!outcome.stored) return send(outcome.status, outcome.body);
+    await held();
+    // The answer IS stored, and the reply is lost on the way back. (Cutting the connection would
+    // not show this to the page: the browser quietly sends the same request again by itself.)
+    if (sim.faults.dropReplies > 0) { sim.faults.dropReplies -= 1; return send(502, { error: 'reply_lost' }); }
+    return send(200, outcome.body);
+  }
+  return send(405, { error: 'method_not_allowed' });
+}
+
 export function createSim() {
   const sessions = new Map();
   const sim = {
     sessions,
     requests: [],                 // every /sim request: { method, path, origin, child }
     faults: { offline: false, dropReplies: 0, refuse: null, hold: null },
-    /** Hold every attempt's reply (after it is stored) until release() is called. */
-    hold() { let go; const gate = new Promise((r) => { go = r; }); sim.faults.hold = { gate, go }; },
+    /**
+     * Hold replies until release() is called: attempts (the default), or the named kinds of request
+     * ('state', 'hint'). A held request has already been checked against who is signed in and, for
+     * an attempt, already stored; only its reply waits.
+     */
+    hold(...routes) { let go; const gate = new Promise((r) => { go = r; }); sim.faults.hold = { gate, go, routes: routes.length > 0 ? routes : ['attempts'] }; },
     release() { const h = sim.faults.hold; sim.faults.hold = null; if (h) h.go(); },
+    /** Clear every fault, releasing anything held. Called between checks. */
+    reset() { sim.release(); Object.assign(sim.faults, { offline: false, dropReplies: 0, refuse: null }); },
     createSession({ id = randomUUID(), child, items, maxTries = 2 }) {
       sessions.set(id, { id, child, items, maxTries, at: 0, tries: 0, attempts: [], skips: [], hints: new Set(), finished: false, completions: 0 });
       return id;
     },
   };
-  const grade = (item, value) => {
-    if (item.type === 'number-entry') return value.number === item.answer;
-    if (item.type === 'choose-one') return value.option === item.answer;
-    const total = value.hundreds * 100 + value.tens * 10 + value.ones;
-    if (total !== item.answer.total) return false;
-    // A reviewed rule may forbid one make-up (for example the usual one). The server enforces it;
-    // it is never sent to the bundle.
-    const f = item.answer.forbid;
-    return !(f && f.hundreds === value.hundreds && f.tens === value.tens && f.ones === value.ones);
-  };
-  const issued = (s) => {
-    const item = s.items[s.at];
-    return { itemId: item.itemId, type: item.type, prompt: item.prompt, data: item.data, tryNumber: s.tries + 1, ...(item.role ? { role: item.role } : {}), index: s.at + 1, of: s.items.length };
-  };
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   sim.handle = async (req, res, pathname, hostOrigin) => {
     const cookie = /(?:^|;\s*)gek_s=([a-z0-9-]+)\.synthetic/.exec(req.headers.cookie ?? '');
@@ -171,60 +236,18 @@ export function createSim() {
     const s = sessions.get(m[1]);
     if (!s) return send(404, { error: 'not_found' });
     if (s.child !== child || (req.headers['x-as'] && req.headers['x-as'] !== child)) return send(403, { error: 'wrong_child' });
-    const types = [...new Set(s.items.map((i) => i.type))];
-
-    if (m[2] === 'state' && req.method === 'GET') {
-      return send(200, { done: s.at, total: s.items.length, finished: s.finished, itemTypes: types, item: s.finished ? null : issued(s) });
-    }
-    if (m[2] === 'skip' && req.method === 'POST') { s.skips.push({ itemId: body.itemId }); return send(200, { noted: true }); }
-    if (m[2] === 'hint' && req.method === 'POST') {
-      const item = s.items[s.at];
-      if (s.finished || !item || item.itemId !== body.itemId || !item.hint) return send(200, { text: null });
-      s.hints.add(item.itemId);              // the server's record that help was given
-      return send(200, { text: item.hint });
-    }
-    if (m[2] === 'attempts' && req.method === 'POST') {
-      if (sim.faults.refuse) return send(409, { error: sim.faults.refuse });
-      const { attemptId, itemId, value } = body;
-      if (typeof attemptId !== 'string' || typeof itemId !== 'string' || value === null || typeof value !== 'object') return send(400, { error: 'invalid_request' });
-      const reply = (a) => ({ saved: true, attemptId: a.attemptId, tryNumber: a.tryNumber, correct: a.correct, done: a.done, ...(a.feedback ? { feedback: a.feedback } : {}) });
-      const finish = async (a) => {
-        if (sim.faults.hold) await sim.faults.hold.gate;
-        // The answer IS stored, and the reply is lost on the way back. (Cutting the connection would
-        // not show this to the page: the browser quietly sends the same request again by itself.)
-        if (sim.faults.dropReplies > 0) { sim.faults.dropReplies -= 1; return send(502, { error: 'reply_lost' }); }
-        return send(200, reply(a));
-      };
-      // A repeated id is looked up first, before anything about the session's state.
-      const already = s.attempts.find((a) => a.attemptId === attemptId);
-      if (already) {
-        if (already.itemId !== itemId || !same(already.value, value)) return send(409, { error: 'attempt_id_conflict' });
-        return finish(already);
-      }
-      if (s.finished) return send(409, { error: 'session_completed' });
-      const item = s.items[s.at];
-      if (item.itemId !== itemId) return send(409, { error: 'not_the_current_item' });
-      if (!answerShape(issued(s), value).ok) return send(400, { error: 'invalid_answer' });
-      const correct = grade(item, value);
-      s.tries += 1;
-      const done = correct || s.tries >= s.maxTries;
-      const attempt = { attemptId, itemId, value, correct, tryNumber: s.tries, scoreBearing: s.tries === 1, assisted: s.hints.has(itemId), done, feedback: correct ? null : (item.wrong ?? null) };
-      s.attempts.push(attempt);
-      if (done) { s.at += 1; s.tries = 0; if (s.at >= s.items.length) { s.finished = true; s.completions += 1; } }
-      return finish(attempt);
-    }
-    return send(405, { error: 'method_not_allowed' });
+    return sessionRequest(sim, s, m[2], req.method, body, send);
   };
   return sim;
 }
 
-// ---- the host server ------------------------------------------------------------------------------
+// The host server.
 const HOST_FILES = {
   '/host.js': ['host/host.js', 'text/javascript'], '/queue.js': ['host/queue.js', 'text/javascript'],
   '/host.css': ['host/host.css', 'text/css'], '/protocol.mjs': ['protocol.mjs', 'text/javascript'],
 };
 
-function createHostServer({ registryOf, sim, origins, weak = new Set(), demo = null }) {
+function createHostServer({ registryOf, sim, origins, weak = new Set(), demo = null, switches = false }) {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, origins.host);
     const plain = (status, text = '') => { res.writeHead(status, { 'content-type': 'text/plain', 'cache-control': 'no-store' }); res.end(text); };
@@ -238,6 +261,9 @@ function createHostServer({ registryOf, sim, origins, weak = new Set(), demo = n
         return res.end();
       }
       if (url.pathname === '/play') {
+        // `w=` switches single protections of the host page off. Only the automated checks may use
+        // it; a harness started any other way (the demonstration) refuses the address outright.
+        if (url.searchParams.has('w') && !switches) return plain(404, 'Switches that weaken the host are for the automated checks only.');
         const b = url.searchParams.get('b') ?? '';
         if (!registryOf().bundles.has(b)) return plain(404, 'No such bundle.');
         const [id, version] = b.split('.');
@@ -264,9 +290,10 @@ function createHostServer({ registryOf, sim, origins, weak = new Set(), demo = n
 /**
  * Start all three. `weak` names protections to leave out, for the checks that show each protection
  * is what makes its check pass: 'same-host-bundles' (bundle server under the host page's host name),
- * 'wide-frame-src', 'no-bundle-policy', 'no-frame-ancestors'.
+ * 'wide-frame-src', 'no-bundle-policy', 'no-frame-ancestors'. `switches: true` lets the host page be
+ * opened with `w=`, which leaves out protections of the page itself; only the checks pass it.
  */
-export async function startHarness({ registryDir, themesDir = path.join(HERE, 'themes'), weak = new Set(), ports = {}, demo = null } = {}) {
+export async function startHarness({ registryDir, themesDir = path.join(HERE, 'themes'), weak = new Set(), ports = {}, demo = null, switches = false } = {}) {
   const sim = createSim();
   let registry = null;
   const origins = {};
@@ -278,7 +305,7 @@ export async function startHarness({ registryDir, themesDir = path.join(HERE, 't
     probe.listen(ports.bundle ?? 0, '127.0.0.1', () => { const { port } = probe.address(); probe.close(() => resolve(port)); });
   });
   origins.bundle = `http://${weak.has('same-host-bundles') ? 'localhost' : '127.0.0.1'}:${bundlePort}`;
-  const hostServer = createHostServer({ registryOf: () => registry, sim, origins, weak, demo });
+  const hostServer = createHostServer({ registryOf: () => registry, sim, origins, weak, demo, switches });
   origins.host = `http://localhost:${await listen(hostServer.server, ports.host ?? 0)}`;
   // A registry may be given as a function of the addresses, so that deliberately bad bundles can
   // be written knowing where "elsewhere" is.
@@ -290,20 +317,4 @@ export async function startHarness({ registryDir, themesDir = path.join(HERE, 't
     origins, sim, registry, bundleLog: bundles.log, sinkLog: sink.log,
     stop: () => Promise.all(servers.map((s) => new Promise((r) => { s.closeAllConnections?.(); s.close(r); }))),
   };
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const demo = { child: 'demo', to: () => '/' };
-  const h = await startHarness({ registryDir: path.join(HERE, 'fixtures'), ports: { host: 8190, bundle: 8191, sink: 8192 }, demo });
-  const items = () => [
-    { itemId: 'd1', type: 'number-entry', prompt: 'Type the number: four hundred sixty-two', data: { maxDigits: 3 }, answer: 462, hint: 'Hundreds first, then tens, then ones.', wrong: 'Look at each word again.' },
-    { itemId: 'd2', type: 'build-number', prompt: 'Build 134 with blocks.', data: { shown: 'digits', pieces: ['hundreds', 'tens', 'ones'], caps: { hundreds: 9, tens: 20, ones: 20 } }, answer: { total: 134 }, hint: '134 is 1 hundred, 3 tens and 4 ones. Other ways work too.' },
-    { itemId: 'd3', type: 'number-entry', prompt: 'Type the number: 300 + 70 + 5', data: { maxDigits: 3 }, answer: 375 },
-  ];
-  // Each visit to /demo starts a new invented session, so it can be played again.
-  demo.to = () => `/play?b=standin.1&t=plain.1&s.demo=${h.sim.createSession({ child: 'demo', items: items() })}`;
-  console.log('Test harness running. Invented questions only; nothing here touches the application or its data.');
-  console.log(`\nOpen this in Chrome:  ${h.origins.host}/demo\n`);
-  console.log(`The game inside the frame is served from ${h.origins.bundle} (a different host name from the page, on purpose).`);
-  console.log('Press Ctrl+C to stop.');
 }

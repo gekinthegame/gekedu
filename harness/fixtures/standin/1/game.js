@@ -19,6 +19,8 @@
   let streak = 0;         // decoration only
   let countdown = null;   // ticks left to answer, fast mode only
   let advance = null;     // ticks until the next item is asked for, fast mode only
+  let between = false;    // an item is finished and the next has not been asked for
+  const ADVANCE_TICKS = 6;
   let moverAt = 0;
 
   const send = (type, fields = {}) => { if (port && !stopped) port.postMessage({ gek: 1, type, ...fields }); };
@@ -37,7 +39,7 @@
     switch (msg.type) {
       case 'init': return init(msg);
       case 'pause': paused = true; return draw();
-      case 'resume': paused = false; return draw();
+      case 'resume': paused = false; draw(); if (between && mode === 'calm') $('next').focus(); return undefined;
       case 'settings': return applySettings(msg);
       case 'stop': return stop();
       case 'item': return show(msg);
@@ -54,8 +56,25 @@
     reduced = msg.reducedMotion;
     // A change of mode applies from the next item at the latest; here, at once when nothing is pending.
     mode = msg.mode;
-    if (mode === 'calm') { countdown = null; advance = null; }
+    if (mode === 'calm') countdown = null;
+    offerNext();
     draw();
+  }
+
+  // Between two items there is always a way on, whatever the mode and however it was reached:
+  // fast mode asks for the next item by itself after a moment; calm mode shows "Next" and waits.
+  // Called when an item ends and whenever the mode changes, so a change of mode cannot leave
+  // neither in place.
+  function offerNext() {
+    if (!between) return;
+    if (mode === 'fast') { $('next').hidden = true; if (advance === null) advance = ADVANCE_TICKS; } else { advance = null; $('next').hidden = false; }
+  }
+
+  function askForNext() {
+    if (!between || paused || stopped) return;      // nothing is asked for while paused
+    between = false; advance = null;
+    $('next').hidden = true;
+    send('need-item');
   }
 
   function init(msg) {
@@ -69,7 +88,7 @@
   }
 
   function show(msg) {
-    item = msg; pending = false; advance = null;
+    item = msg; pending = false; advance = null; between = false;
     countdown = mode === 'fast' ? (msg.role === 'bonus' ? 20 : 200) : null;
     $('prompt').textContent = msg.prompt;
     $('feedback').textContent = msg.tryNumber > 1 ? `Try ${msg.tryNumber}.` : '';
@@ -141,7 +160,9 @@
       $('work').replaceChildren();
       $('ask-hint').hidden = true;
       countdown = null;
-      if (mode === 'fast') advance = 6; else { $('next').hidden = false; $('next').focus(); }
+      between = true;
+      offerNext();
+      if (mode === 'calm' && !paused) $('next').focus();
     } else if (mode === 'fast') {
       countdown = 200;
     }
@@ -149,7 +170,7 @@
   }
 
   function finished(msg) {
-    item = null; pending = false; countdown = null; advance = null;
+    item = null; pending = false; countdown = null; advance = null; between = false;
     $('work').replaceChildren();
     $('ask-hint').hidden = true; $('next').hidden = true;
     $('prompt').textContent = 'All done.';
@@ -175,6 +196,7 @@
     $('mover').dataset.at = String(moverAt);
     for (const control of $('work').querySelectorAll('button, input')) control.disabled = pending || paused;
     $('ask-hint').disabled = pending || paused;
+    $('next').disabled = paused;
   }
 
   // One clock. While paused or while an answer is pending, no deadline runs and nothing that
@@ -191,15 +213,16 @@
           $('work').replaceChildren();
           $('feedback').textContent = 'Time ran out.';
           send('skipped', { itemId: id, reason: 'timeout' });
-          advance = 6;
+          between = true;
+          offerNext();
         }
       }
-      if (advance !== null) { advance -= 1; if (advance <= 0) { advance = null; send('need-item'); } }
+      if (advance !== null) { advance -= 1; if (advance <= 0) askForNext(); }
     }
     draw();
   }, TICK_MS);
 
-  $('next').addEventListener('click', () => { $('next').hidden = true; send('need-item'); });
+  $('next').addEventListener('click', askForNext);
   $('ask-hint').addEventListener('click', () => { if (item && !pending && !paused) send('hint-request', { itemId: item.itemId }); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') send('pause-request'); });
 })();
