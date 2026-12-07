@@ -67,31 +67,36 @@ async function notAdmitted(lab, a, b) {
     await b.page.reload();
   });
 
+  /** One run of Q18c. `order` is 'retry first', 'finished first', or 'together' (whichever the browser runs first). */
+  const oneRun = async (order, run) => {
+    const { sid, items } = await lab.fresh(4);
+    const keepRetry = () => b.keepAnswer(sid, items[0].id);
+    const keepFinished = () => a.keepFinished(sid);
+    let retry;
+    let finished;
+    if (order === 'retry first') { retry = await keepRetry(); finished = await keepFinished(); }
+    if (order === 'finished first') { finished = await keepFinished(); retry = await keepRetry(); }
+    if (order === 'together') [retry, finished] = run % 2 ? (await Promise.all([keepFinished(), keepRetry()])).reverse() : await Promise.all([keepRetry(), keepFinished()]);
+    assert.equal(finished.kept, true);
+    await Promise.all([a.flush(), b.flush()]);
+    await a.flush();
+    const server = await lab.server(sid);
+    const record = (await queueRecords(a.page)).ops.find((o) => o.opId === retry.opId);
+    assert.equal(server.status, 'completed', `${order}, run ${run}`);
+    if (retry.admitted) assert.deepEqual([server.attempts.length, server.attempts.includes(retry.opId), record], [5, true, undefined], `${order}, run ${run}: stored before the "finished"`);
+    else assert.deepEqual([server.attempts.length, record.state, record.reason], [4, 'not-admitted', 'closed-here'], `${order}, run ${run}: not admitted`);
+    assert.equal((await queueRecords(a.page)).ops.some((o) => o.state === 'refused'), false, 'never admitted and then refused');
+    return retry.admitted;
+  };
+
   await step('Q18c: a retry and a "finished" kept at the same moment, many times: the retry is stored before the "finished" or not admitted, never admitted and then refused', async () => {
+    // Each order on its own first, so that both outcomes are certainly exercised.
+    assert.equal(await oneRun('retry first', 0), true, 'kept before the "finished": admitted');
+    assert.equal(await oneRun('finished first', 0), false, 'kept after the "finished": not admitted');
+    // Then released together. Which is first is up to the browser; either way one of the two outcomes holds.
     const seen = { stored: 0, notAdmitted: 0 };
-    for (let run = 0; run < 8; run += 1) {
-      const { sid, items } = await lab.fresh(4);
-      const both = [() => b.keepAnswer(sid, items[0].id), () => a.keepFinished(sid)];
-      if (run % 2) both.reverse();
-      const results = await Promise.all(both.map((go) => go()));
-      const [retry, finished] = run % 2 ? [results[1], results[0]] : results;
-      assert.equal(finished.kept, true);
-      await Promise.all([a.flush(), b.flush()]);
-      await a.flush();
-      const server = await lab.server(sid);
-      const record = (await queueRecords(a.page)).ops.find((o) => o.opId === retry.opId);
-      assert.equal(server.status, 'completed', `run ${run}`);
-      if (retry.admitted) {
-        assert.deepEqual([server.attempts.length, server.attempts.includes(retry.opId), record], [5, true, undefined], `run ${run}: stored before the "finished"`);
-        seen.stored += 1;
-      } else {
-        assert.deepEqual([server.attempts.length, record.state, record.reason], [4, 'not-admitted', 'closed-here'], `run ${run}: not admitted`);
-        seen.notAdmitted += 1;
-      }
-      assert.equal((await queueRecords(a.page)).ops.some((o) => o.state === 'refused'), false, 'never admitted and then refused');
-    }
-    console.log(`       (stored before the "finished": ${seen.stored} runs; not admitted: ${seen.notAdmitted} runs)`);
-    assert.ok(seen.stored > 0 && seen.notAdmitted > 0, 'both orders were seen');
+    for (let run = 0; run < 8; run += 1) seen[(await oneRun('together', run)) ? 'stored' : 'notAdmitted'] += 1;
+    console.log(`       (released together: stored before the "finished" in ${seen.stored} runs, not admitted in ${seen.notAdmitted})`);
   });
 }
 

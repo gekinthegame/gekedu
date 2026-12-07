@@ -8,7 +8,7 @@
 //
 // This is automated browser evidence with a synthetic family. It is not a child using the lesson.
 import assert from 'node:assert/strict';
-import { runServer, sleep } from '../helpers/server.mjs';
+import { runServer } from '../helpers/server.mjs';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { lessonPage, operatorOpensSignup, familySignsUp } from '../helpers/lesson-page.mjs';
 

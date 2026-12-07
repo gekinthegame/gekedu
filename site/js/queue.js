@@ -64,6 +64,9 @@ export function outcomeOf(error, kind) {
 /** Outcomes after which nothing more is sent in this pass. */
 export const stopsSending = (outcome) => outcome.state === 'offline' || outcome.state === 'signed-out';
 
+/** True when the server's count of answers is higher than the one held; one that is not higher changes nothing. */
+export const raisesCount = (session, count) => Number.isSafeInteger(count) && (session?.seen === undefined || count > session.seen);
+
 const SHUT = new Set(['closing', 'closed', 'stopped']);
 /** Whether a session with this record (or none) takes a new answer. */
 export const admits = (session) => !SHUT.has(session?.state);

@@ -37,7 +37,7 @@ try {
   const { version, openPage } = browser;
   console.log(`Browser: ${version.product}\n`);
 
-  // ---- S0-F2 -------------------------------------------------------------------------------------
+  // Audit finding S0-F2.
   const a = await httpFamily();
   families.push(a);
   const pageA = await openPage('reviews');
@@ -99,7 +99,7 @@ try {
     assert.deepEqual(pageA.problems, []);
   });
 
-  // ---- S0-F4 -------------------------------------------------------------------------------------
+  // Audit finding S0-F4.
   const b = await httpFamily();
   families.push(b);
   const pageB = await openPage('queue');

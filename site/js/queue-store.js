@@ -10,7 +10,7 @@
 // Every function here is one transaction: a page closed in the middle leaves the whole change or
 // none of it. The rules themselves are in queue.js. Records hold ids, answers and a short label;
 // never a name or a sign-in secret.
-import { admits, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished } from './queue.js';
+import { admits, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, raisesCount } from './queue.js';
 
 /** This browser could not read or write its storage (private mode, full disk, blocked). */
 export class StorageError extends Error {}
@@ -104,9 +104,8 @@ async function waitingFinished(s, owner, sessionId) {
  * next version, so a reply to a request sent with the earlier count no longer applies.
  */
 async function raise(s, owner, sessionId, count) {
-  if (!Number.isSafeInteger(count)) return;
   const session = (await sessionOf(s, owner, sessionId)) ?? { owner, sessionId };
-  if (session.seen !== undefined && count <= session.seen) return;
+  if (!raisesCount(session, count)) return;
   s.sessions.put({ ...session, seen: count });
   for (const { record, store } of await waitingFinished(s, owner, sessionId)) store.put({ ...record, version: record.version + 1 });
 }

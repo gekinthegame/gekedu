@@ -202,6 +202,10 @@ export async function queueLab() {
     oldTab: async (name) => { const page = await open(name, { old: true }); return { ...driverFor(page), debug: debuggerFor(page, browser.cdp) }; },
     /** What the server holds for a session, read as the parent: { status, attempts: [ids] }. */
     server: async (sessionId) => { const d = await family.detail(sessionId); return { status: d.session.status, attempts: d.attempts.map((a) => a.attemptId) }; },
+    /** This browser signs in as `who` (family.parent or family.student): the one sign-in every tab shares. */
+    signInAs: async (page, who) => {
+      for (const [cookie, value] of who.cookies) await page.send('Network.setCookie', { name: cookie, value, url: apiOrigin, path: '/', httpOnly: true, sameSite: 'Strict' });
+    },
     /** A new Learn step with the first `answered` of its screens already stored on the server. */
     fresh: async (answered) => {
       const started = await family.start('learn');

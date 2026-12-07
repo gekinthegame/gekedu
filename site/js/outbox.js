@@ -174,7 +174,8 @@ function note(pass, item, outcome) {
   if (outcome.state === 'stored') pass.results.set(item.opId, { state: 'stored', reply: outcome.reply });
   else if (outcome.state === 'refused') pass.results.set(item.opId, { state: 'refused', code: outcome.code });
   else if (outcome.state === 'unavailable') pass.unavailable.add(item.sessionId);
-  else if (outcome.state === 'behind' || outcome.state === 'gone' || sends >= MAX_SENDS_OF_ONE) pass.skipped.add(item.key);
+  // Whatever the outcome, one operation is sent only so many times in a pass, so a pass always ends.
+  if (outcome.state === 'behind' || outcome.state === 'gone' || sends >= MAX_SENDS_OF_ONE) pass.skipped.add(item.key);
 }
 
 async function report(who, reason, pass) {
@@ -202,7 +203,10 @@ async function sendAll(at) {
     for (;;) {
       still();
       const waiting = await waitingFor(who);
+      // A conflict changes what may be sent (the new-form answer under the same id is marked not
+      // counted with it), so the queue is read again before anything is picked.
       for (const entry of waiting.conflicts) await store.recordConflict(who, entry.identity, entry.bytes, Date.now());
+      if (waiting.conflicts.length > 0) continue;
       const item = waiting.sendable.find((x) => !pass.skipped.has(x.key) && !pass.unavailable.has(x.sessionId));
       if (!item) return await report(who, null, pass);
       // Sent as the child it was written under.

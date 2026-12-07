@@ -1,0 +1,199 @@
+# Answer-queue repair, step B: the repair
+
+Done 2026-12-07 by the builder (Claude), on the parent's direct word "Start step B" of the same
+day, after Codex accepted [step A](QUEUE_STEP_A_AUDIT.md). It carries out
+[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.**
+Nothing was published, pushed or put online, and the real `.local-data-v2/` was not opened.
+
+Step B changes what the application does, in the two places the plan names: how a child's device
+keeps and sends answers, and two rules on the server. No database table or column changed.
+
+## What was built
+
+### On the server (`api/src/learning-student.js`, new `api/src/canonical.js`)
+
+- **A repeated attempt id is compared by value.** It is the same attempt only if its session, item
+  and stored answer match; otherwise `409 attempt_id_conflict` and the first row is untouched.
+  The comparison needs no lesson file and comes before the "step is finished" and "lesson file is
+  missing" refusals.
+- **A "finished" may name the count of answers it has seen** (`{ seen: n }`). The step is completed
+  only if the server still holds exactly that many, checked inside the one write that completes
+  it. Otherwise nothing changes and the reply is `409 session_changed` with the current count. A
+  request without `seen` is handled as before, so pages from before the repair still work.
+- Replies to a stored answer, and the `stage_incomplete` and `session_changed` refusals, carry
+  `attempts`, the current count. A session handed out already lists its answers; the device counts
+  that list, so the session reply itself did not change.
+
+### On the device
+
+| File | Lines | Holds |
+| --- | --- | --- |
+| `site/js/queue.js` (new) | 120 | The rules, with no storage or network calls: what a well-formed operation is, the digest, what each server reply comes to, admission, closing, how a reply to a "finished" or to an old entry is applied, that the count only rises |
+| `site/js/queue-store.js` (new) | 249 | The database `gek_queue_v2` in the browser's database storage, three stores (`ops`, `sessions`, `old`). Every function is one transaction |
+| `site/js/queue-old.js` (new) | 51 | Reads the two old lists. Nothing in the new code writes or removes them |
+| `site/js/outbox.js` (rewritten) | 319 | Sending: one order, one outcome per operation, a "finished" behind its answers and sent with the count |
+| `site/js/uncounted.js` (new) | 53 | The parent's view "Not counted, kept on this device only" and its "Hide this notice" button |
+| `site/js/lesson-session.js`, `lesson-home.js`, `studio.js` (changed) | | Callers and wording |
+
+What a child now sees that is new: an answer given after its step was already being finished on
+this computer is refused at once with "This part is being finished, or is finished, on another
+screen. That answer was not counted."; an answer the server refuses for good leaves a notice that
+stays after a reload ("1 answer was not counted. Ask your grown-up to look at it."); "Saved." is
+never shown while such a notice, or an unreadable queue, exists; a step whose "finished" was
+refused because a question had no answer is marked "This part is not finished yet" on the lesson
+card until it is finished.
+
+## Where this differs from the plan, or settles something it left open
+
+1. **A damaged old list is treated as damaged as a whole, and still blocks a switch of work.** The
+   plan says damage is left as it is, reported, and does not stop other answers. That holds: the
+   new queue's answers are still sent. But nothing inside a damaged list is sent, and starting or
+   switching work is refused with the same message as before. This keeps the reviewed behaviour of
+   finding S0-F4 and its existing check unchanged.
+2. **With storage blocked from the first page load, nothing can be started**, as before (the same
+   rule). So check Q16 shows the "cannot check" message, no zero count, and that nothing changes;
+   an answer sent directly because storage failed in the middle of a step is checked separately
+   (C12 in `lesson.e2e.mjs`, and Q13 in `queue-tabs.e2e.mjs` for a refusal).
+3. **Answers held back by a missing lesson file do not stop the child starting other work.**
+   Before, such an answer was dropped; now it waits, perhaps for long. Other waiting answers
+   still block a switch as before.
+4. **Pausing a request "inside the server"** (checks Q18i, Q18j, Q18l) is done in two halves. In
+   Chrome the request is kept back in the page before it leaves, which the server cannot tell
+   apart from a slow network. The pause between the server's own read and its write is done in
+   `tests/unit/completion-seen.test.mjs`, which calls the real handler with a database that can
+   be paused. The running test server was not given a pause switch.
+5. **"The second tab closed while its request is paused"** (Q18j): a closed tab cannot be made to
+   send, so the test sends that same request itself, as the same signed-in child.
+6. **The old page's files are the site at commit ef36000**, before step A, because that is the
+   code an open tab at home is most likely running; `outbox.js` there is the pinned
+   `ee723ce3…724f4e`. Files the site still serves with exactly those bytes come from the site
+   server; the three that differ are supplied by Chrome from the preserved copy. (Chrome refuses a
+   page it was handed from elsewhere access to this computer's own servers.)
+7. **A refused "finished" is removed, not kept**, as settled with Codex; what stays is the step's
+   state (unfinished, or stopped) in the `sessions` store.
+8. **Session records and records of old entries are never deleted.** Each is a few hundred bytes.
+9. **Every pass of the sender ends.** One operation is sent at most five times in a pass.
+
+## A defect found by the new checks, in the new code, and fixed
+
+When an old-list entry and a new-form answer shared one id with different content, the conflict
+was recorded but the new-form answer could still be sent once, from a picture of the queue read
+before the conflict was recorded. The sender now reads the queue again after recording a
+conflict. Check Q6e failed on this before the fix; removing the fix makes it fail again.
+
+## A second weakness found and fixed
+
+With one protection taken out on purpose (the rule that the count only rises), the sender went
+round without end, because only some outcomes counted towards its limit of five sends. No real
+case was found that reaches this, but a pass that cannot end is not acceptable. Every outcome now
+counts towards the limit.
+
+## Changes to existing tests, stated in full
+
+The plan allowed for one changed assertion. More was needed, because the queue moved to another
+storage place and the server's reply gained a field. Every changed line is in
+`docs/audits/queue-step-b-2026-12-07/existing-test-changes.diff` (37 lines added, 31 removed).
+
+| File | What changed | Why |
+| --- | --- | --- |
+| `tests/api/learning.test.mjs`, `tests/api/open-check.test.mjs` | The list of fields an answer's reply may have gains `attempts` (one line each) | Deliverable 7b adds the count. The point of both assertions, that a check's reply never says whether the answer was right, is unchanged |
+| `tests/browser/families.e2e.mjs`, `late-replies.e2e.mjs` | **The assertion the plan named:** the unlabelled old list is now expected to be left exactly as it was, with a record of what was done, where it used to be expected gone | Deliverable 2 |
+| `families.e2e.mjs` (11 places), `late-replies.e2e.mjs` (3), `lesson.e2e.mjs` (2), `open-check.e2e.mjs` (1), `open-check-states.e2e.mjs` (1) | Where a check counted or listed waiting answers by reading the old storage key, it now asks the queue. What it expects (how many, whose, which ids, in what order) is unchanged | The queue moved |
+| `open-check-states.e2e.mjs` | One line now expects the old list to still hold its entry after it was sent, and the page to count nothing as waiting | Old lists are only read |
+| `lesson.e2e.mjs` | The step that makes storage fail now also makes the queue's database fail | Otherwise storage would not have failed |
+| `late-replies.e2e.mjs` | One assertion added: the second child has nothing waiting | Kept the meaning of a line that read the old key |
+| `lesson.e2e.mjs`, `families.e2e.mjs`, `open-check.e2e.mjs`, `open-check-states.e2e.mjs` | An unused import and an unused helper removed, a one-line helper inlined, four comment lines drawn as rules turned into sentences | The scanner counts files this step changed |
+
+`tests/unit/completion-race.test.mjs`, which the plan expected to change, did not need to: the new
+server checks are in a new file.
+
+## Checks
+
+Chrome 158.0.8127.108, Node 25.9.0, synthetic data only. Evidence is in
+`docs/audits/queue-step-b-2026-12-07/`.
+
+| Check | Result |
+| --- | --- |
+| `npm test` (unit and API) | 258 of 258 (232 before this step, and 26 new) |
+| `npm run test:browser` (the eight existing Chrome suites) | pass, 82 steps |
+| `npm run test:queue` (five new Chrome files) | pass, 50 steps (third run; see "Runs that failed" below) |
+| `npm run test:harness` | 67 of 67 (second run; see below) |
+| `check:scope`, `check:publish` | pass |
+| `npm run test:clean` (fresh copy, fresh database) | pass |
+| `node tests/mutation-families.mjs --jobs 4` (the existing tool) | 141 of 141 removals noticed by a test's own assertion (139 before, and 2 new conditions); 28 claimed equivalent; three controls pass |
+| `node tests/queue-removals.mjs` (new, check Q15) | 23 removals, each noticed at the step named; 7 controls pass |
+| AIslop 0.16.1, default rules, nothing switched off or left out | 100 on the main scope (23 files counted); 97 on the 12 test files the scanner does not count in place, scanned as byte-identical copies (one finding: the decorative comment `tests/mutation-families.mjs` already had) |
+
+### Runs that failed, and why
+
+Three full runs were made. The logs of the failed parts are kept in `first-final-run/` and
+`second-final-run-superseded/`. The application files did not change after the second run began;
+only two test files and the removal tool did.
+
+| Run | What failed | Cause |
+| --- | --- | --- |
+| First | `test:harness`, check B15 | A test server and a headless Chrome left running by the builder's removal tool (it stopped a check that hung without stopping what the check had started). With them stopped, the harness suite passed 67 of 67 on the step A commit too. The tool now ends everything it starts |
+| First | `mutation-families`: 4 conditions not noticed | Three were the child condition in new server lines, with no test showing that a sibling's answers are not counted. A test was added, and one query that could never be reached was removed. The fourth was an old condition that is noticed again in the later run |
+| Second | `test:queue`, Q18c | The check required both outcomes of a race to turn up by chance in eight runs; all eight went one way. The rule held in every run. The check now runs each order on purpose first |
+| Second | `test:harness`, check B15 | Passed when rerun. Another program (Antigravity's editor) was using a full processor. **Check B15 of the harness suite depends on the machine not being busy.** That is a weakness in the builder's harness test, not in this step, and is reported to Codex |
+| Second, repeat | `test:queue`, Q7 | The builder's arithmetic in check Q4: when all five closed-tab answers happened to be kept, one question got an eleventh try, which the server refuses by its existing limit of ten. The answers now go to other questions |
+
+The removal tool's last full run was made before the Q4 change to `queue-tabs.e2e.mjs`; its
+control for that file passed on the earlier version, and the file passed again afterwards.
+
+The new server checks were written first and run against the unchanged server: 9 of 13 failed
+(`server-checks-before-change.log`), the four that passed being controls.
+
+### Where each acceptance check of the plan is
+
+| Checks | File |
+| --- | --- |
+| Q11, Q11b, Q12, server half of Q18i | `tests/unit/completion-seen.test.mjs` (13 tests, real handler and database) |
+| Q3 (rules), Q7, Q12 (canonical form), the tables of deliverables 2 and 4 | `tests/unit/queue-rules.test.mjs` (12 tests) |
+| Q1, Q2, Q3 (new code), Q4, Q7, Q9, Q10, Q13 (refusal), Q16, Q17, Q19, Q20 | `tests/browser/queue-tabs.e2e.mjs` |
+| Q18a, Q18b, Q18c, Q18e, Q18k | `tests/browser/queue-finish.e2e.mjs` |
+| Q18f, Q18g, Q18h, Q18i, Q18j, Q18l | `tests/browser/queue-replies.e2e.mjs` |
+| Q3 (control on the old code), Q5, Q6a to Q6d, Q6f, Q18d, Q18m, Q21 | `tests/browser/queue-old.e2e.mjs` |
+| Q6e, Q6g to Q6j, Q22, Q22b | `tests/browser/queue-records.e2e.mjs` |
+| Q5 (the unlabelled list), Q8, Q13 | The existing `families.e2e.mjs`, `late-replies.e2e.mjs`, `lesson.e2e.mjs` |
+| Q7 (a damaged old list) | The existing `open-check-states.e2e.mjs` |
+| Q14, Q15, Q23 | The table above |
+
+How the Chrome checks work: real pages of the real site against the real server. Around the pages
+the test adds a gate on the page's network calls (to keep a request or a reply back, and to list
+what was sent) and a small driver that calls the page's own queue module, the same one the page is
+using. Checks about wording click through the lesson screens. The old page is driven by clicks
+and stopped with Chrome's debugger just before it writes its list.
+
+## Limits
+
+- Only Chrome on this computer. The closing rule rests on the browser running database write
+  transactions one at a time across tabs, which the web standard requires.
+- Most queue checks keep and send through the page's queue module, not by clicking. The screens'
+  wording is checked by clicking for: not admitted, refused for good, refused with storage
+  failing, not finished, cannot check, and the parent's view. **The "This part cannot be continued
+  here" screen (a step stopped after a refusal other than a missing answer) has no Chrome check**;
+  its rule is unit-tested.
+- Q18c releases the two at the same moment eight times; that is a sample, not a proof. The proof
+  is the transaction rule above.
+- The Chrome checks are sensitive to how busy the computer is, as the failed runs show.
+- The limit for pages still running the old code is as the plan states (deliverable 4, check
+  Q18d): such a page can still lose an answer between two old pages, drops a refused answer
+  without a trace, and can be overtaken by a "finished". Reloading open tabs after the upgrade
+  ends that.
+- "Putting an entry back" (Q6i) and setting up the old list for the record checks is done from the
+  old page's tab with the storage call the old code uses, not by driving the old code into it.
+- `tests/mutation-families.mjs` is scored as a byte-identical copy; it still has the one
+  decorative comment it had before, and was not changed.
+- Other documents still describe the queue as one list in `outbox.js` (for example
+  `docs/ARCHITECTURE.md` and `docs/CONTRACTS.md` section 6). They are not the builder's to edit;
+  the proposed wording for CONTRACTS is in the plan.
+- A process `node --test` started on 2026-11-23 in this folder (process 7622) was found still
+  running. It is not from this work and was left alone.
+
+## What is next
+
+Codex audits this step. Then the human checkpoint in the plan: the parent stops the server, starts
+the new version, reloads or closes any open GEK tabs, answers a few questions as a child (once
+with the network off and on again), and looks at the learning record. No database upgrade is
+involved. Connecting a game to this queue is a later step and needs its own go-ahead.

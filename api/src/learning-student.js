@@ -175,13 +175,15 @@ function seenOf(body) {
   return body.seen;
 }
 
-/** Why the completing write changed nothing, looked up afresh. */
+/**
+ * Why the completing write changed nothing although the step is still in progress. Every question
+ * had its first try when this request looked (a missing one is refused before the write, and first
+ * tries are never removed), so with a count named the only condition left is the count: an answer
+ * was stored after this "finished" was sent.
+ */
 async function notCompleted(c, s, required, seen) {
   const attempts = await attemptCount(c, s.id);
-  const firstTries = (await first(c.q, 'SELECT COUNT(*) AS n FROM attempt WHERE child_id = @child AND session_id = ? AND try_number = 1', s.id)).n;
-  if (seen === null || firstTries < required) return new HttpError(409, 'stage_incomplete', { required, attempts });
-  // Every question has a first try, so the only condition left is the count: an answer was stored
-  // after this "finished" was sent.
+  if (seen === null) return new HttpError(409, 'stage_incomplete', { required, attempts });
   return new HttpError(409, 'session_changed', { attempts });
 }
 

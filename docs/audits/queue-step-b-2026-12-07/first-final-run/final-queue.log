@@ -1,0 +1,71 @@
+Browser: Chrome/158.0.8127.108
+
+  ok   Q1, Q17: two tabs keep answers at the same moment, many times: none is lost and both see one order
+  ok   Q2, Q3: one tab keeps answers while the other is sending and removing: every one reaches the server once
+  ok   Q4: a tab closed in the middle of keeping an answer leaves the whole answer or none of it
+  ok   Q7, Q20: a damaged record is left as it is and reported, and does not stop other answers
+  ok   Q20: when the queue cannot be read, nothing is sent from a partial picture
+  ok   Q9: an answer refused for good is kept with its reason; the page says not counted, also after a reload, and never "Saved"
+  ok   Q19: a "finished" refused because a question has no answer: the page says not finished, also after a reload
+  ok   Q19: answers are admitted again, the page never says everything is saved, and a second "finished" succeeds
+  ok   Q10: while a lesson file is missing its answer waits and others go on; once restored it is stored once, the same answer
+  ok   Q13: when storage fails in the middle of a step and the server refuses the answer, the page says it was not counted and that no note could be kept
+  ok   Q16: with storage blocked from the first page load the page says it cannot check, shows no zero, and changes nothing
+
+Answer-queue checks, new pages passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q18a (control): a retry kept before the "finished" is stored before the "finished" is sent
+  ok   Q18b: a retry tried in another tab after the "finished" was kept is not admitted: never sent, never waiting, shown as not counted
+       (stored before the "finished": 3 runs; not admitted: 5 runs)
+  ok   Q18c: a retry and a "finished" kept at the same moment, many times: the retry is stored before the "finished" or not admitted, never admitted and then refused
+  ok   Q18e: with no connection, a "finished" is not sent before the waiting answers of its step
+  ok   Q18e: while the lesson file is missing, a "finished" is not sent before the waiting answers of its step
+  ok   Q18k: another device stores an answer while a "finished" waits: it is sent again with the new count and completes, never shown as refused
+
+Answer-queue checks, finishing a step passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q18f: Codex's interleaving: a late refusal of the first "finished" does not reopen a step the second one is closing
+  ok   Q18f (control): with both refusals applied before the second "finished", the retry is admitted and stored first
+  ok   Q18g: a refusal of an earlier "finished" released after a later one was stored: the step stays closed
+  ok   Q18h: one "finished" sent by two tabs and stored twice, replies applied A then B: one outcome, and a newer one waiting is not dropped
+  ok   Q18h: one "finished" sent by two tabs and refused twice, replies applied A then B: one outcome and no second notice
+  ok   Q18h: one "finished" sent by two tabs and stored twice, replies applied B then A: one outcome, and a newer one waiting is not dropped
+  ok   Q18h: one "finished" sent by two tabs and refused twice, replies applied B then A: one outcome and no second notice
+  ok   Q18i: Codex's fourth case: a duplicate "finished" that arrives after the step moved on is refused as out of date, not completed
+  ok   Q18i (control): with both copies decided before the missing answers, both are refused for the same reason
+  ok   Q18j: the same with the first reply lost: the step is completed only by a request that counted every answer
+  ok   Q18j: the same with the second tab closed while its request was on its way
+  ok   Q18l: Codex's fifth case: a refusal from before the count was refreshed does not reopen the step while the refreshed request is on its way
+  ok   Q18l: an out-of-date reply released late does not lower the count
+  ok   Q18l (control): with the old refusal applied before any refresh, the step is unfinished and takes answers again
+
+Answer-queue checks, late and duplicate replies passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q3 (control): on the old code, two pages adding at the arranged moment lose an answer
+  ok   Q5, Q6c: answers waiting in the old list are each sent once; ten more sends store nothing twice and never change the list
+  ok   Q6a: the old page adds while the new page is sending: both answers reach the server once, and the old list holds what the old page wrote
+  ok   Q6b: the old page confirms and removes its entries while the new page sends the newest: one row each, both pages report it stored
+  ok   Q6d: a new page closed after the server's reply and before its record is written: the next send gets the stored outcome, one row
+  ok   Q21: the old page and the new page send the same entry at the same moment: one row, the same outcome to both
+  ok   Q18d: the stated limit: an old page's retry added after the new sender's read is refused by the server and kept as not counted; no page shows it as saved
+  ok   Q18m: a "finished" found in the old list is sent by the new code with the count, follows the same rules, and the list does not change
+  ok   Q6f: through all of this, the page running the new code made no write or removal on any old list
+
+Answer-queue checks, an old page beside new pages passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q6e: the same id with different content in the old list and in the new form: neither is sent, both stay as they are, both are shown as not counted
+  ok   Q6g: after an entry was stored, its content is changed under the same id: it is not skipped, not sent, and shown as not counted; the stored record stays
+  ok   Q6h: a refused old entry is hidden, then the page is reloaded and sends ten times: it is not sent again and no notice returns
+  ok   Q6i: an old page puts back entries it saw earlier: with the same content they stay skipped; altered, it is a conflict
+  ok   Q6j: a refusal released after the parent hid the notice does not bring it back or restore the answer
+  ok   Q6j (control): with both replies applied before hiding, there is one notice, and hiding it holds
+  ok   Q22b: a refused answer of the new form is hidden while a second send of it is on its way: nothing returns
+  ok   Q22: the parent sees the uncounted answers of their own child, marked as kept on this device only; nobody else's
+  ok   Q22: hiding one line leaves every other line, child and family as it was; when all are hidden the child's page shows no notice
+  ok   Q22: a sign-in change clears the parent's view; the child's page shows no notice after reloads and further sends
+
+Answer-queue checks, records and the parent's view passed.

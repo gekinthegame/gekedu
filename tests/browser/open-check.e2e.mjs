@@ -29,7 +29,6 @@ try {
   const page = await openPage('laptop');
   const tab = lessonPage(page);
   const cardText = (p = page) => p.text('.lesson-card');
-  const outbox = (p = page) => waitingCount(p);
   let second;
   let questionThree;
 
@@ -109,7 +108,7 @@ try {
     await tab.answer();
     await page.waitFor('#set-aside-title');
     assert.match(await page.text('#set-aside-text'), /Your answers are saved/);
-    assert.equal(await outbox(), 0, 'nothing was left waiting or thrown away');
+    assert.equal(await waitingCount(page), 0, 'nothing was left waiting or thrown away');
     await page.shot('32-stood-down');
     await page.click('#set-aside-continue');
     await page.waitFor('#student-hello');

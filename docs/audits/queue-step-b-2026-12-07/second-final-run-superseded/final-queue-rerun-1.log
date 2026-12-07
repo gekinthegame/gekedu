@@ -1,0 +1,71 @@
+Browser: Chrome/158.0.8127.108
+
+  ok   Q1, Q17: two tabs keep answers at the same moment, many times: none is lost and both see one order
+  ok   Q2, Q3: one tab keeps answers while the other is sending and removing: every one reaches the server once
+  ok   Q4: a tab closed in the middle of keeping an answer leaves the whole answer or none of it
+  FAIL Q7, Q20: a damaged record is left as it is and reported, and does not stop other answers
+       the damaged record is exactly as it was
++ actual - expected
+
+  [
+    [
++     'refused',
++     {
++       answer: {
++         seen: true
++       },
++       attemptId: 'a025bf5a-412e-47f0-b32a-02fd3322ca9c',
++       clientAt: 1,
++       itemId: 'learn-three-ways'
++     }
++   ],
++   [
+      'waiting',
+      undefined
+    ]
+  ]
+
+
+Answer-queue checks, new pages FAILED: AssertionError [ERR_ASSERTION]: the damaged record is exactly as it was
++ actual - expected
+
+  [
+    [
++     'refused',
++     {
++       answer: {
++         seen: true
++       },
++       attemptId: 'a025bf5a-412e-47f0-b32a-02fd3322ca9c',
++       clientAt: 1,
++       itemId: 'learn-three-ways'
++     }
++   ],
++   [
+      'waiting',
+      undefined
+    ]
+  ]
+
+    at file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-tabs.e2e.mjs:102:12
+    at async step (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:182:11)
+    at async unreadable (file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-tabs.e2e.mjs:86:3)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-tabs.e2e.mjs:262:3
+    at async runChecks (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/queue-lab.mjs:230:5)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-tabs.e2e.mjs:259:1
+
+Server output:
+GEK_READY {"siteOrigin":"http://localhost:51752","apiOrigin":"http://localhost:51753","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-j59yQf","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:51752
+  API:  http://localhost:51753
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-j59yQf
+
+  Operator setup: open http://localhost:51752/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+

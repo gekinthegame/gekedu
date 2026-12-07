@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { DirectBrowser, gatedDatabase, waitForGate, memoryDatabase } from '../helpers/direct.mjs';
-import { directFamily, right, wrong } from '../helpers/lesson-family.mjs';
+import { directFamily, right, wrong, PACK } from '../helpers/lesson-family.mjs';
 import { canonical, sameStoredValue } from '../../api/src/canonical.js';
 
 const rows = (db, sql, ...args) => db.sqlite.prepare(sql).all(...args);
@@ -48,6 +48,29 @@ const withDb = (run) => async () => {
 test('every stored answer reports how many answers the session now holds', withDb(async (db) => {
   const { counts, items } = await guided(db);
   assert.deepEqual(counts, items.map((_, i) => i + 1));
+}));
+
+test('the count is each child\'s own: a sibling\'s answers under the same session id are never counted', withDb(async (db) => {
+  const f = await directFamily(db, null, { children: ['Firstchild', 'Secondchild'] });
+  const [one, two] = [f.student, await f.ownComputer(f.children[1])];
+  const sid = randomUUID();
+  const started = [];
+  for (const who of [one, two]) started.push(await who.post('/api/student/sessions', { sessionId: sid, packId: PACK, stage: 'learn' }));
+  assert.deepEqual(started.map((r) => [r.status, r.json.session.id]), [[200, sid], [200, sid]]);
+  const { items } = started[0].json;
+  const answer = (who, item) => who.post(`/api/student/sessions/${sid}/attempts`, { attemptId: randomUUID(), itemId: item.id, answer: { seen: true } });
+  // The sibling answers two screens first; then the first child answers all four.
+  assert.deepEqual([(await answer(two, items[0])).json.attempts, (await answer(two, items[1])).json.attempts], [1, 2]);
+  const counts = [];
+  for (const item of items) counts.push((await answer(one, item)).json.attempts);
+  assert.deepEqual(counts, [1, 2, 3, 4], 'the first child\'s count starts at one');
+  const early = await two.post(`/api/student/sessions/${sid}/complete`, { seen: 2 });
+  assert.deepEqual([early.status, early.json.error, early.json.attempts], [409, 'stage_incomplete', 2]);
+  const stale = await one.post(`/api/student/sessions/${sid}/complete`, { seen: 3 });
+  assert.deepEqual([stale.status, stale.json.error, stale.json.attempts], [409, 'session_changed', 4]);
+  const done = await one.post(`/api/student/sessions/${sid}/complete`, { seen: 4 });
+  assert.deepEqual([done.status, done.json.completed], [200, true], 'four is the first child\'s count, whatever the sibling holds');
+  assert.equal((await answer(two, items[2])).json.attempts, 3, 'the sibling\'s step goes on');
 }));
 
 test('Q11b: a "finished" with the right count completes the step', withDb(async (db) => {

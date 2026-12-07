@@ -1,0 +1,46 @@
+Browser: Chrome/158.0.8127.108
+
+  ok   Q1, Q17: two tabs keep answers at the same moment, many times: none is lost and both see one order
+  ok   Q2, Q3: one tab keeps answers while the other is sending and removing: every one reaches the server once
+  ok   Q4: a tab closed in the middle of keeping an answer leaves the whole answer or none of it
+  ok   Q7, Q20: a damaged record is left as it is and reported, and does not stop other answers
+  ok   Q20: when the queue cannot be read, nothing is sent from a partial picture
+  ok   Q9: an answer refused for good is kept with its reason; the page says not counted, also after a reload, and never "Saved"
+  ok   Q19: a "finished" refused because a question has no answer: the page says not finished, also after a reload
+  ok   Q19: answers are admitted again, the page never says everything is saved, and a second "finished" succeeds
+  ok   Q10: while a lesson file is missing its answer waits and others go on; once restored it is stored once, the same answer
+  ok   Q13: when storage fails in the middle of a step and the server refuses the answer, the page says it was not counted and that no note could be kept
+  ok   Q16: with storage blocked from the first page load the page says it cannot check, shows no zero, and changes nothing
+
+Answer-queue checks, new pages passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q18a (control): a retry kept before the "finished" is stored before the "finished" is sent
+  ok   Q18b: a retry tried in another tab after the "finished" was kept is not admitted: never sent, never waiting, shown as not counted
+       (stored before the "finished": 0 runs; not admitted: 8 runs)
+  FAIL Q18c: a retry and a "finished" kept at the same moment, many times: the retry is stored before the "finished" or not admitted, never admitted and then refused
+       both orders were seen
+
+Answer-queue checks, finishing a step FAILED: AssertionError [ERR_ASSERTION]: both orders were seen
+    at file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-finish.e2e.mjs:94:12
+    at async step (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:182:11)
+    at async notAdmitted (file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-finish.e2e.mjs:70:3)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-finish.e2e.mjs:157:3
+    at async runChecks (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/queue-lab.mjs:230:5)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-finish.e2e.mjs:154:1
+
+Server output:
+GEK_READY {"siteOrigin":"http://localhost:51216","apiOrigin":"http://localhost:51217","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-yzzlpf","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:51216
+  API:  http://localhost:51217
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-yzzlpf
+
+  Operator setup: open http://localhost:51216/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+

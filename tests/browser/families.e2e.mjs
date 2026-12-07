@@ -47,7 +47,6 @@ try {
   const { server } = f;
   const [ada, ben] = f.children;
   const owner = (child) => `${f.familyId}.${child}`;
-  const queueKey = (child) => `gek_outbox_v1:${owner(child)}`;
   // The helper signed Adabelle in over HTTP; the browser is a different "window" on the same computer.
   await f.student.post('/api/logout');
   const record = async (child) => (await f.parent.get(`/api/parent/learning?child=${child}`)).json;
@@ -188,7 +187,7 @@ try {
     assert.deepEqual(await waitingOf(page, owner(ada)), []);
   });
 
-  // ---- two tabs ---------------------------------------------------------------------------------
+  // Two tabs.
   const second = await openPage('second-window');
   await step("a window still showing Adabelle, after Benedikt signed in from another window, writes nothing for Benedikt, even before it notices", async () => {
     // This window is made deaf to the notice that another window signed someone else in: from its
@@ -253,7 +252,7 @@ try {
     assert.equal((await waitingOf(page, owner(ada)) ?? []).length, 0, "Adabelle's kept answer was sent now that she is signed in again");
   });
 
-  // ---- work kept in the browser from before the upgrade -----------------------------------------
+  // Work kept in the browser from before the upgrade.
   await step('work kept in the browser before the upgrade is taken up by the child it belonged to, and by nobody else', async () => {
     const old = await preUpgradeFamily({ studentName: 'Eve' });
     cleanup.push(() => old.remove());

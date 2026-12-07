@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { wellFormed, canonical, contentOf, digestOf, outcomeOf, stopsSending, admits, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, labelFor } from '../../site/js/queue.js';
+import { wellFormed, canonical, contentOf, digestOf, outcomeOf, stopsSending, admits, raisesCount, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, labelFor } from '../../site/js/queue.js';
 import { canonical as serverCanonical } from '../../api/src/canonical.js';
 
 const answerOp = (extra = {}) => {
@@ -58,6 +58,13 @@ test('each reply from the server comes to exactly one outcome', () => {
 test('a session takes answers unless it is closing, closed or stopped', () => {
   assert.deepEqual([undefined, null, {}, { seen: 4 }, { state: 'unfinished' }].map(admits), [true, true, true, true, true]);
   assert.deepEqual(['closing', 'closed', 'stopped'].map((state) => admits({ state })), [false, false, false]);
+});
+
+test('the count of answers held for a session only ever rises', () => {
+  assert.deepEqual([undefined, {}, { seen: 3 }].map((session) => raisesCount(session, 4)), [true, true, true]);
+  assert.deepEqual([3, 2, 0].map((count) => raisesCount({ seen: 3 }, count)), [false, false, false], 'an equal or lower count changes nothing');
+  assert.equal(raisesCount({}, 0), true, 'a first count of zero is a count');
+  assert.deepEqual([null, undefined, '4', 4.5, -0.5].map((count) => raisesCount({ seen: 1 }, count)), [false, false, false, false, false]);
 });
 
 test('keeping a "finished" closes the session; a later one does not take over; a stopped session takes none', () => {

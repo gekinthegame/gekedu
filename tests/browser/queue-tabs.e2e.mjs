@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Answer-queue repair, in real Chrome: pages running the new code (docs/ANSWER_QUEUE_REPAIR.md).
-// Checks Q1, Q2, Q3 (new code), Q4, Q7 (a damaged record), Q9, Q10, Q16, Q17, Q19 and Q20.
+// Checks Q1, Q2, Q3 (new code), Q4, Q7 (a damaged record), Q9, Q10, Q13 (a refusal with storage
+// failing), Q16, Q17, Q19 and Q20.
 //
 //   node tests/browser/queue-tabs.e2e.mjs
 import assert from 'node:assert/strict';
@@ -38,7 +39,7 @@ async function addingAndSending(lab, a, b) {
     assert.equal(ops.length, 16);
     assert.deepEqual([...kept].sort(), ops.map((o) => o.opId).sort(), 'every answer either tab kept is there');
     assert.equal(new Set(ops.map((o) => o.seq)).size, 16, 'order numbers never repeat');
-    assert.deepEqual(ops.map((o) => o.seq), [...ops.map((o) => o.seq)].sort((x, y) => x - y));
+    assert.deepEqual(ops.map((o) => o.seq), ops.map((o) => o.seq).sort((x, y) => x - y));
     assert.deepEqual((await a.state()).answers, (await b.state()).answers, 'both tabs will send in the same order');
     assert.deepEqual((await a.state()).answers, ops.map((o) => o.opId));
   });
@@ -63,10 +64,11 @@ async function addingAndSending(lab, a, b) {
   });
 
   await step('Q4: a tab closed in the middle of keeping an answer leaves the whole answer or none of it', async () => {
-    for (const delay of [0, 0, 1, 3, 8]) {
-      const closing = await lab.tab(`closing-${delay}`);
+    // These go to the last two screens, which have had fewer tries: the server keeps ten a question.
+    for (const [n, delay] of [0, 0, 1, 3, 8].entries()) {
+      const closing = await lab.tab(`closing-${n}`);
       const opId = randomUUID();
-      const op = { opId, kind: 'attempt', sessionId: sid, body: { attemptId: opId, itemId: learn.items[0].id, answer: { seen: true }, clientAt: 1 }, local: {} };
+      const op = { opId, kind: 'attempt', sessionId: sid, body: { attemptId: opId, itemId: learn.items[2 + (n % 2)].id, answer: { seen: true }, clientAt: 1 }, local: {} };
       await closing.page.eval(`(() => { window.lab.keepAnswer(${JSON.stringify(op)}); return true; })()`);
       if (delay) await sleep(delay);
       await lab.browser.cdp.send('Target.closeTarget', { targetId: closing.page.targetId });
@@ -212,6 +214,25 @@ async function missingLesson(lab, a) {
     assert.deepEqual((await lab.server(practice.session.id)).attempts, [held.opId], 'stored once, under the same id');
     assert.equal((await a.state()).waiting, 0);
   });
+
+  await step('Q13: when storage fails in the middle of a step and the server refuses the answer, the page says it was not counted and that no note could be kept', async () => {
+    const tab = a.page;
+    await tab.reload();
+    await tab.click('.lesson-go[data-action="resume"]');
+    await tab.waitFor('.lesson[data-stage="mastery"]');
+    const sid = await tab.eval("document.querySelector('.lesson').dataset.session");
+    // The check is finished on another device while this screen is open, and then storage fails.
+    await family.answerAll(sid);
+    const before = JSON.stringify(await queueRecords(tab));
+    await blockQueue(tab);
+    if (await tab.eval("Boolean(document.querySelector('#answer-number'))")) await tab.type('#answer-number', '1'); else await tab.click('#choices button');
+    await tab.click('#check');
+    await tab.waitForText('#answer-error', /^That answer was not counted, and this computer could not keep a note of it\. Please tell your grown-up\.$/);
+    assert.equal(await tab.text('#neutral-ack'), null);
+    assert.doesNotMatch(await tab.text('#save-status'), /Saved/);
+    await unblockQueue(tab);
+    assert.equal(JSON.stringify(await queueRecords(tab)), before, 'nothing was kept, and the page did not say it was');
+  });
 }
 
 async function blockedFromTheStart(lab) {
@@ -228,7 +249,7 @@ async function blockedFromTheStart(lab) {
     // S0-F4), so no answer can be given here. An answer given when storage fails in the middle of a
     // step is sent directly and counts only when confirmed: tests/browser/lesson.e2e.mjs, C12.
     const before = JSON.stringify((await family.overview()).sessions);
-    await page.click('.lesson-go');
+    await page.click('.lesson-card button');
     await page.waitForText('#home-error', /^This computer cannot check whether your answers are saved, so nothing was changed\. Tell your grown-up\.$/);
     assert.equal(await page.eval("document.querySelector('.lesson')"), null);
     assert.equal(JSON.stringify((await family.overview()).sessions), before, 'nothing changed on the server');

@@ -1,0 +1,79 @@
+Browser: Chrome/158.0.8127.108
+Invented data only; the lesson server is simulated.
+
+  ok   B2 a normal bundle asks only for its own files and its theme
+  ok   B3 storage is out of reach, and a normal bundle does not need it
+  ok   B4 connect, ready and init start the game in fast and in calm mode
+  ok   B4 a bundle that never says ready gets the host's message and a way out
+  ok   B4 a bundle that claims to be another bundle is not started
+  ok   B5 the game shows right or wrong only when the host says, and says what the host says
+  ok   B6 one answer per commit; a pending answer blocks more and stops the clock; a slow result is handled
+  ok   B6 a bundle that sends two answers at once gets one recorded
+  ok   B6 running out of time is not an attempt, and help is given and recorded by the server
+  ok   B7 calm mode: no timer, nothing moves by itself, the same items finish the stage
+  ok   B8 pause and resume freeze and continue; a result while paused starts nothing; leaving stops the game
+  ok   B8 a reload gives back saved decoration and continues from what the server holds
+  ok   B9 keyboard alone, from the first screen to the ending, with focus moving into and out of the frame
+  ok   B10 less motion is obeyed, at the start and when switched during play
+  ok   B14 a bundle that tries to get out reaches nothing
+  ok   B14 the bundle server is never sent the sign-in cookie: in a frame, for each file, or opened directly
+  ok   B14 the bundle server refuses everything but approved files, and sets no cookie
+  ok   B14 another website cannot show a bundle inside itself
+  ok   B14 navigating to another bundle is blocked before any request is made
+  ok   B14 navigating to anywhere else is blocked before any request is made
+  ok   B15 a page that replaces the bundle ends the mount and is never heard
+  ok   B15 broken, oversized, mistimed and unlisted messages are dropped, and the honest answer still counts
+  ok   B15 messages sent to the window instead of the channel are never heard
+  ok   B15 a flood of messages ends the mount
+  ok   B15 another child signing in while a reply is held: nothing is shown to, or changed for, the next child
+  ok   B16 a reply lost after the server stored the answer: one attempt, one outcome
+  ok   B16 no connection: the answer waits, is not shown as saved, and is stored once when the connection returns
+  ok   B16 a reload while an answer waits: it is sent first, and the game continues from the server's record
+  ok   B16 leaving while an answer waits: it is still sent, and its result is shown to nobody
+  ok   B16 the device cannot keep the answer: it is refused out loud, never recorded, never shown as saved
+  ok   B16 refused for good: kept with its reason under its owner, still explained after a reload, never shown as stored
+  ok   B16 lesson files missing for now: the answer waits and is stored when they are back
+  ok   B16 signed out while an answer waits: it stays with its owner and is sent only when that child is back
+  ok   B16 two pages keeping answers at the same moment lose none
+  FAIL B15 a held first answer to "who is signed in" never replaces a newer sign-in
+       same: nothing starts while the answer is held
+       
+       1 !== 0
+       
+  ok   B15 a held start-up reply never crosses a change of child
+  ok   B15 a held item reply never crosses a change of child
+  ok   B15 a held help reply never crosses a change of child
+  ok   B8 pausing between items, in calm mode, leaves the next step reachable, up to the end of the stage
+  ok   B8 a result that arrives while paused, then a change to calm mode, leaves the next step reachable
+  ok   B8 a change from calm to fast between items carries on by itself, and a time-out followed by calm does not strand
+  ok   B11 the switches that weaken the host page are refused unless the checks turned them on
+  ok   B11 an item whose data does not fit its published shape is never put in the frame, and the game stops with a way out
+  ok   B15 another child signing in while a reply is held: nothing is shown to, or changed for, the next child (this page not told)
+
+Each protection switched off: the check that depends on it must now fail.
+
+  ok   without the bundle server on its own host name: B14 fails (no request to the bundle server carried a cookie)
+  ok   without the bundle page's own policy: B14 fails (fetchSink must be out of reach, and was: ok)
+  ok   without the sandbox (frame attribute and header together): B3  fails (Expected values to be strictly deep-equal:)
+  ok   without which pages may frame a bundle: B14 fails (the bundle did not draw inside another site)
+  ok   without the host page's limit on where its frame may load: B14 fails (hx-nav-other: the other bundle's page was not requested)
+  ok   without the host page's limit on where its frame may load: B14 fails (nothing reached anywhere else)
+  ok   without ending the mount on a second load: B15 fails (hx-nav-self: timed out waiting for window.harness && window.harness.mount && ["ended"].includes(window.harness)
+  ok   without listening only to the private channel: B15 fails (Expected values to be strictly equal:)
+  ok   without checking each message's shape: B15 fails (ready: not legal now)
+  ok   without checking what is legal now: B6  fails (Expected values to be strictly equal:)
+  ok   without the limit on messages per second: B15 fails (hx-flood: timed out waiting for window.harness && window.harness.mount && ["ended"].includes(window.harness.mo)
+  ok   without the limit on saved state: B15 fails (ready: not legal now)
+  ok   without checking who is signed in when a reply arrives: B15 fails (standin: timed out waiting for window.harness.mounts === 2 && window.harness.mount.state === "showing")
+  ok   without checking who is signed in when a reply arrives: B15 fails (held init, another child signs in, this page not told: the held reply was not passed to the frame)
+  ok   without checking who is signed in when a reply arrives: B15 fails (held item, another child signs in, this page not told: the held reply was not passed to the frame)
+  ok   without checking who is signed in when a reply arrives: B15 fails (held hint, another child signs in, this page not told: the held reply was not passed to the frame)
+  ok   without dropping a start-up that a newer one has overtaken: B15 fails (ben: the old answer changed nothing)
+  ok   without the host checking its own messages before it sends them: B11 fails ({"maxDigits":2,"answer":42} was not sent to the frame)
+  ok   without keeping the answer before acknowledging it: B16 fails (standin: timed out waiting for Boolean(window.harness && window.harness.mount && window.harness.mount.state ==)
+  ok   without keeping the answer before acknowledging it: B16 fails (standin frame: timed out waiting for /not recorded/.test(document.getElementById('feedback').textContent))
+  ok   without sending what waits before asking where the session stands: B16 fails (standin: timed out waiting for Boolean(window.harness && window.harness.mount && window.harness.mount.state ==)
+  ok   without retrying with the same attempt id: B16 fails (standin frame: timed out waiting for /✗/.test(document.getElementById('feedback').textContent))
+  ok   without a bundle that waits for the host's result (bad bundle instead of the stand-in): B5  fails (item 1: nothing is shown as right or wrong before the result)
+
+1 harness check(s) FAILED.
