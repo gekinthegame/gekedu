@@ -1,0 +1,92 @@
+// Talks to the private API. The browser sends the sign-in cookies itself; this page never sees them.
+import { API_ORIGIN } from '../config.js';
+import { owner, moment, announceSignInChange, signInChangedElsewhere } from './identity.js';
+
+export class ApiError extends Error {
+  constructor(status, code, data = null) {
+    super(code);
+    this.status = status;
+    this.code = code;
+    this.data = data;
+  }
+}
+
+/** Work begun before the child, the sign-in, or the screen changed. Its reply is never used. */
+export const isSuperseded = (err) => err instanceof ApiError && err.code === 'superseded';
+/**
+ * Remember this moment. The returned function throws if the child, the sign-in, or the screen has
+ * changed since, so that work begun for one child can never finish on another child's screen.
+ */
+export function checkpoint(began = moment()) {
+  return () => { if (began !== moment()) throw new ApiError(409, 'superseded'); };
+}
+
+let foreignReply = () => {};
+/** Called when a reply turns out to be for a different child than the one this page is showing. */
+export const onForeignReply = (handler) => { foreignReply = handler; };
+
+// Requests that change who is signed in in this browser. Every tab shares the sign-in cookies, so
+// each of these is announced to the other tabs, before it is sent and again when it is over.
+const SIGN_IN_CHANGES = new Set([
+  '/api/logout', '/api/student/login',
+  '/api/signup/finish', '/api/parent/login/finish', '/api/parent/recover', '/api/parent/passkeys/finish',
+  '/api/operator/setup/finish', '/api/operator/login/finish', '/api/operator/recover', '/api/operator/passkeys/finish',
+]);
+const forGrownUp = (path) => path.startsWith('/api/parent/') || path.startsWith('/api/operator/');
+let signInMoved = () => {};
+/** Called when a grown-up's reply arrives after the sign-in changed in another tab. The reply is not used. */
+export const onSignInMoved = (handler) => { signInMoved = handler; };
+
+/**
+ * @param options.as "family.child": the child a request was prepared for, when that is not simply
+ *   the child this page is showing (a queued answer keeps the owner it was written under).
+ */
+export async function api(method, path, body, { as } = {}) {
+  const headers = body === undefined ? {} : { 'content-type': 'application/json' };
+  const actor = as ?? owner();
+  const stillWanted = checkpoint();
+  // A change made from a child's page says which child it was prepared for. The server refuses it,
+  // before writing anything, if a different child is signed in by the time it arrives.
+  if (method !== 'GET' && path.startsWith('/api/student/') && path !== '/api/student/login' && actor) headers['x-gek-for'] = actor;
+  const changesSignIn = method === 'POST' && SIGN_IN_CHANGES.has(path);
+  if (changesSignIn) announceSignInChange();
+  // A parent's or the operator's reply is used only if no other tab signed anyone in or out
+  // meanwhile: it was made for whoever was signed in when it was asked for (F2-I1). The other
+  // tab's announcement normally clears this page first; this is the check at the moment of use.
+  const sameSignIn = () => {
+    if (!forGrownUp(path) || !signInChangedElsewhere()) return;
+    signInMoved();
+    throw new ApiError(409, 'superseded');
+  };
+  let res = null;
+  let data = null;
+  try {
+    res = await fetch(`${API_ORIGIN}${path}`, {
+      method,
+      credentials: 'include',
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    data = await res.json().catch(() => null);
+  } catch {
+    res = null;
+  }
+  try {
+    // A reply that arrives after the child, the sign-in, or the screen changed is dropped unread,
+    // even when it is correctly addressed to the child who asked (audit finding F1-I1).
+    stillWanted();
+    sameSignIn();
+  } finally {
+    // Whether or not a reply came back, the server may have acted: tell the other tabs again.
+    if (changesSignIn) announceSignInChange();
+  }
+  if (!res) throw new ApiError(0, 'offline');
+  // Every reply to a signed-in child names that child. One meant for somebody else is never used.
+  const replyFor = res.headers.get('x-gek-as');
+  if (replyFor && actor && replyFor !== actor) {
+    foreignReply();
+    throw new ApiError(409, 'wrong_child');
+  }
+  if (!res.ok) throw new ApiError(res.status, data?.error ?? 'error', data);
+  return data;
+}

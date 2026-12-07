@@ -16,7 +16,7 @@ const PICTURES = ['sun', 'cat', 'rocket', 'apple'];
 const STUDENT = 'Ines';
 
 /** The signed-in child's own queue of waiting answers in this browser's storage. */
-const QUEUE = "(Object.keys(localStorage).find((k) => k.startsWith('gek_outbox_v1:')) ?? 'gek_outbox_v1:none')";
+import { waitingCount } from '../helpers/queue-page.mjs';
 requireChrome();
 const { steps, step } = stepRunner();
 const server = await runServer();
@@ -29,7 +29,7 @@ try {
   const page = await openPage('laptop');
   const tab = lessonPage(page);
   const cardText = (p = page) => p.text('.lesson-card');
-  const outbox = (p = page) => p.eval("JSON.parse(localStorage.getItem(" + QUEUE + ") ?? '[]').length");
+  const outbox = (p = page) => waitingCount(p);
   let second;
   let questionThree;
 

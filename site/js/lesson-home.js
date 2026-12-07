@@ -2,10 +2,10 @@
 // Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, act } from './ui.js';
-import { pendingCount, flush, savedLesson, adoptLegacyWork } from './outbox.js';
+import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
 import { identity, setIdentity, markSignedOut } from './identity.js';
 import { hush } from './lesson-pictures.js';
-import { STAGE_NAME, uuid, waitingNote, runSession } from './lesson-session.js';
+import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession } from './lesson-session.js';
 
 /**
  * "I'm done". What is waiting is sent first. Then the server is asked to end this sign-in. If the
@@ -30,11 +30,11 @@ async function signOut(render, error) {
 }
 
 /** The server cannot be reached. Work that was already started can continue from this computer. */
-function offlineHome(render, saved) {
+function offlineHome(render, saved, queue) {
   const offlineError = h('p', { class: 'error', id: 'home-error', role: 'alert' });
   return show(h('div', { class: 'student' },
     h('h1', { id: 'offline-title' }, 'The server cannot be reached'),
-    waitingNote(pendingCount(), 'offline'),
+    waitingNote(queue.waiting, 'offline'), queueNotes(queue),
     saved
       ? h('div', {}, h('p', {}, 'You can keep going with the lesson you started. Your answers will be kept here and sent later.'),
         h('button', { id: 'resume-offline', onclick: () => runSession(saved, render) }, 'Keep going'))
@@ -52,8 +52,9 @@ async function startWork({ render, error }, lesson, stage, sessionId) {
   // "Nothing waiting" only counts if the queue could actually be read and sent (audit finding
   // S0-F4): a queue this computer cannot read is not an empty queue.
   const sent = await flush();
-  if (sent.reason === 'storage') { error.textContent = 'This computer cannot check whether your answers are saved, so nothing was changed. Tell your grown-up.'; return; }
-  if (sent.pending > 0 || sent.reason) { error.textContent = 'Your answers are still waiting to be saved. Try again when the server can be reached.'; return; }
+  if (sent.reason === 'storage' || sent.damaged > 0) { error.textContent = 'This computer cannot check whether your answers are saved, so nothing was changed. Tell your grown-up.'; return; }
+  // Answers held back because their own lesson's file is missing do not stop other work.
+  if (sent.waiting > sent.held || sent.reason) { error.textContent = 'Your answers are still waiting to be saved. Try again when the server can be reached.'; return; }
   const leaving = lesson.open && lesson.open.stage !== stage ? { setAside: lesson.open.sessionId } : {};
   // switchId names this one tap, so sending it twice can never undo a later choice.
   let payload;
@@ -66,6 +67,8 @@ async function startWork({ render, error }, lesson, stage, sessionId) {
     if (err instanceof ApiError && err.status === 409 && ['stage_not_available', 'session_changed'].includes(err.code)) return render();
     throw err;
   }
+  // The count of answers the server holds goes with every "finished" sent for this step.
+  try { await noteSeen(payload.session.id, payload.attempts.length); } catch (err) { if (!(err instanceof StorageError)) throw err; }
   await runSession(payload, render);
 }
 
@@ -132,8 +135,11 @@ function lessonCard(home, lesson) {
   const go = (button, stage, sessionId = uuid()) => act(button, home.error, () => startWork(home, lesson, stage, sessionId));
   const body = mainOffer(lesson, go);
   const more = otherOffers(lesson, go);
+  // A "finished" for this step was refused: the step stays open until its missing answer is given.
+  const unfinished = lesson.action === 'resume' && home.queue.unfinished.includes(lesson.sessionId);
   return h('section', { class: 'card lesson-card', 'data-pack': lesson.packId, 'data-action': lesson.action },
-    h('h2', {}, lesson.title), lesson.mastered ? h('p', { class: 'ok lesson-mastered' }, 'You have mastered this.') : null, body,
+    h('h2', {}, lesson.title), lesson.mastered ? h('p', { class: 'ok lesson-mastered' }, 'You have mastered this.') : null,
+    unfinished ? h('p', { class: 'error lesson-unfinished', role: 'status' }, 'This part is not finished yet. A question still needs an answer.') : null, body,
     lesson.lesson?.optional && !lesson.mastered ? h('p', { class: 'muted lesson-optional' }, 'You passed a check, so the rest of this lesson is up to you.') : null,
     more.length ? h('div', { class: 'lesson-more' }, more) : null);
 }
@@ -153,24 +159,30 @@ export async function studentHome(render, { offline = false } = {}) {
   let storageBroken = false;
   try { saved = savedLesson(); } catch { storageBroken = true; }
 
-  if (offline) return offlineHome(render, saved);
+  if (offline) return offlineHome(render, saved, await queueState());
 
   const [me, todayData] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today')]);
   still();
   // Work kept here from before each child had their own storage belongs to one child only.
   if (me.adoptsLegacyWork) {
-    // Answers taken up from the old queue are sent straight away, like any others that were waiting.
-    // Then this screen is drawn again from what the server now has. (The old queue is gone, so
-    // this happens once.)
-    if (adoptLegacyWork()) { await flush(); still(); return studentHome(render); }
+    // The old list is sent with this child's own from now on, straight away, like any other waiting
+    // answers. If that settled anything, this screen is drawn again from what the server now has.
+    // (Each old entry is then on record, so this happens once.)
+    adoptLegacyWork();
+    const taken = await flush();
+    still();
+    if (taken.results.size > 0) return studentHome(render);
+    sync = taken;
     try { saved = savedLesson(); } catch { /* reported above */ }
   }
+  const queue = await queueState();
+  still();
   const error = h('p', { class: 'error', id: 'home-error', role: 'alert' });
   show(h('div', { class: 'student' },
     h('h1', { id: 'student-hello' }, `Hello, ${me.displayName}!`),
     storageBroken ? h('p', { class: 'error', id: 'storage-warning', role: 'alert' }, 'This computer cannot keep work safe while the internet is off. Tell your grown-up.') : null,
-    waitingNote(pendingCount(), sync.reason),
-    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error }, lesson)) : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
+    waitingNote(queue.waiting, sync.reason), queueNotes(queue),
+    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error, queue }, lesson)) : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
     error,
     h('button', { class: 'plain', id: 'student-logout', onclick: (e) => act(e.currentTarget, error, () => signOut(render, error)) }, "I'm done"),
   ));

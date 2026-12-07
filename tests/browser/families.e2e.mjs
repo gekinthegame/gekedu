@@ -14,6 +14,7 @@
 //
 //   node tests/browser/families.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
+import { waitingOf, queueRecords } from '../helpers/queue-page.mjs';
 import { randomUUID } from 'node:crypto';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep } from '../helpers/server.mjs';
@@ -96,7 +97,7 @@ try {
     await reachable(false);
     await tab.next();
     await page.waitForText('#save-status', /Not saved yet: 1 answer is kept on this computer/);
-    const queue = await stored(page, queueKey(ada));
+    const queue = await waitingOf(page, owner(ada));
     assert.deepEqual(queue.map((op) => [op.kind, op.owner, op.sessionId]), [['attempt', owner(ada), adaLearn]]);
     waitingId = queue[0].opId;
     assert.equal(await stored(page, 'gek_outbox_v1'), null, 'nothing is kept under the old shared key');
@@ -109,7 +110,7 @@ try {
     await page.waitFor('#signed-out-title');
     assert.deepEqual(await stored(page, 'gek_signed_out_v1').then((m) => m.session), adaSession, 'the mark names the sign-in it ended');
     assert.equal(await stored(page, 'gek_identity_v1'), null);
-    assert.equal((await stored(page, queueKey(ada))).length, 1, 'her waiting answer was not thrown away');
+    assert.equal((await waitingOf(page, owner(ada))).length, 1, 'her waiting answer was not thrown away');
     await page.shot('51-signed-out-offline');
     // "Back" is tried from the grown-ups' page, so that it returns to this page and not out of the site.
     const back = async () => { await page.hash('#/parent'); await sleep(200); await page.eval('history.back()'); };
@@ -140,8 +141,8 @@ try {
     await page.waitForText('#save-status', /^Saved\.$/);
     await page.click('#stop-for-now');
     await page.waitFor('#student-hello');
-    assert.equal((await stored(page, queueKey(ada))).length, 1, "Adabelle's answer is still waiting, untouched");
-    assert.deepEqual(await stored(page, queueKey(ben)), [], 'Benedikt has nothing waiting');
+    assert.equal((await waitingOf(page, owner(ada))).length, 1, "Adabelle's answer is still waiting, untouched");
+    assert.deepEqual(await waitingOf(page, owner(ben)), [], 'Benedikt has nothing waiting');
     assert.equal((await attemptsOf(ada, adaLearn)).length, 2, "nothing of Adabelle's was sent under Benedikt");
     const bens = (await record(ben)).sessions;
     assert.deepEqual(bens.map((s) => [s.stage, s.attempts]), [['learn', 1]]);
@@ -155,7 +156,7 @@ try {
     const saved = await attemptsOf(ada, adaLearn);
     assert.equal(saved.length, 3);
     assert.equal(saved.some((a) => a.attemptId === waitingId), true, 'the same answer, not a new one');
-    assert.deepEqual(await stored(page, queueKey(ada)), []);
+    assert.deepEqual(await waitingOf(page, owner(ada)), []);
     assert.equal(await page.text('#waiting-note'), null);
     assert.match(await page.text('.lesson-card'), /You are in the middle of: Learn\.Keep going/);
   });
@@ -168,7 +169,7 @@ try {
     await tab.next();
     await page.waitFor('#finish-pending');
     await page.waitForText('#finish-pending-text', /kept on this computer but are not saved yet/);
-    const waiting = await stored(page, queueKey(ada));
+    const waiting = await waitingOf(page, owner(ada));
     assert.deepEqual(waiting.map((op) => [op.kind, op.owner]), [['attempt', owner(ada)], ['complete', owner(ada)]]);
     // Her parent changes her pictures, which signs her out everywhere. Then the connection returns.
     assert.equal((await f.parent.put(`/api/parent/children/${ada}`, { pictures: PICTURES })).status, 200);
@@ -177,14 +178,14 @@ try {
     await sleep(300);
     // The page finds she is no longer signed in. Nothing was sent, and nothing was dropped.
     assert.equal((await attemptsOf(ada, adaLearn)).length, 3);
-    const kept = await stored(page, queueKey(ada));
+    const kept = await waitingOf(page, owner(ada));
     assert.deepEqual(kept.slice(0, 2).map((op) => op.opId), waiting.map((op) => op.opId), 'the unsent work is kept, in order');
     await page.waitForText('#waiting-note', /Sign in again to send them/);
     await page.reload();
     await signIn('Adabelle');
     assert.equal((await attemptsOf(ada, adaLearn)).length, 4);
     assert.deepEqual((await record(ada)).sessions.map((s) => [s.stage, s.status]), [['learn', 'completed']], 'and the step she finished is finished');
-    assert.deepEqual(await stored(page, queueKey(ada)), []);
+    assert.deepEqual(await waitingOf(page, owner(ada)), []);
   });
 
   // ---- two tabs ---------------------------------------------------------------------------------
@@ -227,8 +228,8 @@ try {
     await page.waitFor('#someone-else-title');
     await page.shot('52-someone-else');
     assert.equal(JSON.stringify([await record(ben), await record(ada)]), before, 'still nothing written for anyone');
-    assert.equal((await stored(page, queueKey(ada))).length, 1, "Adabelle's answer is kept under her name");
-    assert.equal((await stored(page, queueKey(ben)) ?? []).length, 0);
+    assert.equal((await waitingOf(page, owner(ada))).length, 1, "Adabelle's answer is kept under her name");
+    assert.equal((await waitingOf(page, owner(ben)) ?? []).length, 0);
     // "Continue" shows who is really signed in now.
     await page.click('#someone-else-continue');
     await page.waitForText('#student-hello', /Hello, Benedikt!/);
@@ -249,7 +250,7 @@ try {
     await page.click('#student-logout');
     await signIn('Adabelle');
     await second.waitFor('#someone-else-title');
-    assert.equal((await stored(page, queueKey(ada)) ?? []).length, 0, "Adabelle's kept answer was sent now that she is signed in again");
+    assert.equal((await waitingOf(page, owner(ada)) ?? []).length, 0, "Adabelle's kept answer was sent now that she is signed in again");
   });
 
   // ---- work kept in the browser from before the upgrade -----------------------------------------
@@ -298,7 +299,8 @@ try {
     await home.waitForText('#student-hello', /Hello, Eve!/);
     const after = (await parent.get(`/api/parent/learning/sessions/${old.work.guidedId}?child=${eve}`)).json.attempts;
     assert.deepEqual([after.length, after.some((a) => a.attemptId === attemptId)], [3, true]);
-    assert.equal(await home.eval("localStorage.getItem('gek_outbox_v1')"), null, 'the old shared key is gone');
+    assert.equal(await home.eval("localStorage.getItem('gek_outbox_v1')"), legacy, 'the old list is read where it is, never moved or removed');
+    assert.deepEqual((await queueRecords(home)).old.map((r) => [r.list, r.owner.endsWith(`.${eve}`), r.opId, r.state]), [['legacy', true, attemptId, 'stored']], 'what was done with it is on record, under the child it belonged to');
     assert.match(await home.text('.lesson-card'), /You are in the middle of: Practice together\.Keep going/);
     assert.equal(OLD_PACK, PACK);
     assert.deepEqual(home.problems, []);

@@ -9,6 +9,7 @@
 //
 //   node tests/browser/late-replies.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
+import { waitingOf } from '../helpers/queue-page.mjs';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep } from '../helpers/server.mjs';
 import { Browser, parentLogin, PICTURES } from '../helpers/client.mjs';
@@ -145,7 +146,7 @@ try {
     await hold('/attempts$');
     await slow.click('#next');
     await waitHeld(1);
-    const queued = JSON.parse(await slow.eval(`localStorage.getItem('gek_outbox_v1:${owner(ada)}')`));
+    const queued = await waitingOf(slow, owner(ada));
     assert.equal(queued.length, 1);
     waitingId = queued[0].opId;
     assert.equal((await attemptsOf(ada, adaSession)).length, 1, 'the server stored the answer');
@@ -164,7 +165,8 @@ try {
     assert.equal(await slow.text('#someone-else-title'), 'Someone else is signed in now');
     assert.doesNotMatch(await shown(), /Adabelle/);
     // The answer is still in Adabelle's queue, untouched; Benedikt has no queue and no lesson copy.
-    assert.equal(JSON.parse(await slow.eval(`localStorage.getItem('gek_outbox_v1:${owner(ada)}')`))[0].opId, waitingId);
+    assert.equal((await waitingOf(slow, owner(ada)))[0].opId, waitingId);
+    assert.deepEqual(await waitingOf(slow, owner(ben)), []);
     assert.equal(await slow.eval(`localStorage.getItem('gek_outbox_v1:${owner(ben)}')`), null);
     assert.equal(await slow.eval(`localStorage.getItem('gek_lesson_v1:${owner(ben)}')`), null);
     assert.equal((await f.parent.get(`/api/parent/learning?child=${ben}`)).json.sessions.length, 0, 'nothing was recorded for Benedikt');
@@ -176,7 +178,7 @@ try {
     await slow.waitForText('#student-hello', /Hello, Benedikt!/);
     await slow.click('#student-logout');
     await signIn(slow, 'Adabelle');
-    assert.equal(await slow.eval(`localStorage.getItem('gek_outbox_v1:${owner(ada)}')`), '[]');
+    assert.deepEqual(await waitingOf(slow, owner(ada)), []);
     const saved = await attemptsOf(ada, adaSession);
     assert.deepEqual([saved.length, saved[0].attemptId], [1, waitingId]);
     assert.equal(await slow.text('#waiting-note'), null);
@@ -234,7 +236,7 @@ try {
     const saved = (await detail()).json.attempts;
     assert.equal(saved.length, 3);
     assert.equal(saved.filter((a) => a.attemptId === attemptId).length, 1);
-    assert.equal(await home.eval("localStorage.getItem('gek_outbox_v1')"), null);
+    assert.equal(await home.eval("localStorage.getItem('gek_outbox_v1')"), legacy, 'the old list is read where it is, never moved or removed');
     const expected = /Failed to load resource|status of 40[19]/;
     for (const page of [home, sibling]) assert.deepEqual(page.problems.filter((p) => !expected.test(String(p))), []);
   });

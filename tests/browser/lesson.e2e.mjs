@@ -16,7 +16,7 @@ const PICTURES = ['sun', 'cat', 'rocket', 'apple'];
 const STUDENT = 'Rosa';
 
 /** The signed-in child's own queue of waiting answers in this browser's storage. */
-const QUEUE = "(Object.keys(localStorage).find((k) => k.startsWith('gek_outbox_v1:')) ?? 'gek_outbox_v1:none')";
+import { waitingCount, blockQueue, unblockQueue } from '../helpers/queue-page.mjs';
 requireChrome();
 const { steps, step } = stepRunner();
 const server = await runServer();
@@ -196,7 +196,7 @@ try {
     await serverReachable(true);
     await page.click('#finish-retry');
     await stageDone(/You finished: Practice on your own/);
-    assert.equal(await page.eval("JSON.parse(localStorage.getItem(" + QUEUE + ") ?? '[]').length"), 0, 'nothing is left waiting');
+    assert.equal(await waitingCount(page), 0, 'nothing is left waiting');
   });
 
   await step('storage failing while unreachable: a plain, actionable message, and no claim of saving (C12)', async () => {
@@ -204,6 +204,7 @@ try {
     await atQuestion(1, 10);
     assert.equal(await page.text('#check'), 'Save answer');
     await page.eval("(() => { window.__realSetItem = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); }; })()");
+    await blockQueue(page);
     await serverReachable(false);
     await answer();
     await page.waitForText('#answer-error', /Your answer is not saved\. The server cannot be reached and this computer cannot keep it\. Do not close this page\. Ask a grown-up/);
@@ -218,6 +219,7 @@ try {
     await page.waitForText('#neutral-ack', /^Answer saved\.$/);
     assert.equal(await page.text('#answer-error'), '');
     await page.eval('Storage.prototype.setItem = window.__realSetItem');
+    await unblockQueue(page);
     await next();
     await atQuestion(2, 10);
   });
@@ -233,7 +235,7 @@ try {
         await page.waitForText('#neutral-ack', /^Answer kept on this computer\. It is not saved yet\.$/);
         assert.match(await page.text('#save-status'), /^Not saved yet: 1 answer is kept on this computer/);
         assert.equal(/saved\./i.test((await page.text('#feedback')).replace('not saved yet.', '')), false, 'no claim of saving while unreachable');
-        assert.equal(await page.eval("JSON.parse(localStorage.getItem(" + QUEUE + ")).length"), 1);
+        assert.equal(await waitingCount(page), 1);
         await page.shot('16b-mastery-offline');
         await serverReachable(true);
         await next();

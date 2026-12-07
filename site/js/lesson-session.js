@@ -2,7 +2,8 @@
 // Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
 import { ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, act } from './ui.js';
-import { StorageError, pendingOps, pendingCount, enqueue, flushFor, sendNow, saveLesson, forgetLesson } from './outbox.js';
+import { StorageError, queueState, keepAnswer, keepFinished, flushFor, sendNow, saveLesson, forgetLesson } from './outbox.js';
+import { labelFor } from './queue.js';
 import { canSpeak, say, hush, picture } from './lesson-pictures.js';
 
 export const uuid = () => crypto.randomUUID();
@@ -13,6 +14,15 @@ export function waitingNote(count, reason) {
   const plural = count === 1 ? '1 answer is' : `${count} answers are`;
   const why = reason === 'signed-out' ? 'Sign in again to send them.' : 'They will be sent when the server can be reached.';
   return h('p', { class: 'waiting', id: 'waiting-note', role: 'status' }, `${plural} kept on this computer and not saved yet. ${why}`);
+}
+const NOT_COUNTED = (n) => `${n === 1 ? '1 answer was' : `${n} answers were`} not counted. Ask your grown-up to look at ${n === 1 ? 'it' : 'them'}.`;
+const CANNOT_CHECK = 'This computer cannot check whether your answers are saved. Tell your grown-up.';
+/** What the queue holds besides waiting answers: answers that were not counted, or a queue that cannot be read. */
+export function queueNotes(state) {
+  return [
+    state.unreadable || state.damaged ? h('p', { class: 'error', id: 'queue-unreadable', role: 'alert' }, CANNOT_CHECK) : null,
+    state.notCounted ? h('p', { class: 'error', id: 'not-counted-note', role: 'status' }, NOT_COUNTED(state.notCounted)) : null,
+  ];
 }
 
 // Every function below is given `s`, the stage on screen: { session, items, attempts, status, render }.
@@ -26,13 +36,22 @@ const settled = (s, item) => {
 };
 const answerText = (item) => (item.type === 'choice' ? item.options[item.answer.index] : String(item.answer.equals));
 
-function showStatus(s, result) {
+/**
+ * The line under a question. "Saved." is said only when nothing is waiting, nothing was left
+ * uncounted, and the queue could be read; otherwise it says which of those is the case.
+ */
+async function showStatus(s, result) {
   const { status, attempts } = s;
-  const n = pendingCount();
-  status.className = `save-status ${n ? 'waiting' : 'saved'}`;
+  const state = await queueState();
+  const n = state.waiting;
+  const clean = n === 0 && state.notCounted === 0 && !state.unreadable;
+  status.className = `save-status ${clean ? 'saved' : 'waiting'}`;
+  status.dataset.notCounted = String(state.notCounted);
   if (result?.reason === 'storage') status.textContent = '';
-  else if (n === 0) status.textContent = attempts.length ? 'Saved.' : '';
-  else status.textContent = `Not saved yet: ${n} ${n === 1 ? 'answer is' : 'answers are'} kept on this computer and will be sent ${result?.reason === 'signed-out' ? 'after you sign in again' : 'when the server can be reached'}.`;
+  else if (state.unreadable) status.textContent = CANNOT_CHECK;
+  else if (n > 0) status.textContent = `Not saved yet: ${n} ${n === 1 ? 'answer is' : 'answers are'} kept on this computer and will be sent ${result?.reason === 'signed-out' ? 'after you sign in again' : 'when the server can be reached'}.`;
+  else if (state.notCounted > 0) status.textContent = NOT_COUNTED(state.notCounted);
+  else status.textContent = attempts.length ? 'Saved.' : '';
 }
 
 /**
@@ -46,7 +65,13 @@ async function record(s, item, answer) {
   const op = { opId: body.attemptId, kind: 'attempt', sessionId: session.id, body, local };
   const still = checkpoint();
   let stored = true;
-  try { enqueue(op); } catch (err) { if (!(err instanceof StorageError)) throw err; stored = false; }
+  try {
+    const kept = await keepAnswer(op, labelFor(session, STAGE_NAME[session.stage], item, answer));
+    still();
+    // This step is being finished, is finished, or was stopped on another screen of this computer.
+    // The answer is kept as not counted, never sent, and never shown as waiting or saved.
+    if (!kept.admitted) { await showStatus(s); return { ok: false, why: kept.why === 'stopped' ? 'stopped' : 'closed-here' }; }
+  } catch (err) { if (!(err instanceof StorageError)) throw err; stored = false; }
   let reply;
   let result;
   if (stored) {
@@ -56,14 +81,15 @@ async function record(s, item, answer) {
     // This computer cannot keep the answer, so it only counts if the server takes it right now.
     try { reply = await sendNow(op); } catch (err) {
       if (!(err instanceof ApiError) || isSuperseded(err)) throw err;
-      return { ok: false, why: 'storage' };
+      // Refused by the server, with nowhere on this computer to keep a note of it.
+      return { ok: false, why: err.status >= 400 && err.status < 500 && err.status !== 401 && err.status !== 403 && err.status !== 408 && err.status !== 429 ? 'refused-unkept' : 'storage' };
     }
   }
   still();
-  if (reply?.refused) { showStatus(s, result); return { ok: false, why: reply.refused }; }
+  if (reply?.refused) { await showStatus(s, result); return { ok: false, why: reply.refused }; }
   attempts.push({ attemptId: body.attemptId, itemId: item.id, answer, correct: reply?.correct ?? local.correct });
   keep(s);
-  showStatus(s, result);
+  await showStatus(s, result);
   // The server says if this work was set aside elsewhere (another tab or computer). The answer is saved all the same.
   return { ok: true, confirmed: Boolean(reply), setAside: reply?.sessionState === 'set-aside' };
 }
@@ -95,7 +121,9 @@ async function finish(s) {
   let result;
   let reply;
   try {
-    enqueue(op);
+    const kept = await keepFinished(op);
+    still();
+    if (!kept.kept) return cannotContinue(s);
     result = await flushFor(op.opId);
     reply = result.reply;
   } catch (err) {
@@ -104,19 +132,7 @@ async function finish(s) {
     result = { reason: reply ? null : 'storage' };
   }
   still();
-  if (!reply || reply.refused) {
-    // Not confirmed. Say exactly that; the work stays on this computer and is sent later.
-    const refused = reply?.refused;
-    return show(h('div', { class: 'student' },
-      h('h1', { id: 'finish-pending' }, refused ? 'This part could not be finished' : 'All done for now'),
-      h('p', { id: 'finish-pending-text' }, refused
-        ? 'Something does not match. Please tell your grown-up.'
-        : result.reason === 'storage'
-          ? 'Your answers could not be sent, and this computer cannot keep them. Do not close this page. Ask a grown-up to check the internet, then press Try again.'
-          : 'Your answers are kept on this computer but are not saved yet. They will be sent when the server can be reached.'),
-      waitingNote(pendingCount(), result.reason),
-      h('button', { id: 'finish-retry', onclick: () => (refused ? leave(s) : finish(s)) }, refused ? 'Back' : 'Try again')));
-  }
+  if (!reply || reply.refused) return notFinished(s, result, reply?.refused);
   forgetLesson();
   const next = reply.next;
   let headline = `You finished: ${STAGE_NAME[session.stage]}`;
@@ -134,11 +150,45 @@ async function finish(s) {
     h('button', { id: 'stage-continue', onclick: () => leave(s) }, 'Continue')));
 }
 
-// Only this one failure needs the child to stop and fetch help: nothing is safe anywhere.
+/** This step was stopped on this computer: a "finished" for it was refused for a reason that will not change. */
+function cannotContinue(s) {
+  forgetLesson();
+  return show(h('div', { class: 'student' },
+    h('h1', { id: 'finish-pending' }, 'This part cannot be continued here'),
+    h('p', { id: 'finish-pending-text' }, 'Please tell your grown-up.'),
+    h('button', { id: 'finish-retry', onclick: () => leave(s) }, 'Back')));
+}
+
+/** The "finished" was not confirmed. Say exactly that; nothing is called saved. */
+async function notFinished(s, result, refused) {
+  const state = await queueState();
+  // A question still has no answer the server counted. The copy kept here is out of date, so the
+  // step is opened again from the server's own account of it.
+  if (refused) forgetLesson();
+  const text = refused === 'stage_incomplete'
+    ? 'This part is not finished yet. A question still needs an answer. Go back to it from your lessons.'
+    : refused
+      ? 'Something does not match. Please tell your grown-up.'
+      : result.reason === 'storage'
+        ? 'Your answers could not be sent, and this computer cannot keep them. Do not close this page. Ask a grown-up to check the internet, then press Try again.'
+        : 'Your answers are kept on this computer but are not saved yet. They will be sent when the server can be reached.';
+  return show(h('div', { class: 'student' },
+    h('h1', { id: 'finish-pending', 'data-refused': refused ?? '' }, refused ? 'This part could not be finished' : 'All done for now'),
+    h('p', { id: 'finish-pending-text' }, text),
+    waitingNote(state.waiting, result.reason), queueNotes(state),
+    h('button', { id: 'finish-retry', onclick: () => (refused ? leave(s) : finish(s)) }, refused ? 'Back' : 'Try again')));
+}
+
+const WHY_NOT = {
+  // Only this one failure needs the child to stop and fetch help: nothing is safe anywhere.
+  storage: 'Your answer is not saved. The server cannot be reached and this computer cannot keep it. Do not close this page. Ask a grown-up to check the internet, then press the button again.',
+  'refused-unkept': 'That answer was not counted, and this computer could not keep a note of it. Please tell your grown-up.',
+  'closed-here': 'This part is being finished, or is finished, on another screen. That answer was not counted.',
+  stopped: 'This part cannot be continued here. That answer was not counted. Please tell your grown-up.',
+};
 const explainFailure = (q, outcome) => {
-  q.problem.textContent = outcome.why === 'storage'
-    ? 'Your answer is not saved. The server cannot be reached and this computer cannot keep it. Do not close this page. Ask a grown-up to check the internet, then press the button again.'
-    : 'That answer could not be saved. Please tell your grown-up.';
+  q.problem.dataset.why = outcome.why;
+  q.problem.textContent = WHY_NOT[outcome.why] ?? 'That answer was not counted. Please tell your grown-up.';
 };
 
 /** A teaching screen: read it, then go on. */
@@ -255,14 +305,15 @@ export async function runSession(payload, render) {
   const { session, items } = payload;
   // attempts: everything the server has, plus answers still waiting in the outbox for this session.
   const attempts = [...payload.attempts];
-  let waiting = [];
-  try { waiting = pendingOps().filter((op) => op.kind === 'attempt' && op.sessionId === session.id); } catch { /* storage unavailable */ }
+  const still = checkpoint();
+  const waiting = (await queueState()).answers.filter((op) => op.sessionId === session.id);
+  still();
   for (const op of waiting) {
     if (!attempts.some((a) => a.attemptId === op.body.attemptId)) attempts.push({ attemptId: op.body.attemptId, itemId: op.body.itemId, answer: op.body.answer, correct: op.local?.correct });
   }
   const status = h('p', { class: 'save-status', id: 'save-status', role: 'status' });
   const s = { session, items, attempts, status, render };
   keep(s);
-  showStatus(s);
+  await showStatus(s);
   await step(s);
 }

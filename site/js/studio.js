@@ -6,6 +6,7 @@
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { picture } from './lesson.js';
+import { uncountedSection } from './uncounted.js';
 
 const enc = encodeURIComponent;
 const short = (sha256) => sha256.slice(0, 12);
@@ -202,9 +203,11 @@ export async function operatorLibraryCard(render) {
 // What the student did.
 /** @param child { id, displayName } the child whose work is shown. */
 export async function learningCard(render, child) {
-  const data = await api('GET', `/api/parent/learning?child=${encodeURIComponent(child.id)}`);
+  const [data, session] = await Promise.all([api('GET', `/api/parent/learning?child=${encodeURIComponent(child.id)}`), api('GET', '/api/session')]);
   const error = h('p', { class: 'error', id: 'learning-error', role: 'alert' });
   if (data.lessons.length === 0) return null;
+  // Answers kept in this browser that the server did not count, for this family's child only.
+  const notCounted = session.role === 'parent' && session.family ? await uncountedSection(`${session.family}.${child.id}`, render) : null;
   const nextText = (l) => {
     if (l.action === 'resume') return l.open?.sessionId === l.sessionId ? `In the middle of ${l.stage}.` : `Set aside: ${l.stage}.`;
     if (l.action === 'start') return `Next: ${l.stage}.`;
@@ -236,6 +239,7 @@ export async function learningCard(render, child) {
         h('td', {}, h('button', { class: 'plain small show-attempts', onclick: (ev) => act(ev.currentTarget, error, () => attemptsScreen(e.sessionId, render, child)) }, 'Answers')))))),
     data.sessions.some((s) => s.status === 'in-progress') ? h('p', { class: 'muted', id: 'open-session' },
       'Unfinished: ', data.sessions.filter((s) => s.status === 'in-progress').map((s) => h('button', { class: 'plain small show-attempts', onclick: (ev) => act(ev.currentTarget, error, () => attemptsScreen(s.id, render, child)) }, `${s.stage}${s.setAside ? ', set aside' : ''} (${s.attempts} answers so far)`))) : null,
+    notCounted,
     error,
   );
 }

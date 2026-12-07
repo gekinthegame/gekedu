@@ -9,6 +9,7 @@
 //
 //   node tests/browser/open-check-states.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
+import { waitingCount } from '../helpers/queue-page.mjs';
 import { randomUUID } from 'node:crypto';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { httpFamily } from '../helpers/lesson-family.mjs';
@@ -178,7 +179,8 @@ try {
     await pageB.click('.check-go');
     await pageB.waitFor('.lesson[data-stage="mastery"]');
     assert.equal((await b.detail(sid)).attempts.length, 1, 'the Learn answer reached the server before Learn was set aside');
-    assert.equal(await queued(), 0);
+    assert.equal(await queued(), 1, 'the old list is only read: it still holds the entry');
+    assert.equal(await waitingCount(pageB), 0, 'and the page counts nothing as waiting');
     const s = await b.lesson();
     assert.deepEqual([s.open.stage, s.setAside.map((x) => x.sessionId), s.check.triesToday], ['mastery', [sid], 1]);
     assert.deepEqual(pageB.problems.filter((p) => !/storage unavailable|ERR_BLOCKED_BY_CLIENT|Failed to load resource/.test(String(p))), []);
