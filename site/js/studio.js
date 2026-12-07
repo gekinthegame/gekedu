@@ -11,7 +11,7 @@ const enc = encodeURIComponent;
 const short = (sha256) => sha256.slice(0, 12);
 const lessonPath = (childId, pack, action) => `/api/parent/children/${enc(childId)}/lessons/${enc(pack.packId)}/${pack.version}/${action}`;
 
-// ---- preview: every screen with its answer -------------------------------------------------------
+// Preview: every screen with its answer.
 function previewItem(item, n) {
   const answer = item.type === 'choice' ? item.options[item.answer.index] : item.type === 'number-entry' ? String(item.answer.equals) : null;
   return h('li', { class: 'preview-item' },
@@ -39,7 +39,7 @@ function previewScreen({ pack, preview }, render, stateText, actions = []) {
   );
 }
 
-// ---- parent: approving, for the children chosen ---------------------------------------------------
+// Parent: approving, for the children chosen.
 /** Tick boxes, one per child. Returns { node, chosen() }. A family with one child has it ticked. */
 function childPicker(children, name) {
   const boxes = children.map((k) => h('input', { type: 'checkbox', class: 'approve-for', 'data-child': k.id, id: `${name}-${k.id}`, checked: children.length === 1 }));
@@ -73,7 +73,7 @@ function confirmApproval(items, render) {
   );
 }
 
-// ---- parent: the family's lessons, and the library ------------------------------------------------
+// Parent: the family's lessons, and the library.
 export async function lessonsCard(render) {
   const [mine, library] = await Promise.all([api('GET', '/api/parent/packs'), api('GET', '/api/parent/library')]);
   const { children } = mine;
@@ -149,7 +149,7 @@ export async function lessonsCard(render) {
   );
 }
 
-// ---- operator: the library ------------------------------------------------------------------------
+// Operator: the library.
 const LIBRARY_STATE = {
   draft: 'Draft (no family can see it)', released: 'Released (parents can approve it for their children)', withdrawn: 'Withdrawn',
 };
@@ -199,7 +199,7 @@ export async function operatorLibraryCard(render) {
   );
 }
 
-// ---- what the student did -----------------------------------------------------------------------
+// What the student did.
 /** @param child { id, displayName } the child whose work is shown. */
 export async function learningCard(render, child) {
   const data = await api('GET', `/api/parent/learning?child=${encodeURIComponent(child.id)}`);

@@ -1,0 +1,702 @@
+{
+  "schemaVersion": "1",
+  "cliVersion": "0.16.1",
+  "version": "0.16.1",
+  "score": 58,
+  "label": "Needs Work",
+  "scoreable": true,
+  "coverage": {
+    "supportedFiles": 4,
+    "unsupportedFiles": 0,
+    "dominantUnsupported": null,
+    "scoreable": true
+  },
+  "engines": {
+    "format": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 224.126708
+    },
+    "lint": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 225.193042
+    },
+    "code-quality": {
+      "issues": 8,
+      "skipped": false,
+      "elapsed": 177.12366699999995
+    },
+    "ai-slop": {
+      "issues": 15,
+      "skipped": false,
+      "elapsed": 153.40600000000006
+    },
+    "security": {
+      "issues": 1,
+      "skipped": false,
+      "elapsed": 376.4448749999999
+    }
+  },
+  "engineDefinitions": {
+    "format": {
+      "label": "Formatting",
+      "description": "Whitespace, indentation, line wrapping, and import ordering"
+    },
+    "lint": {
+      "label": "Linting",
+      "description": "Static analysis for likely bugs and bad patterns"
+    },
+    "code-quality": {
+      "label": "Code Quality",
+      "description": "Complexity limits, dead code detection, and duplication checks"
+    },
+    "ai-slop": {
+      "label": "AI Slop",
+      "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+    },
+    "architecture": {
+      "label": "Architecture",
+      "description": "Project-specific import and layering rules"
+    },
+    "security": {
+      "label": "Security",
+      "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+    }
+  },
+  "diagnostics": [
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "code-quality",
+      "rule": "complexity/file-too-large",
+      "severity": "warning",
+      "message": "File too large (max: 400)",
+      "help": "Consider splitting this file into smaller modules",
+      "line": 0,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "937 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Large files are reviewability pressure, but size alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "code-quality",
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "message": "Function too long (max: 80)",
+      "help": "Consider breaking this function into smaller pieces",
+      "line": 98,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "registerLearning · 839 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Long functions are maintainability pressure, but length alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "code-quality",
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "message": "Function too long (max: 80)",
+      "help": "Consider breaking this function into smaller pieces",
+      "line": 147,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "lessonState · 98 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Long functions are maintainability pressure, but length alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "code-quality",
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "message": "Function too long (max: 80)",
+      "help": "Consider breaking this function into smaller pieces",
+      "line": 662,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "run · 120 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Long functions are maintainability pressure, but length alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "code-quality",
+      "rule": "complexity/file-too-large",
+      "severity": "warning",
+      "message": "File too large (max: 400)",
+      "help": "Consider splitting this file into smaller modules",
+      "line": 0,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "458 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Large files are reviewability pressure, but size alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "code-quality",
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "message": "Function too long (max: 80)",
+      "help": "Consider breaking this function into smaller pieces",
+      "line": 97,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "studentHome · 131 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Long functions are maintainability pressure, but length alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "code-quality",
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "message": "Function too long (max: 80)",
+      "help": "Consider breaking this function into smaller pieces",
+      "line": 233,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "runSession · 224 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Long functions are maintainability pressure, but length alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "code-quality",
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "message": "Function too long (max: 80)",
+      "help": "Consider breaking this function into smaller pieces",
+      "line": 357,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "step · 96 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Long functions are maintainability pressure, but length alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 74,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 138,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 281,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 542,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "api/src/learning.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 595,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 12,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 23,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 67,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/lesson.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 229,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/studio.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 14,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/studio.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 42,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/studio.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 76,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/studio.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 152,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/studio.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (decorative separator)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 202,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "site/js/outbox.js",
+      "engine": "ai-slop",
+      "rule": "ai-slop/hidden-fallback",
+      "severity": "warning",
+      "message": "Catch returns a safe-looking fallback without surfacing the failure",
+      "help": "Log or return the failure explicitly, rethrow with context, or make the fallback an intentional typed outcome.",
+      "line": 36,
+      "column": 0,
+      "category": "AI Slop",
+      "fixable": false,
+      "assessment": {
+        "kind": "ai-slop-indicator",
+        "confidence": "medium",
+        "label": "AI-slop indicators"
+      },
+      "scoreImpact": {
+        "tier": "maintainability",
+        "multiplier": 0.75,
+        "cap": 24,
+        "rationale": "Safe-looking defaults that hide missing or failed state deserve explicit review."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "package.json",
+      "engine": "security",
+      "rule": "security/dependency-audit-skipped",
+      "severity": "info",
+      "message": "Dependency audit skipped (npm audit): lockfile is missing",
+      "help": "Try creating one first with: npm i --package-lock-only\nOriginal error: loadVirtual requires existing shrinkwrap file",
+      "line": 0,
+      "column": 0,
+      "category": "Security",
+      "fixable": false,
+      "assessment": {
+        "kind": "conservative-security",
+        "confidence": "medium",
+        "label": "conservative security"
+      },
+      "scoreImpact": {
+        "tier": "advisory",
+        "multiplier": 0.25,
+        "cap": 8,
+        "rationale": "An unavailable audit is visibility loss, not evidence of a vulnerability."
+      },
+      "forceFixable": false
+    }
+  ],
+  "findingAssessment": {
+    "rows": [
+      {
+        "kind": "style-policy",
+        "label": "style/policy",
+        "count": 22,
+        "errors": 0,
+        "warnings": 22,
+        "info": 0,
+        "fixable": 14
+      },
+      {
+        "kind": "ai-slop-indicator",
+        "label": "AI-slop indicators",
+        "count": 1,
+        "errors": 0,
+        "warnings": 1,
+        "info": 0,
+        "fixable": 0
+      },
+      {
+        "kind": "conservative-security",
+        "label": "conservative security",
+        "count": 1,
+        "errors": 0,
+        "warnings": 0,
+        "info": 1,
+        "fixable": 0
+      }
+    ],
+    "byKind": {
+      "confirmed-defect": 0,
+      "conservative-security": 1,
+      "style-policy": 22,
+      "ai-slop-indicator": 1
+    },
+    "byConfidence": {
+      "high": 0,
+      "medium": 24,
+      "low": 0
+    }
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 23,
+    "fixable": 14,
+    "files": 4,
+    "elapsed": "596ms"
+  }
+}

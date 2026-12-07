@@ -1,0 +1,177 @@
+// The student's side of Phase 2a: today's lessons. One stage at a time is in lesson-session.js.
+// Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
+import { api, ApiError, checkpoint, isSuperseded } from './api.js';
+import { h, show, act } from './ui.js';
+import { pendingCount, flush, savedLesson, adoptLegacyWork } from './outbox.js';
+import { identity, setIdentity, markSignedOut } from './identity.js';
+import { hush } from './lesson-pictures.js';
+import { STAGE_NAME, uuid, waitingNote, runSession } from './lesson-session.js';
+
+/**
+ * "I'm done". What is waiting is sent first. Then the server is asked to end this sign-in. If the
+ * server cannot be reached, this browser records that it signed out, so that reloading or the
+ * connection coming back never puts this child back in; the server is told as soon as it can be.
+ * Waiting answers are never thrown away: they stay under this child's name for their next sign-in.
+ */
+async function signOut(render, error) {
+  await flush();
+  const session = identity()?.session ?? null;
+  try {
+    await api('POST', '/api/logout', session ? { session } : {});
+  } catch (err) {
+    if (!(err instanceof ApiError) || err.status !== 0) throw err;
+    if (!markSignedOut(session)) {
+      error.textContent = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
+      return;
+    }
+  }
+  setIdentity(null);
+  await render();
+}
+
+/** The server cannot be reached. Work that was already started can continue from this computer. */
+function offlineHome(render, saved) {
+  const offlineError = h('p', { class: 'error', id: 'home-error', role: 'alert' });
+  return show(h('div', { class: 'student' },
+    h('h1', { id: 'offline-title' }, 'The server cannot be reached'),
+    waitingNote(pendingCount(), 'offline'),
+    saved
+      ? h('div', {}, h('p', {}, 'You can keep going with the lesson you started. Your answers will be kept here and sent later.'),
+        h('button', { id: 'resume-offline', onclick: () => runSession(saved, render) }, 'Keep going'))
+      : h('p', {}, 'Ask a grown-up to check the internet, then try again.'),
+    h('p', {}, h('button', { class: 'plain', id: 'retry-online', onclick: () => render() }, 'Try again')),
+    // Signing out works without the server too: this computer remembers it (see signOut).
+    offlineError,
+    h('p', {}, h('button', { class: 'plain', id: 'student-logout', onclick: (e) => act(e.currentTarget, offlineError, () => signOut(render, offlineError)) }, "I'm done")),
+  ));
+}
+
+/** One tap on a lesson card: start a step, go back to unfinished work, or leave the open work for something else. */
+async function startWork({ render, error }, lesson, stage, sessionId) {
+  // Anything still waiting is sent first, so no answer is left behind when work is set aside.
+  // "Nothing waiting" only counts if the queue could actually be read and sent (audit finding
+  // S0-F4): a queue this computer cannot read is not an empty queue.
+  const sent = await flush();
+  if (sent.reason === 'storage') { error.textContent = 'This computer cannot check whether your answers are saved, so nothing was changed. Tell your grown-up.'; return; }
+  if (sent.pending > 0 || sent.reason) { error.textContent = 'Your answers are still waiting to be saved. Try again when the server can be reached.'; return; }
+  const leaving = lesson.open && lesson.open.stage !== stage ? { setAside: lesson.open.sessionId } : {};
+  // switchId names this one tap, so sending it twice can never undo a later choice.
+  let payload;
+  try {
+    payload = await api('POST', '/api/student/sessions', { sessionId, packId: lesson.packId, stage, switchId: uuid(), ...leaving });
+  } catch (err) {
+    if (isSuperseded(err)) throw err;
+    // Something changed since this list was drawn (another screen started or finished work, or
+    // today's tries are used). Nothing was changed by this tap; show the list as it is now.
+    if (err instanceof ApiError && err.status === 409 && ['stage_not_available', 'session_changed'].includes(err.code)) return render();
+    throw err;
+  }
+  await runSession(payload, render);
+}
+
+/** The one thing suggested first for a lesson. */
+function mainOffer(lesson, go) {
+  let body;
+  if (lesson.action === 'resume') {
+    const isOpen = lesson.open?.sessionId === lesson.sessionId;
+    body = [h('p', {}, isOpen ? `You are in the middle of: ${STAGE_NAME[lesson.stage]}.` : `You set this aside: ${STAGE_NAME[lesson.stage]}.`),
+      h('button', { class: 'lesson-go', 'data-action': 'resume', 'data-stage': lesson.stage, onclick: (e) => go(e.currentTarget, lesson.stage, lesson.sessionId) }, isOpen ? 'Keep going' : 'Go back to it')];
+  } else if (lesson.action === 'start') {
+    body = [h('p', {}, `Next: ${STAGE_NAME[lesson.stage]}.`),
+      h('button', { class: 'lesson-go', 'data-action': 'start', 'data-stage': lesson.stage, onclick: (e) => go(e.currentTarget, lesson.stage) }, 'Start')];
+  } else if (lesson.action === 'wait') {
+    const text = lesson.reason === 'next-check-another-day'
+      ? 'You passed today’s check. Come back on another day for the second one.'
+      : lesson.reason === 'tries-used-today' ? 'You have used today’s two tries at the check. It opens again tomorrow.'
+        : lesson.reason === 'review-not-due' ? 'Nothing to do today. A review is coming up later.' : 'Nothing to do today.';
+    body = [h('p', { class: 'lesson-wait' }, text)];
+  } else {
+    body = [h('p', { class: 'lesson-wait' }, 'This lesson is not ready right now.')];
+  }
+  return body;
+}
+
+/** Everything else that may be done now: the check, a review, and other steps of the lesson. */
+function otherOffers(lesson, go) {
+  const check = lesson.check ?? {};
+  const steps = lesson.lesson?.steps ?? [];
+  // The check can be tried at any time, whatever steps of the lesson have been done.
+  const more = [];
+  const main = lesson.action === 'start' || lesson.action === 'resume' ? lesson.stage : null;
+  if (check.kind === 'mastery' && main !== 'mastery') {
+    if (check.action === 'start') {
+      more.push(h('button', { class: 'plain check-go', 'data-stage': 'mastery', 'data-action': 'start', onclick: (e) => go(e.currentTarget, 'mastery') }, 'Try the check'),
+        h('span', { class: 'muted check-tries' }, check.triesLeft === 1 ? ' You can start the check 1 more time today.' : ` You can start the check ${check.triesLeft} more times today.`));
+    } else if (check.action === 'resume') {
+      more.push(h('button', { class: 'plain check-go', 'data-stage': 'mastery', 'data-action': 'resume', onclick: (e) => go(e.currentTarget, 'mastery', check.sessionId) }, 'Go back to the check'));
+    } else if (check.action === 'wait' && lesson.action !== 'wait') {
+      more.push(h('p', { class: 'muted check-wait' }, check.reason === 'tries-used-today'
+        ? 'You have used today’s two tries at the check. It opens again tomorrow.'
+        : 'You passed today’s check. The next one opens on another day.'));
+    }
+  }
+  // After mastery the check is a review. A review that is due, or one that was set aside, stays
+  // reachable while other (optional) work is open (audit finding S0-F2).
+  if (check.kind === 'review' && main !== 'review') {
+    if (check.action === 'start') {
+      more.push(h('button', { class: 'plain check-go', 'data-stage': 'review', 'data-action': 'start', onclick: (e) => go(e.currentTarget, 'review') }, 'Do your review'));
+    } else if (check.action === 'resume') {
+      more.push(h('button', { class: 'plain check-go', 'data-stage': 'review', 'data-action': 'resume', onclick: (e) => go(e.currentTarget, 'review', check.sessionId) }, 'Go back to your review'));
+    }
+  }
+  // Other steps of the lesson: work that was set aside, and steps that may be done (again).
+  const others = steps.filter((step) => step.startable && step.stage !== main && (step.state !== 'not-done' || lesson.lesson.optional));
+  for (const step of others) {
+    const label = step.state === 'set-aside' ? `Go back to: ${STAGE_NAME[step.stage]}` : step.state === 'done' ? `${STAGE_NAME[step.stage]} again` : STAGE_NAME[step.stage];
+    more.push(h('button', { class: 'plain small step-go', 'data-stage': step.stage, 'data-state': step.state, onclick: (e) => go(e.currentTarget, step.stage, step.sessionId ?? uuid()) }, label));
+  }
+  return more;
+}
+
+function lessonCard(home, lesson) {
+  const go = (button, stage, sessionId = uuid()) => act(button, home.error, () => startWork(home, lesson, stage, sessionId));
+  const body = mainOffer(lesson, go);
+  const more = otherOffers(lesson, go);
+  return h('section', { class: 'card lesson-card', 'data-pack': lesson.packId, 'data-action': lesson.action },
+    h('h2', {}, lesson.title), lesson.mastered ? h('p', { class: 'ok lesson-mastered' }, 'You have mastered this.') : null, body,
+    lesson.lesson?.optional && !lesson.mastered ? h('p', { class: 'muted lesson-optional' }, 'You passed a check, so the rest of this lesson is up to you.') : null,
+    more.length ? h('div', { class: 'lesson-more' }, more) : null);
+}
+
+export async function studentHome(render, { offline = false } = {}) {
+  hush();
+  // This screen is for the child signed in at this moment. If that changes while it is being
+  // prepared, it is abandoned before anything is drawn, kept, or adopted (audit finding F1-I1).
+  const still = checkpoint();
+  let sync = { reason: null };
+  if (!offline) {
+    sync = await flush();
+    still();
+    if (sync.reason === 'offline') offline = true;
+  }
+  let saved = null;
+  let storageBroken = false;
+  try { saved = savedLesson(); } catch { storageBroken = true; }
+
+  if (offline) return offlineHome(render, saved);
+
+  const [me, todayData] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today')]);
+  still();
+  // Work kept here from before each child had their own storage belongs to one child only.
+  if (me.adoptsLegacyWork) {
+    // Answers taken up from the old queue are sent straight away, like any others that were waiting.
+    // Then this screen is drawn again from what the server now has. (The old queue is gone, so
+    // this happens once.)
+    if (adoptLegacyWork()) { await flush(); still(); return studentHome(render); }
+    try { saved = savedLesson(); } catch { /* reported above */ }
+  }
+  const error = h('p', { class: 'error', id: 'home-error', role: 'alert' });
+  show(h('div', { class: 'student' },
+    h('h1', { id: 'student-hello' }, `Hello, ${me.displayName}!`),
+    storageBroken ? h('p', { class: 'error', id: 'storage-warning', role: 'alert' }, 'This computer cannot keep work safe while the internet is off. Tell your grown-up.') : null,
+    waitingNote(pendingCount(), sync.reason),
+    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error }, lesson)) : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
+    error,
+    h('button', { class: 'plain', id: 'student-logout', onclick: (e) => act(e.currentTarget, error, () => signOut(render, error)) }, "I'm done"),
+  ));
+}

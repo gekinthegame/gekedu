@@ -27,13 +27,18 @@ const LESSON = () => keyFor(LEGACY_LESSON_KEY);
 /** This browser could not read or write its storage (private mode, full disk, blocked). */
 export class StorageError extends Error {}
 
+/** Stored text as { value }, or { damaged: true } when it is not what this page wrote. */
+function parsed(raw) {
+  try { return { value: JSON.parse(raw) }; } catch { return { damaged: true }; }
+}
 function read(key, fallback) {
   let raw;
   try { raw = localStorage.getItem(key); } catch { throw new StorageError('read'); }
   if (raw === null) return fallback;
   // Only the copy of the lesson in progress is read this way. It is a convenience: the server holds
   // the session and every confirmed answer, so a damaged copy is ignored and fetched again.
-  try { return JSON.parse(raw); } catch { return fallback; }
+  const copy = parsed(raw);
+  return copy.damaged ? fallback : copy.value;
 }
 function write(key, value) {
   try {

@@ -6,12 +6,15 @@
 // true, this file fails, and the condition it excused must be tested like any other.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../../tools/check-publishable.mjs';
 import { memoryDatabase } from '../helpers/direct.mjs';
 
-const learning = readFileSync(path.join(ROOT, 'api', 'src', 'learning.js'), 'utf8');
+// The learning routes are spread over learning.js and the learning-*.js files beside it.
+const SRC = path.join(ROOT, 'api', 'src');
+const learning = readdirSync(SRC).filter((name) => /^learning(-[a-z]+)?\.js$/.test(name)).sort()
+  .map((name) => readFileSync(path.join(SRC, name), 'utf8')).join('\n');
 const source = `${readFileSync(path.join(ROOT, 'api', 'src', 'app.js'), 'utf8')}\n${learning}`;
 /** The part of each UPDATE of `table` between SET and WHERE: the columns it changes. */
 const changedBy = (table) => [...source.matchAll(new RegExp(`UPDATE\\s+${table}\\s+SET\\s+([\\s\\S]*?)\\bWHERE\\b`, 'gi'))].map((m) => m[1]);

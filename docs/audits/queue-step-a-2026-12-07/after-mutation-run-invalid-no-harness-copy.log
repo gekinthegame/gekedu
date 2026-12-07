@@ -1,0 +1,82 @@
+139 removals to try and 28 conditions claimed equivalent, 4 at a time, with three controls.
+
+UNCLEAR  api/src/app.js:390 family condition #3: : await scoped(c.db, { familyId: passkey.family_id }).first('SELECT user_handle FROM parent WHERE family_id = 
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:368 family condition #2: ? (await scoped(c.db, { familyId: c.device.familyId }).all('SELECT id FROM passkey WHERE family_id = @family A
+        no test-body assertion, or an infrastructure failure, twice
+CONTROL FAILED  control 1: nothing removed
+        no test-body assertion, or an infrastructure failure
+UNCLEAR  api/src/app.js:242 family condition #1: ? await scoped(c.db, { familyId: c.device.familyId }).first('SELECT COUNT(*) AS n FROM passkey WHERE family_id
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:430 family condition #4: db.stmt('UPDATE passkey SET sign_count = ?, last_used_at = ? WHERE id = ? AND family_id = @family', verified.s
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:477 family condition #5: const parent = await db.first('SELECT user_handle FROM parent WHERE family_id = @family');
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:478 family condition #6: const ids = (await db.all('SELECT id FROM passkey WHERE family_id = @family')).map((r) => r.id);
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:512 family condition #8: db.stmt(`UPDATE parent SET recovery_hash = ?, recovery_created_at = ? WHERE family_id = @family AND ${made}`,
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:537 family condition #11: const children = await db.all('SELECT id, display_name, pictures_set_at FROM child WHERE family_id = @family O
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:514 family condition #9: db.stmt(`DELETE FROM session WHERE family_id = @family AND role IN ('parent', 'parent-recovery') AND token_has
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:540 family condition #12: passkeys: await db.all('SELECT id, label, legacy, created_at AS createdAt, last_used_at AS lastUsedAt FROM pas
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:536 family condition #10: const parent = await db.first('SELECT recovery_created_at FROM parent WHERE family_id = @family');
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:541 family condition #13: devices: (await db.all('SELECT id, label, approved_at AS approvedAt, revoked_at AS revokedAt, last_seen_at AS 
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:556 family condition #14: events: await familyOf(c).all('SELECT at, event, role, device_id AS deviceId, detail FROM audit_event WHERE fa
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:562 family condition #15: const meta = await db.run('DELETE FROM passkey WHERE id = ? AND family_id = @family AND (SELECT COUNT(*) FROM 
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:562 family condition #16: const meta = await db.run('DELETE FROM passkey WHERE id = ? AND family_id = @family AND (SELECT COUNT(*) FROM 
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:564 family condition #17: const exists = await db.first('SELECT 1 AS x FROM passkey WHERE id = ? AND family_id = @family', c.params.id);
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:575 family condition #18: db.stmt('UPDATE parent SET recovery_hash = ?, recovery_created_at = ? WHERE family_id = @family', await sha256
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:578 family condition #19: db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'parent-recovery'"),
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:604 family condition #20: db.stmt('UPDATE device SET revoked_at = ? WHERE id = ? AND family_id = @family AND revoked_at IS NULL', c.now,
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:605 family condition #21: db.stmt('DELETE FROM session WHERE family_id = @family AND device_id = ?', c.params.id),
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:618 family condition #22: familyOf(c).stmt('INSERT INTO child (id, family_id, display_name, created_at) SELECT ?, @family, ?, ? WHERE (S
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:629 family condition #23: if (!(await db.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new Htt
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:653 family condition #27: if (!(await familyOf(c).first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', c.params.id))) 
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:664 family condition #28: const rows = await scoped(c.db, { familyId: c.device.familyId }).all('SELECT id, display_name, pictures_set_at
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:681 family condition #29: const child = childId ? await db.first('SELECT id, picture_hash, picture_salt FROM child WHERE id = ? AND fami
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/app.js:707 family condition #33: "SELECT origin, (SELECT id FROM child WHERE family_id = @family ORDER BY created_at, rowid LIMIT 1) AS first_c
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:73 family condition #1: export const packRow = (c, packId, version) => first(c.q, `${PACK_SELECT} WHERE p.family_id = @family AND p.pa
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:77 family condition #2: WHERE p.family_id = @family AND cl.child_id = @child AND p.pack_id = ? AND cl.state = 'approved' AND p.state =
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:77 child condition #1: WHERE p.family_id = @family AND cl.child_id = @child AND p.pack_id = ? AND cl.state = 'approved' AND p.state =
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:81 child condition #2: 'SELECT pack_id FROM child_lesson WHERE child_id = @child UNION SELECT pack_id FROM learning_session WHERE chi
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:81 child condition #3: 'SELECT pack_id FROM child_lesson WHERE child_id = @child UNION SELECT pack_id FROM learning_session WHERE chi
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:94 child condition #4: const attempts = await all(c.q, 'SELECT id, item_id, try_number, answer, correct FROM attempt WHERE child_id =
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-parent.js:21 family condition #1: const familyChildren = (c) => all(c.q, 'SELECT id, display_name FROM child WHERE family_id = @family ORDER BY 
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-base.js:109 child condition #5: return first(c.q, 'SELECT * FROM learning_session WHERE child_id = @child AND id = ?', id);
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-parent.js:28 family condition #3: const rows = await all(c.q, `${PACK_SELECT} WHERE p.family_id = @family ORDER BY p.pack_id, p.version DESC`);
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-parent.js:50 family condition #4: EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = l.pack_id AND p.version = l.v
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-parent.js:53 family condition #5: AND NOT EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = l.pack_id AND p.versi
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-parent.js:172 family condition #9: AND NOT EXISTS (SELECT 1 FROM pack_version p WHERE p.family_id = @family AND p.pack_id = l.pack_id AND p.versi
+        no test-body assertion, or an infrastructure failure, twice
+UNCLEAR  api/src/learning-parent.js:131 family condition #7: const row = await first(c.q, 'SELECT payload_sha256, pairs FROM approval_request WHERE family_id = @family AND
+        no test-body assertion, or an infrastructure failure, twice
