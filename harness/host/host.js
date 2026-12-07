@@ -24,7 +24,8 @@ const note = (what, detail) => H.log.push({ at: Date.now(), what, ...(detail ===
 // The simulated lesson server.
 class Refused extends Error { constructor(kind, code) { super(code); this.kind = kind; this.code = code; } }
 async function sim(method, path, body, as) {
-  const init = { method, credentials: 'same-origin', headers: as ? { 'x-as': as } : {} };
+  // Never from, or queued behind, the browser's cache: two questions asked at once are both sent.
+  const init = { method, credentials: 'same-origin', cache: 'no-store', headers: as ? { 'x-as': as } : {} };
   if (body) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(body); }
   let reply;
   try { reply = await fetch(`/sim${path}`, init); } catch { throw new Refused('network', 'no_connection'); }
@@ -381,8 +382,14 @@ function stopAll() {
   mount = null;
 }
 
+// Each start-up is numbered. One that is still asking who is signed in when a newer one begins is
+// out of date: its answer, or its failure, changes nothing on the page (Codex re-audit GH-R1).
+let starts = 0;
 async function start() {
+  starts += 1;
+  const mine = starts;
   const owner = await whoIsSignedIn();
+  if (mine !== starts && !WEAK.has('no-start-check')) return;
   stopAll();
   if (sender && sender.owner !== owner) { sender.stop(); sender = null; }
   H.owner = owner ?? null;

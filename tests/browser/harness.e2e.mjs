@@ -139,7 +139,7 @@ const sent = (page, type) => page.eval(`window.harness.sent.filter((s) => s.type
 const MARK = /[✓✗]/;
 
 /** Open the test host showing a bundle, signed in as a child with an invented session. */
-async function play(w, { bundle = 'standin', child = 'ada', items = [num('i1', 42), num('i2', 7)], theme = true, mode, reduced, readyMs, weak = [], context, sessions = {} } = {}) {
+async function play(w, { bundle = 'standin', child = 'ada', items = [num('i1', 42), num('i2', 7)], theme = true, mode, reduced, readyMs, weak = [], context, sessions = {}, wait = true } = {}) {
   const E = await env(w.server);
   E.bundleLog.length = 0; E.sinkLog.length = 0; E.sim.requests.length = 0;      // each check reads only what it caused
   const ctx = context ?? (await browser.cdp.send('Target.createBrowserContext')).browserContextId;
@@ -159,7 +159,7 @@ async function play(w, { bundle = 'standin', child = 'ada', items = [num('i1', 4
   if (off.length > 0) query.set('w', off.join(','));
   const url = `${E.origins.host}/play?${query}`;
   await page.send('Page.navigate', { url });
-  await until(page, 'Boolean(window.harness && window.harness.mount)');
+  if (wait) await until(page, 'Boolean(window.harness && window.harness.mount)');
   return { E, page, frames, ctx, url, session, s: E.sim.sessions.get(session) };
 }
 const typeNumber = async (frames, n) => {
@@ -849,6 +849,56 @@ const checks = {
   },
 
   // Codex audit GH-I1: every reply that puts something in front of a child, not only a result.
+  /**
+   * Codex re-audit GH-R1. The page's first question, "who is signed in?", is answered for one child
+   * and the answer is held. Who is signed in then changes and the page is told. When the old answer
+   * arrives it must change nothing: the newer child's game stays, or the page stays signed out.
+   */
+  async 'B15 a held first answer to "who is signed in" never replaces a newer sign-in'(w) {
+    for (const change of ['same', 'ben', 'out', 'ben, nothing held']) {
+      const E = await env(w.server);
+      E.sim.reset();
+      const ben = E.sim.createSession({ child: 'ben', items: [num('b1', 5), num('b2', 6)] });
+      const hold = change !== 'ben, nothing held';
+      if (hold) E.sim.holdFirstMe();
+      const x = await play(w, { sessions: { ben }, wait: hold ? false : true });
+      if (hold) {
+        await waitFor(() => asked(E, 'GET', '/sim/me') >= 1, 'the first question about who is signed in');
+        await sleep(200);
+        assert.equal(await x.page.eval('window.harness.mounts'), 0, `${change}: nothing starts while the answer is held`);
+      } else await untilState(x.page, 'showing');
+      const showing = (who) => `window.harness.owner === ${JSON.stringify(who)} && window.harness.mounts === ${hold ? 1 : 2} && window.harness.mount.state === "showing"`;
+      if (change === 'same') {
+        E.sim.release();
+        await until(x.page, showing('ada'));
+        await x.frames.waitFor('/Fixture i1/.test(document.body.innerText)');
+        await noProblems(x);
+        continue;
+      }
+      const other = await browser.openPage('other-tab', x.ctx);
+      await other.send('Page.navigate', { url: `${E.origins.host}/config` });
+      await sleep(150);
+      if (change === 'out') assert.equal(await other.eval(`fetch('/sim/signout', { method: 'POST' }).then((r) => r.status)`), 200);
+      else assert.equal(await signIn(other, 'ben'), 200);
+      await other.eval(`localStorage.setItem('harness_signin', String(Date.now()))`);
+      const settled = change === 'out' ? `document.getElementById('notice').textContent === 'Nobody is signed in.'` : showing('ben');
+      await until(x.page, settled);
+      E.sim.release();
+      await sleep(600);
+      assert.equal(await x.page.eval(settled), true, `${change}: the old answer changed nothing`);
+      if (change === 'out') {
+        assert.deepEqual(await x.page.eval('[window.harness.owner, window.harness.mounts]'), [null, 0], change);
+        assert.match(await x.page.text('#who'), /Nobody is signed in/);
+        continue;
+      }
+      assert.equal(await x.page.eval('window.harness.mount.ended'), null, `${change}: the newer child's game was not ended`);
+      assert.match(await x.page.text('#who'), /ben/);
+      const seen = await x.frames.eval('document.body.innerText');
+      assert.match(seen, /Fixture b1/, `${change}: the newer child still has their own item`);
+      assert.doesNotMatch(seen, /Fixture i[12]/);
+      await noProblems(x);
+    }
+  },
   'B15 a held start-up reply never crosses a change of child': (w) => heldReply(w, 'start'),
   'B15 a held item reply never crosses a change of child': (w) => heldReply(w, 'item'),
   'B15 a held help reply never crosses a change of child': (w) => heldReply(w, 'hint'),
@@ -970,6 +1020,7 @@ const removals = [
   ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 a held start-up reply never crosses a change of child'],
   ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 a held item reply never crosses a change of child'],
   ['checking who is signed in when a reply arrives', { host: ['no-owner-check'] }, 'B15 a held help reply never crosses a change of child'],
+  ['dropping a start-up that a newer one has overtaken', { host: ['no-start-check'] }, 'B15 a held first answer to "who is signed in" never replaces a newer sign-in'],
   ['the host checking its own messages before it sends them', { host: ['no-self-check'] }, 'B11 an item whose data does not fit its published shape is never put in the frame, and the game stops with a way out'],
   ['keeping the answer before acknowledging it', { host: ['ack-before-keep'] }, 'B16 a reload while an answer waits: it is sent first, and the game continues from the server\'s record'],
   ['keeping the answer before acknowledging it', { host: ['ack-before-keep'] }, 'B16 the device cannot keep the answer: it is refused out loud, never recorded, never shown as saved'],

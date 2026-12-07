@@ -9,8 +9,11 @@ accepted at plan level by Codex in
 uses invented bundles, invented questions and an invented sign-in. It does not open the
 application's database, sign-in, lessons or content, and it releases and publishes nothing. It is
 Codex's audit of 2026-12-03 did not accept it ([GAME_HARNESS_AUDIT.md](GAME_HARNESS_AUDIT.md)).
-The repairs are described in [the last section](#repairs-after-codexs-audit-2026-12-03) and are
-waiting for Codex's re-audit; nothing here is accepted until then. The results table below is the
+The repairs are described in [their own section](#repairs-after-codexs-audit-2026-12-03). Codex's
+re-audit ([GAME_HARNESS_REAUDIT.md](GAME_HARNESS_REAUDIT.md)) closed the first four findings and
+the scanner gate and found one more, GH-R1, repaired in
+[the last section](#repair-of-gh-r1-2026-12-07) and waiting for re-audit; nothing here is accepted
+until then. The results table below is the
 first build's; the repair section gives the current numbers.
 
 ## What was built
@@ -175,3 +178,33 @@ session's requests only.
 "If the host cannot build a message that fits this contract, it sends nothing, ends the mount, and
 shows its own message with the ways out. A bundle is never sent a message that does not fit."
 
+## Repair of GH-R1, 2026-12-07
+
+Codex's re-audit found that the host page's first question, "who is signed in?", could be
+answered late, after a newer sign-in had already started its own game. The late answer then ended
+that game and put the earlier child's name on the page. No item of the earlier child was shown.
+
+| Change | Where |
+| --- | --- |
+| Each start-up is numbered. One that is still waiting when a newer one begins changes nothing when its answer, or its failure, arrives | `harness/host/host.js`, `start()` |
+| The host's requests to the lesson server bypass the browser's cache. Without this, Chrome queued the newer question behind the held one, so the newer child's game waited for the old answer | `harness/host/host.js`, `sim()` |
+| The simulated server can hold one already-decided "who is signed in" answer while answering later ones | `harness/servers.mjs`, `holdFirstMe()` |
+| New check, four cases: sign-in unchanged (control), another child signs in, the child signs out, and an ordinary switch with nothing held (control). One new removal run (`no-start-check`) | `tests/browser/harness.e2e.mjs` |
+
+Results on Chrome 158.0.8127.108, invented data, simulated server. Evidence is in
+`docs/audits/game-harness-repair-2026-12-07/`.
+
+| Run | Result |
+| --- | --- |
+| `npm run test:harness` | 67 of 67: 44 checks, then 23 removal runs that each fail as they must |
+| New check with its protection switched off | Fails at "another child signs in: the old answer changed nothing" |
+| `npm test` | 232 of 232 |
+| `check:scope`, `check:publish` | Pass |
+| AIslop 0.16.1, same scope as before, nothing switched off or left out | 99 of 100 (one informational note: no lockfile) |
+
+Limits: the stand-in `game.js` did not change, so its separate scan was not repeated. The clean
+copy run was not repeated; no application file changed. Codex's own probe
+(`docs/audits/game-harness-reaudit-2026-12-06/browser-probes.mjs`) asserts that the defect is
+present, so it is expected to fail against this repair; it was not run or edited here. The second
+change above is a fact about Chrome that the real application's requests should be checked for
+when a game is connected.

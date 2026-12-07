@@ -198,6 +198,8 @@ export function createSim() {
      * an attempt, already stored; only its reply waits.
      */
     hold(...routes) { let go; const gate = new Promise((r) => { go = r; }); sim.faults.hold = { gate, go, routes: routes.length > 0 ? routes : ['attempts'] }; },
+    /** Hold only the next "who is signed in" reply, already decided, until release(). Later ones are answered at once. */
+    holdFirstMe() { sim.hold('me'); sim.faults.hold.once = true; },
     release() { const h = sim.faults.hold; sim.faults.hold = null; if (h) h.go(); },
     /** Clear every fault, releasing anything held. Called between checks. */
     reset() { sim.release(); Object.assign(sim.faults, { offline: false, dropReplies: 0, refuse: null }); },
@@ -227,7 +229,14 @@ export function createSim() {
       return send(200, { child: body.child }, { 'set-cookie': `gek_s=${body.child}.synthetic; Path=/; HttpOnly; SameSite=Lax` });
     }
     if (pathname === '/sim/signout' && req.method === 'POST') return send(200, { child: null }, { 'set-cookie': 'gek_s=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' });
-    if (pathname === '/sim/me' && req.method === 'GET') return send(200, { child });
+    if (pathname === '/sim/me' && req.method === 'GET') {
+      const h = sim.faults.hold;
+      if (h && h.routes.includes('me')) {
+        if (h.once) h.routes = h.routes.filter((r) => r !== 'me');
+        await h.gate;
+      }
+      return send(200, { child });
+    }
 
     const m = /^\/sim\/sessions\/([0-9a-f-]{36})\/(state|attempts|hint|skip)$/.exec(pathname);
     if (!m) return send(404, { error: 'not_found' });
