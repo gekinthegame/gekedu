@@ -36,7 +36,18 @@ const OLD_WRITE_LINE = 40;
 // Installed before any page script runs.
 const GATE = `(() => {
   const original = window.fetch.bind(window);
-  const gate = { rules: [], held: [], log: [] };
+  const gate = { rules: [], held: [], log: [], bodies: [], oldListWrites: [] };
+  // Every write or removal this page makes on an old list is noted. A page running the new code
+  // must make none (check Q6f).
+  for (const name of ['setItem', 'removeItem']) {
+    const real = Storage.prototype[name];
+    Storage.prototype[name] = function (key, ...rest) {
+      if (String(key).startsWith('gek_outbox_v1')) gate.oldListWrites.push(name + ' ' + key);
+      return real.call(this, key, ...rest);
+    };
+  }
+  const realClear = Storage.prototype.clear;
+  Storage.prototype.clear = function () { gate.oldListWrites.push('clear'); return realClear.call(this); };
   gate.hold = (pattern, when, count) => { gate.rules.push({ re: new RegExp(pattern), when, left: count ?? Infinity }); return true; };
   gate.clear = () => { gate.rules = []; return true; };
   gate.waiting = (when) => gate.held.filter((h) => !h.released && h.when === when).length;
@@ -54,6 +65,7 @@ const GATE = `(() => {
   window.fetch = async (...args) => {
     const key = (args[1]?.method ?? 'GET') + ' ' + String(args[0]);
     gate.log.push(key);
+    gate.bodies.push(typeof args[1]?.body === 'string' ? args[1].body : null);
     await wait(key, 'request');
     const reply = await original(...args);
     await wait(key, 'reply');
@@ -106,6 +118,9 @@ function driverFor(page) {
     release: (when, count) => call(`window.gate.release(${JSON.stringify(when)}, ${count ?? 'undefined'})`),
     /** The requests this tab has sent whose "METHOD url" matches, in order. */
     sent: (pattern) => call(`window.gate.log.filter((k) => new RegExp(${JSON.stringify(pattern)}).test(k))`),
+    /** The bodies of those requests, in the same order. */
+    sentBodies: (pattern) => call(`window.gate.log.map((k, i) => [k, window.gate.bodies[i]]).filter(([k]) => new RegExp(${JSON.stringify(pattern)}).test(k)).map(([, body]) => body)`),
+    oldListWrites: () => call('window.gate.oldListWrites'),
     oldList: (owner) => call(`localStorage.getItem(${JSON.stringify(owner ? `gek_outbox_v1:${owner}` : 'gek_outbox_v1')})`),
   };
   return tab;
@@ -117,18 +132,20 @@ async function serveOldSite(page, cdp, siteOrigin) {
     assert.equal(createHash('sha256').update(readFileSync(path.join(OLD_SITE, name))).digest('hex'), sha256, `the preserved old site file ${name} is unchanged`);
   }
   const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+  const sha256 = (file) => (existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : null);
   cdp.listeners.push((msg) => {
     if (msg.sessionId !== page.sessionId || msg.method !== 'Fetch.requestPaused') return;
     const { requestId, request } = msg.params;
     const name = new URL(request.url).pathname.replace(/^\/$/, '/index.html').slice(1);
-    // The address of the API is this test server's own, as for every page.
-    if (name === 'config.js') { page.send('Fetch.continueRequest', { requestId }); return; }
-    const file = path.join(OLD_SITE, name);
-    const known = Object.hasOwn(OLD_SITE_SHA256, name) && existsSync(file);
+    const wanted = OLD_SITE_SHA256[name];
+    // The address of the API is this test server's own, as for every page. And a file the site
+    // still serves with exactly the old bytes (the page itself among them) comes from the site
+    // server, so that Chrome treats this page as loaded from this computer, as a real one is.
+    if (name === 'config.js' || (wanted && sha256(path.join(ROOT, 'site', name)) === wanted)) { page.send('Fetch.continueRequest', { requestId }); return; }
     page.send('Fetch.fulfillRequest', {
-      requestId, responseCode: known ? 200 : 404,
+      requestId, responseCode: wanted ? 200 : 404,
       responseHeaders: [{ name: 'content-type', value: TYPE[path.extname(name)] ?? 'text/plain' }, { name: 'cache-control', value: 'no-store' }],
-      body: known ? readFileSync(file).toString('base64') : '',
+      body: wanted ? readFileSync(path.join(OLD_SITE, name)).toString('base64') : '',
     });
   });
   await page.send('Fetch.enable', { patterns: [{ urlPattern: `${siteOrigin}/*` }] });
@@ -165,11 +182,15 @@ export async function queueLab() {
   const browser = await launchChrome();
   const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
   const { siteOrigin, apiOrigin } = family.server;
-  const open = async (name, { old = false } = {}) => {
+  const open = async (name, { old = false, init = null } = {}) => {
     const page = await browser.openPage(name, browserContextId);
     for (const [cookie, value] of family.student.cookies) await page.send('Network.setCookie', { name: cookie, value, url: apiOrigin, path: '/', httpOnly: true, sameSite: 'Strict' });
     await page.send('Page.addScriptToEvaluateOnNewDocument', { source: GATE });
     if (old) await serveOldSite(page, browser.cdp, siteOrigin); else await page.send('Page.addScriptToEvaluateOnNewDocument', { source: DRIVER });
+    // `init` runs before the page's own scripts, for a hold that must be in place from the start.
+    // Such a page may never finish drawing its first screen, so it is not waited for.
+    if (init) await page.send('Page.addScriptToEvaluateOnNewDocument', { source: init });
+    if (init) { await page.send('Page.navigate', { url: `${siteOrigin}/` }); return page; }
     await page.goto(`${siteOrigin}/`);
     await page.waitFor('#student-hello');
     return page;
@@ -177,10 +198,19 @@ export async function queueLab() {
   const lab = {
     family, browser, siteOrigin, apiOrigin,
     owner: `${family.familyId}.${family.student.childId}`,
-    tab: async (name) => driverFor(await open(name)),
+    tab: async (name, options) => driverFor(await open(name, options)),
     oldTab: async (name) => { const page = await open(name, { old: true }); return { ...driverFor(page), debug: debuggerFor(page, browser.cdp) }; },
     /** What the server holds for a session, read as the parent: { status, attempts: [ids] }. */
     server: async (sessionId) => { const d = await family.detail(sessionId); return { status: d.session.status, attempts: d.attempts.map((a) => a.attemptId) }; },
+    /** A new Learn step with the first `answered` of its screens already stored on the server. */
+    fresh: async (answered) => {
+      const started = await family.start('learn');
+      assert.equal(started.status, 200, JSON.stringify(started.json));
+      assert.equal(started.json.attempts.length, 0, 'a new step, not an unfinished one');
+      const { session, items } = started.json;
+      for (const item of items.slice(0, answered)) assert.equal((await family.send(session.id, item.id, { seen: true })).status, 200);
+      return { sid: session.id, items };
+    },
     close: async () => { await browser.close(); await family.stop(); },
   };
   return lab;
