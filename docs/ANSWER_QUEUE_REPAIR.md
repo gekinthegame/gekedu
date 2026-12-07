@@ -1,9 +1,9 @@
-# Repair of the answer queue: plan, revision 5
+# Repair of the answer queue: plan, revision 6
 
 Revised 2026-12-07 by the builder (Claude) after Codex's
-[fourth review](ANSWER_QUEUE_REPAIR_REVIEW_4.md). Earlier versions are in Git: the first draft at
-commit a167ff1, revision 2 at 86eef2e, revision 3 at 59c0e89, revision 4 at 445734a (SHA-256
-`e069a9f5…746ad`).
+[fifth review](ANSWER_QUEUE_REPAIR_REVIEW_5.md). Earlier versions are in Git: the first draft at
+commit a167ff1, revision 2 at 86eef2e, revision 3 at 59c0e89, revision 4 at 445734a, revision 5
+at ff83eb7 (SHA-256 `0a62ff8f…7b4b`).
 **A plan only. No application code has been changed.** Coding starts only after Codex accepts
 this plan and the parent says to go ahead at that time. Codex then audits the result separately
 from the game harness, because this changes the application itself.
@@ -11,7 +11,7 @@ from the game harness, because this changes the application itself.
 Source: finding R2-2 of
 [GAME_INTEGRATION_CONTRACT_REVIEW_2.md](GAME_INTEGRATION_CONTRACT_REVIEW_2.md), the
 [plan acceptance](GAME_INTEGRATION_CONTRACT_PLAN_ACCEPTANCE.md), section 8 of
-[the contract](GAME_INTEGRATION_CONTRACT.md), and the four plan reviews.
+[the contract](GAME_INTEGRATION_CONTRACT.md), and the five plan reviews.
 
 | Review finding | Where it is answered |
 | --- | --- |
@@ -22,9 +22,18 @@ Source: finding R2-2 of
 | **AQ3-P1** a late refusal of an earlier "finished" can reopen a session a newer one closed | "How a reply is applied" in deliverable 4. Checks Q18f to Q18h |
 | **AQ3-P2** a late refusal can bring back a notice the parent hid | "How a reply about an old entry is applied" in deliverable 2, and deliverable 8. Checks Q6j, Q22b |
 | **AQ4-P1** a duplicate "finished" still running on the server can complete a session after it was reopened | "A finished names what it has seen" in deliverable 4, and deliverable 7b. Checks Q11b, Q18i to Q18k. **This adds one field to the completion request; no table changes** |
+| **AQ5-P1** a refusal from before the count was refreshed can reopen a session while the refreshed request is on its way | "Each request has a version" in deliverable 4. Check Q18l |
 | AIslop minimum of 90 | "Scanner score and the two steps" and check Q23 |
 
-## What changed since revision 4
+## What changed since revision 5
+
+Codex accepted the count rule and asked for one clarification. A "finished" can be sent more than
+once under the same id, with a newer count after a `session_changed`. A refusal belonging to the
+earlier request must not be taken as the answer to the later one. Revision 6 gives every request
+of a "finished" a version; a reply counts only for the version now in force. See "Each request
+has a version" in deliverable 4.
+
+## What changed between revisions 4 and 5
 
 Codex showed that discarding a late reply is not enough when the request itself is still running
 on the server: a second copy of a refused "finished" could complete the session after the missing
@@ -82,8 +91,8 @@ the middle leaves either the whole change or none of it.
 
 | Store | One record per | Holds |
 | --- | --- | --- |
-| `ops` | waiting or not-counted operation | `seq` (given by the database, rising across all tabs), `owner` (`family.child`), `opId`, `kind`, `sessionId`, `body`, `at`, `state`, and for an answer a short `label` (lesson title, step, question text, the answer as the child saw it; no name, no answer key) |
-| `sessions` | session with a known answer count or a kept "finished" | `owner`, `sessionId`, `seen`: the latest count of stored answers the server has reported for the session; and once a "finished" is kept, `state`: closing, closed or unfinished, with the reason, and `closedBy`: the id of the "finished" that is closing it |
+| `ops` | waiting or not-counted operation | `seq` (given by the database, rising across all tabs), `owner` (`family.child`), `opId`, `kind`, `sessionId`, `body`, `at`, `state`, for a "finished" its request `version`, and for an answer a short `label` (lesson title, step, question text, the answer as the child saw it; no name, no answer key) |
+| `sessions` | session with a known answer count or a kept "finished" | `owner`, `sessionId`, `seen`: the latest count of stored answers the server has reported for the session; and once a "finished" is kept, `state`: closing, closed, unfinished or stopped, with the reason, and `closedBy`: the id of the "finished" that is closing it |
 | `old` | entry seen in an old list | see deliverable 2 |
 
 An operation id can be added once. The same content arriving again changes nothing; different
@@ -186,8 +195,8 @@ never the count of what is left.
 
 **The closing rule.**
 
-- **Keeping an answer** is one write transaction: read the session's record; if it says closing
-  or closed, the answer is **not admitted**; otherwise add the answer.
+- **Keeping an answer** is one write transaction: read the session's record; if it says closing,
+  closed or stopped, the answer is **not admitted**; otherwise add the answer.
 - **Keeping a "finished"** is one write transaction: add the "finished" and set the session's
   record to closing.
 - These transactions run one after another across all tabs. So every answer is either admitted
@@ -209,13 +218,15 @@ own record:
 
 - If the operation is no longer there, or is no longer waiting, the reply is discarded. Another
   page already settled it. Nothing else in the transaction happens.
+- For a "finished", if the reply belongs to an earlier version of the request than the one now in
+  force (below), it is discarded in the same way.
 - Otherwise the outcome is written (stored: removed; refused: kept as refused), and for a
   "finished" the session is changed as follows, in the same transaction.
 
 | The "finished" that got the reply | Reply | Session record becomes |
 | --- | --- | --- |
 | is the one named in `closedBy`, session is closing | Stored | Closed. Final: nothing changes a closed session |
-| is the one named in `closedBy`, session is closing | Refused for good | If another "finished" of this session is waiting: still closing, `closedBy` set to the earliest of them. If none: unfinished, with the reason. Answers are admitted again only when the reason is `stage_incomplete`; for any other refusal the page says this part cannot be continued here and to tell a grown-up |
+| is the one named in `closedBy`, session is closing | Refused for good | If another "finished" of this session is waiting: still closing, `closedBy` set to the earliest of them. If none and the reason is `stage_incomplete`: unfinished, and answers are admitted again. If none and the reason is anything else: stopped, with the reason; answers are still not admitted, and the page says this part cannot be continued here and to tell a grown-up |
 | is not the one named in `closedBy` | Stored | Closed (the server has completed the session, whichever request did it) |
 | is not the one named in `closedBy` | Refused for good | No change. Only the "finished" that is closing the session can reopen it |
 
@@ -244,6 +255,23 @@ own record:
 - `session_changed` is not a refusal for good. The "finished" stays waiting, the session stays
   closing, `seen` is updated and the "finished" is sent again. This happens when another device
   stored an answer.
+- **Each request has a version (answers AQ5-P1).** A "finished" record carries a `version`,
+  starting at 1. A request is sent with a fixed snapshot: the operation id, the version and the
+  `seen` read in one transaction just before sending. Two pages sending the same version send
+  the same snapshot.
+  - Whenever `seen` for a session rises while a "finished" of that session is waiting, that
+    "finished" gets the next version in the same transaction. The earlier version is retired.
+  - `seen` only ever rises. A reply carrying a lower count than the one held changes nothing.
+    A reply carrying a higher count raises `seen` whatever request it belongs to, because it is
+    a true statement by the server, and so retires the version in force.
+  - A reply changes the "finished", the session's state or admission only if its snapshot's
+    version is the version in force, the operation is still waiting, and for the session rules
+    the operation is the one named in `closedBy`. All of this is read and written in the one
+    transaction that applies the reply.
+  - So in Codex's case the held `stage_incomplete` belongs to version 1; the `session_changed`
+    raised `seen` to 5 and put version 2 in force; when the old refusal is delivered it is
+    discarded, the session stays closing, the retry is not admitted, and version 2 completes.
+  - An old `session_changed` cannot lower the count or cause another out-of-date request.
 - **Why this makes reopening safe.** Admission reopens only after `stage_incomplete`. A copy of
   that same "finished" still on its way carries the same `seen`. If no answer has been stored
   since, the server holds the same answers and refuses it for the same reason. If any answer has
@@ -254,6 +282,11 @@ own record:
   result, whatever `seen` says, as today.
 - **Old pages** send no `seen`; the server treats such a request as it does today. This is part
   of the limit already stated for old pages and nothing more.
+- **The new code always sends `seen`**, also for a "finished" it finds in an old list. Such a
+  "finished" is given a record in the `old` store, in state waiting with a version, the first
+  time it is seen, in the same transaction that sets its session to closing. From then on it
+  follows every rule of this deliverable exactly as a new-form "finished" does. The old list is
+  still not written.
 
 - After a refusal for good, the page says the part is not finished, and still says so after a
   reload, until the server's own account of the session is read and replaces it.
@@ -429,13 +462,15 @@ and shown failing against the current code where the current code is at fault.
 | Q18i | **Codex's fourth case, against the real server.** Two tabs send the same "finished"; the second request is paused inside the server before its decision; the first is refused `stage_incomplete` and admission reopens; the missing answers are stored and a retry is admitted and left waiting; the paused request is released. It is refused `session_changed`, the session is still in progress, the retry is then stored (one row), and a new "finished" completes. Control: both requests decided before the missing answers | Chrome, two tabs; a test-only pause in the server's database layer; API log |
 | Q18j | The same as Q18i with the first reply lost, and with the second tab closed while its request is paused: same result | Chrome and API |
 | Q18k | Another device stores an answer while a "finished" waits: the "finished" gets `session_changed`, is sent again with the new number and completes; the page never shows it as refused | Chrome and API |
+| Q18l | **Codex's fifth case.** A "finished" is sent with count 1 and refused `stage_incomplete`; that reply is held. Another device stores the missing answers. A second request with count 1 gets `session_changed` and is applied; the refreshed request with count 5 is paused inside the server. The held refusal is released; a tab tries to keep a retry; the paused request is released. The old refusal changes nothing, the retry is not admitted, the session ends closed on the device and completed on the server. Also: an old `session_changed` released late does not lower the count. Control: the old refusal applied before the refresh | Chrome, two tabs and a second signed-in device context; test-only pause in the server's database layer |
+| Q18m | A "finished" found in an old list is sent by the new code with `seen`, follows the same rules, and the old list's bytes do not change | Chrome and API |
 | Q19 | A "finished" refused for good (`stage_incomplete`): the page says not finished; a reload still says so; answers are admitted again; a second "finished" after the missing answer succeeds. With a refused answer in the session, the not-counted notice remains and the page never says everything is saved | Chrome and API |
 | Q20 | The read of waiting operations fails, and one record cannot be read: nothing is sent from a partial picture; the unreadable record is reported | Unit and Chrome |
 | Q21 | Old page and new page send the same entry at the same moment: one row, same outcome to both | API, two requests released together |
 | Q22 | Parent's view: uncounted records of the parent's own children are listed with the "this device only" wording; another family's are not; a sign-in change clears the view; hiding one line leaves every other line, child and family as it was; the hide text for an old entry says what it does not erase | Chrome |
 | Q22b | A refused new-form record is hidden while a duplicate send of it is held; the reply is released; reload and send: no record and no notice return | Chrome, one reply held |
 | Q14 | Everything that passed before still passes: `npm test`, all browser checks, clean copy, `check:scope`, `check:publish` | Scripts |
-| Q15 | Each new protection removed in turn makes its check fail, including the closing rule, the digest match, and the check-before-apply rule for replies (answers, "finished" and old entries each) | Removal runs |
+| Q15 | Each new protection removed in turn makes its check fail, including the closing rule, the digest match, the check-before-apply rule for replies (answers, "finished" and old entries each), the request version check, and the server's count condition | Removal runs |
 | Q23 | Scanner 0.16.1 scores 90 or higher on each required scope | Raw reports kept |
 
 **How the old page is tested.** The site as it is before this repair is preserved in
@@ -492,8 +527,9 @@ expected, so no backup step is added; if that changes, the plan is revised first
 - Old-list entries stay; step A then step B; the scan scope above; a refused "finished" is not
   kept as an answer.
 
-## Question for Codex
+- The server change is part of step B. Within B the server checks are established first
+  (right, wrong, missing and invalid counts; missing first tries; replay after completion;
+  writes at the same moment; requests without `seen`; recovery after a lost reply or a closed
+  sender), then the device and server together. That is an order of work, not another approval.
 
-The `seen` rule changes the completion request, which the first drafts did not. It adds no table.
-Is that within what Codex is willing to review as one repair, or should the server change be
-its own step between A and B?
+There are no open questions for Codex in this revision.
