@@ -1,22 +1,37 @@
-# Repair of the answer queue: plan, revision 2
+# Repair of the answer queue: plan, revision 3
 
-Revised 2026-12-06 by the builder (Claude) after Codex's
-[review](ANSWER_QUEUE_REPAIR_REVIEW.md) of the first draft (SHA-256 `b025afcf…bde7`, kept in Git
-at commit a167ff1). **A plan only. No application code has been changed.** Coding starts only
-after Codex accepts this plan and the parent says to go ahead at that time. Codex then audits the
-result separately from the game harness, because this changes the application itself.
+Revised 2026-12-07 by the builder (Claude) after Codex's
+[second review](ANSWER_QUEUE_REPAIR_REVIEW_2.md). Earlier versions are in Git: the first draft at
+commit a167ff1, revision 2 at 86eef2e (SHA-256 `e90a56ae…296e`).
+**A plan only. No application code has been changed.** Coding starts only after Codex accepts
+this plan and the parent says to go ahead at that time. Codex then audits the result separately
+from the game harness, because this changes the application itself.
 
 Source: finding R2-2 of
 [GAME_INTEGRATION_CONTRACT_REVIEW_2.md](GAME_INTEGRATION_CONTRACT_REVIEW_2.md), the
 [plan acceptance](GAME_INTEGRATION_CONTRACT_PLAN_ACCEPTANCE.md), section 8 of
-[the contract](GAME_INTEGRATION_CONTRACT.md), and review findings AQ-P1 to AQ-P3.
+[the contract](GAME_INTEGRATION_CONTRACT.md), and the two plan reviews.
 
 | Review finding | Where it is answered |
 | --- | --- |
-| AQ-P1 migration can lose an old page's answer | Deliverable 2: the new code never writes or removes an old list. Checks Q6a to Q6f |
-| AQ-P2 ordering and completion | Deliverables 3 and 4. Checks Q16 to Q20 |
-| AQ-P3 replay equality, parent view of refusals | Deliverables 7 and 8. Checks Q12, Q21, Q22 |
-| AIslop minimum of 90 | "Scanner score" below and check Q23. It changes the scope: read that section |
+| AQ-P1 migration can lose an old page's answer | Deliverable 2 (accepted in the second review, kept) |
+| AQ-P2 ordering and completion; **AQ2-P1** a "finished" can overtake an answer kept in another tab | Deliverables 1, 3 and 4: the queue moves to the browser's database storage, and keeping a "finished" closes the session to new answers in the same step. Checks Q18a to Q18d |
+| AQ-P3 replay equality, parent view | Deliverables 7 and 8 (accepted in the second review, kept) |
+| **AQ2-P2** old-entry records matched by id alone; parent dismissal undone by the next send | Deliverable 2, "Records of old entries", and deliverable 8. Checks Q6g to Q6i, Q22 |
+| AIslop minimum of 90 | "Scanner score and the two steps" and check Q23 |
+
+## What changed since revision 2
+
+1. **Where waiting answers are kept.** Revision 2 used one browser-storage key per answer.
+   Codex showed that a page deciding "nothing is waiting, send the finished" cannot be made safe
+   that way: another tab can keep an answer in between. Browser storage of that kind
+   (`localStorage`) has no way for two tabs to take turns. The browser's database storage
+   (IndexedDB) does: its write transactions on one store run one after another across every tab.
+   The new queue is kept there. The old lists stay where they are and are still only read.
+2. **A closing rule.** Keeping a "finished" and closing its session to new answers happen in one
+   transaction. After it, no page running the new code can add an answer to that session.
+3. **Records of old entries** carry the entry's full identity and a digest of its content, have
+   three states, and are never removed, so a parent's dismissal holds.
 
 ## What is wrong today
 
@@ -37,187 +52,228 @@ item, but its value is not compared.
 
 ## What will be delivered
 
-### 1. One storage entry per waiting operation
+### 1. One record per operation, in the browser's database storage
 
-Each operation (an answer, or a "finished") is kept under its own key:
-`gek_q2:<family.child>:<sessionId>:<opId>`. It is created with one write and removed with one
-removal. No code path reads a list and writes it back. The key is written only if it does not
-exist; the same bytes arriving again change nothing; different bytes under an existing key are a
-conflict (deliverable 5), never an overwrite.
+A database `gek_queue_v2` with three stores. Every change is one transaction; a page closed in
+the middle leaves either the whole change or none of it.
 
-An entry holds the operation exactly as today (`opId`, `kind`, `sessionId`, `owner`, `body`), plus
-`at`, `page`, a `state`, and for an answer a short `label` (lesson title, step, question text and
-the answer as the child saw it) so that a refusal can be described later without the lesson file.
-The label holds no name and no answer key.
+| Store | One record per | Holds |
+| --- | --- | --- |
+| `ops` | waiting or not-counted operation | `seq` (given by the database, rising across all tabs), `owner` (`family.child`), `opId`, `kind`, `sessionId`, `body`, `at`, `state`, and for an answer a short `label` (lesson title, step, question text, the answer as the child saw it; no name, no answer key) |
+| `sessions` | session that has had a "finished" kept | `owner`, `sessionId`, `state`: closing, closed or unfinished, with the reason |
+| `old` | entry seen in an old list | see deliverable 2 |
 
-### 2. Old lists are read, never written (answers AQ-P1)
+An operation id can be added once. The same content arriving again changes nothing; different
+content under the same id is a conflict (deliverable 5), never an overwrite.
 
-There are two old lists: the per-child list `gek_outbox_v1:<family.child>` written by today's
+If the database cannot be opened or a transaction fails, that is "storage cannot be used", handled
+as blocked storage is today: the answer is sent directly and counts only if the server confirms it
+at once. The copy of the lesson in progress and the sign-in records stay where they are.
+
+### 2. Old lists are read, never written
+
+Unchanged from revision 2 in its main rule, which the second review accepted. There are two old
+lists in `localStorage`: the per-child list `gek_outbox_v1:<family.child>` written by today's
 pages, and the older unlabelled `gek_outbox_v1` from before families.
 
 **The new code never writes, rewrites or removes either old list.** There is no copy step and no
-clean-up step, so there is no moment at which a new page can overwrite what an old page wrote.
-Codex's counterexample needs the new page to write the old list; that write no longer exists.
+clean-up step.
 
 - On every send, the new code reads the old list (the unlabelled one only for the child the
-  server names in `adoptsLegacyWork`, as today) and sends each well-formed entry straight from it.
-- When the server confirms or refuses such an entry, the new code records that under its own key,
-  `gek_q2old:<family.child>:<opId>`, in one write. An entry with such a record is skipped from
-  then on. A refusal record also holds the entry's bytes, because an old page may later remove it.
-- A page closed between the server's reply and that write sends the entry again next time. The
-  server answers a repeated id with the stored outcome, so this changes nothing.
-- An old page that is still open keeps working as it does today: it may add to the list (the new
-  code sends what it finds), and it may send and remove entries itself (the new code then finds
-  them gone, or gets the same stored outcome).
-- A record whose entry has left the old list is removed if it says "stored" and kept if it says
-  "refused".
+  server names in `adoptsLegacyWork`, as today) and sends each well-formed entry that has no
+  matching record, straight from the list.
+- A page closed between the server's reply and the record being written sends the entry again
+  next time; the server answers a repeated id with the stored outcome.
+- An old page that is still open keeps working as it does today.
 
-What this leaves, stated separately as Codex asked:
+**Records of old entries (answers AQ2-P2).** A record in the `old` store is identified by all of:
+which list, family and child, operation id, kind, session, and a SHA-256 digest of the canonical
+form (keys sorted) of what would be sent: `{ opId, kind, sessionId, body }`.
+
+| State | Written when | Holds |
+| --- | --- | --- |
+| Stored | the server confirmed the entry | identity and digest only |
+| Refused | the server refused it for good | identity, digest, the entry's bytes, the reason, the time |
+| Dismissed | the parent hid a refused or conflicting one | identity and digest only; the bytes are deleted from the record |
+
+- An old entry is skipped only when a record matches its **whole identity and digest**. A
+  matching id alone never hides it.
+- An old entry whose id matches a record, or a new-form operation, but whose content differs is a
+  conflict. It is not sent. It gets its own record under its own digest, shown as not counted,
+  and can be dismissed separately. The earlier record is unchanged.
+- **Records are never removed**, in any state, because an old page can put an entry back into the
+  old list at any time (it rewrites the list from what it last read). A record is a few hundred
+  bytes of ids and a digest.
+- So a dismissed entry that stays in, or returns to, the old list is not sent again and its
+  notice does not come back. An altered one is a new conflict.
+
+What this leaves, stated separately:
 
 - **Old page against old page**, on the old list: unchanged from today until those pages are
   reloaded. This repair cannot change code that is already loaded in a tab.
 - **An old page that gets a refusal for good** still drops the answer silently, as today.
-- **Confirmed entries stay in the old list** on that device, each with its "stored" record. They
-  are a few kilobytes of session ids and answers, as the queue already holds. Removing the old
-  list is not part of this repair: no moment exists at which a page can know that no old page is
-  open, and a lock is honoured only by new code.
+- **An old page cannot obey the closing rule** of deliverable 4. See "Old pages" there.
+- **Entries stay in the old lists** on that device. Removing an old list is not part of this
+  repair; Codex agreed that no safe moment exists while an old page can resume.
 - The parent is asked to reload or close open GEK tabs after the upgrade (human checkpoint).
   Nothing above depends on that being done.
 
-The unlabelled list was removed after adoption until now. Under this rule it stays, with records.
-The screen that redraws after adoption does so only while unrecorded entries remain, so it still
-happens once. The old copy of the lesson in progress is a convenience the server can rebuild and
-is handled as today.
+The unlabelled list was removed after adoption until now; it now stays, with records. The screen
+that redraws after adoption does so only while unrecorded entries remain. The old copy of the
+lesson in progress is handled as today.
 
-### 3. One deterministic order (answers AQ-P2)
+### 3. One order
 
-- `at` is the device time when the operation was kept, never lower than or equal to the previous
-  `at` given by the same page. `page` is a random id made once per page load.
-- Operations are sent in the order (`at`, `page`, `opId`). Operation ids are unique, so two tabs
-  can never produce a tie or share a key, and every page computes the same order.
+- Operations in the new form are sent in `seq` order. The database gives each record the next
+  number inside the transaction that adds it, so two tabs can never get the same number and every
+  page sees the same order.
 - Entries read from an old list come first, in list order.
-- Waiting entries are found from one snapshot of the storage keys per pass. If that snapshot or
-  any read fails, the pass reports "cannot be read" and sends nothing; it never works from part
-  of the picture.
+- Each pass reads the waiting operations in one read transaction. If that fails, the pass reports
+  "cannot be read" and sends nothing.
+- `at` (device time) is kept only to show the parent when an answer was given. It does not decide
+  order.
 
-### 4. Outcomes, and what a "finished" must wait for (answers AQ-P2)
+### 4. Outcomes, and closing a session (answers AQ2-P1)
 
-Every operation ends a send in exactly one of these states. `flush()` reports the state of each;
-callers use those, never the count of what is left.
+Every operation ends a send in exactly one state. `flush()` reports each; callers use those,
+never the count of what is left.
 
 | Server reply | State | What happens |
 | --- | --- | --- |
-| Success | Stored | Entry removed |
+| Success | Stored | Record removed |
 | No reply, 5xx, 408, 429 | Waiting (no connection) | Sending stops for every session |
 | 401, 403, `wrong_child` | Waiting (signed out) | Sending stops for every session |
 | 409 `content_unavailable` | Waiting (lesson unavailable) | That session's later operations wait; other sessions go on. Never sent against a newer version |
 | Any other 4xx | Refused for good | Kept (deliverable 5) |
 
-Rules for a "finished":
+**The closing rule.**
 
-- It is sent only when no answer of the same session is waiting on this device, in the new form
-  or in a readable old list. It can never go ahead of an unconfirmed answer.
-- An answer that was refused for good, is in conflict, or cannot be read does not hold the
-  "finished" back; holding it back for ever would leave the child with no way on. The server's
-  own rule still applies: a step with a question unanswered is not completed
-  (`stage_incomplete`), and the child is sent back to it.
-- A refused "finished" carries no work, so it is reported and removed. The page says the part is
-  not finished.
+- **Keeping an answer** is one write transaction: read the session's record; if it says closing
+  or closed, the answer is **not admitted**; otherwise add the answer.
+- **Keeping a "finished"** is one write transaction: add the "finished" and set the session's
+  record to closing.
+- These transactions run one after another across all tabs. So every answer is either admitted
+  before the session closed, or not admitted. There is no third case among new pages.
+- **Sending a "finished"**: the sender first reads, in one transaction, whether any answer of that
+  session is waiting. If so, the "finished" waits behind it. If not, it is sent. Nothing can join
+  the waiting answers after closing, so that set only shrinks and the check cannot be overtaken.
+- **An answer that is not admitted** is never sent and never shown as waiting or saved. The page
+  says at once that this part is being finished, or is finished, on another screen and that the
+  answer was not counted. It is kept as a not-counted record (reason: closed on this device) so
+  the parent can see it.
+- **When the server confirms the "finished"**, the session's record becomes closed.
+- **When the server refuses the "finished" for good** (for example `stage_incomplete`), the
+  session's record becomes unfinished, with the reason, in the same transaction that removes the
+  "finished". Answers are admitted again. The page says the part is not finished, and still says
+  so after a reload, until the server's own account of the session is read and replaces it.
+- While a "finished" waits (no connection, signed out, lesson unavailable), the session stays
+  closing.
+- A refused, conflicting or unreadable answer does not hold a "finished" back; holding it for
+  ever would leave the child with no way on. The server's rule still applies: a step with a
+  question unanswered is not completed.
+
+**Old pages.** An old page writes its own list and cannot see the closing rule. Before sending a
+"finished" the new sender also reads the old list and waits for any answer of that session in it.
+An old page that adds an answer after that read can still be overtaken, as it can today between
+two old pages; the old page is then told `session_completed` and behaves as it does today. If the
+entry is still in the old list, the new code sends it, gets the refusal and keeps it as not
+counted. This is stated as the limit of the guarantee: **the no-overtaking rule holds for every
+page running the new code, and not for an old page's answer added after the sender's read.**
+
+**When storage cannot be used**, a directly sent answer or "finished" is outside this rule; the
+server decides, and nothing is called saved without its confirmation, as today.
 
 What the child's page may say:
 
 - "Saved" for an operation only when the server confirmed that operation.
-- The status line counts waiting answers and not-counted answers separately. Nothing waiting is
-  never shown as everything saved while a not-counted or unreadable entry exists.
-- If storage cannot be read, including on the first page load, the page says it cannot check;
-  it shows no count of zero. (`pendingCount()` returns 0 in that case today.)
-- When storage is blocked, an answer is still sent directly and counts only if the server
-  confirms it at once, as today.
+- Waiting answers and not-counted answers are counted separately. Nothing waiting is never shown
+  as everything saved while a not-counted or unreadable record exists.
+- If storage cannot be read, including on the first page load, the page says it cannot check and
+  shows no count of zero.
 
 ### 5. A refusal for good is kept, with the answer
 
-The entry stays under its key with `state` changed to `refused`, the server's reason and the time,
-in one write. The child's page says, in plain words, that this answer was not counted, and still
-says so after a reload. Nothing removes it automatically.
-
-Two operations with the same id and different content (for example one in an old list and one in
-the new form) are a conflict: neither is sent, both are left byte for byte, and they are shown as
-not counted. A damaged entry, and a damaged old list, are likewise left as they are and reported;
-they do not stop other answers being sent.
+The record stays, with its state changed to refused, the server's reason and the time. The
+child's page says in plain words that this answer was not counted, and still says so after a
+reload. Nothing removes it automatically. A conflict (same id, different content) is not sent;
+both sides are left as they are and shown as not counted. A damaged record, and a damaged old
+list, are left as they are and reported; they do not stop other answers being sent.
 
 ### 6. Missing lesson files are not a refusal for good
 
-As in the first draft, now placed in the table above: the answer keeps its owner, ids and value
-and is tried again later.
+The answer keeps its owner, ids and value and is tried again later (table above).
 
-### 7. The server compares the value of a repeated attempt id (answers AQ-P3)
+### 7. The server compares the value of a repeated attempt id
 
-- **Identity:** attempt id, child, session, item. As today.
-- **Value:** the answer as stored after validation. A repeated id carries the same value when,
-  for every field of the stored answer, the incoming answer holds the same value, compared in a
-  canonical form that does not depend on the order of an object's keys. Stored answers today are
-  single flat fields (`value`, `index`, `seen`); the canonical form is defined for nested values
-  too so that a later question type does not weaken the rule.
-- **Not compared:** `clientAt` and any other transport field. They are not part of the answer.
-- Same identity and value: the stored outcome is returned, unchanged. Anything different:
+Unchanged from revision 2, which the second review accepted.
+
+- **Identity:** attempt id, child, session, item. **Value:** the answer as stored after
+  validation; the same when, for every field of the stored answer, the incoming answer holds the
+  same value in a canonical form that does not depend on key order. **Not compared:** `clientAt`
+  and other transport fields.
+- Same identity and value: the stored outcome, unchanged. Anything else:
   `409 attempt_id_conflict`; the first row is not touched.
-- The comparison needs no lesson file, so a repeated id is still looked up before the
-  "session is completed" and "lesson unavailable" refusals. The same comparison runs on the path
-  taken when two sends of one id arrive together.
-- Work already started on a stopped or withdrawn lesson is still accepted, as slice F2 established.
+- The comparison needs no lesson file, so it still comes before the "session is completed" and
+  "lesson unavailable" refusals, and runs on the path taken when two sends of one id arrive
+  together. Work already started on a stopped or withdrawn lesson is still accepted.
 
-### 8. The parent can see uncounted answers kept on this device (answers AQ-P3)
+### 8. The parent can see uncounted answers kept on this device
 
-- **View:** the parent's learning record card (`learningCard` in `site/js/studio.js`), under a
-  heading that says **"Not counted, kept on this device only"**. Each line gives the lesson, the
-  step, the question, the answer given, the time and the reason in plain words.
-- **Data source:** this browser's storage only (the refused, conflicting and unreadable entries of
-  deliverables 2 and 5). The server holds no record of them. The text says they are not part of
-  the learning record and cannot be seen on another device.
-- **Ownership:** the page reads only keys built from the family and child ids in the signed-in
-  parent's own reply from the server. Entries of other families in the same browser are never
-  listed. The existing rule that a parent page is cleared when the sign-in changes applies.
-  Browser storage is a safeguard against mix-ups, not secrecy, as already documented.
-- **Removal:** only by the parent, one entry at a time, with a button on that line. Until then the
-  child's page keeps its notice.
-- No server persistence and no table change. If seeing these on another device is wanted, that
-  is a schema and API change and comes back as its own plan first.
+- **View:** the parent's learning record card (`learningCard` in `site/js/studio.js`), under the
+  heading **"Not counted, kept on this device only"**. Each line gives what is known: lesson,
+  step, question, answer given, time, and the reason in plain words. An entry from an old list
+  has no label, so its line gives the time, the answer as stored and the reason.
+- **Data source:** the queue database and the old lists in this browser. The server holds no
+  record of them. The text says they are not part of the learning record and cannot be seen on
+  another device.
+- **Ownership:** the page reads only records whose owner is built from the family and child ids
+  in the signed-in parent's own reply from the server. Other families' records in the same
+  browser are never listed. A parent page is cleared when the sign-in changes, as today. Browser
+  storage is a safeguard against mix-ups, not secrecy, as already documented.
+- **Hiding (answers AQ2-P2):** the button on a line says **"Hide this notice"**. For a new-form
+  record it deletes that record. For an old-list entry it changes the record to dismissed and
+  deletes the copy of the answer held in the record; the text beside it says that an older page
+  may still hold the entry in this browser and that hiding does not erase that. Hiding one line
+  touches no other line, child or family. Once every line of a child is hidden, the child's page
+  stops showing its notice, and it stays that way after reloads and further sends.
+- No server persistence and no table change. Seeing these on another device would be a schema
+  and API change and comes back as its own plan first.
 
 ### 9. Unchanged
 
-What is graded and how; sign-in; the database's tables; lesson and check screens beyond the
-wording above. If a table change turns out to be needed, work stops and the plan comes back.
+What is graded and how; sign-in; the server's database tables; lesson and check screens beyond
+the wording above. If a server table change turns out to be needed, work stops and the plan comes
+back.
 
-## Scanner score: this changes the scope
+## Scanner score and the two steps
 
-The parent's rule requires 90 or higher for the reviewed code, with nothing suppressed or
-excluded. Measured on 2026-12-06 with scanner 0.16.1, the four application files this repair
-touches score **58** today (`site/js/outbox.js`, `site/js/lesson.js`, `site/js/studio.js`,
-`api/src/learning.js`): two files too large, six functions too long, fourteen comment findings,
-one fallback finding. These are existing conditions, not caused by the repair.
+The four application files this repair touches score **58** today on scanner 0.16.1 (builder's
+measurement, 2026-12-06: two files too large, six functions too long, fourteen comment findings,
+one fallback finding). Codex agreed to two separately audited steps:
 
-Proposed, for Codex and the parent to decide:
+1. **Step A, tidy first, no behaviour change.** Split `lesson.js` and `learning.js`, shorten the
+   long functions and correct the comments until the scope reaches 90. Every existing test and
+   browser check passes with no change to its assertions.
+2. **Step B, the repair**, with the checks below. Step B may change the one existing assertion
+   that the unlabelled old list is removed, keeping its preservation and ownership coverage.
 
-1. **Step A, tidy first, no behaviour change.** Split `lesson.js` and `learning.js` into smaller
-   files, shorten the long functions, and correct the comments, until the scope reaches 90.
-   Every existing test and browser check must pass with no change to its assertions. Codex audits
-   step A on its own.
-2. **Step B, the repair**, on top of step A, with the checks below.
-
-The scan scope for both steps is every application and test file the step adds or changes, whole
-files. The raw report, score, scanner version, scope and coverage are kept. If Codex sets a
-different scope, that scope is used.
+Scan scope for each step, as Codex set it: the whole of the four original files, plus every
+application, test and helper file the step extracts, adds or changes. Default rules, nothing
+switched off or left out; files the scanner would ignore by default are scanned explicitly;
+unsupported files are reported. Raw reports, coverage and scanner identity are kept. Each
+required scope reaches 90.
 
 ## Files expected to change
 
-- New: `site/js/queue.js` (entries, order, states), `site/js/queue-old.js` (reading old lists),
-  their tests, and `tests/fixtures/site-before-queue-repair/` (see Q6).
+- New: `site/js/queue.js` (rules: order, outcomes, admission, digests; no storage calls, so it
+  can be unit-tested), `site/js/queue-store.js` (the database), `site/js/queue-old.js` (reading
+  old lists), their tests, and `tests/fixtures/site-before-queue-repair/`.
 - Changed: `site/js/outbox.js` (sending), `site/js/lesson.js` (callers and wording),
-  `site/js/studio.js` (parent's view), `api/src/learning.js` (value comparison), existing tests
-  that assert the unlabelled list is removed.
-- Step A additionally splits `lesson.js` and `learning.js`; the new file names are settled then.
-- `docs/CONTRACTS.md` section 6 is Codex's file. Proposed wording is below; the builder does not
-  edit it.
+  `site/js/studio.js` (parent's view), `api/src/learning.js` (value comparison), and the one
+  existing assertion named above.
+- Step A additionally splits `lesson.js` and `learning.js`; file names are settled then.
+- `docs/CONTRACTS.md` section 6 is Codex's file. Proposed wording is below, to stay marked
+  proposed until the application passes its audit; the builder does not edit it.
 
 ## Acceptance checks
 
@@ -226,76 +282,86 @@ and shown failing against the current code where the current code is at fault.
 
 | # | Check | How |
 | --- | --- | --- |
-| Q1 | Two pages of one child add answers at the same moment, many times over: none is lost | Chrome, two tabs |
+| Q1 | Two pages of one child add answers at the same moment, many times over: none is lost; both pages see one order | Chrome, two tabs |
 | Q2 | One page adds while another removes a sent answer: the added one survives | Chrome |
-| Q3 | Codex's arranged timing on the new code: both answers survive. The same timing on the old code loses one (control) | Unit, storage steps interleaved by the test |
+| Q3 | Codex's arranged timing (read, other page writes, write) loses an answer on the old code (control) and cannot be arranged on the new: both survive | Chrome, old tab under the debugger; unit test of the rules |
 | Q4 | A page closed in the middle of keeping an answer: the answer is fully there or not there, and is reported accordingly | Chrome |
 | Q5 | Answers waiting in either old list before the change are each sent once after it | Chrome and API |
-| Q6a | **Old page adds while the new page is sending.** The old tab is stopped by a debugger breakpoint between its read and its write; the new tab runs a full send; the old tab continues. Both answers reach the server once; the old list holds what the old page wrote | Chrome, two tabs, see below |
-| Q6b | Old page confirms and removes an entry while the new page is sending the same entry: one row, both pages report it stored | Chrome, same method |
-| Q6c | The new page's send is repeated ten times over the same old list: nothing is sent twice as a new row, the old list's bytes never change | Chrome |
-| Q6d | The new page is closed after the server's reply and before its record is written: the next send gets the stored outcome, one row | Chrome |
-| Q6e | The same operation id with different content in the old list and the new form: neither is sent, both are byte for byte unchanged, shown as not counted | Chrome |
-| Q6f | During all of Q5 to Q6e the new page makes no write or removal on any old key | A hook in the new tab on storage writes; any such call fails the check |
-| Q7 | A damaged old list and a damaged single entry are left as they are, reported, and do not stop other answers | Unit and Chrome |
+| Q6a | Old page adds while the new page is sending (old tab stopped by a breakpoint between its read and its write): both answers reach the server once; the old list holds what the old page wrote | Chrome, two tabs |
+| Q6b | Old page confirms and removes an entry while the new page sends the same entry: one row, both pages report it stored | Chrome |
+| Q6c | The new page's send repeated ten times over the same old list: no second row, the old list's bytes never change | Chrome |
+| Q6d | The new page closed after the server's reply and before its record is written: the next send gets the stored outcome, one row | Chrome |
+| Q6e | The same operation id with different content in the old list and the new form: neither sent, both unchanged, shown as not counted | Chrome |
+| Q6f | During all old-list checks the new page makes no write or removal on any old key | A hook on storage writes in the new tab; any such call fails the check |
+| Q6g | **After a stored record, the old entry's content is changed under the same id:** it is not skipped; it is a conflict, not sent, shown as not counted; the stored record is unchanged | Chrome |
+| Q6h | **A refused old entry is hidden by the parent, then the page is reloaded and sent ten times:** it is not sent again and no notice returns | Chrome |
+| Q6i | **An old page puts back an entry it saw earlier** (stored, refused and hidden cases): matching content stays skipped; altered content is a conflict | Chrome, old tab under the debugger |
+| Q7 | A damaged old list and a damaged single record are left as they are, reported, and do not stop other answers | Unit and Chrome |
 | Q8 | A change of child or a sign-out during sending: nothing is sent as someone else, nothing of another child's is touched | Chrome (extends the existing check) |
 | Q9 | Refused for good: answer and reason kept; the page says not counted; a reload still says so; nothing shows it as saved | Chrome |
 | Q10 | Lesson file missing, then restored: the answer waits, then is stored once with the same id and value; another session's answers were sent meanwhile | API and Chrome |
 | Q11 | Same attempt id and value sent three times, including after the session is completed and while the lesson file is missing: one row, same outcome | API, real server and database |
-| Q12 | Same id with a different value, or a different item: conflict; the first row unchanged byte for byte. Same value with keys in another order, or with a different `clientAt`: accepted as the same | API and unit |
+| Q12 | Same id with a different value or item: conflict, first row unchanged byte for byte. Same value with keys in another order, or another `clientAt`: accepted as the same | API and unit |
 | Q13 | Storage full or blocked while answering: the direct-send path works; nothing is called saved until the server confirms | Chrome (existing check, rerun) |
-| Q16 | Storage blocked from the first page load: the page says it cannot check, shows no zero count, and a direct answer still counts only when confirmed | Chrome |
-| Q17 | Two tabs keep operations in the same millisecond: both pages compute the same order; keys never collide | Unit and Chrome |
-| Q18 | A "finished" kept while answers of its session wait (no connection, and lesson unavailable): it is not sent before them | Chrome and API |
-| Q19 | A "finished" with a refused answer in its session: sent once nothing waits; whatever the server replies, the not-counted notice remains and the page never says everything is saved | Chrome |
-| Q20 | The key snapshot fails part-way, and one entry cannot be read: nothing is sent from a partial picture; the unreadable entry is reported | Unit |
+| Q16 | Storage blocked from the first page load: the page says it cannot check, shows no zero count, and a direct answer counts only when confirmed | Chrome |
+| Q17 | Two tabs keep operations at the same moment, many times: order numbers never repeat, and both pages send in the same order | Chrome |
+| Q18a | Control: a retry kept before the "finished" is stored before the "finished" is sent | Chrome and API |
+| Q18b | **All first tries stored; tab 1's sender is stopped after its "is anything waiting" read and before it sends the "finished"; tab 2 then tries to keep a valid retry.** The retry is not admitted: it is never sent, never shown as waiting, shown as not counted; the server receives no attempt after the "finished" | Chrome, two tabs, tab 1 under the debugger; API log |
+| Q18c | Tab 2 keeps the retry and tab 1 keeps the "finished" at the same moment, many times: in every run the retry is either stored before the "finished" or not admitted. Never admitted and then refused with `session_completed` | Chrome and API |
+| Q18d | **Old page:** an old tab adds a retry after the new sender's read. The outcome is the stated limit and is recorded as such: the "finished" is stored, the retry is refused by the server, the new code keeps it as not counted if it is still in the old list, and no page shows it as saved | Chrome, old tab under the debugger |
+| Q18e | A "finished" kept while answers of its session wait (no connection, and lesson unavailable): not sent before them | Chrome and API |
+| Q19 | A "finished" refused for good (`stage_incomplete`): the page says not finished; a reload still says so; answers are admitted again; a second "finished" after the missing answer succeeds. With a refused answer in the session, the not-counted notice remains and the page never says everything is saved | Chrome and API |
+| Q20 | The read of waiting operations fails, and one record cannot be read: nothing is sent from a partial picture; the unreadable record is reported | Unit and Chrome |
 | Q21 | Old page and new page send the same entry at the same moment: one row, same outcome to both | API, two requests released together |
-| Q22 | Parent's view: uncounted entries of the parent's own children are listed with the "this device only" wording; another family's entries in the same browser are not; a sign-in change clears the view; removal removes only that entry | Chrome |
+| Q22 | Parent's view: uncounted records of the parent's own children are listed with the "this device only" wording; another family's are not; a sign-in change clears the view; hiding one line leaves every other line, child and family as it was; the hide text for an old entry says what it does not erase | Chrome |
 | Q14 | Everything that passed before still passes: `npm test`, all browser checks, clean copy, `check:scope`, `check:publish` | Scripts |
-| Q15 | Each new protection removed in turn makes its check fail | Removal runs |
-| Q23 | Scanner 0.16.1 scores 90 or higher on the agreed scope, with no rule switched off and no file left out | Raw report kept |
+| Q15 | Each new protection removed in turn makes its check fail, including the closing rule and the digest match | Removal runs |
+| Q23 | Scanner 0.16.1 scores 90 or higher on each required scope | Raw reports kept |
 
-**How the old page is tested (Q5 to Q6f).** The site as it is before this repair is preserved in
+**How the old page is tested.** The site as it is before this repair is preserved in
 `tests/fixtures/site-before-queue-repair/`, with the SHA-256 of every file pinned in the test,
 including `outbox.js` at `ee723ce3…724f4e`. The test server serves those files, a tab is opened and
 signed in, the server is switched to the new files, and a second tab is opened: the first tab is
-now a real page still running the exact old code. Its timing is controlled with Chrome's debugger
-(a breakpoint inside the old `enqueue` and inside the old removal), so the old code runs
-unmodified. Nothing re-implements the old writer.
+a real page still running the exact old code. Its timing is controlled with Chrome's debugger, so
+the old code runs unmodified. Nothing re-implements the old writer.
 
 ## Proposed wording for CONTRACTS section 6
 
-For Codex to place or change:
+For Codex to place or change, marked proposed until the application passes its audit:
 
 > An attempt id sent again is answered with the stored outcome only when its session, item and
 > validated answer are the same as the stored attempt; the comparison does not depend on the order
 > of an answer's fields or on `clientAt`. Anything else is refused with `attempt_id_conflict` and
 > the stored attempt is unchanged. This check comes before the checks for a completed session and
-> for unavailable content. An answer that the server refuses for good is not an attempt: it is
-> kept only in the browser that held it, shown to the child and the parent on that device as not
-> counted, and is not part of the learning record.
+> for unavailable content. An answer that the server refuses for good, or that a device does not
+> admit because its session was already being finished there, is not an attempt: it is kept only
+> in the browser that held it and shown to the child and the parent on that device as not
+> counted. A parent can hide such a notice on that device; hiding is not part of the learning
+> record and does not erase what an older page may still hold in that browser.
 
 ## What this will not establish
 
-- How often the overwrite could happen in real use. It was shown only by arranging it.
-- Anything about pages that are still running the old code, beyond not making them worse.
+- How often the overwrite or the overtaking could happen in real use. Both were shown only by
+  arranging them.
+- Anything about pages still running the old code, beyond not making them worse and the limit
+  stated in deliverable 4.
 - Anything about games in the real application. Joining a game to this queue is integration,
   after this repair is audited.
-- Other browsers than Chrome on this computer.
+- Other browsers than Chrome on this computer. The closing rule rests on the browser running
+  database write transactions one at a time across tabs, which the web standard requires; only
+  Chrome is tested.
 
 ## Human checkpoint
 
 After Codex's audit: the parent stops the server, starts the new version, reloads or closes any
 open GEK tabs, and has a child (or the parent, as a child) answer a few lesson questions,
 including one with the network switched off and on again, to see that waiting and saved read
-correctly, and looks at the parent's learning record. No upgrade of the database is expected, so
-no backup step is added; if that changes, the plan is revised first.
+correctly, and looks at the parent's learning record. No upgrade of the server's database is
+expected, so no backup step is added; if that changes, the plan is revised first.
 
 ## Questions for Codex
 
-1. Is leaving confirmed entries in the old lists acceptable, given that no safe moment to remove
-   them exists? If removal is wanted later, what evidence would Codex accept that no old page is
-   open?
-2. Is the scanner scope (whole files added or changed) right, and is step A acceptable as a
-   separate, behaviour-neutral change audited first?
-3. Should a refused "finished" be kept like a refused answer? Proposed: no, it carries no work.
+1. Is the stated limit for old pages in deliverable 4 acceptable, given that an old page cannot be
+   made to obey any new rule and the same overtaking exists between two old pages today?
+2. Keeping an answer that was not admitted as a not-counted record: right, or should it only be
+   announced on the page?
