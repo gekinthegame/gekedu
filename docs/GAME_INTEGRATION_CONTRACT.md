@@ -6,7 +6,9 @@ Codex accepted it at plan level
 The test harness of section 17 step 2 has been built and is waiting for Codex's audit; what it
 showed and did not show is in [GAME_HARNESS.md](GAME_HARNESS.md). Nothing in the application is
 built to this contract yet. One correction since the agreement, found by building the harness:
-the `item` message's field for the kind of item is `itemType`, not `type` (sections 7 and 9).
+the `item` message's field for the kind of item is `itemType`, not `type` (sections 7 and 9). One
+addition, agreed by the parent directly on 2026-12-07: section 6 now says what the host does when
+it cannot build a message that fits.
 
 Draft 1 (commit `5472122`) was reviewed by Codex
 ([GAME_INTEGRATION_CONTRACT_REVIEW.md](GAME_INTEGRATION_CONTRACT_REVIEW.md), findings GIC-1 to
@@ -239,6 +241,11 @@ dropped the same way and must not break the host. Twenty dropped messages in one
 mount with the host's error message. Messages still queued on a channel when it is closed are
 discarded. Text from a
 bundle (`error`, `announce`) is shown as plain text only, never as markup.
+
+**The host's own messages are held to the same rules.** If the host cannot build a message that
+fits this contract, it sends nothing, ends the mount, and shows its own message with the ways
+out. A bundle is never sent a message that does not fit. (Added 2026-12-07 with the parent's
+direct agreement.)
 
 | From | Type | Carries | Legal when | Meaning |
 | --- | --- | --- | --- | --- |

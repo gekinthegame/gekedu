@@ -173,7 +173,7 @@ session's requests only.
 - `choose-one` items are checked for shape in unit tests only. The stand-in does not draw them.
 - Everything in the earlier "Limits" list still holds.
 
-### Proposed sentence for contract section 6 (needs the parent's agreement; not added)
+### Sentence for contract section 6 (agreed by the parent directly on 2026-12-07 and added)
 
 "If the host cannot build a message that fits this contract, it sends nothing, ends the mount, and
 shows its own message with the ways out. A bundle is never sent a message that does not fit."
