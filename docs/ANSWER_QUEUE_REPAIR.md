@@ -1,8 +1,8 @@
-# Repair of the answer queue: plan, revision 3
+# Repair of the answer queue: plan, revision 4
 
 Revised 2026-12-07 by the builder (Claude) after Codex's
-[second review](ANSWER_QUEUE_REPAIR_REVIEW_2.md). Earlier versions are in Git: the first draft at
-commit a167ff1, revision 2 at 86eef2e (SHA-256 `e90a56ae…296e`).
+[third review](ANSWER_QUEUE_REPAIR_REVIEW_3.md). Earlier versions are in Git: the first draft at
+commit a167ff1, revision 2 at 86eef2e, revision 3 at 59c0e89 (SHA-256 `61b629ca…0b8e`).
 **A plan only. No application code has been changed.** Coding starts only after Codex accepts
 this plan and the parent says to go ahead at that time. Codex then audits the result separately
 from the game harness, because this changes the application itself.
@@ -10,7 +10,7 @@ from the game harness, because this changes the application itself.
 Source: finding R2-2 of
 [GAME_INTEGRATION_CONTRACT_REVIEW_2.md](GAME_INTEGRATION_CONTRACT_REVIEW_2.md), the
 [plan acceptance](GAME_INTEGRATION_CONTRACT_PLAN_ACCEPTANCE.md), section 8 of
-[the contract](GAME_INTEGRATION_CONTRACT.md), and the two plan reviews.
+[the contract](GAME_INTEGRATION_CONTRACT.md), and the three plan reviews.
 
 | Review finding | Where it is answered |
 | --- | --- |
@@ -18,9 +18,19 @@ Source: finding R2-2 of
 | AQ-P2 ordering and completion; **AQ2-P1** a "finished" can overtake an answer kept in another tab | Deliverables 1, 3 and 4: the queue moves to the browser's database storage, and keeping a "finished" closes the session to new answers in the same step. Checks Q18a to Q18d |
 | AQ-P3 replay equality, parent view | Deliverables 7 and 8 (accepted in the second review, kept) |
 | **AQ2-P2** old-entry records matched by id alone; parent dismissal undone by the next send | Deliverable 2, "Records of old entries", and deliverable 8. Checks Q6g to Q6i, Q22 |
+| **AQ3-P1** a late refusal of an earlier "finished" can reopen a session a newer one closed | "How a reply is applied" in deliverable 4. Checks Q18f to Q18h |
+| **AQ3-P2** a late refusal can bring back a notice the parent hid | "How a reply about an old entry is applied" in deliverable 2, and deliverable 8. Checks Q6j, Q22b |
 | AIslop minimum of 90 | "Scanner score and the two steps" and check Q23 |
 
-## What changed since revision 2
+## What changed since revision 3
+
+Codex showed that taking turns when writing is not enough: a reply from the server can arrive
+late, after the state it was about has moved on. Revision 4 adds one rule everywhere a reply
+changes anything: **the reply is applied only if the record it is about is still in the state it
+was in when the request was sent, checked and changed in one transaction.** A late or duplicate
+reply changes nothing. The details are in deliverables 2, 4 and 8.
+
+## What changed between revisions 2 and 3
 
 1. **Where waiting answers are kept.** Revision 2 used one browser-storage key per answer.
    Codex showed that a page deciding "nothing is waiting, send the finished" cannot be made safe
@@ -60,7 +70,7 @@ the middle leaves either the whole change or none of it.
 | Store | One record per | Holds |
 | --- | --- | --- |
 | `ops` | waiting or not-counted operation | `seq` (given by the database, rising across all tabs), `owner` (`family.child`), `opId`, `kind`, `sessionId`, `body`, `at`, `state`, and for an answer a short `label` (lesson title, step, question text, the answer as the child saw it; no name, no answer key) |
-| `sessions` | session that has had a "finished" kept | `owner`, `sessionId`, `state`: closing, closed or unfinished, with the reason |
+| `sessions` | session that has had a "finished" kept | `owner`, `sessionId`, `state`: closing, closed or unfinished, with the reason, and `closedBy`: the id of the "finished" that is closing it |
 | `old` | entry seen in an old list | see deliverable 2 |
 
 An operation id can be added once. The same content arriving again changes nothing; different
@@ -106,6 +116,21 @@ form (keys sorted) of what would be sent: `{ opId, kind, sessionId, body }`.
   bytes of ids and a digest.
 - So a dismissed entry that stays in, or returns to, the old list is not sent again and its
   notice does not come back. An altered one is a new conflict.
+
+**How a reply about an old entry is applied (answers AQ3-P2).** Two pages can send the same old
+entry before either has written a record, so two replies can arrive, one of them late. Each reply
+is applied in one write transaction that reads the record for that identity and digest first:
+
+| Record found | Reply says stored | Reply says refused for good |
+| --- | --- | --- |
+| None | Write stored | Write refused, with the bytes |
+| Stored | No change | No change |
+| Refused | Change to stored and delete the bytes: the server has it, so the notice was wrong | No change; the first reason and time stay |
+| Dismissed | No change | No change |
+
+A dismissed record is never replaced by any reply, so a notice the parent hid cannot come back
+and its bytes cannot be restored. Changed content has another digest and therefore another
+record, so a dismissal never hides a different answer. Conflict records follow the same table.
 
 What this leaves, stated separately:
 
@@ -161,13 +186,39 @@ never the count of what is left.
   says at once that this part is being finished, or is finished, on another screen and that the
   answer was not counted. It is kept as a not-counted record (reason: closed on this device) so
   the parent can see it.
-- **When the server confirms the "finished"**, the session's record becomes closed.
-- **When the server refuses the "finished" for good** (for example `stage_incomplete`), the
-  session's record becomes unfinished, with the reason, in the same transaction that removes the
-  "finished". Answers are admitted again. The page says the part is not finished, and still says
-  so after a reload, until the server's own account of the session is read and replaces it.
 - While a "finished" waits (no connection, signed out, lesson unavailable), the session stays
   closing.
+
+**How a reply is applied (answers AQ3-P1).** More than one page can send the same operation, and
+a reply can arrive after the queue has moved on. Every reply, for an answer or a "finished", is
+applied in one write transaction over `ops` and `sessions` that starts by reading the operation's
+own record:
+
+- If the operation is no longer there, or is no longer waiting, the reply is discarded. Another
+  page already settled it. Nothing else in the transaction happens.
+- Otherwise the outcome is written (stored: removed; refused: kept as refused), and for a
+  "finished" the session is changed as follows, in the same transaction.
+
+| The "finished" that got the reply | Reply | Session record becomes |
+| --- | --- | --- |
+| is the one named in `closedBy`, session is closing | Stored | Closed. Final: nothing changes a closed session |
+| is the one named in `closedBy`, session is closing | Refused for good | If another "finished" of this session is waiting: still closing, `closedBy` set to the earliest of them. If none: unfinished, with the reason, and answers are admitted again |
+| is not the one named in `closedBy` | Stored | Closed (the server has completed the session, whichever request did it) |
+| is not the one named in `closedBy` | Refused for good | No change. Only the "finished" that is closing the session can reopen it |
+
+- **Keeping a "finished"** when the session is unfinished or has no record sets closing and
+  `closedBy` to it. When the session is already closing it is added and `closedBy` does not
+  change. When the session is closed it is added and sent; the server answers a repeated
+  completion with the result it committed the first time.
+- So in Codex's case the late refusal of the first "finished" finds that operation gone and is
+  discarded; the session stays closing for the second one, and the retry in the other tab is not
+  admitted.
+- **No page holds anything while it sends.** The whole state is in the database, so a sender that
+  disappears leaves nothing locked: the next send by any page picks the operation up again. If a
+  session is found closing while the operation named in `closedBy` is not waiting (which the rules
+  above cannot produce; it would mean damage), it is treated as unfinished and reported.
+- After a refusal for good, the page says the part is not finished, and still says so after a
+  reload, until the server's own account of the session is read and replaces it.
 - A refused, conflicting or unreadable answer does not hold a "finished" back; holding it for
   ever would leave the child with no way on. The server's rule still applies: a step with a
   question unanswered is not completed.
@@ -181,7 +232,9 @@ counted. This is stated as the limit of the guarantee: **the no-overtaking rule 
 page running the new code, and not for an old page's answer added after the sender's read.**
 
 **When storage cannot be used**, a directly sent answer or "finished" is outside this rule; the
-server decides, and nothing is called saved without its confirmation, as today.
+server decides, and nothing is called saved without its confirmation, as today. If such an answer
+is refused, the page says it was not counted and that this computer could not keep a note of it;
+it does not promise a notice that cannot be kept.
 
 What the child's page may say:
 
@@ -236,6 +289,10 @@ Unchanged from revision 2, which the second review accepted.
   may still hold the entry in this browser and that hiding does not erase that. Hiding one line
   touches no other line, child or family. Once every line of a child is hidden, the child's page
   stops showing its notice, and it stays that way after reloads and further sends.
+- **Hiding and late replies (answers AQ3-P2).** For an old-list entry the table in deliverable 2
+  applies: a dismissed record is never replaced. For a new-form record, hiding deletes it, and a
+  late reply about it finds no waiting operation and is discarded (deliverable 4). An operation
+  id is never used twice, so nothing can recreate it.
 - No server persistence and no table change. Seeing these on another device would be a schema
   and API change and comes back as its own plan first.
 
@@ -296,6 +353,7 @@ and shown failing against the current code where the current code is at fault.
 | Q6g | **After a stored record, the old entry's content is changed under the same id:** it is not skipped; it is a conflict, not sent, shown as not counted; the stored record is unchanged | Chrome |
 | Q6h | **A refused old entry is hidden by the parent, then the page is reloaded and sent ten times:** it is not sent again and no notice returns | Chrome |
 | Q6i | **An old page puts back an entry it saw earlier** (stored, refused and hidden cases): matching content stays skipped; altered content is a conflict | Chrome, old tab under the debugger |
+| Q6j | **Two tabs send the same old entry; tab A's refusal is recorded and the parent hides it; tab B's held refusal is then released; reload and send again.** The notice stays hidden and the record holds no answer bytes. The same with the content changed under that id: the changed entry stays visible as a conflict. Control: both replies applied before hiding | Chrome, two tabs, one reply held |
 | Q7 | A damaged old list and a damaged single record are left as they are, reported, and do not stop other answers | Unit and Chrome |
 | Q8 | A change of child or a sign-out during sending: nothing is sent as someone else, nothing of another child's is touched | Chrome (extends the existing check) |
 | Q9 | Refused for good: answer and reason kept; the page says not counted; a reload still says so; nothing shows it as saved | Chrome |
@@ -310,12 +368,16 @@ and shown failing against the current code where the current code is at fault.
 | Q18c | Tab 2 keeps the retry and tab 1 keeps the "finished" at the same moment, many times: in every run the retry is either stored before the "finished" or not admitted. Never admitted and then refused with `session_completed` | Chrome and API |
 | Q18d | **Old page:** an old tab adds a retry after the new sender's read. The outcome is the stated limit and is recorded as such: the "finished" is stored, the retry is refused by the server, the new code keeps it as not counted if it is still in the old list, and no page shows it as saved | Chrome, old tab under the debugger |
 | Q18e | A "finished" kept while answers of its session wait (no connection, and lesson unavailable): not sent before them | Chrome and API |
+| Q18f | **Codex's interleaving.** Both tabs send the first "finished" and are refused; tab A applies its refusal; the missing answers are kept and stored; tab A keeps a second "finished" and reads that nothing waits; tab B's held refusal is released; tab B tries to keep a retry. The late refusal changes nothing, the retry is not admitted, the second "finished" is stored, and the server receives no attempt after it. Control: both refusals applied before the second "finished" | Chrome, two tabs, one reply held; API log |
+| Q18g | A refusal of an earlier "finished" released after a later one was stored: the session stays closed; nothing is reopened or removed | Chrome and API |
+| Q18h | The same "finished" sent by two tabs, replies applied in both orders, for two refusals and for two successes: one outcome, one session state, no second notice; a newer waiting operation is never dropped | Chrome and API |
 | Q19 | A "finished" refused for good (`stage_incomplete`): the page says not finished; a reload still says so; answers are admitted again; a second "finished" after the missing answer succeeds. With a refused answer in the session, the not-counted notice remains and the page never says everything is saved | Chrome and API |
 | Q20 | The read of waiting operations fails, and one record cannot be read: nothing is sent from a partial picture; the unreadable record is reported | Unit and Chrome |
 | Q21 | Old page and new page send the same entry at the same moment: one row, same outcome to both | API, two requests released together |
 | Q22 | Parent's view: uncounted records of the parent's own children are listed with the "this device only" wording; another family's are not; a sign-in change clears the view; hiding one line leaves every other line, child and family as it was; the hide text for an old entry says what it does not erase | Chrome |
+| Q22b | A refused new-form record is hidden while a duplicate send of it is held; the reply is released; reload and send: no record and no notice return | Chrome, one reply held |
 | Q14 | Everything that passed before still passes: `npm test`, all browser checks, clean copy, `check:scope`, `check:publish` | Scripts |
-| Q15 | Each new protection removed in turn makes its check fail, including the closing rule and the digest match | Removal runs |
+| Q15 | Each new protection removed in turn makes its check fail, including the closing rule, the digest match, and the check-before-apply rule for replies (answers, "finished" and old entries each) | Removal runs |
 | Q23 | Scanner 0.16.1 scores 90 or higher on each required scope | Raw reports kept |
 
 **How the old page is tested.** The site as it is before this repair is preserved in
@@ -359,9 +421,14 @@ including one with the network switched off and on again, to see that waiting an
 correctly, and looks at the parent's learning record. No upgrade of the server's database is
 expected, so no backup step is added; if that changes, the plan is revised first.
 
-## Questions for Codex
+## Settled with Codex
 
-1. Is the stated limit for old pages in deliverable 4 acceptable, given that an old page cannot be
-   made to obey any new rule and the same overtaking exists between two old pages today?
-2. Keeping an answer that was not admitted as a not-counted record: right, or should it only be
-   announced on the page?
+- The limit for old pages in deliverable 4 is accepted for this repair. The acceptance record
+  will carry the warning that an old page may remove an answer the server refused before the new
+  code can keep it, and Q18d stays. Asking the parent to reload tabs is a human step, not proof.
+- An answer that is not admitted is kept as a not-counted record, never shown as waiting, saved
+  or graded.
+- Old-list entries stay; step A then step B; the scan scope above; a refused "finished" is not
+  kept as an answer.
+
+There are no open questions for Codex in this revision.
