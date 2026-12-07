@@ -279,7 +279,7 @@ test('a mastery check reveals nothing, and forged or malformed work cannot pass 
   for (const item of items) {
     const res = await send(sid, item.itemId, wrong(item), { correct: true, scoreBearing: true, tryNumber: 1 });
     assert.equal(res.status, 200);
-    assert.deepEqual(Object.keys(res.json).sort(), ['attemptId', 'saved', 'sessionState', 'tryNumber'], 'the reply does not say whether it was right');
+    assert.deepEqual(Object.keys(res.json).sort(), ['attemptId', 'attempts', 'saved', 'sessionState', 'tryNumber'], 'the reply does not say whether it was right');
     assert.equal(res.json.sessionState, 'open');
   }
   // Answering again correctly is kept as a later try and does not change the score.

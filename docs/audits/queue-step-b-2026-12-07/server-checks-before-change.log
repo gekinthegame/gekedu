@@ -1,0 +1,244 @@
+✖ every stored answer reports how many answers the session now holds (94.533834ms)
+✔ Q11b: a "finished" with the right count completes the step (57.716167ms)
+✖ Q11b: a "finished" with a wrong count is refused as session_changed and changes nothing (58.553208ms)
+✖ Q11b: a missing first try is stage_incomplete, with the count, whatever was seen (55.289792ms)
+✔ Q11b: a completed step returns the committed result whatever count is named (56.3015ms)
+✔ Q11b control: a "finished" without a count is handled as before (55.919625ms)
+✖ Q11b: a count that is not a whole number from 0 up is refused as invalid (72.959167ms)
+✖ Q11b: an answer stored while a "finished" is about to be written makes it out of date (56.842083ms)
+✖ Q11b: an answer and a "finished" released together, many times: a completed step never holds an uncounted answer (109.36175ms)
+✖ Q18i, server half: a duplicate "finished" paused before its decision cannot complete a step that has moved on (55.772209ms)
+✖ Q11: the same attempt id and value three times, after completion and while the lesson file is missing: one row, same outcome (54.281208ms)
+✖ Q12: the same id with another value or item is a conflict and the first row is unchanged (53.0705ms)
+✔ Q12: the canonical form does not depend on the order of keys (0.218417ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 4
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 875.57375
+
+✖ failing tests:
+
+test at tests/unit/completion-seen.test.mjs:48:1
+✖ every stored answer reports how many answers the session now holds (94.533834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   undefined,
+  +   undefined,
+  +   undefined,
+  +   undefined,
+  +   undefined
+  -   1,
+  -   2,
+  -   3,
+  -   4,
+  -   5
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:50:10
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ undefined, undefined, undefined, undefined, undefined ],
+    expected: [ 1, 2, 3, 4, 5 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:60:1
+✖ Q11b: a "finished" with a wrong count is refused as session_changed and changes nothing (58.553208ms)
+  AssertionError [ERR_ASSERTION]: seen 0
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined,
+  +   undefined
+  -   409,
+  -   'session_changed',
+  -   5
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:65:12
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined, undefined ],
+    expected: [ 409, 'session_changed', 5 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:72:1
+✖ Q11b: a missing first try is stage_incomplete, with the count, whatever was seen (55.289792ms)
+  AssertionError [ERR_ASSERTION]: seen 2
+  + actual - expected
+  
+    [
+      409,
+      'stage_incomplete',
+      3,
+  +   undefined
+  -   2
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:76:12
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 409, 'stage_incomplete', 3, undefined ],
+    expected: [ 409, 'stage_incomplete', 3, 2 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:96:1
+✖ Q11b: a count that is not a whole number from 0 up is refused as invalid (72.959167ms)
+  AssertionError [ERR_ASSERTION]: -1
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   400,
+  -   'invalid_request'
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:100:12
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 400, 'invalid_request' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:105:1
+✖ Q11b: an answer stored while a "finished" is about to be written makes it out of date (56.842083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      200,
+  +   undefined
+  -   6
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:111:10
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 200, 6 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:119:1
+✖ Q11b: an answer and a "finished" released together, many times: a completed step never holds an uncounted answer (109.36175ms)
+  AssertionError [ERR_ASSERTION]: round 1: completed with exactly the answers that were counted
+  
+  6 !== 5
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:133:16
+      at async file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:121:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:144:1
+✖ Q18i, server half: a duplicate "finished" paused before its decision cannot complete a step that has moved on (55.772209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined,
+  +   undefined
+  -   409,
+  -   'session_changed',
+  -   5
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:165:10
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined, undefined ],
+    expected: [ 409, 'session_changed', 5 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:173:1
+✖ Q11: the same attempt id and value three times, after completion and while the lesson file is missing: one row, same outcome (54.281208ms)
+  AssertionError [ERR_ASSERTION]: nor does a conflicting one
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   409,
+  -   'attempt_id_conflict'
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:190:10
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 409, 'attempt_id_conflict' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/completion-seen.test.mjs:201:1
+✖ Q12: the same id with another value or item is a conflict and the first row is unchanged (53.0705ms)
+  AssertionError [ERR_ASSERTION]: {"answer":{"index":2}}
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   409,
+  -   'attempt_id_conflict'
+    ]
+  
+      at file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:212:12
+      at async TestContext.<anonymous> (file:///Users/quinonesfam/Desktop/gekeducation/tests/unit/completion-seen.test.mjs:45:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 409, 'attempt_id_conflict' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

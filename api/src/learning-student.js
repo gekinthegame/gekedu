@@ -10,6 +10,7 @@ import {
   stateOf, sessionPayload, sessionRow, completionResult,
 } from './learning-base.js';
 import { lessonState } from './learning-state.js';
+import { sameStoredValue } from './canonical.js';
 import { startSession } from './learning-start.js';
 
 async function todaysLessons(c) {
@@ -24,6 +25,9 @@ async function session(c) {
   return sessionPayload(c, s);
 }
 
+/** How many answers the server holds for a session. Answers are only ever added, so it only rises. */
+const attemptCount = async (c, sessionId) => (await first(c.q, 'SELECT COUNT(*) AS n FROM attempt WHERE child_id = @child AND session_id = ?', sessionId)).n;
+
 async function recordAttempt(c) {
   const s = await sessionRow(c, c.params.id);
   if (!s) throw new HttpError(404, 'not_found');
@@ -35,16 +39,20 @@ async function recordAttempt(c) {
   // sessionState tells a screen that is still showing set-aside work to stand down. The answer is
   // stored either way: being set aside never causes an answer to be refused.
   const reply = async (a) => ({
-    saved: true, attemptId: a.id, tryNumber: a.try_number, sessionState: stateOf(await sessionRow(c, s.id)),
+    saved: true, attemptId: a.id, tryNumber: a.try_number, sessionState: stateOf(await sessionRow(c, s.id)), attempts: await attemptCount(c, s.id),
     ...(assessment ? {} : { correct: a.correct === 1 }),
   });
   const stored = () => first(c.q, 'SELECT * FROM attempt WHERE child_id = @child AND id = ?', attemptId);
+  // An id sent again is the same attempt only if its session, item and stored value are the same.
+  // The value is compared with what was stored after validation, so no lesson file is needed.
   const sameAttempt = (a) => {
     if (a.session_id !== s.id || a.item_id !== itemId) throw new HttpError(409, 'attempt_id_conflict');
+    if (!sameStoredValue(JSON.parse(a.answer), answer)) throw new HttpError(409, 'attempt_id_conflict');
     return reply(a);
   };
 
   // Sending the same attempt again (a retry after a lost reply, or an offline queue) changes nothing.
+  // This comes before the checks for a completed session and for a missing lesson file.
   const already = await stored();
   if (already) return sameAttempt(already);
   if (s.status !== 'in-progress') throw new HttpError(409, 'session_completed');
@@ -89,7 +97,7 @@ async function stageResult(c, s, pack) {
   const firstTries = await all(c.q, 'SELECT item_id, correct FROM attempt WHERE child_id = @child AND session_id = ? AND try_number = 1', s.id);
   const answered = new Map(firstTries.map((a) => [a.item_id, a.correct]));
   const missing = items.filter((i) => !answered.has(i.id)).length;
-  if (missing > 0 || answered.size !== items.length) throw new HttpError(409, 'stage_incomplete', { missing, required: items.length });
+  if (missing > 0 || answered.size !== items.length) throw new HttpError(409, 'stage_incomplete', { missing, required: items.length, attempts: await attemptCount(c, s.id) });
 
   const required = items.length;
   const firstTryCorrect = items.filter((i) => answered.get(i.id) === 1).length;
@@ -111,11 +119,12 @@ async function stageResult(c, s, pack) {
   return { required, firstTryCorrect, percent, passed, day, token, minutes, summary };
 }
 
-async function completionWrites(c, s, pack, result) {
+async function completionWrites(c, s, pack, result, seen) {
   const { firstTryCorrect, percent, passed, day, token, minutes, summary } = result;
 
   // Everything below is one atomic write. The first statement completes the session only if it is
-  // still in progress and still has a first try for every item. Every later statement applies only
+  // still in progress, still has a first try for every item and, when the request named how many
+  // answers it had seen, still holds exactly that many. Every later statement applies only
   // if THIS request's token is the one that completed it, so a duplicate or simultaneous request
   // writes nothing, and a failure anywhere leaves the session exactly as it was.
   const mine = 'EXISTS (SELECT 1 FROM learning_session WHERE child_id = @child AND id = ? AND completion_token = ?)';
@@ -126,8 +135,9 @@ async function completionWrites(c, s, pack, result) {
          SET status = 'completed', set_aside = 0, completed_at = ?, school_day = ?, completion_token = ?, first_try_correct = ?, percent = ?, passed = ?,
              counted = CASE WHEN ? = 1 AND NOT EXISTS (SELECT 1 FROM mastery_day WHERE child_id = @child AND standard = ? AND school_day = ?) THEN 1 ELSE 0 END
          WHERE child_id = @child AND id = ? AND status = 'in-progress'
-           AND (SELECT COUNT(*) FROM attempt WHERE child_id = @child AND session_id = ? AND try_number = 1) = required`,
-      c.now, day, token, firstTryCorrect, percent, passed ? 1 : 0, masteryPass, s.standard, day, s.id, s.id,
+           AND (SELECT COUNT(*) FROM attempt WHERE child_id = @child AND session_id = ? AND try_number = 1) = required
+           AND (? IS NULL OR (SELECT COUNT(*) FROM attempt WHERE child_id = @child AND session_id = ?) = ?)`,
+      c.now, day, token, firstTryCorrect, percent, passed ? 1 : 0, masteryPass, s.standard, day, s.id, s.id, seen, s.id, seen,
     ),
   ];
   if (masteryPass) {
@@ -158,21 +168,39 @@ async function completionWrites(c, s, pack, result) {
   return writes;
 }
 
+/** The count a "finished" names, or null when it names none (an older page). */
+function seenOf(body) {
+  if (!Object.hasOwn(body, 'seen')) return null;
+  if (!Number.isSafeInteger(body.seen) || body.seen < 0) throw new HttpError(400, 'invalid_request', { field: 'seen' });
+  return body.seen;
+}
+
+/** Why the completing write changed nothing, looked up afresh. */
+async function notCompleted(c, s, required, seen) {
+  const attempts = await attemptCount(c, s.id);
+  const firstTries = (await first(c.q, 'SELECT COUNT(*) AS n FROM attempt WHERE child_id = @child AND session_id = ? AND try_number = 1', s.id)).n;
+  if (seen === null || firstTries < required) return new HttpError(409, 'stage_incomplete', { required, attempts });
+  // Every question has a first try, so the only condition left is the count: an answer was stored
+  // after this "finished" was sent.
+  return new HttpError(409, 'session_changed', { attempts });
+}
+
 async function complete(c) {
+  const seen = seenOf(c.body);
   let s = await sessionRow(c, c.params.id);
   if (!s) throw new HttpError(404, 'not_found');
   const finish = async (row) => ({ ...completionResult(row), next: await lessonState(c, row.pack_id) });
-  // Completing twice describes the result that was committed the first time.
+  // Completing twice describes the result that was committed the first time, whatever was seen.
   if (s.status === 'completed') return finish(s);
 
   const row = await packRow(c, s.pack_id, s.pack_version);
   if (!row || row.sha256 !== s.pack_sha256) throw new HttpError(409, 'content_unavailable');
   const pack = packOf(row);
   const result = await stageResult(c, s, pack);
-  await c.q.batch(await completionWrites(c, s, pack, result));
+  await c.q.batch(await completionWrites(c, s, pack, result, seen));
 
   s = await sessionRow(c, s.id);
-  if (s.status !== 'completed') throw new HttpError(409, 'stage_incomplete', { required: result.required });
+  if (s.status !== 'completed') throw await notCompleted(c, s, result.required, seen);
   return finish(s);
 }
 

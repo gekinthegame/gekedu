@@ -325,7 +325,7 @@ test('O16: a check started before the lesson is protected exactly like any other
   assert.equal((await f.send(sid, 'guided-expanded', { value: 234 })).status, 422);
   for (const item of items) {
     const res = await f.send(sid, item.itemId, wrong(item), { correct: true, scoreBearing: true, tryNumber: 1 });
-    assert.deepEqual(Object.keys(res.json).sort(), ['attemptId', 'saved', 'sessionState', 'tryNumber']);
+    assert.deepEqual(Object.keys(res.json).sort(), ['attemptId', 'attempts', 'saved', 'sessionState', 'tryNumber']);
   }
   for (const item of items) assert.equal((await f.send(sid, item.itemId, right(item))).json.tryNumber, 2, 'a corrected later try does not score');
   const done = await f.student.post(`/api/student/sessions/${sid}/complete`, { passed: true, percent: 100 });
