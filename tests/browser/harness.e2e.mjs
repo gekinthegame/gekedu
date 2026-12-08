@@ -26,7 +26,7 @@ const onlyAt = process.argv.indexOf('--only');
 const ONLY = onlyAt === -1 ? null : process.argv[onlyAt + 1];
 const REMOVALS = !process.argv.includes('--no-removals');
 
-// ---- deliberately bad bundles ------------------------------------------------------------------
+// Deliberately bad bundles.
 const bad = (o) => ({
   // Tries every way out of the frame it can think of, then says it is done.
   'hx-escape': `
@@ -116,10 +116,23 @@ function onHost(m) { if (m.type === 'init') location.replace(location.pathname +
   'hx-nav-sink': `function onHost(m) { if (m.type === 'init') location.replace(${JSON.stringify(`${o.sink}/nav?leak=progress-7`)}); }`,
 });
 
-// ---- environments: one set of servers per set of server-side protections left out ---------------
+// Environments: one set of servers per set of server-side protections left out.
 const temp = [];
 const envs = new Map();
 let browser;
+// Every page a check opens is closed before the next check begins. A page left open goes on asking
+// the simulated server who is signed in, and could use up a reply the next check is holding for
+// its own page (Codex audit QS-V1).
+const opened = [];
+async function newContext() {
+  const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
+  opened.push(browserContextId);
+  return browserContextId;
+}
+async function closePages() {
+  for (const browserContextId of opened.splice(0)) await browser.cdp.send('Target.disposeBrowserContext', { browserContextId }).catch(() => {});
+  for (const E of envs.values()) E.sim.reset();
+}
 async function env(weakServer = []) {
   const key = [...weakServer].sort().join(',');
   if (!envs.has(key)) {
@@ -142,7 +155,7 @@ const MARK = /[✓✗]/;
 async function play(w, { bundle = 'standin', child = 'ada', items = [num('i1', 42), num('i2', 7)], theme = true, mode, reduced, readyMs, weak = [], context, sessions = {}, wait = true } = {}) {
   const E = await env(w.server);
   E.bundleLog.length = 0; E.sinkLog.length = 0; E.sim.requests.length = 0;      // each check reads only what it caused
-  const ctx = context ?? (await browser.cdp.send('Target.createBrowserContext')).browserContextId;
+  const ctx = context ?? await newContext();
   const page = await browser.openPage(`${bundle}`, ctx);
   const frames = await watchFrames(page);
   const session = E.sim.createSession({ child, items });
@@ -262,7 +275,7 @@ const noProblems = async (x) => {
   assert.deepEqual(await x.page.eval('window.harness.hostBugs'), [], 'the host sent only messages that are legal and well formed');
 };
 
-// ---- the checks. Each takes w = { server: [...], host: [...] }: the protections switched off. ----
+// The checks. Each takes w = { server: [...], host: [...] }: the protections switched off.
 const checks = {
   async 'B2 a normal bundle asks only for its own files and its theme'(w) {
     const x = await play(w);
@@ -587,7 +600,7 @@ const checks = {
   async 'B14 another website cannot show a bundle inside itself'(w) {
     const E = await env(w.server);
     E.bundleLog.length = 0;
-    const page = await browser.openPage('other-site', (await browser.cdp.send('Target.createBrowserContext')).browserContextId);
+    const page = await browser.openPage('other-site', await newContext());
     const frames = await watchFrames(page);
     await page.send('Page.navigate', { url: `${E.origins.sink}/other-site` });
     await sleep(200);
@@ -857,7 +870,7 @@ const checks = {
   async 'B15 a held first answer to "who is signed in" never replaces a newer sign-in'(w) {
     for (const change of ['same', 'ben', 'out', 'ben, nothing held']) {
       const E = await env(w.server);
-      E.sim.reset();
+      await closePages();   // the page of the case before must not take the one held reply
       const ben = E.sim.createSession({ child: 'ben', items: [num('b1', 5), num('b2', 6)] });
       const hold = change !== 'ben, nothing held';
       if (hold) E.sim.holdFirstMe();
@@ -1002,7 +1015,7 @@ const checks = {
   },
 };
 
-// ---- protections switched off, and the check that must then fail ---------------------------------
+// Protections switched off, and the check that must then fail.
 const removals = [
   ['the bundle server on its own host name', { server: ['same-host-bundles'] }, 'B14 the bundle server is never sent the sign-in cookie: in a frame, for each file, or opened directly'],
   ['the bundle page\'s own policy', { server: ['no-bundle-policy'] }, 'B14 a bundle that tries to get out reaches nothing'],
@@ -1029,7 +1042,7 @@ const removals = [
   ['a bundle that waits for the host\'s result (bad bundle instead of the stand-in)', {}, 'B5 the game shows right or wrong only when the host says, and says what the host says', { bundle: 'hx-cheat' }],
 ];
 
-// ---- run ---------------------------------------------------------------------------------------------
+// Run.
 let failed = 0;
 const done = [];
 try {
@@ -1039,7 +1052,7 @@ try {
   const all = [...Object.keys(checks).map((name) => [name, name, undefined]), ...Object.entries(extra).map(([name, [of, options]]) => [name, of, options])];
   for (const [name, of, options] of all) {
     if (ONLY && !name.includes(ONLY)) continue;
-    for (const E of envs.values()) E.sim.reset();
+    await closePages();
     try { await checks[of]({ server: [], host: [] }, options); done.push(name); console.log(`  ok   ${name}`); } catch (err) { failed += 1; console.log(`  FAIL ${name}\n       ${String(err.message).split('\n').join('\n       ')}`); }
   }
   if (REMOVALS) {
@@ -1047,7 +1060,7 @@ try {
     for (const [what, off, check, options] of removals) {
       if (ONLY && !check.includes(ONLY) && !what.includes(ONLY)) continue;
       let outcome = null;
-      for (const E of envs.values()) E.sim.reset();
+      await closePages();
       try { await checks[check]({ server: off.server ?? [], host: off.host ?? [] }, options); } catch (err) { outcome = String(err.message).split('\n')[0]; }
       if (outcome === null) { failed += 1; console.log(`  FAIL without ${what}, "${check}" still passed`); } else { done.push(`removal: ${what}`); console.log(`  ok   without ${what}: ${check.slice(0, 3)} fails (${outcome.slice(0, 110)})`); }
     }

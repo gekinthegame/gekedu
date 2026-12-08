@@ -83,3 +83,59 @@ in the queue.
 - The 19 screens are the main ones. Error screens, the lesson preview and the "set aside" and
   "cannot be continued" screens use the same styles but were not pictured.
 - No JavaScript changed, so the scanner's score for the application is as it was.
+
+## Round 2, 2026-12-08: repair after Codex's audit (`INTERFACE_RESTYLE_AUDIT.md`)
+
+**IR-I1 (child controls overflow with enlarged text): repaired, stylesheet only.** Codex was
+right: at 360 px with text doubled, the Start button and the number box were a fixed 10rem
+wide and ran off the panel and the page. Nothing is hidden to fix it; the controls now take
+the width they have:
+
+- the Start button, the child-choice button and the number box are `min(10rem, 100%)` wide;
+- every button is at most as wide as its container;
+- a long word in a heading or text wraps instead of pushing out (`overflow-wrap`);
+- the choices and the secret-picture grid size their columns from the space available;
+- a long code in a list (a lesson's id) may break anywhere.
+
+While measuring I found the same fault on two parent screens (the library tick-box label and
+the secret-picture grid, 203 px of sideways scroll with doubled text) and repaired those too.
+
+**Measured in Chrome on the final file,** 19 screens each, with the script kept beside the
+pictures (`round-2/shots.mjs`): sideways page scroll, any element past the page edge or wider
+than its container, text contrast and control heights.
+
+| Window | Text | Result |
+| --- | --- | --- |
+| 1100 px | normal | clean |
+| 360 px | normal | clean |
+| 720 px at 2 device pixels per px | normal | clean |
+| 360 px at 2 device pixels per px | normal | clean |
+| 360 px | doubled (32 px root) | clean |
+| 320 px | doubled | no page scroll; one leftover, below |
+
+"Clean" means no sideways scroll, nothing outside its container, no text under 4.5:1 (3:1 for
+large bold), no control under 44 px (48 px on a child's screens). A text box whose typed
+value is longer than the box (the computer's name) is not counted as overflow.
+
+**Leftover, stated plainly.** At 320 px with doubled text, on the parent's "choose secret
+pictures" grid, each picture is 40 px wide inside a 34 px button, so it touches the button's
+edge, and those buttons are 34 px, under the 44 px size. That combination is beyond the
+standard's reflow case (320 px at normal text). The child's own sign-in grid at that size
+was not pictured.
+
+**Zoom.** The browser's zoom command cannot be pressed through the test connection. What 200%
+zoom does to a page (half the layout width, twice the device pixels) was reproduced exactly:
+720 px and 360 px windows at 2 device pixels per px. A person pressing Cmd and + in a real
+window remains unchecked, and so do Safari, phones and screen readers.
+
+**Mid-word breaks.** With text doubled at 360 px a long word in a question heading can break
+in the middle ("sevente/en"). Nothing is lost or covered, but it is not pretty.
+
+**The scanner cannot score a stylesheet.** Codex ran the pinned scanner on `site/style.css`:
+no score, zero supported files. Under the parent's rule (90 or better, nothing excluded) that
+gate is neither passed nor failed. I have not looked for another tool (installing one is an
+online step). This needs the parent's word: either stylesheets are judged by Codex's review
+and the measurements above, or a scoring tool for stylesheets is chosen.
+
+Suites on the final file are recorded with the question repair's round 2
+(`docs/audits/question-sense-repair-2026-12-08/round-2/`), since both were verified together.

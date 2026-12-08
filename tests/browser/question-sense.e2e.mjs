@@ -40,7 +40,7 @@ const freePort = () => new Promise((resolve, reject) => {
 // The application as it was before the repair: today's files with the three old ones put back.
 const oldRoot = temp('old-code');
 for (const entry of ['api', 'tools', 'content', 'site', 'publish', 'harness', 'package.json']) cpSync(path.join(ROOT, entry), path.join(oldRoot, entry), { recursive: true });
-for (const file of ['generators.js', 'learning-start.js', 'library.js']) cpSync(path.join(BEFORE, file), path.join(oldRoot, 'api', 'src', file));
+for (const file of ['generators.js', 'learning-start.js', 'library.js', 'packs.js']) cpSync(path.join(BEFORE, file), path.join(oldRoot, 'api', 'src', file));
 
 // The real lesson with ranges in which a faulty question is likely, so the test meets one. Both
 // the old and the new rules accept these ranges.

@@ -113,6 +113,29 @@ test('a range with too few sensible numbers is refused, and nothing loops when n
   assert.equal(generate({ ...none, seed: marked('none'), taken: new Set() }).length, 3);
 });
 
+test('QS-I1: a stage that asks for every usable number of its range gets them all, each once', () => {
+  // Codex's counterexample: 0 to 43 holds exactly 30 usable numbers and the stage asks for 30.
+  const params = { min: 0, max: 43 };
+  const usable = usableNumbers('expanded-to-standard', 1, params);
+  assert.equal(usable.length, 30);
+  const pack = structuredClone(packs[0]);
+  pack.stages.practice = { items: [], generators: [15, 15].map((count) => ({ generator: 'expanded-to-standard', version: 1, params, count })) };
+  assert.deepEqual(validatePack(pack), []);
+  const seeds = ['q2.AAAAAAAAAAmw', ...Array.from({ length: 3000 }, (_, i) => marked(`pool${i}`))];
+  for (const seed of seeds) {
+    const asked = materializeStage(pack, 'practice', seed);
+    assert.deepEqual(asked.map((q) => q.answer.equals).sort((a, b) => a - b), usable, `seed ${seed} asks each usable number once`);
+    for (const q of asked) assert.deepEqual(senseProblems(q), []);
+    assert.equal(JSON.stringify(materializeStage(pack, 'practice', seed)), JSON.stringify(asked), 'and the same again when rebuilt');
+  }
+  // The seed Codex recorded failed before this repair of the repair; the old code is untouched by it.
+  assert.equal(JSON.stringify(materializeStage(pack, 'practice', 'AAAAAAAAAAmw')), JSON.stringify(materializeBefore(pack, 'practice', 'AAAAAAAAAAmw')));
+  // One question more than the range can supply is refused when the lesson is checked, not met by a child.
+  pack.stages.practice.generators.push({ generator: 'expanded-to-standard', version: 1, params: { min: 0, max: 1000 }, count: 1 });
+  assert.match(validatePack(pack).join('\n'), /practice generator 1: the range holds fewer sensible numbers than the 31 questions/);
+  assert.ok(!validatePack(pack).some((p) => p.startsWith('practice generator 3')), 'the wide entry is not blamed');
+});
+
 test('the sense check itself: what it refuses and what it lets through', () => {
   const typed = (prompt, equals, extra = {}) => ({ type: 'number-entry', prompt, narration: prompt, answer: { equals }, ...extra });
   const choice = (prompt, options, index) => ({ type: 'choice', prompt, narration: prompt, options, answer: { index } });

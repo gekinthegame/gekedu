@@ -1,0 +1,17 @@
+
+> gekeducation@0.1.0 test:questions
+> node tests/browser/question-sense.e2e.mjs
+
+Browser: Chrome/158.0.8127.108
+
+  ok   before the repair: a child is part-way through Practice with a faulty question next, and the tab is left open on it
+  ok   before the repair: a finished Practice with a wrong first try on a typed answer and on a choice, and Practice set aside for a check
+  ok   the server is stopped; the child answers the faulty question in the open tab, and the answer waits on the computer
+  ok   S4: the repaired server starts on the same data; the waiting answer is sent and marked against the question the child saw
+  ok   S4: returning to the open step, and to the step that was set aside, gives the same questions
+  ok   S4/S5: an answer sent twice returns the stored mark, and the finished record reads exactly as before
+  ok   a step created after the repair has a marked seed the browser cannot choose, sensible questions, and no answers in a check
+  ok   the preview a parent reads shows the corrected questions
+  ok   S6: in Chrome a child works through a new Practice and a new check; no question on the screen is faulty
+
+Question-repair browser check passed: 9 steps in Chrome/158.0.8127.108.

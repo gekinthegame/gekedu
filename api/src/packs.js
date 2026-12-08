@@ -2,7 +2,7 @@
 // allowed to see, and grading. Pure functions with no database or network access.
 //
 // The pack's approved text is the only source of titles, questions, counts, and pass marks.
-import { generate, generatorProblem } from './generators.js';
+import { generate, generatorKey, generatorProblem, usableNumbers } from './generators.js';
 
 export const STAGES = ['learn', 'guided', 'practice', 'mastery', 'review'];
 /** Stages that are scored and where nothing may hint at the answer. */
@@ -97,6 +97,8 @@ export function validatePack(pack) {
       }
     });
     let generated = 0;
+    const wanted = new Map();   // generator -> questions the whole stage asks of it
+    const valid = [];
     generators.forEach((g, i) => {
       const where = `${stage} generator ${i + 1}`;
       if (!isObject(g) || typeof g.generator !== 'string' || !wholeNumber(g.version, 1, 1000) || !wholeNumber(g.count, 1, 20)) {
@@ -105,8 +107,17 @@ export function validatePack(pack) {
       }
       const problem = generatorProblem(g.generator, g.version, g.params);
       if (problem) problems.push(`${where}: ${problem}`);
+      else valid.push({ g, where });
       generated += g.count;
+      const name = generatorKey(g.generator, g.version);
+      wanted.set(name, (wanted.get(name) ?? 0) + g.count);
     });
+    // Entries of one generator share the stage's "no repeats" rule, so each entry's own range must
+    // be able to supply every question the stage asks of that generator.
+    for (const { g, where } of valid) {
+      const need = wanted.get(generatorKey(g.generator, g.version));
+      if (usableNumbers(g.generator, g.version, g.params).length < need) problems.push(`${where}: the range holds fewer sensible numbers than the ${need} questions this stage asks of ${g.generator}`);
+    }
     if (stage === 'learn' && generators.length) problems.push('learn: the Learn stage has no generated questions');
     const total = items.length + generated;
     if (total < 1) problems.push(`${stage}: has no content`);

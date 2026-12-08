@@ -200,3 +200,68 @@ Evidence: `docs/audits/question-sense-repair-2026-12-08/`.
 - The sense check knows the kinds of nonsense listed here. Whether a question teaches well is
   for a person to read: `npm run pack:sample -- content/packs/math-MA.2.NSO.1.1-v1.json`.
 - Not audited by Codex. No real family data was opened; nothing pushed or published.
+
+## Round 2, 2026-12-08: repairs after Codex's implementation audit (`QUESTION_SENSE_REPAIR_AUDIT.md`)
+
+**QS-I1 (a valid lesson could fail to build a step): repaired.** Codex's counterexample is
+right: a range with exactly 30 usable numbers, asked for 30 questions, could use up its 200
+re-rolls while unused numbers remained. Two changes, both in the existing files:
+
+- `api/src/generators.js`: for a session created since the repair (a marked seed) whose
+  re-rolls all land on numbers already asked, one more deterministic draw is made from the
+  usable numbers the stage has not asked yet (`firstUnused`). It cannot fail while one remains.
+- `api/src/packs.js`: a lesson is refused when a stage asks one generator for more questions
+  than any of its entries' ranges can supply, so "none remains" cannot be met by a child.
+
+What does not change: an unmarked seed takes exactly the old path (S3 still compares 25,020
+stages byte for byte with commit `94b9552`). A marked seed that did not run out is also
+unchanged: 25,000 marked stages of the real lesson compared equal with commit `1da61ff`.
+The retry cap was not raised.
+
+New check `QS-I1` in `tests/unit/question-sense.test.mjs`: Codex's exact case (0 to 43, two
+entries of 15), its recorded seed `q2.AAAAAAAAAAmw` and 3,000 more; every stage asks each of
+the 30 usable numbers exactly once, rebuilds identically, and a 31st question is refused by
+the lesson check with the narrow entries named. Two removals added (the extra draw; the
+lesson check); both are noticed.
+
+**QS-V1 (the full harness suite failed): cause found in the test equipment, repaired.**
+Reproduced on the first full run in a scratch copy with each "who is signed in" request
+logged (`round-2/harness-before-fix-with-identity-log.log`). Pages opened by earlier checks,
+and by the earlier case of the same check, were never closed. They go on asking the simulated
+server who is signed in, and one of them took the single held reply meant for the page under
+test, whose own request was then answered at once. That is why the case that failed moved
+between runs and the check passed alone. `tests/browser/harness.e2e.mjs` now closes every
+page a check opened before the next check or case begins. No application or harness code
+changed, and this was not a privacy fault in the question repair. After the change: the 44
+checks three times without removals, and the full suite of 67 three times, all passing.
+
+**Found by this round's own run, repaired.** The restart check built its old server from three
+of the four pre-repair files; with the new lesson check in `packs.js` that mix no longer
+started. It now uses all four, which is also the more faithful old server. The two failed logs
+are kept in `round-2/first-attempt/`.
+
+**Results on the final files** (`docs/audits/question-sense-repair-2026-12-08/round-2/`)
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 266 of 266 |
+| `test:questions` (restart check in Chrome) | pass, 9 steps |
+| `test:question-removals` | 8 removals noticed, 2 controls |
+| `test:queue`, `test:browser` | pass (run before two test-file-only edits that they do not load) |
+| `test:harness` | 67 of 67, three full runs |
+| `test:clean`, `check:scope`, `check:publish` | pass |
+| Scanner, changed files (now including the harness test's path) | 99 |
+| Scanner, copies of the four test files | 96: one warning, the harness test file is longer than 400 lines. Five decorative comment separators in it were reworded; it scored 79 before that |
+
+**Limits and disclosures**
+
+- The queue removals (39) and the older mutation families (141) were not rerun this round;
+  the files they exercise did not change.
+- I ran Codex's `independent-probes.mjs` once to see its counterexample. It reads Codex's
+  frozen copy, not my files, and rewrote two files in Codex's evidence folder with the same
+  content. I should have copied it out first.
+- A first batch run of mine misquoted the suite names, so only `npm test` ran; it was rerun.
+- The real `.local-data-v2` was not opened. Nothing was pushed or published. The parent's
+  server was not touched; the repair still reaches a child only after the parent restarts it.
+- Codex's note that an already-waiting answer was not sent on a synthetic "online" event
+  without a reload is about the queue, not this repair, and is not addressed here.

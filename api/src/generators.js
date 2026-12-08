@@ -202,6 +202,21 @@ function make(id, version, params, rng, repair) {
   return { key: `n${n}`, question: def.ask(n, rng) };
 }
 
+/**
+ * For a session created since the repair, when the re-rolls all landed on numbers already used:
+ * one draw from the usable numbers the stage has not asked yet. Null only when none is left, which
+ * a lesson that passed validatePack cannot reach.
+ */
+function firstUnused({ id, version, params, seed, slot, index, taken }) {
+  const name = generatorKey(id, version);
+  const left = usableNumbers(id, version, params).filter((n) => !taken.has(`${name}:n${n}`));
+  if (left.length === 0) return null;
+  const rng = rngFor(name, JSON.stringify(params), seed, slot, index, 'unused');
+  const n = left[rng.int(0, left.length - 1)];
+  taken.add(`${name}:n${n}`);
+  return GENERATORS[name].ask(n, rng);
+}
+
 export const generatorKey = (id, version) => `${id}@${version}`;
 export const knownGenerator = (id, version) => Object.hasOwn(GENERATORS, generatorKey(id, version));
 /** A problem with this generator entry, or null. */
@@ -218,7 +233,8 @@ export function generatorProblem(id, version, params) {
  * Build `count` questions for one generator entry. Each question depends only on (generator,
  * version, params, seed, slot, index). If a question repeats one already used in the stage (same
  * `key` within `taken`), a deterministic re-roll picks the next candidate, so the result is still a
- * pure function of the inputs.
+ * pure function of the inputs. A session created since the repair cannot run out of re-rolls while
+ * an unused usable number remains (firstUnused); an earlier session behaves exactly as it did.
  */
 export function generate({ id, version, params, seed, slot, count, taken }) {
   const def = GENERATORS[generatorKey(id, version)];
@@ -231,6 +247,7 @@ export function generate({ id, version, params, seed, slot, count, taken }) {
       const key = `${generatorKey(id, version)}:${candidate.key}`;
       if (!taken.has(key)) { taken.add(key); made = candidate.question; }
     }
+    if (!made && corrected(seed)) made = firstUnused({ id, version, params, seed, slot, index, taken });
     if (!made) throw new Error(`generator ${id} could not make ${count} distinct questions`);
     out.push({ id: `g${slot}.${index}`, generator: { id, version, params, seed, slot, index }, ...made });
   }

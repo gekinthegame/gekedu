@@ -1,0 +1,376 @@
+Browser: Chrome/158.0.8127.108
+Invented data only; the lesson server is simulated.
+
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B2 a normal bundle asks only for its own files and its theme
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B3 storage is out of reach, and a normal bundle does not need it
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B4 connect, ready and init start the game in fast and in calm mode
+   [me] ada - 
+  ok   B4 a bundle that never says ready gets the host's message and a way out
+   [me] ada - 
+  ok   B4 a bundle that claims to be another bundle is not started
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B5 the game shows right or wrong only when the host says, and says what the host says
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B6 one answer per commit; a pending answer blocks more and stops the clock; a slow result is handled
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B6 a bundle that sends two answers at once gets one recorded
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B6 running out of time is not an attempt, and help is given and recorded by the server
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B7 calm mode: no timer, nothing moves by itself, the same items finish the stage
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B8 pause and resume freeze and continue; a result while paused starts nothing; leaving stops the game
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B8 a reload gives back saved decoration and continues from what the server holds
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B9 keyboard alone, from the first screen to the ending, with focus moving into and out of the frame
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B10 less motion is obeyed, at the start and when switched during play
+   [me] ada - 
+   [me] ada - 
+  ok   B14 a bundle that tries to get out reaches nothing
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B14 the bundle server is never sent the sign-in cookie: in a frame, for each file, or opened directly
+  ok   B14 the bundle server refuses everything but approved files, and sets no cookie
+  ok   B14 another website cannot show a bundle inside itself
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B14 navigating to another bundle is blocked before any request is made
+   [me] ada - 
+   [me] ada - 
+  ok   B14 navigating to anywhere else is blocked before any request is made
+   [me] ada - 
+   [me] ada - 
+  ok   B15 a page that replaces the bundle ends the mount and is never heard
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B15 broken, oversized, mistimed and unlisted messages are dropped, and the honest answer still counts
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B15 messages sent to the window instead of the channel are never heard
+   [me] ada - 
+   [me] ada - 
+  ok   B15 a flood of messages ends the mount
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ben HOLD:attempts 
+   [me] ben HOLD:attempts 
+   [me] ben HOLD:attempts 
+  ok   B15 another child signing in while a reply is held: nothing is shown to, or changed for, the next child
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 a reply lost after the server stored the answer: one attempt, one outcome
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 no connection: the answer waits, is not shown as saved, and is stored once when the connection returns
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 a reload while an answer waits: it is sent first, and the game continues from the server's record
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 leaving while an answer waits: it is still sent, and its result is shown to nobody
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 the device cannot keep the answer: it is refused out loud, never recorded, never shown as saved
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 refused for good: kept with its reason under its owner, still explained after a reload, never shown as stored
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 lesson files missing for now: the answer waits and is stored when they are back
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 signed out while an answer waits: it stays with its owner and is sent only when that child is back
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B16 two pages keeping answers at the same moment lose none
+   [me] ada HOLD:me 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:me 
+   [me] ada HOLD: 
+   [me] ada HOLD: 
+   [me] ada HOLD: 
+  FAIL B15 a held first answer to "who is signed in" never replaces a newer sign-in
+       ben: nothing starts while the answer is held
+       
+       1 !== 0
+       
+   [me] ada HOLD:state 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:state 
+   [me] ben HOLD:state 
+   [me] ada - 
+   [me] ben - 
+   [me] ben - 
+   [me] ada HOLD:state 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ada HOLD:state 
+   [me] null HOLD:state 
+   [me] ada HOLD:state 
+   [me] null - 
+   [me] null - 
+  ok   B15 a held start-up reply never crosses a change of child
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:state 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:state 
+   [me] ben HOLD:state 
+   [me] ben - 
+   [me] ben - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:state 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:state 
+   [me] null HOLD:state 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:state 
+   [me] null - 
+   [me] null - 
+  ok   B15 a held item reply never crosses a change of child
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ben HOLD:hint 
+   [me] ben HOLD:hint 
+   [me] ben HOLD:hint 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada HOLD:hint 
+   [me] ada HOLD:hint 
+   [me] null HOLD:hint 
+   [me] ada HOLD:hint 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] null - 
+   [me] null - 
+  ok   B15 a held help reply never crosses a change of child
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B8 pausing between items, in calm mode, leaves the next step reachable, up to the end of the stage
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B8 a result that arrives while paused, then a change to calm mode, leaves the next step reachable
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B8 a change from calm to fast between items carries on by itself, and a time-out followed by calm does not strand
+  ok   B11 the switches that weaken the host page are refused unless the checks turned them on
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+  ok   B11 an item whose data does not fit its published shape is never put in the frame, and the game stops with a way out
+   [me] ada - 
+   [me] ada - 
+   [me] ada - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+   [me] ben - 
+  ok   B15 another child signing in while a reply is held: nothing is shown to, or changed for, the next child (this page not told)
+
+1 harness check(s) FAILED.
+exit 1

@@ -1,0 +1,16 @@
+
+> gekeducation@0.1.0 test:question-removals
+> node tests/question-sense-removals.mjs
+
+  ok   control: the unit check passes on the unchanged copy
+  ok   control: the Chrome check passes on the unchanged copy
+  ok   faulty numbers are no longer replaced: noticed by ✖ S1: a session created since the repair
+  ok   the correction no longer depends on the mark: noticed by ✖ S3: a session from before the repair
+  ok   a range with too few sensible numbers is accepted: noticed by ✖ a range with too few sensible numbers is refused
+  ok   a stage that runs out of re-rolls is not given an unused number: noticed by ✖ QS-I1: a stage that asks for every usable number
+  ok   a stage may ask a generator for more than its range holds: noticed by ✖ QS-I1: a stage that asks for every usable number
+  ok   the empty picture counts as sensible: noticed by ✖ S2: the sense check finds exactly the faulty numbers
+  ok   a new session is not marked: noticed by FAIL a step created after the repair has a marked seed
+  ok   the preview is not marked: noticed by FAIL the preview a parent reads shows the corrected questions
+
+All 8 removals were noticed; 2 controls passed.
