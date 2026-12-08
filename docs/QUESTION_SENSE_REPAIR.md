@@ -127,6 +127,15 @@ generators, no second lesson, no new approval) and removes that cause:
 - The corrected questions reach a child only in steps started after the parent restarts the server with the new code.
 - S3 compares a large but finite list of seeds; the claim for every seed rests on the code having a single mark condition, which the removal test guards.
 
+## Scope after the parent's decision D21 (2026-12-08)
+
+The parent decided directly that AG is the single author of curriculum questions and that this
+lesson is retired once AG's first lesson in the new format replaces it
+([PLAN_DECISIONS.md](PLAN_DECISIONS.md), D21). This repair is therefore kept as small as the
+plan above: it corrects the lesson a child uses today and adds no new question content. The
+sense check and the reading sheet are written to read any lesson's questions, so they carry
+over to AG's.
+
 ## Not in this repair
 
 No change to the queue (step B, accepted by Codex for commit `94b9552`), to marks, to approvals
