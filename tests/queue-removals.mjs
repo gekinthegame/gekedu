@@ -21,6 +21,7 @@ const REPLIES = 'tests/browser/queue-replies.e2e.mjs';
 const OLD = 'tests/browser/queue-old.e2e.mjs';
 const RECORDS = 'tests/browser/queue-records.e2e.mjs';
 const WAITS = 'tests/browser/queue-waits.e2e.mjs';
+const DONE = 'tests/browser/queue-done.e2e.mjs';
 
 // Each removal: what protection it is, the file, the exact text taken out and what replaces it,
 // the check that must fail, and text that must appear in that check's output (the failing step).
@@ -94,8 +95,20 @@ const REMOVALS = [
     find: '  still();\n  const nextText', put: '  const nextText', check: WAITS, fails: "FAIL QB-I1 the parent's learning record" },
   { what: 'QB-I2: a damaged record is never "Saved." under a question', file: 'site/js/lesson-session.js',
     find: 'const cannotCheck = state.unreadable || state.damaged > 0;', put: 'const cannotCheck = state.unreadable;', check: WAITS, fails: 'FAIL QB-I2: with a damaged list from an older page' },
+  // Re-audit findings QB-R1 and QB-R2 (docs/QUEUE_STEP_B_REAUDIT.md): the screen after a step says
+  // what else is open; damage holds no "finished" back and keeps no step closed.
+  { what: 'QB-R1: the screen after a step does not say "Saved." alone while something else is open', file: 'site/js/lesson-session.js',
+    find: "clean ? 'Saved.' : 'This part is finished and saved.'),", put: "'Saved.'),", check: DONE, fails: 'FAIL QB-R1: with a damaged list from an older page' },
+  { what: 'QB-R1: the screen after a step shows the notices of what else is open', file: 'site/js/lesson-session.js',
+    find: "    waitingNote(state.waiting, result.reason), queueNotes(state),\n    h('button', { id: 'stage-continue'", put: "    h('button', { id: 'stage-continue'", check: DONE, fails: 'FAIL QB-R1: with a damaged list from an older page' },
+  { what: 'QB-R1: the screen after a step is not drawn if the sign-in changed while the queue was read', file: 'site/js/lesson-session.js',
+    find: '  const state = await queueState();\n  still();\n  const clean', put: '  const state = await queueState();\n  const clean', check: WAITS, fails: 'FAIL QB-I1 finishing a step' },
+  { what: 'QB-R2: a damaged answer does not hold the "finished" of its step back', file: 'site/js/queue-store.js',
+    find: '&& o.sessionId === ref.sessionId && willBeSent(o));', put: "&& o.sessionId === ref.sessionId && o.state === 'waiting');", check: DONE, fails: 'FAIL QB-R2: a damaged answer of the step does not hold' },
+  { what: 'QB-R2: a damaged "finished" does not keep its step closed', file: 'site/js/queue-store.js',
+    find: 'filter((o) => mine(o) && willBeSent(o))', put: "filter((o) => mine(o) && o.state === 'waiting')", check: DONE, fails: 'FAIL QB-R2: a damaged "finished" does not keep its step closed' },
 ];
-const CONTROLS = [UNIT_RULES, UNIT_SERVER, TABS, FINISH, REPLIES, OLD, RECORDS, WAITS];
+const CONTROLS = [UNIT_RULES, UNIT_SERVER, TABS, FINISH, REPLIES, OLD, RECORDS, WAITS, DONE];
 
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-queue-removals-'));

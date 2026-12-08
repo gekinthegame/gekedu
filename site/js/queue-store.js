@@ -10,7 +10,7 @@
 // Every function here is one transaction: a page closed in the middle leaves the whole change or
 // none of it. The rules themselves are in queue.js. Records hold ids, answers and a short label;
 // never a name or a sign-in secret.
-import { admits, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, raisesCount } from './queue.js';
+import { wellFormed, admits, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, raisesCount } from './queue.js';
 
 /** This browser could not read or write its storage (private mode, full disk, blocked). */
 export class StorageError extends Error {}
@@ -90,11 +90,18 @@ const newOp = (s, owner, opId) => done(s.ops.index('byOp').get([owner, opId]));
 export const keyOf = ({ list, owner, opId, kind, sessionId, digest }) => [list, owner, opId, kind, sessionId, digest];
 const identityOf = ({ list, owner, opId, kind, sessionId, digest }) => ({ list, owner, opId, kind, sessionId, digest });
 
+/**
+ * A record of the ops store that will be sent: waiting, and one of the two known operations. A
+ * waiting record that is anything else is damage. It is never sent (outbox.js), so nothing may
+ * wait for it: it holds no "finished" back and keeps no session closing (audit finding QB-R2).
+ */
+const willBeSent = (o) => o.state === 'waiting' && wellFormed(o);
+
 /** Every "finished" of a session that is still waiting, earliest first: old-list ones, then by number. */
 async function waitingFinished(s, owner, sessionId) {
-  const mine = (o) => o.kind === 'complete' && o.sessionId === sessionId && o.state === 'waiting';
-  const old = (await ownedBy(s.old, owner)).filter(mine).sort((a, b) => a.at - b.at).map((record) => ({ record, store: s.old }));
-  const ops = (await ownedBy(s.ops, owner)).filter(mine).map((record) => ({ record, store: s.ops }));
+  const mine = (o) => o.kind === 'complete' && o.sessionId === sessionId;
+  const old = (await ownedBy(s.old, owner)).filter((o) => mine(o) && o.state === 'waiting').sort((a, b) => a.at - b.at).map((record) => ({ record, store: s.old }));
+  const ops = (await ownedBy(s.ops, owner)).filter((o) => mine(o) && willBeSent(o)).map((record) => ({ record, store: s.ops }));
   return [...old, ...ops];
 }
 
@@ -172,7 +179,7 @@ export const snapshot = (owner) => run('readonly', async (s) => ({
 export const finishedSnapshot = (owner, ref) => run('readonly', async (s) => {
   const record = ref.old ? await done(s.old.get(keyOf(ref.old))) : await newOp(s, owner, ref.opId);
   if (!record || record.state !== 'waiting') return { gone: true };
-  const blocked = (await ownedBy(s.ops, owner)).some((o) => o.kind === 'attempt' && o.sessionId === ref.sessionId && o.state === 'waiting');
+  const blocked = (await ownedBy(s.ops, owner)).some((o) => o.kind === 'attempt' && o.sessionId === ref.sessionId && willBeSent(o));
   return { gone: false, blocked, version: record.version, seen: (await sessionOf(s, owner, ref.sessionId))?.seen };
 });
 

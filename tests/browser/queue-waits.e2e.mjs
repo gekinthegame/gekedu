@@ -148,8 +148,8 @@ async function everyWait(w, page, path, changeNames) {
   }
 }
 
-/** Bring the child's page to a teaching screen of Learn that is not the last one. */
-async function teachingScreen(page) {
+/** Bring the child's page to a teaching screen of Learn: one that is not the last, or (want 'last') the last one. */
+async function teachingScreen(page, want = 'teaching') {
   const where = () => page.eval(`(() => {
     const q = (s) => document.querySelector(s);
     if (q('#stage-done')) return 'done';
@@ -158,10 +158,10 @@ async function teachingScreen(page) {
     if (!q('#explain-text')) return 'other';
     return q('#next').textContent === 'Finish' ? 'last' : 'teaching';
   })()`);
-  const NEXT = { last: '#next', done: '#stage-continue', other: '#stop-for-now', home: '.lesson-go[data-stage="learn"], .step-go[data-stage="learn"]' };
+  const NEXT = { [want === 'last' ? 'teaching' : 'last']: '#next', done: '#stage-continue', other: '#stop-for-now', home: '.lesson-go[data-stage="learn"], .step-go[data-stage="learn"]' };
   for (let n = 0; n < 60; n += 1) {
     const now = await where();
-    if (now === 'teaching') return;
+    if (now === want) return;
     if (NEXT[now]) await page.click(NEXT[now]);
     await sleep(150);
   }
@@ -267,6 +267,15 @@ async function onlinePaths(lab, a, b, w) {
     act: () => page.click('#next'),
     settled: () => sleep(200),
     gone: '.lesson',
+  }, both);
+
+  // Re-audit finding QB-R1: the screen after a finished step reads the queue before it is drawn.
+  await everyWait(w, page, {
+    name: 'finishing a step',
+    prepare: () => teachingScreen(page, 'last'),
+    act: () => page.click('#next'),
+    settled: () => page.waitFor('#stage-done'),
+    gone: '#stage-done, .lesson, #finish-pending',
   }, both);
 
   let logouts = 0;

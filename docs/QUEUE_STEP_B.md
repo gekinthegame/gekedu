@@ -2,7 +2,7 @@
 
 Done 2026-12-07 by the builder (Claude), on the parent's direct word "Start step B" of the same
 day, after Codex accepted [step A](QUEUE_STEP_A_AUDIT.md). It carries out
-[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.** Codex's first audit did not accept it ([QB-I1 and QB-I2](QUEUE_STEP_B_AUDIT.md)); the repairs are in the last section of this record.
+[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.** Codex's first audit did not accept it ([QB-I1 and QB-I2](QUEUE_STEP_B_AUDIT.md)), and its re-audit closed those two and found two more ([QB-R1 and QB-R2](QUEUE_STEP_B_REAUDIT.md)); the repairs are in the last two sections of this record.
 Nothing was published, pushed or put online, and the real `.local-data-v2/` was not opened.
 
 Step B changes what the application does, in the two places the plan names: how a child's device
@@ -294,3 +294,110 @@ No existing test was changed in this repair.
 - A damaged record still stops a step from being started (an existing rule), so the line under a
   question with damage present is reached only inside an open step.
 - Open pages still on the code of commit `22604e1` or older keep these gaps until reloaded.
+
+## Second repair, after Codex's re-audit (QB-R1 and QB-R2)
+
+Codex's re-audit of 2026-12-07 ([QUEUE_STEP_B_REAUDIT.md](QUEUE_STEP_B_REAUDIT.md)) closed QB-I1
+and the question-line case of QB-I2, and did not accept the step: two defects remained where a
+step is finished. Both were confirmed and are repaired here on 2026-12-08, inside the step the
+parent authorised. Two files of the site changed (`lesson-session.js`, `queue-store.js`); the
+server did not. Evidence is in `docs/audits/queue-step-b-repair-2-2026-12-08/`.
+**Not accepted until Codex has audited it again.**
+
+### QB-R1: the screen after a finished step said "Saved." whatever else was open
+
+`finish` in `lesson-session.js` now reads the queue before it draws the screen after a step.
+
+- With nothing waiting, nothing uncounted and nothing unreadable, the screen is as before:
+  "Saved."
+- Otherwise the line says "This part is finished and saved." (true: the server confirmed the step
+  and its answers), is not styled as all saved, and is followed by the same notices the lessons
+  page shows: answers not counted, a queue this computer cannot check, answers of another step
+  still waiting.
+- The read is a new wait on storage. It is followed by the same check of child, sign-in and
+  screen as every other wait (the lesson of QB-I1).
+
+The line under a question and this screen now ask one shared rule (`nothingOpen`) whether
+"Saved." may be said alone.
+
+### QB-R2: a damaged record held a "finished" back for ever
+
+A waiting record that is not one of the two known operations is damage: the sender never sends
+it. The store, though, still counted it as waiting. `queue-store.js` now asks the sender's own
+rule (`wellFormed`) in the two places where something waits for a record:
+
+| Place | Before | Now |
+| --- | --- | --- |
+| `finishedSnapshot`: does an answer of the step still wait? (Codex's case) | a damaged answer counted, so the "finished" was never sent | only an answer that will be sent counts |
+| `waitingFinished`: which "finished" of a step waits? | a damaged "finished" counted, so a step it was closing stayed closed to answers for ever | only a "finished" that will be sent counts; a step left closing by a damaged one is treated as unfinished, as the plan says for damage, and takes answers again |
+
+The second row is the same fault in a second place, found by looking for it; Codex did not report
+it. Nothing else changed: the damaged record stays exactly as it is and is reported; a valid
+waiting answer still holds its step's "finished" back; closing a step, ownership, versions and the
+server's count of answers are untouched; and the server still refuses a "finished" while a
+question has no answer.
+
+### New checks
+
+`tests/browser/queue-done.e2e.mjs` (the seventh file of `npm run test:queue`), 8 steps, all by
+real pages against the real server:
+
+- QB-R1: a healthy control ("Saved." and nothing more); a damaged list from an older page; an
+  answer of the same step that the real server refused. In the last two the step is completed on
+  the server with all its answers, the screen says so and keeps the notice, and the lessons page
+  shows the same notice afterwards.
+- QB-R2, a damaged answer of the open step: with every answer stored the step is finished by
+  clicking, the "finished" is sent once, and the damaged record is unchanged and reported.
+- QB-R2, an answer really missing: beside a damaged answer the server refuses the "finished"
+  (`stage_incomplete`), the step is unfinished; after the missing answer is given a second
+  "finished" succeeds.
+- QB-R2, control: beside a damaged answer a "finished" still waits behind a valid answer that
+  cannot leave, and goes after it when it can.
+- QB-R2, retry and reload: the "finished" cannot leave; "Try again" changes nothing; after the
+  page is loaded again with the connection back, it is sent and the step is completed.
+- QB-R2, a damaged "finished" named as closing the open step: the step takes answers again and is
+  finished.
+
+`tests/browser/queue-waits.e2e.mjs` has one more path, "finishing a step": 17 waits on storage,
+each interrupted by a sign-out and by another child signing in (34 more runs, 96 in all). After
+each, the page still says the sign-in changed and neither the screen after a step, the lesson nor
+"All done for now" was drawn, even for a moment. This is a change to a test file of the first
+repair (one path added, one helper given a parameter); no other existing test changed, and no
+test equipment changed.
+
+`tests/queue-removals.mjs` has five new removals (two for what the screen says, one for the check
+after its wait, one for each row of the table above) and the new file among its controls.
+
+### Results on the repaired files
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 258 of 258 |
+| `npm run test:queue` (seven files) | pass, 81 steps |
+| `npm run test:browser` (eight existing suites) | pass, 82 steps |
+| `npm run test:harness` | 67 of 67, in the same long run this time. Check B15's sensitivity to a busy machine is not shown to be gone |
+| `check:scope`, `check:publish`, `test:clean` | pass |
+| `node tests/queue-removals.mjs` | 36 removals, each noticed at the step named; 9 controls pass |
+| `node tests/mutation-families.mjs` | 141 of 141 noticed; 28 claimed equivalent; three controls pass |
+| AIslop 0.16.1, same rules and scope as before | 100 on the main scope (23 files); 97 on 14 test files scanned as byte-identical copies (the same one finding) |
+
+All of these ran one after another in a single run on the final files; logs and exit codes are in
+the evidence folder. The new test file first scored 95 for one function longer than 80 lines; the
+function was split in two, nothing else.
+
+### Limits of this second repair
+
+- Damage is written by the test in two shapes: a list that is not JSON, and a record with no
+  body. A record damaged in a way that still passes `wellFormed` is, to this code, not damage.
+- A damaged answer might once have been a real answer. If so the server holds no answer for that
+  question and refuses the "finished"; the child is sent back to the step. That is checked. What
+  is not possible is to recover the lost answer.
+- After a damaged "finished" the step is marked unfinished on this computer until its next
+  "finished" is kept. With damage present the lessons page still starts nothing (an existing
+  rule), so this is reached only inside an open step, as in the check.
+- When storage cannot be read at all and the step was finished by a direct send, the screen now
+  says "This part is finished and saved." with the cannot-check notice, where it said "Saved.".
+  No Chrome check covers that one case.
+- The "finishing a step" sweep has the limits of the other sweeps, stated above. Requests of the
+  sender that leave after the change carry the child they were written for, as before.
+- Open pages still on the code of commit `3072597` or older keep these two defects until reloaded.

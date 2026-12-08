@@ -25,6 +25,9 @@ export function queueNotes(state) {
   ];
 }
 
+/** Nothing is waiting, nothing was left uncounted, and every record of the queue could be read. */
+const nothingOpen = (state) => state.waiting === 0 && state.notCounted === 0 && !state.unreadable && !(state.damaged > 0);
+
 /** A tap whose work was overtaken by a newer screen says nothing: the newer screen is already showing. */
 export const quietly = (work) => work.catch((err) => { if (!isSuperseded(err)) throw err; });
 
@@ -54,8 +57,7 @@ async function showStatus(s, result) {
   const n = state.waiting;
   // A record that cannot be read is not an empty queue (audit finding QB-I2).
   const cannotCheck = state.unreadable || state.damaged > 0;
-  const clean = n === 0 && state.notCounted === 0 && !cannotCheck;
-  status.className = `save-status ${clean ? 'saved' : 'waiting'}`;
+  status.className = `save-status ${nothingOpen(state) ? 'saved' : 'waiting'}`;
   status.dataset.notCounted = String(state.notCounted);
   if (result?.reason === 'storage') status.textContent = '';
   else if (cannotCheck) status.textContent = CANNOT_CHECK;
@@ -144,6 +146,13 @@ async function finish(s) {
   still();
   if (!reply || reply.refused) return notFinished(s, result, reply?.refused);
   forgetLesson();
+  // The step and its answers are saved: the server said so. Whatever else this computer still
+  // holds (an answer that was not counted, a record it cannot read, answers of another step that
+  // are waiting) is said on this screen too, and then "Saved." alone is not said (audit finding
+  // QB-R1). The queue is read for that; a change of child, sign-in or screen meanwhile stops here.
+  const state = await queueState();
+  still();
+  const clean = nothingOpen(state);
   const next = reply.next;
   let headline = `You finished: ${STAGE_NAME[session.stage]}`;
   let line = '';
@@ -156,7 +165,8 @@ async function finish(s) {
   show(h('div', { class: 'student' },
     h('h1', { id: 'stage-done' }, headline),
     line ? h('p', { id: 'stage-done-text' }, line) : null,
-    h('p', { class: 'save-status saved', id: 'done-saved' }, 'Saved.'),
+    h('p', { class: `save-status ${clean ? 'saved' : 'waiting'}`, id: 'done-saved' }, clean ? 'Saved.' : 'This part is finished and saved.'),
+    waitingNote(state.waiting, result.reason), queueNotes(state),
     h('button', { id: 'stage-continue', onclick: () => leave(s) }, 'Continue')));
 }
 
