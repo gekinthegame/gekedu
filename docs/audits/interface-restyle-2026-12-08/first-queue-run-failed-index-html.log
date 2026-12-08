@@ -1,0 +1,80 @@
+
+> gekeducation@0.1.0 test:queue
+> node tests/browser/queue-tabs.e2e.mjs && node tests/browser/queue-finish.e2e.mjs && node tests/browser/queue-replies.e2e.mjs && node tests/browser/queue-old.e2e.mjs && node tests/browser/queue-records.e2e.mjs && node tests/browser/queue-waits.e2e.mjs && node tests/browser/queue-done.e2e.mjs
+
+Browser: Chrome/158.0.8127.108
+
+  ok   Q1, Q17: two tabs keep answers at the same moment, many times: none is lost and both see one order
+  ok   Q2, Q3: one tab keeps answers while the other is sending and removing: every one reaches the server once
+  ok   Q4: a tab closed in the middle of keeping an answer leaves the whole answer or none of it
+  ok   Q7, Q20: a damaged record is left as it is and reported, and does not stop other answers
+  ok   Q20: when the queue cannot be read, nothing is sent from a partial picture
+  ok   Q9: an answer refused for good is kept with its reason; the page says not counted, also after a reload, and never "Saved"
+  ok   Q19: a "finished" refused because a question has no answer: the page says not finished, also after a reload
+  ok   Q19: answers are admitted again, the page never says everything is saved, and a second "finished" succeeds
+  ok   Q10: while a lesson file is missing its answer waits and others go on; once restored it is stored once, the same answer
+  ok   Q13: when storage fails in the middle of a step and the server refuses the answer, the page says it was not counted and that no note could be kept
+  ok   Q16: with storage blocked from the first page load the page says it cannot check, shows no zero, and changes nothing
+
+Answer-queue checks, new pages passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q18a (control): a retry kept before the "finished" is stored before the "finished" is sent
+  ok   Q18b: a retry tried in another tab after the "finished" was kept is not admitted: never sent, never waiting, shown as not counted
+       (released together: stored before the "finished" in 4 runs, not admitted in 4)
+  ok   Q18c: a retry and a "finished" kept at the same moment, many times: the retry is stored before the "finished" or not admitted, never admitted and then refused
+  ok   Q18e: with no connection, a "finished" is not sent before the waiting answers of its step
+  ok   Q18e: while the lesson file is missing, a "finished" is not sent before the waiting answers of its step
+  ok   Q18k: another device stores an answer while a "finished" waits: it is sent again with the new count and completes, never shown as refused
+
+Answer-queue checks, finishing a step passed.
+Browser: Chrome/158.0.8127.108
+
+  ok   Q18f: Codex's interleaving: a late refusal of the first "finished" does not reopen a step the second one is closing
+  ok   Q18f (control): with both refusals applied before the second "finished", the retry is admitted and stored first
+  ok   Q18g: a refusal of an earlier "finished" released after a later one was stored: the step stays closed
+  ok   Q18h: one "finished" sent by two tabs and stored twice, replies applied A then B: one outcome, and a newer one waiting is not dropped
+  ok   Q18h: one "finished" sent by two tabs and refused twice, replies applied A then B: one outcome and no second notice
+  ok   Q18h: one "finished" sent by two tabs and stored twice, replies applied B then A: one outcome, and a newer one waiting is not dropped
+  ok   Q18h: one "finished" sent by two tabs and refused twice, replies applied B then A: one outcome and no second notice
+  ok   Q18i: Codex's fourth case: a duplicate "finished" that arrives after the step moved on is refused as out of date, not completed
+  ok   Q18i (control): with both copies decided before the missing answers, both are refused for the same reason
+  ok   Q18j: the same with the first reply lost: the step is completed only by a request that counted every answer
+  ok   Q18j: the same with the second tab closed while its request was on its way
+  ok   Q18l: Codex's fifth case: a refusal from before the count was refreshed does not reopen the step while the refreshed request is on its way
+  ok   Q18l: an out-of-date reply released late does not lower the count
+  ok   Q18l (control): with the old refusal applied before any refresh, the step is unfinished and takes answers again
+
+Answer-queue checks, late and duplicate replies passed.
+Browser: Chrome/158.0.8127.108
+
+
+Answer-queue checks, an old page beside new pages FAILED: Error: old: timed out waiting for #student-hello. Page shows: The server cannot be reached
+
+Ask a grown-up to check the internet, then try again.
+
+Try again
+
+I'm done
+    at Page.waitFor (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/chrome.mjs:94:15)
+    at async open (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/queue-lab.mjs:203:5)
+    at async Object.oldTab (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/queue-lab.mjs:210:44)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-old.e2e.mjs:215:15
+    at async runChecks (file:///Users/quinonesfam/Desktop/gekeducation/tests/helpers/queue-lab.mjs:238:5)
+    at async file:///Users/quinonesfam/Desktop/gekeducation/tests/browser/queue-old.e2e.mjs:213:1
+
+Server output:
+GEK_READY {"siteOrigin":"http://localhost:62832","apiOrigin":"http://localhost:62833","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-Hg3XiT","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:62832
+  API:  http://localhost:62833
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-Hg3XiT
+
+  Operator setup: open http://localhost:62832/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+

@@ -1,0 +1,121 @@
+
+> gekeducation@0.1.0 test:browser
+> node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs && node tests/browser/families.e2e.mjs && node tests/browser/late-replies.e2e.mjs && node tests/browser/library.e2e.mjs && node tests/browser/parent-tabs.e2e.mjs
+
+Browser: Chrome/158.0.8127.108
+Site: http://localhost:51064  API: http://localhost:51065
+
+  ok   a new computer shows the student "not set up yet", not a sign-in
+  ok   before the operator exists, nobody can create a family account
+  ok   operator setup refuses a wrong code, then accepts the one-time code and shows a recovery code once
+  ok   sign-up is off until the operator turns it on; the operator sees a count and nothing else
+  ok   a parent creates a family account with a passkey and sees a recovery code once
+  ok   the parent approves this computer and chooses the pictures
+  ok   sign-in cookies are HttpOnly and SameSite=Lax; the page stores nothing private
+  ok   handing the computer to the student ends the parent session (audit finding F1)
+  ok   the student signs in with pictures; wrong pictures are refused
+  ok   the signed-in student cannot read or change parent records from the page
+  ok   a different browser profile cannot sign the student in, even with the right pictures
+  ok   a page on another origin cannot use the API with the family cookies
+  ok   the student signs out and the parent signs in with the passkey
+  ok   recovery: with the passkey lost, the recovery code allows only creating a new passkey
+  ok   removing this computer blocks student sign-in from it
+  ok   no script errors or security-policy violations were reported by the browser
+
+Browser check passed: 16 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+Site: http://localhost:51139  API: http://localhost:51140
+
+  ok   the parent sets up, approves this computer, and chooses the pictures
+  ok   the parent finds the released lesson in the library, sees every answer, and approves it for the child
+  ok   the student signs in and finds the lesson waiting at Learn
+  ok   Learn: four screens, one idea each, with a replay button
+  ok   guided practice: a wrong answer shows the hint, the retry is right, and both are kept (C9)
+  ok   reload and "Stop for now" both come back to the same question with earlier work kept (C10)
+  ok   practice with the server unreachable: answers wait on this computer and the page says so (C11)
+  ok   storage failing while unreachable: a plain, actionable message, and no claim of saving (C12)
+  ok   the mastery check gives the same neutral words for right and wrong, and no hint
+  ok   the parent sees a dated activity log and every answer, including the retry (C1)
+  ok   no script errors or security-policy violations were reported by the browser
+
+Lesson browser check passed: 11 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+Site: http://localhost:51228  API: http://localhost:51229
+
+  ok   the parent sets up, approves this computer and the lesson
+  ok   before any lesson step, the check is on offer beside the lesson (O1)
+  ok   in the middle of Learn, the student starts the check; Learn is set aside, not lost (O1)
+  ok   after a reload, the unfinished check comes back with the same question, not a fresh one (O5)
+  ok   a second tab goes back to Learn; the first tab's next answer is saved and that tab stands down (O11)
+  ok   Learn is finished from where it was left; then the check is taken up again at question 4 and passed
+  ok   the parent sees what was really done: Learn done, the rest not done, and the check taken early (O14)
+  ok   no script errors or security-policy violations were reported in either tab
+
+Open-check browser check passed: 8 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+
+  ok   S0-F2: with optional Learn open after mastery, a due review is offered
+  ok   S0-F2: the review starts from there, Learn is set aside, and two answers are given
+  ok   S0-F2: back in Learn, the set-aside review is offered and resumes at the same question with its answers
+  ok   S0-F4: with an answer waiting that cannot be sent, the switch is refused and nothing changes
+  ok   S0-F4: when this computer cannot read its queue, the switch is refused with a plain message; the answer stays waiting
+  ok   S0-F4: a damaged queue is not treated as empty: the switch is refused and the stored queue is left as it was
+  ok   S0-F4: once the queue can be read again, the waiting answer is saved first and then the switch happens
+
+Open-check states browser check passed: 7 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+
+  ok   a computer with two children asks who is learning, and shows only this family
+  ok   Adabelle answers two screens online, then one with the server unreachable: it waits under her own name
+  ok   signing out with the server unreachable keeps Adabelle out: reload, back, and reconnect all show the sign-in, never her lesson
+  ok   Benedikt signs in on the same computer: he sees none of Adabelle's work and cannot send it
+  ok   Adabelle signs in again and her waiting answer is saved, with the id it was given at the time
+  ok   a sign-in that ends while work is waiting keeps it; it is sent after signing in again
+  ok   a window still showing Adabelle, after Benedikt signed in from another window, writes nothing for Benedikt, even before it notices
+  ok   a late sign-out meant for Adabelle's earlier sign-in does not sign Benedikt out
+  ok   work kept in the browser before the upgrade is taken up by the child it belonged to, and by nobody else
+  ok   no script errors or security-policy violations were reported by the browser
+
+Families browser check passed: 10 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+
+  ok   a reply for the first child, delivered after the second signed in, does not draw the first child's screen
+  ok   after "Continue", the late replies still cannot replace the second child's screen
+  ok   a late reply after a sign-out (nobody else signed in) is dropped too
+  ok   an answer's late confirmation is not used: the answer stays queued for its owner and is saved once
+  ok   when its owner signs in again the queued answer is recognised, not saved twice
+  ok   a delayed legacy-adoption reply cannot adopt old work after a sibling signs in
+  ok   no script errors or security-policy violations were reported by the browser
+
+Late-replies browser check passed: 7 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+
+  ok   the operator sees the lesson files as drafts, and the one that could not be imported
+  ok   a family signs up while nothing is released: no lessons, and nothing in the library
+  ok   the operator previews version 1 with every answer and releases exactly that
+  ok   the parent finds it in the library, previews it with its answers, and approves it for one child only
+  ok   each child sees only what was approved for them; the one with the lesson completes a step
+  ok   a second version is released; the parent approves it for both children in one step, with every child and version listed
+  ok   the parent stops the new version for one child and brings it back; the sibling is not affected
+  ok   a family with a lesson from before the library adds a child, who starts with nothing, and approves that lesson for them
+  ok   the operator withdraws version 1 with a reason; each parent page shows what applies to that family
+  ok   L18: a reply that arrives after the parent moved to another screen, or signed out, draws nothing
+  ok   no script errors or security-policy violations were reported by the browser
+
+Library browser check passed: 11 steps in Chrome/158.0.8127.108.
+Browser: Chrome/158.0.8127.108
+
+  ok   set-up: the operator opens sign-up; parent A has two children and one released lesson to approve
+  ok   the lesson lists is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   the lesson lists is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   the lesson lists is on its way; in another tab a child signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   an approval (from the library) is on its way; in another tab the parent signs out; this tab is told: the page is cleared and the late reply draws nothing
+  ok   an approval (from the family's list) is on its way; in another tab another parent signs in; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a Stop is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   a Stop is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a Bring back is on its way; in another tab the parent signs out; this tab is told: the page is cleared and the late reply draws nothing
+  ok   a Bring back is on its way; in another tab another parent signs in; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a tab's own sign-out and sign-in are not mistaken for somebody else's, and a child's page is left alone
+  ok   no script errors or security-policy violations were reported by the browser
+
+Parent tabs browser check passed: 12 steps in Chrome/158.0.8127.108.
