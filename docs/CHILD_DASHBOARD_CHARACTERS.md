@@ -27,7 +27,7 @@ The parent also said the new look of the interface "looks good" (stylesheet of c
 
 | # | Question | Builder's suggestion |
 | --- | --- | --- |
-| C1 | Where does the grade come from? | The parent sets it per child on the parent page (Kindergarten to 8), and can change it. It is shown, never used to lock or unlock anything |
+| C1 | Where does the grade come from? | The parent sets it per child on the parent page (Kindergarten to grade 5, the scope the parent set on 2026-12-08, D22), and can change it. It is shown, never used to lock or unlock anything |
 | C2 | Until games are connected, what makes a character appear? | Mastering the lesson that the game belongs to. When games are connected, "finished the game stage" (beating its boss, D17) can replace or join it. The alternative is to build nothing visible until games are connected |
 | C3 | Which character belongs to which lesson or game? | AG proposes one character per game stage; the parent approves the art as with any theme kit |
 | C4 | Does a character ever go away (for example if a lesson is withdrawn)? | No: once earned it stays |
