@@ -11,12 +11,15 @@
     "test:browser": "node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs && node tests/browser/families.e2e.mjs && node tests/browser/late-replies.e2e.mjs && node tests/browser/library.e2e.mjs && node tests/browser/parent-tabs.e2e.mjs",
     "test:queue": "node tests/browser/queue-tabs.e2e.mjs && node tests/browser/queue-finish.e2e.mjs && node tests/browser/queue-replies.e2e.mjs && node tests/browser/queue-old.e2e.mjs && node tests/browser/queue-records.e2e.mjs && node tests/browser/queue-waits.e2e.mjs && node tests/browser/queue-done.e2e.mjs",
     "test:queue-removals": "node tests/queue-removals.mjs",
+    "test:questions": "node tests/browser/question-sense.e2e.mjs",
+    "test:question-removals": "node tests/question-sense-removals.mjs",
     "test:harness": "node tests/browser/harness.e2e.mjs",
     "harness:demo": "node harness/demo.mjs",
     "test:clean": "node tests/clean-checkout.mjs",
     "check:standards": "node tools/validate-standards.mjs",
     "check:publish": "node tools/check-publishable.mjs",
     "check:scope": "node tools/check-scope.mjs",
-    "check:bundle": "node tools/check-bundle.mjs"
+    "check:bundle": "node tools/check-bundle.mjs",
+    "pack:sample": "node tools/pack-sample.mjs"
   }
 }

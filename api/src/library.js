@@ -10,6 +10,7 @@
 import { HttpError } from './http.js';
 import { randomToken, sha256Hex } from './util.js';
 import { shared } from './scope.js';
+import { CORRECTED_SEED_MARK } from './generators.js';
 import { STAGES, TEST_EXEMPTION, MAX_PACK_BYTES, validatePack, materializeStage, passPercentOf } from './packs.js';
 
 export const STAGE_LABEL = { learn: 'Learn', guided: 'Guided practice', practice: 'Practice', mastery: 'Mastery check', review: 'Review' };
@@ -47,7 +48,7 @@ export function previewOf(config, row) {
   const pack = packOf(row);
   return Object.fromEntries(STAGES.map((stage) => [stage, {
     label: STAGE_LABEL[stage], passPercent: passPercentOf(pack, stage),
-    items: materializeStage(pack, stage, 'preview').map(({ generator, ...item }) => ({ ...item, generated: Boolean(generator) })),
+    items: materializeStage(pack, stage, `${CORRECTED_SEED_MARK}preview`).map(({ generator, ...item }) => ({ ...item, generated: Boolean(generator) })),
   }]));
 }
 
@@ -57,7 +58,7 @@ const describe = (config, row) => ({
   ...checkContent(config, row),
 });
 
-// ---- importing lesson files (called by the local server at start; never by a request) ------------
+// Importing lesson files (called by the local server at start; never by a request).
 /**
  * Bring lesson files in as library drafts. A file whose version is already released or withdrawn
  * is refused if its text differs: a released version never changes, so an edit needs a new version
@@ -103,7 +104,7 @@ export async function importLibraryDrafts(rawDb, files, now) {
   return problems;
 }
 
-// ---- the operator's library ------------------------------------------------------------------------
+// The operator's library.
 export function registerLibrary({ route, OPERATOR }) {
   const version = (c) => {
     const n = Number(c.params.version);

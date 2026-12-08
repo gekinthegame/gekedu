@@ -15,6 +15,7 @@
 // request that overlap are both answered with the same, recorded outcome.
 import { HttpError } from './http.js';
 import { randomToken } from './util.js';
+import { CORRECTED_SEED_MARK } from './generators.js';
 import { STAGES, materializeStage } from './packs.js';
 import { packOf } from './library.js';
 import { CHECKS_PER_DAY, LESSON_STAGES, UUID, NOT_WITHDRAWN, first, stmt, currentFor, today, sessionRow, sessionPayload } from './learning-base.js';
@@ -135,7 +136,8 @@ async function startNew(t, open) {
   const row = await currentFor(c, packId);
   if (!row) throw await notAvailable(t, state);
   const pack = packOf(row);
-  const seed = randomToken(9);
+  // Marked, so that this session's questions use the corrected generators (see generators.js).
+  const seed = `${CORRECTED_SEED_MARK}${randomToken(9)}`;
   const required = materializeStage(pack, stage, seed).length;
   const day = today(c);
   // The three rules are part of the write that creates the session (see the top of learning.js), so

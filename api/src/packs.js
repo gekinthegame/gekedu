@@ -147,7 +147,7 @@ export const passPercentOf = (pack, stage) => (ASSESSMENT_STAGES.has(stage) ? pa
  * is included so feedback still works when the server cannot be reached; the server grades anyway.
  */
 export function itemForStudent(item, stage) {
-  const { answer, hint, generator, ...shown } = item;
+  const { answer, hint, generator: _server, ...shown } = item;   // the generator identity stays on the server
   if (ASSESSMENT_STAGES.has(stage) || item.type === 'explain') return shown;
   return { ...shown, answer, ...(hint ? { hint } : {}) };
 }

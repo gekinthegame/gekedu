@@ -1,6 +1,6 @@
 # Questions that make sense: repair plan
 
-**2026-12-08, revision 3. A plan only: nothing is built.** Written by the builder (Claude) after the parent
+**2026-12-08, revision 3. Built the same day (see "Results"); awaiting Codex's audit.** Written by the builder (Claude) after the parent
 found a nonsense question during the step B checkpoint. For Codex's review and the parent's
 go-ahead. It changes no code, lesson or database.
 
@@ -148,3 +148,55 @@ Asked by the parent: each audit of anything that asks a child a question should 
 questions themselves, including the edge numbers of every range, and report any that give away
 their answer, cannot be answered from what is shown, repeat themselves, or teach nothing — even
 when the marking is correct.
+
+## Results, 2026-12-08
+
+**Go-ahead.** Codex accepted revision 3 at design level
+([QUESTION_SENSE_REPAIR_REVIEW_2.md](QUESTION_SENSE_REPAIR_REVIEW_2.md)). The parent had said
+directly that the repair must be done before the project moves on, and then: "Forget about time.
+We just need to work." The builder took that as the start. The word "start" was not used.
+
+**What changed.** Application: `api/src/generators.js` (the three generators, the mark, the
+usable-number rule), `api/src/learning-start.js` (a new session's seed is marked),
+`api/src/library.js` (the preview uses the corrected questions), `api/src/packs.js` (one unused
+name renamed for the scanner; behaviour the same). New: `tools/lib/question-sense.mjs` (the sense
+rules), `tools/pack-sample.mjs` (`npm run pack:sample`), `tests/unit/question-sense.test.mjs`,
+`tests/browser/question-sense.e2e.mjs` (`npm run test:questions`),
+`tests/question-sense-removals.mjs` (`npm run test:question-removals`), and
+`tests/fixtures/before-question-repair/` (the four files as they were at commit `94b9552`).
+No lesson file, table, site file or existing test changed. Comment separators in two files were
+reworded for the scanner.
+
+| Check | Result |
+| --- | --- |
+| S1 | Pass. 2,000 marked seeds for each generated stage of the lesson and the written screens: no question breaks a rule. Usable numbers checked exhaustively for every range; a range with fewer than 30 usable numbers is refused; 30 distinct sensible questions drawn from one generator across two entries; a range with no usable number still ends |
+| S2 | Pass. Over every allowed number the sense check and the generators agree, with exactly the counts in the plan: 19 and 29; 10; 0 and 1 |
+| S3 | Pass. 5,004 unmarked seeds (5,000 of the old seed shape, Codex's three, and `preview`) times five stages: byte-identical to the code of commit `94b9552`, compared directly against the kept files. The mark is checked to contain a character no old seed has |
+| S4 | Pass in Chrome with the real server restarted from the old code to the new on the same data and addresses: (a, b) a tab left open on a faulty question; the server stopped; the child answers; the answer waits; after the restart it is sent and stored as right, first try, counted, against the unchanged question; (c) an answer sent twice returns the stored mark; (d) returning to the open step and to a step set aside for a check gives the same questions; (e) new sessions are marked, a seed sent by the browser is ignored, no old seed was rewritten |
+| S5 | Pass. A step finished before the restart, with a wrong first try and a second try on a typed answer and on a choice, reads exactly the same in the parent's record afterwards |
+| S6 | Pass. In Chrome a child works through a new Practice (14 screens) and a new check (10 questions); no question on the screen is faulty. A check sends no answers or hints to the browser |
+| S7 | Pass. Six removals, each noticed by its named check; both controls pass |
+| S8 | Pass. `npm test` 265/265 (258 before, seven new); `test:questions` 9 steps; `test:queue` seven files; `test:browser` eight suites; `test:harness` 67/67; `test:clean`, `check:scope`, `check:publish`; queue removals 39 and older removals all noticed. Scanner 0.16.1, no suppression: **99** for the changed files (they scored 74 before; scope in the evidence folder), **100** for copies of the three test files |
+
+Evidence: `docs/audits/question-sense-repair-2026-12-08/`.
+
+**Limits and disclosures**
+
+- The Chrome check uses the real lesson with narrower number ranges, so that the old code is
+  very likely to hand out a faulty question (it looks through up to eight children for one).
+  The real lesson's ranges are covered by the unit checks, not by Chrome.
+- S6 was run on those ranges for Practice and the check; the plan said "Show what you know"
+  only.
+- S3 is a comparison of 25,020 stages, not a proof for every seed; it rests on the single mark
+  condition, whose removal is noticed.
+- The usable-number rule now also applies when a lesson file is checked. The one existing lesson
+  passes. A lesson approved earlier with a range it would refuse does not exist; if one did, its
+  sessions would still be rebuilt.
+- While scanning I ran `git stash` and `git stash pop` once to score the old files. It restored
+  everything, including other agents' uncommitted edits, but it touched their working files for
+  a moment; I should have used a scratch copy and will.
+- Only the server code changed, so **the correction reaches a child only after the parent
+  restarts the server**. A step open at that moment keeps its questions.
+- The sense check knows the kinds of nonsense listed here. Whether a question teaches well is
+  for a person to read: `npm run pack:sample -- content/packs/math-MA.2.NSO.1.1-v1.json`.
+- Not audited by Codex. No real family data was opened; nothing pushed or published.

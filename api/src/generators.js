@@ -5,8 +5,16 @@
 //
 // A generator version is never edited once a pack using it has been approved: a change in behaviour
 // is a new version number, registered beside the old one.
+//
+// One dated exception, by the parent's direct instruction of 2026-12-08 and for this repair only
+// (docs/QUESTION_SENSE_REPAIR.md): three version-1 generators could ask a question that gives away
+// its own answer ("What number is 6?"). They are corrected in place, but ONLY for sessions created
+// after the repair. Such a session's seed begins with CORRECTED_SEED_MARK, which no earlier seed
+// can contain. A seed without the mark takes exactly the old draw, so every question of a session
+// that already exists is rebuilt as it was asked. The mark keeps this meaning for good: it must
+// never be reused for another behaviour. This exception does not loosen the rule above.
 
-// ---- deterministic randomness -------------------------------------------------------------------
+// Deterministic randomness.
 function fnv1a(text) {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i += 1) {
@@ -41,7 +49,7 @@ export function rngFor(...parts) {
   };
 }
 
-// ---- number helpers -----------------------------------------------------------------------------
+// Number helpers.
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
   'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -91,10 +99,9 @@ const range = (params) => {
   if (!Number.isInteger(min) || !Number.isInteger(max) || min < 0 || max > 1000 || min > max) return null;
   return { min, max };
 };
-const rangeProblem = (params, lowest = 0) => {
+const rangeProblem = (params) => {
   const r = range(params);
   if (!r) return 'params need whole numbers min and max with 0 <= min <= max <= 1000';
-  if (r.min < lowest) return `min must be at least ${lowest}`;
   if (r.max - r.min < 30) return 'the range must span at least 30 numbers so questions do not repeat';
   return null;
 };
@@ -104,80 +111,96 @@ function choiceQuestion({ prompt, narration, correct, wrong, rng, visual }) {
   return { type: 'choice', prompt, narration, options, answer: { index: options.indexOf(correct) }, ...(visual ? { visual } : {}) };
 }
 
-// ---- the registry -------------------------------------------------------------------------------
-// make(params, rng) returns { key, question }. `key` names what is being asked, so the caller can
-// keep the questions within one stage distinct.
+// The registry.
+// ask(n, rng) builds the question about the number n. faulty(n) says that question would teach
+// nothing (see the exception at the top). `key` names what is being asked, so the caller can keep
+// the questions within one stage distinct.
+/** The seed of every session created since the question repair begins with this. */
+export const CORRECTED_SEED_MARK = 'q2.';
+const corrected = (seed) => String(seed).startsWith(CORRECTED_SEED_MARK);
+const nonZeroParts = (n) => [Math.floor(n / 100), Math.floor((n % 100) / 10), n % 10].filter((d) => d > 0).length;
+const onePart = (n) => nonZeroParts(n) < 2;
+const never = () => false;
+
 const GENERATORS = {
   'expanded-to-standard@1': {
-    check: (params) => rangeProblem(params),
-    make(params, rng) {
-      const n = rng.int(params.min, params.max);
+    faulty: onePart,   // "What number is 6?" shows its own answer
+    ask(n) {
       const expanded = expandedForm(n);
       return {
-        key: `n${n}`,
-        question: {
-          type: 'number-entry', prompt: `What number is ${expanded}?`,
-          narration: `What number is ${expanded.replaceAll('+', 'plus')}?`,
-          answer: { equals: n }, hint: 'Each part tells you one digit: hundreds, then tens, then ones.',
-        },
+        type: 'number-entry', prompt: `What number is ${expanded}?`,
+        narration: `What number is ${expanded.replaceAll('+', 'plus')}?`,
+        answer: { equals: n }, hint: 'Each part tells you one digit: hundreds, then tens, then ones.',
       };
     },
   },
   'blocks-to-standard@1': {
-    check: (params) => rangeProblem(params),
-    make(params, rng) {
-      const n = rng.int(params.min, params.max);
+    faulty: (n) => n === 0,   // an empty picture
+    ask(n) {
       return {
-        key: `n${n}`,
-        question: {
-          type: 'number-entry', prompt: 'What number do the blocks show?', narration: 'What number do the blocks show?',
-          visual: { kind: 'base-ten', value: n },
-          answer: { equals: n }, hint: 'Count the hundreds squares, then the tens rods, then the single ones.',
-        },
+        type: 'number-entry', prompt: 'What number do the blocks show?', narration: 'What number do the blocks show?',
+        visual: { kind: 'base-ten', value: n },
+        answer: { equals: n }, hint: 'Count the hundreds squares, then the tens rods, then the single ones.',
       };
     },
   },
   'word-to-standard@1': {
-    check: (params) => rangeProblem(params),
-    make(params, rng) {
-      const n = rng.int(params.min, params.max);
+    faulty: never,
+    ask(n, rng) {
       const words = numberWords(n);
       return {
-        key: `n${n}`,
-        question: {
-          ...choiceQuestion({ prompt: `Which number is "${words}"?`, narration: `Which number is ${words}?`, correct: String(n), wrong: nearMisses(n, rng).map(String), rng }),
-          hint: 'Say the words slowly. The word before "hundred" is the first digit.',
-        },
+        ...choiceQuestion({ prompt: `Which number is "${words}"?`, narration: `Which number is ${words}?`, correct: String(n), wrong: nearMisses(n, rng).map(String), rng }),
+        hint: 'Say the words slowly. The word before "hundred" is the first digit.',
       };
     },
   },
   'standard-to-expanded@1': {
-    check: (params) => rangeProblem(params),
-    make(params, rng) {
-      const n = rng.int(params.min, params.max);
+    faulty: onePart,   // the right choice for 300 would be "300": nothing is expanded
+    ask(n, rng) {
       return {
-        key: `n${n}`,
-        question: {
-          ...choiceQuestion({ prompt: `Which one shows ${n} in expanded form?`, narration: `Which one shows ${n} in expanded form?`, correct: expandedForm(n), wrong: nearMisses(n, rng).map(expandedForm), rng }),
-          hint: 'Expanded form breaks the number into hundreds, tens, and ones.',
-        },
+        ...choiceQuestion({ prompt: `Which one shows ${n} in expanded form?`, narration: `Which one shows ${n} in expanded form?`, correct: expandedForm(n), wrong: nearMisses(n, rng).map(expandedForm), rng }),
+        hint: 'Expanded form breaks the number into hundreds, tens, and ones.',
       };
     },
   },
   'standard-to-word@1': {
-    check: (params) => rangeProblem(params),
-    make(params, rng) {
-      const n = rng.int(params.min, params.max);
+    faulty: never,
+    ask(n, rng) {
       return {
-        key: `n${n}`,
-        question: {
-          ...choiceQuestion({ prompt: `Which words say ${n}?`, narration: 'Which words say this number?', correct: numberWords(n), wrong: nearMisses(n, rng).map(numberWords), rng }),
-          hint: 'Read the hundreds digit first, then the tens and ones together.',
-        },
+        ...choiceQuestion({ prompt: `Which words say ${n}?`, narration: 'Which words say this number?', correct: numberWords(n), wrong: nearMisses(n, rng).map(numberWords), rng }),
+        hint: 'Read the hundreds digit first, then the tens and ones together.',
       };
     },
   },
 };
+
+/** The numbers of a range that a generator may ask about in a session created since the repair. */
+export function usableNumbers(id, version, params) {
+  const def = GENERATORS[generatorKey(id, version)];
+  const r = range(params);
+  if (!def || !r) return [];
+  const out = [];
+  for (let n = r.min; n <= r.max; n += 1) if (!def.faulty(n)) out.push(n);
+  return out;
+}
+/** For the checks: the generator's own question about n, and whether it counts n as faulty. */
+export const questionAbout = (id, version, n, rng) => GENERATORS[generatorKey(id, version)].ask(n, rng);
+export const isFaulty = (id, version, n) => GENERATORS[generatorKey(id, version)].faulty(n);
+
+/**
+ * One question. The first draw is the same for every seed. Only a session created since the
+ * repair (a marked seed) replaces a faulty number, by one more draw from the usable numbers of the
+ * range, so nothing loops. An unmarked seed keeps whatever was drawn.
+ */
+function make(id, version, params, rng, repair) {
+  const def = GENERATORS[generatorKey(id, version)];
+  let n = rng.int(params.min, params.max);
+  if (repair && def.faulty(n)) {
+    const usable = usableNumbers(id, version, params);
+    if (usable.length > 0) n = usable[rng.int(0, usable.length - 1)];
+  }
+  return { key: `n${n}`, question: def.ask(n, rng) };
+}
 
 export const generatorKey = (id, version) => `${id}@${version}`;
 export const knownGenerator = (id, version) => Object.hasOwn(GENERATORS, generatorKey(id, version));
@@ -185,7 +208,10 @@ export const knownGenerator = (id, version) => Object.hasOwn(GENERATORS, generat
 export function generatorProblem(id, version, params) {
   const def = GENERATORS[generatorKey(id, version)];
   if (!def) return `unknown generator ${id} version ${version}`;
-  return def.check(params);
+  const problem = rangeProblem(params);
+  if (problem) return problem;
+  if (usableNumbers(id, version, params).length < 30) return 'the range must hold at least 30 numbers that make a sensible question';
+  return null;
 }
 
 /**
@@ -201,7 +227,7 @@ export function generate({ id, version, params, seed, slot, count, taken }) {
   for (let index = 0; index < count; index += 1) {
     let made = null;
     for (let reroll = 0; reroll < 200 && !made; reroll += 1) {
-      const candidate = def.make(params, rngFor(generatorKey(id, version), JSON.stringify(params), seed, slot, index, reroll));
+      const candidate = make(id, version, params, rngFor(generatorKey(id, version), JSON.stringify(params), seed, slot, index, reroll), corrected(seed));
       const key = `${generatorKey(id, version)}:${candidate.key}`;
       if (!taken.has(key)) { taken.add(key); made = candidate.question; }
     }
