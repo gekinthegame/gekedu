@@ -46,47 +46,63 @@ Two things I looked at and do not call faults, for Codex and the parent to judge
 Marks already given are not wrong: a child who typed 6 was right. The fault is that the
 question taught nothing.
 
-## Deliverables
+## Deliverables (revision 2: edit in place, by the parent's direction)
 
-1. **Generator version 2 for the three faulty generators**, registered beside version 1.
-   Version 1 is not edited: approved lessons name it, and steps already started must rebuild the
-   same questions and answers.
-   - `expanded-to-standard@2` and `standard-to-expanded@2` only use numbers with at least two
-     non-zero parts (so 305 and 47 are allowed, 300 and 6 are not).
-   - `blocks-to-standard@2` never uses 0.
-   - Each still depends only on its identity (generator, version, settings, seed, place), and
-     each refuses settings whose range holds fewer than 30 usable numbers.
-2. **Lesson version 2**: `content/packs/math-MA.2.NSO.1.1-v2.json`, the same lesson with the
-   three generators at version 2 and nothing else changed. It arrives as a draft. Releasing it
-   is the operator's act and approving it for each child is the parent's; I do neither.
-   Version 1 stays as it is until the parent decides to stop or withdraw it.
-3. **A sense check that runs with `npm test`**, over every lesson file in `content/packs/` and
+The parent asked directly on 2026-12-08 that the existing generators be corrected instead of
+adding second versions, to avoid extra code. Revision 1 proposed version 2 generators and a
+version 2 lesson; both are dropped.
+
+1. **The three faulty generators are corrected where they are** (`api/src/generators.js`,
+   version 1). Each picks its number exactly as today and picks again only when the number is
+   faulty: fewer than two non-zero parts for `expanded-to-standard` and `standard-to-expanded`,
+   0 for `blocks-to-standard`. So every question that was sound stays the same question with the
+   same answer; only the faulty ones change. Each generator refuses settings whose range holds
+   fewer than 30 usable numbers.
+2. **No new lesson version and no new approval.** The lesson file is unchanged, so its release
+   and each child's approval stand.
+3. **The rule at the top of `generators.js`** ("a generator version is never edited once a pack
+   using it has been approved") gains a dated note of this one exception and its reason. The rule
+   itself stays for changes that alter sound questions.
+4. **A sense check that runs with `npm test`**, over every lesson file in `content/packs/` and
    every number each stage allows, written items included. It fails when:
    - a typed-answer question shows or speaks its own answer;
    - the right choice of a choice question only repeats what the question shows;
    - two choices read the same, or the right answer is not exactly one of them;
    - a picture question has an empty picture;
    - an "expanded form" has fewer than two parts.
-   It must fail on lesson version 1 for exactly the numbers in the table above (kept as a test of
-   the check itself) and pass on version 2.
-4. **A reading sheet**: `npm run pack:sample -- <lesson file>` prints a sample of the questions
+5. **A reading sheet**: `npm run pack:sample -- <lesson file>` prints a sample of the questions
    each stage can ask, with choices and answers, plus every edge number, so that Codex and the
    parent can read real questions before a lesson is approved. Read-only; it touches no database.
-5. **Record**: `docs/QUESTION_SENSE_REPAIR.md` gains results and limits; the rule goes into the
-   lesson-format work (step 4) so that AG's games and worksheets are held to it too.
+6. **Record**: this document gains results and limits; the rule goes into the lesson-format work
+   (step 4) so that AG's games and worksheets are held to it too.
+
+## What editing in place costs
+
+- A step that is **open right now** and contains a faulty question will show a different
+  question in that place the next time it is loaded. If the faulty question was already
+  answered, its mark stays as given (marks are stored and never rewritten), but the step's
+  remaining count is unchanged.
+- A faulty question that was **answered in the past** keeps its stored answer and mark. The
+  server does not store question text, so if a past step is ever rebuilt for display, that place
+  would show the corrected question beside the old answer. Today no screen does this for a
+  finished step, as far as I can see; Codex should confirm.
+- Approval means "this exact lesson version". After the edit the same approved version asks
+  slightly different questions in about 3 places in 100. The parent accepts this by choosing
+  this route; it is recorded here so that it is not silent.
+- This is acceptable now because the only families are the parent's own on this computer. Once
+  outside families use approved lessons, the never-edit rule should hold without exceptions.
 
 ## Acceptance checks
 
 | Check | Passes when |
 | --- | --- |
-| S1 | Over every allowed number and 200 seeds per stage, no version 2 question breaks a rule in deliverable 3 |
-| S2 | The sense check, pointed at lesson version 1, reports exactly the faulty numbers in the table and no others |
-| S3 | Version 1 generators produce byte-identical questions and answers before and after (compared against a list saved from the current commit) |
-| S4 | A step started on lesson version 1 before the change can be continued and finished after it, through the real server, with the same questions and marks |
-| S5 | Lesson version 2 passes the existing lesson checks and appears as a draft on a disposable server; a child with only version 1 approved still gets version 1 |
-| S6 | In Chrome, a child approved for version 2 completes "Show what you know"; every question shown passes the rules |
-| S7 | Removing each new guard makes its named test fail |
-| S8 | All existing suites pass; scanner 90 or higher with no suppression or exclusion |
+| S1 | Over every allowed number and 200 seeds per stage, no question breaks a rule in deliverable 4 |
+| S2 | The sense check run against the generators as they are at commit `94b9552` reports exactly the faulty numbers in the table and no others (kept as a test of the check itself) |
+| S3 | Every question that was sound before is byte-identical after, with the same answer (compared against a list saved from commit `94b9552`); only faulty ones differ |
+| S4 | A step started before the change that holds a faulty question can be continued and finished after it through the real server; earlier marks unchanged |
+| S5 | In Chrome, a child completes "Show what you know"; every question shown passes the rules |
+| S6 | Removing each new guard makes its named test fail |
+| S7 | All existing suites pass; scanner 90 or higher with no suppression or exclusion |
 
 ## Limits, stated now
 
@@ -95,8 +111,7 @@ question taught nothing.
   before approving. The reading sheet exists for that.
 - I am not a teacher. Whether single-part numbers should be asked a different way instead of
   being left out (for example "How many tens are in 40?") is a teaching decision for the parent.
-- Questions already answered on version 1 stay in the learning record as they were asked.
-- Until the parent approves version 2 for a child, that child can still meet these questions.
+- The corrected questions reach a child only after the parent restarts the server with the new code.
 
 ## Not in this repair
 
