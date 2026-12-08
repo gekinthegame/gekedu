@@ -20,6 +20,7 @@ const FINISH = 'tests/browser/queue-finish.e2e.mjs';
 const REPLIES = 'tests/browser/queue-replies.e2e.mjs';
 const OLD = 'tests/browser/queue-old.e2e.mjs';
 const RECORDS = 'tests/browser/queue-records.e2e.mjs';
+const WAITS = 'tests/browser/queue-waits.e2e.mjs';
 
 // Each removal: what protection it is, the file, the exact text taken out and what replaces it,
 // the check that must fail, and text that must appear in that check's output (the failing step).
@@ -75,8 +76,26 @@ const REMOVALS = [
     find: "    if (!sameStoredValue(JSON.parse(a.answer), answer)) throw new HttpError(409, 'attempt_id_conflict');", put: '', check: UNIT_SERVER, fails: 'Q12: the same id with another value or item is a conflict' },
   { what: 'the server refuses a count that is not a whole number from 0 up', file: 'api/src/learning-student.js',
     find: "  if (!Number.isSafeInteger(body.seen) || body.seen < 0) throw new HttpError(400, 'invalid_request', { field: 'seen' });", put: '', check: UNIT_SERVER, fails: 'is refused as invalid' },
+  // Audit findings QB-I1 and QB-I2 (docs/QUEUE_STEP_B_AUDIT.md): a wait on storage is followed by a
+  // check that the child, the sign-in and the screen are still the same; damage is never "Saved.".
+  { what: 'QB-I1: starting a step stops if the sign-in changed while the count of answers was being kept', file: 'site/js/lesson-home.js',
+    find: '  still();\n  await runSession(payload, render);', put: '  await runSession(payload, render);', check: WAITS, fails: 'FAIL QB-I1 starting or going back to a step' },
+  { what: 'QB-I1: starting a step asks the server for nothing if the sign-in changed while answers were being sent', file: 'site/js/lesson-home.js',
+    find: '  const sent = await flush();\n  still();', put: '  const sent = await flush();', check: WAITS, fails: 'FAIL QB-I1 starting or going back to a step' },
+  { what: 'QB-I1: the line under a question is not followed by a new screen if the sign-in changed while the queue was read', file: 'site/js/lesson-session.js',
+    find: '  const state = await queueState();\n  still();\n  const n = state.waiting;', put: '  const state = await queueState();\n  const n = state.waiting;', check: WAITS, fails: 'FAIL QB-I1 starting or going back to a step' },
+  { what: 'QB-I1: "not finished" is not drawn if the sign-in changed while the queue was read', file: 'site/js/lesson-session.js',
+    find: '  const state = await queueState();\n  still();\n  // A question still has', put: '  const state = await queueState();\n  // A question still has', check: WAITS, fails: 'FAIL QB-I1 a "finished" that cannot be sent' },
+  { what: 'QB-I1: the lessons page with no connection is not drawn if the sign-in changed while the queue was read', file: 'site/js/lesson-home.js',
+    find: '    const kept = await queueState();\n    still();', put: '    const kept = await queueState();', check: WAITS, fails: 'FAIL QB-I1 the lessons page with no connection' },
+  { what: 'QB-I1: "I\'m done" ends no sign-in if the sign-in changed while answers were being sent', file: 'site/js/lesson-home.js',
+    find: '  await flush();\n  still();\n  const session = identity()', put: '  await flush();\n  const session = identity()', check: WAITS, fails: 'FAIL QB-I1 "I\'m done"' },
+  { what: 'QB-I1: the parent\'s learning record is not drawn if the sign-in changed while this browser\'s storage was read', file: 'site/js/studio.js',
+    find: '  still();\n  const nextText', put: '  const nextText', check: WAITS, fails: "FAIL QB-I1 the parent's learning record" },
+  { what: 'QB-I2: a damaged record is never "Saved." under a question', file: 'site/js/lesson-session.js',
+    find: 'const cannotCheck = state.unreadable || state.damaged > 0;', put: 'const cannotCheck = state.unreadable;', check: WAITS, fails: 'FAIL QB-I2: with a damaged list from an older page' },
 ];
-const CONTROLS = [UNIT_RULES, UNIT_SERVER, TABS, FINISH, REPLIES, OLD, RECORDS];
+const CONTROLS = [UNIT_RULES, UNIT_SERVER, TABS, FINISH, REPLIES, OLD, RECORDS, WAITS];
 
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-queue-removals-'));

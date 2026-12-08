@@ -3,7 +3,7 @@
 //   Parent: the lessons the family has taken and the released library; approve a lesson for the
 //     children chosen, stop it for a child, bring it back; and what each child actually did.
 // A release reaches no child. Only a parent's approval does, child by child.
-import { api } from './api.js';
+import { api, checkpoint } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { picture } from './lesson.js';
 import { uncountedSection } from './uncounted.js';
@@ -203,11 +203,14 @@ export async function operatorLibraryCard(render) {
 // What the student did.
 /** @param child { id, displayName } the child whose work is shown. */
 export async function learningCard(render, child) {
+  const still = checkpoint();
   const [data, session] = await Promise.all([api('GET', `/api/parent/learning?child=${encodeURIComponent(child.id)}`), api('GET', '/api/session')]);
   const error = h('p', { class: 'error', id: 'learning-error', role: 'alert' });
   if (data.lessons.length === 0) return null;
   // Answers kept in this browser that the server did not count, for this family's child only.
   const notCounted = session.role === 'parent' && session.family ? await uncountedSection(`${session.family}.${child.id}`, render) : null;
+  // Reading this browser's storage takes time; a sign-in change meanwhile ends this card (QB-I1).
+  still();
   const nextText = (l) => {
     if (l.action === 'resume') return l.open?.sessionId === l.sessionId ? `In the middle of ${l.stage}.` : `Set aside: ${l.stage}.`;
     if (l.action === 'start') return `Next: ${l.stage}.`;

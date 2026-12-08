@@ -5,7 +5,7 @@ import { h, show, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
 import { identity, setIdentity, markSignedOut } from './identity.js';
 import { hush } from './lesson-pictures.js';
-import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession } from './lesson-session.js';
+import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 
 /**
  * "I'm done". What is waiting is sent first. Then the server is asked to end this sign-in. If the
@@ -14,7 +14,11 @@ import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession } from './lesson-
  * Waiting answers are never thrown away: they stay under this child's name for their next sign-in.
  */
 async function signOut(render, error) {
+  // If someone else signs in here while the last answers are being sent, this stops: the sign-in
+  // that would be ended is no longer this child's.
+  const still = checkpoint();
   await flush();
+  still();
   const session = identity()?.session ?? null;
   try {
     await api('POST', '/api/logout', session ? { session } : {});
@@ -37,7 +41,7 @@ function offlineHome(render, saved, queue) {
     waitingNote(queue.waiting, 'offline'), queueNotes(queue),
     saved
       ? h('div', {}, h('p', {}, 'You can keep going with the lesson you started. Your answers will be kept here and sent later.'),
-        h('button', { id: 'resume-offline', onclick: () => runSession(saved, render) }, 'Keep going'))
+        h('button', { id: 'resume-offline', onclick: () => quietly(runSession(saved, render)) }, 'Keep going'))
       : h('p', {}, 'Ask a grown-up to check the internet, then try again.'),
     h('p', {}, h('button', { class: 'plain', id: 'retry-online', onclick: () => render() }, 'Try again')),
     // Signing out works without the server too: this computer remembers it (see signOut).
@@ -51,7 +55,11 @@ async function startWork({ render, error }, lesson, stage, sessionId) {
   // Anything still waiting is sent first, so no answer is left behind when work is set aside.
   // "Nothing waiting" only counts if the queue could actually be read and sent (audit finding
   // S0-F4): a queue this computer cannot read is not an empty queue.
+  // This tap is for the child and the screen of this moment. After every wait below, on the server
+  // or on this computer's storage, it stops if that has changed (audit finding QB-I1).
+  const still = checkpoint();
   const sent = await flush();
+  still();
   if (sent.reason === 'storage' || sent.damaged > 0) { error.textContent = 'This computer cannot check whether your answers are saved, so nothing was changed. Tell your grown-up.'; return; }
   // Answers held back because their own lesson's file is missing do not stop other work.
   if (sent.waiting > sent.held || sent.reason) { error.textContent = 'Your answers are still waiting to be saved. Try again when the server can be reached.'; return; }
@@ -69,6 +77,7 @@ async function startWork({ render, error }, lesson, stage, sessionId) {
   }
   // The count of answers the server holds goes with every "finished" sent for this step.
   try { await noteSeen(payload.session.id, payload.attempts.length); } catch (err) { if (!(err instanceof StorageError)) throw err; }
+  still();
   await runSession(payload, render);
 }
 
@@ -159,7 +168,11 @@ export async function studentHome(render, { offline = false } = {}) {
   let storageBroken = false;
   try { saved = savedLesson(); } catch { storageBroken = true; }
 
-  if (offline) return offlineHome(render, saved, await queueState());
+  if (offline) {
+    const kept = await queueState();
+    still();
+    return offlineHome(render, saved, kept);
+  }
 
   const [me, todayData] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today')]);
   still();

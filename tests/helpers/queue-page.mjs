@@ -41,3 +41,40 @@ export const unblockQueue = (page) => page.eval(`(() => {
 export const waitingOf = async (page, owner) => (await queueRecords(page)).ops
   .filter((op) => op.owner === owner && op.state === 'waiting')
   .map(({ opId, kind, sessionId, body }) => ({ opId, kind, owner, sessionId, body }));
+
+/**
+ * Test equipment for a wait on storage: installed in a page, it counts the page's database
+ * transactions and, at the one asked for, keeps the database busy with a real transaction of its
+ * own (reads only) so that the page's transaction has to wait, as on a slow disk. Nothing of the
+ * application is replaced: its transaction is created as always and runs when the wait is over.
+ *   storageWaits.arm(n)   count from now; the n-th transaction waits (0: none does)
+ *   storageWaits.held     true once that transaction is waiting
+ *   storageWaits.release  let it run; storageWaits.over is true when the busy transaction ended
+ */
+const STORAGE_WAITS = `(() => {
+  if (window.storageWaits) return true;
+  const real = IDBDatabase.prototype.transaction;
+  const w = { seen: 0, at: 0, held: false, over: false, release: () => true };
+  const keepBusy = (db) => {
+    const busy = real.call(db, [...db.objectStoreNames], 'readwrite');
+    let released = false;
+    const again = () => { const r = busy.objectStore('ops').get(0); r.onsuccess = () => { if (!released) again(); }; };
+    again();
+    busy.oncomplete = () => { w.over = true; };
+    w.held = true;
+    w.release = () => { released = true; return true; };
+  };
+  IDBDatabase.prototype.transaction = function (...args) {
+    w.seen += 1;
+    if (w.seen === w.at) keepBusy(this);
+    return real.apply(this, args);
+  };
+  w.arm = (at) => { Object.assign(w, { seen: 0, at, held: false, over: false }); return true; };
+  window.storageWaits = w;
+  return true;
+})()`;
+/** Count this page's database transactions from now; make the n-th one wait (0: only count). */
+export const armStorageWait = async (page, n) => { await page.eval(STORAGE_WAITS); return page.eval(`window.storageWaits.arm(${n})`); };
+/** { seen, held, over } of the wait armed last. */
+export const storageWait = (page) => page.eval('(({ seen, held, over }) => ({ seen, held, over }))(window.storageWaits)');
+export const releaseStorageWait = (page) => page.eval('window.storageWaits.release()');

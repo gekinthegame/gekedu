@@ -25,6 +25,9 @@ export function queueNotes(state) {
   ];
 }
 
+/** A tap whose work was overtaken by a newer screen says nothing: the newer screen is already showing. */
+export const quietly = (work) => work.catch((err) => { if (!isSuperseded(err)) throw err; });
+
 // Every function below is given `s`, the stage on screen: { session, items, attempts, status, render }.
 const keep = (s) => { try { saveLesson({ session: s.session, items: s.items, attempts: s.attempts }); } catch { /* reported when an answer cannot be kept */ } };
 const triesFor = (s, item) => s.attempts.filter((a) => a.itemId === item.id);
@@ -38,17 +41,24 @@ const answerText = (item) => (item.type === 'choice' ? item.options[item.answer.
 
 /**
  * The line under a question. "Saved." is said only when nothing is waiting, nothing was left
- * uncounted, and the queue could be read; otherwise it says which of those is the case.
+ * uncounted, and the whole queue could be read; otherwise it says which of those is the case.
+ * Reading the queue takes time. If the child, the sign-in or the screen changes meanwhile, this
+ * throws "superseded" and the caller stops, so nothing of this step is drawn after it
+ * (audit finding QB-I1).
  */
 async function showStatus(s, result) {
   const { status, attempts } = s;
+  const still = checkpoint();
   const state = await queueState();
+  still();
   const n = state.waiting;
-  const clean = n === 0 && state.notCounted === 0 && !state.unreadable;
+  // A record that cannot be read is not an empty queue (audit finding QB-I2).
+  const cannotCheck = state.unreadable || state.damaged > 0;
+  const clean = n === 0 && state.notCounted === 0 && !cannotCheck;
   status.className = `save-status ${clean ? 'saved' : 'waiting'}`;
   status.dataset.notCounted = String(state.notCounted);
   if (result?.reason === 'storage') status.textContent = '';
-  else if (state.unreadable) status.textContent = CANNOT_CHECK;
+  else if (cannotCheck) status.textContent = CANNOT_CHECK;
   else if (n > 0) status.textContent = `Not saved yet: ${n} ${n === 1 ? 'answer is' : 'answers are'} kept on this computer and will be sent ${result?.reason === 'signed-out' ? 'after you sign in again' : 'when the server can be reached'}.`;
   else if (state.notCounted > 0) status.textContent = NOT_COUNTED(state.notCounted);
   else status.textContent = attempts.length ? 'Saved.' : '';
@@ -161,7 +171,9 @@ function cannotContinue(s) {
 
 /** The "finished" was not confirmed. Say exactly that; nothing is called saved. */
 async function notFinished(s, result, refused) {
+  const still = checkpoint();
   const state = await queueState();
+  still();
   // A question still has no answer the server counted. The copy kept here is out of date, so the
   // step is opened again from the server's own account of it.
   if (refused) forgetLesson();
@@ -176,7 +188,7 @@ async function notFinished(s, result, refused) {
     h('h1', { id: 'finish-pending', 'data-refused': refused ?? '' }, refused ? 'This part could not be finished' : 'All done for now'),
     h('p', { id: 'finish-pending-text' }, text),
     waitingNote(state.waiting, result.reason), queueNotes(state),
-    h('button', { id: 'finish-retry', onclick: () => (refused ? leave(s) : finish(s)) }, refused ? 'Back' : 'Try again')));
+    h('button', { id: 'finish-retry', onclick: () => quietly(refused ? leave(s) : finish(s)) }, refused ? 'Back' : 'Try again')));
 }
 
 const WHY_NOT = {
@@ -282,7 +294,7 @@ async function step(s) {
   const speech = item.narration ?? item.prompt;
   const hear = canSpeak() ? h('button', { class: 'plain small', id: 'hear-again', type: 'button', onclick: () => say(speech) }, 'Hear it') : null;
   say(speech);
-  const next = h('button', { id: 'next', onclick: () => step(s) }, index === items.length - 1 ? 'Finish' : 'Next');
+  const next = h('button', { id: 'next', onclick: () => quietly(step(s)) }, index === items.length - 1 ? 'Finish' : 'Next');
   const q = { item, index, position, feedback, problem, hear, next };
   if (item.type === 'explain') return explainScreen(s, q);
 

@@ -62,10 +62,15 @@ const GATE = `(() => {
     rule.left -= 1;
     return new Promise((go) => { gate.held.push({ when, key, go, released: false }); });
   };
+  // Requests matching this pattern never leave the page, as with no connection. The pattern is
+  // kept for the tab (also across reloads) until it is taken away again.
+  gate.failing = (pattern) => { if (pattern) sessionStorage.setItem('gate-fail', pattern); else sessionStorage.removeItem('gate-fail'); return true; };
   window.fetch = async (...args) => {
     const key = (args[1]?.method ?? 'GET') + ' ' + String(args[0]);
     gate.log.push(key);
     gate.bodies.push(typeof args[1]?.body === 'string' ? args[1].body : null);
+    const fail = sessionStorage.getItem('gate-fail');
+    if (fail && new RegExp(fail).test(key)) throw new TypeError('Failed to fetch');
     await wait(key, 'request');
     const reply = await original(...args);
     await wait(key, 'reply');
@@ -114,6 +119,8 @@ function driverFor(page) {
     state: () => call('window.lab.state()'),
     hold: (pattern, when, count) => call(`window.gate.hold(${JSON.stringify(pattern)}, ${JSON.stringify(when)}, ${count ?? 'undefined'})`),
     holdNothing: () => call('window.gate.clear()'),
+    /** Requests matching the pattern fail as with no connection, until this is called with null. */
+    failing: (pattern) => call(`window.gate.failing(${JSON.stringify(pattern)})`),
     held: (when, n = 1) => until(async () => (await call(`window.gate.waiting(${JSON.stringify(when)})`)) >= n, `${n} held ${when}`),
     release: (when, count) => call(`window.gate.release(${JSON.stringify(when)}, ${count ?? 'undefined'})`),
     /** The requests this tab has sent whose "METHOD url" matches, in order. */
@@ -177,9 +184,10 @@ function debuggerFor(page, cdp) {
  * code; `lab.oldTab(name)` one running the code from before the repair. All tabs are one browser
  * profile, so they share storage and the sign-in, as tabs of one browser do.
  */
-export async function queueLab() {
-  const family = await httpFamily();
-  const browser = await launchChrome();
+export async function queueLab({ children } = {}) {
+  const family = await httpFamily(children ? { children } : {});
+  // A browser that cannot be started must not leave the family's server running.
+  const browser = await launchChrome().catch(async (err) => { await family.stop(); throw err; });
   const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
   const { siteOrigin, apiOrigin } = family.server;
   const open = async (name, { old = false, init = null } = {}) => {
@@ -221,11 +229,11 @@ export async function queueLab() {
 }
 
 /** Run a check file: its steps in order, then close everything; exit 1 if a step failed. */
-export async function runChecks(title, body) {
+export async function runChecks(title, body, options = {}) {
   let lab = null;
   let failed = false;
   try {
-    lab = await queueLab();
+    lab = await queueLab(options);
     console.log(`Browser: ${lab.browser.version.product}\n`);
     await body(lab);
   } catch (err) {

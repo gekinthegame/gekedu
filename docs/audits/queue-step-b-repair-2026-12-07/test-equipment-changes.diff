@@ -1,0 +1,102 @@
+diff --git a/tests/helpers/queue-lab.mjs b/tests/helpers/queue-lab.mjs
+index e2016a0..fef00fd 100644
+--- a/tests/helpers/queue-lab.mjs
++++ b/tests/helpers/queue-lab.mjs
+@@ -62,10 +62,15 @@ const GATE = `(() => {
+     rule.left -= 1;
+     return new Promise((go) => { gate.held.push({ when, key, go, released: false }); });
+   };
++  // Requests matching this pattern never leave the page, as with no connection. The pattern is
++  // kept for the tab (also across reloads) until it is taken away again.
++  gate.failing = (pattern) => { if (pattern) sessionStorage.setItem('gate-fail', pattern); else sessionStorage.removeItem('gate-fail'); return true; };
+   window.fetch = async (...args) => {
+     const key = (args[1]?.method ?? 'GET') + ' ' + String(args[0]);
+     gate.log.push(key);
+     gate.bodies.push(typeof args[1]?.body === 'string' ? args[1].body : null);
++    const fail = sessionStorage.getItem('gate-fail');
++    if (fail && new RegExp(fail).test(key)) throw new TypeError('Failed to fetch');
+     await wait(key, 'request');
+     const reply = await original(...args);
+     await wait(key, 'reply');
+@@ -114,6 +119,8 @@ function driverFor(page) {
+     state: () => call('window.lab.state()'),
+     hold: (pattern, when, count) => call(`window.gate.hold(${JSON.stringify(pattern)}, ${JSON.stringify(when)}, ${count ?? 'undefined'})`),
+     holdNothing: () => call('window.gate.clear()'),
++    /** Requests matching the pattern fail as with no connection, until this is called with null. */
++    failing: (pattern) => call(`window.gate.failing(${JSON.stringify(pattern)})`),
+     held: (when, n = 1) => until(async () => (await call(`window.gate.waiting(${JSON.stringify(when)})`)) >= n, `${n} held ${when}`),
+     release: (when, count) => call(`window.gate.release(${JSON.stringify(when)}, ${count ?? 'undefined'})`),
+     /** The requests this tab has sent whose "METHOD url" matches, in order. */
+@@ -177,9 +184,10 @@ function debuggerFor(page, cdp) {
+  * code; `lab.oldTab(name)` one running the code from before the repair. All tabs are one browser
+  * profile, so they share storage and the sign-in, as tabs of one browser do.
+  */
+-export async function queueLab() {
+-  const family = await httpFamily();
+-  const browser = await launchChrome();
++export async function queueLab({ children } = {}) {
++  const family = await httpFamily(children ? { children } : {});
++  // A browser that cannot be started must not leave the family's server running.
++  const browser = await launchChrome().catch(async (err) => { await family.stop(); throw err; });
+   const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
+   const { siteOrigin, apiOrigin } = family.server;
+   const open = async (name, { old = false, init = null } = {}) => {
+@@ -221,11 +229,11 @@ export async function queueLab() {
+ }
+ 
+ /** Run a check file: its steps in order, then close everything; exit 1 if a step failed. */
+-export async function runChecks(title, body) {
++export async function runChecks(title, body, options = {}) {
+   let lab = null;
+   let failed = false;
+   try {
+-    lab = await queueLab();
++    lab = await queueLab(options);
+     console.log(`Browser: ${lab.browser.version.product}\n`);
+     await body(lab);
+   } catch (err) {
+diff --git a/tests/helpers/queue-page.mjs b/tests/helpers/queue-page.mjs
+index ecf7273..bba73eb 100644
+--- a/tests/helpers/queue-page.mjs
++++ b/tests/helpers/queue-page.mjs
+@@ -41,3 +41,40 @@ export const unblockQueue = (page) => page.eval(`(() => {
+ export const waitingOf = async (page, owner) => (await queueRecords(page)).ops
+   .filter((op) => op.owner === owner && op.state === 'waiting')
+   .map(({ opId, kind, sessionId, body }) => ({ opId, kind, owner, sessionId, body }));
++
++/**
++ * Test equipment for a wait on storage: installed in a page, it counts the page's database
++ * transactions and, at the one asked for, keeps the database busy with a real transaction of its
++ * own (reads only) so that the page's transaction has to wait, as on a slow disk. Nothing of the
++ * application is replaced: its transaction is created as always and runs when the wait is over.
++ *   storageWaits.arm(n)   count from now; the n-th transaction waits (0: none does)
++ *   storageWaits.held     true once that transaction is waiting
++ *   storageWaits.release  let it run; storageWaits.over is true when the busy transaction ended
++ */
++const STORAGE_WAITS = `(() => {
++  if (window.storageWaits) return true;
++  const real = IDBDatabase.prototype.transaction;
++  const w = { seen: 0, at: 0, held: false, over: false, release: () => true };
++  const keepBusy = (db) => {
++    const busy = real.call(db, [...db.objectStoreNames], 'readwrite');
++    let released = false;
++    const again = () => { const r = busy.objectStore('ops').get(0); r.onsuccess = () => { if (!released) again(); }; };
++    again();
++    busy.oncomplete = () => { w.over = true; };
++    w.held = true;
++    w.release = () => { released = true; return true; };
++  };
++  IDBDatabase.prototype.transaction = function (...args) {
++    w.seen += 1;
++    if (w.seen === w.at) keepBusy(this);
++    return real.apply(this, args);
++  };
++  w.arm = (at) => { Object.assign(w, { seen: 0, at, held: false, over: false }); return true; };
++  window.storageWaits = w;
++  return true;
++})()`;
++/** Count this page's database transactions from now; make the n-th one wait (0: only count). */
++export const armStorageWait = async (page, n) => { await page.eval(STORAGE_WAITS); return page.eval(`window.storageWaits.arm(${n})`); };
++/** { seen, held, over } of the wait armed last. */
++export const storageWait = (page) => page.eval('(({ seen, held, over }) => ({ seen, held, over }))(window.storageWaits)');
++export const releaseStorageWait = (page) => page.eval('window.storageWaits.release()');

@@ -2,7 +2,7 @@
 
 Done 2026-12-07 by the builder (Claude), on the parent's direct word "Start step B" of the same
 day, after Codex accepted [step A](QUEUE_STEP_A_AUDIT.md). It carries out
-[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.**
+[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.** Codex's first audit did not accept it ([QB-I1 and QB-I2](QUEUE_STEP_B_AUDIT.md)); the repairs are in the last section of this record.
 Nothing was published, pushed or put online, and the real `.local-data-v2/` was not opened.
 
 Step B changes what the application does, in the two places the plan names: how a child's device
@@ -197,3 +197,100 @@ Codex audits this step. Then the human checkpoint in the plan: the parent stops 
 the new version, reloads or closes any open GEK tabs, answers a few questions as a child (once
 with the network off and on again), and looks at the learning record. No database upgrade is
 involved. Connecting a game to this queue is a later step and needs its own go-ahead.
+
+## Repair after Codex's audit (QB-I1 and QB-I2)
+
+Codex's audit of 2026-12-07 ([QUEUE_STEP_B_AUDIT.md](QUEUE_STEP_B_AUDIT.md)) did not accept the
+step. Both findings were confirmed and are repaired here, inside the step the parent authorised.
+Only files of the site changed; the server did not. Evidence is in
+`docs/audits/queue-step-b-repair-2026-12-07/`. **Not accepted until Codex has audited it again.**
+
+### QB-I1: a wait on storage was not followed by a check of who is signed in
+
+Since the queue moved into the browser's database, a page waits on storage where it used to wait
+only on the server, and after such a wait nothing checked that the child, the sign-in and the
+screen were still the same. Codex showed it for starting a step. Looking at every wait the step
+added, the same gap was in five more places. All six now stop ("superseded") after the wait:
+
+| Place | What could happen before |
+| --- | --- |
+| `startWork` in `lesson-home.js`, after keeping the count of answers (Codex's case) | the old lesson was drawn over "Someone else is signed in now" |
+| `startWork`, after sending what waits | a request to start the step left the page for whoever was signed in by then |
+| `showStatus` in `lesson-session.js` (used on entering a step and after every answer) | the next screen of the step was drawn after the change |
+| `notFinished` in `lesson-session.js` | "All done for now" was drawn after the change |
+| `studentHome` with no connection, in `lesson-home.js` | the offline lessons page was drawn after the change |
+| `signOut` in `lesson-home.js`, after sending what waits | "I'm done" asked the server to end the sign-in in force by then: another child's |
+| `learningCard` in `studio.js`, after reading the uncounted answers | the parent's page was drawn, for a moment, after the sign-in changed |
+
+The sender itself (`outbox.js`) was looked at and left as it is: what it sends carries the child
+it was written for, the server refuses it for anyone else, and its replies are recorded under that
+child only.
+
+Three taps were not wrapped in the page's usual error handling ("Try again" after a finish, Next
+after an answer, "Keep going" offline). A superseded wait there left an uncaught error in the
+browser's console. They now end quietly (`quietly` in `lesson-session.js`).
+
+### QB-I2: a damaged record still gave "Saved."
+
+`showStatus` now treats a damaged record like a queue that cannot be read: the line says "This
+computer cannot check whether your answers are saved. Tell your grown-up." and is not styled as
+saved. Valid answers are still sent.
+
+### New checks
+
+`tests/browser/queue-waits.e2e.mjs` (now the sixth file of `npm run test:queue`), 20 steps:
+
+- QB-I2, by clicking through a real Learn step: a control, a damaged list from an older page, a
+  damaged record in the new queue (also on the lessons page, which starts nothing), and a control
+  after the damage is gone. In each damaged case the answer given is found on the server.
+- QB-I1, for six paths: starting or going back to a step, giving an answer, "I'm done", the
+  parent's learning record, a "finished" that cannot be sent, and the lessons page with no
+  connection. For each path the page's database transactions are counted on an ordinary run (the
+  control). Then the path is run once for every one of them, with that transaction made to wait
+  while, in another window, the child signs out (a real `/api/logout`) or another child signs in
+  (by picture password). After the wait is let go the page must still say the sign-in changed, must
+  not have drawn the path's screen even for a moment, must not have changed the kept lesson copy,
+  and (for starting, and for "I'm done") must not have sent its request. That is 8, 8, 3, 1, 7 and
+  6 waits, and 62 interrupted runs: 29 with a sign-out and 32 with another child signing in (the
+  four child paths other than "I'm done" get both; "I'm done" gets the second only), and 1 on
+  the parent's page, where the change is a child signing in.
+
+New test equipment, in `tests/helpers/queue-page.mjs` and `queue-lab.mjs` (diff kept as
+`test-equipment-changes.diff`): the wait on storage is a real transaction on the same database
+that only reads, like the one in Codex's probe; requests can be made to fail as with no
+connection; a lab can have two children; and a lab whose browser cannot start now stops its
+server. No application code is replaced.
+
+`tests/queue-removals.mjs` has eight new removals, one for each of the seven checks above and one
+for the damaged record. Each was taken out in a scratch copy and the new file failed at the step
+named. The first try did not notice the parent's page: the page was drawn and then cleared again
+by the second announcement of the sign-in. The check now watches the page while it waits.
+
+### Results on the repaired files
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 258 of 258 |
+| `npm run test:queue` (six files) | pass, 70 steps |
+| `npm run test:browser` (eight existing suites) | pass, 82 steps |
+| `npm run test:harness` | 67 of 67 when run alone. In the long run before it, check B15 failed once more (log kept as `first-harness-run-failed.log`); the harness files are unchanged |
+| `check:scope`, `check:publish`, `test:clean` | pass |
+| `node tests/queue-removals.mjs` | 31 removals, each noticed at the step named; 8 controls pass |
+| `node tests/mutation-families.mjs --jobs 4` | 141 of 141; 28 claimed equivalent; three controls pass |
+| AIslop 0.16.1, same rules and scope as before | 100 on the main scope (23 files); 97 on 13 test files scanned as byte-identical copies (the same one finding) |
+
+No existing test was changed in this repair.
+
+### Limits of this repair
+
+- The count of waits is taken from one ordinary run of each path. A path that waits on storage
+  only in a rarer state (for example with old-list entries present) is not swept in that state.
+- The sign-out in the other window is the same request and identity change the button makes,
+  called in the page, because the button first waits on the same busy database. The other child's
+  sign-in is by clicks.
+- For the parent's page the change is a child signing in; one browser holds one sign-in.
+- The answer path is swept on teaching screens of Learn. On a question that is checked, the code
+  after the wait changes only the screen already replaced.
+- A damaged record still stops a step from being started (an existing rule), so the line under a
+  question with damage present is reached only inside an open step.
+- Open pages still on the code of commit `22604e1` or older keep these gaps until reloaded.
