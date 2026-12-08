@@ -483,3 +483,23 @@ codes are in the evidence folder.
   applied, not at other times; until then its record still names the damaged "finished".
 - The limits of the first two repairs stand.
 - Open pages still on the code of commit `1383a87` or older keep this defect until reloaded.
+
+## The parent's checkpoint, 2026-12-08 (added after Codex's acceptance)
+
+Codex accepted the step for commit `94b9552` in [QUEUE_STEP_B_REAUDIT_3.md](QUEUE_STEP_B_REAUDIT_3.md).
+This section is the only change to this record since that audit.
+
+**What the parent said, directly:** "Everything else went smooth in my checkpoint." The one thing
+that was not smooth was a lesson question, "What number is 6?", which is a fault of a question
+generator and not of the queue; see [QUESTION_SENSE_REPAIR.md](QUESTION_SENSE_REPAIR.md).
+
+**What the records show** (a scratch copy of the database, counts and times only, copy deleted):
+the server was restarted at 10:08, after the commit of 08:39; nine answers were received between
+10:11 and 10:23; a screenshot from the parent at 10:12 shows a check question with "Saved."
+under it.
+
+**Not confirmed:** whether answers were given with the network off and then sent when it came
+back. The parent did not say so, and the records cannot show it: no answer arrived more than
+30 seconds after it was given. That part stays pending until the parent says it was done.
+Finishing the step and looking at the learning record are likewise as the parent reported,
+not separately observed.
