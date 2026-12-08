@@ -498,8 +498,12 @@ the server was restarted at 10:08, after the commit of 08:39; nine answers were 
 10:11 and 10:23; a screenshot from the parent at 10:12 shows a check question with "Saved."
 under it.
 
-**Not confirmed:** whether answers were given with the network off and then sent when it came
-back. The parent did not say so, and the records cannot show it: no answer arrived more than
-30 seconds after it was given. That part stays pending until the parent says it was done.
-Finishing the step and looking at the learning record are likewise as the parent reported,
-not separately observed.
+**Network off and on:** asked about it, the parent then said directly: "The questions work
+offline." The records cannot show this either way (no answer arrived more than 30 seconds after
+it was given), so it rests on the parent's statement. The parent did not separately describe
+seeing the waiting answers sent on reconnecting; that is the builder's reading of "work offline".
+Finishing the step and looking at the learning record are likewise as the parent reported, not
+separately observed.
+
+**Checkpoint complete on the parent's word, 2026-12-08.** Connecting a game remains a separate
+step that needs its own go-ahead; the parent says the games are not yet ready.
