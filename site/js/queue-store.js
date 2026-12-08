@@ -10,7 +10,7 @@
 // Every function here is one transaction: a page closed in the middle leaves the whole change or
 // none of it. The rules themselves are in queue.js. Records hold ids, answers and a short label;
 // never a name or a sign-in secret.
-import { wellFormed, admits, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, raisesCount } from './queue.js';
+import { wellFormed, admits, closingWith, finishedReply, oldAnswerReply, soundClosing, raisesCount } from './queue.js';
 
 /** This browser could not read or write its storage (private mode, full disk, blocked). */
 export class StorageError extends Error {}
@@ -117,15 +117,17 @@ async function raise(s, owner, sessionId, count) {
   for (const { record, store } of await waitingFinished(s, owner, sessionId)) store.put({ ...record, version: record.version + 1 });
 }
 
-/** The session record, repaired if it says closing although nothing that could close it is waiting. */
+/**
+ * The session record, repaired in this transaction if it says closing although the "finished"
+ * named as closing it will not be sent (the rule is soundClosing in queue.js).
+ */
 async function soundSession(s, owner, sessionId) {
   const session = await sessionOf(s, owner, sessionId);
   if (session?.state !== 'closing') return session;
   const closers = (await waitingFinished(s, owner, sessionId)).map(({ record }) => record.opId);
-  if (!closingWithoutFinished(session, closers.includes(session.closedBy))) return session;
-  const repaired = { ...session, state: 'unfinished', closedBy: null, reason: 'damage' };
-  s.sessions.put(repaired);
-  return repaired;
+  const sound = soundClosing(session, closers);
+  if (sound !== session) s.sessions.put(sound);
+  return sound;
 }
 
 /**
@@ -208,7 +210,7 @@ export const settleOldAnswer = (owner, identity, outcome, bytes, now) => run('re
 export const settleFinished = (owner, ref, sentVersion, outcome) => run('readwrite', async (s) => {
   await raise(s, owner, ref.sessionId, outcome.attempts);
   const op = ref.old ? await done(s.old.get(keyOf(ref.old))) : await newOp(s, owner, ref.opId);
-  const session = (await sessionOf(s, owner, ref.sessionId)) ?? { owner, sessionId: ref.sessionId };
+  const session = (await soundSession(s, owner, ref.sessionId)) ?? { owner, sessionId: ref.sessionId };
   const others = (await waitingFinished(s, owner, ref.sessionId)).map(({ record }) => record.opId).filter((id) => id !== ref.opId);
   const change = finishedReply({ op, session, sentVersion, outcome, others });
   if (change.discard) return { applied: false };

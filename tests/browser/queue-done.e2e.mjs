@@ -7,6 +7,9 @@
 //
 // QB-R2: a damaged record is never sent, so nothing waits for it. A damaged answer does not hold
 // its step's "finished" back, and a damaged "finished" does not keep its step closed to answers.
+//
+// QB-R3 (docs/QUEUE_STEP_B_REAUDIT_2.md): a step left closing by a damaged "finished" stays closing
+// while another "finished" of it will be sent, so no answer is admitted that it could overtake.
 // The server still refuses a "finished" while a question has no answer, and a "finished" still
 // waits behind every answer of its step that will be sent.
 //
@@ -246,11 +249,105 @@ async function damageOnTheOpenStep(lab, a, p) {
   });
 }
 
+/**
+ * Re-audit finding QB-R3: a step with two "finished" operations kept, the first of them (the one
+ * named as closing the step) damaged. These drive the page's own queue module in two tabs.
+ */
+async function twoFinished(lab, a, b) {
+  const { page } = a;
+  /** Take the body out of a kept operation: the damage of the checks above, on a "finished". */
+  const damage = (opId) => inQueue(page, `const read = t.objectStore('ops').index('byOp').get(${JSON.stringify([lab.owner, opId])});
+    read.onsuccess = () => { const { body, ...rest } = read.result; t.objectStore('ops').put(rest); };`);
+  /** Two "finished" operations for a new step with `answered` of its four screens stored. */
+  const twoKept = async (answered, damaged) => {
+    const { sid, items } = await lab.fresh(answered);
+    const first = await a.keepFinished(sid);
+    const second = damaged === 'only' ? null : await a.keepFinished(sid);
+    assert.equal((await sessionRecord(page, sid)).closedBy, first.opId, 'the first is the one closing the step');
+    if (damaged) await damage(first.opId);
+    return { sid, items, first, second };
+  };
+  /** With the sender stopped just before a "finished" leaves, the other tab tries a retry answer. */
+  const retryWhileFinishedLeaves = async ({ sid, items }) => {
+    await a.hold(COMPLETE, 'request', 1);
+    await a.begin('finishing');
+    await a.held('request');
+    const retry = await b.keepAnswer(sid, items[0].id);
+    const session = await sessionRecord(page, sid);
+    const sentByB = (await b.sent(ATTEMPTS)).length;
+    await a.release('request');
+    const sent = await a.result('finishing');
+    await b.flush();
+    await a.flush();
+    return { retry, session, sent, answersSentByB: (await b.sent(ATTEMPTS)).length - sentByB };
+  };
+
+  await step('QB-R3 (control): with two healthy "finished" kept, a retry is not admitted while one of them leaves, and the step is completed', async () => {
+    const kept = await twoKept(4, false);
+    const { retry, session, answersSentByB } = await retryWhileFinishedLeaves(kept);
+    assert.deepEqual([retry.admitted, session.state, session.closedBy, answersSentByB], [false, 'closing', kept.first.opId, 0]);
+    assert.deepEqual([(await lab.server(kept.sid)).status, (await lab.server(kept.sid)).attempts.length, (await sessionRecord(page, kept.sid)).state], ['completed', 4, 'closed']);
+    await emptyQueue(page);
+  });
+
+  await step('QB-R3 (control): with only a damaged "finished" kept, the step takes the retry, it reaches the server, and the step is not completed', async () => {
+    const kept = await twoKept(4, 'only');
+    const retry = await b.keepAnswer(kept.sid, kept.items[0].id);
+    const session = await sessionRecord(page, kept.sid);
+    assert.deepEqual([retry.admitted, session.state, session.closedBy, session.reason], [true, 'unfinished', null, 'damage']);
+    assert.equal(outcomeOf(await b.flush(), retry.opId).state, 'stored');
+    const server = await lab.server(kept.sid);
+    assert.deepEqual([server.status, server.attempts.length, server.attempts.includes(retry.opId)], ['in-progress', 5, true]);
+    // The step is then finished in the ordinary way, so that the next check starts a new one.
+    const finished = await a.keepFinished(kept.sid);
+    assert.equal(outcomeOf(await a.flush(), finished.opId).state, 'stored');
+    assert.equal((await lab.server(kept.sid)).status, 'completed');
+    await emptyQueue(page);
+  });
+
+  await step('QB-R3: with a damaged first "finished" and a healthy second one on its way, a retry is not admitted: the step stays closing for the second, which completes it, and no answer is refused', async () => {
+    const kept = await twoKept(4, true);
+    const damagedRecord = await opRecord(page, kept.first.opId);
+    const { retry, session, sent, answersSentByB } = await retryWhileFinishedLeaves(kept);
+    assert.equal(retry.admitted, false, 'not admitted while a "finished" that will be sent is waiting');
+    assert.deepEqual([session.state, session.closedBy], ['closing', kept.second.opId], 'the step is now closed by the healthy "finished"');
+    assert.equal(outcomeOf(sent, kept.second.opId).state, 'stored');
+    assert.equal(answersSentByB, 0, 'the retry was never sent');
+    const server = await lab.server(kept.sid);
+    assert.deepEqual([server.status, server.attempts.length, server.attempts.includes(retry.opId)], ['completed', 4, false]);
+    const records = await queueRecords(page);
+    assert.deepEqual(records.ops.filter((o) => o.opId === retry.opId).map((o) => [o.state, o.reason]), [['not-admitted', 'closed-here']]);
+    assert.equal(records.ops.some((o) => o.state === 'refused'), false, 'never admitted and then refused');
+    assert.deepEqual(records.ops.find((o) => o.opId === kept.first.opId), damagedRecord, 'the damaged record is left exactly as it was');
+    assert.equal((await sessionRecord(page, kept.sid)).state, 'closed');
+    assert.deepEqual([(await a.state()).damaged, (await a.state()).notCounted], [1, 1], 'the damage and the retry that was not counted are both reported');
+    await emptyQueue(page);
+  });
+
+  await step('QB-R3: when the server refuses that second "finished" because a question has no answer, the step is unfinished and takes answers again', async () => {
+    const kept = await twoKept(3, true);
+    assert.deepEqual(outcomeOf(await a.flush(), kept.second.opId), { state: 'refused', code: 'stage_incomplete' });
+    const session = await sessionRecord(page, kept.sid);
+    assert.deepEqual([session.state, session.closedBy, session.reason], ['unfinished', null, 'stage_incomplete']);
+    assert.equal((await lab.server(kept.sid)).status, 'in-progress');
+    const last = await b.keepAnswer(kept.sid, kept.items[3].id);
+    const third = await a.keepFinished(kept.sid);
+    assert.deepEqual([last.admitted, third.kept], [true, true]);
+    const sent = await a.flush();
+    assert.deepEqual([outcomeOf(sent, last.opId).state, outcomeOf(sent, third.opId).state], ['stored', 'stored']);
+    assert.deepEqual([(await lab.server(kept.sid)).status, (await lab.server(kept.sid)).attempts.length], ['completed', 4]);
+    assert.equal((await opRecord(page, kept.first.opId)).state, 'waiting', 'the damaged record is still there');
+    await emptyQueue(page);
+  });
+}
+
 await runChecks('Answer-queue checks, the screen after a step and damage beside a "finished"', async (lab) => {
   const a = await lab.tab('one');
   const p = onPage(lab, a);
   await whatTheScreenSays(lab, a, p);
   await damagedAnswerAndFinishing(lab, a, p);
   await damageOnTheOpenStep(lab, a, p);
-  assert.deepEqual(a.page.problems.filter((x) => !/Failed to load resource|Failed to fetch|ERR_BLOCKED_BY_CLIENT|409|422|400/.test(String(x))), []);
+  const b = await lab.tab('two');
+  await twoFinished(lab, a, b);
+  for (const tab of [a, b]) assert.deepEqual(tab.page.problems.filter((x) => !/Failed to load resource|Failed to fetch|ERR_BLOCKED_BY_CLIENT|409|422|400/.test(String(x))), []);
 });

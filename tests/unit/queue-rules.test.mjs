@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { wellFormed, canonical, contentOf, digestOf, outcomeOf, stopsSending, admits, raisesCount, closingWith, finishedReply, oldAnswerReply, closingWithoutFinished, labelFor } from '../../site/js/queue.js';
+import { wellFormed, canonical, contentOf, digestOf, outcomeOf, stopsSending, admits, raisesCount, closingWith, finishedReply, oldAnswerReply, soundClosing, labelFor } from '../../site/js/queue.js';
 import { canonical as serverCanonical } from '../../api/src/canonical.js';
 
 const answerOp = (extra = {}) => {
@@ -122,11 +122,18 @@ test('a reply about an old-list answer, row by row of the plan\'s table', () => 
   for (const state of ['offline', 'signed-out', 'unavailable', 'changed']) assert.equal(oldAnswerReply(undefined, identity, { state }, 'B', 10), null, state);
 });
 
-test('a session that says closing with nothing waiting to close it is damage', () => {
-  assert.equal(closingWithoutFinished({ state: 'closing' }, false), true);
-  assert.equal(closingWithoutFinished({ state: 'closing' }, true), false);
-  assert.equal(closingWithoutFinished({ state: 'closed' }, false), false);
-  assert.equal(closingWithoutFinished(undefined, false), false);
+test('a session that says closing although the "finished" closing it will not be sent is damage: it stays closing while another "finished" will be sent', () => {
+  const closing = { owner: 'f.c', sessionId: 's', state: 'closing', closedBy: 'gone', reason: null, seen: 4 };
+  // Nothing wrong: the same record comes back.
+  assert.equal(soundClosing(closing, ['gone']), closing);
+  assert.equal(soundClosing(closing, ['other', 'gone']), closing);
+  for (const session of [undefined, { state: 'closed', closedBy: 'gone' }, { state: 'stopped' }, { state: 'unfinished' }, { seen: 2 }]) assert.equal(soundClosing(session, []), session);
+  // Another "finished" will be sent: still closing, now closed by the earliest of them (QB-R3).
+  assert.deepEqual(soundClosing(closing, ['second', 'third']), { ...closing, closedBy: 'second' });
+  assert.equal(admits(soundClosing(closing, ['second'])), false);
+  // None will be sent: unfinished, and answers are taken again.
+  assert.deepEqual(soundClosing(closing, []), { ...closing, state: 'unfinished', closedBy: null, reason: 'damage' });
+  assert.equal(admits(soundClosing(closing, [])), true);
 });
 
 test('the label for the parent carries the question and the answer as the child saw it, and no answer key', () => {

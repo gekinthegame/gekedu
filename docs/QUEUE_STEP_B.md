@@ -2,7 +2,7 @@
 
 Done 2026-12-07 by the builder (Claude), on the parent's direct word "Start step B" of the same
 day, after Codex accepted [step A](QUEUE_STEP_A_AUDIT.md). It carries out
-[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.** Codex's first audit did not accept it ([QB-I1 and QB-I2](QUEUE_STEP_B_AUDIT.md)), and its re-audit closed those two and found two more ([QB-R1 and QB-R2](QUEUE_STEP_B_REAUDIT.md)); the repairs are in the last two sections of this record.
+[the plan](ANSWER_QUEUE_REPAIR.md) at revision 6. **Not accepted until Codex has audited it.** Codex's first audit did not accept it ([QB-I1 and QB-I2](QUEUE_STEP_B_AUDIT.md)), and its re-audit closed those two and found two more ([QB-R1 and QB-R2](QUEUE_STEP_B_REAUDIT.md)); its second re-audit closed those and found one more ([QB-R3](QUEUE_STEP_B_REAUDIT_2.md)), in the extra change of the second repair. The repairs are in the last three sections of this record.
 Nothing was published, pushed or put online, and the real `.local-data-v2/` was not opened.
 
 Step B changes what the application does, in the two places the plan names: how a child's device
@@ -401,3 +401,85 @@ function was split in two, nothing else.
 - The "finishing a step" sweep has the limits of the other sweeps, stated above. Requests of the
   sender that leave after the change carry the child they were written for, as before.
 - Open pages still on the code of commit `3072597` or older keep these two defects until reloaded.
+
+## Third repair, after Codex's second re-audit (QB-R3)
+
+Codex's second re-audit of 2026-12-08 ([QUEUE_STEP_B_REAUDIT_2.md](QUEUE_STEP_B_REAUDIT_2.md))
+closed QB-R1 and QB-R2 and did not accept the step. It found one defect, in the extra change the
+second repair made and disclosed (a damaged "finished" no longer keeps its step closed). It was
+confirmed and is repaired here, inside the step the parent authorised. Two files of the site
+changed (`queue.js`, `queue-store.js`); the server did not. Evidence is in
+`docs/audits/queue-step-b-repair-3-2026-12-08/`. **Not accepted until Codex has audited it again.**
+
+### QB-R3: a step reopened although another "finished" was on its way
+
+With two "finished" operations kept for a step and the first one (named as closing the step)
+damaged, the second repair reopened the step to answers. A retry was then admitted while the
+healthy second "finished" was already leaving; it completed the step, and the admitted retry was
+refused by the server. Nothing was lost or sent as someone else, but the rule "an answer is
+stored before the 'finished' or not admitted" was broken.
+
+The rule is now one function, `soundClosing` in `queue.js`, applied in the same transaction:
+
+| The step says closing, and the "finished" named as closing it | Result |
+| --- | --- |
+| will be sent | nothing changes |
+| will not be sent, and another "finished" of the step will | the step stays closing, now closed by the earliest of those; no answer is admitted |
+| will not be sent, and no other will | the step is unfinished and takes answers again |
+
+The same repaired record is now also used when a reply to a "finished" is applied
+(`settleFinished`). Without that, a refusal of the second "finished" would have left the step
+closing until the next answer was tried.
+
+The plan's sentence on this (deliverable 4 of [the plan](ANSWER_QUEUE_REPAIR.md), "No page holds
+anything while it sends") said only "treated as unfinished". Codex asked for it to be clarified;
+it now states the three cases above and is marked as clarified on 2026-12-08. Nothing else in the
+plan changed.
+
+### New checks
+
+Four more steps in `tests/browser/queue-done.e2e.mjs` (12 in all), driving the page's own queue
+module in two tabs against the real server, as Codex's probe does:
+
+- control: two healthy "finished"; a retry tried while one leaves is not admitted; completed;
+- control: only a damaged "finished"; the retry is admitted and reaches the server; the step is
+  not completed by it;
+- the defect: damaged first, healthy second stopped just before it leaves; the retry is not
+  admitted, the step is closed by the second, which completes it with the four answers; the
+  retry is never sent and is shown as not counted; no record is "refused"; the damaged record
+  is unchanged;
+- the refusal: three answers stored, the second "finished" is refused (`stage_incomplete`); the
+  step is unfinished, takes the missing answer, and a third "finished" completes it.
+
+One existing unit test was replaced: the test of `closingWithoutFinished` in
+`tests/unit/queue-rules.test.mjs`, because that function is gone. Its replacement tests
+`soundClosing` for every row of the table and for the records that must come back unchanged. No
+other existing test and no test equipment changed. `tests/queue-removals.mjs` has three new
+removals (the middle row, in Chrome and in the unit test; and the use in `settleFinished`).
+
+### Results on the repaired files
+
+| Check | Result |
+| --- | --- |
+| `npm test` | 258 of 258 |
+| `npm run test:queue` (seven files) | pass, 85 steps |
+| `npm run test:browser` (eight existing suites) | pass, 82 steps |
+| `npm run test:harness` | 67 of 67 when run alone. In the long run before it, check B15 failed once more (log kept as `first-harness-run-failed.log`); the harness files are unchanged |
+| `check:scope`, `check:publish`, `test:clean` | pass |
+| `node tests/queue-removals.mjs` | 39 removals, each noticed at the step named; 9 controls pass |
+| `node tests/mutation-families.mjs` | 141 of 141 noticed; 28 claimed equivalent; three controls pass |
+| AIslop 0.16.1, same rules and scope as before | 100 on the main scope (23 files); 97 on 14 test files scanned as byte-identical copies (the same one finding) |
+
+All but the harness rerun ran one after another in a single run on the final files; logs and exit
+codes are in the evidence folder.
+
+### Limits of this third repair
+
+- The interleaving is arranged by the test: the damage is written into storage and the request is
+  stopped before it leaves. It shows the case is handled, not how often it could happen.
+- The retry in the defect case is kept as not counted and shown to the parent, like any answer
+  tried while a step is being finished.
+- A step is repaired when an answer or a "finished" is kept for it or a reply to a "finished" is
+  applied, not at other times; until then its record still names the damaged "finished".
+- The limits of the first two repairs stand.
+- Open pages still on the code of commit `1383a87` or older keep this defect until reloaded.

@@ -107,6 +107,13 @@ const REMOVALS = [
     find: '&& o.sessionId === ref.sessionId && willBeSent(o));', put: "&& o.sessionId === ref.sessionId && o.state === 'waiting');", check: DONE, fails: 'FAIL QB-R2: a damaged answer of the step does not hold' },
   { what: 'QB-R2: a damaged "finished" does not keep its step closed', file: 'site/js/queue-store.js',
     find: 'filter((o) => mine(o) && willBeSent(o))', put: "filter((o) => mine(o) && o.state === 'waiting')", check: DONE, fails: 'FAIL QB-R2: a damaged "finished" does not keep its step closed' },
+  // Second re-audit finding QB-R3 (docs/QUEUE_STEP_B_REAUDIT_2.md).
+  { what: 'QB-R3: a step left closing by a damaged "finished" stays closing while another "finished" will be sent', file: 'site/js/queue.js',
+    find: '  if (closers.length > 0) return { ...session, closedBy: closers[0] };\n', put: '', check: DONE, fails: 'FAIL QB-R3: with a damaged first "finished" and a healthy second one' },
+  { what: 'the same rule, as the unit tests see it', file: 'site/js/queue.js',
+    find: '  if (closers.length > 0) return { ...session, closedBy: closers[0] };\n', put: '', check: UNIT_RULES, fails: 'it stays closing while another "finished" will be sent' },
+  { what: 'QB-R3: a reply to a "finished" is applied to the step as repaired, so a refusal of the one now closing it reopens it', file: 'site/js/queue-store.js',
+    find: '(await soundSession(s, owner, ref.sessionId)) ?? { owner, sessionId: ref.sessionId };', put: '(await sessionOf(s, owner, ref.sessionId)) ?? { owner, sessionId: ref.sessionId };', check: DONE, fails: 'FAIL QB-R3: when the server refuses that second "finished"' },
 ];
 const CONTROLS = [UNIT_RULES, UNIT_SERVER, TABS, FINISH, REPLIES, OLD, RECORDS, WAITS, DONE];
 

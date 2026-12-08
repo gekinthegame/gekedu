@@ -109,8 +109,19 @@ export function oldAnswerReply(record, identity, outcome, bytes, now) {
   return null;
 }
 
-/** A session found closing although the "finished" closing it is not waiting: that is damage. */
-export const closingWithoutFinished = (session, finishedIsWaiting) => session?.state === 'closing' && !finishedIsWaiting;
+/**
+ * A session found closing although the "finished" named as closing it will not be sent: that is
+ * damage. `closers` are the ids of the "finished" operations of the session that will be sent,
+ * earliest first. While one of them remains the session stays closing, now closed by the earliest
+ * of them, so no answer is admitted that it could overtake (audit finding QB-R3). Only with none
+ * left does the session become unfinished and take answers again. Returns the same record when
+ * nothing is wrong.
+ */
+export function soundClosing(session, closers) {
+  if (session?.state !== 'closing' || closers.includes(session.closedBy)) return session;
+  if (closers.length > 0) return { ...session, closedBy: closers[0] };
+  return { ...session, state: 'unfinished', closedBy: null, reason: 'damage' };
+}
 
 const CHOICE_UNKNOWN = 'a choice';
 /** What the parent is shown for an uncounted answer: no name and no answer key. */

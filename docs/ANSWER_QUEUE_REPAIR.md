@@ -239,8 +239,13 @@ own record:
   admitted.
 - **No page holds anything while it sends.** The whole state is in the database, so a sender that
   disappears leaves nothing locked: the next send by any page picks the operation up again. If a
-  session is found closing while the operation named in `closedBy` is not waiting (which the rules
-  above cannot produce; it would mean damage), it is treated as unfinished and reported.
+  session is found closing while the operation named in `closedBy` is not waiting, or is a record
+  that will never be sent (which the rules above cannot produce; it would mean damage), then, in
+  the same transaction: while another "finished" of that session is waiting and will be sent, the
+  session stays closing and `closedBy` becomes the earliest of them, so that no answer is admitted
+  which that "finished" could overtake; only when none is left is the session treated as
+  unfinished and reported. (Clarified 2026-12-08 after audit finding QB-R3; the sentence used to
+  say "treated as unfinished" without the case of another "finished" still waiting.)
 **A "finished" names what it has seen (answers AQ4-P1).**
 
 - The server reports, with every stored answer, every session it hands out, and every
