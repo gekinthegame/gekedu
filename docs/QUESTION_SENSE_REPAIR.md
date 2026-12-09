@@ -265,3 +265,12 @@ are kept in `round-2/first-attempt/`.
   server was not touched; the repair still reaches a child only after the parent restarts it.
 - Codex's note that an already-waiting answer was not sent on a synthetic "online" event
   without a reload is about the queue, not this repair, and is not addressed here.
+
+## Re-audit result, 2026-12-08
+
+Codex's independent re-audit of commit `a36c4b4` ([CLAUDE_0076_REAUDIT.md](CLAUDE_0076_REAUDIT.md))
+**accepts the question repair locally** and closes QS-I1 and QS-V1. It takes effect on the
+parent's own server only after the parent restarts it; sessions already open or set aside keep
+their original questions. The stylesheet's overflow repair is verified in the same re-audit;
+the interface's full acceptance still waits on how stylesheets meet the 90 rule (the parent's
+decision) and on a real 200% browser zoom check.

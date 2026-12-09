@@ -1,21 +1,21 @@
 # The lesson format (plan step 4): deliverables and checks
 
-**Draft 2, 2026-12-08 (draft 1 plus the parent's three answers and the replies of Clapp and AG). A plan for review. Nothing is built and no application file changes.**
-The parent said directly "Yes" to writing these deliverables. Building any part needs the
-parent's word at that time, after Codex's review of this plan.
+**Draft 3, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
+Draft 3 answers Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
+findings LF-P1 to LF-P5); section 9 lists what changed. The parent said directly "Yes" to
+writing these deliverables. Building any part needs the parent's word at that time.
 
-Sources: [NEW_PLAN.md](../NEW_PLAN.md) build order step 4; decisions D1, D13 to D17 and D21 in
-[PLAN_DECISIONS.md](PLAN_DECISIONS.md); [WORKSHEET_DESIGN.md](WORKSHEET_DESIGN.md);
+Sources: [NEW_PLAN.md](../NEW_PLAN.md) build order step 4; decisions D1, D13 to D17, D21 and
+D24 to D26 in [PLAN_DECISIONS.md](PLAN_DECISIONS.md); [WORKSHEET_DESIGN.md](WORKSHEET_DESIGN.md);
 [GAME_INTEGRATION_CONTRACT.md](GAME_INTEGRATION_CONTRACT.md) sections 2, 7, 9 and 11; the
-existing packs (`api/src/packs.js`); the seven worksheet packages under
+existing packs (`api/src/packs.js`); the worksheet packages under
 `content/worksheets/grade-2/math/`.
 
-"The author" below is the curriculum and worksheet author: **Clapp**, by the parent's direct
-answer on 2026-12-08 (D24), replacing AG in D21. AG keeps games and art.
+"The author" is the curriculum and worksheet author: **Clapp** (D24). AG keeps games and art.
 
-**Decided by the parent on 2026-12-08, directly (D24 to D26):** Clapp is the author; a lesson
-may be released before its game exists; the author's print pages travel with the lesson as
-plain pages with no script (choice (a) in section 4).
+**Already decided by the parent, directly, 2026-12-08:** Clapp is the author (D24); a lesson
+may be released before its game exists (D25); the author's print pages travel with the lesson
+as plain pages with no script (D26). What is not approved is building any of this.
 
 ## 1. What this step is for
 
@@ -27,224 +27,254 @@ refuses a source which breaks its rules.
 
 ## 2. What was found in the existing files
 
-Read on 2026-12-08. These are observations for the format, not audit findings.
+Read on 2026-12-08. Observations for the format, not audit findings.
 
-1. **The seven worksheet packages do not share one shape.** In the three oldest, "apply and
-   explain" is a single object with `reviewMode`; in the four newer it is a list with
-   `gradingMode`. Older items carry a `deviceControl`; the Map 2 items carry none, and their
-   controls live in a separate script-side table. The answer keys use at least six different
-   shapes (`answer`, `correctIndices`, `difference` with `checkEquation`, `correctValue`, and
-   others). A server cannot grade from that without one rule per shape.
-2. **The on-device worksheets grade in the page.** That is right for a preview and not for the
-   application, where the key stays on the server (WORKSHEET_DESIGN.md, "Assessment and
-   records").
-3. **The game previews hold their own questions.** The integration contract already says a
-   connected game holds none; the lesson must supply them.
-4. **The print pages are hand-kept HTML beside the JSON.** Codex's QG-R1 (12 of 39 tasks
-   missing on the device) is what happens when two copies are kept by hand.
-5. **The old pack format teaches one standard through five fixed stages with generated
-   questions written by the builder.** Under D21 the builder writes no new question content.
+1. **The seven older worksheet packages do not share one shape.** "Apply and explain" is an
+   object in three and a list in four; older items carry a `deviceControl` and the Map 2 items
+   none; the keys use at least six shapes. A server cannot mark from that without one rule
+   per shape.
+2. **The on-device worksheets mark in the page.** Right for a preview; in the application the
+   key stays on the server.
+3. **The game previews hold their own questions.** A connected game holds none.
+4. **Print pages kept by hand beside the data drift.** Codex's QG-R1 (12 of 39 tasks missing
+   on the device) is the example. Clapp's M1-L04 package already generates its pages from its
+   data with the author's own tool, and Codex confirmed they rebuild byte for byte.
+5. **The old pack format uses generated questions written by the builder.** Under D21 the
+   builder writes no new question content.
 
-## 3. Proposal: what one lesson version contains
+## 3. What one lesson version contains
 
 One folder per lesson version, server-side only, never in `site/` and never in a game bundle.
 
 | Part | Holds | Who may ever see it |
 | --- | --- | --- |
-| `lesson.json` | Identity, standards, world, teaching text, every question without its answer, the worksheet's order, the game stages, the checks | Parent and operator in full. A child receives it one screen or one question at a time |
-| `key.json` | For every question: the answer rule, accepted alternatives, the explanation, the hint policy, and for written work the parent's review guide | Server, parent and operator. Never a child's browser, never a bundle |
-| Print pages | The student sheet(s) and the parent guide, as plain pages with no script | Student sheets: parent, and the child once approved. Guide: parent only |
+| `lesson.json` | Identity, the standard, world, teaching blocks, every question without its answer, the worksheet's order, the game stages, the checks | Parent and operator in full. A child receives it one screen or one question at a time |
+| `key.json` | For every question: the answer rule, accepted alternatives, the explanation, and for written work the parent's review guide | Server, parent and operator. Never a child's browser, never a bundle |
+| Print pages | The student sheet(s) and the parent guide, as plain pages with no script (D26) | Student sheets: parent, and the child once approved. Guide: parent only |
 | Pictures | Only by reference to a pinned theme kit (id, version, hash), as packs do today | As the theme kit allows |
 
 **3.1 Identity and place.** `lessonId`, `version`, grade, subject, map and position in the
-sequence, title, the Florida standard codes (each must exist in
-`inputs/standards/standards.json`), skill ids and prerequisites. A version is never edited
-after release; a change is a new version that each parent approves again, as today.
+sequence, title, skill id, prerequisites. A version is never edited after release; a change is
+a new version that each parent approves again, as today.
 
-**3.2 Teaching content.** The worksheet's first three sections as the author already writes
-them: goal and preparation, teach the idea, worked examples. Text and references to pictures;
-no script and no page markup.
+**3.2 One assessed standard per lesson (LF-P5).** A lesson in this version of the format
+declares **exactly one** standard, which must exist in `inputs/standards/standards.json`. Every
+question gives evidence for that standard, and the mastery check's pass mark decides mastery
+of that standard and nothing else. A lesson declaring two is refused. Every existing lesson and
+worksheet package is already one standard. Assessing several standards in one lesson needs its
+own rules (how many questions each, what is recorded when one fails) and is not designed here;
+until it is, such a lesson cannot be released. Thinking-habit codes (MTR) may be listed for
+the parent's reflection; they are never assessed.
 
-**3.3 Questions: one list, each written once.** Every question has a stable id, the standard
-and skill it gives evidence for, an **item type** from the register in 3.4, its prompt, and
-the data its type needs. Its answer is in `key.json` under the same id. A question is then
-*used* by reference: in a worksheet section, in a game stage, in a check. The worksheet on
-paper, the worksheet on the device and the game therefore cannot drift apart, because none of
-them holds its own copy.
+**3.3 Teaching blocks.** The worksheet's first three sections (goal and preparation, teach the
+idea, worked examples) are lists of **teaching blocks**: each has an id, a kind (text, list,
+worked step, vocabulary entry) and its words, and may show a figure. Worked examples show
+their solutions on purpose. Teaching blocks hold no questions and nothing is marked.
 
-**3.4 Item types are registered, with the server's marking rule written and tested first.**
-A lesson that uses an unregistered type is refused. The register starts with the three types
-the game contract already accepts (`number-entry`, `choose-one`, `build-number`). The existing
-worksheets need more. Proposed for the first version, each to be specified in the build step:
+**3.4 Questions: one list, each written once.** Every question has a stable id, an **item
+type** from the register in 3.5, its prompt, and the data its type needs (options, field
+labels, units, a figure). Its answer is in `key.json` under the same id. A question is then
+*used* by reference: in a worksheet section, a game stage, a check. The device worksheet and
+the game are drawn from this list and hold no copy. The print pages are a second copy by
+nature (D26); section 4 says how they are held to the list.
 
-| Type | Needed by (existing worksheets) | Marked by |
+**3.5 Item types are registered, with the server's marking rule written and tested first.**
+The register starts with the three types the game contract accepts (`number-entry`,
+`choose-one`, `build-number`). Proposed additions for the first version:
+
+| Type | Needed by | Marked by |
 | --- | --- | --- |
 | `choose-many` | "select ALL expressions that equal 64" | Server: exactly the right set |
-| `multi-field` | standard, expanded and word form of one number; "solve, then write the checking equation" | Server, field by field, each with its own rule |
+| `multi-field` | several answers to one prompt | Server, field by field, each with its own rule |
 | `equation` | a field inside `multi-field` | Server: the equation is true and uses the required numbers; order of addends free |
-| `number-words` | word form | Server: written rules for accepted spellings (hyphen, "and", capitals), agreed with the author |
+| `number-words` | word form | Server, by the five rules below |
 | `written` | "explain why…" | **Parent only.** The server keeps the child's words and never marks them |
-| `value-and-written` | "find the true answer and explain" | Server marks the value; the parent reviews the explanation; the two are recorded separately |
+| `value-and-written` | "find the true answer and explain" | Server marks the value; the parent reviews the explanation; recorded separately |
 
-**Marking rules a type must support (from Clapp0008).** A `number-entry` answer rule is one
-value, a written set of values, or an inclusive range ("any whole number from 35 to 39"), so a
-question with many right answers is marked as the author means it. The reading sheet shows the
-rule as written, with every value of a set and both ends of a range.
+A `number-entry` rule is one value, a written set of values, or an inclusive range ("any whole
+number from 35 to 39"). The reading sheet shows the rule as written.
 
-**Numbers written in words.** Clapp0009 reports the parent's answers to five proposed rules;
-the builder has them as relayed until the parent confirms them directly:
+**Numbers written in words** (Clapp0009 reports these as the parent's answers; Codex's review
+records them; the builder holds them as relayed until the parent says so directly):
 
 1. Capital letters, extra spaces, spaces at the ends and commas are ignored.
-2. A hyphen or a single space between the tens word and the ones word are both right
-   ("twenty-one", "twenty one").
+2. A hyphen or a single space between the tens word and the ones word are both right.
 3. "and" straight after "hundred" is accepted; the key shows the form without it.
 4. Any digit in the answer makes it wrong.
-5. A misspelling is wrong ("fourty" is wrong), because writing the word is the skill.
+5. A misspelling is wrong ("fourty").
 
-These become the `number-words` rule and its tests (F5) once confirmed.
+Each rule gets an accepting and a refusing test (F5).
 
-Not in the first version: number-line, ordering and comparison controls (used by M1-L03),
-and `pick-target` (game contract section 9). Each is added the same way when a lesson needs
-it. Until then a lesson that needs one cannot be released in this format, and that limit is
-stated in the lesson's review, not hidden.
+Not in the first version: number-line, ordering and comparison controls, and `pick-target`
+(contract section 9). A lesson that needs one cannot be released in this format yet, and
+that limit is stated in the lesson's review.
 
-**3.4a Figures (from Clapp0008).** A question or a worked example may show a figure that is
-looked at, not operated: a number line, a base-ten picture. A figure is data of a registered
-kind (for a number line: lowest, highest, step, which marks carry a label, where a point
-sits), and the print page and the device both draw it from that data. Rule: `lesson.json`
-holds only what is drawn. A label the child is asked to supply is not in the figure; it is
-the answer, in `key.json`. Where a point sits is necessarily visible, since reading it is the
-task. The checker refuses a figure of an unregistered kind and reports (F9) a figure whose
-labels include its own question's answer.
+**3.6 Figures.** A figure is looked at, not operated: a number line, a base-ten picture. It is
+data of a **registered kind** (for a number line: lowest, highest, step, which marks carry a
+label, where a point sits). `lesson.json` holds only what is drawn; a label the child must
+supply is the answer and lives in `key.json`. Where a point sits is necessarily visible, since
+reading it is the task. Every figure also carries a **description in words** that gives the
+same information as the drawing without the withheld label, for example "the point is six
+one-unit jumps to the right of 20" (Codex's M1L04-I2). A kind is registered with three things:
+its data rules, its description rule, and a **print verifier** (section 4).
 
-**3.5 Where the questions are used.**
+**3.7 Where questions are used, and which host must support them (LF-P2).**
 
-- **Worksheet.** The six sections in order, each a list of question ids. Print numbering and
-  device numbering both come from this list.
-- **Game stages.** A stage is an **ordered list of segments** (from AG0052). Each segment
-  has a decoration role from the bundle's list (`tutorial`, `main`, `bonus`, `boss`) and a
-  draw: named questions, or a number taken from a pool by the session's seed. AG's first
-  game needs this: one build, then three ring questions, six times over, then six boss
-  rounds, 30 questions in one stage. A stage may also carry one decoration tag (`scene`,
-  for example `chapter-2`) so a shared game shows the right backdrop without knowing lesson
-  ids. Roles and scene change nothing that counts (contract section 7, rule 8). Teaching
-  and practice only; a game shows right and wrong per item, so checks are never played
-  through it. A continuing game's next lesson is the next lesson's own stage (D17).
-- **Checks.** The mastery check and the review, as the calm screens that exist today: at
-  least 8 and 4 questions, a pass mark, no hints, answers never sent. Presentation (P1) is
-  unchanged.
+- **Worksheet.** Six sections in order: three of teaching blocks, then guided practice,
+  independent practice and apply-or-explain as lists of question ids, plus an optional
+  extension. Print and device numbering both come from these lists. Every type used here
+  must be one the worksheet host supports (all registered types).
+- **Game stages.** A stage is an ordered list of segments (AG0052), each with a decoration
+  role from the bundle's list (`tutorial`, `main`, `bonus`, `boss`) and a draw (3.8). A stage
+  may carry one `scene` tag. Roles and scene change nothing that counts. **Only the types a
+  game stage can reach, by name or through a pool, must be on the pinned bundle's list.** A
+  worksheet may hold `written` work beside a game that only shows `number-entry`.
+- **Checks.** The mastery check and the review, as the calm screens of today: at least 8 and
+  4 questions, a pass mark, no hints, answers never sent. Types here must be ones the check
+  screens support; `written` is never in a check. Presentation (P1) is unchanged.
 
-**3.6 Fresh questions without a builder-written generator.** A stage or check may draw from
-a **pool** the author wrote: "ask 10 of these 24". The server picks by the session's seed, so
-a session can be rebuilt exactly, as now. A pool may also be a **family**: one prompt with a
-written table of values and their answers. Every question a child can meet is therefore one
-the author wrote and a reviewer can read. The builder's existing generators stay for the old
-pack only. This is how the "What number is 6?" fault is kept out: there is no unread edge of
-a range.
+**3.8 Pools and draws: the exact rules (LF-P4).**
 
-**3.7 The paired game is pinned, and optional.** If present: bundle id, version and manifest
-hash; the lesson's item types must all be on the bundle's list. If absent, the lesson is a
-worksheet-and-check lesson (decided, D25).
+1. **Identity.** A question's identity is its id. A **family** is one prompt pattern with a
+   table of rows; each row has its own id, and its identity is `family/row`. Two identities
+   whose prompt and data come out the same are refused as duplicates.
+2. **A pool** is a named list of identities. A **draw** is "these named questions" or
+   "N from pool P".
+3. **No repeats in one sitting.** Within one game stage or one check, an identity can be
+   asked once. To keep that checkable by counting, an identity may be reachable from only one
+   place in a stage: pools used in the same stage may not overlap each other or the named
+   questions, and when one pool is drawn from more than once the counts are added. A stage
+   that asks for more than its pools hold is refused.
+4. **The draw is fixed by the lesson version and the seed.** The pool is put in a fixed order
+   by identity (so the order the author typed it in does not matter), then shuffled by a
+   number worked out from the lesson version's hash, the stage or check name, the segment's
+   position and the session's seed; the first N are taken, in that shuffled order. The same
+   session can always be rebuilt.
+5. **Checks do not reuse taught questions.** An identity used by a check may not be used by
+   the worksheet or by a game stage of the same lesson. The mastery check and the review may
+   share a pool.
+6. **Retakes are not promised to be different.** A new sitting has a new seed, but a pool of
+   10 asked 10 at a time gives the same questions. The reading sheet states, for each check,
+   how many it asks of how many, so the reviewer sees how fresh a retake can be.
 
-**3.8 Video.** One optional reference field, which must be empty in this version. D14 and
-D15 are open; no storage or player is designed here.
+There are no builder-written generators in this format. Every question a child can meet is a
+written question or a written row that a reviewer can read.
 
-**3.9 What the format does not decide.** Map and reward completion (D1), race time (D2),
-certificates (D19), the release system for game bundles (contract section 11), and how the
-on-device worksheet looks. The author keeps the design of both worksheet formats.
+**3.9 The paired game is pinned, and optional (D25).** If present: bundle id, version and
+manifest hash. If absent, the lesson is a worksheet-and-check lesson. Adding the game later is
+a new lesson version.
 
-## 4. Print pages: the one real choice in this draft
+**3.10 Video.** One optional reference field that must be empty in this version. That is a
+placeholder only. The requirement that every lesson has a video (D13 to D16) is not met by
+it and waits on D14 and D15.
 
-The application must not run an author's script on its own pages, and today's print pages
-carry a small print-button script. Two ways to meet both needs:
+**3.11 Not decided here.** Map and reward completion (D1), race time (D2), certificates
+(D19), the release system for game bundles, and how the on-device worksheet looks.
 
-- **(a) Chosen by the parent (D26): the author's print pages travel in the lesson folder as plain pages.**
-  No script at all (the application supplies the print button), no outside addresses, no
-  inline handlers. Each question on a page is marked with its id. The checker confirms every
-  worksheet question appears exactly once, in order, on the student page, and that the
-  student page contains no text from `key.json`'s answer fields. The author keeps full
-  control of the layout.
-- **(b) The application draws the print page from `lesson.json`.** No second copy can exist,
-  but the layout becomes the builder's work, which the parent gave to the author.
+## 4. Print pages and how they are held to the lesson (LF-P1)
 
-The on-device worksheet is drawn by the application from `lesson.json` in either case,
-because it must send answers to the server.
+D26 stands: the author's own layout, as plain pages with no script, no outside addresses and
+no inline handlers; the application supplies the print button. The author is free to generate
+the pages from `lesson.json` with the author's own template tool, as Clapp already does.
+However they are made, the checker treats them as a second copy and compares content, not
+only ids:
 
-## 5. The work in parts (one at a time; each needs the parent's word)
+- **Every block is marked** with the id of its teaching block or question, and its parts are
+  marked by role: prompt, each option, each field label, unit, each worked step.
+- **Words must match.** The text of each marked part must equal the lesson's text for that
+  part (differences in spacing and line breaks aside). Options must be the same options in
+  the same order. A page whose question 3 says 54 where the lesson says 53 is refused.
+- **Completeness and order.** Every teaching block and worksheet question appears exactly
+  once, in the lesson's order, with the lesson's numbering. The parent guide's answers are
+  compared with `key.json` the same way.
+- **Figures.** Each drawn figure is marked with its kind, and its marks carry their values
+  (each tick, each label, the point). The kind's **print verifier** reads the drawing and
+  confirms it shows the lesson's data: the same ends and step, the same labels and no
+  others, the point at the right place between its neighbours. The figure's description in
+  words must be on the page as the drawing's text alternative and match the lesson's. A
+  figure kind with no verifier cannot be used.
+- **Answer spaces are empty.** The places where a child writes are marked and must contain
+  nothing.
+- **Unmarked text** (titles, name line, decoration) is allowed and is listed on the reading
+  sheet for a person to read.
+
+Limit, stated plainly: the verifier reads the marked structure of the drawing, not its
+pixels. A reviewer still looks at the printed page.
+
+## 5. What "no answer reaches a child" means in L1 (LF-P3)
+
+L1 is a checker of files. It can enforce structure; it cannot test delivery, which does not
+exist until L2 and L3 and gets its own tests there.
+
+**Enforced (refused if broken):** `lesson.json` holds no key field; a check question has no
+hint; answer spaces on student pages are empty; a figure holds no withheld label; a student
+page contains no block from the parent guide.
+
+**Advisory (listed for a person, never refused):** a practice or check question whose prompt,
+hint, placeholder or figure description contains one of its own accepted answers. A rounding
+lesson rightly has 50 on its number line and among its choices, so a match is a thing to
+read in context, not a fault. Worked examples are expected to show their answers and are not
+listed.
+
+## 6. The work in parts (one at a time; each needs the parent's word)
 
 | Part | Delivers | Touches the application |
 | --- | --- | --- |
-| **L1** | This format written out exactly, the checker (`npm run lesson:check <folder>`), the item-type register with marking rules for the first types, and a reading sheet for reviewers | No |
-| L2 | The library takes a lesson version as a draft; operator and parent preview (every question with its answer, the game sheet, the print pages); release and withdrawal as today | Yes |
+| **L1** | The format written out exactly, the checker (`npm run lesson:check <folder>`), the type and figure registers with their rules, and the reading sheet | No |
+| L2 | The library takes a lesson version as a draft; operator and parent preview; release and withdrawal as today | Yes |
 | L3 | The on-device worksheet in the application: server marking, drafts, stop and resume, honest save failures, written work kept for the parent | Yes |
 | L4 | Parent's curriculum view and printing at any time | Yes |
 | L5 | A connected game draws a lesson's questions | Yes; needs the game go-ahead |
 
-Only L1 is specified below. L2 to L5 get their own deliverables when their turn comes.
+Only L1 is specified below.
 
-## 6. Part L1: acceptance checks
+## 7. Part L1: acceptance checks
 
-L1 changes nothing under `site/` or `api/` that the running application uses. It adds a
-checker and its tests.
+L1 changes nothing under `site/` or `api/` that the running application uses.
 
 | Check | Passes when |
 | --- | --- |
-| F1 | A complete, well-formed lesson folder is accepted, and the checker says what it read: counts of questions by type, by section, by stage |
-| F2 | Each rule of the format has a test folder that breaks only that rule and is refused with a plain sentence naming the place. Removing any one rule from the checker makes a test fail (a removals run, as for the queue and the question repair) |
-| F3 | No answer can reach a child: `lesson.json` with any key field is refused; a hint on a check question is refused; a student print page containing an answer field's text is reported |
-| F4 | Every question is used at least once and every use points at a question that exists; print order, device order and numbering are the same list |
-| F5 | Every item type's marking rule has tests for right, wrong, malformed and every accepted alternative (for example addends in either order), written before the type is allowed |
-| F6 | Standards and prerequisites exist in `inputs/standards/`; every question's standard is one the lesson declares; each declared standard has questions in practice and in the mastery check |
-| F7 | Theme and game pins name an exact version and hash; "latest" is refused; a lesson whose game does not list one of its item types is refused |
-| F8 | The same folder always gives the same identity (one hash over its files); changing one byte changes it |
-| F9 | **The reading sheet.** One command prints every question a child could meet, with its answer and where it is used, every member of every pool and family included. It also lists, for a person to read, each practice or check question whose prompt, hint or placeholder contains its own answer. It lists; it does not judge. The parent's rule (questions must make sense and teach) is met by people reading this sheet |
-| F10 | `npm test` and every existing suite still pass; the scanner gives 90 or better on the new code with nothing excluded; Codex audits |
-| F11 | **Human checkpoint, not mine to pass:** the author converts one real lesson into the format and the checker accepts it; the parent reads its reading sheet |
+| F1 | A complete lesson folder is accepted, and the checker says what it read: questions by type, by section, by stage, by check |
+| F2 | Each rule has a test folder that breaks only that rule and is refused with a plain sentence naming the place. Removing any one rule from the checker makes a test fail |
+| F3 | Structure of section 5: each enforced rule has a refusing fixture. Controls that must be **accepted**: a worked example showing its answer; a choice list that contains the right answer; a number line labelled with a multiple of ten that is also an answer. A prefilled answer space is refused |
+| F4 | **Print parity (section 4).** With ids and order left intact, each of these is refused: one changed prompt word or number; one changed, missing or reordered option; one changed field label; one changed worked step; one changed figure value, label or point position; a missing or changed figure description; a changed answer in the parent guide |
+| F5 | Every item type's marking rule has tests for right, wrong, malformed and every accepted alternative; each of the five number-words rules has an accepting and a refusing case; set and range rules are tested at both ends |
+| F6 | **One standard.** A lesson with one existing standard is accepted; an unknown standard, two standards, or a prerequisite that does not exist is refused |
+| F7 | **Hosts.** Accepted: a worksheet with `written` work beside a game stage that draws only `number-entry`. Refused: a game stage that can reach, by name or through a pool, a type its bundle does not list; a check containing `written`. Pins name an exact version and hash; "latest" is refused |
+| F8 | **Pools (3.8).** Refused: overlapping pools in one stage; a stage asking more than its pools hold; a pool that exactly meets the count is accepted and yields every member once; duplicate rows; a check identity also used by the worksheet or a game stage. The same lesson and seed give the same questions in the same order; retyping a pool in another order changes nothing; over several thousand seeds no sitting repeats an identity |
+| F9 | One folder always has one identity (a hash over its files); changing one byte changes it |
+| F10 | **The reading sheet.** One command prints every question a child could meet with its answer rule and where it is used, every pool member and family row, each check's "asks N of M", the advisory list of section 5, and the unmarked print text. It lists; it does not judge. The parent's rule that questions make sense and teach is met by people reading it |
+| F11 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code with nothing excluded; Codex audits |
+| F12 | **Human checkpoint, not mine to pass:** the author converts one real lesson (M1-L04 is the candidate) and the checker accepts it; the parent reads its reading sheet |
 
-Test folders for F1 to F8 use invented, plainly labelled test content ("TEST QUESTION 3"),
-which the real server will refuse to import, as it refuses test packs today. The builder
-writes no curriculum question.
+Test folders use invented, plainly labelled content ("TEST QUESTION 3"), which the real server
+will refuse to import, as it refuses test packs today. The builder writes no curriculum
+question.
 
-## 7. Decisions needed
+## 8. Open points and limits
 
-**From the parent: all three answered "yes" on 2026-12-08** (recorded as D24, D25, D26)
-
-- **A. A lesson may be released before its game exists.** Adding the game later is a new
-  lesson version that each parent approves.
-- **B. Print pages: choice (a) in section 4.**
-- **C. Clapp is the author on the record.**
-
-**From the author and AG: answered**
-
-- Clapp0008: M1-L04 needs `number-entry`, `multi-field`, `choose-many`, `choose-one` and
-  `value-and-written`, all in section 3.4, plus set and range rules and figures (now in 3.4
-  and 3.4a). Clapp will make its print pages plain and mark each question with its id when
-  the lesson moves to this format.
-- Clapp0008 and Clapp0009: the number-words rules (section 3.4), with the parent's answers
-  as Clapp reports them.
-- AG0052: the first game to connect would be Skybridge Number Forge, using only
-  `build-number` and `choose-one`; no `pick-target`. Its stages need ordered segments and a
-  scene tag (now in 3.5).
-- **Not taken into this plan:** AG's suggestion of optional starting pieces in `build-number`
-  (a pile already on the board for take-away questions). It changes the game contract's item
-  data (section 9), which the parent agreed as draft 3, so it needs its own small contract
-  change and review when a lesson needs it. No Map 1 lesson does.
-
-**Still needed from the parent**
-
-- A direct word that the five number-words rules in section 3.4 are yours.
-
-**From Codex**
-
-- Review of this plan before any of it is built.
-
-## 8. Limits
-
-- This draft was written from the files as they stood on 2026-12-08; the Map 2 packages are
-  still under Codex's re-audit and may change.
-- The existing seven packages do not fit the proposed shape as they are. Converting them is
-  the author's work and makes new versions; the accepted files stay as they are.
+- **For the parent:** a direct word that the five number-words rules are yours.
+- **Not taken in:** AG's optional starting pieces for `build-number`. It changes the game
+  contract's item data, agreed as draft 3, so it needs its own small contract change when a
+  lesson needs it. No Map 1 lesson does.
 - Written work needs a parent review screen, which does not exist. Until L3 defines it,
-  `written` answers are kept and shown to the parent and count toward nothing.
-- A checker can prove shape and parity. It cannot prove a lesson teaches well.
-- Nothing here is approved by anyone yet.
+  `written` answers are kept, shown to the parent, and count toward nothing.
+- The existing packages do not fit this shape. Converting them is the author's work and
+  makes new versions; accepted files stay as they are.
+- The marked-up print page asks more of the author's template than the M1-L04 preview has
+  today. Clapp has said the scriptless conversion comes when the lesson moves to this format.
+- A checker proves shape and parity. It cannot prove a lesson teaches well.
+
+## 9. What changed from draft 2 (answers to Codex's review)
+
+| Finding | Answer |
+| --- | --- |
+| LF-P1 print parity was ids and order only | Section 4: marked parts, word-for-word comparison, figure verifiers, descriptions, and the F4 fixtures Codex named. The sentence that no format holds a copy is corrected (3.4) |
+| LF-P2 game compatibility checked against every item | 3.7 and F7: only what a game stage can reach; worksheet and check types judged against their own hosts; both fixtures added |
+| LF-P3 answer-text rule against teaching | Section 5: enforced structure separated from advisory matches; F3 narrowed to what L1 can show, with the accepted controls |
+| LF-P4 pool sampling unspecified | 3.8 and F8: identities, no overlap in a stage, capacity by counting, fixed order then seeded shuffle tied to the lesson version, checks apart from taught questions, retake freshness stated and reported |
+| LF-P5 several standards under one pass mark | 3.2 and F6: exactly one assessed standard per lesson; more is refused until its own rules are written |
+| Sections 3.2 and 3.5 disagreed about the first three worksheet sections | 3.3 and 3.7: they are teaching blocks; the last three are question lists |
+| Accessible position for a figure's point | 3.6 and section 4: a required description in words, verified on the print page |
+| Empty video field | 3.10 says it does not meet the video requirement |
+| "Nothing approved" | The header separates D24 to D26 (decided) from building (not approved) |
