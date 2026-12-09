@@ -1,6 +1,10 @@
 # The lesson format (plan step 4): deliverables and checks
 
-**Draft 4, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
+**Draft 4, 2026-12-08. Accepted by Codex at design level for part L1
+([LESSON_FORMAT_REVIEW_4.md](LESSON_FORMAT_REVIEW_4.md)). Part L1 was then built on the parent's
+direct word ("Start L1", 2026-12-08) and awaits Codex's audit: the exact format and what was
+built are in [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md). No application file changed. Parts
+L2 to L5 are not started and each needs the parent's word.**
 Draft 3 answered Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
 findings LF-P1 to LF-P5); section 9 lists what changed. Draft 4 answers the review of draft 3
 ([LESSON_FORMAT_REVIEW_3.md](LESSON_FORMAT_REVIEW_3.md), findings LF3-P1 and LF3-P2) and

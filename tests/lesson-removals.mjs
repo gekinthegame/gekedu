@@ -1,0 +1,59 @@
+// Each rule of the lesson checker is taken out of a scratch copy in turn; a test must then fail
+// (docs/LESSON_FORMAT.md, check F2). First the tests are run on the unchanged copy and must pass.
+// Two steps of the dealing method are taken out the same way (F8).
+// The repository itself is never changed.
+//
+//   node tests/lesson-removals.mjs
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { ALL_RULES } from '../tools/lesson/check.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FORMAT = ['--test', 'tests/unit/lesson-format.test.mjs'];
+const DRAWS = ['--test', 'tests/unit/lesson-draws.test.mjs'];
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const SOURCES = readdirSync(path.join(ROOT, 'tools', 'lesson')).filter((name) => name.endsWith('.mjs')).map((name) => `tools/lesson/${name}`);
+
+/** The one line that puts a rule in the checker's list, and the file it is in. */
+function ruleLine(rule) {
+  const found = SOURCES.flatMap((file) => readFileSync(path.join(ROOT, file), 'utf8').split('\n').filter((line) => line.startsWith(`  ['${rule}', `)).map((line) => ({ file, from: `${line}\n` })));
+  return found.length === 1 ? found[0] : null;
+}
+
+const REMOVALS = [
+  ...ALL_RULES.map(([rule]) => ({ name: `the rule ${rule}`, ...ruleLine(rule), to: '', run: FORMAT, expect: new RegExp(`✖ refuses \\[${escape(rule)}\\]`) })),
+  { name: 'a second draw starts again at the front of the pool', file: 'tools/lesson/draws.mjs', from: 'const from = taken.get(draw.pool) ?? 0;', to: 'const from = 0;', run: DRAWS, expect: /✖ F8: a pool of 8 drawn 4 and 4/ },
+  { name: 'the pool is shuffled as the author typed it', file: 'tools/lesson/draws.mjs', from: 'const order = [...members].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));', to: 'const order = [...members];', run: DRAWS, expect: /✖ the dealing method is frozen for format 1/ },
+];
+
+const dir = mkdtempSync(path.join(tmpdir(), 'gek-lesson-removals-'));
+let failed = 0;
+try {
+  for (const entry of ['tools', 'tests', 'harness', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
+  mkdirSync(path.join(dir, 'inputs', 'standards'), { recursive: true });
+  cpSync(path.join(ROOT, 'inputs', 'standards', 'standards.json'), path.join(dir, 'inputs', 'standards', 'standards.json'));
+  const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
+  for (const [label, args] of [['checker', FORMAT], ['dealing', DRAWS]]) {
+    const control = run(args);
+    if (control.code !== 0) { failed += 1; console.log(`  FAIL control: the ${label} tests pass on the unchanged copy\n${control.text.slice(-1500)}`); } else console.log(`  ok   control: the ${label} tests pass on the unchanged copy`);
+  }
+  for (const r of REMOVALS) {
+    const file = r.file ? path.join(dir, r.file) : null;
+    const original = file ? readFileSync(file, 'utf8') : '';
+    if (!file || original.split(r.from).length !== 2) { failed += 1; console.log(`  FAIL ${r.name}: the line to remove was not found exactly once`); continue; }
+    writeFileSync(file, original.replace(r.from, r.to));
+    const result = run(r.run);
+    writeFileSync(file, original);
+    const noticed = result.code !== 0 && r.expect.test(result.text);
+    if (!noticed) failed += 1;
+    console.log(`  ${noticed ? 'ok  ' : 'FAIL'} ${r.name}: ${noticed ? 'noticed by' : 'NOT noticed by'} ${r.expect.source}`);
+    if (!noticed) console.log(result.text.slice(-1200));
+  }
+} finally {
+  rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+}
+console.log(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 2 controls passed.` : `\n${failed} problem(s).`);
+process.exit(failed === 0 ? 0 : 1);
