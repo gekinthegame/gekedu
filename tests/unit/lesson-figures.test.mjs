@@ -25,13 +25,13 @@ test('L1-I2: a point is placed by count, size, side and a drawn number, all true
   for (const words of right) assert.equal(said(line(60, words)), '', words);
   assert.equal(said(line(50, 'Point P is at 50.')), '');
   assert.equal(said(line(100, 'Point P is on 100.')), '');
-  for (const end of ['Point P is at 60', 'Point P is at 60.', 'Point P is at 60; it is a dot.', 'Point P is at 60! It is a dot.', 'Point P is at 60. It is at the 6th mark.']) assert.equal(said(line(60, end)), '', end);
+  for (const end of ['Point P is at 60', 'Point P is at 60.', 'Point P is at 60; it is a dot.', 'Point P is at 60! It is a dot.', 'Point P is at 60. It is at the 6th mark.', 'point P is at 60.', 'The line has a point. Point P sits at 60.']) assert.equal(said(line(60, end)), '', end);
   assert.equal(said(line(26, 'Point P is six jumps right of 20.', { min: 20, max: 30, step: 1, labels: [20, 30], description: 'TEST DESCRIPTION: a line from 20 to 30. Point P is six jumps right of 20.' })), '');
 });
 
 test('L1-I2: a place that is missing, loose or untrue is refused', () => {
-  const missing = ['A dot called P is on the line.', 'A dot is six ten-unit jumps to the right of 0, called P.', 'Point P.'];
-  for (const words of missing) assert.match(said(line(60, words)), /must say where point P sits/, words);
+  const missing = ['A dot is six ten-unit jumps to the right of 0.', 'The dot is at 60.'];
+  for (const words of missing) assert.match(said(line(60, words)), /must name point P and say where it sits/, words);
   const untrue = [
     'Point P is six one-unit jumps to the right of 0.',
     'Point P is six jumps to the right of 0.',
@@ -40,6 +40,19 @@ test('L1-I2: a place that is missing, loose or untrue is refused', () => {
     'Point P is 2 jumps of 10 to the right of 40.',
     'Point P is 6 ten-unit jumps of 10 to the right of 0.',
     'Point P is at 50.',
+    'A dot called P is on the line.',
+    'A dot is six ten-unit jumps to the right of 0, called P.',
+    'Point P.',
+    'It is false that Point P is at 60.',
+    'Counterpoint P is at 60.',
+    'Here Point P is at 60.',
+    'So: Point P is at 60.',
+    'Point P is at 60. It is not true that point P is at 60.',
+    'Point P is at 60. P is at 70.',
+    'Point P is at 60. POINT P sits elsewhere.',
+    'Point P is at 60. The point p is at 70.',
+    'Point P is at 60. Point P is at 60? No.',
+    'Point P is at 60?',
     'Point P is on the line.',
     'Point P is on a line from 0 to 100.',
     'Point P is near 50.',

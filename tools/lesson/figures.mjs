@@ -19,7 +19,7 @@ function numberLineData(bad, where, f) {
   const fine = isList(f.labels, 0, 101) && f.labels.every((v) => ticks.includes(v)) && distinct(f.labels) && f.labels.every((v, i) => i === 0 || v > f.labels[i - 1]);
   if (!fine) bad(`${where}: labels must list marks of the line, each once, from lowest to highest`);
   if ('point' in f && fields(bad, `${where} point`, f.point, ['name', 'at'])) {
-    if (typeof f.point.name !== 'string' || !/^[A-Z]$/.test(f.point.name)) bad(`${where} point: name must be one capital letter`);
+    if (typeof f.point.name !== 'string' || !/^[B-HJ-Z]$/.test(f.point.name)) bad(`${where} point: name must be one capital letter, not A or I (they are also words)`);
     if (!whole(f.point.at, f.min, f.max)) bad(`${where} point: "at" must be a whole number on the line`);
   }
 }
@@ -28,18 +28,22 @@ const valueOf = (text) => (text === undefined ? null : /^\d+$/.test(text) ? Numb
 const WHOLE = '(0|[1-9]\\d*)';
 const FORM = new RegExp(`^(?:(?:at|on) ${WHOLE}|${COUNT} (?:${COUNT}-unit )?jumps?(?: of ${COUNT}(?: each)?)? (?:(?:to the )?(right|left) of|(after|before)) ${WHOLE})$`);
 /**
- * Every placing of the point that the description makes, each true or false of the figure. A
- * placing is the rest of a sentence that begins "Point P is" (or "sits"), and all of it must be one
- * of the two forms (docs/LESSON_FORMAT_SPEC.md section 3): "at 20", or "six jumps of 10 to the
- * right of 0" (or "six ten-unit jumps"; "left of"; "after", "before"). Anything else there, such
- * as "at 26.5", is a false placing. A jump with no size is a jump of one, and may only be written
- * so on a line whose marks are one apart.
+ * Every sentence of the description that names the point, each a true placing or not. Sentences
+ * are cut first, at ". ", "; ", "! ", "? " and the end; a question is not a placing. A sentence names the point when it holds
+ * the point's letter as a word of its own, or "point" before the letter in any case. Such a
+ * sentence must be, from its first word to its last, "Point P is" (or "sits") and one of the two
+ * forms (docs/LESSON_FORMAT_SPEC.md section 3): "at 20", or "six jumps of 10 to the right of 0".
+ * A jump with no size is a jump of one, and may only be written so where the marks are one apart.
  */
 function placingsOf(f) {
-  const said = new RegExp(`[Pp]oint ${f.point.name} (?:is|sits) (.*?)(?=[.;!?](?:\\s|$)|$)`, 'g');
+  const name = f.point.name;
+  const named = new RegExp(`(^|[^A-Za-z])${name}(?![A-Za-z])|[Pp][Oo][Ii][Nn][Tt][Ss]?\\s*${name.toLowerCase()}(?![A-Za-z])`);
+  const lead = new RegExp(`^[Pp]oint ${name} (?:is|sits) `);
   const drawn = [f.min, f.max, ...f.labels];
-  return [...norm(f.description).matchAll(said)].map(([, words]) => {
-    const read = FORM.exec(words);
+  const cut = norm(f.description).split(/([.;!?])(?:\s|$)/);
+  const sentences = cut.filter((_, i) => i % 2 === 0).map((words, i) => (cut[2 * i + 1] === '?' ? `${words}?` : words).trim());
+  return sentences.filter((sentence) => named.test(sentence)).map((sentence) => {
+    const read = lead.test(sentence) ? FORM.exec(sentence.replace(lead, '')) : null;
     if (!read) return false;
     const [, at, count, unitSize, ofSize, side, order, anchor] = read;
     if (at !== undefined) return Number(at) === f.point.at;
@@ -55,9 +59,8 @@ function numberLineDescription(bad, where, f) {
   if (!f.point) return;
   const name = f.point.name;
   const placings = placingsOf(f);
-  if (!new RegExp(`(^|[^A-Za-z])${name}([^A-Za-z]|$)`).test(f.description)) bad(`${where}: the description must name point ${name}`);
-  else if (placings.length === 0) bad(`${where}: the description must say where point ${name} sits, in a sentence of its own: "Point ${name} is at <its whole number>." or "Point ${name} is <count> jumps of <size> to the right of <a number drawn on the line>." (or left)`);
-  else if (placings.includes(false)) bad(`${where}: a sentence beginning "Point ${name} is" is not a true placing in one of the two forms: a whole number the point is at, or a count of jumps times their size, from a number drawn on the line, that reaches the point`);
+  if (placings.length === 0) bad(`${where}: the description must name point ${name} and say where it sits, in a sentence of its own: "Point ${name} is at <its whole number>." or "Point ${name} is <count> jumps of <size> to the right of <a number drawn on the line>." (or left)`);
+  else if (placings.includes(false)) bad(`${where}: a sentence that names point ${name} is not a true placing in one of the two forms. Such a sentence must be, from its first word to its last, "Point ${name} is at <its whole number>" or "Point ${name} is <count> jumps of <size> to the right (or left) of <a number drawn on the line>"`);
 }
 /** The ticks of a drawn number line, each with the place it is drawn at, or a sentence saying what is wrong. */
 function drawnTicks(svg, f) {

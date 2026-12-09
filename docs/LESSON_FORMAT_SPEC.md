@@ -4,8 +4,9 @@
 ("Start L1"). Codex's first audit ([CLAUDE_0086_L1_AUDIT.md](CLAUDE_0086_L1_AUDIT.md)) did not
 accept it; its re-audit ([CLAUDE_0088_L1_REAUDIT.md](CLAUDE_0088_L1_REAUDIT.md)) closed three of its four
 findings and raised two on the new figure kinds. Its second re-audit
-([CLAUDE_0089_L1_REAUDIT.md](CLAUDE_0089_L1_REAUDIT.md)) closed those two and left one case of
-L1-I2. This revision repairs it (section 12). Awaiting Codex's re-audit.** The plan (draft 4, accepted at design level in
+([CLAUDE_0089_L1_REAUDIT.md](CLAUDE_0089_L1_REAUDIT.md)) closed those two; it and the third
+([CLAUDE_0090_L1_REAUDIT.md](CLAUDE_0090_L1_REAUDIT.md)) each left one case of L1-I2. This
+revision repairs the last (section 12). Awaiting Codex's re-audit.** The plan (draft 4, accepted at design level in
 [LESSON_FORMAT_REVIEW_4.md](LESSON_FORMAT_REVIEW_4.md)) says why each rule exists. This page says
 exactly what a lesson folder holds, so the author can write one and the checker can refuse one.
 
@@ -137,9 +138,12 @@ A figure is `{ kind, description, … }`. Registered kinds:
 A point carries only its letter and its place. A `label` on it is refused: the number a child must
 supply lives in `key.json`.
 
-**Placing a point in words.** A placing is a sentence that begins `Point P is` (or `Point P
-sits`). The description needs one or more, and the whole rest of each such sentence, up to its
-`.`, `;`, `!` or `?`, must be one of two exact forms and be true of the figure:
+**Placing a point in words.** The description is first cut into sentences, at a `.`, `;`, `!`
+or `?` that is followed by a space or the end. A sentence names the point when it holds the
+point's letter as a word of its own ("P", "P's", "Counterpoint P") or "point p" in any case.
+The description needs one or more sentences that name the point, and every one of them must be,
+from its first word to its last, `Point P is` (or `Point P sits`) and one of two exact forms,
+true of the figure:
 
 - `at 20` ("on 20" also): a whole number, the point's own.
 - `six jumps of 10 to the right of 0`: a count, the size of a jump, a side and a whole number
@@ -150,11 +154,14 @@ sits`). The description needs one or more, and the whole rest of each such sente
 
 Whole numbers are written in digits with no sign, leading zero, decimal part or fraction. A jump
 with no size is a jump of one, and may be written so only on a line whose marks are one apart
-("Point P is six jumps right of 20." on a line marked 20, 21, … 30). Refused: no placing; a
-sentence that begins "Point P is" and is anything else ("Point P is on a line from 20 to 30.",
-"Point P is at 26.5.", "Point P is at 26 and a half."); a wrong count, size or side; a number that
-is not drawn; a true placing beside a false one. The second form places a point without giving
-its number. Other sentences may say more about the line; they are not judged.
+("Point P is six jumps right of 20." on a line marked 20, 21, … 30). A question is not a placing.
+A point's name is one capital letter other than A and I, which are also words. Refused: no
+sentence that names the point; a sentence that names it and is anything but a placing ("a line
+with point P.", "It is false that Point P is at 26.", "Counterpoint P is at 26.", "Point P is at
+26.5.", "Point P is at 26 and a half.", "P is at 27."); a wrong count, size or side; a number
+that is not drawn; a true placing beside any of these. The second form places a point without
+giving its number. Sentences that do not name the point may say more about the line; they are
+not judged.
 
 **Paint.** In the two dot kinds the paint is written on each dot itself, so the dot is on paper
 whatever a stylesheet does not say: `r` above 0; a filled or paired dot has `fill` set to `black`
@@ -274,7 +281,7 @@ accepted lesson.
 | Check | Shown by |
 | --- | --- |
 | F1 | `lesson-format.test.mjs`: the invented lesson is accepted and the counts are stated |
-| F2 | 46 rules, each with one or more folders that break it and are refused by that rule alone (227 folders); `npm run test:lesson-removals` takes each rule out in turn and a test fails |
+| F2 | 46 rules, each with one or more folders that break it and are refused by that rule alone (232 folders); `npm run test:lesson-removals` takes each rule out in turn and a test fails |
 | F3 | Cases marked F3; the accepted controls (worked answer, choice list, rounding line) |
 | F4 | Cases marked F4 in `tests/helpers/lesson-cases-print.mjs` |
 | F5 | `lesson-marking.test.mjs` |
@@ -316,8 +323,9 @@ All test content is invented and labelled TEST. The builder wrote no curriculum 
 | --- | --- |
 | L1-I2 (still open) "on a line" passed as a place; six one-unit jumps passed for a point at 60 | The loose reading of a sentence is gone. A point is placed only by one of two exact forms (section 3), which tie the point's name, the count, the size of a jump, the side and a drawn number together; every such form must be true. Both of Codex's descriptions are refused and its "six ten-unit jumps" control is accepted |
 | L1-I2 (second re-audit) "at 26.5" was read as "at 26", and "right of 20.5" as "right of 20" | A form is no longer looked for inside a sentence. The whole rest of every sentence beginning "Point P is" must be the form, to the sentence's end, so nothing can follow a number. Refused: decimal places and anchors, a comma decimal, a fraction, a sign, a leading zero, "and a half". A plain full stop, `;`, `!` or the end of the text still ends a placing |
+| L1-I2 (third re-audit) a placing was found inside another sentence ("It is false that Point P is at 26.") or inside a word ("Counterpoint P is at 26.") | Sentences are cut first. Every sentence that names the point must be a placing from its first word to its last, so the point cannot be spoken of anywhere else in the description. A question is not a placing. Point names A and I are not allowed, so the letter can be found as a word |
 | L1-R1 ten-frame counts could be given to the wrong frame | Each frame is named in order and its two counts are read only from the words after its own name. Cases: the same counts placed on the other frame, counts with no frame named, frames out of order, a count before the first name, an empty frame |
 | L1-R2 a left-over dot with an empty stroke passed and did not print | The paint rule (section 3) for both dot kinds: a dark paint written on the dot, a radius, no hiding attribute. Cases: empty, missing, `transparent`, white, zero width, zero radius, `opacity`, and a filled dot with no paint of its own |
 
 `npm run test:lesson-removals` now also takes out each of these three repairs and a test fails
-(51 removals).
+(52 removals).
