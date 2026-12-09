@@ -5,7 +5,7 @@
 import { fields, isText, isList, whole, distinct, norm, mentionsNumber } from './shapes.mjs';
 import { elementsIn, textOf, isElement } from './html.mjs';
 import { DOT_FIGURES } from './figures-dots.mjs';
-import { canonicalWords, countsOf } from './words.mjs';
+import { wordsValue, countsOf } from './words.mjs';
 
 const number = (text) => (/^-?\d+(\.\d+)?$/.test(String(text ?? '').trim()) ? Number(text) : null);
 const marked = (root, attr) => elementsIn(root).filter((el) => attr in el.attrs);
@@ -23,27 +23,34 @@ function numberLineData(bad, where, f) {
     if (!whole(f.point.at, f.min, f.max)) bad(`${where} point: "at" must be a whole number on the line`);
   }
 }
-const says = (text, n) => mentionsNumber(text, n) || new RegExp(`(^|[^A-Za-z-])${canonicalWords(n)}([^A-Za-z-]|$)`, 'i').test(text);
+const COUNT = '(\\d+|[a-z]+(?:-[a-z]+)?)';
+const valueOf = (text) => (text === undefined ? null : /^\d+$/.test(text) ? Number(text) : wordsValue(text));
 /**
- * Does this sentence place the point against this drawn number? Either the point sits on it
- * ("at 50"), or the sentence gives the number, the count of jumps between them (in the line's
- * steps, or in ones) and the side: right or after, left or before.
+ * Every placing of the point that the description makes, each true or false of the figure. The two
+ * forms (docs/LESSON_FORMAT_SPEC.md section 3): "Point P is at 20", and "Point P is six jumps of 10
+ * to the right of 0" (or "six ten-unit jumps"; "left of"; "after", "before"). A jump with no size
+ * is a jump of one, and may only be written so on a line whose marks are one apart.
  */
-function places(sentence, f, anchor) {
-  if (!mentionsNumber(sentence, anchor)) return false;
-  const away = f.point.at - anchor;
-  if (away === 0) return /(^|[^A-Za-z])(at|on)([^A-Za-z]|$)/i.test(sentence);
-  const side = away > 0 ? /(^|[^A-Za-z])(right|after)([^A-Za-z]|$)/i : /(^|[^A-Za-z])(left|before)([^A-Za-z]|$)/i;
-  const jumps = [Math.abs(away) / f.step, Math.abs(away)].filter(Number.isInteger);
-  return side.test(sentence) && jumps.some((n) => says(sentence, n));
+function placingsOf(f) {
+  const form = new RegExp(`[Pp]oint ${f.point.name} (?:is|sits) (?:(?:at|on) (\\d+)(?![\\d-])|${COUNT} (?:${COUNT}-unit )?jumps?(?: of ${COUNT}(?: each)?)? (?:(?:to the )?(right|left) of|(after|before)) (\\d+)(?![\\d-]))`, 'g');
+  const drawn = [f.min, f.max, ...f.labels];
+  return [...norm(f.description).matchAll(form)].map(([, at, count, unitSize, ofSize, side, order, anchor]) => {
+    if (at !== undefined) return Number(at) === f.point.at;
+    const sized = unitSize !== undefined || ofSize !== undefined;
+    const size = unitSize !== undefined && ofSize !== undefined ? null : sized ? valueOf(unitSize ?? ofSize) : f.step === 1 ? 1 : null;
+    const jumps = valueOf(count);
+    const sign = side === 'right' || order === 'after' ? 1 : -1;
+    return jumps > 0 && size > 0 && drawn.includes(Number(anchor)) && Number(anchor) + sign * jumps * size === f.point.at;
+  });
 }
 function numberLineDescription(bad, where, f) {
   for (const end of [f.min, f.max]) if (!mentionsNumber(f.description, end)) bad(`${where}: the description must say where the line ends (${end})`);
   if (!f.point) return;
-  const about = f.description.split(/(?<=[.;!?])\s+/).filter((sentence) => new RegExp(`(^|[^A-Za-z])${f.point.name}([^A-Za-z]|$)`).test(sentence));
-  const drawn = [...new Set([f.min, f.max, ...f.labels])];
-  if (about.length === 0) bad(`${where}: the description must name point ${f.point.name}`);
-  else if (!about.some((sentence) => drawn.some((anchor) => places(sentence, f, anchor)))) bad(`${where}: the description must say where point ${f.point.name} sits: in one sentence, the count of jumps, left or right (before or after), of a number drawn on the line`);
+  const name = f.point.name;
+  const placings = placingsOf(f);
+  if (!new RegExp(`(^|[^A-Za-z])${name}([^A-Za-z]|$)`).test(f.description)) bad(`${where}: the description must name point ${name}`);
+  else if (placings.length === 0) bad(`${where}: the description must say where point ${name} sits, in one of the two forms: "Point ${name} is at <its number>", or "Point ${name} is <count> jumps of <size> to the right of <a number drawn on the line>" (or left)`);
+  else if (placings.includes(false)) bad(`${where}: the description puts point ${name} at a place the figure does not: the count of jumps times their size, from a number drawn on the line, must reach the point`);
 }
 /** The ticks of a drawn number line, each with the place it is drawn at, or a sentence saying what is wrong. */
 function drawnTicks(svg, f) {

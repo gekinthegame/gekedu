@@ -14,6 +14,7 @@ import { ALL_RULES } from '../tools/lesson/check.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FORMAT = ['--test', 'tests/unit/lesson-format.test.mjs'];
 const DRAWS = ['--test', 'tests/unit/lesson-draws.test.mjs'];
+const FIGURES = ['--test', 'tests/unit/lesson-figures.test.mjs'];
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const SOURCES = readdirSync(path.join(ROOT, 'tools', 'lesson')).filter((name) => name.endsWith('.mjs')).map((name) => `tools/lesson/${name}`);
 
@@ -27,6 +28,9 @@ const REMOVALS = [
   ...ALL_RULES.map(([rule]) => ({ name: `the rule ${rule}`, ...ruleLine(rule), to: '', run: FORMAT, expect: new RegExp(`✖ refuses \\[${escape(rule)}\\]`) })),
   { name: 'a second draw starts again at the front of the pool', file: 'tools/lesson/draws.mjs', from: 'const from = taken.get(draw.pool) ?? 0;', to: 'const from = 0;', run: DRAWS, expect: /✖ F8: a pool of 8 drawn 4 and 4/ },
   { name: 'the pool is shuffled as the author typed it', file: 'tools/lesson/draws.mjs', from: 'const order = [...members].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));', to: 'const order = [...members];', run: DRAWS, expect: /✖ the dealing method is frozen for format 1/ },
+  { name: 'a point\'s jumps need not reach it', file: 'tools/lesson/figures.mjs', from: ' && Number(anchor) + sign * jumps * size === f.point.at;', to: ';', run: FIGURES, expect: /✖ L1-I2: a place that is missing, loose or untrue is refused/ },
+  { name: 'every ten-frame is read from the whole description', file: 'tools/lesson/figures-dots.mjs', from: 'words: names.map((name, i) => text.slice(name.to, names[i + 1]?.from))', to: 'words: names.map(() => text)', run: FIGURES, expect: /✖ L1-R1: counts on the wrong frame, or on no frame, are refused/ },
+  { name: 'an outline may have any stroke', file: 'tools/lesson/figures-dots.mjs', from: "el.attrs.fill === 'none' && dark(el.attrs.stroke)", to: "el.attrs.fill === 'none' && el.attrs.stroke !== 'none'", run: FORMAT, expect: /✖ refuses \[print-figures\]: L1-R2: a left-over dot with an empty stroke/ },
 ];
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-lesson-removals-'));
@@ -36,7 +40,7 @@ try {
   mkdirSync(path.join(dir, 'inputs', 'standards'), { recursive: true });
   cpSync(path.join(ROOT, 'inputs', 'standards', 'standards.json'), path.join(dir, 'inputs', 'standards', 'standards.json'));
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
-  for (const [label, args] of [['checker', FORMAT], ['dealing', DRAWS]]) {
+  for (const [label, args] of [['checker', FORMAT], ['dealing', DRAWS], ['figure', FIGURES]]) {
     const control = run(args);
     if (control.code !== 0) { failed += 1; console.log(`  FAIL control: the ${label} tests pass on the unchanged copy\n${control.text.slice(-1500)}`); } else console.log(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
@@ -55,5 +59,5 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-console.log(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 2 controls passed.` : `\n${failed} problem(s).`);
+console.log(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 3 controls passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);
