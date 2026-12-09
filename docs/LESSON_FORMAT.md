@@ -94,8 +94,8 @@ The register starts with the three types the game contract accepts (`number-entr
 A `number-entry` rule is one value, a written set of values, or an inclusive range ("any whole
 number from 35 to 39"). The reading sheet shows the rule as written.
 
-**Numbers written in words** (Clapp0009 reports these as the parent's answers; Codex's review
-records them; the builder holds them as relayed until the parent says so directly):
+**Numbers written in words** (decided by the parent directly on 2026-12-08, D27; proposed by
+Clapp):
 
 1. Capital letters, extra spaces, spaces at the ends and commas are ignored.
 2. A hyphen or a single space between the tens word and the ones word are both right.
@@ -253,7 +253,6 @@ question.
 
 ## 8. Open points and limits
 
-- **For the parent:** a direct word that the five number-words rules are yours.
 - **Not taken in:** AG's optional starting pieces for `build-number`. It changes the game
   contract's item data, agreed as draft 3, so it needs its own small contract change when a
   lesson needs it. No Map 1 lesson does.
