@@ -85,3 +85,15 @@ export function wordsValue(answer) {
   const rest = takeBelowThousand(after);
   return rest && rest.used === after.length ? first.value * 1000 + rest.value : null;
 }
+
+/**
+ * Every count a text gives for a thing: "2 hundreds", "two hundreds" and "twenty-one dots" each
+ * give a number for their noun. Used to hold a figure's description to the figure.
+ * @param {string} text
+ * @param {string} noun a pattern for the thing counted, such as "hundreds?"
+ * @returns {number[]} the counts, in the order they appear
+ */
+export function countsOf(text, noun) {
+  const found = [...String(text).matchAll(new RegExp(`(\\d+|[A-Za-z]+(?:-[A-Za-z]+)?)\\s+(?:${noun})(?![A-Za-z-])`, 'g'))];
+  return found.map((m) => (/^\d+$/.test(m[1]) ? Number(m[1]) : wordsValue(m[1]))).filter((n) => n !== null);
+}

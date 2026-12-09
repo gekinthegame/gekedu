@@ -76,7 +76,9 @@ export function baseLesson() {
     teaching: {
       goal: [{ id: 't-goal', kind: 'text', text: 'TEST GOAL: I can do the TEST THING.' }, { id: 't-word', kind: 'vocabulary', term: 'TEST WORD', meaning: 'TEST MEANING of the word.' }],
       teach: [{ id: 't-idea', kind: 'text', text: 'TEST IDEA: look at the line from 20 to 30.', figure: { ...LINE, description: 'TEST DESCRIPTION: a line from 20 to 30 with a mark at every one.' } }, { id: 't-list', kind: 'list', items: ['TEST POINT one.', 'TEST POINT two.'] }],
-      worked: [{ id: 't-step1', kind: 'step', text: 'TEST WORKED STEP: 37 is 3 jumps from 40, so 37 rounds to 40.' }, { id: 't-step2', kind: 'step', text: 'TEST WORKED STEP: these blocks show 234.', figure: { kind: 'base-ten', hundreds: 2, tens: 3, ones: 4, description: 'TEST DESCRIPTION: 2 hundreds, 3 tens and 4 ones.' } }],
+      worked: [{ id: 't-step1', kind: 'step', text: 'TEST WORKED STEP: 37 is 3 jumps from 40, so 37 rounds to 40.' }, { id: 't-step2', kind: 'step', text: 'TEST WORKED STEP: these blocks show 234.', figure: { kind: 'base-ten', hundreds: 2, tens: 3, ones: 4, description: 'TEST DESCRIPTION: 2 hundreds, 3 tens and 4 ones.' } },
+        { id: 't-step3', kind: 'step', text: 'TEST WORKED STEP: these frames show 8 and 2 more, then 4.', figure: { kind: 'ten-frames', frames: [{ filled: 8, ringed: 2 }, { filled: 4, ringed: 0 }], description: 'TEST DESCRIPTION: Two ten-frames. First frame: 8 filled dots and 2 ringed dots. Second frame: 4 filled dots.' } },
+        { id: 't-step4', kind: 'step', text: 'TEST WORKED STEP: these dots are in pairs.', figure: { kind: 'pairs', count: 11, description: 'TEST DESCRIPTION: 11 dots drawn in pairs: 5 pairs, and 1 dot with no partner.' } }],
     },
     questions: questions(),
     families: [
@@ -101,8 +103,27 @@ export function baseLesson() {
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const part = (role, text, tag = 'span') => `<${tag} data-part="${role}">${esc(text)}</${tag}>`;
 
+const dot = (kind, cx, cy, more = '') => `<circle data-dot="${kind}"${more} cx="${cx}" cy="${cy}" r="7" ${kind === 'ringed' || kind === 'left-over' ? 'fill="none" stroke="#000"' : 'fill="#000"'}/>`;
+function drawFrames(f, label) {
+  const frames = f.frames.map((frame, n) => {
+    const place = (i) => [10 + n * 120 + (i % 5) * 20, 10 + Math.floor(i / 5) * 20];
+    const boxes = range(0, 9).map((i) => `<rect data-box="${i + 1}" x="${place(i)[0]}" y="${place(i)[1]}" width="20" height="20" fill="none" stroke="#000"/>`);
+    const dots = range(0, frame.filled + frame.ringed - 1).map((i) => dot(i < frame.filled ? 'filled' : 'ringed', place(i)[0] + 10, place(i)[1] + 10));
+    return `<g data-frame="${n + 1}">${[...boxes, ...dots].join('')}</g>`;
+  });
+  return `<svg data-figure="ten-frames" ${label} viewBox="0 0 500 60">${frames.join('')}</svg>`;
+}
+function drawPairs(f, label) {
+  const pairs = Math.floor(f.count / 2);
+  const dots = range(1, pairs).flatMap((c) => [dot('paired', 20 + (c - 1) * 30, 20, ` data-column="${c}" data-row="top"`), dot('paired', 20 + (c - 1) * 30, 50, ` data-column="${c}" data-row="bottom"`)]);
+  if (f.count % 2 === 1) dots.push(dot('left-over', 20 + pairs * 30, 20, ` data-column="${pairs + 1}" data-row="top"`));
+  return `<svg data-figure="pairs" ${label} viewBox="0 0 420 70">${dots.join('')}</svg>`;
+}
+
 export function drawFigure(f) {
   const label = `role="img" aria-label="${esc(f.description)}"`;
+  if (f.kind === 'ten-frames') return drawFrames(f, label);
+  if (f.kind === 'pairs') return drawPairs(f, label);
   if (f.kind === 'base-ten') return `<div data-figure="base-ten" ${label}>${['hundreds', 'tens', 'ones'].map((p) => `<i data-piece="${p}"></i>`.repeat(f[p])).join('')}</div>`;
   const x = (value) => 20 + ((value - f.min) / f.step) * 30;
   const ticks = range(0, (f.max - f.min) / f.step).map((i) => f.min + i * f.step).map((v) => `<line data-tick="${v}" x1="${x(v)}" x2="${x(v)}" y1="30" y2="50"/>`);

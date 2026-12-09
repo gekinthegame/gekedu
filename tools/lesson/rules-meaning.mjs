@@ -6,6 +6,7 @@ import { checkBundle } from '../check-bundle.mjs';
 import { TYPES } from './marking.mjs';
 import { sittingsOf, reachOf, reachable, asked } from './draws.mjs';
 import { QUESTION_SECTIONS } from './rules-shape.mjs';
+import { canon } from './shapes.mjs';
 
 /** The fewest questions each check may ask (docs/LESSON_FORMAT.md section 3.7). */
 export const CHECK_MINIMUM = Object.freeze({ mastery: 8, review: 4 });
@@ -35,7 +36,7 @@ function habitsKnown({ lesson, standards }, bad) {
 function duplicateQuestions({ items }, bad) {
   const seen = new Map();
   for (const item of items.values()) {
-    const same = JSON.stringify([item.type, item.prompt, item.data, item.figure ?? null]);
+    const same = canon([item.type, item.prompt, item.data, item.figure ?? null]);
     if (seen.has(same)) bad(`${item.identity} and ${seen.get(same)} come out as the same question`);
     else seen.set(same, item.identity);
   }

@@ -5,6 +5,7 @@ const q = (f, id) => f.lesson.questions.find((x) => x.id === id);
 const fam = (f, id) => f.lesson.families.find((x) => x.id === id);
 const both = (f, name, value) => { f.lesson[name] = value; f.key[name] = value; };
 const figure = (f) => q(f, 'w-gp1').figure;
+const worked = (f, n) => f.lesson.teaching.worked[n - 1].figure;
 
 export const FILE_CASES = [
   { rule: 'folder-files', name: 'a file that is not part of a lesson', files: (x) => { x['notes.txt'] = 'x'; }, expect: /notes\.txt: is not lesson\.json, key\.json or a page/ },
@@ -54,8 +55,19 @@ export const SHAPE_CASES = [
   { rule: 'figure-data', name: 'a step that does not fit the line', change: (f) => { figure(f).step = 3; }, expect: /a step that divides the line/ },
   { rule: 'figure-data', name: 'a label that is not a mark', change: (f) => { f.lesson.teaching.teach[0].figure.labels = [20, 31]; }, expect: /labels must list marks of the line/ },
   { rule: 'figure-data', name: 'a base-ten picture of nothing', change: (f) => { Object.assign(f.lesson.teaching.worked[1].figure, { hundreds: 0, tens: 0, ones: 0 }); }, expect: /at least one piece/ },
+  { rule: 'figure-data', name: 'a ten-frame with 11 dots', change: (f) => { worked(f, 3).frames[0].ringed = 3; }, expect: /at most 10 dots together/ },
+  { rule: 'figure-data', name: 'five ten-frames', change: (f) => { worked(f, 3).frames = Array(5).fill({ filled: 1, ringed: 0 }); }, expect: /ten-frames needs 1 to 4 frames/ },
+  { rule: 'figure-data', name: 'pairs of 26', change: (f) => { worked(f, 4).count = 26; }, expect: /pairs needs a count from 0 to 25/ },
+  { rule: 'figure-description', name: 'L1-I2: a description that names the point but not where it sits', change: (f) => { figure(f).description = 'TEST DESCRIPTION: a line from 20 to 30 with point P.'; }, expect: /must say where point P sits/ },
+  { rule: 'figure-description', name: 'L1-I2: a description that puts the point at another place', change: (f) => { figure(f).description = 'TEST DESCRIPTION: a line from 20 to 30. Point P is five jumps right of 20.'; }, expect: /must say where point P sits/ },
+  { rule: 'figure-description', name: 'L1-I2: a description that puts the point on the other side', change: (f) => { figure(f).description = 'TEST DESCRIPTION: a line from 20 to 30. Point P is six jumps left of 20.'; }, expect: /must say where point P sits/ },
+  { rule: 'figure-description', name: 'L1-I2: base-ten counts given to the wrong pieces', change: (f) => { worked(f, 2).description = 'TEST DESCRIPTION: 4 hundreds, 2 tens and 3 ones.'; }, expect: /gives 4 hundreds; the picture has 2/ },
+  { rule: 'figure-description', name: 'ten-frame counts given to the wrong frames', change: (f) => { worked(f, 3).description = 'TEST DESCRIPTION: Two ten-frames. First frame: 4 filled dots and 2 ringed dots. Second frame: 8 filled dots.'; }, expect: /frame by frame, the filled dots that are drawn \(8, 4\)/ },
+  { rule: 'figure-description', name: 'the wrong number of ten-frames', change: (f) => { worked(f, 3).description = 'TEST DESCRIPTION: Three ten-frames. 8 filled, 2 ringed, 4 filled.'; }, expect: /how many frames there are \(2\)/ },
+  { rule: 'figure-description', name: 'pairs with the left-over dot not said', change: (f) => { worked(f, 4).description = 'TEST DESCRIPTION: 11 dots drawn in pairs: 5 pairs.'; }, expect: /1 dot has no partner/ },
+  { rule: 'figure-description', name: 'pairs with the wrong number of pairs', change: (f) => { worked(f, 4).description = 'TEST DESCRIPTION: 11 dots drawn in pairs: 6 pairs, and 1 dot with no partner.'; }, expect: /the number of pairs \(5\)/ },
   { rule: 'figure-description', name: 'a description that leaves out an end of the line', change: (f) => { figure(f).description = 'TEST DESCRIPTION: a line from 20. Point P is six jumps right.'; }, expect: /must say where the line ends \(30\)/ },
-  { rule: 'figure-description', name: 'a description that does not name the point', change: (f) => { figure(f).description = 'TEST DESCRIPTION: a line from 20 to 30 with a dot.'; }, expect: /must name point P/ },
+  { rule: 'figure-description', name: 'a description that does not name the point', change: (f) => { figure(f).description = 'TEST DESCRIPTION: a line from 20 to 30 with a dot six jumps right of 20.'; }, expect: /must name point P/ },
   { rule: 'figure-description', name: 'no description', change: (f) => { figure(f).description = ''; }, expect: /a figure needs a description in words/ },
   { rule: 'figure-description', name: 'a base-ten description without the counts', change: (f) => { f.lesson.teaching.worked[1].figure.description = 'TEST DESCRIPTION: some blocks.'; }, expect: /must say how many hundreds are drawn \(2\)/ },
   { rule: 'pool-fields', name: 'a pool that lists a question twice', change: (f) => { f.lesson.pools['game-pool'].push('g-fam/r1'); }, expect: /pool game-pool: must list 1 to 300 different questions/ },

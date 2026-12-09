@@ -30,6 +30,13 @@ export function fields(bad, where, value, required, optional = []) {
 /** Does this text contain this whole number, not as part of a longer number? */
 export const mentionsNumber = (text, n) => new RegExp(`(^|[^0-9])${n}([^0-9]|$)`).test(String(text));
 
+/** One text for a piece of plain data, the same whatever order an object's fields were typed in. A list keeps its order. */
+export function canon(value) {
+  if (Array.isArray(value)) return `[${value.map(canon).join(',')}]`;
+  if (isObject(value)) return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canon(value[k])}`).join(',')}}`;
+  return JSON.stringify(value) ?? 'null';
+}
+
 /** Every text found anywhere inside a piece of plain data. */
 export function textsIn(value) {
   if (typeof value === 'string') return [value];

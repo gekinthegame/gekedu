@@ -37,12 +37,9 @@ export function numberRuleText(rule) {
   if ('oneOf' in rule) return rule.oneOf.join(', ');
   return `${rule.from} to ${rule.to}`;
 }
-/** The first values a number rule accepts (at most 200), for the advisory list. */
-export function numberRuleValues(rule) {
-  if ('is' in rule) return [rule.is];
-  if ('oneOf' in rule) return rule.oneOf;
-  return Array.from({ length: Math.min(200, rule.to - rule.from + 1) }, (_, i) => rule.from + i);
-}
+/** What a question accepts, for the advisory list: whole texts, and a test that knows every accepted number. */
+const acceptsTexts = (...texts) => ({ texts, number: () => false });
+const acceptsNumbers = (rule) => ({ texts: [], number: (n) => numberRuleAccepts(rule, n) });
 
 const OPERATORS = Object.freeze({ '+': (a, b) => a + b, '-': (a, b) => a - b });
 /** Reads "8 + 7 = 15" or "15 = 8 + 7". Spaces are free; a minus may be - or the minus sign. */
@@ -57,8 +54,14 @@ function readEquation(text) {
   return { a: Number(a), b: Number(b), operator, result: Number(other) };
 }
 const sameNumbers = (a, b) => [...a].sort((x, y) => x - y).join() === [...b].sort((x, y) => x - y).join();
-/** True, with the key's operator, and made of exactly the key's three numbers. Anything else is wrong. */
+export const MAX_EQUATION = 40;
+/**
+ * The one rule for an equation, used for a child's answer and for the key's own sample alike.
+ * Not an answer at all (null): not text, blank, or longer than MAX_EQUATION characters as typed.
+ * Right: true, with the key's operator, and made of exactly the key's three numbers. Else wrong.
+ */
 function equationAccepts(rule, text) {
+  if (typeof text !== 'string' || text.trim().length === 0 || text.length > MAX_EQUATION) return null;
   const eq = readEquation(text);
   if (!eq) return false;
   return eq.operator === rule.operator && OPERATORS[eq.operator](eq.a, eq.b) === eq.result && sameNumbers([eq.a, eq.b, eq.result], rule.numbers);
@@ -67,7 +70,7 @@ function equationRuleProblem(rule) {
   if (!plain(rule, ['operator', 'numbers', 'sample'])) return 'an equation rule is {"operator", "numbers", "sample"}';
   if (!Object.hasOwn(OPERATORS, rule.operator)) return 'operator must be "+" or "-" in this version of the format';
   if (!isList(rule.numbers, 3, 3) || !rule.numbers.every((v) => whole(v, 0, 999_999))) return 'numbers must be the three whole numbers of the equation';
-  return equationAccepts(rule, rule.sample) === true ? null : 'the sample must be an equation this rule accepts';
+  return equationAccepts(rule, rule.sample) === true ? null : `the sample must be an equation this rule marks right, at most ${MAX_EQUATION} characters as typed`;
 }
 function wordsRuleProblem(rule) {
   if (!plain(rule, ['words'])) return 'a number-words rule is {"words": "..."}';
@@ -81,19 +84,19 @@ const FIELD_KINDS = {
     rule: (rule, field) => numberRuleProblem(rule, 10 ** field.maxDigits - 1),
     mark: (rule, field, v) => (whole(v, 0, 10 ** field.maxDigits - 1) ? numberRuleAccepts(rule, v) : null),
     text: numberRuleText,
-    values: (rule) => numberRuleValues(rule).map(String),
+    accepted: acceptsNumbers,
   },
   equation: {
     rule: equationRuleProblem,
-    mark: (rule, field, v) => (typeof v === 'string' && v.trim().length > 0 && v.length <= 40 ? equationAccepts(rule, v) : null),
+    mark: (rule, field, v) => equationAccepts(rule, v),
     text: (rule) => rule.sample,
-    values: (rule) => [rule.sample],
+    accepted: (rule) => acceptsTexts(rule.sample),
   },
   'number-words': {
     rule: wordsRuleProblem,
     mark: (rule, field, v) => (typeof v === 'string' && v.trim().length > 0 && v.length <= 200 ? wordsValue(v) === wordsValue(rule.words) : null),
     text: (rule) => rule.words,
-    values: (rule) => [rule.words],
+    accepted: (rule) => acceptsTexts(rule.words),
   },
 };
 export const FIELD_KIND_NAMES = Object.freeze(Object.keys(FIELD_KINDS));
@@ -169,7 +172,7 @@ export const TYPES = Object.freeze({
     },
     mark: (q, entry, a) => (plain(a, ['number']) && whole(a.number, 0, 10 ** q.data.maxDigits - 1) ? right(numberRuleAccepts(entry.answer, a.number)) : malformed('a whole number that fits the box')),
     answers: (q, entry) => [{ text: numberRuleText(entry.answer) }],
-    accepted: (q, entry) => numberRuleValues(entry.answer).map(String),
+    accepted: (q, entry) => acceptsNumbers(entry.answer),
   },
   'choose-one': {
     hosts: HOSTS,
@@ -179,7 +182,7 @@ export const TYPES = Object.freeze({
     },
     mark: (q, entry, a) => (plain(a, ['option']) && offered(q, a.option) ? right(a.option === entry.answer) : malformed('one of the options offered')),
     answers: (q, entry) => [{ text: labelOf(q, entry.answer) }],
-    accepted: (q, entry) => [labelOf(q, entry.answer)],
+    accepted: (q, entry) => acceptsTexts(labelOf(q, entry.answer)),
   },
   'build-number': {
     hosts: ['worksheet', 'game'],
@@ -195,7 +198,7 @@ export const TYPES = Object.freeze({
       return fine ? right(100 * a.hundreds + 10 * a.tens + a.ones === entry.answer) : malformed('a count of each piece within its cap');
     },
     answers: (q, entry) => [{ text: String(entry.answer) }],
-    accepted: (q, entry) => [String(entry.answer)],
+    accepted: (q, entry) => acceptsNumbers({ is: entry.answer }),
   },
   'choose-many': {
     hosts: ['worksheet', 'check'],
@@ -210,7 +213,7 @@ export const TYPES = Object.freeze({
       return fine ? right(a.options.length === entry.answer.length && entry.answer.every((id) => a.options.includes(id))) : malformed('a set of the options offered');
     },
     answers: (q, entry) => q.data.options.filter((o) => entry.answer.includes(o.id)).map((o) => ({ text: o.label })),
-    accepted: (q, entry) => entry.answer.map((id) => labelOf(q, id)),
+    accepted: (q, entry) => acceptsTexts(...entry.answer.map((id) => labelOf(q, id))),
   },
   'multi-field': {
     hosts: ['worksheet', 'check'],
@@ -233,7 +236,10 @@ export const TYPES = Object.freeze({
       return broken ? malformed(`field ${broken} is not an answer of its kind`) : right(ids.every((id) => each[id]), { fields: each });
     },
     answers: (q, entry) => q.data.fields.map((f) => ({ field: f.id, text: FIELD_KINDS[f.kind].text(entry.answer[f.id]) })),
-    accepted: (q, entry) => q.data.fields.flatMap((f) => FIELD_KINDS[f.kind].values(entry.answer[f.id])),
+    accepted(q, entry) {
+      const each = q.data.fields.map((f) => FIELD_KINDS[f.kind].accepted(entry.answer[f.id]));
+      return { texts: each.flatMap((a) => a.texts), number: (n) => each.some((a) => a.number(n)) };
+    },
   },
   'number-words': {
     hosts: ['worksheet', 'check'],
@@ -248,7 +254,7 @@ export const TYPES = Object.freeze({
       return result === null ? malformed('some words') : right(result);
     },
     answers: (q, entry) => [{ text: entry.answer.words }],
-    accepted: (q, entry) => [entry.answer.words],
+    accepted: (q, entry) => acceptsTexts(entry.answer.words),
   },
   written: {
     hosts: ['worksheet'],
@@ -258,7 +264,7 @@ export const TYPES = Object.freeze({
     },
     mark: (q, entry, a) => (plain(a, ['text']) && isText(a.text, MAX_WRITTEN) ? { ok: true, marked: false, kept: a.text } : malformed(`some words, at most ${MAX_WRITTEN} characters`)),
     answers: () => [],
-    accepted: () => [],
+    accepted: () => acceptsTexts(),
   },
   'value-and-written': {
     hosts: ['worksheet'],
@@ -275,7 +281,7 @@ export const TYPES = Object.freeze({
       return fine ? right(numberRuleAccepts(entry.answer, a.number), { kept: a.text }) : malformed('a whole number and some words');
     },
     answers: (q, entry) => [{ field: 'value', text: numberRuleText(entry.answer) }],
-    accepted: (q, entry) => numberRuleValues(entry.answer).map(String),
+    accepted: (q, entry) => acceptsNumbers(entry.answer),
   },
 });
 export const TYPE_NAMES = Object.freeze(Object.keys(TYPES));

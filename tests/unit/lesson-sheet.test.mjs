@@ -70,6 +70,18 @@ test('F10 and section 5: an accepted answer in a prompt, hint or figure descript
   assert.ok(!advisoryOf(longer).some((line) => line.startsWith('g-n1')), '41 inside 410 is not a match');
 });
 
+test('L1-I4: the advisory knows every number a range accepts, not only its first 200', () => {
+  const withPrompt = (n) => advisoryOf(checked((f) => {
+    f.lesson.questions.push({ id: 'w-x2', type: 'number-entry', prompt: `TEST QUESTION 11: Write a number near ${n}.`, data: { maxDigits: 3 } });
+    f.key.entries['w-x2'] = { answer: { from: 100, to: 500 }, explanation: 'TEST EXPLANATION.' };
+    f.lesson.worksheet.independent.push('w-x2');
+  })).filter((line) => line.startsWith('w-x2'));
+  for (const n of [100, 299, 300, 301, 499, 500]) assert.deepEqual(withPrompt(n), [`w-x2: the prompt contains an accepted answer (${n})`], `${n} is accepted, so it is listed`);
+  for (const n of [99, 501, 5000]) assert.deepEqual(withPrompt(n), [], `${n} is not accepted, so it is not listed`);
+  const fields = advisoryOf(checked((f) => { f.lesson.questions.find((q) => q.id === 'w-gp2').prompt = 'TEST QUESTION 2: Fill in each box about 53. One of them is 60, and fifty-three is another.'; })).filter((line) => line.startsWith('w-gp2: the prompt'));
+  assert.deepEqual(fields, ['w-gp2: the prompt contains an accepted answer (fifty-three)'], 'a field\'s words and numbers are both looked for');
+});
+
 test('npm run lesson:check accepts a folder and says what it read; it refuses a broken one by rule', () => {
   const dir = writeLesson();
   const broken = writeLesson((f) => { f.lesson.checks.mastery.draws[0].count = 5; });

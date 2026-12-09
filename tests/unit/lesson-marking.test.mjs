@@ -80,6 +80,26 @@ type('equation', () => {
   for (const not of ['7 - 15 = 8', '8 + 7 = 15', '15 - 7 = 9', '15 - 6 = 9']) assert.equal(take(not), false, not);
 });
 
+test('L1-I3: a key sample is held to the same rule as a child\'s answer, so every accepted sample is marked right', () => {
+  const item = { type: 'multi-field', data: { fields: [{ id: 'e', label: 'x', kind: 'equation' }] } };
+  const rule = (sample) => ({ answer: { e: { operator: '+', numbers: [8, 7, 15], sample } }, explanation: 'TEST EXPLANATION.' });
+  const keyProblems = (sample) => { const out = []; TYPES['multi-field'].key((m) => out.push(m), 'entry', item, rule(sample)); return out; };
+  const marked = (sample) => TYPES['multi-field'].mark(item, rule(sample), { fields: { e: sample } });
+  const wide = (spaces) => ['8', '+', '7', '=', '15'].join(' '.repeat(spaces));
+  assert.equal(wide(9).length, 42);
+  for (const sample of ['8 + 7 = 15', '7+8=15', '15 = 8 + 7', wide(8), wide(9), wide(10), '8 + 7 = 16', '', '   ', 'x'.repeat(41), ` ${'8+7=15'.padEnd(39)}`, ` ${'8+7=15'.padEnd(40)}`]) {
+    const accepted = keyProblems(sample).length === 0;
+    const result = marked(sample);
+    assert.equal(accepted, result.ok === true && result.correct === true, `"${sample}" (${sample.length} characters): the key ${accepted ? 'accepts' : 'refuses'} it and the marker says ${JSON.stringify(result)}`);
+  }
+  assert.deepEqual(keyProblems(wide(8)), [], '38 characters is within the limit');
+  assert.match(keyProblems(wide(10)).join(), /at most 40 characters as typed/);
+  for (const [id, entry] of Object.entries(key.entries)) {
+    const fieldsOf = items.get(id).data.fields ?? [];
+    for (const f of fieldsOf.filter((x) => x.kind === 'equation')) assert.equal(mark(id, { fields: Object.fromEntries(fieldsOf.map((x) => [x.id, x.id === f.id ? entry.answer[f.id].sample : x.kind === 'number' ? 0 : 'zero'])) }).fields[f.id], true, `${id} ${f.id}: the test lesson's own sample is marked right`);
+  }
+});
+
 type('number-words', () => {
   right('w-ip3', { words: 'three hundred forty-five' });
   wrong('w-ip3', { words: 'three hundred fifty-four' });

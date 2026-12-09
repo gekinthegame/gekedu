@@ -1,7 +1,9 @@
 # The lesson format, written out exactly (format 1)
 
 **Part L1 of [LESSON_FORMAT.md](LESSON_FORMAT.md), built 2026-12-08 on the parent's direct word
-("Start L1"). Awaiting Codex's audit.** The plan (draft 4, accepted at design level in
+("Start L1"). Codex's first audit ([CLAUDE_0086_L1_AUDIT.md](CLAUDE_0086_L1_AUDIT.md)) did not
+accept it; this revision repairs its four findings (section 11) and registers the two figure kinds
+the author asked for (Clapp0017). Awaiting Codex's re-audit.** The plan (draft 4, accepted at design level in
 [LESSON_FORMAT_REVIEW_4.md](LESSON_FORMAT_REVIEW_4.md)) says why each rule exists. This page says
 exactly what a lesson folder holds, so the author can write one and the checker can refuse one.
 
@@ -75,7 +77,8 @@ answer sits in `lesson.json`" is enforced.
 placeholder a short text or whole number. A family has no figure in format 1.
 
 **Identity:** a question's `id`, or `family/row`. Question and family ids share one space. Two
-identities that come out as the same type, prompt, data and figure are refused as duplicates.
+identities that come out as the same type, prompt, data and figure are refused as duplicates,
+whatever order the fields of an object were typed in (the order of a list still counts).
 
 ### Item types
 
@@ -99,8 +102,9 @@ a field.
   not registered yet). An answer is right when it is one equation with one `=`, a single number on
   one side and `a operator b` on the other, it is true, it uses the key's operator, and its three
   numbers are exactly the key's three `numbers`. So `8 + 7 = 15`, `7 + 8 = 15` and `15 = 8 + 7`
-  are all right. Spaces are free and `−` counts as `-`. `sample` must itself be accepted; the
-  parent guide shows it.
+  are all right. Spaces are free and `−` counts as `-`, but an answer is at most 40 characters
+  as typed, spaces included; longer text is not an answer. `sample` is held to the very same
+  rule, so a sample the key accepts is always marked right. The parent guide shows it.
 - **Number words** (the parent's five rules, D27): `words` in the key must be the key's own form
   of a whole number up to 999,999: lower case, `twenty-one` with a hyphen, no "and", no commas. A
   misspelled key is refused. An answer is right when, by the five rules, it says the same number.
@@ -123,12 +127,25 @@ A figure is `{ kind, description, … }`. Registered kinds:
 
 | Kind | Data | The description must | The print verifier confirms |
 | --- | --- | --- | --- |
-| `number-line` | `min`, `max`, `step` (at most 100 parts), `labels` (marks that carry a number, ascending), optional `point` `{ name, at }` | name both ends, and the point's letter if there is one | an `svg`; every mark drawn once as an upright line, evenly spaced, left to right; exactly the lesson's labels, each reading its own number at its own mark; the point drawn where `at` falls; no other words; no `transform` |
-| `base-ten` | `hundreds` (0 to 9), `tens`, `ones` (0 to 30) | give each count that is not zero | exactly that many of each piece; no words |
+| `number-line` | `min`, `max`, `step` (at most 100 parts), `labels` (marks that carry a number, ascending), optional `point` `{ name, at }` | name both ends; and, in one sentence with the point's letter, place the point (below) | an `svg`; every mark drawn once as an upright line, evenly spaced, left to right; exactly the lesson's labels, each reading its own number at its own mark; the point drawn where `at` falls; no other words; no `transform` |
+| `base-ten` | `hundreds` (0 to 9), `tens`, `ones` (0 to 30) | give each count that is not zero with its piece ("2 hundreds"), and no other count for a piece | exactly that many of each piece; no words |
+| `ten-frames` | `frames`: 1 to 4 of `{ filled, ringed }`, at most 10 dots in a frame | say how many frames ("Two ten-frames"), then frame by frame the counts that are not zero as "8 filled" and "2 ringed" | an `svg`; per frame a `<g data-frame="n">` with ten `<rect data-box="i">` in two even rows of five; filled dots centred in the first boxes, then the ringed dots, one dot to a box, none elsewhere; a ringed dot is an outline (`fill="none"` and a stroke), a filled dot is filled; no words; no `transform` |
+| `pairs` | `count` (0 to 25) | give "11 dots", "5 pairs" and, for an odd count, that 1 dot has no partner (or is left over, or alone) | an `svg`; one `<circle data-dot="paired" data-column="c" data-row="top\|bottom">` above another in each of the first columns; for an odd count one `<circle data-dot="left-over">` alone on top of the next column; even columns, two level rows; the left-over dot an outline, paired dots filled; no words; no `transform` |
 
 A point carries only its letter and its place. A `label` on it is refused: the number a child must
-supply lives in `key.json`. Other kinds (the author's beacon towers and ten-frames) are not
-registered yet; each needs its data rules, description rule and verifier first.
+supply lives in `key.json`.
+
+**Placing a point in words.** One sentence of the description must hold the point's letter, a
+number drawn on the line (an end or a label), the count of jumps between them (in the line's
+steps, or in ones; as digits or as a word) and the side: "right" or "after", "left" or "before".
+The count and side must be true of the figure: "Point P is six jumps right of 20" for a point at
+26. A point that sits on a drawn number may instead be said to be "at" or "on" it. A description
+that only names the ends and the letter is refused, and so is one that places the point wrongly.
+Counts in a description may be digits or words. These rules hold a description to the figure's
+facts; they cannot judge whether it reads naturally, which a person does.
+
+The author's beacon towers are not a kind: that figure becomes a `number-line` (Clapp0017). A
+new kind needs its data rules, description rule and verifier first.
 
 ## 4. `key.json`
 
@@ -201,7 +218,8 @@ Lists, for a person: what was read in counts; every teaching block; every identi
 prompt, hint, data, figure, answer rule as written, explanation and where it is used; every pool
 and its members; each stage and check with "asks N of M"; the advisory list (a prompt, hint, field
 label or figure description that holds one of its own accepted answers: to read in context, never
-a refusal); and the print text no rule compares.
+a refusal); and the print text no rule compares. Every whole number in those texts is tested
+against the question's complete answer rule, so a range is covered from end to end.
 
 ## 8. The dealing method (frozen for format 1)
 
@@ -234,7 +252,7 @@ accepted lesson.
 | Check | Shown by |
 | --- | --- |
 | F1 | `lesson-format.test.mjs`: the invented lesson is accepted and the counts are stated |
-| F2 | 46 rules, each with one or more folders that break it and are refused by that rule alone (179 folders); `npm run test:lesson-removals` takes each rule out in turn and a test fails |
+| F2 | 46 rules, each with one or more folders that break it and are refused by that rule alone (205 folders); `npm run test:lesson-removals` takes each rule out in turn and a test fails |
 | F3 | Cases marked F3; the accepted controls (worked answer, choice list, rounding line) |
 | F4 | Cases marked F4 in `tests/helpers/lesson-cases-print.mjs` |
 | F5 | `lesson-marking.test.mjs` |
@@ -256,5 +274,13 @@ All test content is invented and labelled TEST. The builder wrote no curriculum 
 - The print reader is a small tolerant reader of marked pages, not a browser. It does not run
   CSS, so text hidden or added by a stylesheet is not seen. A person looks at the printed page.
 - An unknown field is refused everywhere, so a lesson cannot carry notes or drafts in these files.
-- Two figure kinds only. The M1-L04 preview's beacon towers and M1-L06's ten-frames need their
-  kinds registered before those lessons can convert.
+- Four figure kinds: number-line, base-ten, ten-frames and pairs.
+
+## 11. Repairs after Codex's first audit
+
+| Finding | Repair |
+| --- | --- |
+| L1-I1 duplicate questions depended on the order fields were typed in | Questions are compared by content with object fields in a fixed order and lists in their own order (`canon`). Cases: the same copy in the same order, in another order, and split across the worksheet and the mastery check. The folder's identity (F9) still changes with every byte |
+| L1-I2 a description need not convey the drawing | A number line's description must place the point, truly, against a drawn number; a base-ten description must give each count to its own piece. Missing and wrong positions and misattributed counts are refused. The new kinds follow the same principle |
+| L1-I3 a key sample the marker refused | One function decides an equation for the key's sample and for an answer, with the 40-character limit stated. A test tries samples on both sides of the limit and requires "the key accepts it" and "the marker marks it right" to agree |
+| L1-I4 advisories stopped after 200 values | No list of values is made. Each whole number in a text is tested against the complete rule. Tested at the 200th and 201st value and at both ends |

@@ -35,6 +35,11 @@ export function summaryOf({ lesson, items }) {
 }
 
 const contains = (text, answer) => (/^\d+$/.test(answer) ? mentionsNumber(text, answer) : norm(text).toLowerCase().includes(norm(answer).toLowerCase()));
+/** The first accepted answer a text holds: one of the accepted texts, or any whole number in it that the rule accepts. */
+function answerIn(text, accepted) {
+  const number = [...text.matchAll(/\d+/g)].map((m) => Number(m[0])).find((n) => accepted.number(n));
+  return accepted.texts.find((answer) => contains(text, answer)) ?? number;
+}
 /**
  * Advisory only (section 5): a question whose prompt, hint, field label or figure description holds
  * one of its own accepted answers. Often that is right (a rounding line shows 50), so a person reads it.
@@ -45,7 +50,7 @@ export function advisoryOf({ items, key }) {
     const accepted = TYPES[item.type].accepted(item, key.entries[item.identity]);
     const places = [['prompt', item.prompt], ['hint', item.hint], ['figure description', item.figure?.description], ...(item.data.fields ?? []).map((f) => [`label of field ${f.id}`, f.label])];
     for (const [place, text] of places.filter(([, t]) => typeof t === 'string')) {
-      const hit = accepted.find((answer) => contains(text, answer));
+      const hit = answerIn(text, accepted);
       if (hit !== undefined) out.push(`${item.identity}: the ${place} contains an accepted answer (${hit})`);
     }
   }
