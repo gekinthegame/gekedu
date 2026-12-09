@@ -133,8 +133,9 @@ export function releaseBlockers(c, row) {
   const blockers = [];
   if (row.checker !== c.env.lessonChecker) blockers.push('recheck_needed');
   if (row.test_lesson === 1 && !c.config.allowTestPacks) blockers.push('test_lessons_not_allowed');
+  // A pinned theme does not block: the import held the pin to the theme kit on this computer, and
+  // this part draws nothing of a theme. A game does, until games can draw a lesson's questions (L5).
   if (row.has_game === 1) blockers.push('games_not_available');
-  if (row.themed === 1) blockers.push('themes_not_available');
   return blockers;
 }
 

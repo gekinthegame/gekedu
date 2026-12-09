@@ -4,21 +4,35 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { writeLesson } from './lesson-fixture.mjs';
 import { DirectBrowser, config } from './direct.mjs';
 import { setupOperator } from './client.mjs';
 import { OPERATOR_CODE } from './server.mjs';
-import { checkedLessonFolders } from '../../tools/lib/lesson-folders.mjs';
+import { checkedLessonFolders, CHECKED_BY } from '../../tools/lib/lesson-folders.mjs';
 import { importLessonDrafts } from '../../api/src/lessons.js';
-import { CHECKER } from '../../tools/lesson/check.mjs';
 
 export const LESSON = 'grade-2/math/test-lesson';
 export const L = encodeURIComponent(LESSON);
-export const ENV = { lessonChecker: CHECKER };
+export const ENV = { lessonChecker: CHECKED_BY };
 /** The TEST lesson with no game, which is the kind part L2 can release (D25). */
 export const noGame = (f) => { f.lesson.game = null; f.lesson.stages = []; };
 export const versioned = (version, title = `TEST LESSON version ${version}`) => (f) => { noGame(f); f.lesson.version = version; f.key.version = version; f.lesson.title = title; };
+
+/**
+ * A folder of theme kits holding one invented TEST kit, and the pin a lesson names it by.
+ * @param {object} [manifest] changes to the kit's manifest
+ * @returns {{ root: string, pin: object }} remove the root with rmSync when done
+ */
+export function testKits(manifest = {}) {
+  const root = mkdtempSync(path.join(tmpdir(), 'gek-theme-kits-'));
+  const text = JSON.stringify({ schema: 1, themeId: 'test-theme', version: 1, title: 'TEST THEME', requiresAccuracyReview: false, ...manifest });
+  mkdirSync(path.join(root, 'test-theme', 'v1'), { recursive: true });
+  writeFileSync(path.join(root, 'test-theme', 'v1', 'theme.json'), text);
+  return { root, pin: { themeId: 'test-theme', version: 1, manifestSha256: createHash('sha256').update(text).digest('hex') } };
+}
+/** The TEST lesson as a real lesson is written: a pinned theme in place of the test exemption, and no game. */
+export const themed = (pin, version = 1, title) => (f) => { versioned(version, title)(f); delete f.lesson.themeExempt; f.lesson.theme = pin; };
 
 /**
  * A root holding one TEST lesson folder for each change given, named a, b, c…
@@ -36,10 +50,10 @@ export function lessonRoot(...changes) {
 }
 
 /** Check the folders for these changes and import them, as the local server does at start. */
-export async function importLessons(db, changes, { settings = config, now = Date.now() } = {}) {
+export async function importLessons(db, changes, { settings = config, now = Date.now(), kits } = {}) {
   const root = lessonRoot(...changes);
   try {
-    const folders = checkedLessonFolders(root);
+    const folders = checkedLessonFolders(root, kits ? { kits } : {});
     return { folders, problems: await importLessonDrafts(db, settings, folders, now) };
   } finally {
     rmSync(root, { recursive: true, force: true });

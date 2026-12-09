@@ -3,6 +3,9 @@
 // Chrome. The operator and a family each use a browser window of their own. Through the real pages:
 //   * the operator sees the lesson folders that arrived as drafts and the one the checker refused;
 //   * a draft that names a game cannot be released, and the page says why;
+//   * a lesson opened earlier whose reply comes late never replaces the lesson opened after it,
+//     for the operator and for the parent (audit finding L2-I1);
+//   * a lesson with a pinned theme and no game, as a real lesson is written, is released too;
 //   * the operator reads a draft's reading sheet and releases exactly those files;
 //   * the parent then finds it, reads every question with its answer, and is offered no way to
 //     give it to a child;
@@ -16,7 +19,7 @@ import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep } from '../helpers/server.mjs';
 import { PICTURES } from '../helpers/client.mjs';
 import { operatorOpensSignup, familySignsUp } from '../helpers/lesson-page.mjs';
-import { lessonRoot, noGame } from '../helpers/lesson-library.mjs';
+import { lessonRoot, noGame, themed, testKits } from '../helpers/lesson-library.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
@@ -29,26 +32,34 @@ try {
   const { version, openPage, cdp } = browser;
   console.log(`Browser: ${version.product}\n`);
 
-  // Folders on this installation: a lesson with no game, a second version that names a game, and
-  // one the checker refuses.
-  const lessons = lessonRoot(noGame, (f) => { f.lesson.version = 2; f.key.version = 2; f.lesson.title = 'TEST LESSON with a game'; }, (f) => { noGame(f); f.lesson.version = 3; f.key.version = 3; f.lesson.questions[0].prompt = ''; });
-  cleanup.push(() => rmSync(lessons, { recursive: true, force: true }));
-  const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0', GEK_TEST_LESSON_DIR: lessons, ALLOW_TEST_PACKS: '1' } });
+  // Folders on this installation: a lesson with no game, a second version that names a game, one
+  // the checker refuses, and a fourth version with a pinned TEST theme and no game.
+  const kits = testKits();
+  const lessons = lessonRoot(noGame, (f) => { f.lesson.version = 2; f.key.version = 2; f.lesson.title = 'TEST LESSON with a game'; }, (f) => { noGame(f); f.lesson.version = 3; f.key.version = 3; f.lesson.questions[0].prompt = ''; },
+    themed(kits.pin, 4, 'TEST LESSON with a theme'));
+  cleanup.push(() => { rmSync(lessons, { recursive: true, force: true }); rmSync(kits.root, { recursive: true, force: true }); });
+  const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0', GEK_TEST_LESSON_DIR: lessons, GEK_TEST_THEME_DIR: kits.root, ALLOW_TEST_PACKS: '1' } });
   cleanup.push(() => server.stop());
   const context = async () => (await cdp.send('Target.createBrowserContext')).browserContextId;
   const operator = await openPage('operator', await context());
   const home = await openPage('family', await context());
   const row = (v) => `#lessons-list li[data-version="${v}"]`;
   const openLesson = async (v) => { await operator.click(`${row(v)} .lesson-open`); await operator.waitFor('#lesson-sheet'); };
+  // Keep back this page's requests for a lesson version until letGo, which sends them in the order
+  // they were asked for and says how many there were.
+  const hold = (page, versions) => page.eval(`(() => { const real = window.__realFetch ?? (window.__realFetch = window.fetch); window.__held = [];
+    window.fetch = (url, o) => (/test-lesson\\/[${versions}]$/.test(String(url)) ? new Promise((done) => window.__held.push(() => done(real(url, o)))) : real(url, o)); return true; })()`);
+  const letGo = async (page) => { const n = await page.eval('(() => { const n = window.__held.length; window.__held.splice(0).forEach((go) => go()); window.fetch = window.__realFetch; return n; })()'); await sleep(400); return n; };
   const reloadParent = async () => { await home.goto(`${server.siteOrigin}/#/parent`); await home.eval('location.reload(); true'); await sleep(150); await home.waitFor('#lesson-library-card'); };
 
   await step('the operator sees the lesson folders as drafts, and the one the checker refused', async () => {
     await operatorOpensSignup(operator, server);
     await operator.waitFor('#operator-lessons');
     assert.match(await operator.text('#lesson-import-problems'), /c\/v1: the lesson checker refuses it: \[question-fields\]/);
-    assert.deepEqual(await operator.eval("[...document.querySelectorAll('#lessons-list li')].map((li) => [li.dataset.version, li.dataset.state])"), [['2', 'draft'], ['1', 'draft']]);
+    assert.deepEqual(await operator.eval("[...document.querySelectorAll('#lessons-list li')].map((li) => [li.dataset.version, li.dataset.state])"), [['4', 'draft'], ['2', 'draft'], ['1', 'draft']]);
     assert.match(await operator.text(row(2)), /Cannot be released yet/);
     assert.doesNotMatch(await operator.text(row(1)), /Cannot be released yet/);
+    assert.doesNotMatch(await operator.text(row(4)), /Cannot be released yet/, 'a pinned theme does not block');
     assert.doesNotMatch(await operator.text('#operator-lessons'), /TEST QUESTION/);
     await operator.shot('90-operator-lessons');
   });
@@ -67,6 +78,49 @@ try {
     assert.match(await home.text('#no-lesson-library'), /None yet/);
   });
 
+  // This step runs after the family's sign-up on purpose. Run before it, Chrome refused the family
+  // window's passkey request (NotAllowedError); the cause was not found. It is inside Chrome, in a
+  // window this step never touches.
+  await step('a lesson opened earlier, whose reply comes late, never replaces the one the operator opened after it', async () => {
+    // The earlier lesson's reply arrives after the later lesson is on screen.
+    await hold(operator, '1');
+    await operator.click(`${row(1)} .lesson-open`);
+    await operator.click(`${row(2)} .lesson-open`);
+    await operator.waitFor('#lesson-sheet');
+    assert.match(await operator.text('#lesson-title'), /TEST LESSON with a game/);
+    assert.equal(await letGo(operator), 1, 'the earlier request was still waiting');
+    assert.match(await operator.text('#lesson-title'), /TEST LESSON with a game/, 'the late reply did not replace it');
+    assert.match(await operator.text('#lesson-blockers'), /It names a game/);
+    await operator.click('#lesson-back');
+    await operator.waitFor('#operator-lessons');
+
+    // Both replies wait, and the earlier lesson's reply arrives first.
+    await hold(operator, '12');
+    await operator.click(`${row(1)} .lesson-open`);
+    await operator.click(`${row(2)} .lesson-open`);
+    assert.equal(await letGo(operator), 2);
+    await operator.waitFor('#lesson-sheet');
+    assert.match(await operator.text('#lesson-title'), /TEST LESSON with a game/, 'the lesson opened last is the one shown');
+
+    // The late reply arrives after Back: the list stays.
+    await operator.click('#lesson-back');
+    await operator.waitFor('#operator-lessons');
+    await hold(operator, '1');
+    await operator.click(`${row(1)} .lesson-open`);
+    await operator.click(`${row(2)} .lesson-open`);
+    await operator.waitFor('#lesson-sheet');
+    await operator.click('#lesson-back');
+    await operator.waitFor('#operator-lessons');
+    assert.equal(await letGo(operator), 1);
+    assert.equal(await operator.eval("document.querySelectorAll('#lesson-sheet').length"), 0, 'no sheet replaced the list');
+    assert.equal(await operator.eval("document.querySelectorAll('#operator-lessons').length"), 1);
+    // An ordinary opening still works afterwards.
+    await openLesson(1);
+    assert.match(await operator.text('#lesson-state'), /version 1\./);
+    await operator.click('#lesson-back');
+    await operator.waitFor('#operator-lessons');
+  });
+
   await step('the operator reads the reading sheet of version 1 and releases exactly those files', async () => {
     await openLesson(1);
     const sheet = await operator.text('#lesson-sheet');
@@ -82,16 +136,47 @@ try {
     assert.match(await operator.text(row(1)), /Released \(parents can read it\)/);
   });
 
+  await step('a lesson with a pinned theme and no game is released as well', async () => {
+    await openLesson(4);
+    assert.match(await operator.text('#lesson-title'), /TEST LESSON with a theme/);
+    assert.equal(await operator.eval("document.querySelector('#lesson-blockers')"), null);
+    assert.equal(await operator.eval("document.querySelector('#lesson-test')"), null, 'it is not a test-exempt lesson');
+    await operator.click('#release-lesson');
+    await operator.waitFor(`${row(4)}[data-state="released"]`);
+  });
+
   await step('the parent finds the released lesson, reads its questions and answers, and cannot give it to a child', async () => {
     await reloadParent();
-    assert.deepEqual(await home.eval("[...document.querySelectorAll('#lesson-library-list li')].map((li) => li.dataset.version)"), ['1'], 'the draft is not shown');
+    assert.deepEqual(await home.eval("[...document.querySelectorAll('#lesson-library-list li')].map((li) => li.dataset.version)"), ['4', '1'], 'the draft is not shown');
     assert.match(await home.text('#lesson-library-card'), /cannot be given to a child yet/);
-    await home.click('#lesson-library-list .lesson-preview');
+    await home.click('#lesson-library-list li[data-version="1"] .lesson-preview');
     await home.waitFor('#lesson-sheet');
     assert.match(await home.text('#lesson-sheet'), /TEST QUESTION/);
     assert.match(await home.text('#lesson-state'), /Released\. It cannot be given to a child yet\./);
     assert.equal(await home.eval("document.querySelectorAll('#release-lesson, #withdraw-lesson, #lesson-files, input[type=checkbox]').length"), 0);
     await home.shot('92-parent-lesson-sheet');
+    await home.click('#lesson-back');
+    await home.waitFor('#lesson-library-card');
+  });
+
+  await step('a lesson the parent opened earlier, whose reply comes late, never replaces the one opened after it', async () => {
+    const read = (v) => `#lesson-library-list li[data-version="${v}"] .lesson-preview`;
+    await hold(home, '1');
+    await home.click(read(1));
+    await home.click(read(4));
+    await home.waitFor('#lesson-sheet');
+    assert.match(await home.text('#lesson-title'), /TEST LESSON with a theme/);
+    assert.equal(await letGo(home), 1, 'the earlier request was still waiting');
+    assert.match(await home.text('#lesson-title'), /TEST LESSON with a theme/, 'the late reply did not replace it');
+    await home.click('#lesson-back');
+    await home.waitFor('#lesson-library-card');
+
+    await hold(home, '14');
+    await home.click(read(1));
+    await home.click(read(4));
+    assert.equal(await letGo(home), 2);
+    await home.waitFor('#lesson-sheet');
+    assert.match(await home.text('#lesson-title'), /TEST LESSON with a theme/, 'the lesson opened last is the one shown');
     await home.click('#lesson-back');
     await home.waitFor('#lesson-library-card');
   });
@@ -107,7 +192,7 @@ try {
     assert.match(await operator.text('#lesson-state'), /Withdrawn\. Withdrawn .*: TEST REASON: a mistake in question 3/);
     assert.equal(await operator.eval("document.querySelectorAll('#release-lesson, #withdraw-lesson').length"), 0);
     await reloadParent();
-    assert.match(await home.text('#no-lesson-library'), /None yet/);
+    assert.deepEqual(await home.eval("[...document.querySelectorAll('#lesson-library-list li')].map((li) => li.dataset.version)"), ['4'], 'only the version still released');
   });
 
   await step('no script errors or security-policy violations were reported by the browser', async () => {

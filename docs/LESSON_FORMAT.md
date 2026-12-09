@@ -325,7 +325,10 @@ place in the application but does not close it.
    `content/lessons/` that holds a `lesson.json` is checked by the L1 checker. A folder it
    accepts is stored in the library as a draft, with every byte of its files, its identity
    (F9), its reading sheet (F10) and the checker's name. A folder it refuses is not stored; the
-   operator sees why, with the rule's name.
+   operator sees why, with the rule's name. A lesson's theme pin is held to the theme kit in
+   `assets/themes/` on the same computer: the kit must be there, its `theme.json` must have the
+   pinned hash, and it must say it is that theme and version. Otherwise the folder is not stored.
+   A kit still marked for an accuracy review is accepted, and the reading sheet carries a note.
 2. **The operator reads and releases.** The operator's page lists the drafts, shows a draft's
    reading sheet and file list, and releases those exact files. A release is refused unless the
    request names the draft's identity, the stored files still give that identity, and the draft
@@ -341,7 +344,9 @@ place in the application but does not close it.
 | Choice | Why |
 | --- | --- |
 | A parent can read a released lesson but cannot give it to a child | A child has nothing to open until the worksheet exists (L3). Approval for a child comes with the thing it approves |
-| A lesson that names a game or a theme can be a draft but cannot be released | The game's real bundle is not checked here, and no game draws a lesson's questions until L5. D25 already lets a lesson be released with `game: null` |
+| A lesson that names a game can be a draft but cannot be released | The game's real bundle is not checked here, and no game draws a lesson's questions until L5. D25 already lets a lesson be released with `game: null` |
+| A pinned theme does not stop a release (changed after audit finding L2-P1) | Every real lesson must pin a theme (L1), so blocking themes left no real lesson releasable. This part draws nothing of a theme; what it can check is that the pin names a real kit exactly, and the import checks that |
+| A kit marked for an accuracy review gives a note, not a refusal | Whether a lesson on such a theme is ready is for the person reading it. The note is on the reading sheet they read |
 | The print pages are not shown in the application | The site's security policy forbids the inline styles a preview would need, and showing an author's page safely is part of L4 (printing). The checker already holds each page's words and drawings to the lesson; the operator can open the files on this computer |
 | The checker runs in the local server at start, not inside a request | It reads folders from disk. A release then trusts three things it can verify itself: the identity, the stored bytes, and the checker's name |
 | A draft accepted by an older checker cannot be released until it is checked again | The checker's rules changed four times during L1's audit. `CHECKER` in `tools/lesson/check.mjs` names the rule set and must be raised whenever a rule changes what is accepted |
@@ -360,7 +365,9 @@ place in the application but does not close it.
 - `api/src/lessons.js` (the import and the operator's routes) and `api/src/lesson-library.js`
   (the parent's two read routes). `tools/lib/lesson-folders.mjs` and four lines of
   `tools/dev-server.mjs` find and check the folders.
-- `site/js/lessons.js`: a card on the operator's page and a card on the parent's page.
+- `site/js/lessons.js`: a card on the operator's page and a card on the parent's page. A tap
+  that opens a lesson makes everything the page asked for earlier out of date, so a slower reply
+  for a lesson opened before cannot replace the one opened after it (audit finding L2-I1).
 - `tools/check-scope.mjs` rule 4: only `lessons.js` may write the three tables, and it may
   register operator routes only.
 - One line in L1's `tools/lesson/check.mjs` (`CHECKER`). No checker rule changed.
@@ -381,8 +388,10 @@ place in the application but does not close it.
 | K10 | Importing, releasing and withdrawing change no row of any family and no row of the earlier packs' library |
 | K11 | The ownership check fails if another file writes the lesson tables or `lessons.js` gains a parent or student route |
 | K12 | Upgrade: a database from before 0008, in use by families, gains the tables after a checked backup with every earlier row unchanged; a failed upgrade leaves it as it was; starting again imports nothing twice. A server that cannot load the checker still starts and says so |
-| K13 | In real Chrome: the operator sees drafts and the refused folder, is told why a game lesson cannot be released, reads a sheet and releases; the parent then reads it and has no way to give it to a child; after withdrawal the parent no longer sees it; no script error or security-policy report |
-| K14 | Removing any one safeguard makes a named test fail (`npm run test:lessons-library-removals`) |
+| K13 | In real Chrome: the operator sees drafts and the refused folder, is told why a game lesson cannot be released, reads a sheet and releases; a lesson with a pinned theme and no game is released too; the parent then reads it and has no way to give it to a child; after withdrawal the parent no longer sees it; for the operator and for the parent, a lesson opened earlier whose reply comes late never replaces the one opened after it (late reply, both replies late with the earlier first, and a late reply after Back); no script error or security-policy report |
+| K14 | Removing any one safeguard makes a named test fail (`npm run test:lessons-library-removals`). The late-reply safeguard is in the page, so it is checked by hand: with it removed, K13 fails |
+| K16 | On a server with normal settings (test lessons not allowed), a lesson with a pinned theme and no game is imported, read by the operator, released, read by a parent and withdrawn. With a game as well it is still not released |
+| K17 | A folder is not stored if its theme pin names a kit that is not on this computer, a hash that is not the kit's, or a kit that says it is another theme; a theme id is never used as a path. A kit marked for an accuracy review puts a note on the reading sheet. A draft accepted before this rule is checked again before it can be released |
 | K15 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
 
 ### 11.5 Limits
@@ -394,5 +403,19 @@ place in the application but does not close it.
 - A hosted (Worker) deployment has no checker and so releases nothing. Online use is not part
   of this step and needs its own go-ahead.
 - A draft whose folder is removed from disk stays a draft; there is no way to delete it yet.
-- Tests use invented TEST lessons. The author's real M1-L04 folder was only read: the checker
-  accepts it today, and it will arrive as a draft on the real installation's next start.
+- The theme kit is checked when the folder is imported, not again at release. A kit removed
+  from this computer afterwards does not stop the release of a draft that was checked against it.
+- The theme-kit check is one file's hash and its two names. The kit's pictures are not looked
+  at, and a theme accuracy review is recorded nowhere in the application yet.
+- Tests use invented TEST lessons and an invented TEST theme kit. The author's real M1-L04 folder
+  was only read: on 2026-12-09 it was accepted, with its pin matching the superheroes version 2
+  kit, and under normal settings nothing blocked its release. It arrives as a draft on the real
+  installation's next start. Whether it should be released is for the parent's reading (F12).
+
+### 11.6 After the audit of 2026-12-09 (`docs/CLAUDE_0093_L2_AUDIT.md`)
+
+| Finding | What changed |
+| --- | --- |
+| L2-P1 no real lesson could be released | The theme blocker is gone; the theme pin is checked against the kit at import (11.1, K16, K17). The first report to the parent said M1-L04 would be releasable; as built then, it was not |
+| L2-I1 an older opening replaced the newer lesson | Each opening supersedes what was asked before (11.3, K13), for the operator and the parent |
+| L2-S1 the scanner on every changed file scored 69 | The section-divider comments in `api/src/app.js`, `site/js/app.js` and `tools/dev-server.mjs` are plain comments, the local server's file-path parsing uses its own address, and an unreadable test-control file is reported. That scope now scores 90. What remains is the size of two older files and two older page functions; splitting them is a change to accepted code that was not made here |

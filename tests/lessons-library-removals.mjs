@@ -14,6 +14,7 @@ const LIBRARY = ['--test', 'tests/unit/lessons-library.test.mjs'];
 const SCOPE = ['--test', 'tests/unit/scope.test.mjs'];
 const LESSONS = 'api/src/lessons.js';
 const PARENT = 'api/src/lesson-library.js';
+const FOLDERS = 'tools/lib/lesson-folders.mjs';
 const MIGRATION = 'api/migrations/0008_lessons.sql';
 const K = (n) => new RegExp(`✖ K${n}:`);
 const trigger = (name) => new RegExp(`CREATE TRIGGER ${name}\\b[\\s\\S]*?END;\\n`);
@@ -44,6 +45,13 @@ const REMOVALS = [
   { name: 'the parent\'s lesson routes are open to a child', file: 'api/src/app.js', from: 'registerLessonLibrary({ route, PARENT });', to: 'registerLessonLibrary({ route, PARENT: STUDENT });', expect: K(9) },
   ...['library_lesson_content_frozen', 'library_lesson_state_forward', 'library_lesson_keep_history', 'library_lesson_file_insert_draft_only', 'library_lesson_file_update_draft_only',
     'library_lesson_file_delete_draft_only', 'library_lesson_event_no_update', 'library_lesson_event_no_delete'].map((name) => ({ name: `the database rule ${name}`, file: MIGRATION, from: trigger(name), to: '', expect: /✖ K[67]:/ })),
+  { name: 'a pinned theme blocks a release again', file: LESSONS, from: "if (row.has_game === 1) blockers.push('games_not_available');", to: "if (row.has_game === 1 || row.themed === 1) blockers.push('games_not_available');", expect: K(16) },
+  { name: 'a folder whose theme kit is not here is stored anyway', file: FOLDERS, from: "if (kit.problem) return { name, problems: [{ rule: 'theme-kit', message: kit.problem }] };", to: '', expect: K(17) },
+  { name: 'a theme pin is not held to the kit\'s bytes', file: FOLDERS, from: "if (createHash('sha256').update(bytes).digest('hex') !== pin.manifestSha256) return", to: 'if (false) return', expect: K(17) },
+  { name: 'a kit may say it is another theme', file: FOLDERS, from: 'if (manifest.themeId !== pin.themeId || manifest.version !== pin.version) return', to: 'if (false) return', expect: K(17) },
+  { name: 'a theme id may be a path', file: FOLDERS, from: '!KIT_ID.test(pin.themeId) || ', to: '', expect: K(17) },
+  { name: 'a kit marked for an accuracy review is not mentioned', file: FOLDERS, from: 'if (kit.note) read.notes.push(kit.note);', to: '', expect: K(17) },
+  { name: 'a draft accepted before the theme-kit rule is not checked again', file: FOLDERS, from: 'checker: CHECKED_BY, files', to: 'checker: CHECKER, files', expect: K(17) },
   { name: 'the ownership check does not cover the new lesson tables', file: 'tools/check-scope.mjs', from: /    \{ file: 'lessons\.js',[^\n]*\n/, to: '', run: SCOPE, expect: /✖ K11:/ },
 ];
 

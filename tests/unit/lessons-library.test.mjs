@@ -7,8 +7,9 @@ import { rmSync } from 'node:fs';
 import path from 'node:path';
 import { memoryDatabase, DirectBrowser, gatedDatabase, waitForGate, config } from '../helpers/direct.mjs';
 import { directFamily } from '../helpers/lesson-family.mjs';
-import { LESSON, L, ENV, noGame, versioned, lessonRoot, importLessons, operatorOf, rows, lessonRow, release, withdraw, reply, releasedLesson } from '../helpers/lesson-library.mjs';
-import { checkedLessonFolders } from '../../tools/lib/lesson-folders.mjs';
+import { LESSON, L, ENV, noGame, versioned, themed, testKits, lessonRoot, importLessons, operatorOf, rows, lessonRow, release, withdraw, reply, releasedLesson } from '../helpers/lesson-library.mjs';
+import { checkedLessonFolders, themeKit, THEME_KITS } from '../../tools/lib/lesson-folders.mjs';
+import { CHECKER } from '../../tools/lesson/check.mjs';
 import { importLessonDrafts, identityOfFiles, fromBase64, toBase64 } from '../../api/src/lessons.js';
 import { readFolder, identityOf } from '../../tools/lesson/folder.mjs';
 import { validateConfig } from '../../api/src/config.js';
@@ -279,4 +280,100 @@ test('K10: importing, releasing and withdrawing a lesson change nothing of any f
   assert.equal(familyData(db), families);
   assert.equal(everything(db, ['library_pack', 'library_event']), packs);
   assert.equal(JSON.stringify((await student.get('/api/student/today')).json), today);
+});
+
+test('K16: under normal settings a lesson with a pinned theme and no game is imported, read, released, read by a parent and withdrawn', async () => {
+  const db = memoryDatabase();
+  const kits = testKits();
+  try {
+    // STRICT is a normal installation: test lessons are not allowed, and none is used here.
+    const { folders, problems } = await importLessons(db, [themed(kits.pin)], { settings: STRICT, kits: kits.root });
+    assert.deepEqual(problems, []);
+    assert.deepEqual([lessonRow(db).state, lessonRow(db).themed, lessonRow(db).test_lesson, lessonRow(db).has_game], ['draft', 1, 0, 0]);
+    const desk = await operatorOf(db);
+    desk.env.config = STRICT;
+    const { parent } = await directFamily(db);
+    parent.env.config = STRICT;
+
+    const view = (await desk.get(`/api/operator/lessons/${L}/1`)).json;
+    assert.deepEqual(view.lesson.blockers, [], 'a pinned theme does not block a release');
+    assert.equal(view.lesson.testLesson, false);
+    assert.equal(view.sheet, folders[0].sheet);
+    assert.deepEqual((await parent.get('/api/parent/lesson-library')).json.lessons, [], 'a draft is not for a parent');
+
+    assert.deepEqual(reply(await release(desk, folders[0].identity)), [200, null]);
+    const read = await parent.get(`/api/parent/lesson-library/${L}/1`);
+    assert.equal(read.status, 200);
+    assert.equal(read.json.sheet, folders[0].sheet);
+    assert.equal(read.json.lesson.sha256, folders[0].identity);
+    assert.deepEqual((await parent.get('/api/parent/lesson-library')).json.lessons.map((l) => l.version), [1]);
+
+    assert.deepEqual(reply(await withdraw(desk)), [200, null]);
+    assert.deepEqual(reply(await parent.get(`/api/parent/lesson-library/${L}/1`)), [404, 'not_found']);
+    assert.deepEqual(events(db), ['imported v1', 'released v1', 'withdrawn v1']);
+  } finally {
+    rmSync(kits.root, { recursive: true, force: true });
+  }
+});
+
+test('K16: a lesson with a pinned theme that also names a game is still not released', async () => {
+  const db = memoryDatabase();
+  const kits = testKits();
+  try {
+    const withGame = (f) => { delete f.lesson.themeExempt; f.lesson.theme = kits.pin; };
+    const { folders, problems } = await importLessons(db, [withGame], { settings: STRICT, kits: kits.root });
+    assert.deepEqual(problems, []);
+    const desk = await operatorOf(db);
+    desk.env.config = STRICT;
+    assert.deepEqual((await desk.get(`/api/operator/lessons/${L}/1`)).json.lesson.blockers, ['games_not_available']);
+    assert.deepEqual(reply(await release(desk, folders[0].identity)), [409, 'games_not_available']);
+    assert.equal(lessonRow(db).state, 'draft');
+  } finally {
+    rmSync(kits.root, { recursive: true, force: true });
+  }
+});
+
+test('K17: a theme pin is held to the theme kit on this computer, and a folder that fails is not stored', async () => {
+  const db = memoryDatabase();
+  const kits = testKits();
+  const other = testKits({ themeId: 'another-theme' });
+  const review = testKits({ requiresAccuracyReview: true });
+  const refusedFor = async (pin, root) => (await importLessons(db, [themed(pin)], { settings: STRICT, kits: root })).problems[0];
+  try {
+    assert.match(await refusedFor({ ...kits.pin, manifestSha256: 'a'.repeat(64) }, kits.root), /^a\/v1: the lesson checker refuses it: \[theme-kit\] it pins theme test-theme version 1 by a manifestSha256 that is not the theme kit on this computer$/);
+    assert.match(await refusedFor({ ...kits.pin, version: 2 }, kits.root), /\[theme-kit\] it pins theme test-theme version 2, and no such theme kit is on this computer/);
+    assert.match(await refusedFor({ ...kits.pin, themeId: 'missing-theme' }, kits.root), /\[theme-kit\] it pins theme missing-theme version 1, and no such theme kit is on this computer/);
+    assert.match(await refusedFor(other.pin, other.root), /\[theme-kit\] the theme kit in the folder for theme test-theme version 1 says it is a different theme or version/);
+    assert.equal(rows(db, 'SELECT COUNT(*) AS n FROM library_lesson')[0].n, 0, 'nothing was stored');
+    assert.deepEqual(themeKit({ themeId: '../test-theme', version: 1, manifestSha256: kits.pin.manifestSha256 }, `${kits.root}/test-theme`).problem?.includes('no such theme kit'), true, 'a theme id is never a path');
+
+    // A kit still marked for an accuracy review is accepted, and the reading sheet says so.
+    const marked = await importLessons(db, [themed(review.pin)], { settings: STRICT, kits: review.root });
+    assert.deepEqual(marked.problems, []);
+    assert.match(lessonRow(db).sheet, /note: Its theme test-theme version 1 is marked as needing an accuracy review/);
+    const plain = await importLessons(memoryDatabase(), [themed(kits.pin)], { settings: STRICT, kits: kits.root });
+    assert.doesNotMatch(plain.folders[0].sheet, /accuracy review/);
+    assert.equal(THEME_KITS.endsWith('assets/themes') || THEME_KITS.endsWith('assets\\themes'), true, 'the real kits are the ones in assets/themes');
+  } finally {
+    for (const k of [kits, other, review]) rmSync(k.root, { recursive: true, force: true });
+  }
+});
+
+test('K17: a draft accepted before the theme-kit rule is checked again before it can be released', async () => {
+  const db = memoryDatabase();
+  const kits = testKits();
+  const root = lessonRoot(themed(kits.pin));
+  try {
+    const [folder] = checkedLessonFolders(root, { kits: kits.root });
+    assert.notEqual(folder.checker, CHECKER, 'what accepted the folder names the theme-kit rule too');
+    await importLessonDrafts(db, STRICT, [{ ...folder, checker: CHECKER }], 1);
+    const desk = await operatorOf(db);
+    desk.env.config = STRICT;
+    assert.deepEqual(reply(await release(desk, folder.identity)), [409, 'recheck_needed']);
+    assert.deepEqual(await importLessonDrafts(db, STRICT, [folder], 2), []);
+    assert.deepEqual(reply(await release(desk, folder.identity)), [200, null]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(kits.root, { recursive: true, force: true });
+  }
 });

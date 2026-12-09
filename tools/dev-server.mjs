@@ -60,7 +60,7 @@ if (insideOld(dataDir) || insideOld(nearestExisting(dataDir))) {
 }
 mkdirSync(dataDir, { recursive: true, mode: 0o700 });
 
-// ---- one server per installation (audit finding F1-I3) -------------------------------------------
+// one server per installation (audit finding F1-I3)
 // Everything below that can refuse to start does so BEFORE the database is opened, backed up, or
 // migrated, in this order:
 //   1. the lock: another copy of this version is already running on this data;
@@ -206,7 +206,7 @@ const TYPES = {
 // A request whose Host header is not this server's own name is refused (DNS-rebinding defence).
 const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.headers.host);
 
-// ---- site (public, static) ----------------------------------------------------------------------
+// site (public, static)
 const serveSite = async (req, res) => {
   const send = (status, type, body) => {
     res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
@@ -215,7 +215,7 @@ const serveSite = async (req, res) => {
   if (!hostOk(req, siteServer.address().port)) return send(421, 'text/plain', 'wrong host');
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'text/plain', 'method not allowed');
   let pathname;
-  try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { return send(400, 'text/plain', 'bad request'); }
+  try { pathname = decodeURIComponent(new URL(req.url, siteOrigin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
   if (pathname === '/') pathname = '/index.html';
   // The one difference from the published files: the API address is this computer's, not the hosted one.
   if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(apiOrigin)};\n`);
@@ -234,7 +234,7 @@ const serveSite = async (req, res) => {
   }
 };
 
-// ---- lesson files ---------------------------------------------------------------------------------
+// lesson files
 // Files in content/packs/ are brought into the LIBRARY as drafts each time the server starts. The
 // library belongs to no family. The operator previews a draft and releases that exact version;
 // each parent then approves it for their own children. A released version is never replaced by a
@@ -249,16 +249,19 @@ for (const problem of packImportProblems) console.error(`Lesson file not importe
 // Lesson folders in the new format (docs/LESSON_FORMAT.md section 11) are checked here, by the
 // lesson checker, each time the server starts; the ones it accepts become library drafts. Only the
 // operator can release one, and nothing of them reaches a child.
-// (Tests only, never `npm start`: GEK_TEST_LESSON_DIR names another folder of lesson folders.)
+// A lesson's theme pin is held to the theme kit in assets/themes.
+// (Tests only, never `npm start`: GEK_TEST_LESSON_DIR names another folder of lesson folders, and
+// GEK_TEST_THEME_DIR a folder of TEST theme kits.)
+const themeKits = (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_THEME_DIR) || null;
 const lessonDir = (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_LESSON_DIR) || path.join(ROOT, 'content', 'lessons');
 // The lesson checker is an addition: if it or the standards list cannot be loaded, the server still
 // starts for families, the operator is told, and no lesson can be released.
 let lessonChecker = null;
 let lessonImportProblems;
 try {
-  const [{ checkedLessonFolders }, { CHECKER }] = await Promise.all([import('./lib/lesson-folders.mjs'), import('./lesson/check.mjs')]);
-  lessonImportProblems = await importLessonDrafts(db, config, checkedLessonFolders(lessonDir), Date.now());
-  lessonChecker = CHECKER;
+  const { checkedLessonFolders, CHECKED_BY } = await import('./lib/lesson-folders.mjs');
+  lessonImportProblems = await importLessonDrafts(db, config, checkedLessonFolders(lessonDir, themeKits ? { kits: themeKits } : {}), Date.now());
+  lessonChecker = CHECKED_BY;
 } catch (err) {
   lessonImportProblems = [`the lesson checker could not be run, so no lesson folder was read and none can be released: ${err.message}`];
 }
@@ -269,7 +272,7 @@ if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_SEED_PACKS !== '0') {
   db.sqlite.prepare("UPDATE library_pack SET state = 'released', released_at = ? WHERE state = 'draft'").run(Date.now());
 }
 
-// ---- test controls --------------------------------------------------------------------------------
+// test controls
 // Only when GEK_TEST_CONTROL names a file (the automated tests do; `npm start` never does). The file
 // may hold {"clockOffsetMs": n, "failSql": "text", "failTimes": n}: the clock offset lets a test
 // reach "the next school day", and failSql makes the next statements containing that text fail, to
@@ -277,7 +280,8 @@ if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_SEED_PACKS !== '0') {
 const controlFile = process.env.GEK_TEST_CONTROL;
 const readControl = () => {
   if (!controlFile || !existsSync(controlFile)) return {};
-  try { return JSON.parse(readFileSync(controlFile, 'utf8')); } catch { return {}; }
+  // A test may be half-way through writing the file; that read counts as no controls, and says so.
+  try { return JSON.parse(readFileSync(controlFile, 'utf8')); } catch (err) { console.error(`test controls not read: ${err.message}`); return {}; }
 };
 const testControl = { now: () => Date.now() + (Number(readControl().clockOffsetMs) || 0) };
 if (controlFile) {
@@ -289,7 +293,7 @@ if (controlFile) {
   };
 }
 
-// ---- API (private) ------------------------------------------------------------------------------
+// API (private)
 const serveApi = async (req, res) => {
   try {
     if (!hostOk(req, apiServer.address().port)) { res.writeHead(421).end('wrong host'); return; }

@@ -5,6 +5,7 @@
 //     here yet; a child has nothing to open until the worksheet is built.
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
+import { supersede } from './identity.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -13,8 +14,12 @@ const BLOCKER = {
   recheck_needed: 'It was accepted by an earlier lesson checker. Put its folder back in content/lessons and start the server again, so it is checked again.',
   test_lessons_not_allowed: 'It is a test lesson with no theme, and this server does not allow test lessons.',
   games_not_available: 'It names a game. Lessons with a game cannot be released until games can draw a lesson’s questions.',
-  themes_not_available: 'It names a theme. Lessons with a theme cannot be released yet.',
 };
+/**
+ * A tap that opens one lesson. From the tap on, anything this page asked for earlier is out of
+ * date, so a slower reply for a lesson opened before cannot replace this one (audit finding L2-I1).
+ */
+const opening = (error, fn) => (e) => { supersede(); return act(e.currentTarget, error, fn); };
 const line = (lesson) => `${lesson.lessonId}, ${lesson.standard}, version ${lesson.version}`;
 
 /** One lesson version's reading sheet. `stateText` says what this version is; `actions` are the cards under the sheet. */
@@ -39,7 +44,7 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions = []) 
 export async function operatorLessonsCard(render) {
   const { lessons, importProblems } = await api('GET', '/api/operator/lessons');
   const error = h('p', { class: 'error', id: 'lessons-error', role: 'alert' });
-  const open = (lesson) => (e) => act(e.currentTarget, error, async () => {
+  const open = (lesson) => opening(error, async () => {
     const data = await api('GET', lessonUrl('/api/operator/lessons', lesson));
     const problem = h('p', { class: 'error', id: 'lesson-error', role: 'alert' });
     const reason = h('input', { type: 'text', id: 'withdraw-lesson-reason', maxlength: '200', autocomplete: 'off' });
@@ -85,7 +90,7 @@ export async function operatorLessonsCard(render) {
 export async function parentLessonsCard(render) {
   const { lessons } = await api('GET', '/api/parent/lesson-library');
   const error = h('p', { class: 'error', id: 'lesson-library-error', role: 'alert' });
-  const open = (lesson) => (e) => act(e.currentTarget, error, async () => {
+  const open = (lesson) => opening(error, async () => {
     const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
     sheetScreen(data, render, 'Released. It cannot be given to a child yet.');
   });

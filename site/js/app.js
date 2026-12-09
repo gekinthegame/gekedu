@@ -8,7 +8,7 @@ import { operatorLessonsCard, parentLessonsCard } from './lessons.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, acceptSignIn } from './identity.js';
 
-// ---- student ------------------------------------------------------------------------------------
+// student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
 
 /** Shown while this browser has signed out but the server has not yet been told. No lesson is shown. */
@@ -152,7 +152,7 @@ async function studentView() {
   ));
 }
 
-// ---- parent -------------------------------------------------------------------------------------
+// parent
 function recoveryCodeScreen(code, title, { note = null } = {}) {
   const done = h('button', { id: 'recovery-continue', disabled: true, onclick: () => render() }, 'Continue');
   show(
@@ -405,7 +405,7 @@ async function parentView() {
   return signInScreen(session);
 }
 
-// ---- operator: runs the service, belongs to no family, sees no family's records ------------------
+// operator: runs the service, belongs to no family, sees no family's records
 async function operatorView() {
   const session = await api('GET', '/api/session');
   const error = h('p', { class: 'error', id: 'operator-error', role: 'alert' });
@@ -510,7 +510,7 @@ async function operatorView() {
   );
 }
 
-// ---- router -------------------------------------------------------------------------------------
+// router
 async function render(retry = true) {
   // A new screen: whatever an earlier screen was still waiting for is no longer wanted, and who is
   // signed in is asked afresh, so a change made in another tab before now is already accounted for.

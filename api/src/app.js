@@ -59,7 +59,7 @@ export const SIGNUP_LIMITS = Object.freeze({
   familiesPerDay: 50,
 });
 
-// ---- small helpers ---------------------------------------------------------------------------------
+// small helpers
 const familyOf = (c) => scoped(c.db, { familyId: c.session.familyId });
 const auditStmt = (c, event, detail = null, { role = c.session?.role ?? null, familyId = c.session?.familyId ?? null } = {}) => (
   familyId
@@ -91,7 +91,7 @@ const setting = async (c, key) => (await shared(c.db).first('SELECT value FROM s
 /** Both gates: the deployment allows sign-up, and the operator has switched it on. */
 const signupOpen = async (c) => c.config.signup === 'allowed' && (await setting(c, 'signup_open')) === '1';
 
-// ---- throttling ---------------------------------------------------------------------------------
+// throttling
 /**
  * Take one attempt from the budget for `key` BEFORE the secret is checked, in a single statement.
  * Counting up front (not after a slow check) means requests that arrive together cannot all slip
@@ -134,7 +134,7 @@ async function takeAttempt(c, key, { max, lockMs, maxLockMs = null }) {
   return false;
 }
 
-// ---- sessions, devices, challenges --------------------------------------------------------------
+// sessions, devices, challenges
 /**
  * `onlyIf` ({ sql, args }) makes the insert conditional on a subquery that is evaluated inside the
  * same atomic batch, so authority that was withdrawn while a request was in flight cannot be used.
@@ -221,7 +221,7 @@ async function newKey(c, challenge, event) {
   }
 }
 
-// ---- routes -------------------------------------------------------------------------------------
+// routes
 const routes = [];
 const route = (method, path, roles, handler, options = {}) => {
   const names = [];
@@ -888,7 +888,7 @@ registerLessons({ route, OPERATOR });
 registerLessonLibrary({ route, PARENT });
 registerLearning({ route, PARENT, STUDENT });
 
-// ---- request handling ---------------------------------------------------------------------------
+// request handling
 const SAFE_METHODS = new Set(['GET', 'HEAD']);
 
 function respond(status, body, { cors = {}, setCookies = [], extra = {} } = {}) {
