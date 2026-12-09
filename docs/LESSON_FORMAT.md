@@ -1,6 +1,6 @@
 # The lesson format (plan step 4): deliverables and checks
 
-**Draft 1, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
+**Draft 1 with the parent's three answers, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
 The parent said directly "Yes" to writing these deliverables. Building any part needs the
 parent's word at that time, after Codex's review of this plan.
 
@@ -10,9 +10,12 @@ Sources: [NEW_PLAN.md](../NEW_PLAN.md) build order step 4; decisions D1, D13 to 
 existing packs (`api/src/packs.js`); the seven worksheet packages under
 `content/worksheets/grade-2/math/`.
 
-"The author" below means the curriculum and worksheet author. The record (D21) names AG. AG0050
-and Clapp0003 both report that the parent has moved that work to Clapp; the builder has not
-heard it from the parent directly, so this plan names the role and not the agent.
+"The author" below is the curriculum and worksheet author: **Clapp**, by the parent's direct
+answer on 2026-12-08 (D24), replacing AG in D21. AG keeps games and art.
+
+**Decided by the parent on 2026-12-08, directly (D24 to D26):** Clapp is the author; a lesson
+may be released before its game exists; the author's print pages travel with the lesson as
+plain pages with no script (choice (a) in section 4).
 
 ## 1. What this step is for
 
@@ -110,7 +113,7 @@ a range.
 
 **3.7 The paired game is pinned, and optional.** If present: bundle id, version and manifest
 hash; the lesson's item types must all be on the bundle's list. If absent, the lesson is a
-worksheet-and-check lesson. **Decision for the parent (A)** below.
+worksheet-and-check lesson (decided, D25).
 
 **3.8 Video.** One optional reference field, which must be empty in this version. D14 and
 D15 are open; no storage or player is designed here.
@@ -124,7 +127,7 @@ on-device worksheet looks. The author keeps the design of both worksheet formats
 The application must not run an author's script on its own pages, and today's print pages
 carry a small print-button script. Two ways to meet both needs:
 
-- **(a) Recommended: the author's print pages travel in the lesson folder as plain pages.**
+- **(a) Chosen by the parent (D26): the author's print pages travel in the lesson folder as plain pages.**
   No script at all (the application supplies the print button), no outside addresses, no
   inline handlers. Each question on a page is marked with its id. The checker confirms every
   worksheet question appears exactly once, in order, on the student page, and that the
@@ -173,14 +176,12 @@ writes no curriculum question.
 
 ## 7. Decisions needed
 
-**From the parent**
+**From the parent: all three answered "yes" on 2026-12-08** (recorded as D24, D25, D26)
 
-- **A. May a lesson be released before its game exists?** Recommended: yes. The worksheet
-  route is already promised to be complete without games, and games are not ready. Adding the
-  game later is a new lesson version that each parent approves.
-- **B. Print pages: (a) or (b) in section 4.** Recommended: (a).
-- **C. Who is the author on the record.** Two agents report that you moved curriculum and
-  worksheets to Clapp. If so, D21 and the roster are updated to say it.
+- **A. A lesson may be released before its game exists.** Adding the game later is a new
+  lesson version that each parent approves.
+- **B. Print pages: choice (a) in section 4.**
+- **C. Clapp is the author on the record.**
 
 **From the author and AG**
 
