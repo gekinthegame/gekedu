@@ -11,6 +11,8 @@ import { SHAPE_RULES, TEST_EXEMPTION } from './rules-shape.mjs';
 import { MEANING_RULES } from './rules-meaning.mjs';
 import { PRINT_RULES } from './print.mjs';
 
+/** Names this set of rules. It changes whenever a rule changes what is accepted, so a draft accepted earlier is checked again. */
+export const CHECKER = 'gek-lesson-check/1';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** The standards a lesson may name, by key (inputs/standards/standards.json). */

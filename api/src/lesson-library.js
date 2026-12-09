@@ -1,0 +1,34 @@
+// Lesson format part L2 (docs/LESSON_FORMAT.md section 11): what a parent may read of the new
+// lessons. Registered into the router by app.js.
+//
+// A parent may read released lesson versions and each one's reading sheet, which holds every
+// question with its answer rule. Drafts and withdrawn versions are not shown. Nothing can be
+// approved for a child here: a child has nothing to open until the worksheet (part L3) exists.
+// These routes are for a signed-in parent only; there is no student route to these tables.
+import { HttpError } from './http.js';
+import { shared } from './scope.js';
+import { describeLesson } from './lessons.js';
+
+export function registerLessonLibrary({ route, PARENT }) {
+  /** What a parent is shown of a released version: not its state (always released) nor when its files arrived. */
+  const forParent = (row) => {
+    const lesson = describeLesson(row);
+    delete lesson.state;
+    delete lesson.importedAt;
+    return lesson;
+  };
+
+  // Nothing of any family is in a library row, and nothing of the lesson's text is in the list.
+  route('GET', '/api/parent/lesson-library', PARENT, async (c) => ({
+    lessons: (await shared(c.db).all("SELECT * FROM library_lesson WHERE state = 'released' ORDER BY standard, lesson_id, version DESC")).map(forParent),
+  }));
+
+  route('GET', '/api/parent/lesson-library/:lesson/:version', PARENT, async (c) => {
+    const version = Number(c.params.version);
+    if (!Number.isInteger(version) || version < 1) throw new HttpError(404, 'not_found');
+    // A draft, a withdrawn version and a version that does not exist get the same reply.
+    const row = await shared(c.db).first("SELECT * FROM library_lesson WHERE lesson_id = ? AND version = ? AND state = 'released'", c.params.lesson, version);
+    if (!row) throw new HttpError(404, 'not_found');
+    return { lesson: forParent(row), sheet: row.sheet };
+  });
+}

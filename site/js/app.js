@@ -4,6 +4,7 @@ import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded } from './ap
 import { h, show, when, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
 import { lessonsCard, learningCard, operatorLibraryCard } from './studio.js';
+import { operatorLessonsCard, parentLessonsCard } from './lessons.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, acceptSignIn } from './identity.js';
 
@@ -284,7 +285,7 @@ async function dashboard() {
   const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
   const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
   shownChild = child?.id ?? null;
-  const [lessons, learning] = await Promise.all([lessonsCard(render), child ? learningCard(render, child) : null]);
+  const [lessons, learning, newLessons] = await Promise.all([lessonsCard(render), child ? learningCard(render, child) : null, parentLessonsCard(render)]);
   const error = h('p', { class: 'error', id: 'parent-error', role: 'alert' });
   const refresh = async () => { await render(); };
   const thisDevice = me.devices.find((d) => d.thisDevice && d.revokedAt === null);
@@ -321,6 +322,7 @@ async function dashboard() {
     error,
 
     lessons,
+    newLessons,
     me.children.length > 1 ? h('p', { id: 'child-switch' }, 'Show the learning record of: ', me.children.map((k) => h('button', {
       class: `plain small pick-child${k.id === shownChild ? ' current' : ''}`, 'data-child': k.id, 'aria-pressed': String(k.id === shownChild),
       onclick: () => { shownChild = k.id; refresh(); },
@@ -473,7 +475,7 @@ async function operatorView() {
     );
   }
 
-  const [data, library] = await Promise.all([api('GET', '/api/operator/overview'), operatorLibraryCard(render)]);
+  const [data, library, newLessons] = await Promise.all([api('GET', '/api/operator/overview'), operatorLibraryCard(render), operatorLessonsCard(render)]);
   const { signup } = data;
   const setSignup = (open) => (e) => act(e.currentTarget, error, async () => { await api('PUT', '/api/operator/signup', { open }); await render(); });
   return show(
@@ -486,6 +488,7 @@ async function operatorView() {
       h('p', {}, 'Families with an account: ', h('strong', { id: 'family-count' }, String(data.families))),
       h('p', { class: 'muted' }, 'The operator can see how many families there are, and nothing else about them: no names, children, lessons, answers, or records.')),
     library,
+    newLessons,
     h('section', { class: 'card' },
       h('h2', {}, 'New family sign-up'),
       h('p', { id: 'signup-state', class: signup.open ? 'ok' : 'error' }, signup.open ? 'Sign-up is ON: anyone who can reach this site can create a family account.' : 'Sign-up is OFF: nobody can create a family account.'),

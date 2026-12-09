@@ -8,6 +8,9 @@
 //   log            optional (message) => void for unexpected errors
 //   packImportProblems  optional list of sentences about lesson files that could not be imported
 //                  into the library; shown to the operator (local server only)
+//   lessonImportProblems  the same for lesson folders in the new format (api/src/lessons.js)
+//   lessonChecker  the name of the lesson checker this server ran at start; a draft accepted by
+//                  another checker cannot be released (local server only)
 //   localHome      optional: the first family created on this database is recorded as this
 //                  computer's own family (local server only; no longer decides where lessons go)
 //
@@ -23,6 +26,8 @@ import {
 import { PICTURES, PICTURE_IDS, PICTURE_COUNT } from './pictures.js';
 import { registerLearning } from './learning.js';
 import { registerLibrary } from './library.js';
+import { registerLessons } from './lessons.js';
+import { registerLessonLibrary } from './lesson-library.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -879,6 +884,8 @@ route('POST', '/api/operator/recovery-code/rotate', OPERATOR, async (c) => {
 
 // -- the library (operator), each family's lessons, and the lesson itself --
 registerLibrary({ route, OPERATOR });
+registerLessons({ route, OPERATOR });
+registerLessonLibrary({ route, PARENT });
 registerLearning({ route, PARENT, STUDENT });
 
 // ---- request handling ---------------------------------------------------------------------------

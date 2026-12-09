@@ -9,6 +9,9 @@
 //   3. Only library.js may write the lesson library (library_pack, library_event), and library.js
 //      registers operator routes only: no parent or student route can change what is released
 //      (docs/FAMILY_TRACK_F2.md, "Ownership rules", check L12).
+//   4. The same for lessons in the new format: only lessons.js may write library_lesson,
+//      library_lesson_file and library_lesson_event, and it registers operator routes only
+//      (docs/LESSON_FORMAT.md section 11, check K11).
 //
 // Run: node tools/check-scope.mjs [--root <project>]. Exit code 1 lists every problem.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -39,15 +42,21 @@ export function checkScope(root) {
       }
     });
   }
-  // Rule 3. Statements may span lines, so each file is read as a whole.
-  const LIBRARY_WRITE = /\b(INSERT\s+(?:OR\s+\w+\s+)?INTO|UPDATE|DELETE\s+FROM|REPLACE\s+INTO)\s+(library_pack|library_event)\b/gi;
+  // Rules 3 and 4. Statements may span lines, so each file is read as a whole.
+  const OWNERS = [
+    { file: 'library.js', tables: 'library_pack|library_event', what: "the operator's library and the start-up import" },
+    { file: 'lessons.js', tables: 'library_lesson|library_lesson_file|library_lesson_event', what: "the operator's lessons and the start-up import" },
+  ];
   for (const name of readdirSync(dir).filter((f) => f.endsWith('.js')).sort()) {
     const text = readFileSync(path.join(dir, name), 'utf8');
     const lineOf = (index) => text.slice(0, index).split('\n').length;
-    if (name !== 'library.js') {
-      for (const m of text.matchAll(LIBRARY_WRITE)) problems.push(`api/src/${name}:${lineOf(m.index)}: writes ${m[2]}; only library.js (the operator's library and the start-up import) may change the library`);
-    } else {
-      for (const m of text.matchAll(/\b(PARENT|STUDENT|PUBLIC|PARENT_OR_RECOVERY)\b/g)) problems.push(`api/src/${name}:${lineOf(m.index)}: library.js may register operator routes only, and names ${m[1]}`);
+    for (const owner of OWNERS) {
+      if (name !== owner.file) {
+        const write = new RegExp(`\\b(INSERT\\s+(?:OR\\s+\\w+\\s+)?INTO|UPDATE|DELETE\\s+FROM|REPLACE\\s+INTO)\\s+(${owner.tables})\\b`, 'gi');
+        for (const m of text.matchAll(write)) problems.push(`api/src/${name}:${lineOf(m.index)}: writes ${m[2]}; only ${owner.file} (${owner.what}) may change the library`);
+        continue;
+      }
+      for (const m of text.matchAll(/\b(PARENT|STUDENT|PUBLIC|PARENT_OR_RECOVERY)\b/g)) problems.push(`api/src/${name}:${lineOf(m.index)}: ${name} may register operator routes only, and names ${m[1]}`);
       for (const m of text.matchAll(/\broute\(\s*'[A-Z]+'\s*,\s*'([^']+)'\s*,\s*(\w+)/g)) {
         if (m[2] !== 'OPERATOR' || !m[1].startsWith('/api/operator/')) problems.push(`api/src/${name}:${lineOf(m.index)}: route ${m[1]} is not an operator route`);
       }

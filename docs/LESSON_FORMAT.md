@@ -3,8 +3,10 @@
 **Draft 4, 2026-12-08. Accepted by Codex at design level for part L1
 ([LESSON_FORMAT_REVIEW_4.md](LESSON_FORMAT_REVIEW_4.md)). Part L1 was then built on the parent's
 direct word ("Start L1", 2026-12-08) and awaits Codex's audit: the exact format and what was
-built are in [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md). No application file changed. Parts
-L2 to L5 are not started and each needs the parent's word.**
+built are in [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md); Codex's software review of L1 passed on
+2026-12-09 ([CLAUDE_0091_L1_REAUDIT.md](CLAUDE_0091_L1_REAUDIT.md)) and check F12 is still open.
+Part L2 was built on the parent's direct word ("Start L2", 2026-12-09) and awaits Codex's audit:
+section 11. Parts L3 to L5 are not started and each needs the parent's word.**
 Draft 3 answered Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
 findings LF-P1 to LF-P5); section 9 lists what changed. Draft 4 answers the review of draft 3
 ([LESSON_FORMAT_REVIEW_3.md](LESSON_FORMAT_REVIEW_3.md), findings LF3-P1 and LF3-P2) and
@@ -248,7 +250,7 @@ listed.
 | L4 | Parent's curriculum view and printing at any time | Yes |
 | L5 | A connected game draws a lesson's questions | Yes; needs the game go-ahead |
 
-Only L1 is specified below.
+L1 is specified in section 7 and L2 in section 11.
 
 ## 7. Part L1: acceptance checks
 
@@ -309,3 +311,88 @@ question.
 
 Nothing else changed. The four findings closed in the second review and decisions D24 to D27
 are as they were.
+
+## 11. Part L2: the library takes a lesson version as a draft
+
+Built 2026-12-09 on the parent's direct word ("Start L2"). No design review came first: this
+section was written with the build, and Codex audits both together. L1's check F12 (the parent
+reads a real lesson's reading sheet) was still open when L2 started; L2 gives that reading a
+place in the application but does not close it.
+
+### 11.1 What it does
+
+1. **Folders arrive as drafts.** Each time the local server starts, every folder under
+   `content/lessons/` that holds a `lesson.json` is checked by the L1 checker. A folder it
+   accepts is stored in the library as a draft, with every byte of its files, its identity
+   (F9), its reading sheet (F10) and the checker's name. A folder it refuses is not stored; the
+   operator sees why, with the rule's name.
+2. **The operator reads and releases.** The operator's page lists the drafts, shows a draft's
+   reading sheet and file list, and releases those exact files. A release is refused unless the
+   request names the draft's identity, the stored files still give that identity, and the draft
+   was accepted by the checker this server ran.
+3. **Withdrawal** works as for the earlier packs: a reason, once, and it cannot be undone.
+4. **A parent reads released lessons:** the list, and each one's reading sheet with every
+   question and its answer rule. Drafts and withdrawn versions are not shown.
+5. **Nothing reaches a child.** No child or family is named anywhere in this part, there is no
+   student route to these tables, and a parent cannot approve a new lesson for a child.
+
+### 11.2 Choices made in the build (each can be changed; none was the parent's decision)
+
+| Choice | Why |
+| --- | --- |
+| A parent can read a released lesson but cannot give it to a child | A child has nothing to open until the worksheet exists (L3). Approval for a child comes with the thing it approves |
+| A lesson that names a game or a theme can be a draft but cannot be released | The game's real bundle is not checked here, and no game draws a lesson's questions until L5. D25 already lets a lesson be released with `game: null` |
+| The print pages are not shown in the application | The site's security policy forbids the inline styles a preview would need, and showing an author's page safely is part of L4 (printing). The checker already holds each page's words and drawings to the lesson; the operator can open the files on this computer |
+| The checker runs in the local server at start, not inside a request | It reads folders from disk. A release then trusts three things it can verify itself: the identity, the stored bytes, and the checker's name |
+| A draft accepted by an older checker cannot be released until it is checked again | The checker's rules changed four times during L1's audit. `CHECKER` in `tools/lesson/check.mjs` names the rule set and must be raised whenever a rule changes what is accepted |
+| If the checker or the standards list cannot be loaded, the server still starts | Families must not lose the application over a lesson tool. The operator is told, no folder is read, and nothing can be released |
+| Only folders the checker accepts are stored | Every draft in the library is then one a person may sensibly read |
+| Test lessons (`themeExempt`) are refused unless the server allows test packs | The same rule as the earlier packs |
+| The earlier packs, their generators and their library are untouched (D28) | The two libraries sit side by side until the new curriculum replaces the old |
+
+### 11.3 What changed in the application
+
+- `api/migrations/0008_lessons.sql`: tables `library_lesson`, `library_lesson_file` and
+  `library_lesson_event`, with database rules: a version that has left draft cannot change, nor
+  can its files; state only moves draft, released, withdrawn; the record is append-only. No
+  family or learning table is touched. **The real installation is upgraded the next time the
+  parent starts the server**, after the usual checked backup.
+- `api/src/lessons.js` (the import and the operator's routes) and `api/src/lesson-library.js`
+  (the parent's two read routes). `tools/lib/lesson-folders.mjs` and four lines of
+  `tools/dev-server.mjs` find and check the folders.
+- `site/js/lessons.js`: a card on the operator's page and a card on the parent's page.
+- `tools/check-scope.mjs` rule 4: only `lessons.js` may write the three tables, and it may
+  register operator routes only.
+- One line in L1's `tools/lesson/check.mjs` (`CHECKER`). No checker rule changed.
+
+### 11.4 Acceptance checks
+
+| Check | Passes when |
+| --- | --- |
+| K1 | An accepted folder becomes a draft holding every byte; the identity worked out from the stored files is the checker's |
+| K2 | Not stored: a folder the checker refuses; a test lesson on a server that does not allow them; files that do not give the checked identity; a file name that is not a lesson file |
+| K3 | The same folder again changes nothing. A changed draft is replaced whole, old files gone. Two folders with one number: the first is kept and the second reported. A draft from an older checker is checked again |
+| K4 | The operator sees the reading sheet, the files and why a draft cannot be released yet; the list holds no lesson text |
+| K5 | A release is refused, and nothing written, for: a wrong or missing identity; a blocked draft; stored files that no longer give the identity; a draft replaced between the check and the write. A release is recorded once |
+| K6 | A released version does not change: a changed folder is refused, and the database itself refuses a change to the row, its files or the record |
+| K7 | Withdrawal needs a reason, works once on a released version only, and cannot be undone |
+| K8 | A parent reads released versions and their sheets; a draft, a withdrawn version and a missing one all answer "not found" |
+| K9 | Only the operator can read drafts or change anything; a child and a signed-out caller get nothing from any of the routes; nothing of a new lesson is in a child's day. The six new routes are in the written list of who may call each route (check X1), which tries every kind of caller against every route |
+| K10 | Importing, releasing and withdrawing change no row of any family and no row of the earlier packs' library |
+| K11 | The ownership check fails if another file writes the lesson tables or `lessons.js` gains a parent or student route |
+| K12 | Upgrade: a database from before 0008, in use by families, gains the tables after a checked backup with every earlier row unchanged; a failed upgrade leaves it as it was; starting again imports nothing twice. A server that cannot load the checker still starts and says so |
+| K13 | In real Chrome: the operator sees drafts and the refused folder, is told why a game lesson cannot be released, reads a sheet and releases; the parent then reads it and has no way to give it to a child; after withdrawal the parent no longer sees it; no script error or security-policy report |
+| K14 | Removing any one safeguard makes a named test fail (`npm run test:lessons-library-removals`) |
+| K15 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
+
+### 11.5 Limits
+
+- "No answer reaches a child's browser" is shown here only by absence: there is no route. The
+  real delivery tests belong to L3, when a child first receives questions.
+- The reading sheet is plain text made by the checker's own code at import. It is stored with
+  the version and is not remade when the checker changes after release.
+- A hosted (Worker) deployment has no checker and so releases nothing. Online use is not part
+  of this step and needs its own go-ahead.
+- A draft whose folder is removed from disk stays a draft; there is no way to delete it yet.
+- Tests use invented TEST lessons. The author's real M1-L04 folder was only read: the checker
+  accepts it today, and it will arrive as a draft on the real installation's next start.

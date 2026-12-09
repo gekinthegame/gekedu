@@ -1,0 +1,101 @@
+// Lessons in the new format (docs/LESSON_FORMAT.md section 11).
+//   Operator: lesson folders on this computer arrive as drafts. Read a draft's reading sheet,
+//     release those exact files, withdraw a released version.
+//   Parent: read the released lessons and their reading sheets. Nothing can be given to a child
+//     here yet; a child has nothing to open until the worksheet is built.
+import { api } from './api.js';
+import { h, show, when, act } from './ui.js';
+
+const enc = encodeURIComponent;
+const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
+const STATE = { draft: 'Draft (no family can see it)', released: 'Released (parents can read it)', withdrawn: 'Withdrawn' };
+const BLOCKER = {
+  recheck_needed: 'It was accepted by an earlier lesson checker. Put its folder back in content/lessons and start the server again, so it is checked again.',
+  test_lessons_not_allowed: 'It is a test lesson with no theme, and this server does not allow test lessons.',
+  games_not_available: 'It names a game. Lessons with a game cannot be released until games can draw a lesson’s questions.',
+  themes_not_available: 'It names a theme. Lessons with a theme cannot be released yet.',
+};
+const line = (lesson) => `${lesson.lessonId}, ${lesson.standard}, version ${lesson.version}`;
+
+/** One lesson version's reading sheet. `stateText` says what this version is; `actions` are the cards under the sheet. */
+function sheetScreen({ lesson, sheet, files }, render, stateText, actions = []) {
+  show(
+    h('div', { class: 'row spread' }, h('h1', { id: 'lesson-title' }, lesson.title), h('button', { class: 'plain', id: 'lesson-back', onclick: () => render() }, 'Back')),
+    h('p', { id: 'lesson-state' }, `${line(lesson)}. ${stateText}`),
+    lesson.testLesson ? h('p', { class: 'muted', id: 'lesson-test' }, 'This is an invented test lesson. It exists to prove the library works.') : null,
+    h('section', { class: 'card' },
+      h('h2', {}, 'Reading sheet'),
+      h('p', { class: 'muted' }, 'Every question a child could meet, with its answer rule and where it is used. The lesson checker accepted these files; it cannot tell whether the lesson teaches well. That is for a person to read here.'),
+      h('pre', { class: 'sheet', id: 'lesson-sheet', tabindex: '0' }, sheet)),
+    files ? h('section', { class: 'card' },
+      h('h2', {}, 'Files'),
+      h('p', { class: 'muted', id: 'lesson-identity' }, `Identity of these files: ${lesson.sha256}`),
+      h('ul', { class: 'list', id: 'lesson-files' }, files.map((file) => h('li', {}, h('span', {}, file.path), h('span', { class: 'muted' }, ` ${file.bytes} bytes`)))),
+      h('p', { class: 'muted' }, 'The print pages are not shown here. They are the files in the lesson’s print folder on this computer; the checker holds their words and drawings to the lesson.')) : null,
+    actions,
+  );
+}
+
+export async function operatorLessonsCard(render) {
+  const { lessons, importProblems } = await api('GET', '/api/operator/lessons');
+  const error = h('p', { class: 'error', id: 'lessons-error', role: 'alert' });
+  const open = (lesson) => (e) => act(e.currentTarget, error, async () => {
+    const data = await api('GET', lessonUrl('/api/operator/lessons', lesson));
+    const problem = h('p', { class: 'error', id: 'lesson-error', role: 'alert' });
+    const reason = h('input', { type: 'text', id: 'withdraw-lesson-reason', maxlength: '200', autocomplete: 'off' });
+    const actions = [];
+    if (data.lesson.state === 'draft') {
+      actions.push(h('section', { class: 'card' },
+        h('h2', {}, 'Release this version'),
+        h('p', {}, 'Releasing lets every parent read this lesson. It reaches no child: nothing can be given to a child here yet. A released version can never be changed; an edit needs a new version number.'),
+        data.lesson.blockers.length ? h('ul', { class: 'problems', id: 'lesson-blockers' }, data.lesson.blockers.map((code) => h('li', {}, BLOCKER[code] ?? code))) : null,
+        h('button', { id: 'release-lesson', disabled: data.lesson.blockers.length > 0, onclick: (ev) => act(ev.currentTarget, problem, async () => {
+          // The exact files whose sheet was just shown are what gets released.
+          await api('POST', `${lessonUrl('/api/operator/lessons', lesson)}/release`, { sha256: data.lesson.sha256 });
+          await render();
+        }) }, 'I have read the reading sheet. Release it.'),
+        problem));
+    }
+    if (data.lesson.state === 'released') {
+      actions.push(h('section', { class: 'card' },
+        h('h2', {}, 'Withdraw this version'),
+        h('p', { class: 'error' }, 'This cannot be undone. No parent will be able to read this version. To offer the lesson again, release a new version.'),
+        h('label', { for: 'withdraw-lesson-reason' }, 'Reason'), reason,
+        h('p', {}, h('button', { id: 'withdraw-lesson', onclick: (ev) => act(ev.currentTarget, problem, async () => {
+          await api('POST', `${lessonUrl('/api/operator/lessons', lesson)}/withdraw`, { reason: reason.value });
+          await render();
+        }) }, 'Withdraw it')),
+        problem));
+    }
+    sheetScreen(data, render, `${STATE[data.lesson.state]}.${data.lesson.state === 'withdrawn' ? ` Withdrawn ${when(data.lesson.withdrawnAt)}: ${data.lesson.withdrawnReason}` : ''}`, actions);
+  });
+  return h('section', { class: 'card', id: 'operator-lessons' },
+    h('h2', {}, 'Lessons in the new format'),
+    h('p', { class: 'muted' }, 'Lesson folders in content/lessons on this computer are checked each time the server starts. The ones the checker accepts arrive here as drafts. Nothing here says anything about any family.'),
+    importProblems.length ? h('ul', { class: 'problems', id: 'lesson-import-problems' }, importProblems.map((p) => h('li', {}, p))) : null,
+    lessons.length === 0 ? h('p', { class: 'muted', id: 'no-lessons' }, 'No lessons in the new format yet.') : null,
+    h('ul', { class: 'list', id: 'lessons-list' }, lessons.map((lesson) => h('li', { 'data-lesson': lesson.lessonId, 'data-version': String(lesson.version), 'data-state': lesson.state },
+      h('span', {}, h('strong', {}, lesson.title), h('span', { class: 'muted' }, ` — ${line(lesson)}. ${STATE[lesson.state]}.`),
+        lesson.blockers.length ? h('span', { class: 'error' }, ' Cannot be released yet.') : null),
+      h('button', { class: 'plain small lesson-open', onclick: open(lesson) }, lesson.state === 'draft' ? 'Review' : 'View')))),
+    error,
+  );
+}
+
+export async function parentLessonsCard(render) {
+  const { lessons } = await api('GET', '/api/parent/lesson-library');
+  const error = h('p', { class: 'error', id: 'lesson-library-error', role: 'alert' });
+  const open = (lesson) => (e) => act(e.currentTarget, error, async () => {
+    const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
+    sheetScreen(data, render, 'Released. It cannot be given to a child yet.');
+  });
+  return h('section', { class: 'card', id: 'lesson-library-card' },
+    h('h2', {}, 'New lessons to read'),
+    h('p', { class: 'muted' }, 'Lessons in the new format that GEK has released. You can read every question and its answer. They cannot be given to a child yet.'),
+    lessons.length === 0 ? h('p', { class: 'muted', id: 'no-lesson-library' }, 'None yet.') : null,
+    h('ul', { class: 'list', id: 'lesson-library-list' }, lessons.map((lesson) => h('li', { 'data-lesson': lesson.lessonId, 'data-version': String(lesson.version) },
+      h('span', {}, h('strong', {}, lesson.title), h('span', { class: 'muted' }, ` — ${line(lesson)}`)),
+      h('button', { class: 'plain small lesson-preview', onclick: open(lesson) }, 'Read')))),
+    error,
+  );
+}

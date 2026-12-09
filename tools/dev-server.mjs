@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { handle } from '../api/src/app.js';
 import { backfillStartDays } from '../api/src/learning.js';
 import { importLibraryDrafts } from '../api/src/library.js';
+import { importLessonDrafts } from '../api/src/lessons.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
@@ -245,6 +246,23 @@ const packFiles = existsSync(packDir)
   : [];
 const packImportProblems = await importLibraryDrafts(db, packFiles, Date.now());
 for (const problem of packImportProblems) console.error(`Lesson file not imported: ${problem}`);
+// Lesson folders in the new format (docs/LESSON_FORMAT.md section 11) are checked here, by the
+// lesson checker, each time the server starts; the ones it accepts become library drafts. Only the
+// operator can release one, and nothing of them reaches a child.
+// (Tests only, never `npm start`: GEK_TEST_LESSON_DIR names another folder of lesson folders.)
+const lessonDir = (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_LESSON_DIR) || path.join(ROOT, 'content', 'lessons');
+// The lesson checker is an addition: if it or the standards list cannot be loaded, the server still
+// starts for families, the operator is told, and no lesson can be released.
+let lessonChecker = null;
+let lessonImportProblems;
+try {
+  const [{ checkedLessonFolders }, { CHECKER }] = await Promise.all([import('./lib/lesson-folders.mjs'), import('./lesson/check.mjs')]);
+  lessonImportProblems = await importLessonDrafts(db, config, checkedLessonFolders(lessonDir), Date.now());
+  lessonChecker = CHECKER;
+} catch (err) {
+  lessonImportProblems = [`the lesson checker could not be run, so no lesson folder was read and none can be released: ${err.message}`];
+}
+for (const problem of lessonImportProblems) console.error(`Lesson folder not imported: ${problem}`);
 // Tests only (never `npm start`): the imported lessons are released at once, so a test that is not
 // about the library does not have to set up an operator first.
 if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_SEED_PACKS !== '0') {
@@ -291,7 +309,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -318,6 +336,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0008_lessons.sql') && backupTaken) console.log('\n  This installation can now hold lessons in the new format. Nothing a family has was changed.');
 if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('\n  This installation now has a lesson library. Lessons each child already had are kept; new lesson files are\n  drafts for the operator to release (open the operator page), and each parent approves them child by child.');
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
 console.log('  Press Ctrl+C to stop.\n');

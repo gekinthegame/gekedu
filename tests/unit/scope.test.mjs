@@ -99,3 +99,31 @@ test('L12: only the operator\'s library code may write the library; the ownershi
     assert.deepEqual(checkScope(copy).problems, []);
   } finally { rmSync(copy, { recursive: true, force: true }); }
 });
+
+test('K11: only lessons.js may write the new lessons; the ownership check fails when another file or a parent route does', () => {
+  const copy = mkdtempSync(path.join(tmpdir(), 'gek-scope-lessons-'));
+  const src = path.join(copy, 'api', 'src');
+  const edit = (name, change) => { const file = path.join(src, name); writeFileSync(file, change(readFileSync(file, 'utf8'))); };
+  const fresh = () => { rmSync(copy, { recursive: true, force: true }); cpSync(path.join(ROOT, 'api', 'src'), src, { recursive: true }); };
+  try {
+    fresh();
+    assert.deepEqual(checkScope(copy).problems, []);
+    edit('lesson-library.js', (text) => `${text}\nexport const sneaky = (q) => q.run(\`UPDATE\n   library_lesson SET state = 'released' WHERE lesson_id = ?\`, 'x');\n`);
+    assert.match(checkScope(copy).problems.join('\n'), /lesson-library\.js:\d+: writes library_lesson; only lessons\.js/);
+    fresh();
+    edit('library.js', (text) => `${text}\nconst swapped = "INSERT OR REPLACE INTO library_lesson_file (lesson_id, version, path, bytes, content) VALUES ('x', 1, 'key.json', 1, 'eA==')";\n`);
+    assert.match(checkScope(copy).problems.join('\n'), /library\.js:\d+: writes library_lesson_file; only lessons\.js/);
+    fresh();
+    edit('app.js', (text) => `${text}\nconst forged = 'DELETE FROM library_lesson_event';\n`);
+    assert.match(checkScope(copy).problems.join('\n'), /app\.js:\d+: writes library_lesson_event/);
+    fresh();
+    edit('lessons.js', (text) => text.replace("route('GET', '/api/operator/lessons', OPERATOR,", "route('GET', '/api/parent/lessons-all', PARENT,"));
+    const problems = checkScope(copy).problems.join('\n');
+    assert.match(problems, /lessons\.js:\d+: lessons\.js may register operator routes only, and names PARENT/);
+    assert.match(problems, /lessons\.js:\d+: route \/api\/parent\/lessons-all is not an operator route/);
+    // Reading released lessons from a parent's route is allowed.
+    fresh();
+    edit('lesson-library.js', (text) => `${text}\nconst reading = 'SELECT state FROM library_lesson WHERE lesson_id = ?';\n`);
+    assert.deepEqual(checkScope(copy).problems, []);
+  } finally { rmSync(copy, { recursive: true, force: true }); }
+});

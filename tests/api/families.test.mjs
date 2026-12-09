@@ -125,6 +125,10 @@ const WHO = {
   'GET /api/parent/learning': ['parent'], 'GET /api/parent/learning/sessions/:id': ['parent'],
   'GET /api/student/today': ['student'], 'POST /api/student/sessions': ['student'], 'GET /api/student/sessions/:id': ['student'],
   'POST /api/student/sessions/:id/attempts': ['student'], 'POST /api/student/sessions/:id/complete': ['student'],
+  // Lessons in the new format (docs/LESSON_FORMAT.md section 11): the operator's, and what a parent may read. No student route.
+  'GET /api/operator/lessons': ['operator'], 'GET /api/operator/lessons/:lesson/:version': ['operator'],
+  'POST /api/operator/lessons/:lesson/:version/release': ['operator'], 'POST /api/operator/lessons/:lesson/:version/withdraw': ['operator'],
+  'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'],
 };
 
 test('X1: every route the server has is in the written list of who may call it, and the two agree', () => {
