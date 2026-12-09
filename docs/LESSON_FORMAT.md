@@ -1,8 +1,10 @@
 # The lesson format (plan step 4): deliverables and checks
 
-**Draft 3, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
-Draft 3 answers Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
-findings LF-P1 to LF-P5); section 9 lists what changed. The parent said directly "Yes" to
+**Draft 4, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
+Draft 3 answered Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
+findings LF-P1 to LF-P5); section 9 lists what changed. Draft 4 answers the review of draft 3
+([LESSON_FORMAT_REVIEW_3.md](LESSON_FORMAT_REVIEW_3.md), findings LF3-P1 and LF3-P2) and
+changes only section 3.8 rules 3 and 4 and check F8; section 10 lists it. The parent said directly "Yes" to
 writing these deliverables. Building any part needs the parent's word at that time.
 
 Sources: [NEW_PLAN.md](../NEW_PLAN.md) build order step 4; decisions D1, D13 to D17, D21 and
@@ -145,11 +147,27 @@ its data rules, its description rule, and a **print verifier** (section 4).
    place in a stage: pools used in the same stage may not overlap each other or the named
    questions, and when one pool is drawn from more than once the counts are added. A stage
    that asks for more than its pools hold is refused.
-4. **The draw is fixed by the lesson version and the seed.** The pool is put in a fixed order
-   by identity (so the order the author typed it in does not matter), then shuffled by a
-   number worked out from the lesson version's hash, the stage or check name, the segment's
-   position and the session's seed; the first N are taken, in that shuffled order. The same
-   session can always be rebuilt.
+4. **One order per pool for the whole sitting; each question is handed out once (LF3-P1).**
+   For each stage or check, each pool is put in a starting order by identity, then shuffled
+   **once** by a number worked out from the lesson version's hash, the stage or check name,
+   the pool's name and the session's seed. The segment's position is not part of that number.
+   Segments that draw from the pool take turns in the order they appear in the stage: the
+   first takes the first N of the shuffled order, the next takes the N after those, and so
+   on. Nothing is handed out twice, and rule 3 guarantees the order never runs out. The same
+   session is rebuilt by the same steps, so each segment gets back exactly its own questions.
+
+   This is the idea in AG's Number Forge preview, which keeps one list of used targets for a
+   whole run, shared by every wave and the boss (`createRunClaimer` in
+   `assets/previews/first-slice/skybridge-number-forge.js`); the parent suggested matching it
+   (direct, 2026-12-08). Two things differ on purpose. The preview picks with the browser's
+   random numbers, which cannot be rebuilt later, so here the order comes from the seed. And
+   the preview lets a repeat through after 60 failed tries, so here a stage that could run
+   out is refused before release (rule 3) and no repeat is possible.
+
+   **The draw is promised only within one lesson version (LF3-P2).** The same lesson version
+   and seed always give the same questions in the same order. Retyping a pool in another
+   order changes the file, so it is a new lesson version with a new hash (F9) and may draw
+   differently. Sittings already begun stay on the version they started with.
 5. **Checks do not reuse taught questions.** An identity used by a check may not be used by
    the worksheet or by a game stage of the same lesson. The mastery check and the review may
    share a pool.
@@ -241,7 +259,7 @@ L1 changes nothing under `site/` or `api/` that the running application uses.
 | F5 | Every item type's marking rule has tests for right, wrong, malformed and every accepted alternative; each of the five number-words rules has an accepting and a refusing case; set and range rules are tested at both ends |
 | F6 | **One standard.** A lesson with one existing standard is accepted; an unknown standard, two standards, or a prerequisite that does not exist is refused |
 | F7 | **Hosts.** Accepted: a worksheet with `written` work beside a game stage that draws only `number-entry`. Refused: a game stage that can reach, by name or through a pool, a type its bundle does not list; a check containing `written`. Pins name an exact version and hash; "latest" is refused |
-| F8 | **Pools (3.8).** Refused: overlapping pools in one stage; a stage asking more than its pools hold; a pool that exactly meets the count is accepted and yields every member once; duplicate rows; a check identity also used by the worksheet or a game stage. The same lesson and seed give the same questions in the same order; retyping a pool in another order changes nothing; over several thousand seeds no sitting repeats an identity |
+| F8 | **Pools (3.8).** Refused: overlapping pools in one stage; a stage asking more than its pools hold; a pool that exactly meets the count is accepted and yields every member once; duplicate rows; a check identity also used by the worksheet or a game stage. **One pool drawn by several segments:** a pool of 8 drawn 4 and 4 gives all eight once; a pool of 8 drawn 3 and 3 gives six different questions; in both, no identity appears in two segments, over several thousand seeds, and rebuilding the sitting gives each segment back the same questions in the same order. **Same version:** the same pinned lesson version and seed give the same questions in the same order. **Different versions:** a pool retyped in another order is a different lesson version (F9) and is not required to draw the same; a sitting begun on the earlier version still rebuilds from that version. Over several thousand seeds no sitting repeats an identity |
 | F9 | One folder always has one identity (a hash over its files); changing one byte changes it |
 | F10 | **The reading sheet.** One command prints every question a child could meet with its answer rule and where it is used, every pool member and family row, each check's "asks N of M", the advisory list of section 5, and the unmarked print text. It lists; it does not judge. The parent's rule that questions make sense and teach is met by people reading it |
 | F11 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code with nothing excluded; Codex audits |
@@ -277,3 +295,13 @@ question.
 | Accessible position for a figure's point | 3.6 and section 4: a required description in words, verified on the print page |
 | Empty video field | 3.10 says it does not meet the video requirement |
 | "Nothing approved" | The header separates D24 to D26 (decided) from building (not approved) |
+
+## 10. What changed from draft 3 (answers to Codex's second review)
+
+| Finding | Answer |
+| --- | --- |
+| LF3-P1 several draws from one pool could repeat a question | 3.8 rule 4: each pool is shuffled once for the sitting and segments take successive, separate slices of that order. This follows the run-wide used list in AG's Number Forge preview, as the parent suggested, made rebuildable from the seed and with no fallback that allows a repeat. F8 adds one pool drawn by two segments, at capacity and below it, with repeat and rebuild checks |
+| LF3-P2 the hash-based seed contradicted "retyping a pool changes nothing" | The promise is narrowed: the draw is stable within one lesson version. A retyped pool is a new version and may draw differently. F8 now says which comparisons are same-version and which are not; F9 is unchanged |
+
+Nothing else changed. The four findings closed in the second review and decisions D24 to D27
+are as they were.
