@@ -1,6 +1,6 @@
 # The lesson format (plan step 4): deliverables and checks
 
-**Draft 1 with the parent's three answers, 2026-12-08. A plan for review. Nothing is built and no application file changes.**
+**Draft 2, 2026-12-08 (draft 1 plus the parent's three answers and the replies of Clapp and AG). A plan for review. Nothing is built and no application file changes.**
 The parent said directly "Yes" to writing these deliverables. Building any part needs the
 parent's word at that time, after Codex's review of this plan.
 
@@ -86,19 +86,50 @@ worksheets need more. Proposed for the first version, each to be specified in th
 | `written` | "explain why…" | **Parent only.** The server keeps the child's words and never marks them |
 | `value-and-written` | "find the true answer and explain" | Server marks the value; the parent reviews the explanation; the two are recorded separately |
 
+**Marking rules a type must support (from Clapp0008).** A `number-entry` answer rule is one
+value, a written set of values, or an inclusive range ("any whole number from 35 to 39"), so a
+question with many right answers is marked as the author means it. The reading sheet shows the
+rule as written, with every value of a set and both ends of a range.
+
+**Numbers written in words.** Clapp0009 reports the parent's answers to five proposed rules;
+the builder has them as relayed until the parent confirms them directly:
+
+1. Capital letters, extra spaces, spaces at the ends and commas are ignored.
+2. A hyphen or a single space between the tens word and the ones word are both right
+   ("twenty-one", "twenty one").
+3. "and" straight after "hundred" is accepted; the key shows the form without it.
+4. Any digit in the answer makes it wrong.
+5. A misspelling is wrong ("fourty" is wrong), because writing the word is the skill.
+
+These become the `number-words` rule and its tests (F5) once confirmed.
+
 Not in the first version: number-line, ordering and comparison controls (used by M1-L03),
 and `pick-target` (game contract section 9). Each is added the same way when a lesson needs
 it. Until then a lesson that needs one cannot be released in this format, and that limit is
 stated in the lesson's review, not hidden.
 
+**3.4a Figures (from Clapp0008).** A question or a worked example may show a figure that is
+looked at, not operated: a number line, a base-ten picture. A figure is data of a registered
+kind (for a number line: lowest, highest, step, which marks carry a label, where a point
+sits), and the print page and the device both draw it from that data. Rule: `lesson.json`
+holds only what is drawn. A label the child is asked to supply is not in the figure; it is
+the answer, in `key.json`. Where a point sits is necessarily visible, since reading it is the
+task. The checker refuses a figure of an unregistered kind and reports (F9) a figure whose
+labels include its own question's answer.
+
 **3.5 Where the questions are used.**
 
 - **Worksheet.** The six sections in order, each a list of question ids. Print numbering and
   device numbering both come from this list.
-- **Game stages.** For each stage: its name, the decoration roles it uses (`tutorial`,
-  `main`, `boss`), and which questions it draws. Teaching and practice only; a game shows
-  right and wrong per item, so checks are never played through it (contract section 7).
-  A continuing game's next lesson is the next lesson's own stage (D17).
+- **Game stages.** A stage is an **ordered list of segments** (from AG0052). Each segment
+  has a decoration role from the bundle's list (`tutorial`, `main`, `bonus`, `boss`) and a
+  draw: named questions, or a number taken from a pool by the session's seed. AG's first
+  game needs this: one build, then three ring questions, six times over, then six boss
+  rounds, 30 questions in one stage. A stage may also carry one decoration tag (`scene`,
+  for example `chapter-2`) so a shared game shows the right backdrop without knowing lesson
+  ids. Roles and scene change nothing that counts (contract section 7, rule 8). Teaching
+  and practice only; a game shows right and wrong per item, so checks are never played
+  through it. A continuing game's next lesson is the next lesson's own stage (D17).
 - **Checks.** The mastery check and the review, as the calm screens that exist today: at
   least 8 and 4 questions, a pass mark, no hints, answers never sent. Presentation (P1) is
   unchanged.
@@ -183,11 +214,25 @@ writes no curriculum question.
 - **B. Print pages: choice (a) in section 4.**
 - **C. Clapp is the author on the record.**
 
-**From the author and AG**
+**From the author and AG: answered**
 
-- Which item types the first real lesson needs, and whether section 3.4's list covers it.
-- The accepted-spelling rules for numbers in words.
-- For the first connected game: its stages and roles, and whether it needs `pick-target`.
+- Clapp0008: M1-L04 needs `number-entry`, `multi-field`, `choose-many`, `choose-one` and
+  `value-and-written`, all in section 3.4, plus set and range rules and figures (now in 3.4
+  and 3.4a). Clapp will make its print pages plain and mark each question with its id when
+  the lesson moves to this format.
+- Clapp0008 and Clapp0009: the number-words rules (section 3.4), with the parent's answers
+  as Clapp reports them.
+- AG0052: the first game to connect would be Skybridge Number Forge, using only
+  `build-number` and `choose-one`; no `pick-target`. Its stages need ordered segments and a
+  scene tag (now in 3.5).
+- **Not taken into this plan:** AG's suggestion of optional starting pieces in `build-number`
+  (a pile already on the board for take-away questions). It changes the game contract's item
+  data (section 9), which the parent agreed as draft 3, so it needs its own small contract
+  change and review when a lesson needs it. No Map 1 lesson does.
+
+**Still needed from the parent**
+
+- A direct word that the five number-words rules in section 3.4 are yours.
 
 **From Codex**
 
