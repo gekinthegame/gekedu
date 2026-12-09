@@ -25,16 +25,23 @@ function numberLineData(bad, where, f) {
 }
 const COUNT = '(\\d+|[a-z]+(?:-[a-z]+)?)';
 const valueOf = (text) => (text === undefined ? null : /^\d+$/.test(text) ? Number(text) : wordsValue(text));
+const WHOLE = '(0|[1-9]\\d*)';
+const FORM = new RegExp(`^(?:(?:at|on) ${WHOLE}|${COUNT} (?:${COUNT}-unit )?jumps?(?: of ${COUNT}(?: each)?)? (?:(?:to the )?(right|left) of|(after|before)) ${WHOLE})$`);
 /**
- * Every placing of the point that the description makes, each true or false of the figure. The two
- * forms (docs/LESSON_FORMAT_SPEC.md section 3): "Point P is at 20", and "Point P is six jumps of 10
- * to the right of 0" (or "six ten-unit jumps"; "left of"; "after", "before"). A jump with no size
- * is a jump of one, and may only be written so on a line whose marks are one apart.
+ * Every placing of the point that the description makes, each true or false of the figure. A
+ * placing is the rest of a sentence that begins "Point P is" (or "sits"), and all of it must be one
+ * of the two forms (docs/LESSON_FORMAT_SPEC.md section 3): "at 20", or "six jumps of 10 to the
+ * right of 0" (or "six ten-unit jumps"; "left of"; "after", "before"). Anything else there, such
+ * as "at 26.5", is a false placing. A jump with no size is a jump of one, and may only be written
+ * so on a line whose marks are one apart.
  */
 function placingsOf(f) {
-  const form = new RegExp(`[Pp]oint ${f.point.name} (?:is|sits) (?:(?:at|on) (\\d+)(?![\\d-])|${COUNT} (?:${COUNT}-unit )?jumps?(?: of ${COUNT}(?: each)?)? (?:(?:to the )?(right|left) of|(after|before)) (\\d+)(?![\\d-]))`, 'g');
+  const said = new RegExp(`[Pp]oint ${f.point.name} (?:is|sits) (.*?)(?=[.;!?](?:\\s|$)|$)`, 'g');
   const drawn = [f.min, f.max, ...f.labels];
-  return [...norm(f.description).matchAll(form)].map(([, at, count, unitSize, ofSize, side, order, anchor]) => {
+  return [...norm(f.description).matchAll(said)].map(([, words]) => {
+    const read = FORM.exec(words);
+    if (!read) return false;
+    const [, at, count, unitSize, ofSize, side, order, anchor] = read;
     if (at !== undefined) return Number(at) === f.point.at;
     const sized = unitSize !== undefined || ofSize !== undefined;
     const size = unitSize !== undefined && ofSize !== undefined ? null : sized ? valueOf(unitSize ?? ofSize) : f.step === 1 ? 1 : null;
@@ -49,8 +56,8 @@ function numberLineDescription(bad, where, f) {
   const name = f.point.name;
   const placings = placingsOf(f);
   if (!new RegExp(`(^|[^A-Za-z])${name}([^A-Za-z]|$)`).test(f.description)) bad(`${where}: the description must name point ${name}`);
-  else if (placings.length === 0) bad(`${where}: the description must say where point ${name} sits, in one of the two forms: "Point ${name} is at <its number>", or "Point ${name} is <count> jumps of <size> to the right of <a number drawn on the line>" (or left)`);
-  else if (placings.includes(false)) bad(`${where}: the description puts point ${name} at a place the figure does not: the count of jumps times their size, from a number drawn on the line, must reach the point`);
+  else if (placings.length === 0) bad(`${where}: the description must say where point ${name} sits, in a sentence of its own: "Point ${name} is at <its whole number>." or "Point ${name} is <count> jumps of <size> to the right of <a number drawn on the line>." (or left)`);
+  else if (placings.includes(false)) bad(`${where}: a sentence beginning "Point ${name} is" is not a true placing in one of the two forms: a whole number the point is at, or a count of jumps times their size, from a number drawn on the line, that reaches the point`);
 }
 /** The ticks of a drawn number line, each with the place it is drawn at, or a sentence saying what is wrong. */
 function drawnTicks(svg, f) {

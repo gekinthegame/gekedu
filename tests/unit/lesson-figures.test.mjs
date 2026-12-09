@@ -25,11 +25,12 @@ test('L1-I2: a point is placed by count, size, side and a drawn number, all true
   for (const words of right) assert.equal(said(line(60, words)), '', words);
   assert.equal(said(line(50, 'Point P is at 50.')), '');
   assert.equal(said(line(100, 'Point P is on 100.')), '');
+  for (const end of ['Point P is at 60', 'Point P is at 60.', 'Point P is at 60; it is a dot.', 'Point P is at 60! It is a dot.', 'Point P is at 60. It is at the 6th mark.']) assert.equal(said(line(60, end)), '', end);
   assert.equal(said(line(26, 'Point P is six jumps right of 20.', { min: 20, max: 30, step: 1, labels: [20, 30], description: 'TEST DESCRIPTION: a line from 20 to 30. Point P is six jumps right of 20.' })), '');
 });
 
 test('L1-I2: a place that is missing, loose or untrue is refused', () => {
-  const missing = ['Point P is on the line.', 'Point P is on a line from 0 to 100.', 'Point P is near 50.', 'A dot is six ten-unit jumps to the right of 0, called P.'];
+  const missing = ['A dot called P is on the line.', 'A dot is six ten-unit jumps to the right of 0, called P.', 'Point P.'];
   for (const words of missing) assert.match(said(line(60, words)), /must say where point P sits/, words);
   const untrue = [
     'Point P is six one-unit jumps to the right of 0.',
@@ -39,10 +40,24 @@ test('L1-I2: a place that is missing, loose or untrue is refused', () => {
     'Point P is 2 jumps of 10 to the right of 40.',
     'Point P is 6 ten-unit jumps of 10 to the right of 0.',
     'Point P is at 50.',
+    'Point P is on the line.',
+    'Point P is on a line from 0 to 100.',
+    'Point P is near 50.',
+    'Point P is at 60.5.',
+    'Point P is at 60,5.',
+    'Point P is at 060.',
+    'Point P is at 60 and a half.',
+    'Point P is at 60, more or less.',
+    'Point P is at 60½.',
+    'Point P is at -60.',
+    'Point P is 6.5 jumps of 10 to the right of 0.',
+    'Point P is 6 jumps of 10.5 to the right of 0.',
+    'Point P is 1 jump of 10 to the right of 50.5.',
+    'Point P is 6 jumps of 10 to the right of 0.0.',
     'Point P is some jumps right of 0.',
     'Point P is six ten-unit jumps to the right of 0. Point P is at 6.',
   ];
-  for (const words of untrue) assert.match(said(line(60, words)), /puts point P at a place the figure does not/, words);
+  for (const words of untrue) assert.match(said(line(60, words)), /is not a true placing in one of the two forms/, words);
 });
 
 test('L1-R1: each ten-frame is named and given its own two counts', () => {
