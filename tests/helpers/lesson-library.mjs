@@ -21,12 +21,13 @@ export const versioned = (version, title = `TEST LESSON version ${version}`) => 
 
 /**
  * A folder of theme kits holding one invented TEST kit, and the pin a lesson names it by.
- * @param {object} [manifest] changes to the kit's manifest
+ * @param {object|string} [manifest] changes to the kit's manifest, or the file's whole text
  * @returns {{ root: string, pin: object }} remove the root with rmSync when done
  */
 export function testKits(manifest = {}) {
   const root = mkdtempSync(path.join(tmpdir(), 'gek-theme-kits-'));
-  const text = JSON.stringify({ schema: 1, themeId: 'test-theme', version: 1, title: 'TEST THEME', requiresAccuracyReview: false, ...manifest });
+  // A string is written as it is, so a test can have a kit file that is not a manifest.
+  const text = typeof manifest === 'string' ? manifest : JSON.stringify({ schema: 1, themeId: 'test-theme', version: 1, title: 'TEST THEME', requiresAccuracyReview: false, ...manifest });
   mkdirSync(path.join(root, 'test-theme', 'v1'), { recursive: true });
   writeFileSync(path.join(root, 'test-theme', 'v1', 'theme.json'), text);
   return { root, pin: { themeId: 'test-theme', version: 1, manifestSha256: createHash('sha256').update(text).digest('hex') } };

@@ -27,9 +27,14 @@ export function themeKit(pin, kits) {
   const named = `theme ${pin.themeId} version ${pin.version}`;
   const file = path.join(kits, String(pin.themeId), `v${pin.version}`, 'theme.json');
   if (!KIT_ID.test(pin.themeId) || !existsSync(file) || !lstatSync(file).isFile()) return { problem: `it pins ${named}, and no such theme kit is on this computer` };
-  const bytes = readFileSync(file);
+  // A kit file that cannot be read, or is not a manifest, is this one lesson's problem. It must
+  // not stop the other folders from being checked (audit finding L2-R1).
+  let bytes;
+  try { bytes = readFileSync(file); } catch (err) { return { problem: `the theme kit file for ${named} could not be read (${err.code ?? err.message})` }; }
   if (createHash('sha256').update(bytes).digest('hex') !== pin.manifestSha256) return { problem: `it pins ${named} by a manifestSha256 that is not the theme kit on this computer` };
-  const manifest = JSON.parse(bytes.toString('utf8'));
+  let manifest;
+  try { manifest = JSON.parse(bytes.toString('utf8')); } catch (err) { return { problem: `the theme kit file for ${named} is not JSON (${err.message.slice(0, 80)})` }; }
+  if (manifest === null || typeof manifest !== 'object' || Array.isArray(manifest)) return { problem: `the theme kit file for ${named} is not a theme manifest` };
   if (manifest.themeId !== pin.themeId || manifest.version !== pin.version) return { problem: `the theme kit in the folder for ${named} says it is a different theme or version` };
   return manifest.requiresAccuracyReview === false ? {} : { note: `Its ${named} is marked as needing an accuracy review. Read the lesson with that in mind before releasing it.` };
 }

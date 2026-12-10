@@ -3,7 +3,7 @@
 // is invented and labelled TEST; families are synthetic.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rmSync } from 'node:fs';
+import { rmSync, mkdirSync, cpSync, chmodSync } from 'node:fs';
 import path from 'node:path';
 import { memoryDatabase, DirectBrowser, gatedDatabase, waitForGate, config } from '../helpers/direct.mjs';
 import { directFamily } from '../helpers/lesson-family.mjs';
@@ -375,5 +375,36 @@ test('K17: a draft accepted before the theme-kit rule is checked again before it
   } finally {
     rmSync(root, { recursive: true, force: true });
     rmSync(kits.root, { recursive: true, force: true });
+  }
+});
+
+test('K18: a theme kit file that is not a manifest, or cannot be read, refuses that one lesson and the others are still imported', async () => {
+  const good = testKits();
+  const texts = { 'not JSON': '{ "themeId": "test-theme", TEST', 'JSON null': 'null', 'a list': '[]', 'a number': '7' };
+  try {
+    for (const [what, text] of Object.entries(texts)) {
+      const bad = testKits(text);
+      // One kits folder holding the sound TEST kit and, as version 2 of it, the broken file.
+      cpSync(`${bad.root}/test-theme/v1`, `${good.root}/test-theme/v2`, { recursive: true });
+      const db = memoryDatabase();
+      const { folders, problems } = await importLessons(db, [themed({ ...bad.pin, version: 2 }, 1), themed(good.pin, 2)], { settings: STRICT, kits: good.root });
+      assert.equal(folders.length, 2, what);
+      assert.equal(problems.length, 1, what);
+      assert.match(problems[0], /^a\/v1: the lesson checker refuses it: \[theme-kit\] the theme kit file for theme test-theme version 2 is not (JSON|a theme manifest)/, what);
+      assert.deepEqual(rows(db, 'SELECT version, state FROM library_lesson'), [{ version: 2, state: 'draft' }], `${what}: the sound lesson is a draft`);
+      const desk = await operatorOf(db);
+      desk.env.config = STRICT;
+      assert.deepEqual(reply(await release(desk, folders[1].identity, 2)), [200, null], `${what}: and can be released`);
+      rmSync(bad.root, { recursive: true, force: true });
+      rmSync(`${good.root}/test-theme/v2`, { recursive: true, force: true });
+    }
+    // A kit file that is there but cannot be read (not checked where every file is readable, as for root).
+    mkdirSync(`${good.root}/test-theme/v3`);
+    cpSync(`${good.root}/test-theme/v1/theme.json`, `${good.root}/test-theme/v3/theme.json`);
+    chmodSync(`${good.root}/test-theme/v3/theme.json`, 0o000);
+    const unreadable = themeKit({ ...good.pin, version: 3 }, good.root);
+    if (process.platform !== 'win32' && process.getuid() !== 0) assert.match(unreadable.problem, /the theme kit file for theme test-theme version 3 could not be read \(EACCES\)/);
+  } finally {
+    rmSync(good.root, { recursive: true, force: true });
   }
 });

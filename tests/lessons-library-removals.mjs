@@ -52,6 +52,9 @@ const REMOVALS = [
   { name: 'a theme id may be a path', file: FOLDERS, from: '!KIT_ID.test(pin.themeId) || ', to: '', expect: K(17) },
   { name: 'a kit marked for an accuracy review is not mentioned', file: FOLDERS, from: 'if (kit.note) read.notes.push(kit.note);', to: '', expect: K(17) },
   { name: 'a draft accepted before the theme-kit rule is not checked again', file: FOLDERS, from: 'checker: CHECKED_BY, files', to: 'checker: CHECKER, files', expect: K(17) },
+  { name: 'a kit file that is not JSON stops every folder', file: FOLDERS, from: "try { manifest = JSON.parse(bytes.toString('utf8')); } catch (err) { return { problem: `the theme kit file for ${named} is not JSON (${err.message.slice(0, 80)})` }; }", to: "manifest = JSON.parse(bytes.toString('utf8'));", expect: K(18) },
+  { name: 'a kit file that is not an object stops every folder', file: FOLDERS, from: "if (manifest === null || typeof manifest !== 'object' || Array.isArray(manifest)) return { problem: `the theme kit file for ${named} is not a theme manifest` };", to: '', expect: K(18) },
+  { name: 'a kit file that cannot be read stops every folder', file: FOLDERS, from: "try { bytes = readFileSync(file); } catch (err) { return { problem: `the theme kit file for ${named} could not be read (${err.code ?? err.message})` }; }", to: 'bytes = readFileSync(file);', expect: K(18) },
   { name: 'the ownership check does not cover the new lesson tables', file: 'tools/check-scope.mjs', from: /    \{ file: 'lessons\.js',[^\n]*\n/, to: '', run: SCOPE, expect: /✖ K11:/ },
 ];
 

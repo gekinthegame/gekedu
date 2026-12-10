@@ -392,6 +392,7 @@ place in the application but does not close it.
 | K14 | Removing any one safeguard makes a named test fail (`npm run test:lessons-library-removals`). The late-reply safeguard is in the page, so it is checked by hand: with it removed, K13 fails |
 | K16 | On a server with normal settings (test lessons not allowed), a lesson with a pinned theme and no game is imported, read by the operator, released, read by a parent and withdrawn. With a game as well it is still not released |
 | K17 | A folder is not stored if its theme pin names a kit that is not on this computer, a hash that is not the kit's, or a kit that says it is another theme; a theme id is never used as a path. A kit marked for an accuracy review puts a note on the reading sheet. A draft accepted before this rule is checked again before it can be released |
+| K18 | A theme kit file that is not JSON, is not a manifest object, or cannot be read refuses the one lesson that pins it, by name; the other folders are still checked, stored and releasable |
 | K15 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
 
 ### 11.5 Limits
@@ -419,3 +420,4 @@ place in the application but does not close it.
 | L2-P1 no real lesson could be released | The theme blocker is gone; the theme pin is checked against the kit at import (11.1, K16, K17). The first report to the parent said M1-L04 would be releasable; as built then, it was not |
 | L2-I1 an older opening replaced the newer lesson | Each opening supersedes what was asked before (11.3, K13), for the operator and the parent |
 | L2-S1 the scanner on every changed file scored 69 | The section-divider comments in `api/src/app.js`, `site/js/app.js` and `tools/dev-server.mjs` are plain comments, the local server's file-path parsing uses its own address, and an unreadable test-control file is reported. That scope now scores 90. What remains is the size of two older files and two older page functions; splitting them is a change to accepted code that was not made here |
+| L2-R1 (re-audit `docs/CLAUDE_0094_L2_REAUDIT.md`) a theme kit file that could not be read or parsed stopped every folder's import | The read, the parse and the shape of the manifest are each handled in the theme-kit check and become that one folder's problem (K18). A failure of the checker itself still stops the whole import and every release |
