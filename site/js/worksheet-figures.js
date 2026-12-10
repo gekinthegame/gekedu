@@ -15,8 +15,14 @@ function s(tag, attrs = {}, ...children) {
 }
 const drawing = (width, height, kind, parts) => s('svg', { viewBox: `0 0 ${width} ${height}`, class: `figure-drawing figure-${kind}`, 'aria-hidden': 'true', focusable: 'false' }, parts);
 
+/** Drawing units for each label of a number line, and how wide one unit is kept on the screen, so a label is never drawn small. */
+const LABEL_ROOM = 34;
+const REM_PER_UNIT = 0.053125;
+
 function numberLine(f) {
-  const [left, right, y] = [30, 610, 62];
+  // A line with many labels is drawn wider, not smaller (audit finding L3a-V2); it slides inside its box.
+  const width = Math.max(640, 60 + f.labels.length * LABEL_ROOM);
+  const [left, right, y] = [30, width - 30, 62];
   const count = (f.max - f.min) / f.step;
   const x = (value) => left + ((value - f.min) / (f.max - f.min)) * (right - left);
   const parts = [s('line', { x1: left, y1: y, x2: right, y2: y, class: 'line' })];
@@ -24,10 +30,12 @@ function numberLine(f) {
     const value = f.min + i * f.step;
     const labelled = f.labels.includes(value);
     parts.push(s('line', { x1: x(value), y1: y - (labelled ? 10 : 6), x2: x(value), y2: y + (labelled ? 10 : 6), class: 'tick' }));
-    if (labelled) parts.push(s('text', { x: x(value), y: y + 30, class: f.labels.length > 21 ? 'label small' : 'label' }, value));
+    if (labelled) parts.push(s('text', { x: x(value), y: y + 30, class: 'label' }, value));
   }
   if (f.point) parts.push(s('circle', { cx: x(f.point.at), cy: y, r: 7, class: 'point' }), s('text', { x: x(f.point.at), y: y - 20, class: 'point-name' }, f.point.name));
-  return drawing(640, 104, 'number-line', parts);
+  const svg = drawing(width, 104, 'number-line', parts);
+  svg.style.minWidth = `${width * REM_PER_UNIT}rem`;
+  return svg;
 }
 
 /** A dot: filled, or a ring when it is drawn as an outline. */

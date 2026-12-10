@@ -150,6 +150,17 @@ try {
       assert.ok(sizes.length >= 1 && sizes.every((px) => px >= 11), `number-line labels at ${width}px: ${sizes.map((px) => px.toFixed(1))}`);
       assert.equal(await kids.eval("[...document.querySelectorAll('.figure-scroll')].every((box) => box.tabIndex === 0)"), true, 'each drawing box can be reached with the keyboard');
     }
+    // A line with every one of 22 marks labelled, drawn by the page's own code, keeps the same label size (audit finding L3a-V2).
+    const dense = await kids.eval(`import('/js/worksheet-figures.js').then(({ figureOf }) => {
+      const f = figureOf({ kind: 'number-line', min: 0, max: 21, step: 1, labels: Array.from({ length: 22 }, (_, i) => i), description: 'TEST DESCRIPTION: a line from 0 to 21.' });
+      document.querySelector('#worksheet').append(f);
+      const svg = f.querySelector('svg');
+      const out = [svg.querySelectorAll('.label').length, svg.getBoundingClientRect().width / svg.viewBox.baseVal.width * parseFloat(getComputedStyle(svg.querySelector('.label')).fontSize), document.documentElement.scrollWidth <= window.innerWidth];
+      f.remove();
+      return out;
+    })`);
+    assert.equal(dense[0], 22);
+    assert.ok(dense[1] >= 11 && dense[2] === true, `a dense number line at 320px: labels ${dense[1].toFixed(1)}px, page not wider: ${dense[2]}`);
     await kids.shot('97-child-worksheet-phone');
     await kids.send('Emulation.clearDeviceMetricsOverride');
     await kids.click('#worksheet-back');
