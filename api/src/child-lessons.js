@@ -12,12 +12,12 @@ import { fromBase64 } from './lessons.js';
 import { worksheetForChild } from './worksheet-view.js';
 
 const SHA256 = /^[0-9a-f]{64}$/;
-const CHILD_ID = /^[A-Za-z0-9_-]{8,64}$/;
+export const CHILD_ID = /^[A-Za-z0-9_-]{8,64}$/;
 const MAX_CHILDREN = 20;
 /** The library version aliased l is one this server lets a family use now. */
 const usable = (c) => `l.state = 'released'${c.config.allowTestPacks ? '' : ' AND l.test_lesson = 0'}`;
 
-const versionOf = (c) => {
+export const versionOf = (c) => {
   const n = Number(c.params.version);
   if (!Number.isInteger(n) || n < 1) throw new HttpError(404, 'not_found');
   return n;
@@ -143,19 +143,33 @@ async function worksheets(c) {
   return { worksheets: rows.map((r) => ({ lessonId: r.lesson_id, version: r.version, title: r.title })) };
 }
 
-const parsed = new Map(); // identity -> what a child is sent; the files of an identity never change
-// One worksheet, to read. A stopped or withdrawn lesson, another child's, a draft and a missing one all answer the same.
-async function worksheet(c) {
+/**
+ * The lesson named in the path, if this child may open it now. A stopped or withdrawn lesson,
+ * another child's, a draft and a missing one all answer the same.
+ * @returns {Promise<{ lesson_id: string, version: number, sha256: string }>}
+ */
+export async function openRow(c) {
   const row = await c.q.first(`SELECT cl.lesson_id, cl.version, cl.sha256 ${OPENABLE(c)} AND cl.lesson_id = ? AND cl.version = ?`, c.params.lesson, versionOf(c));
   if (!row) throw new HttpError(404, 'not_found');
+  return row;
+}
+
+const parsed = new Map(); // identity -> what a child is sent; the files of an identity never change
+/** What a child is sent of the lesson in `row` (lesson_id, version, sha256). Only lesson.json is read: the key's file is never asked for here. */
+export async function sheetOf(c, row) {
   if (!parsed.has(row.sha256)) {
-    // Only lesson.json is read. The key's file is never asked for here.
     const file = await c.q.first("SELECT f.content FROM library_lesson_file f WHERE f.lesson_id = ? AND f.version = ? AND f.path = 'lesson.json'", row.lesson_id, row.version);
     if (!file) throw new HttpError(409, 'content_unavailable');
     if (parsed.size > 200) parsed.clear();
     parsed.set(row.sha256, worksheetForChild(JSON.parse(new TextDecoder().decode(fromBase64(file.content)))));
   }
-  return { lessonId: row.lesson_id, version: row.version, canAnswer: false, ...parsed.get(row.sha256) };
+  return parsed.get(row.sha256);
+}
+
+// One worksheet. Whether answers can be taken depends on the marking rules being loaded on this server.
+async function worksheet(c) {
+  const row = await openRow(c);
+  return { lessonId: row.lesson_id, version: row.version, canAnswer: Boolean(c.env.lessonMarking), ...(await sheetOf(c, row)) };
 }
 
 export function registerChildLessons({ route: plainRoute, PARENT, STUDENT }) {

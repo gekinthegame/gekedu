@@ -11,10 +11,13 @@ import { setupOperator } from './client.mjs';
 import { OPERATOR_CODE } from './server.mjs';
 import { checkedLessonFolders, CHECKED_BY } from '../../tools/lib/lesson-folders.mjs';
 import { importLessonDrafts } from '../../api/src/lessons.js';
+import { TYPES } from '../../tools/lesson/marking.mjs';
 
 export const LESSON = 'grade-2/math/test-lesson';
 export const L = encodeURIComponent(LESSON);
 export const ENV = { lessonChecker: CHECKED_BY };
+/** What the local server hands the application for marking a child's answers: the checker's own rules. */
+export const MARKING = { lessonMarking: { TYPES } };
 /** The TEST lesson with no game, which is the kind part L2 can release (D25). */
 export const noGame = (f) => { f.lesson.game = null; f.lesson.stages = []; };
 export const versioned = (version, title = `TEST LESSON version ${version}`) => (f) => { noGame(f); f.lesson.version = version; f.key.version = version; f.lesson.title = title; };

@@ -265,6 +265,14 @@ try {
 } catch (err) {
   lessonImportProblems = [`the lesson checker could not be run, so no lesson folder was read and none can be released: ${err.message}`];
 }
+// The marking rules for a child's worksheet answers are the lesson checker's own. They too are an
+// addition: without them the server starts, children can read their worksheets, and no answer is taken.
+let lessonMarking = null;
+try {
+  lessonMarking = { TYPES: (await import('./lesson/marking.mjs')).TYPES };
+} catch (err) {
+  console.error(`The marking rules could not be loaded, so children can read worksheets but not answer on them: ${err.message}`);
+}
 for (const problem of lessonImportProblems) console.error(`Lesson folder not imported: ${problem}`);
 // Tests only (never `npm start`): the imported lessons are released at once, so a test that is not
 // about the library does not have to set up an operator first.
@@ -313,7 +321,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, lessonMarking, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -340,6 +348,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0010_worksheet_work.sql') && backupTaken) console.log('\n  A child can now answer a worksheet on the screen, and the answers are kept. Nothing a family has was changed.');
 if (migration.applied.includes('0009_child_lessons.sql') && backupTaken) console.log('\n  A parent can now give a lesson in the new format to a child. Nothing a family has was changed.');
 if (migration.applied.includes('0008_lessons.sql') && backupTaken) console.log('\n  This installation can now hold lessons in the new format. Nothing a family has was changed.');
 if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('\n  This installation now has a lesson library. Lessons each child already had are kept; new lesson files are\n  drafts for the operator to release (open the operator page), and each parent approves them child by child.');

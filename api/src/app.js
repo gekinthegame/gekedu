@@ -11,6 +11,8 @@
 //   lessonImportProblems  the same for lesson folders in the new format (api/src/lessons.js)
 //   lessonChecker  the name of the lesson checker this server ran at start; a draft accepted by
 //                  another checker cannot be released (local server only)
+//   lessonMarking  the lesson checker's marking rules ({ TYPES }); without them a child can read a
+//                  worksheet and no answer is taken (local server only)
 //   localHome      optional: the first family created on this database is recorded as this
 //                  computer's own family (local server only; no longer decides where lessons go)
 //
@@ -29,6 +31,7 @@ import { registerLibrary } from './library.js';
 import { registerLessons } from './lessons.js';
 import { registerLessonLibrary } from './lesson-library.js';
 import { registerChildLessons } from './child-lessons.js';
+import { registerWorksheetWork } from './worksheet-work.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -888,6 +891,7 @@ registerLibrary({ route, OPERATOR });
 registerLessons({ route, OPERATOR });
 registerLessonLibrary({ route, PARENT });
 registerChildLessons({ route, PARENT, STUDENT });
+registerWorksheetWork({ route, PARENT, STUDENT });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling

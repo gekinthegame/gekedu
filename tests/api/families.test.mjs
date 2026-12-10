@@ -133,6 +133,10 @@ const WHO = {
   'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],
   'POST /api/parent/children/:id/child-lessons/:lesson/:version/stop': ['parent'], 'POST /api/parent/children/:id/child-lessons/:lesson/:version/bring-back': ['parent'],
   'GET /api/student/worksheets': ['student'], 'GET /api/student/worksheets/:lesson/:version': ['student'],
+  // Part L3b: a child's drafts and tries, and the parent's reading of them.
+  'GET /api/student/worksheets/:lesson/:version/work': ['student'], 'POST /api/student/worksheets/:lesson/:version/drafts': ['student'],
+  'POST /api/student/worksheets/:lesson/:version/clear': ['student'], 'POST /api/student/worksheets/:lesson/:version/tries': ['student'],
+  'GET /api/parent/children/:id/child-lessons/:lesson/:version/work': ['parent'],
 };
 
 test('X1: every route the server has is in the written list of who may call it, and the two agree', () => {

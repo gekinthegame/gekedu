@@ -16,6 +16,7 @@ import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate } from '../../tools/lib/migrate.mjs';
 
 const MIGRATION = '0009_child_lessons.sql';
+const NEW_TABLES = ['child_library_lesson', 'worksheet_try', 'worksheet_draft'];
 function readDatabase(file, read) {
   const db = new DatabaseSync(file, { readOnly: true });
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
@@ -51,7 +52,7 @@ async function installationBefore0009() {
   return { dataDir, file: path.join(dataDir, 'gek.sqlite') };
 }
 
-test('W8: the upgrade adds the table for children\'s lessons, keeps a checked backup, and changes nothing that was there', async () => {
+test('W8, A12: the upgrade adds the tables for children\'s lessons and their work, keeps a checked backup, and changes nothing that was there', async () => {
   const { dataDir, file } = await installationBefore0009();
   const args = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
   const env = { GEK_TEST_CONTROL: path.join(dataDir, 'test-control.json'), GEK_TEST_LESSON_DIR: path.join(dataDir, 'no-lessons'), GEK_TEST_SEED_PACKS: '0', ALLOW_TEST_PACKS: '1' };
@@ -71,18 +72,19 @@ test('W8: the upgrade adds the table for children\'s lessons, keeps a checked ba
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, [MIGRATION]);
+      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       for (let i = 0; i < 40 && !server.output().includes('give a lesson'); i += 1) await sleep(50);
       assert.match(server.output(), /A parent can now give a lesson in the new format to a child\. Nothing a family has was changed\./);
+      assert.match(server.output(), /A child can now answer a worksheet on the screen, and the answers are kept\./);
     } finally {
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, 'child_library_lesson'].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES].sort());
     assert.equal(earlierRows(file, tables), before, 'every earlier row is as it was');
-    assert.deepEqual(readDatabase(file, (all) => all('SELECT * FROM child_library_lesson')), [], 'no child was given anything by the upgrade');
-    assert.deepEqual(readDatabase(server.backup.file, (all) => all("SELECT name FROM sqlite_master WHERE name = 'child_library_lesson'")), [], 'the backup is the database before the change');
+    for (const table of NEW_TABLES) assert.deepEqual(readDatabase(file, (all) => all(`SELECT * FROM ${table}`)), [], `${table}: nothing was put there by the upgrade`);
+    assert.deepEqual(readDatabase(server.backup.file, (all) => all("SELECT name FROM sqlite_master WHERE name IN ('child_library_lesson', 'worksheet_try', 'worksheet_draft')")), [], 'the backup is the database before the change');
 
     const again = await runServer({ args, env });
     try { assert.deepEqual(again.migrationsApplied, []); } finally { again.child.kill('SIGTERM'); await again.exited; }

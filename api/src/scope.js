@@ -20,7 +20,7 @@ export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 
 /** Tables whose rows belong to one child of one family. */
 export const LEARNING_TABLES = [
   'learning_session', 'attempt', 'mastery_day', 'mastery', 'review_schedule', 'activity_log', 'session_switch', 'session_switch_refused',
-  'child_lesson', 'child_library_lesson',
+  'child_lesson', 'child_library_lesson', 'worksheet_try', 'worksheet_draft',
 ];
 /** Why a statement may run without a family. Each is used in exactly one place in app.js. */
 export const CROSS_FAMILY_REASONS = new Set([
