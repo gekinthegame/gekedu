@@ -8,8 +8,8 @@
 //   * a lesson with a pinned theme and no game, as a real lesson is written, is released too;
 //   * the operator reads a draft's reading sheet, laid out one question to a block with the plain
 //     sheet under it, and releases exactly those files;
-//   * the parent then finds it, reads every question with its answer, and is offered no way to
-//     give it to a child;
+//   * the parent then finds it and reads every question with its answer (giving it to a child is
+//     checked in worksheet.e2e.mjs);
 //   * the operator withdraws it with a reason, and the parent no longer sees it.
 // Every lesson is invented and labelled TEST.
 //
@@ -153,16 +153,16 @@ try {
     await operator.waitFor(`${row(4)}[data-state="released"]`);
   });
 
-  await step('the parent finds the released lesson, reads its questions and answers, and cannot give it to a child', async () => {
+  await step('the parent finds the released lesson and reads its questions and answers; none of the operator\'s controls are there', async () => {
     await reloadParent();
     assert.deepEqual(await home.eval("[...document.querySelectorAll('#lesson-library-list li')].map((li) => li.dataset.version)"), ['4', '1'], 'the draft is not shown');
-    assert.match(await home.text('#lesson-library-card'), /cannot be given to a child yet/);
+    assert.match(await home.text('#lesson-library-card'), /then give a lesson to a child to read/);
     await home.click('#lesson-library-list li[data-version="1"] .lesson-preview');
     await home.waitFor('#lesson-sheet');
     assert.match(await home.text('#lesson-sheet'), /TEST QUESTION/);
     assert.match(await home.text('#lesson-reading .sheet-question .sheet-prompt'), /TEST QUESTION/);
-    assert.match(await home.text('#lesson-state'), /Released\. It cannot be given to a child yet\./);
-    assert.equal(await home.eval("document.querySelectorAll('#release-lesson, #withdraw-lesson, #lesson-files, input[type=checkbox]').length"), 0);
+    assert.match(await home.text('#lesson-state'), /version 1\. Released\.$/);
+    assert.equal(await home.eval("document.querySelectorAll('#release-lesson, #withdraw-lesson, #lesson-files').length"), 0);
     await home.shot('92-parent-lesson-sheet');
     await home.click('#lesson-back');
     await home.waitFor('#lesson-library-card');

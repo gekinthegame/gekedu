@@ -1,0 +1,174 @@
+// Lesson format part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a released lesson version in
+// the new format to a child, stops it and brings it back; the child opens its worksheet to read.
+// Registered into the router by app.js.
+//
+// A child's lesson belongs to a family, so every statement here goes through the request's scoped
+// doorway and names its family or its child. The lesson library is only read: releasing and
+// withdrawing stay with lessons.js. A child is never sent anything of key.json (worksheet-view.js).
+import { HttpError } from './http.js';
+import { randomToken } from './util.js';
+import { scoped } from './scope.js';
+import { fromBase64 } from './lessons.js';
+import { worksheetForChild } from './worksheet-view.js';
+
+const SHA256 = /^[0-9a-f]{64}$/;
+const CHILD_ID = /^[A-Za-z0-9_-]{8,64}$/;
+const MAX_CHILDREN = 20;
+/** The library version aliased l is one this server lets a family use now. */
+const usable = (c) => `l.state = 'released'${c.config.allowTestPacks ? '' : ' AND l.test_lesson = 0'}`;
+
+const versionOf = (c) => {
+  const n = Number(c.params.version);
+  if (!Number.isInteger(n) || n < 1) throw new HttpError(404, 'not_found');
+  return n;
+};
+
+/** The record entry for a change, written only if this request's change id is on the row. */
+const recordIfChanged = (c, event, row, changeId) => c.q.stmt(
+  `INSERT INTO audit_event (family_id, at, event, role, device_id, detail)
+     SELECT @family, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_library_lesson WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ? AND change_id = ?)`,
+  c.now, event, c.session.role, c.device?.id ?? null, `${row.lessonId} v${row.version} ${row.sha256.slice(0, 12)} for ${row.childId}`, row.childId, row.lessonId, row.version, changeId,
+);
+
+// Each child's lessons in the new format. A withdrawn version is shown as such, so the parent sees why a child lost it.
+async function childLessons(c) {
+  const rows = await c.q.all(
+    `SELECT cl.child_id, cl.lesson_id, cl.version, cl.sha256, cl.state, cl.approved_at, cl.changed_at, l.title, l.state AS library_state
+       FROM child_library_lesson cl JOIN library_lesson l ON l.lesson_id = cl.lesson_id AND l.version = cl.version
+       WHERE cl.family_id = @family ORDER BY cl.lesson_id, cl.version DESC, cl.child_id`);
+  return { lessons: rows.map((r) => ({ childId: r.child_id, lessonId: r.lesson_id, version: r.version, sha256: r.sha256, title: r.title, state: r.state, withdrawn: r.library_state === 'withdrawn', givenAt: r.approved_at, changedAt: r.changed_at })) };
+}
+
+/** What a give request asks for, checked for shape only. */
+function giveRequest(body) {
+  const { lessonId, version, sha256, childIds } = body;
+  const shaped = typeof lessonId === 'string' && lessonId.length >= 1 && lessonId.length <= 80 && Number.isInteger(version) && version >= 1
+    && typeof sha256 === 'string' && SHA256.test(sha256)
+    && Array.isArray(childIds) && childIds.length >= 1 && childIds.length <= MAX_CHILDREN && childIds.every((id) => typeof id === 'string' && CHILD_ID.test(id)) && new Set(childIds).size === childIds.length;
+  if (!shaped) throw new HttpError(400, 'invalid_request');
+  return { lessonId, version, sha256, childIds };
+}
+
+// Give one released lesson version to children of this family. Body: { lessonId, version, sha256, childIds }.
+// Everything is one write. Each row is made only for a child of this family and only while the
+// library holds that version released with the identity named; the database refuses it otherwise.
+// A child who already has it is left as they are, and a child it was stopped for gets it back.
+async function give(c) {
+  const { lessonId, version, sha256, childIds } = giveRequest(c.body);
+  // Another family's child and a child that does not exist get the same reply.
+  for (const childId of childIds) if (!(await c.q.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new HttpError(404, 'not_found');
+  const library = await c.q.first(`SELECT l.sha256 FROM library_lesson l WHERE l.lesson_id = ? AND l.version = ? AND ${usable(c)}`, lessonId, version);
+  if (!library) throw new HttpError(409, 'not_available');
+  if (library.sha256 !== sha256) throw new HttpError(409, 'changed_since_preview');
+  const writes = [];
+  const changes = childIds.map((childId) => ({ childId, changeId: randomToken(12) }));
+  for (const { childId, changeId } of changes) {
+    writes.push(
+      c.q.stmt(
+        `INSERT INTO child_library_lesson (family_id, child_id, lesson_id, version, sha256, state, approved_at, changed_at, change_id)
+           SELECT @family, k.id, l.lesson_id, l.version, l.sha256, 'approved', ?, ?, ?
+             FROM child k JOIN library_lesson l ON l.lesson_id = ? AND l.version = ? AND l.sha256 = ? AND ${usable(c)}
+             WHERE k.id = ? AND k.family_id = @family
+           ON CONFLICT (child_id, lesson_id, version) DO UPDATE SET state = 'approved', changed_at = excluded.changed_at, change_id = excluded.change_id
+             WHERE child_library_lesson.state = 'stopped'`,
+        c.now, c.now, changeId, lessonId, version, sha256, childId),
+      recordIfChanged(c, 'child_lesson_given', { lessonId, version, sha256, childId }, changeId),
+    );
+  }
+  try {
+    await c.q.batch(writes);
+  } catch (err) {
+    if (!/constraint|released|brought back/i.test(String(err?.message))) throw err;
+    // The version was withdrawn between the look and the write. Nothing was written.
+    throw new HttpError(409, 'not_available');
+  }
+  const held = await c.q.all("SELECT child_id, change_id FROM child_library_lesson WHERE family_id = @family AND lesson_id = ? AND version = ? AND state = 'approved'", lessonId, version);
+  const now = new Map(held.map((r) => [r.child_id, r.change_id]));
+  if (!childIds.every((id) => now.has(id))) throw new HttpError(409, 'not_available');
+  return { ok: true, given: changes.filter(({ childId, changeId }) => now.get(childId) === changeId).length };
+}
+
+/** The child named in the path, if this family's, and their row for the version named. */
+async function childRow(c) {
+  const childId = c.params.id;
+  const version = versionOf(c);
+  if (!CHILD_ID.test(childId) || !(await c.q.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new HttpError(404, 'not_found');
+  const read = () => c.q.first('SELECT state, sha256, change_id FROM child_library_lesson WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ?', childId, c.params.lesson, version);
+  const row = await read();
+  if (!row) throw new HttpError(404, 'not_found');
+  return { childId, lessonId: c.params.lesson, version, sha256: row.sha256, read };
+}
+
+// Stop a lesson for one child. Stopping twice changes nothing and records nothing.
+async function stop(c) {
+  const row = await childRow(c);
+  const changeId = randomToken(12);
+  await c.q.batch([
+    c.q.stmt("UPDATE child_library_lesson SET state = 'stopped', changed_at = ?, change_id = ? WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ? AND state = 'approved'",
+      c.now, changeId, row.childId, row.lessonId, row.version),
+    recordIfChanged(c, 'child_lesson_stopped', row, changeId),
+  ]);
+  const now = await row.read();
+  return { ok: true, state: now.state, changed: now.change_id === changeId };
+}
+
+// Bring a stopped lesson back for one child. A version that is no longer released (or a test
+// lesson where they are not allowed) is refused whatever the child's state; nothing is written.
+async function bringBack(c) {
+  const row = await childRow(c);
+  const changeId = randomToken(12);
+  await c.q.batch([
+    c.q.stmt(
+      `UPDATE child_library_lesson SET state = 'approved', changed_at = ?, change_id = ?
+         WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ? AND state = 'stopped'
+           AND EXISTS (SELECT 1 FROM library_lesson l WHERE l.lesson_id = child_library_lesson.lesson_id AND l.version = child_library_lesson.version AND l.sha256 = child_library_lesson.sha256 AND ${usable(c)})`,
+      c.now, changeId, row.childId, row.lessonId, row.version),
+    recordIfChanged(c, 'child_lesson_brought_back', row, changeId),
+  ]);
+  const now = await row.read();
+  const changed = now.change_id === changeId;
+  if (!changed) {
+    const still = await c.q.first(`SELECT 1 AS x FROM library_lesson l WHERE l.lesson_id = ? AND l.version = ? AND l.sha256 = ? AND ${usable(c)}`, row.lessonId, row.version, row.sha256);
+    if (!still || now.state !== 'approved') throw new HttpError(409, 'not_available');
+  }
+  return { ok: true, state: now.state, changed };
+}
+
+/** The three rules for what this child may open now: given and not stopped, still released, the identity given. */
+const OPENABLE = (c) => `FROM child_library_lesson cl JOIN library_lesson l ON l.lesson_id = cl.lesson_id AND l.version = cl.version AND l.sha256 = cl.sha256
+  WHERE cl.child_id = @child AND cl.state = 'approved' AND ${usable(c)}`;
+
+async function worksheets(c) {
+  const rows = await c.q.all(`SELECT cl.lesson_id, cl.version, l.title ${OPENABLE(c)} ORDER BY cl.lesson_id, cl.version DESC`);
+  return { worksheets: rows.map((r) => ({ lessonId: r.lesson_id, version: r.version, title: r.title })) };
+}
+
+const parsed = new Map(); // identity -> what a child is sent; the files of an identity never change
+// One worksheet, to read. A stopped or withdrawn lesson, another child's, a draft and a missing one all answer the same.
+async function worksheet(c) {
+  const row = await c.q.first(`SELECT cl.lesson_id, cl.version, cl.sha256 ${OPENABLE(c)} AND cl.lesson_id = ? AND cl.version = ?`, c.params.lesson, versionOf(c));
+  if (!row) throw new HttpError(404, 'not_found');
+  if (!parsed.has(row.sha256)) {
+    // Only lesson.json is read. The key's file is never asked for here.
+    const file = await c.q.first("SELECT f.content FROM library_lesson_file f WHERE f.lesson_id = ? AND f.version = ? AND f.path = 'lesson.json'", row.lesson_id, row.version);
+    if (!file) throw new HttpError(409, 'content_unavailable');
+    if (parsed.size > 200) parsed.clear();
+    parsed.set(row.sha256, worksheetForChild(JSON.parse(new TextDecoder().decode(fromBase64(file.content)))));
+  }
+  return { lessonId: row.lesson_id, version: row.version, canAnswer: false, ...parsed.get(row.sha256) };
+}
+
+export function registerChildLessons({ route: plainRoute, PARENT, STUDENT }) {
+  // A student's doorway is that child of that family; a parent's is their family.
+  const route = (method, path, roles, handler) => plainRoute(method, path, roles, (c) => {
+    const { familyId, childId } = c.session;
+    c.q = roles === STUDENT ? scoped(c.db, { familyId, childId }) : scoped(c.db, { familyId });
+    return handler(c);
+  });
+  route('GET', '/api/parent/child-lessons', PARENT, childLessons);
+  route('POST', '/api/parent/child-lessons/give', PARENT, give);
+  route('POST', '/api/parent/children/:id/child-lessons/:lesson/:version/stop', PARENT, stop);
+  route('POST', '/api/parent/children/:id/child-lessons/:lesson/:version/bring-back', PARENT, bringBack);
+  route('GET', '/api/student/worksheets', STUDENT, worksheets);
+  route('GET', '/api/student/worksheets/:lesson/:version', STUDENT, worksheet);
+}

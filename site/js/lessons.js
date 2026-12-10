@@ -1,8 +1,8 @@
 // Lessons in the new format (docs/LESSON_FORMAT.md section 11).
 //   Operator: lesson folders on this computer arrive as drafts. Read a draft's reading sheet,
 //     release those exact files, withdraw a released version.
-//   Parent: read the released lessons and their reading sheets. Nothing can be given to a child
-//     here yet; a child has nothing to open until the worksheet is built.
+//   Parent: read the released lessons and their reading sheets, and give a version to a child,
+//     who can then open its worksheet to read (docs/LESSON_FORMAT_L3.md, slice L3a).
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { supersede } from './identity.js';
@@ -92,16 +92,55 @@ export async function operatorLessonsCard(render) {
   );
 }
 
+/** One child's line under a lesson: has it (Stop), had it stopped (Bring back), or a box to tick. */
+function childLine(child, row, withdrawn, change) {
+  const path = (action) => `/api/parent/children/${enc(child.id)}/child-lessons/${enc(row.lessonId)}/${row.version}/${action}`;
+  const button = (cls, action, label) => h('button', { class: `plain small ${cls}`, 'data-child': child.id, onclick: (e) => change(e.currentTarget, () => api('POST', path(action), {})) }, label);
+  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), button('child-lesson-stop', 'stop', 'Stop'));
+  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
+}
+
+/**
+ * The parent's card under a released lesson's reading sheet: give exactly this version to the
+ * children ticked, and stop it or bring it back for a child who has it. `again` draws the lesson afresh.
+ */
+async function giveCard(lesson, again) {
+  const [me, mine] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/child-lessons')]);
+  const rows = new Map(mine.lessons.filter((l) => l.lessonId === lesson.lessonId && l.version === lesson.version).map((l) => [l.childId, l]));
+  const error = h('p', { class: 'error', id: 'give-lesson-error', role: 'alert' });
+  const change = (button, fn) => act(button, error, async () => { await fn(); await again(); });
+  const without = me.children.filter((k) => !rows.has(k.id));
+  const boxes = without.map((k) => h('input', { type: 'checkbox', class: 'give-to', 'data-child': k.id, id: `give-to-${k.id}` }));
+  const give = (e) => {
+    const childIds = without.filter((k, i) => boxes[i].checked).map((k) => k.id);
+    if (childIds.length === 0) { error.textContent = 'Tick at least one child first.'; return null; }
+    // The identity is the one whose reading sheet is on this page.
+    return change(e.currentTarget, () => api('POST', '/api/parent/child-lessons/give', { lessonId: lesson.lessonId, version: lesson.version, sha256: lesson.sha256, childIds }));
+  };
+  return h('section', { class: 'card', id: 'give-lesson' },
+    h('h2', {}, 'Give this lesson to a child'),
+    h('p', {}, 'A child you give it to can open this lesson on their own screen and read it: the teaching, the worked examples and the practice questions. They cannot type answers on the screen yet, and nothing they do is recorded yet. The answers on this page are never sent to a child.'),
+    me.children.length === 0 ? h('p', { class: 'muted', id: 'give-no-children' }, 'Add a child first.') : null,
+    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change))) : null,
+    without.length ? [
+      h('div', { class: 'child-picker' }, without.map((k, i) => h('label', { for: `give-to-${k.id}` }, boxes[i], k.displayName))),
+      h('p', {}, h('button', { id: 'give-lesson-button', onclick: give }, 'I have read it. Give it to the children I ticked.')),
+    ] : null,
+    error);
+}
+
 export async function parentLessonsCard(render) {
   const { lessons } = await api('GET', '/api/parent/lesson-library');
   const error = h('p', { class: 'error', id: 'lesson-library-error', role: 'alert' });
-  const open = (lesson) => opening(error, async () => {
+  const showLesson = async (lesson) => {
     const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
-    sheetScreen(data, render, 'Released. It cannot be given to a child yet.');
-  });
+    const card = await giveCard(data.lesson, () => showLesson(lesson));
+    sheetScreen(data, render, 'Released.', [card]);
+  };
+  const open = (lesson) => opening(error, () => showLesson(lesson));
   return h('section', { class: 'card', id: 'lesson-library-card' },
     h('h2', {}, 'New lessons to read'),
-    h('p', { class: 'muted' }, 'Lessons in the new format that GEK has released. You can read every question and its answer. They cannot be given to a child yet.'),
+    h('p', { class: 'muted' }, 'Lessons in the new format that GEK has released. You can read every question and its answer, then give a lesson to a child to read on their own screen.'),
     lessons.length === 0 ? h('p', { class: 'muted', id: 'no-lesson-library' }, 'None yet.') : null,
     h('ul', { class: 'list', id: 'lesson-library-list' }, lessons.map((lesson) => h('li', { 'data-lesson': lesson.lessonId, 'data-version': String(lesson.version) },
       h('span', {}, h('strong', {}, lesson.title), h('span', { class: 'muted' }, ` — ${line(lesson)}`)),

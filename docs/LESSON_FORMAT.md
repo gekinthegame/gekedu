@@ -6,7 +6,7 @@ direct word ("Start L1", 2026-12-08) and awaits Codex's audit: the exact format 
 built are in [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md); Codex's software review of L1 passed on
 2026-12-09 ([CLAUDE_0091_L1_REAUDIT.md](CLAUDE_0091_L1_REAUDIT.md)) and check F12 is still open.
 Part L2 was built on the parent's direct word ("Start L2", 2026-12-09) and awaits Codex's audit:
-section 11. Parts L3 to L5 are not started and each needs the parent's word.**
+section 11. Part L3 was started on the parent's direct word on 2026-12-10 and is in [LESSON_FORMAT_L3.md](LESSON_FORMAT_L3.md): slice L3a is built and awaits Codex's audit. Parts L4 and L5 are not started and each needs the parent's word.**
 Draft 3 answered Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
 findings LF-P1 to LF-P5); section 9 lists what changed. Draft 4 answers the review of draft 3
 ([LESSON_FORMAT_REVIEW_3.md](LESSON_FORMAT_REVIEW_3.md), findings LF3-P1 and LF3-P2) and

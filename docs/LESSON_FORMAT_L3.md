@@ -1,0 +1,163 @@
+# Lesson format part L3: the worksheet on the device
+
+**Started on the parent's direct word, 2026-12-10 ("Ready to realease and start L3").** This is
+part L3 of [LESSON_FORMAT.md](LESSON_FORMAT.md) section 6: "the on-device worksheet in the
+application: server marking, drafts, stop and resume, honest save failures, written work kept
+for the parent". It is built in two slices, each audited by Codex. **L3a is built and awaits
+audit. L3b is designed here and not built.**
+
+Sources: [WORKSHEET_DESIGN.md](WORKSHEET_DESIGN.md); [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md);
+the author's on-device previews (`assets/previews/first-slice/worksheet-studio-runtime.js`), read
+on 2026-12-10 for how the worksheet behaves; family slice F2 for how a parent gives a lesson to
+a child.
+
+## 1. What the parent decided, and what is the builder's choice
+
+Decided by the parent: start L3. Decided earlier and kept: the author (Clapp) owns how the
+worksheet behaves on a device (D24); the key never reaches a child's browser; a parent reads the
+exact version before a child uses it; printing is L4; games are L5.
+
+Everything in section 2 marked **(choice)** is the builder's and can be changed. Where the
+author's preview already shows a behaviour, the application follows the preview and says so.
+
+## 2. The whole of L3
+
+### 2.1 Giving a lesson to a child (L3a)
+
+- A parent gives one **released** lesson version to the children they tick, from the page where
+  they read its reading sheet. The request names the identity (SHA-256) the parent was shown;
+  a request naming another identity changes nothing.
+- It is per child. A parent can **stop** a lesson for one child and **bring it back**, as with
+  the earlier lessons. A child's row is never deleted and never changes owner or version.
+- A version the operator has **withdrawn** cannot be given, cannot be brought back, and is not
+  opened by a child, even one it was given to.
+- An invented TEST lesson cannot be given or opened on a server that does not allow test lessons.
+- Each change is written to the family's record once, and only if it changed something.
+  Sending the same request again changes nothing and records nothing.
+
+### 2.2 What a child receives (L3a)
+
+- The child's home lists the lessons given to that child. Opening one shows **one long page, in
+  the author's order** (as the preview does): goal and preparation, the idea, worked examples,
+  guided practice, on your own, apply and explain, and the extension if there is one.
+- The server builds what it sends from the stored `lesson.json` of that exact version: the
+  title, the teaching blocks, and **only the questions the worksheet lists**, each with its
+  prompt, hint, figure and the data its control needs. A row of a family is sent with its
+  placeholders filled in.
+- **Never sent to a child:** anything from `key.json`; any question that only a check or a game
+  stage uses; pools, checks, stages, the print list, the theme pin, the standard's code.
+  Check questions are an assessment and stay unseen until a check is sat.
+- Figures are drawn on the device from the lesson's figure data (number line, ten-frames,
+  pairs, base-ten), each with the author's description as its text alternative.
+- Hints are always visible, as in the preview.
+- **In L3a the child reads and cannot answer.** The page says so in plain words. **(choice)**
+  The alternative was to hold all of L3 back until answering works; reading the teaching and the
+  worked examples on the device is useful by itself, and the delivery rules above can be audited
+  before answers add to them. The parent decides whether to give a lesson before L3b.
+
+### 2.3 Answering (L3b, not built)
+
+Following the author's preview unless marked:
+
+- Each question has its own **Check my answer**. The server marks it with the lesson checker's
+  own marking rules (`tools/lesson/marking.mjs`), the same code that accepted the key. The
+  application must still start when the checker cannot be loaded (LESSON_FORMAT.md check K12),
+  so the marking rules are handed to it at start, as the checker's name is; a server without
+  them lets a child read and takes no answers.
+- Right: "Correct." Wrong: "Not yet", naming the boxes to look at again for a question with
+  several boxes. **The right answer and the explanation are never shown to the child**, and the
+  child may try as often as they like. Something that is not an answer at all (blank, letters in
+  a number box) is not a try; the page says what to fix.
+- Written work is kept for the parent and never marked. For a number with an explanation the
+  number is marked and the words are kept beside it.
+- Every try is kept, append-only, with its number. The parent sees first tries and later tries
+  apart. **(choice)** The preview keeps no tries; the application keeps them because the plan
+  asks for records.
+- **Drafts:** what the child has typed and not yet checked is saved to the server as they go,
+  and restored when the worksheet is opened again on any approved computer. **(choice)** The
+  preview saves to the one browser.
+- **Honest saving:** the page always says whether the latest work is saved. If the server cannot
+  be reached, the work stays on the screen, the page says it is not saved, and it offers to try
+  again. A check that could not be sent is never shown as checked. Sending the same try twice
+  stores it once.
+- There is no score, no timer and no finish screen, as in the preview. **(choice)** The
+  worksheet counts as done for the parent's record when every question has a try or, for
+  written work, some words. It is study: it never counts toward mastery.
+- "Clear my answers" clears what is typed on the screen; it never deletes a kept try.
+- The parent sees each child's worksheet: every question, the child's tries, and the written
+  work beside the key's "the parent looks for" list.
+- A lesson stopped for a child, or withdrawn, takes no new tries; what was kept stays for the
+  parent.
+
+### 2.4 Not in L3
+
+The lesson's mastery check and review on the device; printing from the application (L4); games
+(L5); theme pictures on the page; the map and rewards (D1); certificates. A child's work
+offline beyond "the page keeps what is on it and says it is not saved".
+
+## 3. Slice L3a as built
+
+### 3.1 The database (migration `0009_child_lessons.sql`)
+
+`child_library_lesson`: family, child, lesson id, version, the identity given, state
+(`approved` or `stopped`), when given, when changed, a change id. The database itself refuses:
+a row for a version that is not released with exactly that identity; bringing back a row whose
+version is no longer released; any change of owner, lesson, version, identity or first date;
+any deletion. No earlier table is changed and no earlier migration file is edited.
+
+### 3.2 The server (`api/src/child-lessons.js`)
+
+| Route | Who | Does |
+| --- | --- | --- |
+| `GET /api/parent/child-lessons` | parent | Each child's lessons in the new format and their state |
+| `POST /api/parent/child-lessons/give` | parent | `{ lessonId, version, sha256, childIds }`: gives that exact released version to those children of this family |
+| `POST /api/parent/children/:id/child-lessons/:lesson/:version/stop` | parent | Stops it for that child |
+| `POST /api/parent/children/:id/child-lessons/:lesson/:version/bring-back` | parent | Brings it back, if the version is still released |
+| `GET /api/student/worksheets` | child | The lessons this child may open now |
+| `GET /api/student/worksheets/:lesson/:version` | child | That worksheet, as section 2.2 says |
+
+Family data is reached only through the request's scoped doorway; the table is on the list of
+tables that must name their child. The library tables are only read here.
+`api/src/worksheet-view.js` builds what a child is sent, from `lesson.json` alone: it is never
+handed the key, and the route asks the database for that one file by name. It loads nothing of
+the lesson checker (check K12), so the filling of a family's row is written out again there and
+a test holds it to the checker's own.
+
+### 3.3 The pages
+
+- Parent: under a released lesson's reading sheet, "Give this lesson to a child": a tick box per
+  child, the button "I have read it. Give it to the children I ticked.", and for each child
+  that has it, Stop or Bring back.
+- Child: "Worksheets" on the child's home, and the worksheet page (`site/js/worksheet.js`),
+  with figures drawn by `site/js/worksheet-figures.js`.
+
+### 3.4 Acceptance checks
+
+| Check | Passes when |
+| --- | --- |
+| W1 | A parent gives a released version to chosen children of their own family; another family's child, an unknown child, a draft, a withdrawn version, a wrong identity and a test lesson where not allowed are each refused and nothing is written |
+| W2 | Giving twice, stopping twice and bringing back twice change nothing the second time and record nothing; the family's record has one entry per real change |
+| W3 | The database refuses a row for an unreleased version or another identity, a bring-back after withdrawal, a change of owner or version, and a deletion, even when asked directly |
+| W4 | A child sees only their own given lessons; a stopped or withdrawn lesson, another child's lesson, a draft and a missing one all answer "not found" |
+| W5 | What a child is sent holds every teaching block and worksheet question in order, family rows filled in, and **nothing else**: no key text, no check or game-only question, no pools, checks, stages, print list, theme or standard. Tested by comparing with the lesson's files and by searching the reply for every explanation, guide line, sample and check prompt of the key |
+| W6 | Operator and parent cannot use the child routes; a child cannot use the parent routes; no route exposes `key.json` to a child |
+| W7 | In real Chrome: a parent reads a released lesson, gives it to one of two children, that child opens it and sees every section, figure and hint and is told answering is not ready; the other child does not see it; after Stop the first child no longer sees it; nothing is wider than a phone screen |
+| W8 | An installation at migration 0008 with families and lessons upgrades with a checked backup; nothing a family had changes |
+| W9 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 20 removals). The pages' part is W7 |
+| W10 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
+
+### 3.5 Limits of L3a
+
+- A child cannot answer; nothing a child does is recorded.
+- The figures on the device are the builder's drawing of the lesson's figure data. The print
+  verifier holds the author's print drawings to the same data; nothing compares the two
+  drawings with each other. A person looks.
+- Tests use invented TEST lessons. The author's real lessons were not used.
+- A child's home asks the server for the worksheets each time it is drawn. With the server out
+  of reach the child's home shows what it did before this slice; worksheets are not listed.
+- The parent's page shows a child's lesson only under that lesson's reading sheet; there is no
+  one list of every child's new-format lessons on the parent's home yet.
+- `site/js/lesson-home.js` gained the worksheet cards. It is page code for every lesson, not an
+  early lesson pack or generator, so D28 does not cover it; nothing under `api/src/packs.js`,
+  `api/src/generators.js` or `content/packs/` was touched.
+- A hosted deployment is not part of this step.

@@ -340,6 +340,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0009_child_lessons.sql') && backupTaken) console.log('\n  A parent can now give a lesson in the new format to a child. Nothing a family has was changed.');
 if (migration.applied.includes('0008_lessons.sql') && backupTaken) console.log('\n  This installation can now hold lessons in the new format. Nothing a family has was changed.');
 if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('\n  This installation now has a lesson library. Lessons each child already had are kept; new lesson files are\n  drafts for the operator to release (open the operator page), and each parent approves them child by child.');
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);

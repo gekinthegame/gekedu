@@ -16,7 +16,7 @@ import { lessonRoot, noGame, LESSON } from '../helpers/lesson-library.mjs';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate } from '../../tools/lib/migrate.mjs';
 
-const NEW_TABLES = ['library_lesson', 'library_lesson_file', 'library_lesson_event'];
+const NEW_TABLES = ['library_lesson', 'library_lesson_file', 'library_lesson_event', 'child_library_lesson'];
 function readDatabase(file, read) {
   const db = new DatabaseSync(file, { readOnly: true });
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
@@ -71,7 +71,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       for (let i = 0; i < 40 && !server.output().includes('new format'); i += 1) await sleep(50);
       assert.match(server.output(), /can now hold lessons in the new format\. Nothing a family has was changed\./);

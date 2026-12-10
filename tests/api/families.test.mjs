@@ -129,6 +129,10 @@ const WHO = {
   'GET /api/operator/lessons': ['operator'], 'GET /api/operator/lessons/:lesson/:version': ['operator'],
   'POST /api/operator/lessons/:lesson/:version/release': ['operator'], 'POST /api/operator/lessons/:lesson/:version/withdraw': ['operator'],
   'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'],
+  // Part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a lesson to a child; the child opens its worksheet.
+  'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],
+  'POST /api/parent/children/:id/child-lessons/:lesson/:version/stop': ['parent'], 'POST /api/parent/children/:id/child-lessons/:lesson/:version/bring-back': ['parent'],
+  'GET /api/student/worksheets': ['student'], 'GET /api/student/worksheets/:lesson/:version': ['student'],
 };
 
 test('X1: every route the server has is in the written list of who may call it, and the two agree', () => {

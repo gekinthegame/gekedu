@@ -28,6 +28,7 @@ import { registerLearning } from './learning.js';
 import { registerLibrary } from './library.js';
 import { registerLessons } from './lessons.js';
 import { registerLessonLibrary } from './lesson-library.js';
+import { registerChildLessons } from './child-lessons.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -886,6 +887,7 @@ route('POST', '/api/operator/recovery-code/rotate', OPERATOR, async (c) => {
 registerLibrary({ route, OPERATOR });
 registerLessons({ route, OPERATOR });
 registerLessonLibrary({ route, PARENT });
+registerChildLessons({ route, PARENT, STUDENT });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling

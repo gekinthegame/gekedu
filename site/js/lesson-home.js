@@ -6,6 +6,7 @@ import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError
 import { identity, setIdentity, markSignedOut } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
+import { worksheetScreen } from './worksheet.js';
 
 /**
  * "I'm done". What is waiting is sent first. Then the server is asked to end this sign-in. If the
@@ -153,6 +154,13 @@ function lessonCard(home, lesson) {
     more.length ? h('div', { class: 'lesson-more' }, more) : null);
 }
 
+/** A lesson in the new format that this child was given: for now, a worksheet to open and read. */
+function worksheetCard(render, error, sheet) {
+  return h('section', { class: 'card worksheet-card', 'data-lesson': sheet.lessonId, 'data-version': String(sheet.version) },
+    h('h2', {}, sheet.title),
+    h('button', { class: 'worksheet-open', onclick: (e) => act(e.currentTarget, error, () => worksheetScreen(render, sheet)) }, 'Open the worksheet'));
+}
+
 export async function studentHome(render, { offline = false } = {}) {
   hush();
   // This screen is for the child signed in at this moment. If that changes while it is being
@@ -174,7 +182,7 @@ export async function studentHome(render, { offline = false } = {}) {
     return offlineHome(render, saved, kept);
   }
 
-  const [me, todayData] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today')]);
+  const [me, todayData, { worksheets }] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today'), api('GET', '/api/student/worksheets')]);
   still();
   // Work kept here from before each child had their own storage belongs to one child only.
   if (me.adoptsLegacyWork) {
@@ -195,7 +203,8 @@ export async function studentHome(render, { offline = false } = {}) {
     h('h1', { id: 'student-hello' }, `Hello, ${me.displayName}!`),
     storageBroken ? h('p', { class: 'error', id: 'storage-warning', role: 'alert' }, 'This computer cannot keep work safe while the internet is off. Tell your grown-up.') : null,
     waitingNote(queue.waiting, sync.reason), queueNotes(queue),
-    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error, queue }, lesson)) : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
+    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error, queue }, lesson)) : worksheets.length ? null : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
+    worksheets.map((sheet) => worksheetCard(render, error, sheet)),
     error,
     h('button', { class: 'plain', id: 'student-logout', onclick: (e) => act(e.currentTarget, error, () => signOut(render, error)) }, "I'm done"),
   ));

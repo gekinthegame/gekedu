@@ -233,3 +233,24 @@ pre.sheet { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-
 .sheet-choices li.right { font-weight: 600; }
 #lesson-sheet-plain { margin-top: 2rem; }
 #lesson-sheet-plain summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+/* A child's worksheet in the new lesson format: one long page to read. */
+.worksheet { text-align: left; }
+.worksheet-note { background: var(--sun-soft); border-left: 4px solid var(--sun-deep); border-radius: var(--radius-small); padding: 0.6rem 0.8rem; }
+.worksheet-section { margin-top: 2rem; }
+.worksheet-section ul, .worksheet-section ol { padding-left: 1.4rem; }
+.worksheet-question { border-top: 1px solid var(--line); padding: 1rem 0 0.25rem; }
+.worksheet-prompt { font-size: var(--text-h3); font-weight: 600; }
+.worksheet-figure { margin: 0.75rem 0; padding: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-small); }
+.worksheet-figure figcaption { font-size: var(--text-small); color: var(--muted); margin-top: 0.4rem; }
+svg.figure-drawing { width: 100%; height: auto; display: block; max-height: 12rem; }
+svg.figure-drawing .line, svg.figure-drawing .tick { stroke: var(--navy); stroke-width: 2; }
+svg.figure-drawing .label, svg.figure-drawing .point-name { font: 600 15px var(--font); fill: var(--ink); text-anchor: middle; }
+svg.figure-drawing .label.small { font-size: 9px; }
+svg.figure-drawing .point { fill: var(--brand); stroke: var(--navy); stroke-width: 2; }
+svg.figure-drawing .cell { fill: none; stroke: var(--navy); stroke-width: 2; }
+svg.figure-drawing .dot { fill: var(--navy); stroke: var(--navy); stroke-width: 2.5; }
+svg.figure-drawing .dot.ring { fill: none; }
+svg.figure-drawing .flat, svg.figure-drawing .rod, svg.figure-drawing .one { stroke: var(--navy); stroke-width: 1; }
+svg.figure-drawing .flat { fill: oklch(0.78 0.11 255); }
+svg.figure-drawing .rod { fill: oklch(0.86 0.11 150); }
+svg.figure-drawing .one { fill: var(--sun); }

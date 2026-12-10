@@ -142,7 +142,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
 
     // ---- L14: the upgrade (lesson files are not released for anyone: this is what `npm start` does) ----
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
-    assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql']);
+    assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql']);
     assert.equal(server.backup.kept, true, 'the backup taken before the failed try is kept, since the data has not changed');
     assert.equal(learningRows(database), before.learning, 'every learning record is identical, row by row');
     const after = readDatabase(database, (all) => ({
@@ -213,7 +213,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     // upgrade takes and checks a fresh backup of the changed data (docs/RESTORE.md).
     renameSync(backup, `${backup}.original`);
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
-    assert.deepEqual([server.migrationsApplied, server.backup.kept], [['0007_library.sql', '0008_lessons.sql'], false]);
+    assert.deepEqual([server.migrationsApplied, server.backup.kept], [['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql'], false]);
     const again = (await moved(server, one).get(`/api/parent/learning/sessions/${guided.json.session.id}?child=${one.children[0]}`)).json.attempts;
     assert.equal(again.filter((a) => a.attemptId === savedAfterRollback).length, 1, 'work saved after going back survives the next upgrade');
   } finally {
