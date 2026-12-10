@@ -6,7 +6,8 @@
 //   * a lesson opened earlier whose reply comes late never replaces the lesson opened after it,
 //     for the operator and for the parent (audit finding L2-I1);
 //   * a lesson with a pinned theme and no game, as a real lesson is written, is released too;
-//   * the operator reads a draft's reading sheet and releases exactly those files;
+//   * the operator reads a draft's reading sheet, laid out one question to a block with the plain
+//     sheet under it, and releases exactly those files;
 //   * the parent then finds it, reads every question with its answer, and is offered no way to
 //     give it to a child;
 //   * the operator withdraws it with a reason, and the parent no longer sees it.
@@ -126,6 +127,13 @@ try {
     const sheet = await operator.text('#lesson-sheet');
     assert.match(sheet, /TEST QUESTION/);
     assert.match(sheet, /asks \d+ of \d+/);
+    // The same sheet laid out to read: one block per question, each with its prompt and where it is used.
+    const blocks = await operator.eval("[...document.querySelectorAll('#lesson-reading .sheet-question')].map((q) => [q.dataset.question, q.querySelector('.sheet-prompt').textContent, q.textContent.includes('Used in: ')])");
+    assert.equal(blocks.length, sheet.split('\n').filter((l) => /^\S+ {3}\[[a-z-]+\]/.test(l)).length, 'every question of the sheet has a block');
+    assert.ok(blocks.every(([id, prompt, used]) => id && sheet.includes(`prompt: ${prompt}`) && used));
+    assert.match(await operator.text('#lesson-reading'), /What the lesson teaches[\s\S]*Every question a child could meet[\s\S]*How the checks choose their questions/);
+    assert.equal(await operator.eval("document.querySelector('#lesson-sheet-plain').open"), false, 'the plain sheet is there, closed');
+    assert.equal(await operator.eval('document.documentElement.scrollWidth <= window.innerWidth'), true, 'nothing is wider than the page');
     assert.match(await operator.text('#lesson-state'), /grade-2\/math\/test-lesson, .*version 1\. Draft \(no family can see it\)\./);
     assert.match(await operator.text('#lesson-identity'), /Identity of these files: [0-9a-f]{64}/);
     assert.match(await operator.text('#lesson-files'), /key\.json \d+ bytes/);
@@ -152,6 +160,7 @@ try {
     await home.click('#lesson-library-list li[data-version="1"] .lesson-preview');
     await home.waitFor('#lesson-sheet');
     assert.match(await home.text('#lesson-sheet'), /TEST QUESTION/);
+    assert.match(await home.text('#lesson-reading .sheet-question .sheet-prompt'), /TEST QUESTION/);
     assert.match(await home.text('#lesson-state'), /Released\. It cannot be given to a child yet\./);
     assert.equal(await home.eval("document.querySelectorAll('#release-lesson, #withdraw-lesson, #lesson-files, input[type=checkbox]').length"), 0);
     await home.shot('92-parent-lesson-sheet');

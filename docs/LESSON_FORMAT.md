@@ -421,3 +421,36 @@ place in the application but does not close it.
 | L2-I1 an older opening replaced the newer lesson | Each opening supersedes what was asked before (11.3, K13), for the operator and the parent |
 | L2-S1 the scanner on every changed file scored 69 | The section-divider comments in `api/src/app.js`, `site/js/app.js` and `tools/dev-server.mjs` are plain comments, the local server's file-path parsing uses its own address, and an unreadable test-control file is reported. That scope now scores 90. What remains is the size of two older files and two older page functions; splitting them is a change to accepted code that was not made here |
 | L2-R1 (re-audit `docs/CLAUDE_0094_L2_REAUDIT.md`) a theme kit file that could not be read or parsed stopped every folder's import | The read, the parse and the shape of the manifest are each handled in the theme-kit check and become that one folder's problem (K18). A failure of the checker itself still stops the whole import and every release |
+
+### 11.7 The reading sheet laid out to read (2026-12-10)
+
+The parent read the real lessons on the operator page on 2026-12-10 and said the sheet was not
+in an easy to read format: it was one block of fixed-width text. The page now lays the same
+sheet out to read. Nothing on the server changed: the stored sheet, the routes, what a release
+is bound to and the database are as accepted at `927110b`.
+
+- `site/js/sheet-read.js` reads the stored sheet's text into parts. A line it does not
+  recognise is kept as text in the part where it was found; nothing is dropped. A heading
+  starts a part only after an empty line, so a heading's words inside a lesson do not.
+- `site/js/sheet-view.js` shows the parts: the standard and notes, the teaching in order
+  (vocabulary, lists and numbered steps as such), then one block per question with its prompt,
+  the picture's description, the hint, the choices or answer boxes with the accepted answer
+  beside each, why, what the parent looks for, and where it is used. Then how the checks choose
+  questions, the advisory list, the counts and the print text no rule compares.
+- The plain sheet is still on the page, closed, under "The same sheet as plain text". The view
+  leaves out, and the plain sheet keeps: each answer box's short code, how many digits a box
+  takes, a picture's drawing numbers, and the answer key as its author typed it.
+- An answer is put beside its box or choice only when the sheet's answer names every box in
+  order, or names choices that are all on the list. Otherwise the answer is shown as the sheet
+  words it.
+
+| Check | What it shows |
+| --- | --- |
+| K19 | For sheets of invented TEST lessons (with a game, without, and with a theme note), writing the lines again from what the reader read gives the sheet's own lines (`tests/unit/sheet-read.test.mjs` S1, S2). Unknown lines are kept where found; a heading inside a part does not start one; data that is not JSON is kept as text; answers are matched only exactly (S3 to S5) |
+| K20 | In real Chrome the operator's page has one block per question of the sheet, each with its prompt and where it is used, the parts in order, the plain sheet closed under them, and nothing wider than the page; the parent's page shows the same view (K13's steps) |
+
+Limits: pictures are described in words, not drawn; the drawings are on the print pages. The
+view is made in the browser from the sheet's text, so a sheet format change in
+`tools/lesson/sheet.mjs` needs the reader changed with it; K19 fails if they part. The three
+real lessons' sheets were read through the same check by hand on 2026-12-10 (38, 42 and 34
+questions, no unknown line, every answer matched); they are not in the tests.

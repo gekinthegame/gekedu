@@ -6,6 +6,7 @@
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { supersede } from './identity.js';
+import { sheetView } from './sheet-view.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -31,7 +32,11 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions = []) 
     h('section', { class: 'card' },
       h('h2', {}, 'Reading sheet'),
       h('p', { class: 'muted' }, 'Every question a child could meet, with its answer rule and where it is used. The lesson checker accepted these files; it cannot tell whether the lesson teaches well. That is for a person to read here.'),
-      h('pre', { class: 'sheet', id: 'lesson-sheet', tabindex: '0' }, sheet)),
+      sheetView(sheet),
+      h('details', { id: 'lesson-sheet-plain' },
+        h('summary', {}, 'The same sheet as plain text'),
+        h('p', { class: 'muted' }, 'This is the sheet exactly as the lesson checker made it. It also holds what the view above leaves out: each answer box’s short code, the answer key as its author typed it, and each picture’s drawing numbers.'),
+        h('pre', { class: 'sheet', id: 'lesson-sheet', tabindex: '0' }, sheet))),
     files ? h('section', { class: 'card' },
       h('h2', {}, 'Files'),
       h('p', { class: 'muted', id: 'lesson-identity' }, `Identity of these files: ${lesson.sha256}`),
