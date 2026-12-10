@@ -269,6 +269,8 @@ try {
 // addition: without them the server starts, children can read their worksheets, and no answer is taken.
 let lessonMarking = null;
 try {
+  // (Tests only, never `npm start`: GEK_TEST_NO_MARKING starts the server as if the rules could not be loaded.)
+  if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_NO_MARKING) throw new Error('left out for a test');
   lessonMarking = { TYPES: (await import('./lesson/marking.mjs')).TYPES };
 } catch (err) {
   console.error(`The marking rules could not be loaded, so children can read worksheets but not answer on them: ${err.message}`);

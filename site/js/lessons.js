@@ -1,12 +1,13 @@
 // Lessons in the new format (docs/LESSON_FORMAT.md section 11).
 //   Operator: lesson folders on this computer arrive as drafts. Read a draft's reading sheet,
 //     release those exact files, withdraw a released version.
-//   Parent: read the released lessons and their reading sheets, and give a version to a child,
-//     who can then open its worksheet to read (docs/LESSON_FORMAT_L3.md, slice L3a).
+//   Parent: read the released lessons and their reading sheets, give a version to a child, who
+//     can then open and answer its worksheet, and read that child's work (docs/LESSON_FORMAT_L3.md).
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { supersede } from './identity.js';
 import { sheetView } from './sheet-view.js';
+import { childWorkScreen } from './child-work.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -57,7 +58,7 @@ export async function operatorLessonsCard(render) {
     if (data.lesson.state === 'draft') {
       actions.push(h('section', { class: 'card' },
         h('h2', {}, 'Release this version'),
-        h('p', {}, 'Releasing lets every parent read this lesson. It reaches no child by itself: each parent chooses which of their own children may open it, and for now a child can read it but not answer on the screen. A released version can never be changed; an edit needs a new version number.'),
+        h('p', {}, 'Releasing lets every parent read this lesson. It reaches no child by itself: each parent chooses which of their own children may open it and answer its worksheet on the screen. A released version can never be changed; an edit needs a new version number.'),
         data.lesson.blockers.length ? h('ul', { class: 'problems', id: 'lesson-blockers' }, data.lesson.blockers.map((code) => h('li', {}, BLOCKER[code] ?? code))) : null,
         h('button', { id: 'release-lesson', disabled: data.lesson.blockers.length > 0, onclick: (ev) => act(ev.currentTarget, problem, async () => {
           // The exact files whose sheet was just shown are what gets released.
@@ -93,11 +94,12 @@ export async function operatorLessonsCard(render) {
 }
 
 /** One child's line under a lesson: has it (Stop), had it stopped (Bring back), or a box to tick. */
-function childLine(child, row, withdrawn, change) {
+function childLine(child, row, withdrawn, change, seeWork) {
   const path = (action) => `/api/parent/children/${enc(child.id)}/child-lessons/${enc(row.lessonId)}/${row.version}/${action}`;
   const button = (cls, action, label) => h('button', { class: `plain small ${cls}`, 'data-child': child.id, onclick: (e) => change(e.currentTarget, () => api('POST', path(action), {})) }, label);
-  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), button('child-lesson-stop', 'stop', 'Stop'));
-  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
+  const work = h('button', { class: 'plain small child-lesson-work', 'data-child': child.id, onclick: (e) => seeWork(e.currentTarget, child) }, 'See their work');
+  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), work, button('child-lesson-stop', 'stop', 'Stop'));
+  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), work, withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
 }
 
 /**
@@ -109,6 +111,8 @@ async function giveCard(lesson, again) {
   const rows = new Map(mine.lessons.filter((l) => l.lessonId === lesson.lessonId && l.version === lesson.version).map((l) => [l.childId, l]));
   const error = h('p', { class: 'error', id: 'give-lesson-error', role: 'alert' });
   const change = (button, fn) => act(button, error, async () => { await fn(); await again(); });
+  // Opening a child's work supersedes what this page asked for before, as opening a lesson does.
+  const seeWork = (button, child) => { supersede(); return act(button, error, () => childWorkScreen(child, lesson, again)); };
   const without = me.children.filter((k) => !rows.has(k.id));
   const boxes = without.map((k) => h('input', { type: 'checkbox', class: 'give-to', 'data-child': k.id, id: `give-to-${k.id}` }));
   const give = (e) => {
@@ -119,9 +123,9 @@ async function giveCard(lesson, again) {
   };
   return h('section', { class: 'card', id: 'give-lesson' },
     h('h2', {}, 'Give this lesson to a child'),
-    h('p', {}, 'A child you give it to can open this lesson on their own screen and read it: the teaching, the worked examples and the practice questions. They cannot type answers on the screen yet, and nothing they do is recorded yet. The answers on this page are never sent to a child.'),
+    h('p', {}, 'A child you give it to can open this lesson on their own screen: the teaching, the worked examples and the practice questions. They answer each question on the screen and are told whether it is right, never what the answer is. Every answer they have checked is kept for you to read here. The answers on this page are never sent to a child.'),
     me.children.length === 0 ? h('p', { class: 'muted', id: 'give-no-children' }, 'Add a child first.') : null,
-    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change))) : null,
+    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change, seeWork))) : null,
     without.length ? [
       h('div', { class: 'child-picker' }, without.map((k, i) => h('label', { for: `give-to-${k.id}` }, boxes[i], k.displayName))),
       h('p', {}, h('button', { id: 'give-lesson-button', onclick: give }, 'I have read it. Give it to the children I ticked.')),
@@ -140,7 +144,7 @@ export async function parentLessonsCard(render) {
   const open = (lesson) => opening(error, () => showLesson(lesson));
   return h('section', { class: 'card', id: 'lesson-library-card' },
     h('h2', {}, 'New lessons to read'),
-    h('p', { class: 'muted' }, 'Lessons in the new format that GEK has released. You can read every question and its answer, then give a lesson to a child to read on their own screen.'),
+    h('p', { class: 'muted' }, 'Lessons in the new format that GEK has released. You can read every question and its answer, then give a lesson to a child to work on their own screen.'),
     lessons.length === 0 ? h('p', { class: 'muted', id: 'no-lesson-library' }, 'None yet.') : null,
     h('ul', { class: 'list', id: 'lesson-library-list' }, lessons.map((lesson) => h('li', { 'data-lesson': lesson.lessonId, 'data-version': String(lesson.version) },
       h('span', {}, h('strong', {}, lesson.title), h('span', { class: 'muted' }, ` — ${line(lesson)}`)),

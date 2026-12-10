@@ -210,3 +210,14 @@ test('A8: the parent reads a child\'s every try beside the key; nobody else can'
   for (const route of [`${SHEET}/work`]) assert.deepEqual(reply(await parent.get(route)), [403, 'forbidden']);
   for (const route of ['drafts', 'clear', 'tries']) assert.deepEqual(reply(await parent.post(`${SHEET}/${route}`, {})), [403, 'forbidden'], route);
 });
+
+test('A8: a child\'s tries and drafts can only be reached by naming the family or the child', async () => {
+  const { scoped, shared, LEARNING_TABLES } = await import('../../api/src/scope.js');
+  const db = memoryDatabase();
+  for (const table of ['worksheet_try', 'worksheet_draft']) {
+    assert.ok(LEARNING_TABLES.includes(table));
+    assert.throws(() => scoped(db, { familyId: 'f' }).stmt(`SELECT * FROM ${table}`), /does not name its family/);
+    assert.throws(() => scoped(db, { familyId: 'f', childId: 'c' }).stmt(`SELECT * FROM ${table} WHERE family_id = @family`), /does not name its child/);
+    assert.throws(() => shared(db).stmt(`SELECT * FROM ${table}`), /must go through scoped/);
+  }
+});

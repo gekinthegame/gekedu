@@ -1,5 +1,5 @@
-// Each safeguard of lesson format part L3a is taken out of a scratch copy in turn; a named test
-// must then fail (docs/LESSON_FORMAT_L3.md, check W9). First the tests are run on the unchanged
+// Each safeguard of lesson format part L3 (slices L3a and L3b) is taken out of a scratch copy in turn; a named test
+// must then fail (docs/LESSON_FORMAT_L3.md, checks W9 and A13). First the tests are run on the unchanged
 // copy and must pass. The repository itself is never changed.
 //
 //   node tests/worksheet-removals.mjs
@@ -14,6 +14,10 @@ const TESTS = ['--test', 'tests/unit/child-lessons.test.mjs'];
 const CHILD = 'api/src/child-lessons.js';
 const VIEW = 'api/src/worksheet-view.js';
 const MIGRATION = 'api/migrations/0009_child_lessons.sql';
+const WORK_TESTS = ['--test', 'tests/unit/worksheet-work.test.mjs'];
+const WORK = 'api/src/worksheet-work.js';
+const WORK_MIGRATION = 'api/migrations/0010_worksheet_work.sql';
+const A = (n) => new RegExp(`✖ A${n}[:,]`);
 const W = (n) => new RegExp(`✖ W${n}[:,]`);
 const trigger = (name) => new RegExp(`CREATE TRIGGER ${name}\\b[\\s\\S]*?END;\\n`);
 
@@ -39,6 +43,23 @@ const REMOVALS = [
   { name: 'the table is not on the list of tables that must name their child', file: 'api/src/scope.js', from: "'child_lesson', 'child_library_lesson',", to: "'child_lesson',", expect: W(6) },
   ...['child_library_lesson_released_only', 'child_library_lesson_back_released_only', 'child_library_lesson_owner_fixed', 'child_library_lesson_keep_history']
     .map((name) => ({ name: `the database rule ${name}`, file: MIGRATION, from: trigger(name), to: '', expect: W(3) })),
+  // Slice L3b: a child's drafts and tries (checks A1 to A8).
+  { name: 'something that is not an answer is stored as a try', file: WORK, from: "if (!out.ok) throw new HttpError(422, 'invalid_answer');", to: '', run: WORK_TESTS, expect: A(2) },
+  { name: 'a question that is not on the worksheet can be answered', file: WORK, from: ' || !questions.has(body.questionId)) throw', to: ') throw', run: WORK_TESTS, expect: A(2) },
+  { name: 'every box is named as wrong', file: WORK, from: 'Object.keys(out.fields).filter((field) => !out.fields[field])', to: 'Object.keys(out.fields)', run: WORK_TESTS, expect: A(1) },
+  { name: 'the same try id may carry another answer', file: WORK, from: ' || t.answer !== canonical(answer)) throw', to: ') throw', run: WORK_TESTS, expect: A(3) },
+  { name: 'a press sent again is not looked for before the lesson is', file: WORK, from: 'if (already) return sameTry(already);', to: '', run: WORK_TESTS, expect: A(6) },
+  { name: 'one more try than the limit is kept', file: WORK, from: 'row.lesson_id, row.version, id, MAX_TRIES);', to: 'row.lesson_id, row.version, id, MAX_TRIES + 1);', run: WORK_TESTS, expect: A(3) },
+  { name: 'a try is attempted without the marking rules', file: WORK, from: "if (!c.env.lessonMarking) throw new HttpError(409, 'answering_unavailable');", to: '', run: WORK_TESTS, expect: A(7) },
+  { name: 'a draft is saved on top of any revision', file: WORK, from: 'AND question_id = ? AND revision = ? AND ? > 0`', to: 'AND question_id = ? AND ? >= 0 AND ? > 0`', run: WORK_TESTS, expect: A(4) },
+  { name: 'a save that did not land says it did', file: WORK, from: 'if (now && now.revision === base + 1 && now.value === text) return', to: 'if (now) return', run: WORK_TESTS, expect: A(4) },
+  { name: 'a draft of any size is kept', file: WORK, from: ' || text.length > MAX_DRAFT', to: '', run: WORK_TESTS, expect: A(4) },
+  { name: 'a first save replaces a draft that is already there', file: WORK, from: 'DO NOTHING`', to: 'DO UPDATE SET value = excluded.value, revision = worksheet_draft.revision + 1`', run: WORK_TESTS, expect: A(4) },
+  { name: 'a page is told answers can be taken when they cannot', file: CHILD, from: 'canAnswer: Boolean(c.env.lessonMarking)', to: 'canAnswer: true', run: WORK_TESTS, expect: A(7) },
+  { name: 'the work routes of parent and child are swapped', file: 'api/src/app.js', from: 'registerWorksheetWork({ route, PARENT, STUDENT });', to: 'registerWorksheetWork({ route, PARENT: STUDENT, STUDENT: PARENT });', run: WORK_TESTS, expect: /✖ A/ },
+  { name: 'the work tables are not on the list of tables that must name their child', file: 'api/src/scope.js', from: " 'worksheet_try', 'worksheet_draft',", to: '', run: WORK_TESTS, expect: A(8) },
+  ...[['worksheet_try_open_only', 6], ['worksheet_try_no_update', 3], ['worksheet_try_no_delete', 3], ['worksheet_draft_forward', 4], ['worksheet_draft_keep', 4]]
+    .map(([name, n]) => ({ name: `the database rule ${name}`, file: WORK_MIGRATION, from: trigger(name), to: '', run: WORK_TESTS, expect: A(n) })),
 ];
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-worksheet-removals-'));
@@ -50,7 +71,7 @@ try {
     cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });
   }
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
-  for (const [label, args] of [['child lesson', TESTS]]) {
+  for (const [label, args] of [['child lesson', TESTS], ['worksheet work', WORK_TESTS]]) {
     const control = run(args);
     if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n${control.text.slice(-1500)}`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
@@ -70,5 +91,5 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 1 control passed.` : `\n${failed} problem(s).`);
+report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 2 controls passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);

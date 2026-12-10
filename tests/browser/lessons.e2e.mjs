@@ -156,7 +156,7 @@ try {
   await step('the parent finds the released lesson and reads its questions and answers; none of the operator\'s controls are there', async () => {
     await reloadParent();
     assert.deepEqual(await home.eval("[...document.querySelectorAll('#lesson-library-list li')].map((li) => li.dataset.version)"), ['4', '1'], 'the draft is not shown');
-    assert.match(await home.text('#lesson-library-card'), /then give a lesson to a child to read/);
+    assert.match(await home.text('#lesson-library-card'), /then give a lesson to a child to work on their own screen/);
     await home.click('#lesson-library-list li[data-version="1"] .lesson-preview');
     await home.waitFor('#lesson-sheet');
     assert.match(await home.text('#lesson-sheet'), /TEST QUESTION/);

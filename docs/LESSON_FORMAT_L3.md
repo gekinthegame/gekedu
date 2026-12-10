@@ -3,8 +3,9 @@
 **Started on the parent's direct word, 2026-12-10 ("Ready to realease and start L3").** This is
 part L3 of [LESSON_FORMAT.md](LESSON_FORMAT.md) section 6: "the on-device worksheet in the
 application: server marking, drafts, stop and resume, honest save failures, written work kept
-for the parent". It is built in two slices, each audited by Codex. **L3a is built and awaits
-audit. L3b is designed here and not built.**
+for the parent". It is built in two slices, each audited by Codex. **L3a passed Codex's
+review on 2026-12-10 (`docs/CLAUDE_0101_L3A_REAUDIT.md`). L3b is built (section 4) and awaits
+audit.**
 
 Sources: [WORKSHEET_DESIGN.md](WORKSHEET_DESIGN.md); [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md);
 the author's on-device previews (`assets/previews/first-slice/worksheet-studio-runtime.js`), read
@@ -55,7 +56,7 @@ author's preview already shows a behaviour, the application follows the preview 
   worked examples on the device is useful by itself, and the delivery rules above can be audited
   before answers add to them. The parent decides whether to give a lesson before L3b.
 
-### 2.3 Answering (L3b, not built)
+### 2.3 Answering (L3b; as built, see section 4)
 
 Following the author's preview unless marked:
 
@@ -174,3 +175,99 @@ change-of-child checks for the worksheet page. These will be written as checks b
   early lesson pack or generator, so D28 does not cover it; nothing under `api/src/packs.js`,
   `api/src/generators.js` or `content/packs/` was touched.
 - A hosted deployment is not part of this step.
+
+## 4. Slice L3b as built: answering
+
+Built on the parent's word of 2026-12-10 after L3a was accepted. Section 2.3 is the intent; this
+section is what exists.
+
+### 4.1 The database (migration `0010_worksheet_work.sql`)
+
+- `worksheet_try`: one row for each press of "Check my answer" (or "Save my answer for my
+  grown-up"): the child, the lesson version and its identity, the question, the try's number,
+  the answer as the server accepted it, the result (`right`, `wrong`, or `kept` for written
+  work), and for a question with several boxes the boxes that were wrong. Append-only. The
+  database refuses a row unless that child has that lesson now (given, not stopped, still
+  released, the same identity).
+- `worksheet_draft`: one row for each question a child has typed into: the typed values and a
+  revision. A revision can only go up. A draft is cleared (no value), never deleted.
+
+### 4.2 The save protocol
+
+| Request | Body | What happens |
+| --- | --- | --- |
+| `GET …/worksheets/:lesson/:version/work` | | Every draft with its revision, and the latest try of each question. Nothing of the key |
+| `POST …/drafts` | `{ questionId, value, base }` | Saved only on top of revision `base` (0: no draft yet). The reply is the new revision. The same save again gets the same reply. Anything else: `draft_changed` with the revision now held, and nothing written |
+| `POST …/clear` | `{}` | Every draft of this worksheet is emptied and moves on one revision. No try is touched |
+| `POST …/tries` | `{ tryId, questionId, answer, clientAt }` | Marked and kept. The reply: `{ result, tryNumber, wrongFields? }`, never the answer or the explanation |
+
+- **Order.** One page sends one draft save at a time, so its own saves arrive in order. Two
+  screens are ordered by the revision: a save typed on an older revision is refused and writes
+  nothing. The page that was refused takes the revision it was told and sends its typing again
+  on top (its typing is the newest), at most three times. Last typing wins; an older save
+  arriving late never does.
+- **Clear my answers** takes two presses. The boxes are emptied on the screen only after the
+  server has emptied the drafts. A save that was on its way from before the clearing is refused.
+  A cleared question shows empty boxes when the worksheet is opened again, not its last checked
+  answer. Tries already kept stay in the parent's record.
+- **Retries.** `tryId` is made once for one press with one answer. Sent again, it is the same
+  try and gets the same reply, even if the lesson has since been stopped. The same id with
+  another question or answer is refused.
+- **Not an answer.** A blank, letters in a number box, a missing box: the page says what to fix
+  and sends nothing. If such a thing reaches the server it is refused and is not a try.
+- **Marking.** `tools/dev-server.mjs` loads `tools/lesson/marking.mjs` at start and hands its
+  rules to the application. `api/src` imports nothing of the checker. If the rules cannot be
+  loaded the server says so at start, the worksheet says `canAnswer: false`, the child's page is
+  the reading page with "Answers cannot be checked on this screen right now", and a try is
+  refused (`answering_unavailable`).
+- **Stopped or withdrawn.** The child can no longer open the worksheet; drafts, clearing and new
+  tries are refused. Everything kept stays, and the parent still reads it.
+- **Limit.** 200 tries are kept for one question; then the child is told to ask their grown-up.
+
+### 4.3 The pages
+
+- Child (`site/js/worksheet.js` with `worksheet-answers.js`, `worksheet-controls.js`,
+  `worksheet-save.js`): labelled boxes, choices as buttons that stay pressed, a larger box for
+  words; one button per question; what the child is told follows the author's preview. A bar at
+  the top always says "Your work is saved.", "Saving…" or "Not saved yet: the server cannot be
+  reached. Your work is still on this screen." with "Try saving again". A check that could not
+  be sent says it has not been checked. Back sends what is waiting first and, if that fails,
+  says so and leaves on a second press.
+- Parent (`site/js/child-work.js`): "See their work" beside each child under a lesson: every
+  question with the key's answer and why, what to look for in written work, and every try in
+  order with its time. Only checked or handed-in answers are there; a draft is not.
+
+### 4.4 Acceptance checks
+
+| Check | Passes when |
+| --- | --- |
+| A1 | Every item type is marked by the server, right and wrong, by the checker's own rules; several boxes name only the wrong boxes; written work is kept and not marked; no reply to a child holds any text of the key |
+| A2 | Something that is not an answer is refused and is not a try; a question only a check or a game uses, or none, cannot be answered |
+| A3 | Tries are numbered in order, two together get different numbers, the same press again is the same try, the same id with other contents is refused, a try cannot be changed or deleted, and the limit holds |
+| A4 | A draft is saved only on top of the revision named; the same save again is the same save; an older save is refused and writes nothing; size and shape are bounded; the database refuses a revision going back and a deletion |
+| A5 | Clearing empties every draft and moves it on; a save from before cannot put an answer back; no try is touched; typing afterwards is saved |
+| A6 | A sibling sees and changes none of it; after Stop and after withdrawal nothing new is taken, a retry of an earlier press still gets its reply, the database refuses a try for a stopped lesson, and the parent still reads the work |
+| A7 | Without the marking rules the worksheet is read, says answers cannot be taken, and no try is stored; a test lesson where they are not allowed takes nothing |
+| A8 | The parent reads every worksheet question with the key and every try in order; another family's parent, another family's child, and any child are refused; the tables must name their family or child |
+| A9 | In real Chrome (`tests/browser/worksheet.e2e.mjs`): a child answers every kind of control and is told right or not yet and which boxes; nothing of the key is in the page or in anything sent to it; work is there after a reload; with the server out of reach the page says not saved, checks nothing, warns on Back, and saves when it is back; Clear takes two presses and a cleared answer does not come back; the parent reads the tries and the written work |
+| A10 | The page's answer logic (`tests/unit/worksheet-answers.test.mjs`): an empty draft is never sent; every answer the page makes is one the marking rules take; a damaged draft cannot break the boxes; nothing the child is told holds an answer |
+| A11 | In real Chrome on a server started without the marking rules: the child reads the whole worksheet, is told answers cannot be checked, and has nothing to type into (`tests/browser/worksheet-read-only.e2e.mjs`) |
+| A12 | The upgrade from before 0009 applies 0009 and 0010 with a checked backup, changes no earlier row, and a failed upgrade changes nothing |
+| A13 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 39 removals, 2 controls) |
+| A14 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
+
+### 4.5 Limits of L3b
+
+- Work typed while the server is out of reach lives only on the open page. Closing the page
+  then loses it; the page says it is not saved, and warns on Back, but cannot stop a closed tab.
+- Two screens of one child typing in the same question at once: the last typing wins. This is
+  tested on the server (A4), not with two real screens.
+- The marking of `value-and-written` needs some words before the number is checked; the
+  author's preview checks the number first. The page asks for the words.
+- "Done" is not recorded. The parent's page counts questions tried.
+- What the child is told is fixed wording after the author's preview defaults; a lesson cannot
+  yet supply its own (the preview's `deviceFeedback`), because `lesson.json` has no place for it.
+- The Back and change-of-child cases for the worksheet page rely on the shared request helper
+  (a reply for a screen or child that has changed is dropped); they have no worksheet-specific
+  browser step.
+- The lesson's mastery check and review are still not on the device.

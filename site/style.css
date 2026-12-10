@@ -257,3 +257,22 @@ svg.figure-drawing .flat, svg.figure-drawing .rod, svg.figure-drawing .one { str
 svg.figure-drawing .flat { fill: oklch(0.78 0.11 255); }
 svg.figure-drawing .rod { fill: oklch(0.86 0.11 150); }
 svg.figure-drawing .one { fill: var(--sun); }
+/* Answering a worksheet: boxes, choices that stay pressed, and what the child is told. */
+.worksheet-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; background: var(--card); border-bottom: 1px solid var(--line); padding: 0.5rem 0; font-size: var(--text-small); }
+#worksheet-save[data-state="unsaved"] { color: var(--warn); font-weight: 650; }
+#worksheet-save[data-state="saved"] { color: var(--good); }
+.ws-field { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.6rem 0; }
+.ws-entry { display: flex; align-items: center; gap: 0.5rem; }
+.ws-number { width: 6.5rem; }
+.ws-text { width: 100%; max-width: 26rem; }
+.ws-words { width: 100%; }
+.ws-choices { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0; }
+.ws-choice[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: oklch(1 0 0); }
+.ws-choice[aria-pressed="true"]::before { content: "✓ "; }
+.ws-feedback { min-height: 1.6em; font-weight: 600; }
+.ws-feedback[data-kind="good"] { color: var(--good); }
+.ws-feedback[data-kind="again"], .ws-feedback[data-kind="fix"], .ws-feedback[data-kind="unsent"] { color: var(--warn); }
+.work-question { border-top: 1px solid var(--line); padding: 1rem 0 0.25rem; }
+.work-tries li[data-result="right"] strong { color: var(--good); }
+.work-tries li[data-result="wrong"] strong { color: var(--warn); }
+.work-words { margin: 0.4rem 0 0.4rem 0; padding: 0.5rem 0.75rem; background: var(--page); border-left: 4px solid var(--line-strong); border-radius: var(--radius-small); white-space: pre-wrap; }
