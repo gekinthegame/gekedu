@@ -63,13 +63,38 @@ test('S4 a heading only starts a part after an empty line; data that is not JSON
   assert.match(broken.questions.find((q) => q.data?.unread).data.unread, /^TEST\{/);
 });
 
-test('S5 answers are matched to boxes and choices only when they match exactly', () => {
+test('S5 answers are matched to boxes only when every box is named in order', () => {
   const fields = [{ id: 'a', label: 'TEST A' }, { id: 'b', label: 'TEST B' }];
   assert.deepEqual(answersByField('a: 20; b: 35 to 39', fields), [['a', '20'], ['b', '35 to 39']]);
   assert.equal(answersByField('a: 20', fields), undefined);
   assert.equal(answersByField('b: 1; a: 2', fields), undefined);
-  const options = [{ id: 'o1', label: 'TEST one; two' }, { id: 'o2', label: 'TEST three' }, { id: 'o3', label: 'TEST four' }];
-  assert.deepEqual(chosenOptions('TEST one; two', options), ['TEST one; two']);
-  assert.deepEqual(chosenOptions('TEST three; TEST four', options), ['TEST three', 'TEST four']);
-  assert.equal(chosenOptions('TEST five', options), undefined);
+  assert.equal(answersByField('a: TEST x; b: y; b: z', fields), undefined);
+});
+
+const choice = (type, labels, more) => ({ type, data: { options: labels.map((label, i) => ({ id: `o${i + 1}`, label })) }, ...more });
+test('S6 a choose-many answer is taken from the key\'s option ids, never from words that could be another option (L2-V1)', () => {
+  const labels = ['TEST red', 'TEST blue', 'TEST red; TEST blue', 'TEST green'];
+  assert.deepEqual(chosenOptions(choice('choose-many', labels, { answer: 'TEST red; TEST blue', asWritten: '["o1","o2"]' })), ['o1', 'o2']);
+  assert.deepEqual(chosenOptions(choice('choose-many', labels, { answer: 'TEST red; TEST blue', asWritten: '["o3"]' })), ['o3']);
+  for (const [why, more] of [
+    ['no key as typed', { answer: 'TEST red; TEST blue' }],
+    ['a key that is not a list', { answer: 'TEST red', asWritten: '{"is":1}' }],
+    ['a key that is not JSON', { answer: 'TEST red', asWritten: '["o1"' }],
+    ['an id that is no option', { answer: 'TEST red', asWritten: '["o9"]' }],
+    ['an id twice', { answer: 'TEST red; TEST red', asWritten: '["o1","o1"]' }],
+    ['ids whose labels are not the answer worded', { answer: 'TEST green', asWritten: '["o1"]' }],
+    ['an empty key', { answer: '', asWritten: '[]' }],
+  ]) assert.equal(chosenOptions(choice('choose-many', labels, more)), undefined, why);
+});
+
+test('S7 a choose-one answer is one whole label, and only if exactly one option has it', () => {
+  const labels = ['TEST A', 'TEST B', 'TEST A; TEST B'];
+  assert.deepEqual(chosenOptions(choice('choose-one', labels, { answer: 'TEST A; TEST B' })), ['o3']);
+  assert.deepEqual(chosenOptions(choice('choose-one', labels, { answer: 'TEST B' })), ['o2']);
+  assert.equal(chosenOptions(choice('choose-one', labels, { answer: 'TEST C' })), undefined);
+  assert.equal(chosenOptions(choice('choose-one', ['TEST A', 'TEST A'], { answer: 'TEST A' })), undefined, 'two options with one label');
+  const noted = 'TEST A   (as written in the key: ["o1"])';
+  const [read] = readSheet(`x\n\nEVERY QUESTION A CHILD COULD MEET\nq1   [choose-one]\n  prompt: TEST\n  data: ${JSON.stringify(choice('choose-one', ['TEST A', noted]).data)}\n  answer rule: ${noted}\n  used in: nowhere\n`).questions;
+  assert.deepEqual(chosenOptions(read), ['o2'], 'a label that looks like the key note is still one label');
+  assert.equal(chosenOptions(choice('build-number', labels, { answer: 'TEST B' })), undefined, 'any other type is never labelled');
 });

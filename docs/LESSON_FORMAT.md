@@ -438,16 +438,30 @@ is bound to and the database are as accepted at `927110b`.
   beside each, why, what the parent looks for, and where it is used. Then how the checks choose
   questions, the advisory list, the counts and the print text no rule compares.
 - The plain sheet is still on the page, closed, under "The same sheet as plain text". The view
-  leaves out, and the plain sheet keeps: each answer box's short code, how many digits a box
-  takes, a picture's drawing numbers, and the answer key as its author typed it.
-- An answer is put beside its box or choice only when the sheet's answer names every box in
-  order, or names choices that are all on the list. Otherwise the answer is shown as the sheet
-  words it.
+  leaves out, and the plain sheet keeps: each answer box's and choice's short code, how many
+  digits a box takes, a picture's drawing numbers, and the answer key as its author typed it.
+- An answer is put beside its box only when the sheet's answer names every box in order.
+  A choice is marked "right answer" only when that is certain: for a choose-many question from
+  the option ids in the key as typed, and only if those options' labels are the answer the sheet
+  words; for a choose-one question when exactly one option has the answer as its whole label.
+  Otherwise no choice is marked and the answer is shown as the sheet words it.
+- A unit stands after its answer (a number box, each box of several, the number of a number
+  and explanation). A box that takes words or a number sentence says so. Anything else a
+  question's data holds, such as the pieces of a build-a-number question, is shown as written.
 
 | Check | What it shows |
 | --- | --- |
 | K19 | For sheets of invented TEST lessons (with a game, without, and with a theme note), writing the lines again from what the reader read gives the sheet's own lines (`tests/unit/sheet-read.test.mjs` S1, S2). Unknown lines are kept where found; a heading inside a part does not start one; data that is not JSON is kept as text; answers are matched only exactly (S3 to S5) |
 | K20 | In real Chrome the operator's page has one block per question of the sheet, each with its prompt and where it is used, the parts in order, the plain sheet closed under them, and nothing wider than the page; the parent's page shows the same view (K13's steps) |
+
+| K21 | In real Chrome, for the operator and the parent, with a TEST lesson whose choices read like two other choices joined and which has a unit in each place one can be: the choices marked right are exactly the options the lesson's key names, worked out from `key.json` and not from the sheet, and every unit is shown with its answer (`tests/browser/lesson-reading.e2e.mjs`, part of `npm run test:browser`). `tests/unit/sheet-read.test.mjs` S6 and S7 hold the rule for choices. With either repair taken out, by hand, these fail |
+
+After Codex's review of 2026-12-10 (`docs/CLAUDE_0098_READING_VIEW_REVIEW.md`):
+
+| Finding | What changed |
+| --- | --- |
+| L2-V1 a choice could be falsely marked the right answer | Choose-many answers are taken from the key's option ids and cross-checked with the sheet's words; choose-one needs exactly one option with that whole label; anything uncertain is not marked (K21, S6, S7) |
+| L2-V2 units were missing from the view | Units are shown with their answers in all three places and in the fallback lists; data the view has no place for is shown as written, so a later kind of data cannot go unseen (K21) |
 
 Limits: pictures are described in words, not drawn; the drawings are on the print pages. The
 view is made in the browser from the sheet's text, so a sheet format change in

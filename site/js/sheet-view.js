@@ -1,8 +1,9 @@
 // Lays out a lesson's reading sheet for a person to read: the teaching in order, then one block per
 // question with its choices or answer boxes, its answer and why. The words all come from the sheet
 // (sheet-read.js reads them); the plain sheet itself stays on the page under this view.
-// Left out of this view, and still in the plain sheet: each answer box's short code, how many
-// digits a box takes, a picture's drawing numbers, and the answer key as its author typed it.
+// Left out of this view, and still in the plain sheet: each answer box's and choice's short code,
+// how many digits a box takes, a picture's drawing numbers, and the answer key as its author typed
+// it. Anything else a question's data holds is shown, in a known place or as it is written.
 import { h as element } from './ui.js';
 import { readSheet, answersByField, chosenOptions } from './sheet-read.js';
 
@@ -48,32 +49,43 @@ function teachingPart(blocks) {
   return out;
 }
 
+const FIELD_KIND = { number: '', 'number-words': ' (written in words)', equation: ' (written as a number sentence)' };
+const SHOWN = { data: ['options', 'fields', 'maxDigits', 'unit', 'valueLabel', 'writtenLabel', 'unread'], field: ['id', 'label', 'kind', 'maxDigits', 'unit'], option: ['id', 'label'] };
+/** Whatever a question's data holds that this view has no place for, as it is written, so nothing a lesson says goes unseen. */
+const rest = (thing, shown) => Object.entries(thing).filter(([name]) => !shown.includes(name)).map(([name, value]) => ` [${name}: ${typeof value === 'string' ? value : JSON.stringify(value)}]`).join('');
+/** An answer with its unit after it, as the child's page and the print page show it (audit finding L2-V2). */
+const withUnit = (answer, thing) => ('unit' in thing ? `${answer} ${thing.unit}` : answer);
+const optionWords = (o) => `${o.label}${rest(o, SHOWN.option)}`;
+const fieldWords = (f) => `${f.label}${FIELD_KIND[f.kind] ?? ` (${f.kind})`}${rest(f, SHOWN.field)}`;
+
 function choices(question) {
   const options = question.data.options;
-  const right = chosenOptions(question.answer, options);
-  if (!right) return [listOf(options.map((o) => o.label), ''), labelled('Answer', question.answer)];
-  return [h('ul', { class: 'sheet-choices' }, options.map((o) => (right.includes(o.label)
-    ? h('li', { class: 'right' }, o.label, h('strong', {}, ' — right answer'))
-    : h('li', {}, o.label))))];
+  const right = chosenOptions(question);
+  if (!right) return [listOf(options.map(optionWords), 'sheet-choices'), labelled('Answer', question.answer ?? '', 'sheet-answer')];
+  return [h('ul', { class: 'sheet-choices' }, options.map((o) => (right.includes(o.id)
+    ? h('li', { class: 'right', 'data-right': '' }, optionWords(o), h('strong', {}, ' — right answer'))
+    : h('li', {}, optionWords(o)))))];
 }
 
 function boxes(question) {
   const fields = question.data.fields;
   const answers = answersByField(question.answer, fields);
-  if (!answers) return [listOf(fields.map((f) => f.label), ''), labelled('Answer', question.answer)];
-  return [h('ul', { class: 'sheet-boxes' }, fields.map((f, i) => h('li', {}, `${f.label}: `, h('strong', {}, answers[i][1]))))];
+  if (!answers) return [listOf(fields.map((f) => `${fieldWords(f)}${'unit' in f ? ` (answered in ${f.unit})` : ''}`), 'sheet-boxes'), labelled('Answer', question.answer ?? '', 'sheet-answer')];
+  return [h('ul', { class: 'sheet-boxes' }, fields.map((f, i) => h('li', {}, `${fieldWords(f)}: `, h('strong', {}, withUnit(answers[i][1], f)))))];
 }
 
 /** What the child answers with, and the answer the lesson accepts. */
 function answerPart(question) {
   const data = question.data ?? {};
-  if (Array.isArray(data.options)) return choices(question);
-  if (Array.isArray(data.fields)) return boxes(question);
   const out = [];
+  if (Array.isArray(data.options)) out.push(choices(question));
+  else if (Array.isArray(data.fields)) out.push(boxes(question));
+  else if (question.answer !== undefined) out.push(labelled(data.valueLabel ?? 'Answer', withUnit(question.answer.replace(/^value: /, ''), data), 'sheet-answer'));
+  else if ('unit' in data) out.push(labelled('Answered in', data.unit));
   if (data.unread) out.push(labelled('Details', data.unread));
-  if (question.answer !== undefined) out.push(labelled(data.valueLabel ?? 'Answer', question.answer.replace(/^value: /, ''), 'sheet-answer'));
   if (data.writtenLabel) out.push(labelled(data.writtenLabel, 'the parent reads what the child wrote'));
   if (question.unmarked) out.push(labelled('Answer', question.unmarked));
+  if (rest(data, SHOWN.data)) out.push(labelled('Also set for this question', rest(data, SHOWN.data).trim(), 'muted sheet-tag'));
   return out;
 }
 

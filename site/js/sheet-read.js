@@ -129,10 +129,29 @@ export function answersByField(answer, fields) {
   return named ? pairs : undefined;
 }
 
-/** Which of `options` a choice question's answer names: a list as long as the answer has parts, or undefined if any part is not an option. */
-export function chosenOptions(answer, options) {
-  const labels = options.map((o) => o.label);
-  if (labels.includes(answer)) return [answer];
-  const parts = String(answer ?? '').split('; ');
-  return parts.every((p) => labels.includes(p)) ? parts : undefined;
+/** The ids a choose-many key lists, when the sheet gives the key as typed and it is a list of text. */
+function keyIds(question) {
+  const ids = 'asWritten' in question ? jsonOf(question.asWritten) : undefined;
+  return Array.isArray(ids) && ids.every((id) => typeof id === 'string') ? ids : undefined;
+}
+
+/**
+ * The ids of the options a choice question's answer names, or undefined when that is not certain.
+ * Words alone cannot say it for a choose-many question: the sheet joins the right labels with "; ",
+ * and another option's own label may read the same (audit finding L2-V1). So a choose-many answer
+ * is taken from the key's option ids, and only if their labels are the answer the sheet words.
+ * A choose-one answer is one whole label, and counts only if exactly one option has that label.
+ */
+export function chosenOptions(question) {
+  const options = question.data.options;
+  if (question.type === 'choose-one') {
+    // A choose-one answer never comes with the key as typed, so words that look like that note are the label's own.
+    const whole = 'asWritten' in question ? `${question.answer}${KEY_NOTE}${question.asWritten})` : question.answer;
+    const same = options.filter((o) => o.label === whole);
+    return same.length === 1 ? [same[0].id] : undefined;
+  }
+  const ids = question.type === 'choose-many' ? keyIds(question) : undefined;
+  if (!ids || ids.length === 0 || new Set(ids).size !== ids.length) return undefined;
+  const right = options.filter((o) => ids.includes(o.id));
+  return right.length === ids.length && right.map((o) => o.label).join('; ') === question.answer ? right.map((o) => o.id) : undefined;
 }
