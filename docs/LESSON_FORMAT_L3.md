@@ -146,7 +146,20 @@ a test holds it to the checker's own.
 | W9 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 20 removals). The pages' part is W7 |
 | W10 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
 
-### 3.5 Limits of L3a
+### 3.5 After Codex's review of 2026-12-10 (`docs/CLAUDE_0100_L3A_REVIEW.md`)
+
+| Finding | What changed |
+| --- | --- |
+| L3a-R1 an earlier worksheet's late reply replaced the one opened after it | Each tap on "Open the worksheet" supersedes what was asked before, as opening a lesson does on the parent's and operator's pages. W7 now gives one child two worksheets and holds the replies in both orders; with the repair taken out, by hand, that step fails |
+| L3a-C1 the operator's release card said nothing could be given to a child | It now says a release reaches no child by itself, each parent chooses, and a child can read but not answer yet. W7 reads it |
+| L3a-V1 number-line labels were about 5 pixels on a phone | A number line keeps a readable width and slides sideways inside its own box, which the keyboard can reach; the page itself still never scrolls sideways. W7 measures the drawn label size at 390 and 320 pixels (at least 11); with the repair taken out, by hand, it measures 7.1 and fails |
+
+For L3b, from the same review: order concurrent drafts, say what "Clear my answers" does to the
+saved draft, keep retries idempotent, keep earlier work when a lesson is stopped, show that a
+server without the marking rules still lets a child read and says so, and keep the Back and
+change-of-child checks for the worksheet page. These will be written as checks before L3b is built.
+
+### 3.6 Limits of L3a
 
 - A child cannot answer; nothing a child does is recorded.
 - The figures on the device are the builder's drawing of the lesson's figure data. The print

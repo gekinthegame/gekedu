@@ -57,7 +57,7 @@ export async function operatorLessonsCard(render) {
     if (data.lesson.state === 'draft') {
       actions.push(h('section', { class: 'card' },
         h('h2', {}, 'Release this version'),
-        h('p', {}, 'Releasing lets every parent read this lesson. It reaches no child: nothing can be given to a child here yet. A released version can never be changed; an edit needs a new version number.'),
+        h('p', {}, 'Releasing lets every parent read this lesson. It reaches no child by itself: each parent chooses which of their own children may open it, and for now a child can read it but not answer on the screen. A released version can never be changed; an edit needs a new version number.'),
         data.lesson.blockers.length ? h('ul', { class: 'problems', id: 'lesson-blockers' }, data.lesson.blockers.map((code) => h('li', {}, BLOCKER[code] ?? code))) : null,
         h('button', { id: 'release-lesson', disabled: data.lesson.blockers.length > 0, onclick: (ev) => act(ev.currentTarget, problem, async () => {
           // The exact files whose sheet was just shown are what gets released.

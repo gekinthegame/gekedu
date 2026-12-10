@@ -78,5 +78,8 @@ const KINDS = { 'number-line': numberLine, 'ten-frames': tenFrames, pairs, 'base
 export function figureOf(figure) {
   if (!figure) return null;
   const draw = Object.hasOwn(KINDS, figure.kind) ? KINDS[figure.kind] : null;
-  return h('figure', { class: 'worksheet-figure', 'data-kind': figure.kind }, draw ? draw(figure) : null, h('figcaption', {}, figure.description));
+  // On a narrow screen the drawing keeps a readable size and slides sideways inside its own box
+  // (audit finding L3a-V1); the box can be reached and slid with the keyboard.
+  const box = draw ? h('div', { class: 'figure-scroll', tabindex: '0', role: 'group', 'aria-label': 'Drawing. The words under it say the same.' }, draw(figure)) : null;
+  return h('figure', { class: 'worksheet-figure', 'data-kind': figure.kind }, box, h('figcaption', {}, figure.description));
 }

@@ -7,6 +7,8 @@
 //   * nothing of the key is in the page or in what the server sent it, and no check question is;
 //   * the other child does not see it;
 //   * the page fits a phone;
+//   * a worksheet opened earlier whose reply comes late never replaces the one opened after it
+//     (audit finding L3a-R1);
 //   * after the parent stops it, the first child no longer has it; brought back, they do.
 // The lesson is invented and labelled TEST.
 //
@@ -18,7 +20,7 @@ import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep } from '../helpers/server.mjs';
 import { PICTURES } from '../helpers/client.mjs';
 import { operatorOpensSignup, familySignsUp } from '../helpers/lesson-page.mjs';
-import { lessonRoot, noGame } from '../helpers/lesson-library.mjs';
+import { lessonRoot, noGame, versioned } from '../helpers/lesson-library.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
@@ -31,7 +33,8 @@ try {
   browser = await launchChrome();
   const { version, openPage, cdp } = browser;
   console.log(`Browser: ${version.product}\n`);
-  const lessons = lessonRoot(noGame);
+  // Two versions, so that one child can hold two worksheets.
+  const lessons = lessonRoot(noGame, versioned(2, 'TEST LESSON version 2'));
   cleanup.push(() => rmSync(lessons, { recursive: true, force: true }));
   const folder = path.join(lessons, 'a', 'v1');
   const lesson = JSON.parse(readFileSync(path.join(folder, 'lesson.json'), 'utf8'));
@@ -52,14 +55,21 @@ try {
     await kids.tapPictures(PICTURES);
     await kids.waitForText('#student-hello', new RegExp(`Hello, ${name}!`));
   };
-  const openParentLesson = async () => {
+  const openParentLesson = async (lessonVersion = 1) => {
     await home.goto(`${server.siteOrigin}/#/parent`);
     await home.eval('location.reload(); true');
     await sleep(150);
-    await home.waitFor('#lesson-library-list .lesson-preview');
-    await home.click('#lesson-library-list .lesson-preview');
+    await home.waitFor(`#lesson-library-list li[data-version="${lessonVersion}"] .lesson-preview`);
+    await home.click(`#lesson-library-list li[data-version="${lessonVersion}"] .lesson-preview`);
     await home.waitFor('#give-lesson');
   };
+
+  // A child signing in on this computer ended the parent's sign-in, so the parent signs in again.
+  const parentBack = async (lessonVersion = 1) => { await home.goto(`${server.siteOrigin}/#/parent`); await home.eval('location.reload(); true'); await sleep(200); await home.waitFor('#parent-signin'); await home.click('#parent-signin'); await home.waitFor('#dashboard-title'); await openParentLesson(lessonVersion); };
+  // Keep back this page's worksheet requests for the versions named until letGo, which sends them in the order asked.
+  const hold = (page, versions) => page.eval(`(() => { const real = window.__realFetch ?? (window.__realFetch = window.fetch); window.__held = [];
+    window.fetch = (url, o) => (/worksheets\\/.*\\/[${versions}]$/.test(String(url)) ? new Promise((done) => window.__held.push(() => done(real(url, o)))) : real(url, o)); return true; })()`);
+  const letGo = async (page) => { const n = await page.eval('(() => { const n = window.__held.length; window.__held.splice(0).forEach((go) => go()); window.fetch = window.__realFetch; return n; })()'); await sleep(400); return n; };
 
   await step('the operator releases the TEST lesson; a family with two children signs up', async () => {
     await operatorOpensSignup(operator, server);
@@ -73,10 +83,13 @@ try {
     await home.click('#save-pictures');
     await home.waitForText(`.child[data-child="${ben}"] .child-pictures-status`, /are set/);
     await operator.waitFor('#operator-lessons');
-    await operator.click('#lessons-list li .lesson-open');
-    await operator.waitFor('#release-lesson');
-    await operator.click('#release-lesson');
-    await operator.waitFor('#lessons-list li[data-state="released"]');
+    for (const v of [1, 2]) {
+      await operator.click(`#lessons-list li[data-version="${v}"] .lesson-open`);
+      await operator.waitFor('#release-lesson');
+      if (v === 1) assert.match(await operator.eval("document.querySelector('#release-lesson').closest('section').textContent"), /each parent chooses which of their own children may open it/);
+      await operator.click('#release-lesson');
+      await operator.waitFor(`#lessons-list li[data-version="${v}"][data-state="released"]`);
+    }
   });
 
   await step('the parent reads the lesson and gives it to one child only', async () => {
@@ -132,6 +145,10 @@ try {
       await kids.send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: true });
       await sleep(200);
       assert.equal(await kids.eval('document.documentElement.scrollWidth <= window.innerWidth'), true, `nothing is wider than ${width}px`);
+      // A number line's labels are drawn at a size a child can read (audit finding L3a-V1).
+      const sizes = await kids.eval("[...document.querySelectorAll('svg.figure-number-line')].map((svg) => svg.getBoundingClientRect().width / svg.viewBox.baseVal.width * parseFloat(getComputedStyle(svg.querySelector('.label')).fontSize))");
+      assert.ok(sizes.length >= 1 && sizes.every((px) => px >= 11), `number-line labels at ${width}px: ${sizes.map((px) => px.toFixed(1))}`);
+      assert.equal(await kids.eval("[...document.querySelectorAll('.figure-scroll')].every((box) => box.tabIndex === 0)"), true, 'each drawing box can be reached with the keyboard');
     }
     await kids.shot('97-child-worksheet-phone');
     await kids.send('Emulation.clearDeviceMetricsOverride');
@@ -147,20 +164,48 @@ try {
     await kids.click('#student-logout');
   });
 
+  await step('a worksheet opened earlier, whose reply comes late, never replaces the one the child opened after it', async () => {
+    await parentBack(2);
+    await home.click(`.give-to[data-child="${ada}"]`);
+    await home.click('#give-lesson-button');
+    await home.waitFor(`#child-lesson-list li[data-child="${ada}"][data-state="approved"]`);
+    await signIn(ada, 'Adabelle');
+    const open = (v) => `.worksheet-card[data-version="${v}"] .worksheet-open`;
+    assert.equal(await kids.eval("document.querySelectorAll('.worksheet-card').length"), 2);
+
+    // The first is asked for and its reply kept back; the second is opened and shown; then the first reply arrives.
+    await hold(kids, '1');
+    await kids.click(open(1));
+    await kids.click(open(2));
+    await kids.waitForText('#worksheet-title', /^TEST LESSON version 2$/);
+    assert.equal(await letGo(kids), 1, 'the earlier request was still waiting');
+    assert.equal(await kids.text('#worksheet-title'), 'TEST LESSON version 2', 'the late reply did not replace it');
+    await kids.click('#worksheet-back');
+    await kids.waitFor('#student-hello');
+
+    // Both replies kept back and let go in the order asked: the one opened last is shown.
+    await hold(kids, '12');
+    await kids.click(open(1));
+    await kids.click(open(2));
+    assert.equal(await letGo(kids), 2);
+    await kids.waitForText('#worksheet-title', /^TEST LESSON version 2$/);
+    await kids.click('#worksheet-back');
+    await kids.waitFor('#student-hello');
+    await kids.click('#student-logout');
+  });
+
   await step('the parent stops it and the first child no longer has it; brought back, they do', async () => {
-    // A child signing in on this computer ended the parent's sign-in, so the parent signs in again.
-    const parentBack = async () => { await home.goto(`${server.siteOrigin}/#/parent`); await home.eval('location.reload(); true'); await sleep(200); await home.waitFor('#parent-signin'); await home.click('#parent-signin'); await home.waitFor('#dashboard-title'); await openParentLesson(); };
     await parentBack();
     await home.click(`.child-lesson-stop[data-child="${ada}"]`);
     await home.waitFor(`#child-lesson-list li[data-child="${ada}"][data-state="stopped"]`);
     assert.match(await home.text('#child-lesson-list'), /Stopped for Adabelle\./);
     await signIn(ada, 'Adabelle');
-    assert.equal(await kids.eval("document.querySelectorAll('.worksheet-card').length"), 0);
+    assert.deepEqual(await kids.eval("[...document.querySelectorAll('.worksheet-card')].map((c) => c.dataset.version)"), ['2'], 'only the version that was not stopped');
     await parentBack();
     await home.click(`.child-lesson-back[data-child="${ada}"]`);
     await home.waitFor(`#child-lesson-list li[data-child="${ada}"][data-state="approved"]`);
     await signIn(ada, 'Adabelle');
-    await kids.waitFor('.worksheet-card');
+    await kids.waitFor('.worksheet-card[data-version="1"]');
   });
 
   await step('no script errors or security-policy violations were reported by the browser', async () => {

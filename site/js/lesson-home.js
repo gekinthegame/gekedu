@@ -3,7 +3,7 @@
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
-import { identity, setIdentity, markSignedOut } from './identity.js';
+import { identity, setIdentity, markSignedOut, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
@@ -158,7 +158,9 @@ function lessonCard(home, lesson) {
 function worksheetCard(render, error, sheet) {
   return h('section', { class: 'card worksheet-card', 'data-lesson': sheet.lessonId, 'data-version': String(sheet.version) },
     h('h2', {}, sheet.title),
-    h('button', { class: 'worksheet-open', onclick: (e) => act(e.currentTarget, error, () => worksheetScreen(render, sheet)) }, 'Open the worksheet'));
+    // From this tap on, a worksheet asked for earlier is out of date: its slower reply must not
+    // replace the one chosen now (audit finding L3a-R1).
+    h('button', { class: 'worksheet-open', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => worksheetScreen(render, sheet)); } }, 'Open the worksheet'));
 }
 
 export async function studentHome(render, { offline = false } = {}) {
