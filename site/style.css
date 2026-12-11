@@ -270,6 +270,8 @@ svg.figure-drawing .one { fill: var(--sun); }
 .ws-choice[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: oklch(1 0 0); }
 .ws-choice[aria-pressed="true"]::before { content: "✓ "; }
 .ws-feedback { min-height: 1.6em; font-weight: 600; }
+.ws-other-screen { border-left: 4px solid var(--warn); padding: 0.25rem 0 0.25rem 0.75rem; margin: 0.5rem 0; }
+.ws-other-screen[hidden] { display: none; }
 .ws-feedback[data-kind="good"] { color: var(--good); }
 .ws-feedback[data-kind="again"], .ws-feedback[data-kind="fix"], .ws-feedback[data-kind="unsent"] { color: var(--warn); }
 .work-question { border-top: 1px solid var(--line); padding: 1rem 0 0.25rem; }

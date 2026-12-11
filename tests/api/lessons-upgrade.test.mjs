@@ -73,7 +73,8 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
     try {
       assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
-      for (let i = 0; i < 40 && !server.output().includes('new format'); i += 1) await sleep(50);
+      // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
+      for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);
       assert.match(server.output(), /can now hold lessons in the new format\. Nothing a family has was changed\./);
     } finally {
       server.child.kill('SIGTERM');

@@ -61,6 +61,8 @@ try {
   console.log(`\`npm test\` passed in the clean copy: ${pass} tests, 0 failures.`);
   console.log('\nClean-checkout check passed.');
 } catch (err) {
+  // A failed `npm test` says which test failed only in its own output, so that is printed too (audit finding L3b-T1).
+  for (const text of [err.stdout, err.stderr]) if (typeof text === 'string' && text.trim()) console.error(text);
   console.error(`\nClean-checkout check FAILED: ${err.stack ?? err}`);
   process.exitCode = 1;
 } finally {

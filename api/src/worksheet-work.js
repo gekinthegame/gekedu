@@ -2,7 +2,8 @@
 // Registered into the router by app.js.
 //
 //   * a draft is what is typed for one question and not yet checked. It is saved as the child goes,
-//     and a save names the revision it was typed on top of, so an older save never replaces a newer;
+//     and a save names the revision it was typed on top of, so an older save never replaces a newer
+//     one or puts back what was cleared;
 //   * a try is one press of "Check my answer". The server marks it with the lesson checker's own
 //     marking rules against key.json and keeps it for good. The reply says right or not, and which
 //     boxes to look at again. It never holds the answer or the explanation;
@@ -62,7 +63,8 @@ const work = async (c) => workOf(c, await openRow(c));
 // Save what is typed for one question. Body: { questionId, value, base }.
 //   base  the revision this page last saw for that question (0 if it saw none).
 // The save lands only on top of that revision. The same save sent again is the same save. Anything
-// else is refused with the revision now held, and the page decides (its own typing is the newest).
+// else is refused with the revision now held and writes nothing; the page then asks the child which
+// answer to keep (docs/LESSON_FORMAT_L3.md section 4.2).
 async function saveDraft(c) {
   const row = await openRow(c);
   const id = questionId(c.body, questionsOf(await sheetOf(c, row)));
@@ -83,11 +85,20 @@ async function saveDraft(c) {
   throw new HttpError(409, 'draft_changed', { revision: now?.revision ?? 0 });
 }
 
-// "Clear my answers": every draft of this worksheet is emptied and moves on one revision, so a save
-// still on its way from before the clearing cannot put an answer back. No try is touched.
+// "Clear my answers": every draft of this worksheet is emptied and moves on one revision, and every
+// question that had no draft gets an empty one. So a save still on its way from before the clearing
+// cannot put an answer back, whether or not that question had been saved before (audit finding
+// L3b-R2). No try is touched.
 async function clearDrafts(c) {
   const row = await openRow(c);
-  await c.q.run(`UPDATE worksheet_draft SET value = NULL, revision = revision + 1, saved_at = ? WHERE ${WHERE_SHEET}`, c.now, row.lesson_id, row.version);
+  const ids = [...questionsOf(await sheetOf(c, row)).keys()];
+  await c.q.batch([
+    c.q.stmt(`UPDATE worksheet_draft SET value = NULL, revision = revision + 1, saved_at = ? WHERE ${WHERE_SHEET}`, c.now, row.lesson_id, row.version),
+    ...ids.map((id) => c.q.stmt(
+      `INSERT INTO worksheet_draft (family_id, child_id, lesson_id, version, question_id, value, revision, saved_at)
+         VALUES (@family, @child, ?, ?, ?, NULL, 1, ?) ON CONFLICT (child_id, lesson_id, version, question_id) DO NOTHING`,
+      row.lesson_id, row.version, id, c.now)),
+  ]);
   return { cleared: true, drafts: (await workOf(c, row)).drafts };
 }
 

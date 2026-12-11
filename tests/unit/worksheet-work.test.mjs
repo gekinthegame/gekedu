@@ -135,13 +135,26 @@ test('A5: clearing empties every draft and moves it on, so a save from before ca
   await save(a, 'w-ext1', { text: 'TEST WORDS' }, 0);
   await check(a, 'w-gp1', RIGHT['w-gp1']);
   const cleared = await a.post(`${SHEET}/clear`, {});
-  assert.deepEqual(cleared.json, { cleared: true, drafts: { 'w-ext1': { value: null, revision: 2 }, 'w-gp1': { value: null, revision: 2 } } });
+  // Every question of the worksheet now has an empty draft: the two that were saved moved on, the others begin at 1.
+  const ids = Object.values(baseLesson().lesson.worksheet).flat().sort();
+  assert.equal(cleared.json.cleared, true);
+  assert.deepEqual(cleared.json.drafts, Object.fromEntries(ids.map((id) => [id, { value: null, revision: ['w-gp1', 'w-ext1'].includes(id) ? 2 : 1 }])));
   assert.deepEqual(reply(await save(a, 'w-gp1', { number: '26' }, 1)), [409, 'draft_changed'], 'a save that was on its way before the clearing');
+  // A question nothing had been saved for: its first save, on its way before the clearing, is refused too (audit finding L3b-R2).
+  const first = await save(a, 'w-ip4', { number: '99' }, 0);
+  assert.deepEqual([first.status, first.json.error, first.json.revision], [409, 'draft_changed', 1], 'a first save from before the clearing');
+  assert.deepEqual(drafts(db).filter((d) => d.value !== null), [], 'nothing was put back');
   assert.equal(tries(db).length, 1, 'the try that was kept is still kept');
   const work = (await a.get(`${SHEET}/work`)).json;
   assert.deepEqual(work.drafts['w-gp1'], { value: null, revision: 2 });
   assert.deepEqual(work.last, { 'w-gp1': { tryNumber: 1, result: 'right', answer: { number: 26 } } });
   assert.deepEqual((await save(a, 'w-gp1', { number: '3' }, 2)).json, { saved: true, revision: 3 }, 'typing after the clearing is saved');
+  assert.deepEqual((await save(a, 'w-ip4', { number: '37' }, 1)).json, { saved: true, revision: 2 }, 'and so is typing in a question that had no draft');
+
+  // Clearing again, and a worksheet nothing was ever saved on: the same boundary.
+  const again = (await a.post(`${SHEET}/clear`, {})).json.drafts;
+  assert.deepEqual([again['w-gp1'], again['w-ip4'], again['w-ip5']], [{ value: null, revision: 4 }, { value: null, revision: 3 }, { value: null, revision: 2 }]);
+  assert.equal(new Set(drafts(db).map((d) => d.question_id)).size, ids.length, 'one draft for each question, however often it is cleared');
 });
 
 test('A6: each child\'s work is their own; a stopped or withdrawn lesson takes no new work and keeps what was done', async () => {

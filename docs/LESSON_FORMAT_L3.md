@@ -198,18 +198,31 @@ section is what exists.
 | --- | --- | --- |
 | `GET …/worksheets/:lesson/:version/work` | | Every draft with its revision, and the latest try of each question. Nothing of the key |
 | `POST …/drafts` | `{ questionId, value, base }` | Saved only on top of revision `base` (0: no draft yet). The reply is the new revision. The same save again gets the same reply. Anything else: `draft_changed` with the revision now held, and nothing written |
-| `POST …/clear` | `{}` | Every draft of this worksheet is emptied and moves on one revision. No try is touched |
+| `POST …/clear` | `{}` | Every draft of this worksheet is emptied and moves on one revision, and every question that had no draft gets an empty one at revision 1. No try is touched |
 | `POST …/tries` | `{ tryId, questionId, answer, clientAt }` | Marked and kept. The reply: `{ result, tryNumber, wrongFields? }`, never the answer or the explanation |
 
 - **Order.** One page sends one draft save at a time, so its own saves arrive in order. Two
   screens are ordered by the revision: a save typed on an older revision is refused and writes
-  nothing. The page that was refused takes the revision it was told and sends its typing again
-  on top (its typing is the newest), at most three times. Last typing wins; an older save
-  arriving late never does.
+  nothing.
+- **A refused save (the builder's choice of what the child sees).** A refusal does not say whose
+  typing is newer, so the page does not send that typing again by itself. What was typed stays
+  on that screen; the bar says "Not saved yet: an answer was changed on another screen. Look for
+  the message under that question."; and under the question the child is asked "This answer was
+  changed on another screen, so what is here is not saved. Which one do you want to keep?" with
+  "Keep what is on this screen" (saved on top of what the server holds now, as the child's own
+  choice) and "Use the other one" (the boxes show what the server holds). Until the child
+  chooses, nothing more is sent for that question, and Back warns that work is not saved.
+- **A lost reply.** A save that got no reply is sent again first, exactly as it was (the server
+  answers the same save the same way), and newer typing goes on top of it. So this page's own
+  lost reply is not taken for a change on another screen.
 - **Clear my answers** takes two presses. The boxes are emptied on the screen only after the
-  server has emptied the drafts. A save that was on its way from before the clearing is refused.
-  A cleared question shows empty boxes when the worksheet is opened again, not its last checked
-  answer. Tries already kept stay in the parent's record.
+  server has emptied the drafts, and every time it is used. Every question of the worksheet then
+  has a draft row, so a save that was on its way from before the clearing is refused whether or
+  not that question had been saved before. A cleared question shows empty boxes when the
+  worksheet is opened again, not its last checked answer. Tries already kept stay in the
+  parent's record.
+- **A verdict is for the answer that was sent.** If the boxes were changed or cleared while the
+  check was on its way, the reply is not shown under them; the try is kept as it was sent.
 - **Retries.** `tryId` is made once for one press with one answer. Sent again, it is the same
   try and gets the same reply, even if the lesson has since been stopped. The same id with
   another question or answer is refused.
@@ -245,7 +258,7 @@ section is what exists.
 | A2 | Something that is not an answer is refused and is not a try; a question only a check or a game uses, or none, cannot be answered |
 | A3 | Tries are numbered in order, two together get different numbers, the same press again is the same try, the same id with other contents is refused, a try cannot be changed or deleted, and the limit holds |
 | A4 | A draft is saved only on top of the revision named; the same save again is the same save; an older save is refused and writes nothing; size and shape are bounded; the database refuses a revision going back and a deletion |
-| A5 | Clearing empties every draft and moves it on; a save from before cannot put an answer back; no try is touched; typing afterwards is saved |
+| A5 | Clearing empties every draft and moves it on, and gives every other question an empty draft; a save from before cannot put an answer back, also for a question nothing had been saved for; no try is touched; typing afterwards is saved; clearing again keeps one draft per question |
 | A6 | A sibling sees and changes none of it; after Stop and after withdrawal nothing new is taken, a retry of an earlier press still gets its reply, the database refuses a try for a stopped lesson, and the parent still reads the work |
 | A7 | Without the marking rules the worksheet is read, says answers cannot be taken, and no try is stored; a test lesson where they are not allowed takes nothing |
 | A8 | The parent reads every worksheet question with the key and every try in order; another family's parent, another family's child, and any child are refused; the tables must name their family or child |
@@ -253,15 +266,19 @@ section is what exists.
 | A10 | The page's answer logic (`tests/unit/worksheet-answers.test.mjs`): an empty draft is never sent; every answer the page makes is one the marking rules take; a damaged draft cannot break the boxes; nothing the child is told holds an answer |
 | A11 | In real Chrome on a server started without the marking rules: the child reads the whole worksheet, is told answers cannot be checked, and has nothing to type into (`tests/browser/worksheet-read-only.e2e.mjs`) |
 | A12 | The upgrade from before 0009 applies 0009 and 0010 with a checked backup, changes no earlier row, and a failed upgrade changes nothing |
-| A13 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 39 removals, 2 controls) |
+| A13 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 46 removals, 3 controls; six of them are run in real Chrome against A15) |
+| A15 | In real Chrome with one child on two screens (`tests/browser/worksheet-two-screens.e2e.mjs`): a save on its way when the other screen typed or cleared replaces nothing and puts nothing back, also for a question never saved; the child is told, the typing stays on that screen, and either answer can be kept; a lost reply of the page's own is not taken for another screen; Clear empties the boxes every time and keeps the tries; a verdict arriving after the answer was changed or cleared is not shown, one arriving for an answer changed and changed back is; an answer sent again after a lost reply is one try |
 | A14 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
 
 ### 4.5 Limits of L3b
 
 - Work typed while the server is out of reach lives only on the open page. Closing the page
   then loses it; the page says it is not saved, and warns on Back, but cannot stop a closed tab.
-- Two screens of one child typing in the same question at once: the last typing wins. This is
-  tested on the server (A4), not with two real screens.
+- Two screens of one child: after "Keep what is on this screen" the other screen still shows
+  its own answer as saved until it is typed in or opened again; its next typing is then refused
+  and the child is asked there. A screen does not watch for changes made on another.
+- The wording and the two buttons for a refused save are the builder's choice; the author's
+  preview has one screen and no such case. Clapp may change them.
 - The marking of `value-and-written` needs some words before the number is checked; the
   author's preview checks the number first. The page asks for the words.
 - "Done" is not recorded. The parent's page counts questions tried.
@@ -271,3 +288,13 @@ section is what exists.
   (a reply for a screen or child that has changed is dropped); they have no worksheet-specific
   browser step.
 - The lesson's mastery check and review are still not on the device.
+
+### 4.6 After Codex's review of 2026-12-11 (`docs/CLAUDE_0102_L3B_REVIEW.md`)
+
+| Finding | Repair |
+| --- | --- |
+| L3b-R1: a refused save was sent again by itself, so an older tab replaced newer typing and brought cleared work back | The page no longer sends a refused save again. The child is told and chooses (section 4.2) |
+| L3b-R2: Clear left no mark on a question with no draft, so its first save from before the clearing landed | Clear gives every question of the worksheet a draft row |
+| L3b-R3: a second Clear emptied the server and left the boxes filled | The reset of each question is kept and used every time, and always acts on the boxes now shown |
+| L3b-R4: a late "Correct." was shown under an answer changed meanwhile | A verdict is shown only if the boxes still hold the answer that was sent |
+| L3b-T1: check K12 waited for words an earlier start-up notice also has | It waits for its own notice; `tests/clean-checkout.mjs` prints the failed run's output |

@@ -46,6 +46,7 @@ function asksFor(q) {
 }
 
 const NOT_SENT = 'This answer could not be sent, so it has not been checked. Your work is still on this screen. Try again.';
+const OTHER_SCREEN = 'This answer was changed on another screen, so what is here is not saved. Which one do you want to keep?';
 
 /**
  * The answering part of one question: its controls, the button, and what the child is told.
@@ -61,31 +62,61 @@ function answering(q, page) {
   const say = (text, kind) => { feedback.textContent = text; feedback.dataset.kind = kind; };
   // One press is one try: sent again after a lost reply, it carries the same id and is stored once.
   let pending = null;
-  const controls = controlsFor(q, draft, () => { say('', ''); page.saver.changed(q.id, draft); });
+  const changed = () => { say('', ''); page.saver.changed(q.id, draft); };
+  let controls = controlsFor(q, draft, changed);
+  /** Show `next` in fresh boxes. Used every time the answers are cleared, and when another screen's answer is taken. */
+  const fill = (next) => {
+    Object.assign(draft, next);
+    pending = null;
+    const made = controlsFor(q, draft, changed);
+    controls.replaceWith(made);
+    controls = made;
+    say('', '');
+  };
   const check = (e) => act(e.currentTarget, null, async () => {
     const read = answerOf(q, draft);
     if (read.problem) { say(read.problem, 'fix'); return; }
     if (!pending || !sameValue(pending.answer, read.answer)) pending = { tryId: crypto.randomUUID(), answer: read.answer };
+    const sent = pending;
     await page.saver.flush();
     let reply;
     try {
-      reply = await api('POST', `${page.base}/tries`, { tryId: pending.tryId, questionId: q.id, answer: pending.answer, clientAt: Date.now() });
+      reply = await api('POST', `${page.base}/tries`, { tryId: sent.tryId, questionId: q.id, answer: sent.answer, clientAt: Date.now() });
     } catch (err) {
       if (isSuperseded(err)) throw err;
       say(err instanceof ApiError && err.status !== 0 ? explain(err) : NOT_SENT, 'unsent');
       return;
     }
-    const told = feedbackFor(q, reply, pending.answer);
-    pending = null;
+    if (pending === sent) pending = null;
+    // The verdict is for the answer that was sent. If the boxes were changed or cleared while it
+    // was on its way, they no longer hold that answer and nothing is said of them (audit finding L3b-R4).
+    const now = answerOf(q, draft);
+    if (!now.answer || !sameValue(now.answer, sent.answer)) return;
+    const told = feedbackFor(q, reply, sent.answer);
     say(told.text, told.good ? 'good' : 'again');
   });
   // On opening: what was last checked is shown as checked only if the boxes still hold that answer.
   const now = answerOf(q, draft);
   if (last && now.answer && sameValue(now.answer, last.answer)) { const told = feedbackFor(q, last, last.answer); say(told.text, told.good ? 'good' : 'again'); }
-  page.resets.push(() => { Object.assign(draft, emptyDraft(q)); pending = null; controls.replaceWith(controlsFor(q, draft, () => { say('', ''); page.saver.changed(q.id, draft); })); say('', ''); });
+
+  // A save refused because the server holds another answer (a second screen): the child chooses.
+  const choiceError = h('span', { class: 'error', role: 'alert' });
+  const choice = h('div', { class: 'ws-other-screen', role: 'alert', hidden: true });
+  const keepMine = (e) => act(e.currentTarget, choiceError, async () => { choice.hidden = true; await page.saver.keepMine(q.id, draft); });
+  const takeOther = (e) => act(e.currentTarget, choiceError, async () => {
+    const other = (await api('GET', `${page.base}/work`)).drafts[q.id];
+    fill(other ? draftFrom(q, other.value) : emptyDraft(q));
+    page.saver.tookOther(q.id, other?.revision ?? 0);
+    choice.hidden = true;
+  });
+  choice.append(h('p', {}, OTHER_SCREEN),
+    h('p', { class: 'row' }, h('button', { type: 'button', class: 'plain small ws-keep-mine', onclick: keepMine }, 'Keep what is on this screen'), h('button', { type: 'button', class: 'plain small ws-take-other', onclick: takeOther }, 'Use the other one')),
+    choiceError);
+  page.otherScreen.set(q.id, () => { choice.hidden = false; });
+  page.resets.push(() => { fill(emptyDraft(q)); choice.hidden = true; });
   return h('div', { class: 'ws-answer' }, controls,
     h('p', {}, h('button', { type: 'button', class: 'ws-check', onclick: check }, q.type === 'written' ? 'Save my answer for my grown-up' : 'Check my answer')),
-    feedback);
+    feedback, choice);
 }
 
 function question(q, number, page) {
@@ -109,6 +140,7 @@ const SAVE_TEXT = {
   saved: 'Your work is saved.',
   saving: 'Saving…',
   unsaved: 'Not saved yet: the server cannot be reached. Your work is still on this screen.',
+  'other-screen': 'Not saved yet: an answer was changed on another screen. Look for the message under that question.',
 };
 
 /** The bar that says whether the work is saved, with "Try saving again" and "Clear my answers". */
@@ -125,7 +157,7 @@ function saveBar(page) {
       await page.saver.flush();
       const reply = await api('POST', `${page.base}/clear`, {});
       page.saver.cleared(reply.drafts);
-      page.resets.splice(0).forEach((reset) => reset());
+      page.resets.forEach((reset) => reset());
       armed = false;
       clear.textContent = 'Clear my answers';
     });
@@ -141,8 +173,8 @@ export async function worksheetScreen(render, { lessonId, version }) {
   const sheet = await api('GET', base);
   const work = sheet.canAnswer ? await api('GET', `${base}/work`) : null;
   still();
-  const page = work ? { base, work, resets: [], tell: () => {} } : null;
-  if (page) page.saver = draftSaver(base, work.drafts, (name) => page.tell(name));
+  const page = work ? { base, work, resets: [], otherScreen: new Map(), tell: () => {} } : null;
+  if (page) page.saver = draftSaver(base, work.drafts, (name) => page.tell(name), (id) => page.otherScreen.get(id)?.());
   const note = h('p', { class: 'error', id: 'worksheet-leave-note', role: 'alert' });
   let warned = false;
   // Leaving sends what is waiting first. If that cannot be saved, the child is told, and a second press leaves anyway.
