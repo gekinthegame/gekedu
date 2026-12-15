@@ -12,6 +12,8 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writ
 import { ALL_RULES } from '../tools/lesson/check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+/** Says one line of this tool's result; what it prints is what it is for. */
+const report = (line) => process.stdout.write(`${line}\n`);
 const FORMAT = ['--test', 'tests/unit/lesson-format.test.mjs'];
 const DRAWS = ['--test', 'tests/unit/lesson-draws.test.mjs'];
 const FIGURES = ['--test', 'tests/unit/lesson-figures.test.mjs'];
@@ -46,22 +48,22 @@ try {
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
   for (const [label, args] of [['checker', FORMAT], ['dealing', DRAWS], ['figure', FIGURES]]) {
     const control = run(args);
-    if (control.code !== 0) { failed += 1; console.log(`  FAIL control: the ${label} tests pass on the unchanged copy\n${control.text.slice(-1500)}`); } else console.log(`  ok   control: the ${label} tests pass on the unchanged copy`);
+    if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n${control.text.slice(-1500)}`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
   for (const r of REMOVALS) {
     const file = r.file ? path.join(dir, r.file) : null;
     const original = file ? readFileSync(file, 'utf8') : '';
-    if (!file || original.split(r.from).length !== 2) { failed += 1; console.log(`  FAIL ${r.name}: the line to remove was not found exactly once`); continue; }
+    if (!file || original.split(r.from).length !== 2) { failed += 1; report(`  FAIL ${r.name}: the line to remove was not found exactly once`); continue; }
     writeFileSync(file, original.replace(r.from, r.to));
     const result = run(r.run);
     writeFileSync(file, original);
     const noticed = result.code !== 0 && r.expect.test(result.text);
     if (!noticed) failed += 1;
-    console.log(`  ${noticed ? 'ok  ' : 'FAIL'} ${r.name}: ${noticed ? 'noticed by' : 'NOT noticed by'} ${r.expect.source}`);
-    if (!noticed) console.log(result.text.slice(-1200));
+    report(`  ${noticed ? 'ok  ' : 'FAIL'} ${r.name}: ${noticed ? 'noticed by' : 'NOT noticed by'} ${r.expect.source}`);
+    if (!noticed) report(result.text.slice(-1200));
   }
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-console.log(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 3 controls passed.` : `\n${failed} problem(s).`);
+report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 3 controls passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);
