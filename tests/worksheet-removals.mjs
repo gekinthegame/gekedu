@@ -89,7 +89,7 @@ try {
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
   for (const [label, args] of [['child lesson', TESTS], ['worksheet work', WORK_TESTS], ['two-screens browser', SCREENS]]) {
     const control = run(args);
-    if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n${control.text.slice(-1500)}`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
+    if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n---- the whole output of that run ----\n${control.text}\n---- end ----`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
   for (const r of REMOVALS) {
     const file = path.join(dir, r.file);
@@ -102,7 +102,8 @@ try {
     const noticed = result.code !== 0 && r.expect.test(result.text);
     if (!noticed) failed += 1;
     report(`  ${noticed ? 'ok  ' : 'FAIL'} ${r.name}: ${noticed ? 'noticed by' : 'NOT noticed by'} ${r.expect.source}`);
-    if (!noticed) report(result.text.slice(-1200));
+    // The whole output, not its tail: the first error of a failed run is what says why (L3b-T3, docs/CLAUDE_0475_L3B_REAUDIT.md).
+    if (!noticed) report(`---- the whole output of that run ----\n${result.text}\n---- end ----`);
   }
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
