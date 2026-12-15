@@ -23,6 +23,8 @@ const WORKERS = option('workers', 0);
 const ROUNDS = option('rounds', 4);
 const SIGNUPS = 3; // the server lets one address begin only a few families a day
 const LIMIT_MS = 5 * 60 * 1000;
+/** A worker: it keeps one processor busy for the number of milliseconds it is given, then ends. */
+const BUSY = 'const end = Date.now() + Number(process.argv[1]); while (Date.now() < end) {}';
 const say = (line) => process.stdout.write(`${line}\n`);
 requireChrome();
 
@@ -70,7 +72,7 @@ let code = 0;
 try {
   say(`Processors: ${os.cpus().length}. Load before: ${os.loadavg().map((n) => n.toFixed(1)).join(' ')}`);
   // Each worker spins for the time limit at most and then ends by itself.
-  for (let i = 0; i < WORKERS; i += 1) workers.push(spawn(process.execPath, ['-e', `const end = Date.now() + ${LIMIT_MS}; while (Date.now() < end) {}`], { stdio: 'ignore' }));
+  for (let i = 0; i < WORKERS; i += 1) workers.push(spawn(process.execPath, ['-e', BUSY, String(LIMIT_MS)], { stdio: 'ignore' }));
   if (WORKERS > 0) await sleep(8000);
   say(`Workers: ${WORKERS}. Load with them: ${os.loadavg().map((n) => n.toFixed(1)).join(' ')}`);
   const results = await signUps();
