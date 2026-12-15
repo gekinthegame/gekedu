@@ -6,6 +6,8 @@ import { verifyDrawing } from './figures.mjs';
 import { elementsIn, textOf, closest, isElement } from './html.mjs';
 import { norm } from './shapes.mjs';
 import { TEACHING_SECTIONS, QUESTION_SECTIONS } from './rules-shape.mjs';
+// What the print screen will show (docs/LESSON_FORMAT_L4.md). The checker holds a page to the same list, so an accepted lesson can be printed.
+import { cssProblem, elementProblem, attrProblem, headProblem } from '../../site/js/print-rules.js';
 
 const GUIDE_PARTS = ['answer', 'explanation', 'guide', 'sample'];
 const BLOCK_ATTRS = ['data-block', 'data-question', 'data-answer'];
@@ -52,12 +54,8 @@ function printFiles({ lesson, files }, bad) {
   for (const rel of files.keys()) if (rel.endsWith('.html') && !listed.includes(rel)) bad(`${rel}: is in the folder but not listed in lesson.json`);
 }
 
-function styleProblem(css) {
-  if (/@import/i.test(css)) return 'uses @import';
-  if (/image-set\s*\(|expression\s*\(/i.test(css)) return 'uses image-set or expression';
-  for (const m of css.matchAll(/url\(\s*["']?([^"')]*)/gi)) if (!PICTURE_DATA.test(m[1].trim()) && !m[1].trim().startsWith('#')) return 'fetches a file with url()';
-  return null;
-}
+/** Why this stylesheet text may not be used, or null: the print screen's own rule, which also reads CSS escapes ("u\\72l(" is url(). */
+const styleProblem = cssProblem;
 function addressProblem(el, name, value, files) {
   const v = value.trim();
   if (v.startsWith('#')) return null;
@@ -86,6 +84,33 @@ function printPlain({ pages, files }, bad) {
   for (const [rel, bytes] of files) {
     const why = rel.endsWith('.css') ? styleProblem(bytes.toString('utf8')) : null;
     if (why) bad(`${rel}: ${why}`);
+  }
+}
+
+const inside = (el, tag) => { for (let at = el.parent; at; at = at.parent) if (at.tag === tag) return true; return false; };
+/**
+ * Showable: every element and attribute is one the print screen copies, so the screen shows the
+ * page whole. The screen refuses a page for anything else, and a lesson nobody can print is not
+ * one to accept. The list is the screen's own (site/js/print-rules.js).
+ */
+function printShowable({ pages }, bad) {
+  for (const page of pages) {
+    for (const el of elementsIn(page.root)) {
+      if (el.tag === 'html' || el.tag === 'head' || el.tag === 'body') {
+        if (el.tag !== 'head') for (const [name, value] of Object.entries(el.attrs)) if (attrProblem(el.tag, false, name, value)) bad(`${page.rel}: <${el.tag} ${name}> ${attrProblem(el.tag, false, name, value)}`);
+        continue;
+      }
+      if (el.parent?.tag === 'head') {
+        const why = headProblem(el.tag, el.attrs);
+        if (why) bad(`${page.rel}: ${why}`);
+        continue;
+      }
+      if (inside(el, 'head')) { bad(`${page.rel}: <${el.tag}> is inside an element of the head`); continue; }
+      const svg = el.tag === 'svg' || inside(el, 'svg');
+      const why = elementProblem(el.tag, svg ? 'svg' : 'html');
+      if (why) bad(`${page.rel}: <${el.tag}> ${why}`);
+      for (const [name, value] of Object.entries(el.attrs)) if (attrProblem(el.tag, svg, name, value)) bad(`${page.rel}: <${el.tag} ${name}> ${attrProblem(el.tag, svg, name, value)}`);
+    }
   }
 }
 
@@ -222,6 +247,7 @@ export function unmarkedText(root) {
 export const PRINT_RULES = [
   ['print-files', printFiles],
   ['print-plain', printPlain],
+  ['print-showable', printShowable],
   ['print-blocks', printBlocks],
   ['print-words', printWords],
   ['print-figures', printFigures],

@@ -62,6 +62,9 @@ const dir = mkdtempSync(path.join(tmpdir(), 'gek-lessons-library-removals-'));
 let failed = 0;
 try {
   for (const entry of ['api', 'tools', 'tests', 'harness', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
+  // The checker holds a print page to the print screen's own list, which lives with the site.
+  mkdirSync(path.join(dir, 'site', 'js'), { recursive: true });
+  cpSync(path.join(ROOT, 'site', 'js', 'print-rules.js'), path.join(dir, 'site', 'js', 'print-rules.js'));
   for (const entry of [['content', 'packs'], ['inputs', 'standards']]) {
     mkdirSync(path.join(dir, entry[0]), { recursive: true });
     cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });

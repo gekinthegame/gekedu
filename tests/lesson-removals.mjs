@@ -38,6 +38,9 @@ const dir = mkdtempSync(path.join(tmpdir(), 'gek-lesson-removals-'));
 let failed = 0;
 try {
   for (const entry of ['tools', 'tests', 'harness', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
+  // The checker holds a print page to the print screen's own list, which lives with the site.
+  mkdirSync(path.join(dir, 'site', 'js'), { recursive: true });
+  cpSync(path.join(ROOT, 'site', 'js', 'print-rules.js'), path.join(dir, 'site', 'js', 'print-rules.js'));
   mkdirSync(path.join(dir, 'inputs', 'standards'), { recursive: true });
   cpSync(path.join(ROOT, 'inputs', 'standards', 'standards.json'), path.join(dir, 'inputs', 'standards', 'standards.json'));
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };

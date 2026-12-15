@@ -15,7 +15,7 @@ const edit = (rel, from, to) => (files) => swap(files, rel, from, to);
 const block = (id) => new RegExp(`<div data-question="${id}".*?</div>`, 's');
 const inQuestion = (id, extra) => (files) => swap(files, STUDENT, new RegExp(`(<div data-question="${id}"[^>]*>)`), `$1${extra}`);
 
-export const PRINT_CASES = [
+const CASES = [
   { rule: 'print-files', name: 'a listed page that is not there', files: (x) => { delete x[LARGE]; }, expect: /student-large\.html: listed in lesson\.json but not in the folder/ },
   { rule: 'print-files', name: 'a page nobody listed', files: (x) => { x['print/extra.html'] = '<p>TEST</p>'; }, expect: /extra\.html: is in the folder but not listed/ },
 
@@ -28,6 +28,19 @@ export const PRINT_CASES = [
   { rule: 'print-plain', name: 'a stylesheet that is not in the folder', files: edit(STUDENT, 'href="sheet.css"', 'href="other.css"'), expect: /link href="other\.css" points outside the page/ },
   { rule: 'print-plain', name: 'a frame', files: edit(LARGE, '</body>', '<iframe src="#x"></iframe></body>'), expect: /has a <iframe> element/ },
   { rule: 'print-plain', name: 'a page that sends the reader elsewhere', files: edit(STUDENT, '<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="refresh" content="0">'), expect: /<meta http-equiv>/ },
+
+  { rule: 'print-plain', name: 'a stylesheet that fetches with url spelt by an escape (audit finding L4a-3)', files: (x) => { x['print/sheet.css'] = 'h1 { background-image: u\\72l("/probe.png"); }\n'; }, expect: /sheet\.css: fetches a file with url\(\)/ },
+  { rule: 'print-plain', name: 'a style attribute that fetches with url spelt by an escape', files: edit(STUDENT, '<h1>', '<h1 style="background: \\75rl(/probe.png)">'), expect: /a style attribute fetches a file with url\(\)/ },
+  { rule: 'print-plain', name: 'a stylesheet that uses another function that fetches', files: (x) => { x['print/sheet.css'] = 'h1 { background: cross-fade("/probe.png", red); }\n'; }, expect: /sheet\.css: uses a function that can fetch or run/ },
+
+  { rule: 'print-showable', name: 'an element the print screen does not copy', files: edit(STUDENT, '</body>', '<marquee>TEST</marquee></body>'), expect: /student\.html: <marquee> is not an element a print page may have/ },
+  { rule: 'print-showable', name: 'an attribute the print screen does not copy', files: edit(STUDENT, '<h1>', '<h1 contenteditable="true">'), expect: /<h1 contenteditable> is not one a print page may have/ },
+  { rule: 'print-showable', name: 'a drawing attribute that fetches, spelt by an escape', files: edit(GUIDE, '</body>', '<svg viewBox="0 0 9 9"><rect fill="u\\72l(https://example.test/p.svg#a)"/></svg></body>'), expect: /parent-guide\.html: <rect fill> points outside the page/ },
+  { rule: 'print-showable', name: 'a box that could send', files: edit(STUDENT, '</body>', '<input type="submit" data-answer-space></body>'), expect: /<input type> is a kind of box a print page may not have/ },
+  { rule: 'print-showable', name: 'a stylesheet that may or may not apply (audit finding L4a-1)', files: edit(LARGE, '</head>', '<style title="other">h1 { color: red; }</style></head>'), expect: /student-large\.html: <style title> is not one a print page's stylesheet may have/ },
+  { rule: 'print-showable', name: 'a stylesheet link that is switched off', files: edit(STUDENT, '<link rel="stylesheet"', '<link disabled rel="stylesheet"'), expect: /<link disabled> is not one a print page's stylesheet may have/ },
+  { rule: 'print-showable', name: 'a <style> in the body', files: edit(STUDENT, '</body>', '<style>h1 { color: red; }</style></body>'), expect: /<style> is not an element a print page may have/ },
+  { rule: 'print-showable', name: 'something else in the head', files: edit(STUDENT, '</head>', '<noscript>TEST</noscript></head>'), expect: /<noscript> is not an element a print page's head may have/ },
 
   { rule: 'print-blocks', name: 'a question left off the page', files: edit(STUDENT, block('w-ip3'), ''), expect: /student\.html: is missing question w-ip3/ },
   { rule: 'print-blocks', name: 'a teaching block left off the page', files: edit(LARGE, /<div data-block="t-list">.*?<\/div>/s, ''), expect: /student-large\.html: is missing teaching block t-list/ },
@@ -107,3 +120,10 @@ export const PRINT_CASES = [
   { rule: 'print-guide-answers', name: 'a changed thing to look for', files: edit(GUIDE, 'TEST GUIDE: counts the jumps.', 'TEST GUIDE: counts the hops.'), expect: /the answer to w-ae1: the guide reads/ },
   { rule: 'print-guide-answers', name: 'a sample left out', files: edit(GUIDE, /<p data-part="sample">.*?<\/p>/s, ''), expect: /the answer to w-ae1: the sample ".*" is missing/ },
 ];
+
+/**
+ * A plain page (nothing that runs or fetches) and a showable page (only what the print screen
+ * copies) are two rules about the same things, so a script, say, breaks both. A print-plain case
+ * may be refused by print-showable as well; it must still be refused by print-plain.
+ */
+export const PRINT_CASES = CASES.map((c) => (c.rule === 'print-plain' ? { ...c, also: ['print-showable'] } : c));

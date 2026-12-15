@@ -3,10 +3,11 @@
 // alone, with a plain sentence naming the place. Folders are invented in a temp directory.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, symlinkSync, linkSync, writeFileSync, appendFileSync, renameSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, symlinkSync, linkSync, writeFileSync, appendFileSync, renameSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { checkLesson, ALL_RULES } from '../../tools/lesson/check.mjs';
+import { checkLesson, ALL_RULES, PRINT_RULES_SHA256 } from '../../tools/lesson/check.mjs';
 import { summaryOf } from '../../tools/lesson/sheet.mjs';
 import { checked, writeLesson, STANDIN } from '../helpers/lesson-fixture.mjs';
 import { FILE_CASES, SHAPE_CASES } from '../helpers/lesson-cases-shape.mjs';
@@ -31,6 +32,11 @@ test('F1: a complete lesson folder is accepted, and the checker says what it rea
   assert.ok(result.notes.some((n) => /TEST lesson/.test(n)), 'a test lesson is said to be one');
 });
 
+test('the print screen\'s list of what a page may hold is the one this checker was named for', () => {
+  const now = createHash('sha256').update(readFileSync(new URL('../../site/js/print-rules.js', import.meta.url))).digest('hex');
+  assert.equal(now, PRINT_RULES_SHA256, 'site/js/print-rules.js changed: raise CHECKER in tools/lesson/check.mjs and record the new fingerprint beside it');
+});
+
 test('F2: every rule of the checker has at least one folder that breaks it', () => {
   const covered = new Set(CASES.map((c) => c.rule));
   assert.deepEqual(ALL_RULES.map(([rule]) => rule).filter((rule) => !covered.has(rule)), []);
@@ -41,7 +47,10 @@ for (const c of CASES) {
   test(`refuses [${c.rule}]: ${c.name}`, () => {
     const result = checked(c.change, c.files, c.options);
     assert.ok(result.problems.length > 0, 'the folder was accepted');
-    assert.deepEqual([...new Set(result.problems.map((p) => p.rule))], [c.rule], `only ${c.rule} should refuse this folder:\n${said(result)}`);
+    // The rule named must refuse the folder. No other rule may, but one the case names in `also`: two rules that look at the same thing from two sides.
+    const refusedBy = [...new Set(result.problems.map((p) => p.rule))];
+    assert.ok(refusedBy.includes(c.rule), `${c.rule} should refuse this folder:\n${said(result)}`);
+    assert.deepEqual(refusedBy.filter((rule) => rule !== c.rule && !(c.also ?? []).includes(rule)), [], `only ${c.rule} should refuse this folder:\n${said(result)}`);
     assert.ok(result.problems.some((p) => c.expect.test(p.message)), `expected a sentence matching ${c.expect}:\n${said(result)}`);
     assert.equal(result.identity, null, 'a refused folder is given no identity');
   });

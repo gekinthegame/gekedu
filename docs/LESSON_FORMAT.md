@@ -225,6 +225,13 @@ only ids:
 Limit, stated plainly: the verifier reads the marked structure of the drawing, not its
 pixels. A reviewer still looks at the printed page.
 
+**Added 2026-12-15 with part L4a (checker `gek-lesson-check/2`).** A print page must also be
+one the application's print screen will show whole: only the elements and attributes on the
+screen's own list (`site/js/print-rules.js`), a `<link>` or `<style>` that carries nothing
+but `media` and `type`, and stylesheet text that fetches nothing however it is spelt (CSS
+escapes are read). The rule is `print-showable`; see
+[LESSON_FORMAT_L4.md](LESSON_FORMAT_L4.md) section 3.7.
+
 ## 5. What "no answer reaches a child" means in L1 (LF-P3)
 
 L1 is a checker of files. It can enforce structure; it cannot test delivery, which does not

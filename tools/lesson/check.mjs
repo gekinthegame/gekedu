@@ -12,7 +12,13 @@ import { MEANING_RULES } from './rules-meaning.mjs';
 import { PRINT_RULES } from './print.mjs';
 
 /** Names this set of rules. It changes whenever a rule changes what is accepted, so a draft accepted earlier is checked again. */
-export const CHECKER = 'gek-lesson-check/1';
+export const CHECKER = 'gek-lesson-check/2';
+/**
+ * The fingerprint (SHA-256) of site/js/print-rules.js as CHECKER 2 knows it. That file is what a
+ * print page may hold, shared with the print screen; it is part of this set of rules. A test fails
+ * when the file no longer has this fingerprint: raise CHECKER, then put the new fingerprint here.
+ */
+export const PRINT_RULES_SHA256 = '86c1270c0c500bd07443028ce5e251c48c77e37ed33ef5f3ab28c2bf24de2a37';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** The standards a lesson may name, by key (inputs/standards/standards.json). */
