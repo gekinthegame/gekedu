@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { memoryDatabase, DirectBrowser, config } from '../helpers/direct.mjs';
 import { directFamily } from '../helpers/lesson-family.mjs';
-import { LESSON, L, noGame, versioned, importLessons, operatorOf, rows, release, withdraw, reply, releasedLesson } from '../helpers/lesson-library.mjs';
+import { LESSON, L, versioned, importLessons, operatorOf, rows, release, withdraw, reply, releasedLesson } from '../helpers/lesson-library.mjs';
 import { baseLesson, writeLesson } from '../helpers/lesson-fixture.mjs';
 import { checkedLessonFolders } from '../../tools/lib/lesson-folders.mjs';
 import { importLessonDrafts } from '../../api/src/lessons.js';
