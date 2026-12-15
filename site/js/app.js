@@ -4,7 +4,8 @@ import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded } from './ap
 import { h, show, when, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
 import { lessonsCard, learningCard, operatorLibraryCard } from './studio.js';
-import { operatorLessonsCard, parentLessonsCard } from './lessons.js';
+import { operatorLessonsCard } from './lessons.js';
+import { parentLessonsCard } from './curriculum.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, acceptSignIn } from './identity.js';
 
