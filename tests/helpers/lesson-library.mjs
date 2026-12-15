@@ -40,13 +40,14 @@ export const themed = (pin, version = 1, title) => (f) => { versioned(version, t
 
 /**
  * A root holding one TEST lesson folder for each change given, named a, b, c…
- * @param {...((f: object) => void)} changes
+ * @param {...(((f: object) => void) | [(f: object) => void, (pages: Record<string, string>) => void])} changes
+ *   a change to the lesson, or a pair: that change and a change to its finished print pages
  * @returns {string} the root; remove it with rmSync when done
  */
 export function lessonRoot(...changes) {
   const root = mkdtempSync(path.join(tmpdir(), 'gek-lesson-root-'));
   changes.forEach((change, i) => {
-    const dir = writeLesson(change);
+    const dir = writeLesson(...[change].flat());
     cpSync(dir, path.join(root, String.fromCharCode(97 + i), 'v1'), { recursive: true });
     rmSync(dir, { recursive: true, force: true });
   });

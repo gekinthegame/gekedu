@@ -32,6 +32,7 @@ import { registerLessons } from './lessons.js';
 import { registerLessonLibrary } from './lesson-library.js';
 import { registerChildLessons } from './child-lessons.js';
 import { registerWorksheetWork } from './worksheet-work.js';
+import { registerLessonPrint } from './lesson-print.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -892,6 +893,7 @@ registerLessons({ route, OPERATOR });
 registerLessonLibrary({ route, PARENT });
 registerChildLessons({ route, PARENT, STUDENT });
 registerWorksheetWork({ route, PARENT, STUDENT });
+registerLessonPrint({ route, PARENT, STUDENT, OPERATOR });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling

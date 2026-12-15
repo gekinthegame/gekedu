@@ -126,13 +126,13 @@ const WHO = {
   'GET /api/student/today': ['student'], 'POST /api/student/sessions': ['student'], 'GET /api/student/sessions/:id': ['student'],
   'POST /api/student/sessions/:id/attempts': ['student'], 'POST /api/student/sessions/:id/complete': ['student'],
   // Lessons in the new format (docs/LESSON_FORMAT.md section 11): the operator's, and what a parent may read. No student route.
-  'GET /api/operator/lessons': ['operator'], 'GET /api/operator/lessons/:lesson/:version': ['operator'],
+  'GET /api/operator/lessons': ['operator'], 'GET /api/operator/lessons/:lesson/:version': ['operator'], 'GET /api/operator/lessons/:lesson/:version/print': ['operator'],
   'POST /api/operator/lessons/:lesson/:version/release': ['operator'], 'POST /api/operator/lessons/:lesson/:version/withdraw': ['operator'],
-  'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'],
+  'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version/print': ['parent'],
   // Part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a lesson to a child; the child opens its worksheet.
   'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],
   'POST /api/parent/children/:id/child-lessons/:lesson/:version/stop': ['parent'], 'POST /api/parent/children/:id/child-lessons/:lesson/:version/bring-back': ['parent'],
-  'GET /api/student/worksheets': ['student'], 'GET /api/student/worksheets/:lesson/:version': ['student'],
+  'GET /api/student/worksheets': ['student'], 'GET /api/student/worksheets/:lesson/:version': ['student'], 'GET /api/student/worksheets/:lesson/:version/print': ['student'],
   // Part L3b: a child's drafts and tries, and the parent's reading of them.
   'GET /api/student/worksheets/:lesson/:version/work': ['student'], 'POST /api/student/worksheets/:lesson/:version/drafts': ['student'],
   'POST /api/student/worksheets/:lesson/:version/clear': ['student'], 'POST /api/student/worksheets/:lesson/:version/tries': ['student'],

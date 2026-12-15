@@ -278,3 +278,9 @@ svg.figure-drawing .one { fill: var(--sun); }
 .work-tries li[data-result="right"] strong { color: var(--good); }
 .work-tries li[data-result="wrong"] strong { color: var(--warn); }
 .work-words { margin: 0.4rem 0 0.4rem 0; padding: 0.5rem 0.75rem; background: var(--page); border-left: 4px solid var(--line-strong); border-radius: var(--radius-small); white-space: pre-wrap; }
+
+/* The print pages of a lesson (docs/LESSON_FORMAT_L4.md). The page itself is styled by its author, inside the frame. */
+.print-bar { margin: 0.75rem 0; }
+.print-choice[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.print-holder { margin: 0.75rem 0 2rem; }
+.print-frame { display: block; width: 100%; max-width: 8.5in; min-height: 20rem; margin: 0 auto; border: 1px solid var(--line); background: #FFFFFF; }

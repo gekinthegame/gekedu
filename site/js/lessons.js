@@ -3,11 +3,13 @@
 //     release those exact files, withdraw a released version.
 //   Parent: read the released lessons and their reading sheets, give a version to a child, who
 //     can then open and answer its worksheet, and read that child's work (docs/LESSON_FORMAT_L3.md).
+//   Both: see and print the lesson's print pages (docs/LESSON_FORMAT_L4.md).
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { supersede } from './identity.js';
 import { sheetView } from './sheet-view.js';
 import { childWorkScreen } from './child-work.js';
+import { printScreen } from './print-view.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -24,8 +26,15 @@ const BLOCKER = {
 const opening = (error, fn) => (e) => { supersede(); return act(e.currentTarget, error, fn); };
 const line = (lesson) => `${lesson.lessonId}, ${lesson.standard}, version ${lesson.version}`;
 
-/** One lesson version's reading sheet. `stateText` says what this version is; `actions` are the cards under the sheet. */
-function sheetScreen({ lesson, sheet, files }, render, stateText, actions = []) {
+/**
+ * One lesson version's reading sheet. `stateText` says what this version is; `actions` are the
+ * cards under the sheet. `print` is { url, again }: where this reader's print pages are, and how
+ * to draw this lesson afresh on the way back.
+ */
+function sheetScreen({ lesson, sheet, files }, render, stateText, actions, print) {
+  const printError = h('p', { class: 'error', id: 'lesson-print-error', role: 'alert' });
+  // Opening the print pages supersedes what this page asked for before, as opening a lesson does.
+  const openPrint = (e) => { supersede(); return act(e.currentTarget, printError, () => printScreen(print.url, print.again)); };
   show(
     h('div', { class: 'row spread' }, h('h1', { id: 'lesson-title' }, lesson.title), h('button', { class: 'plain', id: 'lesson-back', onclick: () => render() }, 'Back')),
     h('p', { id: 'lesson-state' }, `${line(lesson)}. ${stateText}`),
@@ -42,7 +51,12 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions = []) 
       h('h2', {}, 'Files'),
       h('p', { class: 'muted', id: 'lesson-identity' }, `Identity of these files: ${lesson.sha256}`),
       h('ul', { class: 'list', id: 'lesson-files' }, files.map((file) => h('li', {}, h('span', {}, file.path), h('span', { class: 'muted' }, ` ${file.bytes} bytes`)))),
-      h('p', { class: 'muted' }, 'The print pages are not shown here. They are the files in the lesson’s print folder on this computer; the checker holds their words and drawings to the lesson.')) : null,
+      h('p', { class: 'muted' }, 'The checker holds the words and drawings of the print pages to the lesson.')) : null,
+    h('section', { class: 'card', id: 'lesson-print-card' },
+      h('h2', {}, 'Print pages'),
+      h('p', { class: 'muted' }, 'The student sheet and the parent guide, as their author laid them out, to read on the screen or print. The guide holds the answers; it is never sent to a child.'),
+      h('p', {}, h('button', { class: 'plain', id: 'lesson-print', onclick: openPrint }, 'See and print them')),
+      printError),
     actions,
   );
 }
@@ -50,7 +64,7 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions = []) 
 export async function operatorLessonsCard(render) {
   const { lessons, importProblems } = await api('GET', '/api/operator/lessons');
   const error = h('p', { class: 'error', id: 'lessons-error', role: 'alert' });
-  const open = (lesson) => opening(error, async () => {
+  const showLesson = async (lesson) => {
     const data = await api('GET', lessonUrl('/api/operator/lessons', lesson));
     const problem = h('p', { class: 'error', id: 'lesson-error', role: 'alert' });
     const reason = h('input', { type: 'text', id: 'withdraw-lesson-reason', maxlength: '200', autocomplete: 'off' });
@@ -78,8 +92,10 @@ export async function operatorLessonsCard(render) {
         }) }, 'Withdraw it')),
         problem));
     }
-    sheetScreen(data, render, `${STATE[data.lesson.state]}.${data.lesson.state === 'withdrawn' ? ` Withdrawn ${when(data.lesson.withdrawnAt)}: ${data.lesson.withdrawnReason}` : ''}`, actions);
-  });
+    sheetScreen(data, render, `${STATE[data.lesson.state]}.${data.lesson.state === 'withdrawn' ? ` Withdrawn ${when(data.lesson.withdrawnAt)}: ${data.lesson.withdrawnReason}` : ''}`, actions,
+      { url: `${lessonUrl('/api/operator/lessons', lesson)}/print`, again: () => showLesson(lesson) });
+  };
+  const open = (lesson) => opening(error, () => showLesson(lesson));
   return h('section', { class: 'card', id: 'operator-lessons' },
     h('h2', {}, 'Lessons in the new format'),
     h('p', { class: 'muted' }, 'Lesson folders in content/lessons on this computer are checked each time the server starts. The ones the checker accepts arrive here as drafts. Nothing here says anything about any family.'),
@@ -139,7 +155,7 @@ export async function parentLessonsCard(render) {
   const showLesson = async (lesson) => {
     const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
     const card = await giveCard(data.lesson, () => showLesson(lesson));
-    sheetScreen(data, render, 'Released.', [card]);
+    sheetScreen(data, render, 'Released.', [card], { url: `${lessonUrl('/api/parent/lesson-library', lesson)}/print`, again: () => showLesson(lesson) });
   };
   const open = (lesson) => opening(error, () => showLesson(lesson));
   return h('section', { class: 'card', id: 'lesson-library-card' },

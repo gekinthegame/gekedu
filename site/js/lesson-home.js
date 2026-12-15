@@ -7,6 +7,7 @@ import { identity, setIdentity, markSignedOut, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
+import { printScreen } from './print-view.js';
 
 /**
  * "I'm done". What is waiting is sent first. Then the server is asked to end this sign-in. If the
@@ -160,7 +161,10 @@ function worksheetCard(render, error, sheet) {
     h('h2', {}, sheet.title),
     // From this tap on, a worksheet asked for earlier is out of date: its slower reply must not
     // replace the one chosen now (audit finding L3a-R1).
-    h('button', { class: 'worksheet-open', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => worksheetScreen(render, sheet)); } }, 'Open the worksheet'));
+    h('div', { class: 'row' },
+      h('button', { class: 'worksheet-open', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => worksheetScreen(render, sheet)); } }, 'Open the worksheet'),
+      // The sheet on paper, as its author laid it out. The server sends a child the student sheet only (docs/LESSON_FORMAT_L4.md).
+      h('button', { class: 'plain worksheet-print', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => printScreen(`/api/student/worksheets/${encodeURIComponent(sheet.lessonId)}/${sheet.version}/print`, render)); } }, 'Print it')));
 }
 
 export async function studentHome(render, { offline = false } = {}) {
