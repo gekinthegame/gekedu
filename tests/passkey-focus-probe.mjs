@@ -37,19 +37,46 @@ const RECORD = `(() => { window.__passkey = []; const held = navigator.credentia
 
 const workers = [];
 const stopWorkers = () => { for (const worker of workers.splice(0)) worker.kill('SIGKILL'); };
+// Whatever this probe has open now (a Chrome, a server), each as the function that closes it.
+const open = new Set();
+/** Open something and remember how to close it; the returned function closes it once. */
+function opened(close) {
+  const once = async () => { if (open.delete(once)) await close(); };
+  open.add(once);
+  return once;
+}
+let ending = null;
+/** End the probe: stop the workers, close everything still open, and only then exit. Used for every way out. */
+function finish(code) {
+  ending ??= (async () => {
+    stopWorkers();
+    await Promise.allSettled([...open].map((close) => close()));
+    process.exit(code);
+  })();
+  return ending;
+}
+// A last resort if the process is ended some other way: workers are killed at once (closing a browser cannot be done here).
 process.on('exit', stopWorkers);
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { stopWorkers(); process.exit(1); });
-setTimeout(() => { say('The time limit was reached; stopping.'); stopWorkers(); process.exit(2); }, LIMIT_MS).unref();
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { say(`Stopped by ${signal}; closing what is open.`); finish(1); });
+setTimeout(() => { say('The time limit was reached; closing what is open.'); finish(2); }, LIMIT_MS).unref();
+const stopping = () => ending !== null;
 
 async function signUps() {
   const results = [];
-  for (let round = 0; round < ROUNDS; round += 1) {
-    const browser = await launchChrome();
-    const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0' } });
+  for (let round = 0; round < ROUNDS && !stopping(); round += 1) {
+    // Each is remembered from the moment it is asked for, before it is ready, so that a stop while
+    // one is starting, or a server that does not start, still closes whatever came to exist.
+    const launching = launchChrome();
+    const closeBrowser = opened(async () => { const made = await launching.catch(() => null); if (made) await made.close(); });
+    let closeServer = async () => {};
     try {
+      const browser = await launching;
+      const starting = runServer({ env: { GEK_TEST_SEED_PACKS: '0' } });
+      closeServer = opened(async () => { const made = await starting.catch(() => null); if (made) await made.stop(); });
+      const server = await starting;
       const operator = await browser.openPage('operator');
       await operatorOpensSignup(operator, server);
-      for (let n = 0; n < SIGNUPS; n += 1) {
+      for (let n = 0; n < SIGNUPS && !stopping(); n += 1) {
         const context = (await browser.cdp.send('Target.createBrowserContext')).browserContextId;
         const page = await browser.openPage(`family-${round}-${n}`, context);
         await page.goto(`${server.siteOrigin}/#/signup`);
@@ -61,8 +88,8 @@ async function signUps() {
         results.push({ shown: shown ?? 'nothing in 9 seconds', calls: await page.eval('window.__passkey') });
       }
     } finally {
-      await server.stop();
-      await browser.close();
+      await closeServer();
+      await closeBrowser();
     }
   }
   return results;
@@ -80,7 +107,8 @@ try {
   for (const [i, r] of results.entries()) say(`  ${i + 1}. ${r.shown}  ${JSON.stringify(r.calls)}`);
   say(`\n${good} of ${results.length} sign-ups succeeded. Load at the end: ${os.loadavg().map((n) => n.toFixed(1)).join(' ')}`);
   if (good !== results.length) code = 1;
-} finally {
-  stopWorkers();
+} catch (err) {
+  // A stop closes the browser under the work in hand, which then fails; that is the stop, not a finding.
+  if (!stopping()) { say(`The probe itself failed: ${err?.stack ?? err}`); code = 3; }
 }
-process.exit(code);
+await finish(code);
