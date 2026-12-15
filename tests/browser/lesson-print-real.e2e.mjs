@@ -74,6 +74,13 @@ try {
         assert.ok(look.elements > 20 && look.words > 200 && look.rules > 5 && look.pageRule, `${rel}: ${JSON.stringify(look)}`);
         assert.ok(look.drawn && look.pictures.every(Boolean), `${rel}: a drawing or picture is not drawn`);
         assert.ok(look.wide, `${rel}: the page is wider than its frame`);
+        // The same frame as the printer is given it: the author's print rules on, everything still drawn.
+        await operator.send('Emulation.setEmulatedMedia', { media: 'print' });
+        const paper = await operator.eval(LOOK);
+        const sheetPadding = await operator.eval("(() => { const doc = document.querySelector('#print-frame').contentDocument; const sheet = doc.querySelector('.sheet'); return sheet ? doc.defaultView.getComputedStyle(sheet).paddingTop : null; })()");
+        await operator.send('Emulation.setEmulatedMedia', { media: '' });
+        assert.ok(paper.drawn && paper.pictures.every(Boolean) && paper.font === look.font && paper.pageRule, `${rel} under print media: ${JSON.stringify(paper)}`);
+        if (sheetPadding !== null) assert.equal(sheetPadding, '0px', `${rel}: the author's "@media print { .sheet { padding: 0 } }" applies under print media`);
         console.log(`       ${rel}: ${look.elements} elements, ${look.svgs} drawings, ${look.pictures.length} pictures, font ${look.font.split(',')[0]}`);
         pages += 1;
       }

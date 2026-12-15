@@ -123,7 +123,7 @@ try {
     assert.deepEqual(expectedPolicyNoise(operator.problems), []);
   });
 
-  await step('P6, P7, P10 a parent sees the same pages; Print prints the frame and nothing else', async () => {
+  await step('P6, P7, P10 a parent sees the same pages; under print media the author\'s print rules apply; Print prints the frame and nothing else', async () => {
     await home.eval('location.reload(); true');
     await home.waitFor('#lesson-library-list .lesson-preview');
     await home.eval(WATCH);
@@ -142,6 +142,16 @@ try {
     await shown(home, 'print/parent-guide.html');
     const guide = await asAuthored(home, { guide: true });
     assert.match(guide, /TEST PARENT GUIDE/);
+
+    // What the printer is given: the same frame under the browser's print media. The author's print
+    // rule from the linked stylesheet takes over, and the other styles, the picture and the page rule stay.
+    await home.send('Emulation.setEmulatedMedia', { media: 'print' });
+    const onPaper = await frameEval(home, LOOK);
+    await home.send('Emulation.setEmulatedMedia', { media: '' });
+    assert.equal(onPaper.spacing, '1px', 'the author\'s @media print rule applies in the frame');
+    assert.deepEqual([onPaper.font, onPaper.border, onPaper.colour, onPaper.pageRule, onPaper.sheets], ['"Courier New", monospace', 'rgb(1, 2, 3)', 'rgb(4, 5, 6)', true, 2], 'every style is still there for the printer');
+    assert.deepEqual(onPaper.picture, [[true, 2, 3]], 'the picture is still there for the printer');
+    assert.equal((await frameEval(home, LOOK)).spacing, '3px', 'and the screen rule is back afterwards');
 
     assert.equal(await home.eval("document.querySelector('#print-button').disabled"), false);
     await frameEval(home, "window.__prints = []; win.print = () => window.__prints.push('frame'); window.print = () => window.__prints.push('screen'); return true;");

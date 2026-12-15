@@ -145,13 +145,13 @@ allow-list is `site/js/print-page.js`:
 | P1 | A parent gets the student and guide pages of a released version, with their stylesheets; the bytes equal the stored files |
 | P2 | A child gets only student pages, only for a lesson given to them and not stopped, only while released; stopped, withdrawn, another child's, another family's and a missing version all give `404` |
 | P3 | No reply to a child holds the guide's path, its text, or any key text: searched for in the whole reply for every stored lesson |
-| P4 | A parent cannot get a draft; can get a withdrawn version only when a child of the family was given it; an operator gets any state |
+| P4 | A parent gets released versions only: a draft, a withdrawn version and a missing one all give `404`. An operator gets any state |
 | P5 | Every route refuses the other roles and a signed-out visitor |
 | P6 | In real Chrome under the real policy: each stored lesson's pages show with the author's stylesheet applied (font, a figure, the banner picture), no policy violation and no script error |
 | P7 | The allow-list drops nothing from any stored lesson's pages: the frame holds the same words, elements and attributes as the author's file read by the browser by itself |
 | P8 | A page holding a refused element, an `on…` attribute, an outside address or a script address is not shown, is not printable, and the screen says so. These pages are made for the test; the checker would not let them in |
 | P9 | Nothing in the frame can run script: a planted script and a planted handler do not run |
-| P10 | **Print** prints the frame (the call reaches the frame's own print); the bar is not part of what is printed |
+| P10 | **Print** prints the frame (the call reaches the frame's own print); the bar is not part of what is printed. Under the browser's print media the frame still has every style, picture and the author's `@page` rule, and the author's `@media print` rules apply |
 | P11 | The child's "Print it" is on the home beside every worksheet they were given; printing needs no marking rules |
 | P12 | Removing any one safeguard makes a named test fail |
 | P13 | Scanner at or above 90 on every scope |
@@ -171,6 +171,12 @@ is no lessons folder. It should be run whenever the author hands over print page
 
 ### 3.6 Limits, stated plainly
 
+- **No printed output was made by machine.** The tests put the frame under Chrome's print
+  media and read the styles there, which shows the author's print rules, pictures and page
+  rule reach the printer's side of the browser. They do not make a PDF or a page: Chrome's
+  PDF command for tests prints a whole tab and cannot be pointed at a frame, and a PDF of the
+  whole screen would be a different thing from what the Print button prints, so none was made
+  in its place (Codex's note, room #487).
 - What paper comes out depends on the browser's print dialog and the printer. The checks prove
   the frame holds the author's page and that Print is asked for; nobody has yet looked at a
   printed page. The parent's eye on a real print is part of accepting L4a.
