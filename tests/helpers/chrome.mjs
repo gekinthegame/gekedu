@@ -66,6 +66,7 @@ export class Page {
     await this.send('Log.enable');
     await this.send('Network.enable');
     await this.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+    await this.send('Page.addScriptToEvaluateOnNewDocument', { source: PASSKEY_WHEN_FOCUSED });
     await this.send('WebAuthn.enable');
     await this.newAuthenticator();
   }
@@ -122,7 +123,12 @@ export class Page {
   }
 
   async hash(hash) { await this.eval(`location.hash = ${JSON.stringify(hash)}`); await sleep(80); }
-  async click(selector) { await this.waitFor(selector); await this.eval(`document.querySelector(${JSON.stringify(selector)}).click()`); }
+  async click(selector) {
+    await this.waitFor(selector);
+    // The window this page is in is made the front one first: Chrome asks that of a passkey request (see PASSKEY_WHEN_FOCUSED).
+    await this.send('Page.bringToFront');
+    await this.eval(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  }
   async type(selector, value) {
     await this.waitFor(selector);
     await this.eval(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); el.value = ${JSON.stringify(value)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
@@ -139,6 +145,32 @@ export class Page {
     writeFileSync(path.join(SHOTS, `${name}.png`), Buffer.from(data, 'base64'));
   }
 }
+
+/**
+ * On a busy computer Chrome can refuse a passkey request made on a page it opened a moment ago,
+ * with "NotAllowedError: ... the page does not have focus", although the page says it has focus and
+ * focus emulation is on: the browser's own record of the focus arrives late. Seen on 2026-12-15 at
+ * a load of 30 and more, in about one sign-up in three; never the application's doing. A person at a
+ * real window does not meet it. Two things together ended it in 18 sign-ups of 18 under that load:
+ * every click first brings its page's window to the front, and that one refusal, and no other, is
+ * asked again for up to three seconds. Asking again alone did not help, and bringing to the front
+ * alone helped only in part. A passkey request refused for any other reason fails as before.
+ */
+const PASSKEY_WHEN_FOCUSED = `(() => {
+  const held = navigator.credentials;
+  if (!held || held.__askedAgain) return;
+  const again = (real) => async (options) => {
+    for (let tries = 0; ; tries += 1) {
+      try { return await real(options); } catch (err) {
+        if (tries >= 30 || err.name !== 'NotAllowedError' || !/does not have focus/.test(err.message)) throw err;
+        await new Promise((go) => setTimeout(go, 100));
+      }
+    }
+  };
+  held.create = again(held.create.bind(held));
+  held.get = again(held.get.bind(held));
+  held.__askedAgain = true;
+})()`;
 
 /** Start Chrome with a throwaway profile. Returns { cdp, version, openPage, close }. */
 export async function launchChrome() {
