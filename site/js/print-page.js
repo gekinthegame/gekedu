@@ -7,54 +7,14 @@
 // the site's security policy forbids: stylesheet text becomes a stylesheet object, and a style
 // attribute is set through the element's style object.
 
+import { cssProblem, elementProblem, attrProblem, headProblem } from './print-rules.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const HTML_NS = 'http://www.w3.org/1999/xhtml';
-const words = (text) => new Set(text.split(/\s+/).filter(Boolean));
-
-const HTML_TAGS = words(`main header footer section article aside nav div span p h1 h2 h3 h4 h5 h6 ul ol li dl dt dd
-  strong em b i u s small sub sup br hr wbr blockquote q cite pre code kbd abbr mark time figure figcaption
-  table caption colgroup col thead tbody tfoot tr th td img a label input textarea`);
-const SVG_TAGS = words('svg g line text tspan circle ellipse rect path polyline polygon title desc defs marker use');
-const HTML_ATTRS = words(`class id lang dir role alt title hidden colspan rowspan span scope headers start reversed value
-  width height for type disabled readonly size maxlength rows cols`);
-const SVG_ATTRS = words(`class id lang role xmlns xmlns:xlink viewBox preserveAspectRatio width height x y x1 y1 x2 y2 cx cy r rx ry d points
-  dx dy transform fill fill-opacity fill-rule stroke stroke-width stroke-linecap stroke-linejoin stroke-dasharray stroke-dashoffset
-  stroke-opacity stroke-miterlimit opacity font-size font-weight font-family font-style text-anchor dominant-baseline letter-spacing
-  textLength lengthAdjust marker-start marker-mid marker-end markerWidth markerHeight markerUnits refX refY orient focusable
-  vector-effect shape-rendering text-rendering paint-order clip-rule visibility display`);
-/** The kinds of box a print page may draw for an answer. None of them can send anything. */
-const INPUT_TYPES = words('text number checkbox radio');
-/** A picture carried inside the page itself, as the lesson checker allows. */
-const PICTURE_DATA = /^data:image\/(png|webp|jpeg|gif);base64,[A-Za-z0-9+/=]+$/;
-const HEAD_TAGS = words('title meta link style');
-
-/** Why this stylesheet text cannot be used, or null. The same rules as the lesson checker's. */
-export function cssProblem(css) {
-  if (/@import/i.test(css)) return 'uses @import';
-  if (/image-set\s*\(|expression\s*\(/i.test(css)) return 'uses image-set or expression';
-  for (const m of css.matchAll(/url\(\s*["']?([^"')]*)/gi)) if (!PICTURE_DATA.test(m[1].trim()) && !m[1].trim().startsWith('#')) return 'fetches a file with url()';
-  return null;
-}
-
-/** Why this attribute cannot be copied, or null. */
-function attrProblem(el, name, value) {
-  const tag = el.localName;
-  const svg = el.namespaceURI === SVG_NS;
-  if (/^on/i.test(name)) return 'is a handler';
-  if (/javascript\s*:/i.test(value)) return 'holds a script address';
-  if (name === 'style') return cssProblem(value);
-  if (/url\s*\(/i.test(value) && cssProblem(value)) return 'points outside the page';
-  if (name.startsWith('data-') || name.startsWith('aria-')) return null;
-  if (name === 'href' || name === 'xlink:href') return (tag === 'a' || tag === 'use') && value.trim().startsWith('#') ? null : 'points outside the page';
-  if (name === 'src') return tag === 'img' && PICTURE_DATA.test(value.trim()) ? null : 'points outside the page';
-  if (tag === 'input' && name === 'type') return INPUT_TYPES.has(value.toLowerCase()) ? null : 'is a kind of box a print page may not have';
-  return (svg ? SVG_ATTRS : HTML_ATTRS).has(name) ? null : 'is not one a print page may have';
-}
-
 /** Copy the allowed attributes of `from` onto `to`, noting each one refused. */
 function copyAttrs(from, to, refused) {
   for (const attr of from.attributes) {
-    const why = attrProblem(from, attr.name, attr.value);
+    const why = attrProblem(from.localName, from.namespaceURI === SVG_NS, attr.name, attr.value);
     if (why) refused.push(`<${from.localName} ${attr.name}> ${why}`);
     else if (attr.name === 'style') to.style.cssText = attr.value;
     else if (attr.namespaceURI) to.setAttributeNS(attr.namespaceURI, attr.name, attr.value);
@@ -69,8 +29,9 @@ function copyNode(node, doc, refused) {
   if (node.nodeType === 3) return doc.createTextNode(node.data);
   if (node.nodeType !== 1) return null;
   const svg = node.namespaceURI === SVG_NS;
-  if (!(svg ? SVG_TAGS : node.namespaceURI === HTML_NS ? HTML_TAGS : new Set()).has(node.localName)) {
-    refused.push(`<${node.localName}> is not an element a print page may have`);
+  const why = elementProblem(node.localName, svg ? 'svg' : node.namespaceURI === HTML_NS ? 'html' : 'other');
+  if (why) {
+    refused.push(`<${node.localName}> ${why}`);
     return null;
   }
   const el = svg ? doc.createElementNS(SVG_NS, node.localName) : doc.createElement(node.localName);
@@ -82,24 +43,35 @@ function copyNode(node, doc, refused) {
   return el;
 }
 
-/** The page's stylesheets in its own order, as text; a link to a stylesheet that was not sent is a refusal. */
+/**
+ * The page's stylesheets in its own order: each one's text and the media it is for (as the author
+ * wrote on its <link> or <style>; empty means all). A link to a stylesheet that was not sent is a refusal.
+ * @returns {{ css: string, media: string }[]}
+ */
 function sheetsOf(head, styles, refused) {
   const sheets = [];
   for (const el of head.children) {
     const tag = el.localName;
-    if (!HEAD_TAGS.has(tag)) refused.push(`<${tag}> is not an element a print page's head may have`);
-    else if (tag === 'meta' && el.hasAttribute('http-equiv')) refused.push('<meta http-equiv> is not allowed');
-    else if (tag === 'style') sheets.push(el.textContent);
+    const media = el.getAttribute('media') ?? '';
+    const why = headProblem(tag, Object.fromEntries([...el.attributes].map((attr) => [attr.name, attr.value])));
+    if (why) refused.push(why);
+    else if (tag === 'style') sheets.push({ css: el.textContent, media });
     else if (tag === 'link') {
       const name = el.getAttribute('href') ?? '';
-      if ((el.getAttribute('rel') ?? '').toLowerCase() !== 'stylesheet') refused.push('<link> is not a stylesheet');
-      else if (!Object.hasOwn(styles, name)) refused.push(`<link href="${name.slice(0, 60)}"> names a stylesheet that was not sent`);
-      else sheets.push(styles[name]);
+      if (!Object.hasOwn(styles, name)) refused.push(`<link href="${name.slice(0, 60)}"> names a stylesheet that was not sent`);
+      else sheets.push({ css: styles[name], media });
     }
   }
-  for (const css of sheets) if (cssProblem(css)) refused.push(`a stylesheet ${cssProblem(css)}`);
+  for (const { css } of sheets) if (cssProblem(css)) refused.push(`a stylesheet ${cssProblem(css)}`);
   return sheets;
 }
+
+/** The stylesheet objects for `sheets`, made by `doc`'s own window, each for the media its author gave it. */
+const sheetObjects = (sheets, doc) => sheets.map(({ css, media }) => {
+  const sheet = new doc.defaultView.CSSStyleSheet({ media });
+  sheet.replaceSync(css);
+  return sheet;
+});
 
 /**
  * Make the author's page ready to put into `doc`, the application's own empty document.
@@ -130,11 +102,7 @@ export function printPage(html, styles, doc) {
     }
     doc.title = title;
     doc.body.replaceChildren(...body.childNodes);
-    doc.adoptedStyleSheets = sheets.map((css) => {
-      const sheet = new doc.defaultView.CSSStyleSheet();
-      sheet.replaceSync(css);
-      return sheet;
-    });
+    doc.adoptedStyleSheets = sheetObjects(sheets, doc);
   };
   return { refused: [...new Set(refused)], title, put };
 }

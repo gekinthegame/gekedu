@@ -109,6 +109,24 @@ test('P3: nothing of the guide or the key is in what a child is sent, nor a styl
   assert.ok(JSON.stringify(parents).includes('data-answer='), 'the parent is sent the guide');
 });
 
+test('P1: a stylesheet named with a character reference is sent, and a link inside a comment asks for nothing (audit finding L4a-2)', async () => {
+  const db = memoryDatabase();
+  const desk = await operatorOf(db);
+  const family = await directFamily(db, null, { children: ['Adabelle'], approve: false, bystander: false });
+  const folder = await importWithPages(db, versioned(1), (files) => {
+    for (const rel of Object.keys(files).filter((r) => r.endsWith('.html'))) {
+      files[rel] = files[rel].replace('href="sheet.css"', 'href="sh&#101;et.css"').replace('</head>', '<!-- <link rel="stylesheet" href="missing.css"> --></head>');
+    }
+  });
+  assert.deepEqual(reply(await release(desk, folder.identity)), [200, null]);
+  assert.equal((await give(family.parent, folder.identity, family.children)).status, 200);
+  for (const res of [await family.parent.get(PARENT()), await desk.get(DESK()), await (await family.studentFor(family.children[0])).get(CHILD())]) {
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.json.styles, { 'sheet.css': stored(folder, 'print/sheet.css') });
+    assert.ok(res.json.pages.every((page) => page.html.includes('href="sh&#101;et.css"') && page.html.includes('missing.css')), 'the pages are sent as stored');
+  }
+});
+
 test('P4: a parent is sent released versions only; the operator is sent any version', async () => {
   const { db, desk, parent } = await setting();
   await importLessons(db, [versioned(2)]);

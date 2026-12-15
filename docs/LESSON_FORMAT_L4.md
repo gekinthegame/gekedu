@@ -92,7 +92,12 @@ GET /api/operator/lessons/:lesson/:version/print
   read from the stored version. The child's route builds its list from `print.student` only;
   the guide's path is never looked up for a child.
 - `styles` holds the stylesheets those pages link, by the plain names the checker allows. A
-  stylesheet that only the guide links is not sent to a child.
+  stylesheet that only the guide links is not sent to a child. Which stylesheets a page links
+  is read (`api/src/print-links.js`) exactly as the lesson checker's own reader reads the
+  page: the same tags, attributes and character references, with comments and the text of
+  `<script>` and `<style>` passed over. The checker accepted the page on that reading and made
+  sure each linked stylesheet is in the folder. The application may not load the checker
+  (K12), so the reading is written out again and a test holds the two to the same answer.
 - If a listed page or a linked stylesheet is not in the store, the reply is
   `409 content_unavailable`; a lesson is never sent in part.
 - Nothing is rewritten on the server. The bytes are the ones whose identity the parent
@@ -119,8 +124,12 @@ allow-list is `site/js/print-page.js`:
   only on `img` and only an embedded `data:image` picture; `href` only `#…`; no `on…`
   attribute; no value that fetches with `url()`; `style` only through the style object. In the
   head: `title`, `meta` (not `http-equiv`), a stylesheet link to a stylesheet that was sent,
-  and `style`. Stylesheet text is held to the checker's own rules (no `@import`, no `url()`
-  but an embedded picture). Comments are not copied.
+  and `style`. A `<link>` or `<style>` may carry `media` and `type="text/css"` and nothing
+  else; its `media` is kept, so a stylesheet for print only does not apply on the screen.
+  Stylesheet text is held to the checker's rules (no `@import`, no `url()` but an embedded
+  picture or a place in the page), read twice: as written, and with its backslash escapes
+  read the way a browser reads them, so `u\72l(` is seen as `url(`. Every function that can
+  fetch is refused, not only `image-set`. Comments are not copied.
 - **Fail closed (choice).** If copying a page would drop any element or attribute, the page is
   not shown and not printable; the screen says "This page cannot be shown here" and names what
   was refused. A parent never prints a page the application has quietly altered. For a page
@@ -153,6 +162,7 @@ allow-list is `site/js/print-page.js`:
 | P9 | Nothing in the frame can run script: a planted script and a planted handler do not run |
 | P10 | **Print** prints the frame (the call reaches the frame's own print); the bar is not part of what is printed. Under the browser's print media the frame still has every style, picture and the author's `@page` rule, and the author's `@media print` rules apply |
 | P11 | The child's "Print it" is on the home beside every worksheet they were given; printing needs no marking rules |
+| P14 | A reader whose lesson stops being available while its print pages are open (a version withdrawn, say) is told so when they press Back, and a second press goes to their first screen |
 | P12 | Removing any one safeguard makes a named test fail |
 | P13 | Scanner at or above 90 on every scope |
 
@@ -192,6 +202,43 @@ is no lessons folder. It should be run whenever the author hands over print page
 - The allow-list is the builder's reading of what the format's pages use. An author's page
   that uses something new will be refused on the screen (not silently changed) until the
   list is widened.
+
+### 3.7 After Codex's early findings (room message #504, 2026-12-15)
+
+Found on commit 1d86968 with pages the lesson checker accepts; all three reproduced by Codex.
+
+| Finding | Repair |
+| --- | --- |
+| **L4a-1.** A `<style media="print">` lost its `media`, so print-only rules applied on the screen | The `media` of a `<link>` or `<style>` is given to the stylesheet object. Any other attribute on them is a refusal, because it could change whether the stylesheet applies (`title`, `disabled`) |
+| **L4a-2.** The server found stylesheet links with a loose pattern: it missed `href="sh&#101;et.css"` (every page then refused for want of its stylesheet) and took a link inside a comment for a real one (the whole lesson then `content_unavailable`) | The server reads links as the checker's reader does (section 3.2), and a test compares the two readings on the same pages |
+| **L4a-3.** `background-image: u\72l("/probe.png")` passed the rules and the browser fetched the file from the site | Stylesheet text, style attributes and drawing attributes are read again with their escapes resolved; more fetching functions are refused |
+
+**The lesson checker had the same gap as L4a-3**, and more widely it accepted pages the
+print screen would refuse (an unknown element or attribute, a `<style title>`). Codex asked
+that the gap not be left open (room message #509). It is closed in a separate change to the
+checker, named `gek-lesson-check/2`:
+
+- What a print page may hold is now one list, `site/js/print-rules.js`, with no browser in
+  it. The print screen copies by it and the checker accepts by it (new rule
+  `print-showable`; the checker's stylesheet rule now reads escapes too). The application
+  still loads nothing of the checker; it is the checker that reads the site's list.
+- The checker records that list's fingerprint. A test fails if the list changes without the
+  checker's name being raised, so the two cannot drift apart unnoticed.
+- Because the name changed, every draft is checked again when the server next starts, and a
+  draft that the new rules refuse is not offered for release. Released versions keep their
+  record and are not re-judged. All 12 lesson folders on this computer on 2026-12-15 pass
+  the new checker with their identities unchanged.
+- **A limit that remains.** The checker reads a page with its own small reader, the screen
+  with the browser. Where the two read differently the screen refuses: it never shows a
+  page it has not judged whole. Known case: a named character reference the checker's
+  reader does not know (it knows `amp`, `lt`, `gt`, `quot`, `apos`, `nbsp` and numbers),
+  such as `&period;` inside a stylesheet's name. The checker then finds no such file and
+  refuses the lesson at import, which is the earlier and better place.
+
+A fourth finding followed (room message #506): a parent has a lesson's print pages open, the
+operator withdraws that version, the parent presses Back; the lesson can no longer be drawn,
+the failure was not caught, and Back did nothing. Repair: Back says the lesson cannot be
+opened now and that pressing Back again goes to the start; the second press does (P14).
 
 ## 4. Questions for the author (Clapp), and the answers (room message #483, 2026-12-15)
 

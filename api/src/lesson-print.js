@@ -12,9 +12,8 @@ import { HttpError } from './http.js';
 import { scoped, shared } from './scope.js';
 import { fromBase64 } from './lessons.js';
 import { openRow, versionOf } from './child-lessons.js';
+import { stylesheetLinks } from './print-links.js';
 
-/** The names a page's stylesheet links may have: plain file names in the print folder, as the lesson checker requires. */
-const SHEET_LINK = /<link\b[^>]*?\bhref\s*=\s*["']?([a-z0-9][a-z0-9._-]{0,60}\.css)["'\s>]/gi;
 const textOf = (file) => new TextDecoder().decode(fromBase64(file.content));
 
 /**
@@ -36,7 +35,7 @@ async function printOf(q, row, guide) {
   for (const { kind, path } of wanted) {
     const html = await read(path);
     pages.push({ kind, path, html });
-    for (const [, name] of html.matchAll(SHEET_LINK)) if (!(name in styles)) styles[name] = await read(`print/${name}`);
+    for (const name of stylesheetLinks(html)) if (!Object.hasOwn(styles, name)) styles[name] = await read(`print/${name}`);
   }
   return { lessonId: row.lesson_id, version: row.version, sha256: row.sha256, title: row.title, pages, styles };
 }

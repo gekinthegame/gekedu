@@ -4,7 +4,8 @@
 // print pages as their author laid them out, and print them; a page holding something a print
 // page may not have is not shown at all; nothing in a shown page can run.
 // The lesson is invented and labelled TEST. Its pages use every way a page may carry style: the
-// linked stylesheet, a <style> element, a style attribute, and a picture inside the page.
+// linked stylesheet, a <style> element, a <style> for print only, a style attribute, and a picture
+// inside the page.
 //
 //   node tests/browser/lesson-print.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer } from '../helpers/server.mjs';
 import { PICTURES } from '../helpers/client.mjs';
 import { operatorOpensSignup, familySignsUp } from '../helpers/lesson-page.mjs';
-import { lessonRoot, noGame } from '../helpers/lesson-library.mjs';
+import { lessonRoot, noGame, versioned } from '../helpers/lesson-library.mjs';
 
 const DOT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEklEQVR4nGP8z8Dwn4GBgYEBAA4EAQF7m2rJAAAAAElFTkSuQmCC';
 const SHEET_CSS = 'body { font-family: "Courier New", monospace; margin: 0; }\nh1 { letter-spacing: 3px; }\n@page { size: letter portrait; margin: 0.5in; }\n@media print { h1 { letter-spacing: 1px; } }\n';
@@ -22,10 +23,12 @@ function styledPages(pages) {
   pages['print/sheet.css'] = SHEET_CSS;
   for (const rel of Object.keys(pages).filter((r) => r.endsWith('.html'))) {
     pages[rel] = pages[rel]
-      .replace('</head>', '<style>h1 { border-top: 7px solid rgb(1, 2, 3); }</style></head>')
+      .replace('</head>', '<style>h1 { border-top: 7px solid rgb(1, 2, 3); }</style><style media="print">h1 { text-decoration: underline; }</style></head>')
       .replace('<body>', '<body class="test-body" data-test-mark="body">')
       .replace('<h1>', '<h1 style="color: rgb(4, 5, 6)">');
   }
+  // One page names its stylesheet with a character reference and has a link inside a comment (audit finding L4a-2).
+  pages['print/student-large.html'] = pages['print/student-large.html'].replace('href="sheet.css"', 'href="sh&#101;et.css"').replace('</head>', '<!-- <link rel="stylesheet" href="missing.css"> --></head>');
   pages['print/parent-guide.html'] = pages['print/parent-guide.html'].replace('</h1>', `</h1>\n<img class="banner" alt="" src="${DOT}">`);
 }
 
@@ -44,7 +47,7 @@ const LOOK = `
   const style = (el) => win.getComputedStyle(el);
   const sheets = doc.adoptedStyleSheets;
   return { mode: doc.compatMode, font: style(doc.body).fontFamily, spacing: style(doc.querySelector('h1')).letterSpacing, border: style(doc.querySelector('h1')).borderTopColor,
-    colour: style(doc.querySelector('h1')).color, bodyClass: doc.body.className, mark: doc.body.dataset.testMark, lang: doc.documentElement.lang,
+    colour: style(doc.querySelector('h1')).color, underline: style(doc.querySelector('h1')).textDecorationLine, bodyClass: doc.body.className, mark: doc.body.dataset.testMark, lang: doc.documentElement.lang,
     sheets: sheets.length, pageRule: sheets.some((s) => [...s.cssRules].some((r) => r.constructor.name === 'CSSPageRule')),
     styleElements: doc.querySelectorAll('style, link, script').length, svgs: doc.querySelectorAll('svg').length,
     picture: [...doc.querySelectorAll('img')].map((img) => [img.complete, img.naturalWidth, img.naturalHeight]),
@@ -67,7 +70,8 @@ try {
   browser = await launchChrome();
   const { version, openPage, cdp } = browser;
   console.log(`Browser: ${version.product}\n`);
-  const lessons = lessonRoot([noGame, styledPages]);
+  // Version 1 is the lesson the checks are made on. Version 2 exists to be withdrawn while a parent has its print pages open.
+  const lessons = lessonRoot([noGame, styledPages], versioned(2));
   cleanup.push(() => rmSync(lessons, { recursive: true, force: true }));
   const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0', GEK_TEST_LESSON_DIR: lessons, ALLOW_TEST_PACKS: '1' } });
   cleanup.push(() => server.stop());
@@ -85,8 +89,9 @@ try {
     assert.equal(look.spacing, '3px', 'the linked stylesheet, screen rule');
     assert.equal(look.border, 'rgb(1, 2, 3)', 'the <style> element');
     assert.equal(look.colour, 'rgb(4, 5, 6)', 'the style attribute');
+    assert.equal(look.underline, 'none', 'a <style> for print only does not apply on the screen (audit finding L4a-1)');
     assert.deepEqual([look.bodyClass, look.mark, look.lang], ['test-body', 'body', 'en'], 'what the author put on <body> and <html>');
-    assert.deepEqual([look.sheets, look.pageRule], [2, true], 'both stylesheets, and the author\'s @page rule');
+    assert.deepEqual([look.sheets, look.pageRule], [3, true], 'all three stylesheets, and the author\'s @page rule');
     assert.equal(look.styleElements, 0, 'no <style>, <link> or <script> element is in the frame');
     assert.equal(look.sandbox, 'allow-same-origin allow-modals', 'the frame may not run script');
     assert.ok(look.height && look.tall > 200, 'the frame is as tall as its page');
@@ -103,7 +108,7 @@ try {
     await familySignsUp(home, server, 'Adabelle', PICTURES);
     await operator.waitFor('#operator-lessons');
     await operator.eval(WATCH);
-    await operator.click('#lessons-list li .lesson-open');
+    await operator.click('#lessons-list li[data-version="1"] .lesson-open');
     await operator.waitFor('#lesson-print');
     assert.match(await operator.text('#lesson-state'), /Draft/);
     await operator.click('#lesson-print');
@@ -119,7 +124,7 @@ try {
     await operator.waitFor('#release-lesson');
     assert.equal(await operator.text('#lesson-title'), 'TEST LESSON: invented content for the checker');
     await operator.click('#release-lesson');
-    await operator.waitFor('#lessons-list li[data-state="released"]');
+    await operator.waitFor('#lessons-list li[data-version="1"][data-state="released"]');
     assert.deepEqual(expectedPolicyNoise(operator.problems), []);
   });
 
@@ -127,7 +132,7 @@ try {
     await home.eval('location.reload(); true');
     await home.waitFor('#lesson-library-list .lesson-preview');
     await home.eval(WATCH);
-    await home.click('#lesson-library-list .lesson-preview');
+    await home.click('#lesson-library-list li[data-version="1"] .lesson-preview');
     await home.waitFor('#give-lesson');
     await home.click('.give-to');
     await home.click('#give-lesson-button');
@@ -137,7 +142,9 @@ try {
     assert.match(await asAuthored(home, { guide: false }), /TEST STUDENT SHEET 1/);
     await home.click('.print-choice[data-path="print/student-large.html"]');
     await shown(home, 'print/student-large.html');
+    // This page names its stylesheet with a character reference; it is styled like the others (audit finding L4a-2).
     assert.match(await asAuthored(home, { guide: false }), /TEST STUDENT SHEET 2/);
+    assert.deepEqual(await home.eval("Object.keys(window.__sent.styles)"), ['sheet.css']);
     await home.click('.print-choice[data-kind="guide"]');
     await shown(home, 'print/parent-guide.html');
     const guide = await asAuthored(home, { guide: true });
@@ -149,9 +156,11 @@ try {
     const onPaper = await frameEval(home, LOOK);
     await home.send('Emulation.setEmulatedMedia', { media: '' });
     assert.equal(onPaper.spacing, '1px', 'the author\'s @media print rule applies in the frame');
-    assert.deepEqual([onPaper.font, onPaper.border, onPaper.colour, onPaper.pageRule, onPaper.sheets], ['"Courier New", monospace', 'rgb(1, 2, 3)', 'rgb(4, 5, 6)', true, 2], 'every style is still there for the printer');
+    assert.equal(onPaper.underline, 'underline', 'the <style> for print only applies for the printer (audit finding L4a-1)');
+    assert.deepEqual([onPaper.font, onPaper.border, onPaper.colour, onPaper.pageRule, onPaper.sheets], ['"Courier New", monospace', 'rgb(1, 2, 3)', 'rgb(4, 5, 6)', true, 3], 'every style is still there for the printer');
     assert.deepEqual(onPaper.picture, [[true, 2, 3]], 'the picture is still there for the printer');
-    assert.equal((await frameEval(home, LOOK)).spacing, '3px', 'and the screen rule is back afterwards');
+    const backOnScreen = await frameEval(home, LOOK);
+    assert.deepEqual([backOnScreen.spacing, backOnScreen.underline], ['3px', 'none'], 'and the screen rules are back afterwards');
 
     assert.equal(await home.eval("document.querySelector('#print-button').disabled"), false);
     await frameEval(home, "window.__prints = []; win.print = () => window.__prints.push('frame'); window.print = () => window.__prints.push('screen'); return true;");
@@ -162,6 +171,30 @@ try {
     await home.click('#print-back');
     await home.waitFor('#give-lesson');
     assert.equal(await home.text('#lesson-title'), 'TEST LESSON: invented content for the checker');
+    assert.deepEqual(expectedPolicyNoise(home.problems), []);
+  });
+
+  await step('P14 a parent whose lesson is withdrawn while its print pages are open is told so by Back, and Back then leaves', async () => {
+    await operator.click('#lessons-list li[data-version="2"] .lesson-open');
+    await operator.click('#release-lesson');
+    await operator.waitFor('#lessons-list li[data-version="2"][data-state="released"]');
+    await home.click('#lesson-back');
+    await home.eval('location.reload(); true');
+    await home.waitFor('#lesson-library-list li[data-version="2"] .lesson-preview');
+    await home.click('#lesson-library-list li[data-version="2"] .lesson-preview');
+    await home.click('#lesson-print');
+    await shown(home, 'print/student.html');
+    await operator.click('#lessons-list li[data-version="2"] .lesson-open');
+    await operator.type('#withdraw-lesson-reason', 'TEST REASON: withdrawn while a parent is looking at its print pages');
+    await operator.click('#withdraw-lesson');
+    await operator.waitFor('#lessons-list li[data-version="2"][data-state="withdrawn"]');
+    await home.click('#print-back');
+    await home.waitForText('#print-back-error', /^The lesson you came from cannot be opened now; it may have been withdrawn\. Press Back again to go to the start\.$/);
+    assert.equal(await home.eval("Boolean(document.querySelector('#print-view'))"), true, 'the reader is still somewhere, with a way on');
+    assert.equal(await home.eval("document.querySelector('#print-back').disabled"), false);
+    await home.click('#print-back');
+    await home.waitFor('#lesson-library-list');
+    assert.equal(await home.eval("document.querySelectorAll('#print-view, #lesson-library-list li[data-version=\"2\"]').length"), 0, 'the start, without the withdrawn version');
     assert.deepEqual(expectedPolicyNoise(home.problems), []);
   });
 
@@ -216,12 +249,14 @@ try {
     ['a box that sends', '<input type="submit">', /<input type> is a kind of box a print page may not have/],
     ['a style attribute that fetches', '<p style="background: url(/js/app.js)">TEST</p>', /<p style> fetches a file with url\(\)/],
     ['an attribute that fetches', '<svg><rect fill="url(https://example.invalid/p.svg#a)"/></svg>', /<rect fill> points outside the page/],
+    ['a style attribute that fetches, spelt with an escape', '<p style="background: u\\72l(/js/app.js)">TEST</p>', /<p style> fetches a file with url\(\)/],
+    ['an attribute that fetches, spelt with an escape', '<svg><rect fill="u\\72l(https://example.invalid/p.svg#a)"/></svg>', /<rect fill> points outside the page/],
     ['an element of no known kind', '<marquee>TEST</marquee>', /<marquee> is not an element/],
     ['an unknown attribute', '<p contenteditable="true">TEST</p>', /<p contenteditable> is not one a print page may have/],
     ['an svg script', '<svg><script>parent.__ran = 1</script></svg>', /<script> is not an element/],
     ['an svg that draws another page', '<svg><foreignObject><p>TEST</p></foreignObject></svg>', /<foreignobject> is not an element|<foreignObject> is not an element/],
   ];
-  await step(`P8 a page holding something a print page may not have is not shown and cannot be printed (${REFUSED.length} kinds, and 4 in the head or stylesheet)`, async () => {
+  await step(`P8 a page holding something a print page may not have is not shown and cannot be printed (${REFUSED.length} kinds, and 10 in the head or stylesheet)`, async () => {
     const tryPage = async (alter) => {
       await kids.eval(`window.__ran = 0; window.__alter = ${alter}; true`);
       await kids.click('.worksheet-print');
@@ -239,6 +274,13 @@ try {
     }
     assert.match(await tryPage("(data) => { data.styles['sheet.css'] += '@import url(more.css);'; }"), /a stylesheet uses @import/);
     assert.match(await tryPage("(data) => { data.styles['sheet.css'] += 'body { background: url(https://example.invalid/a.png); }'; }"), /a stylesheet fetches a file with url\(\)/);
+    // Audit finding L4a-3: the browser reads "u\72l(" as url(, and would fetch.
+    assert.match(await tryPage(String.raw`(data) => { data.styles['sheet.css'] += 'h1 { background-image: u\\72l("/js/app.js"); }'; }`), /a stylesheet fetches a file with url\(\)/);
+    assert.match(await tryPage(String.raw`(data) => { data.pages[0].html = data.pages[0].html.replace('</head>', '<style>h1 { background: image-s\\65t("/js/app.js" 1x); }</style></head>'); }`), /a stylesheet uses a function that can fetch or run/);
+    assert.match(await tryPage("(data) => { data.pages[0].html = data.pages[0].html.replace('</head>', '<style title=\"other\">h1 { color: red; }</style></head>'); }"), /<style title> is not one a print page's stylesheet may have/);
+    assert.match(await tryPage("(data) => { data.pages[0].html = data.pages[0].html.replace('<link rel=\"stylesheet\"', '<link disabled rel=\"stylesheet\"'); }"), /<link disabled> is not one a print page's stylesheet may have/);
+    assert.match(await tryPage("(data) => { data.pages[0].html = data.pages[0].html.replace('<link rel=\"stylesheet\"', '<link rel=\"preload\"'); }"), /<link> is not a stylesheet/);
+    assert.match(await tryPage("(data) => { data.pages[0].html = data.pages[0].html.replace('</head>', '<style type=\"text/plain\">h1 { color: red; }</style></head>'); }"), /<style type> is not text\/css/);
     assert.match(await tryPage("(data) => { delete data.styles['sheet.css']; }"), /<link href="sheet\.css"> names a stylesheet that was not sent/);
     assert.match(await tryPage("(data) => { data.pages[0].html = data.pages[0].html.replace('</head>', '<meta http-equiv=\"refresh\" content=\"0\"><base href=\"https://example.invalid/\"></head>'); }"), /<meta http-equiv> is not allowed.*<base> is not an element a print page's head may have/);
     // The second sheet was left as it was: a refused page does not stop another page being shown.
@@ -261,14 +303,14 @@ try {
   });
 
   await step('P2 a child whose lesson was withdrawn is told it did not work and is shown no page', async () => {
-    await operator.click('#lessons-list li .lesson-open');
+    await operator.click('#lessons-list li[data-version="1"] .lesson-open');
     await operator.type('#withdraw-lesson-reason', 'TEST REASON: withdrawn to prove printing stops');
     await operator.click('#withdraw-lesson');
-    await operator.waitFor('#lessons-list li[data-state="withdrawn"]');
+    await operator.waitFor('#lessons-list li[data-version="1"][data-state="withdrawn"]');
     await kids.click('.worksheet-print');
     await kids.waitForText('#home-error', /\S/);
     assert.equal(await kids.eval("document.querySelectorAll('#print-view, iframe').length"), 0);
-    await operator.click('#lessons-list li .lesson-open');
+    await operator.click('#lessons-list li[data-version="1"] .lesson-open');
     await operator.click('#lesson-print');
     await shown(operator, 'print/student.html');
     assert.equal(await operator.eval("document.querySelectorAll('.print-choice').length"), 3, 'the operator still sees a withdrawn version\'s pages');

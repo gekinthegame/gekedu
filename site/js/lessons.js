@@ -32,9 +32,10 @@ const line = (lesson) => `${lesson.lessonId}, ${lesson.standard}, version ${less
  * to draw this lesson afresh on the way back.
  */
 function sheetScreen({ lesson, sheet, files }, render, stateText, actions, print) {
+  // If this lesson cannot be drawn again on the way back from its print pages, Back goes to the list (`render`).
   const printError = h('p', { class: 'error', id: 'lesson-print-error', role: 'alert' });
   // Opening the print pages supersedes what this page asked for before, as opening a lesson does.
-  const openPrint = (e) => { supersede(); return act(e.currentTarget, printError, () => printScreen(print.url, print.again)); };
+  const openPrint = (e) => { supersede(); return act(e.currentTarget, printError, () => printScreen(print.url, print.again, render)); };
   show(
     h('div', { class: 'row spread' }, h('h1', { id: 'lesson-title' }, lesson.title), h('button', { class: 'plain', id: 'lesson-back', onclick: () => render() }, 'Back')),
     h('p', { id: 'lesson-state' }, `${line(lesson)}. ${stateText}`),
