@@ -62,7 +62,11 @@ function answering(q, page) {
   const say = (text, kind) => { feedback.textContent = text; feedback.dataset.kind = kind; };
   // One press is one try: sent again after a lost reply, it carries the same id and is stored once.
   let pending = null;
-  const changed = () => { say('', ''); page.saver.changed(q.id, draft); };
+  // Counts what the child does to this question: every change to the boxes, every clearing and
+  // every choice between two screens. A reply that was asked for before the latest of these is for
+  // a question that has moved on, and is not used (audit finding L3b-R5).
+  let turn = 0;
+  const changed = () => { turn += 1; say('', ''); page.saver.changed(q.id, draft); };
   let controls = controlsFor(q, draft, changed);
   /** Show `next` in fresh boxes. Used every time the answers are cleared, and when another screen's answer is taken. */
   const fill = (next) => {
@@ -102,9 +106,14 @@ function answering(q, page) {
   // A save refused because the server holds another answer (a second screen): the child chooses.
   const choiceError = h('span', { class: 'error', role: 'alert' });
   const choice = h('div', { class: 'ws-other-screen', role: 'alert', hidden: true });
-  const keepMine = (e) => act(e.currentTarget, choiceError, async () => { choice.hidden = true; await page.saver.keepMine(q.id, draft); });
+  const keepMine = (e) => act(e.currentTarget, choiceError, async () => { turn += 1; choice.hidden = true; await page.saver.keepMine(q.id, draft); });
   const takeOther = (e) => act(e.currentTarget, choiceError, async () => {
+    turn += 1;
+    const chosenAt = turn;
     const other = (await api('GET', `${page.base}/work`)).drafts[q.id];
+    // The child typed, cleared or chose again while the other answer was being fetched: what they
+    // did last stands. Typing leaves the question still asking; a clearing has already answered it.
+    if (turn !== chosenAt) return;
     fill(other ? draftFrom(q, other.value) : emptyDraft(q));
     page.saver.tookOther(q.id, other?.revision ?? 0);
     choice.hidden = true;
@@ -113,7 +122,7 @@ function answering(q, page) {
     h('p', { class: 'row' }, h('button', { type: 'button', class: 'plain small ws-keep-mine', onclick: keepMine }, 'Keep what is on this screen'), h('button', { type: 'button', class: 'plain small ws-take-other', onclick: takeOther }, 'Use the other one')),
     choiceError);
   page.otherScreen.set(q.id, () => { choice.hidden = false; });
-  page.resets.push(() => { fill(emptyDraft(q)); choice.hidden = true; });
+  page.resets.push(() => { turn += 1; fill(emptyDraft(q)); choice.hidden = true; });
   return h('div', { class: 'ws-answer' }, controls,
     h('p', {}, h('button', { type: 'button', class: 'ws-check', onclick: check }, q.type === 'written' ? 'Save my answer for my grown-up' : 'Check my answer')),
     feedback, choice);
@@ -162,7 +171,8 @@ function saveBar(page) {
       clear.textContent = 'Clear my answers';
     });
   });
-  page.tell = (name) => { state.textContent = SAVE_TEXT[name]; state.dataset.state = name; retry.hidden = name !== 'unsaved'; };
+  // `why` is kept on the bar, unseen: the kind of failure behind "Not saved yet" (audit finding L3b-T2).
+  page.tell = (name, why = '') => { state.textContent = SAVE_TEXT[name]; state.dataset.state = name; state.dataset.why = why; retry.hidden = name !== 'unsaved'; };
   return h('div', { class: 'worksheet-bar', id: 'worksheet-bar' }, state, retry, clear, error);
 }
 
@@ -174,7 +184,7 @@ export async function worksheetScreen(render, { lessonId, version }) {
   const work = sheet.canAnswer ? await api('GET', `${base}/work`) : null;
   still();
   const page = work ? { base, work, resets: [], otherScreen: new Map(), tell: () => {} } : null;
-  if (page) page.saver = draftSaver(base, work.drafts, (name) => page.tell(name), (id) => page.otherScreen.get(id)?.());
+  if (page) page.saver = draftSaver(base, work.drafts, (name, why) => page.tell(name, why), (id) => page.otherScreen.get(id)?.());
   const note = h('p', { class: 'error', id: 'worksheet-leave-note', role: 'alert' });
   let warned = false;
   // Leaving sends what is waiting first. If that cannot be saved, the child is told, and a second press leaves anyway.

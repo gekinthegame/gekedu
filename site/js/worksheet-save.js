@@ -10,11 +10,17 @@ import { api, ApiError, isSuperseded } from './api.js';
 const WAIT_MS = 700;
 const refused = (err) => err instanceof ApiError && err.code === 'draft_changed';
 const written = (value) => JSON.stringify(value);
+/** What kind of failure kept a save from being confirmed. Never anything the child typed. */
+const kindOf = (err) => {
+  if (!(err instanceof ApiError)) return `page-error ${err?.name ?? 'unknown'}`;
+  return err.status === 0 ? 'no-reply' : `status ${err.status} ${err.code}`;
+};
 
 /**
  * @param {string} base the worksheet's address on the server
  * @param {Record<string, { value: object | null, revision: number }>} held the drafts the server sent
- * @param {(state: 'saved' | 'saving' | 'unsaved' | 'other-screen') => void} tell told each time the state changes
+ * @param {(state: 'saved' | 'saving' | 'unsaved' | 'other-screen', why?: string) => void} tell told each time the
+ *   state changes; with 'unsaved', also the kind of failure (for whoever looks into it, not shown to the child)
  * @param {(questionId: string) => void} otherScreen told when a question's save was refused
  */
 export function draftSaver(base, held, tell, otherScreen) {
@@ -64,7 +70,7 @@ export function draftSaver(base, held, tell, otherScreen) {
         if (waiting.get(id) === value) waiting.delete(id);
       } catch (err) {
         if (isSuperseded(err)) { stopped = true; return; }
-        if (!refused(err)) { tell('unsaved'); return; }
+        if (!refused(err)) { tell('unsaved', kindOf(err)); return; }
         // Refused: kept on this screen, not sent again, and the child is asked at that question.
         refusedAt.set(id, err.data?.revision ?? 0);
         otherScreen(id);

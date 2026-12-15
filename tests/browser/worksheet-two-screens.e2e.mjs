@@ -6,10 +6,17 @@
 //     puts a cleared answer back, and the child is told and chooses which answer to keep;
 //   * that holds for a question nothing had been saved for;
 //   * a lost reply to this screen's own save is not taken for a change on another screen;
+//   * "Use the other one" whose reply comes after the child typed again, or cleared, changes
+//     nothing: the newer typing stays, and a cleared answer is not shown as saved (L3b-R5);
 //   * "Clear my answers" empties the boxes every time it is used;
 //   * a verdict that arrives after the answer was changed or cleared is not shown, and an answer
 //     sent again after a lost reply is still one try.
 // The lesson is invented and labelled TEST.
+//
+// When a step fails, these are printed, so a failure that does not come back can still be read
+// (audit finding L3b-T2): the last requests of both screens, each with its status or its failure
+// and whether its reply could be read as JSON; what each screen then says of its saving and the
+// kind of failure the page itself noted; anything the pages threw; the end of the server's output.
 //
 //   node tests/browser/worksheet-two-screens.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
@@ -34,15 +41,62 @@ const OTHER = /^Not saved yet: an answer was changed on another screen\. Look fo
 /** Keep back this page's requests whose address ends in `what` until letGo. */
 const hold = (page, what) => page.eval(`(() => { const real = window.__realFetch ?? (window.__realFetch = window.fetch); window.__held = [];
   window.fetch = (url, o) => (String(url).endsWith('/${what}') ? new Promise((done) => window.__held.push(() => done(real(url, o)))) : real(url, o)); return true; })()`);
+/** This page's requests whose address ends in `what` reach the server at once; their replies are kept back until letGo. */
+const holdReply = (page, what) => page.eval(`(() => { const real = window.__realFetch ?? (window.__realFetch = window.fetch); window.__held = [];
+  window.fetch = (url, o) => { if (!String(url).endsWith('/${what}')) return real(url, o); const reply = real(url, o); return new Promise((done) => window.__held.push(() => done(reply))); }; return true; })()`);
 const heldBack = async (page) => { for (let i = 0; i < 100 && (await page.eval('window.__held.length')) === 0; i += 1) await sleep(40); assert.equal(await page.eval('window.__held.length'), 1, 'one request is kept back'); };
 const letGo = (page) => page.eval('(() => { window.__held.splice(0).forEach((go) => go()); window.fetch = window.__realFetch; return true; })()');
 /** The next request whose address ends in `what` reaches the server, and its reply is lost. */
 const loseReply = (page, what) => page.eval(`(() => { const real = window.__realFetch ?? (window.__realFetch = window.fetch);
   window.fetch = async (url, o) => { if (!String(url).endsWith('/${what}')) return real(url, o); window.fetch = real; await real(url, o); throw new TypeError('TEST: the reply was lost'); }; return true; })()`);
+/** Wait until the server has answered this page's latest request for `what` (its reply may still be kept back from the page). */
+const answered = async (page, what) => {
+  const last = () => requests.filter((r) => r.page === page.name && r.what.endsWith(`/${what}`)).at(-1);
+  for (let i = 0; i < 100 && !/^status 200/.test(last()?.end ?? ''); i += 1) await sleep(40);
+  assert.match(last()?.end ?? 'no such request was seen', /^status 200/, `the server answered the request for ${what}`);
+};
 const value = (page, selector = BOX) => page.eval(`document.querySelector(${JSON.stringify(selector)}).value`);
 const saved = (page) => page.waitForText('#worksheet-save', SAVED);
 const clear = async (page) => { await page.click('#worksheet-clear'); await page.waitForText('#worksheet-clear', /^Press again/); await page.click('#worksheet-clear'); await page.waitForText('#worksheet-clear', /^Clear my answers$/); };
 const feedback = (page) => page.text(`${Q('w-gp1')} .ws-feedback`);
+
+/** Every request a traced page makes to the server, with how it ended. Kept only to be printed after a failure. */
+const requests = [];
+const traced = [];
+let serverOutput = () => '';
+function trace(cdp, page) {
+  traced.push(page);
+  cdp.listeners.push((msg) => {
+    if (msg.sessionId !== page.sessionId) return;
+    const p = msg.params;
+    if (msg.method === 'Network.requestWillBeSent' && p.request.url.includes('/api/')) requests.push({ id: p.requestId, at: Date.now(), page: page.name, what: `${p.request.method} ${new URL(p.request.url).pathname}`, body: (p.request.postData ?? '').slice(0, 160), end: 'no reply seen' });
+    const one = requests.find((r) => r.id === p?.requestId && r.page === page.name);
+    if (!one) return;
+    if (msg.method === 'Network.responseReceived') one.end = `status ${p.response.status} after ${Date.now() - one.at} ms`;
+    // The reply's body, once it is all there: the page treats a reply it cannot read as JSON as no data at all.
+    if (msg.method === 'Network.loadingFinished') {
+      page.send('Network.getResponseBody', { requestId: one.id }).then(({ body, base64Encoded }) => {
+        const text = base64Encoded ? Buffer.from(body, 'base64').toString('utf8') : body;
+        let read = 'JSON';
+        try { JSON.parse(text); } catch { read = `NOT JSON: ${JSON.stringify(text.slice(0, 80))}`; }
+        one.end += `, ${text.length} characters, ${read}`;
+      }, (err) => { one.end += `, body not available (${err.message})`; });
+    }
+    if (msg.method === 'Network.loadingFailed') one.end = `FAILED: ${p.errorText}${p.canceled ? ' (canceled)' : ''} after ${Date.now() - one.at} ms`;
+  });
+}
+async function printTrace() {
+  const began = requests[0]?.at ?? 0;
+  console.error('\nThe last requests of the two screens (ms since the first one):');
+  for (const r of requests.slice(-40)) console.error(`  ${String(r.at - began).padStart(7)}  ${r.page}: ${r.what} ${r.body} -> ${r.end}`);
+  for (const page of traced) {
+    const state = await page.eval("(() => { const el = document.querySelector('#worksheet-save'); return el ? `${el.dataset.state} (failure noted by the page: ${el.dataset.why || 'none'}): ${el.textContent}` : 'no worksheet is open'; })()").catch((err) => `could not be read (${err.message})`);
+    const wrapped = await page.eval('window.fetch !== (window.__realFetch ?? window.fetch)').catch(() => 'unknown');
+    console.error(`  ${page.name} says: ${state}; a test stand-in is in front of fetch: ${wrapped}`);
+    console.error(`  ${page.name} threw: ${page.problems.length > 0 ? page.problems.join(' | ') : 'nothing'}`);
+  }
+  console.error(`\nThe end of the server's output:\n${serverOutput().slice(-3000) || '(nothing)'}`);
+}
 
 try {
   browser = await launchChrome();
@@ -52,6 +106,7 @@ try {
   cleanup.push(() => rmSync(lessons, { recursive: true, force: true }));
   const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0', GEK_TEST_LESSON_DIR: lessons, ALLOW_TEST_PACKS: '1' } });
   cleanup.push(() => server.stop());
+  serverOutput = server.output;
   const context = async () => (await cdp.send('Target.createBrowserContext')).browserContextId;
   const operator = await openPage('operator', await context());
   const homeContext = await context();
@@ -85,8 +140,10 @@ try {
     if (await one.eval("Boolean(document.querySelector('.child-choice'))")) await one.click('.child-choice');
     await one.tapPictures(PICTURES);
     await one.waitFor('#student-hello');
+    trace(cdp, one);
     await open(one);
     two = await openPage('second screen', homeContext);
+    trace(cdp, two);
     await two.goto(`${server.siteOrigin}/`);
     await two.waitFor('#student-hello');
     await open(two);
@@ -164,14 +221,80 @@ try {
     assert.equal(await value(two), '');
   });
 
+  /** The second screen types 91 over a save the first screen made meanwhile (92), and is asked which to keep. */
+  const secondScreenIsAsked = async () => {
+    await bothOpenAfresh();
+    await hold(two, 'drafts');
+    await two.type(BOX, '91');
+    await heldBack(two);
+    await one.type(BOX, '92');
+    await saved(one);
+    await letGo(two);
+    await two.waitFor(ASKED);
+    assert.deepEqual((await held()).drafts['w-gp1'].value, { number: '92' });
+  };
+
+  await step('"Use the other one" answered after the child typed again does not replace that typing or call it saved (L3b-R5)', async () => {
+    await secondScreenIsAsked();
+    await holdReply(two, 'work');
+    await two.click(`${Q('w-gp1')} .ws-take-other`);
+    await heldBack(two);
+    await answered(two, 'work');
+    await two.type(BOX, '93');
+    await letGo(two);
+    await sleep(700);
+    assert.equal(await value(two), '93', 'what was typed after the choice is still in the box');
+    await two.waitForText('#worksheet-save', OTHER);
+    assert.equal(await two.eval(`document.querySelector('${Q('w-gp1')} .ws-other-screen').hidden`), false, 'the question still asks');
+    assert.deepEqual((await held()).drafts['w-gp1'].value, { number: '92' }, 'nothing was sent meanwhile');
+    // The child's choices still work afterwards: first the other answer, then typing on top of it.
+    await two.click(`${Q('w-gp1')} .ws-take-other`);
+    await saved(two);
+    assert.equal(await value(two), '92');
+    await two.type(BOX, '94');
+    await saved(two);
+    assert.deepEqual((await held()).drafts['w-gp1'].value, { number: '94' });
+  });
+
+  await step('"Use the other one" answered after the child cleared does not put the answer back on the screen (L3b-R5)', async () => {
+    await secondScreenIsAsked();
+    await holdReply(two, 'work');
+    await two.click(`${Q('w-gp1')} .ws-take-other`);
+    await heldBack(two);
+    await answered(two, 'work');
+    await clear(two);
+    assert.equal(await value(two), '');
+    await letGo(two);
+    await sleep(700);
+    assert.equal(await value(two), '', 'the cleared box stays empty');
+    assert.match(await two.text('#worksheet-save'), SAVED);
+    assert.equal(await two.eval(`document.querySelector('${Q('w-gp1')} .ws-other-screen').hidden`), true);
+    assert.equal((await held()).drafts['w-gp1'].value, null, 'and the server holds the cleared answer');
+    // A later choice made while an earlier one is still on its way: the later one stands.
+    await secondScreenIsAsked();
+    await holdReply(two, 'work');
+    await two.click(`${Q('w-gp1')} .ws-take-other`);
+    await heldBack(two);
+    await answered(two, 'work');
+    await two.eval(`document.querySelector('${Q('w-gp1')} .ws-keep-mine').click()`);
+    await saved(two);
+    await letGo(two);
+    await sleep(700);
+    assert.equal(await value(two), '91', 'keeping this screen\'s answer is not undone by the earlier choice');
+    assert.deepEqual((await held()).drafts['w-gp1'].value, { number: '91' });
+    assert.match(await two.text('#worksheet-save'), SAVED);
+  });
+
   await step('a lost reply to this screen\'s own save is not taken for another screen: the next typing is saved on top', async () => {
     await bothOpenAfresh();
     await loseReply(one, 'drafts');
     await one.type(BOX, '2');
     await one.waitForText('#worksheet-save', /^Not saved yet: the server cannot be reached\./);
+    assert.equal(await one.eval("document.querySelector('#worksheet-save').dataset.why"), 'no-reply', 'the page notes what kind of failure it was');
     assert.deepEqual((await held()).drafts['w-gp1'].value, { number: '2' }, 'the save did land; only its reply was lost');
     await one.type(BOX, '26');
     await saved(one);
+    assert.equal(await one.eval("document.querySelector('#worksheet-save').dataset.why"), '');
     assert.deepEqual((await held()).drafts['w-gp1'].value, { number: '26' });
     assert.equal(await one.eval(`document.querySelector('${Q('w-gp1')} .ws-other-screen').hidden`), true, 'the child is not asked to choose');
     await one.click(`${Q('w-gp1')} .ws-check`);
@@ -261,6 +384,7 @@ try {
 } catch (err) {
   failed = true;
   console.error(`\nWorksheet two-screens browser check FAILED: ${err.stack ?? err.message}`);
+  await printTrace().catch((problem) => console.error(`The trace could not be printed: ${problem.message}`));
 } finally {
   if (browser) await browser.close();
   for (const stop of cleanup.reverse()) await stop();
