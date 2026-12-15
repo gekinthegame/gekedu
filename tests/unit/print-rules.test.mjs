@@ -26,6 +26,8 @@ const PAGES = {
   'a link that is not a stylesheet': [head('<link rel="icon" href="sheet.css">'), []],
   'a name that is not a plain file name': [head('<link rel="stylesheet" href="../sheet.css"><link rel="stylesheet" href="https://example.invalid/a.css"><link rel="stylesheet" href="Sheet.CSS">'), []],
   'a ">" inside a quoted attribute does not end the tag': [head('<meta name="x" content="a > b"><link title="1 > 0" rel="stylesheet" href="sheet.css">'), ['sheet.css']],
+  // Without the comment rule a comment would end at its first ">", and what follows inside it would be read as the page.
+  'a link inside a comment after a ">" is not a link': [head('<!-- a > b <link rel="stylesheet" href="missing.css"> --><link rel="stylesheet" href="sheet.css">'), ['sheet.css']],
   'an unfinished comment hides the rest': [head('<!-- <link rel="stylesheet" href="sheet.css">'), []],
   'no link at all': [head(''), []],
 };
