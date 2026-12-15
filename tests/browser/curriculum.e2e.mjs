@@ -41,11 +41,12 @@ try {
   const { version, openPage, cdp } = browser;
   console.log(`Browser: ${version.product}\n`);
   // Put in the folder out of order: the view's order must be the curriculum's, not the order of arrival.
-  // "third" builds on the standard "first" teaches; "late" builds on one no released lesson teaches.
+  // "third" builds on the standard "first" teaches; "late" builds on one no released lesson teaches;
+  // "first" builds on the standard "third" teaches, so that the last step can withdraw what it builds on.
   const lessons = lessonRoot(
     placed('late', 2, 1, (f) => { f.lesson.prerequisites = ['math/MA.2.NSO.1.3']; f.lesson.title = LONG; }),
     placed('third', 1, 3, (f) => { f.lesson.prerequisites = ['math/MA.2.NSO.1.1']; }),
-    placed('first', 1, 1, (f) => { f.lesson.prerequisites = []; f.lesson.standard = 'math/MA.2.NSO.1.1'; }),
+    placed('first', 1, 1, (f) => { f.lesson.prerequisites = ['math/MA.2.NSO.1.4']; f.lesson.standard = 'math/MA.2.NSO.1.1'; }),
   );
   cleanup.push(() => rmSync(lessons, { recursive: true, force: true }));
   const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0', GEK_TEST_LESSON_DIR: lessons, ALLOW_TEST_PACKS: '1' } });
@@ -97,7 +98,7 @@ try {
     assert.match(await home.text(row('third')), /math\/MA\.2\.NSO\.1\.4, 9 questions, version 1/);
     assert.equal(await home.text(`${row('third')} .curriculum-builds-on`), 'Builds on: TEST LESSON first (Math, map 1, lesson 1).');
     assert.equal(await home.text(`${row('late')} .curriculum-builds-on`), 'Builds on: math/MA.2.NSO.1.3 (no lesson available).');
-    assert.equal(await home.eval(`document.querySelector('${row('first')} .curriculum-builds-on')`), null);
+    assert.equal(await home.text(`${row('first')} .curriculum-builds-on`), 'Builds on: TEST LESSON third (Math, map 1, lesson 3).');
     assert.deepEqual(await childLine('third'), [['none', 'Adabelle: not given.']]);
     assert.equal(await home.eval("document.querySelectorAll('#lesson-library-list ul p, #lesson-library-list ul div:not(li div)').length"), 0, 'a list holds only its lessons');
     await home.shot('curriculum');
@@ -264,6 +265,7 @@ try {
     await parentHome();
     assert.deepEqual(await home.eval("[...document.querySelectorAll('#lesson-library-list li')].map((li) => [li.dataset.lesson, li.dataset.withdrawn])"), [[idOf('first'), 'false'], [idOf('third'), 'true']]);
     assert.equal(await home.text(`${row('third')} .curriculum-withdrawn`), 'Withdrawn by GEK');
+    assert.equal(await home.text(`${row('first')} .curriculum-builds-on`), 'Builds on: math/MA.2.NSO.1.4 (no lesson available).', 'a withdrawn lesson is not offered as the one to do first');
     assert.equal(await home.eval(`document.querySelectorAll('${row('third')} .lesson-preview, ${row('third')} .curriculum-print').length`), 0);
     const [[state, words]] = await childLine('third');
     assert.equal(state, 'withdrawn');

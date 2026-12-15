@@ -88,7 +88,7 @@ test('C2: subjects stand in the order of their names within a grade', () => {
 test('C4: each version keeps its own child, state and work; a newer version takes nothing over', async () => {
   const clock = { t: Date.now() };
   const { db, desk, family, parent, ada, ben, view } = await setting({ release: ['first'], clock });
-  const versions = async () => (await view()).lessons.map((l) => [l.version, l.withdrawn, l.children.map((k) => [k.childId === ada ? 'ada' : 'ben', k.state, k.tried])]);
+  const versions = async () => (await view()).lessons.map((l) => [l.version, l.withdrawn, l.children.map((k) => [k.childId === ada ? 'ada' : 'ben', k.state, k.tried]).sort()]);
   const v1 = (await view()).lessons[0];
   assert.equal((await give(parent, v1, [ada])).status, 200);
   const a = await family.studentFor(ada);
@@ -102,11 +102,12 @@ test('C4: each version keeps its own child, state and work; a newer version take
   const v2 = (await view()).lessons[0];
   assert.deepEqual([v2.version, v2.sha256 === folders[0].identity, v2.sha256 !== v1.sha256], [2, true, true], 'each row carries its own identity');
 
-  assert.equal((await give(parent, v2, [ben])).status, 200);
+  // Adabelle is given version 2 as well: her try on version 1 is not counted there.
+  assert.equal((await give(parent, v2, [ada, ben])).status, 200);
   assert.equal((await parent.post(`/api/parent/children/${ada}/child-lessons/${encodeURIComponent(v1.lessonId)}/1/stop`, {})).status, 200);
-  assert.deepEqual(await versions(), [[2, false, [['ben', 'approved', 0]]], [1, false, [['ada', 'stopped', 1]]]], 'work on version 1 is not counted under version 2');
+  assert.deepEqual(await versions(), [[2, false, [['ada', 'approved', 0], ['ben', 'approved', 0]]], [1, false, [['ada', 'stopped', 1]]]], 'work on version 1 is not counted under version 2');
   assert.equal((await desk.post(url('first', 1, 'withdraw'), { reason: 'TEST REASON: a mistake' })).status, 200);
-  assert.deepEqual(await versions(), [[2, false, [['ben', 'approved', 0]]], [1, true, [['ada', 'stopped', 1]]]], 'withdrawn, version 1 stays for the child who had it, as it was');
+  assert.deepEqual(await versions(), [[2, false, [['ada', 'approved', 0], ['ben', 'approved', 0]]], [1, true, [['ada', 'stopped', 1]]]], 'withdrawn, version 1 stays for the child who had it, as it was');
 });
 
 test('C1: a family with no children is shown the lessons, with nobody under them', async () => {
