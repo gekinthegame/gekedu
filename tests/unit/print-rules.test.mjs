@@ -28,6 +28,7 @@ const PAGES = {
   'a ">" inside a quoted attribute does not end the tag': [head('<meta name="x" content="a > b"><link title="1 > 0" rel="stylesheet" href="sheet.css">'), ['sheet.css']],
   // Without the comment rule a comment would end at its first ">", and what follows inside it would be read as the page.
   'a link inside a comment after a ">" is not a link': [head('<!-- a > b <link rel="stylesheet" href="missing.css"> --><link rel="stylesheet" href="sheet.css">'), ['sheet.css']],
+  'a name with spaces around it is the name': [head('<link rel="stylesheet" href=" sheet.css\n ">'), ['sheet.css']],
   'an unfinished comment hides the rest': [head('<!-- <link rel="stylesheet" href="sheet.css">'), []],
   'no link at all': [head(''), []],
 };

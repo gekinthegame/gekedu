@@ -67,6 +67,7 @@ const REMOVALS = [
   chrome('a style attribute is set as an attribute, which the policy forbids', COPY, "    else if (attr.name === 'style') to.style.cssText = attr.value;\n", '', 6),
   chrome('a link that is not a stylesheet is taken for one', RULES, "return tag === 'link' && (attrs.rel ?? '').toLowerCase() !== 'stylesheet' ? '<link> is not a stylesheet' : null;", 'return null;', 8),
   chrome('a stylesheet of another type is used as CSS', RULES, "if (type !== '' && type !== 'text/css') return `<${tag} type> is not text/css`;", '', 8),
+  chrome('a stylesheet name is looked up with the spaces its author left around it', COPY, "const name = (el.getAttribute('href') ?? '').trim();", "const name = el.getAttribute('href') ?? '';", 6),
   chrome('the linked stylesheet is not used', COPY, 'else sheets.push({ css: styles[name], media });', "else sheets.push({ css: '', media });", 6),
   chrome('a <style> element is not used', COPY, "else if (tag === 'style') sheets.push({ css: el.textContent, media });", "else if (tag === 'style') sheets.push({ css: '', media });", 6),
   chrome('what the author put on <body> is left off', COPY, "for (const attr of from.attributes) if (attr.name !== 'style') to.setAttribute(attr.name, attr.value);", '', 6),

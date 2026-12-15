@@ -29,6 +29,8 @@ function styledPages(pages) {
   }
   // One page names its stylesheet with a character reference and has a link inside a comment (audit finding L4a-2).
   pages['print/student-large.html'] = pages['print/student-large.html'].replace('href="sheet.css"', 'href="sh&#101;et.css"').replace('</head>', '<!-- <link rel="stylesheet" href="missing.css"> --></head>');
+  // One page names it with spaces and a line break around the name, which the checker accepts (re-audit finding on 232bfd9).
+  pages['print/parent-guide.html'] = pages['print/parent-guide.html'].replace('href="sheet.css"', 'href=" sheet.css\n "');
   pages['print/parent-guide.html'] = pages['print/parent-guide.html'].replace('</h1>', `</h1>\n<img class="banner" alt="" src="${DOT}">`);
 }
 

@@ -57,7 +57,8 @@ function sheetsOf(head, styles, refused) {
     if (why) refused.push(why);
     else if (tag === 'style') sheets.push({ css: el.textContent, media });
     else if (tag === 'link') {
-      const name = el.getAttribute('href') ?? '';
+      // Trimmed as the lesson checker and the server trim it, so all three look for the same name.
+      const name = (el.getAttribute('href') ?? '').trim();
       if (!Object.hasOwn(styles, name)) refused.push(`<link href="${name.slice(0, 60)}"> names a stylesheet that was not sent`);
       else sheets.push({ css: styles[name], media });
     }
