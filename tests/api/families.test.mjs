@@ -33,6 +33,8 @@ const anonymous = () => new Browser(server);
 const onLaptop = (family) => { const b = new Browser(server); b.cookies.set('gek_d', family.laptop.cookies.get('gek_d')); return b; };
 const reply = (res) => [res.status, res.json];
 
+/** Columns that change merely because someone signed in or was seen; left out when a family's rows are compared. */
+const CHANGES_BY_USE = new Set(['last_seen_at', 'last_used_at', 'sign_count']);
 /** Every row that belongs to one family, straight from the database file, as one string. */
 function rowsOf(familyId) {
   const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'), { readOnly: true });
@@ -43,8 +45,7 @@ function rowsOf(familyId) {
       // Sessions come and go as people sign in; everything else must stay exactly as it was.
       if (table === 'session') continue;
       out[table] = db.prepare(`SELECT * FROM ${table} WHERE ${column} = ? ORDER BY rowid`).all(familyId).map((row) => {
-        const { last_seen_at, last_used_at, sign_count, ...rest } = row;
-        return rest;
+        return Object.fromEntries(Object.entries(row).filter(([column]) => !CHANGES_BY_USE.has(column)));
       });
     }
     return JSON.stringify(out);
@@ -98,7 +99,7 @@ before(async () => {
 });
 after(async () => { await server.stop(); });
 
-// ---- X1 ---------------------------------------------------------------------------------------------
+// X1
 // Who may call each route. The list is written out here and compared with the server's own list, so a
 // route added later fails this test until someone decides, in writing, who may call it.
 const WHO = {
@@ -185,7 +186,7 @@ test('X1: every route refuses every kind of caller it is not for, and nothing of
   assert.equal(rowsOf(A.familyId), beforeRows, 'not one row of family A changed');
 });
 
-// ---- X1, X2, X4, X5: by their real ids ----------------------------------------------------------------
+// X1, X2, X4, X5: by their real ids
 test("X1, X2: another family's parent cannot read or change family A's records, and a real id looks like one that does not exist", async () => {
   const beforeRows = rowsOf(A.familyId);
   const nothing = { child: 'no-such-child-0001', device: 'no-such-device-01', passkey: 'bm8tc3VjaC1wYXNza2V5', session: randomUUID() };
@@ -264,7 +265,7 @@ test('X4: a request that says it is for one child while another is signed in is 
   assert.equal(rowsOf(B.familyId), beforeB, 'and nothing was written for the child who was signed in');
 });
 
-// ---- X3 ---------------------------------------------------------------------------------------------
+// X3
 test('X3: the same lesson, with the very same ids, played by two families and two siblings: nothing collides or is shared', async () => {
   // Benedikt (A's second child) and Cyprian (family B) deliberately use identical session, answer, and switch ids.
   const sessionId = randomUUID();
@@ -322,7 +323,7 @@ test('X3: the same lesson, with the very same ids, played by two families and tw
   assert.deepEqual([adaState.check.triesToday, adaState.passDays, adaState.check.action], [1, 0, 'resume'], 'Adabelle has her one unfinished check, and both of her remaining tries are unaffected');
 });
 
-// ---- X5 ---------------------------------------------------------------------------------------------
+// X5
 test('X5: a computer shows and admits only the children of the one family that approved it', async () => {
   const onA = onLaptop(A);
   const onB = onLaptop(B);
@@ -364,7 +365,7 @@ test('X5: a computer shows and admits only the children of the one family that a
   assert.deepEqual(fresh.children, [403, { error: 'device_not_approved' }]);
 });
 
-// ---- X6 ---------------------------------------------------------------------------------------------
+// X6
 test("X6: the operator can reach no family's data, and no family can reach the operator's side", async () => {
   const beforeRows = rowsOf(A.familyId);
   const overview = await operator.get('/api/operator/overview');
@@ -403,7 +404,7 @@ test("X6: the operator can reach no family's data, and no family can reach the o
   assert.equal(rowsOf(A.familyId), beforeRows);
 });
 
-// ---- X8 ---------------------------------------------------------------------------------------------
+// X8
 test('X8: wrong pictures lock one child on one computer; a sibling, another computer, and another family are not affected', async () => {
   const tries = onLaptop(A);
   for (let i = 0; i < 5; i += 1) assert.equal((await tries.post('/api/student/login', { childId: ids.child, pictures: WRONG_PICTURES })).status, 401);
@@ -424,7 +425,7 @@ test('X8: wrong pictures lock one child on one computer; a sibling, another comp
   assert.equal((await studentLogin(tries, ids.child)).status, 200);
 });
 
-// ---- X13 --------------------------------------------------------------------------------------------
+// X13
 test('X13: nothing about any family is in what a signed-out visitor is told, in errors, or in what the server prints', async () => {
   const nobody = anonymous();
   assert.deepEqual(reply(await nobody.get('/api/health')), fresh.health, 'health says the same with two families as with none');
@@ -443,7 +444,7 @@ test('X13: nothing about any family is in what a signed-out visitor is told, in 
   }
 });
 
-// ---- X14 --------------------------------------------------------------------------------------------
+// X14
 test("X14: a family's lessons are its own; stopping one for a child cannot reach another family", async () => {
   const stateOf = async (family) => (await family.parent.get('/api/parent/packs')).json.packs.map((p) => [p.packId, p.version, p.state, p.children.map((k) => k.state).join()]);
   assert.deepEqual(await stateOf(A), [[PACK, 1, 'approved', 'approved,approved']]);
