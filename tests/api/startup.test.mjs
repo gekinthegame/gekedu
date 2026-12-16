@@ -158,6 +158,30 @@ test('another time zone than the one the records are kept in is refused before a
   }
 });
 
+test('a start that fails after the learning record was made has noted its time zone; one that fails while it is made has noted nothing (LEARNING_RECORD E1, E17)', async () => {
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-zone-early-'));
+  const base = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const read = (sql) => {
+    const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
+    try { return db.prepare(sql).all().map((row) => ({ ...row })); } finally { db.close(); }
+  };
+  try {
+    const failed = await start(base, { GEK_TEST_FAIL_MIGRATION: '0013_learning_record.sql', SCHOOL_TZ: 'America/Chicago' });
+    assert.equal(failed.code, 2, failed.output);
+    assert.deepEqual(read("SELECT name FROM sqlite_master WHERE name LIKE 'record%'"), []);
+    // The folder of lessons is a file, so this start ends right after the upgrade, before it answers anything.
+    const ended = await start(base, { GEK_TEST_CONTROL: path.join(dataDir, 'none.json'), GEK_TEST_PACK_DIR: path.join(ROOT, 'package.json') });
+    assert.doesNotMatch(ended.output, /GEK_READY/);
+    assert.notEqual(ended.code, 0);
+    assert.deepEqual(read('SELECT zone FROM record_zone'), [{ zone: 'America/New_York' }]);
+    const other = await start(base, { SCHOOL_TZ: 'America/Chicago' });
+    assert.deepEqual([other.code, /SCHOOL_TZ=America\/New_York/.test(other.output)], [2, true], other.output);
+    assert.match((await start(base)).output, /GEK_READY/);
+  } finally {
+    rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
 test("the superseded build's data directory is refused and left untouched", async () => {
   // Runs in a throwaway copy of the project, so the real preserved folder is never the target of
   // this test, even if the guard under test were broken.

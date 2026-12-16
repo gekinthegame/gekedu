@@ -62,7 +62,7 @@ when the answer is sent, so it proves no more. If it is a usable date and gives 
 computer's own clock said …"; if it is not usable it is ignored.
 
 **The school's time zone must not change the past.** Old sittings keep their stored day. For worksheets the zone in force is noted
-in the database at the upgrade. If `SCHOOL_TZ` later says something else, the server does not start and says why. A hosted server looks at its settings
+in the database together with the upgrade itself: both are stored, or neither. If `SCHOOL_TZ` later says something else, the server does not start and says why. A hosted server looks at its settings
 and at the zone of its database for every request, because both can be changed while it runs. The cover names the zone.
 
 What is read for some days is read from the first to the last moment of those days in the school's zone, so the limits
@@ -137,8 +137,9 @@ anew and the page says so.
 **Each chosen sample** is checked against that child's own assignment, version, content identity and tries in those days. One that
 does not fit refuses the whole packet.
 
-**Limits.** More than 5,000 lines, or more than 2,000 tries in the samples, is refused with "choose fewer days, subjects or
-samples". Nothing is ever left out silently.
+**Limits.** More than 5,000 lines of the chosen days and subjects, or more than 2,000 tries in the samples, is refused with "choose
+fewer days, subjects or samples". Lines of subjects left out do not count. Days that hold more than 20,000 entries or sittings, or
+100,000 tries, of all subjects together are refused with "choose fewer days", because only that helps. Nothing is ever left out silently.
 
 No subscription is needed: it is about work already done (docs/PAYMENTS.md, section 3). The operator sees none of it.
 

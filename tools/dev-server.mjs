@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle } from '../api/src/app.js';
 import { backfillStartDays } from '../api/src/learning.js';
-import { checkZone, noteZone, ZoneError } from '../api/src/record-days.js';
+import { checkZone, ZoneError } from '../api/src/record-days.js';
 import { importLibraryDrafts } from '../api/src/library.js';
 import { importLessonDrafts } from '../api/src/lessons.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
@@ -192,7 +192,11 @@ try {
   if (hasData) backupTaken = await backupBefore(db, dataDir, pending[0]);
   // GEK_TEST_FAIL_MIGRATION (tests only) makes the named migration fail partway, to prove the
   // database is left as it was.
-  migration = migrate(db, migrationDir, { failAfter: process.env.GEK_TEST_FAIL_MIGRATION });
+  migration = migrate(db, migrationDir, {
+    failAfter: process.env.GEK_TEST_FAIL_MIGRATION,
+    // From the moment the learning record exists, its days are those of this zone, whatever happens later in this start.
+    alongside: { '0013_learning_record.sql': () => db.sqlite.prepare('INSERT INTO record_zone (id, zone) VALUES (1, ?)').run(config.schoolTz) },
+  });
 } catch (err) {
   fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
 }
@@ -357,7 +361,6 @@ const serveApi = async (req, res) => {
 
 // Unfinished sessions from before the open-check change get their start day (docs/PHASE_2B.md, slice 0).
 await backfillStartDays(db, config.schoolTz);
-await noteZone(db, config.schoolTz);
 
 // Everything is ready: the two servers start answering.
 siteHandler = serveSite;

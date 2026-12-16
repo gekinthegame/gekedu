@@ -6,8 +6,9 @@
 --   * created_at is when it was written. It never changes, whatever day the entry is about.
 --   * An entry with a lesson holds the titles of the readings used on that day's worksheet.
 --
--- record_zone holds the school's time zone, noted by the server at its first start with this table
--- (section 3.1): with another one, work that was done would move to another day.
+-- record_zone holds the school's time zone (section 3.1): with another one, work that was done would
+-- move to another day. The local server notes it in the transaction of this migration, the hosted one
+-- before it answers its first request.
 --
 -- No earlier table is changed. The lines of worksheets are worked out from worksheet_try and are not stored.
 CREATE TABLE record_entry (

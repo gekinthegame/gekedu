@@ -138,6 +138,21 @@ test('E4: 2,000 answers in the samples are the most, and one more is refused and
   assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, samples: SHEET })), [409, 'sample_too_long']);
 });
 
+test('E4: lines of subjects left out do not count towards the most; what only fewer days can make less says so', async () => {
+  const w = await recordWorld();
+  const add = w.db.sqlite.prepare("INSERT INTO record_entry (family_id, child_id, id, day, kind, title, subject, readings, revision, created_at, changed_at) VALUES (?, ?, ?, '2026-11-02', 'reading', 'TEST', ?, '[]', 1, 1, 1)");
+  const fill = (subject, from, to) => { w.db.exec('BEGIN'); for (let i = from; i < to; i += 1) add.run(w.familyId, w.ada, `test-${subject}-${String(i).padStart(8, '0')}`, subject); w.db.exec('COMMIT'); };
+  fill('math', 0, 1);
+  fill('ela', 0, 5000);
+  const one = await given(w, w.ada, { ...SPAN, subjects: ['math'] });
+  assert.deepEqual([one.lines.length, one.leftOut], [1, ['ela']]);
+  assert.equal((await given(w, w.ada, { ...SPAN, subjects: ['ela'] })).lines.length, 5000);
+  assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, subjects: ['ela', 'math'] })), [409, 'record_too_long']);
+  fill('ela', 5000, 20_000);
+  assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, subjects: ['math'] })), [409, 'days_too_full']);
+  assert.equal((await given(w, w.ada, { from: '2026-11-01', to: '2026-11-01', subjects: ['math'] })).lines.length, 0);
+});
+
 test('E4: what is of the days beside the chosen ones does not count towards the most', async () => {
   const w = await recordWorld();
   w.db.exec('BEGIN');

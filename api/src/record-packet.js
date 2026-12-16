@@ -67,12 +67,11 @@ async function sampleOf(c, lines, rows, { results }) {
 /** Body: { from, to, subjects, samples: [{ lessonId, version }], results, notes }. */
 export async function packet(c) {
   const choice = choiceOf(c.body);
-  const { lines, more } = await readLog(c, choice.span, choice.samples.map((s) => sampleTries(c, s, choice.span)));
-  const chosen = lines.filter((l) => choice.subjects.has(l.subject));
+  const { lines, found, more } = await readLog(c, choice.span, { subjects: choice.subjects, more: choice.samples.map((s) => sampleTries(c, s, choice.span)) });
   let count = 0;
   const samples = [];
   for (const [i, wanted] of choice.samples.entries()) {
-    const own = chosen.filter((l) => l.kind === 'worksheet' && l.lessonId === wanted.lessonId && l.version === wanted.version);
+    const own = lines.filter((l) => l.kind === 'worksheet' && l.lessonId === wanted.lessonId && l.version === wanted.version);
     // One that is not this child's, or not of these days and subjects, refuses the whole packet.
     if (own.length === 0) throw new HttpError(409, 'sample_not_in_record');
     const sample = await sampleOf(c, own, more[i], choice);
@@ -83,8 +82,8 @@ export async function packet(c) {
   const { display_name: childName } = await c.q.first('SELECT display_name FROM child WHERE id = @child AND family_id = @family');
   const content = {
     childName, zone: c.config.schoolTz, ...choice.span, results: choice.results, notes: choice.notes,
-    subjects: [...choice.subjects].sort(), leftOut: [...new Set(lines.map((l) => l.subject))].filter((s) => !choice.subjects.has(s)).sort(),
-    lines: chosen.map((l) => lineFor(l, choice)), samples,
+    subjects: [...choice.subjects].sort(), leftOut: found.filter((s) => !choice.subjects.has(s)),
+    lines: lines.map((l) => lineFor(l, choice)), samples,
   };
   // The same content has the same mark. The page compares it just before it prints.
   return { ...content, madeOn: dayOf(c.config.schoolTz, c.now), mark: await sha256Hex(JSON.stringify(content)) };
