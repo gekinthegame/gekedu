@@ -252,8 +252,10 @@ try {
         for (let i = 0; i < 100 && await studentStatus() !== 401; i += 1) await sleep(30);
         await sleep(200);
         assert.deepEqual([await studentStatus(), await kept(), await mark()], [401, null, null]);
+        const asked = await page.eval(`window.asked('${LOGOUT}')`);
         if (!goesOn) await page.click('#someone-else-continue');
         await page.waitFor('#who-title');
+        assert.equal(await page.eval(`window.asked('${LOGOUT}')`), asked, 'the answer was heard: the server is not asked again');
       });
     }
   }
@@ -467,6 +469,24 @@ try {
     await page.reload();
     await page.waitFor('#who-title');
     assert.deepEqual([await studentStatus(), await mark()], [401, null]);
+  });
+
+  await step('C7 this browser can note nothing, the answer to the sign-out is lost, and the next child signed in meanwhile: the old page does not come back', async () => {
+    await signIn();
+    await page.eval(`window.restart((path) => path === '${LOGOUT}' ? 'lose' : null); ${refusing('writing', 'the note', 'the window note')} true`);
+    await page.click('#student-logout');
+    await anAnswerIsHeld();
+    const fresh = await signInElsewhere(1);
+    await release();
+    await page.waitFor('#someone-else-title');
+    await sleep(200);
+    assert.doesNotMatch(await words(), /Hello|Signing out did not work/);
+    assert.deepEqual([(await kept()).session, await studentStatus()], [fresh, 200]);
+    await page.eval('window.mend(); window.restart(() => null); true');
+    await page.click('#someone-else-continue');
+    await page.waitForText('#student-hello', /Hello, Benedikt!/);
+    await page.click('#student-logout');
+    await page.waitFor('#who-title');
   });
 
   await step('C13 only a note for this window can be written: a reload does not undo "I\'m done", nobody can keep going there, and the page says where the lesson is', async () => {
