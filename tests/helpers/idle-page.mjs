@@ -99,12 +99,15 @@ export async function idleFamily({ openPage, cdp }, cleanup) {
   const ended = async (page) => { await page.waitFor('#idle-ended-title'); assert.equal(await has(page, '#dashboard-title, #idle-warning'), false); };
 
   await operatorOpensSignup(operator, server);
-  await familySignsUp(home, server, 'Adabelle', PICTURES);
   await operator.goto(`${server.siteOrigin}/#/operator`);
   await operator.reload();
   await operator.click('#lessons-list .lesson-open');
   await operator.click('#release-lesson');
   await operator.waitFor('#lessons-list li[data-state="released"]');
+  // Closed before the family signs up: with the operator's page open beside it, Chrome often refuses the
+  // family's passkey ("the page does not have focus"; tests/passkey-focus-probe.mjs).
+  await cdp.send('Target.closeTarget', { targetId: operator.targetId });
+  await familySignsUp(home, server, 'Adabelle', PICTURES);
   const other = await openPage('other', shared);
   await other.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTALL });
   const theirs = hands(other);

@@ -227,6 +227,7 @@ try {
     cleanup.push(() => quick.stop());
     const desk = await browser.openPage('operator of the quick server', await context());
     await operatorOpensSignup(desk, quick);
+    await browser.cdp.send('Target.closeTarget', { targetId: desk.targetId });
     const page = await browser.openPage('quick', await context());
     await page.goto(`${quick.siteOrigin}/#/signup`);
     await page.click('#signup-submit');
