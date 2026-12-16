@@ -26,7 +26,7 @@ const REMOVALS = [
   server('a date that does not exist is taken', DAYS, 'at.toISOString().slice(0, 10) === text', 'true', 'E1'),
   server('a span may be longer than 366 days', DAYS, "if (addDays(from, MOST_DAYS - 1) < to) throw new HttpError(400, 'too_many_days');", '', 'E1'),
   server('another time zone is taken', DAYS, 'noted !== null && noted !== zone', 'noted === 0', 'E1'),
-  server('the time zone is looked at only after the update', 'tools/dev-server.mjs', 'await checkZone(db, config.schoolTz);', ';', 'another time zone'),
+  server('the time zone is looked at only after the update', 'tools/dev-server.mjs', '.get() && await checkZone(', '.get() && await (() => true)(', 'another time zone'),
   server('tries beside the days are counted', DAYS, 'addDays(to, 1)) - 1]', 'addDays(to, 2)) - 1]', '(E1|E2)'),
   server('a day begins at midnight in UTC', DAYS, 'if (dayOf(zone, middle) < day)', 'if (middle < midnight)', 'E1'),
   server('the hosted server looks at the zone only once', 'api/src/worker.js', '    await noteZone(env.DB, config.schoolTz);', '    await (globalThis.zoneSeen ??= noteZone(env.DB, config.schoolTz));', 'E1: the hosted'),
