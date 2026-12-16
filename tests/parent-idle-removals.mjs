@@ -3,7 +3,11 @@
 // page are run in real Chrome. First the tests are run on the unchanged copy and must pass. The
 // repository itself is never changed.
 //
-//   node tests/parent-idle-removals.mjs
+// Chrome sometimes refuses a passkey at sign-up for a reason not yet known (tests/passkey-focus-probe.mjs).
+// Such a run says nothing about a safeguard, whichever step it stopped in: it is reported and repeated,
+// and after six refusals it counts as a failure.
+//
+//   node tests/parent-idle-removals.mjs [--only <words in the names, separated by |>]
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -21,6 +25,11 @@ const PAGE = 'site/js/idle.js';
 const SCREENS = 'site/js/app.js';
 const server = (name, file, from, to, expect) => ({ name, file, from, to, run: SERVER_TESTS, expect });
 const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
+
+const TRIES = 6;
+const PASSKEY_REFUSED = /The passkey request was cancelled or timed out/;
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt === -1 ? null : new RegExp(process.argv[onlyAt + 1]);
 
 /** This script's report goes to the terminal, one line at a time. */
 const report = (line) => process.stdout.write(`${line}\n`);
@@ -60,7 +69,7 @@ const REMOVALS = [
   chrome('every use is sent at once', PAGE, 'Math.max(0, watched.toldAt + tellMs() - Date.now())', '0', 'use is told'),
   chrome('use within the minute is never sent', PAGE, '  if (fresh) tell()', '  if (fresh && watched.toldAt === 0) tell()', 'use is told'),
   chrome('a tab does not learn the time of the others', PAGE, '  learnFromTabs();\n', '', 'I10 two tabs'),
-  chrome('a tab that clears itself ends the sign-in on the server', PAGE, '  stopWatching();\n  ended({ codeWasShown, byChoice });', "  const { session } = watched;\n  stopWatching();\n  ended({ codeWasShown, byChoice });\n  api('POST', '/api/logout', { session }, { anyScreen: true }).catch(() => {});", 'I9 at the limit|I10 a tab'),
+  chrome('a tab that clears itself ends the sign-in on the server', PAGE, '  stopWatching();\n  ended?.({ codeWasShown, byChoice });', "  const { session } = watched;\n  stopWatching();\n  ended?.({ codeWasShown, byChoice });\n  api('POST', '/api/logout', { session }, { anyScreen: true }).catch(() => {});", 'I9 at the limit|I10 a tab'),
   chrome('the first press after the limit is let through', PAGE, '    event.stopImmediatePropagation();\n    if (event.cancelable) event.preventDefault();\n', '', 'I11'),
   chrome('a press does not look at the clock first', PAGE, '  if (Date.now() >= watched.until) {', '  if (Date.now() < 0) {', 'I11'),
   chrome('use from before the sleep is sent after it', PAGE, 'const fresh = Date.now() - watched.usedAt <= tellMs() * 1.25;', 'const fresh = true;', 'I11'),
@@ -79,18 +88,28 @@ const REMOVALS = [
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-parent-idle-removals-'));
 let failed = 0;
+const chosen = REMOVALS.filter((r) => !ONLY || ONLY.test(r.name));
 try {
   for (const entry of ['api', 'tools', 'tests', 'harness', 'site', 'publish', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
   for (const entry of [['content', 'packs'], ['inputs', 'standards']]) {
     mkdirSync(path.join(dir, entry[0]), { recursive: true });
     cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });
   }
-  const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
+  const once = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
+  const run = (args) => {
+    for (let attempt = 1; ; attempt += 1) {
+      const result = once(args);
+      const refused = result.code !== 0 && PASSKEY_REFUSED.test(result.text);
+      if (!refused) return result;
+      report(`  --   no result: Chrome refused a passkey (attempt ${attempt} of ${TRIES})`);
+      if (attempt === TRIES) return { code: result.code, text: `NO RESULT\n${result.text}`, refused };
+    }
+  };
   for (const [label, args] of [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS]]) {
     const control = run(args);
     if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n---- the whole output of that run ----\n${control.text}\n---- end ----`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
-  for (const r of REMOVALS) {
+  for (const r of chosen) {
     const file = path.join(dir, r.file);
     const original = readFileSync(file, 'utf8');
     const found = original.split(r.from).length - 1;
@@ -98,7 +117,7 @@ try {
     writeFileSync(file, original.replace(r.from, () => r.to));
     const result = run(r.run);
     writeFileSync(file, original);
-    const noticed = result.code !== 0 && r.expect.test(result.text);
+    const noticed = result.code !== 0 && !result.refused && r.expect.test(result.text);
     if (!noticed) failed += 1;
     report(`  ${noticed ? 'ok  ' : 'FAIL'} ${r.name}: ${noticed ? 'noticed by' : 'NOT noticed by'} ${r.expect.source}`);
     // The whole output, not its tail: the first error of a failed run is what says why.
@@ -107,5 +126,5 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 4 controls passed.` : `\n${failed} problem(s).`);
+report(failed === 0 ? `\nAll ${chosen.length} of ${REMOVALS.length} removals chosen were noticed; 4 controls passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);

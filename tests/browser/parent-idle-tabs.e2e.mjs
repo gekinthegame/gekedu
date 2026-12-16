@@ -157,7 +157,7 @@ try {
 
   await step('I14 presses on a child\'s page do not keep the parent signed in, and a child\'s own screen is not interrupted', async () => {
     await signedIn();
-    await draw(home, '#/');
+    await home.hash('#/');   // without a reload, which would forget the parent's time by itself
     await home.waitFor('#picture-title');
     await clockTo(8 * MINUTE);
     await mine.pressOn('#picture-title');
