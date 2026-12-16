@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser check: after "I'm done" nothing of the child stays on a shared computer's screen, also while
-// the server is slow to say what comes next (docs/PARENT_IDLE_SIGN_OUT.md, checks C1 to C10), in real Chrome.
+// the server is slow to say what comes next (docs/PARENT_IDLE_SIGN_OUT.md, checks C1 to C12), in real Chrome.
 // What happens to answers that wait, and to a computer that is offline, is checked in families.e2e.mjs.
 //
 //   node tests/browser/child-done.e2e.mjs [--headed]
@@ -61,8 +61,7 @@ try {
   const doneWith = async (plan) => {
     await page.eval(`window.restart(${plan}); true`);
     await page.click('#student-logout');
-    for (let i = 0; i < 100 && await page.eval('window.held.length') === 0; i += 1) await sleep(30);
-    assert.equal(await page.eval('window.held.length'), 1, 'an answer is held back');
+    await anAnswerIsHeld();
   };
   const nothingLeft = async () => {
     assert.doesNotMatch(await words(), /Adabelle/);
@@ -72,6 +71,18 @@ try {
   /** The note "signed out here" cannot be written, and requests follow this plan. */
   const refuseNote = (plan) => page.eval(`(() => { const set = Storage.prototype.setItem; window.mend = () => { Storage.prototype.setItem = set; }; Storage.prototype.setItem = function (key, ...rest) { if (key === 'gek_signed_out_v1') throw new Error('storage refused (test)'); return set.call(this, key, ...rest); }; window.restart(${plan}); return true; })()`);
   const mark = () => page.eval("localStorage.getItem('gek_signed_out_v1')");
+  /** Reload with this plan in force from the page's first request, and `also` run before its own script. */
+  const loadWith = async (plan, also = '') => {
+    const { identifier } = await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `window.plan = ${plan}; window.planned = true; ${also}` });
+    await page.eval('window.planned = false; true');
+    await page.send('Page.reload');
+    for (let i = 0; i < 100 && !await page.eval('window.planned === true').catch(() => false); i += 1) await sleep(30);
+    await page.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  };
+  const anAnswerIsHeld = async () => {
+    for (let i = 0; i < 100 && await page.eval('window.held.length') === 0; i += 1) await sleep(30);
+    assert.equal(await page.eval('window.held.length'), 1, 'an answer is held back');
+  };
   const release = () => page.eval('window.restart(() => null); window.held.splice(0).forEach((go) => go()); true');
 
   await step('C1 the server has ended the sign-in and is slow to say what comes next: the child\'s page is gone already', async () => {
@@ -231,8 +242,7 @@ try {
       if (point !== "the last answer's reply") await page.waitForText('#student-hello', /Hello, Adabelle!/);
       // The end of it asks who is here, and that is slow too: nothing of the child may wait there.
       await page.eval("window.plan = (path) => path === '/api/session' ? 'hold' : null; window.held.splice(0).forEach((go) => go()); true");
-      for (let i = 0; i < 100 && await page.eval('window.held.length') === 0; i += 1) await sleep(30);
-      assert.equal(await page.eval('window.held.length'), 1);
+      await anAnswerIsHeld();
       assert.doesNotMatch(await words(), /Adabelle/);
       await release();
       await page.waitFor('#who-title');
@@ -252,7 +262,7 @@ try {
         const old = await kept();
         await page.eval(`window.restart((path, count) => path === '${LOGOUT}' && count === 1 ? '${point}' : null); true`);
         await page.click('#student-logout');
-        for (let i = 0; i < 100 && await page.eval('window.held.length') === 0; i += 1) await sleep(30);
+        await anAnswerIsHeld();
         const fresh = await signInElsewhere(child);
         assert.notEqual(fresh, old.session);
         await release();
@@ -282,17 +292,133 @@ try {
     await page.waitFor('#who-title');
   });
 
-  await step('C8 the address changes meanwhile and the sign-out fails: the page of the new address opens', async () => {
-    await signIn();
-    await refuseNote(`(path) => path === '${LOGOUT}' ? 'lose' : null`);
-    await page.click('#student-logout');
-    for (let i = 0; i < 100 && await page.eval('window.held.length') === 0; i += 1) await sleep(30);
-    await page.hash('#/parent');
-    await nothingLeft();
+  for (const [address, there] of [['#/parent', '#parent-signin'], ['#/begin', '#student-hello']]) {
+    await step(`C8 the address changes to ${address} meanwhile and the sign-out fails: that page opens and says that signing out did not work`, async () => {
+      await page.hash('#/');
+      await page.waitFor('#who-title, #student-hello');
+      if (await page.text('#who-title')) await signIn();
+      await refuseNote(`(path) => path === '${LOGOUT}' ? 'lose' : null`);
+      await page.click('#student-logout');
+      await anAnswerIsHeld();
+      await page.hash(address);
+      await nothingLeft();
+      await release();
+      await page.waitFor(there);
+      await page.waitForText('#page-warning', /Signing out did not work/);
+      assert.equal(await studentStatus(), 200);
+      await page.eval('window.mend(); true');
+    });
+  }
+
+  // A reload on the way left the note; the page that starts then has to finish the sign-out.
+  /** "I'm done", the last answer not gone yet, and then a reload under this plan. */
+  const reloadOnTheWay = async (plan) => {
+    await page.reload();
+    await page.waitFor('#who-title, #student-hello, #offline-title');
+    if (await page.text('#who-title')) await signIn();
+    const work = { ...await homeWithWaiting(), session: (await kept()).session };
+    await doneWith(`(path) => /${ATTEMPT}/.test(path) ? 'before' : null`);
+    await loadWith(plan);
+    return work;
+  };
+  const savedOnce = async (work) => {
+    for (let i = 0; i < 100 && await answers(work) === work.before; i += 1) await sleep(30);
+    assert.equal(await answers(work), work.before + 1, 'the waiting answer is sent at its owner\'s next sign-in, once');
+  };
+  for (const [what, plan, ended] of [
+    ['the server ends the sign-in and cannot be reached after that', "(path) => path === '/api/session' ? 'fail' : null", 401],
+    ['the server cannot be reached', "() => 'fail'", 200],
+  ]) {
+    await step(`C11 a reload on the way, and ${what}: nobody can keep going with the lesson, also after another reload offline`, async () => {
+      const work = await reloadOnTheWay(plan);
+      for (const again of [null, () => loadWith("() => 'fail'"), () => page.click('#retry-online')]) {
+        if (again) await again();
+        await sleep(200);
+        await page.waitFor('#signed-out-title');
+        assert.deepEqual([await page.text('#resume-offline'), await kept()], [null, null]);
+      }
+      await page.eval('window.restart(() => null); true');
+      assert.equal(await studentStatus(), ended);
+      await page.click('#retry-online');
+      await page.waitFor('#who-title');
+      assert.deepEqual([await studentStatus(), await mark(), await answers(work)], [401, null, work.before]);
+      await signIn();
+      await savedOnce(work);
+    });
+  }
+
+  for (const [what, path, how] of [['the repeated sign-out\'s reply is slow', LOGOUT, 'hold'], ['the repeated sign-out is lost', LOGOUT, 'lose'], ['the question who is here is slow', '/api/session', 'before'], ['the question who is here is lost', '/api/session', 'lose']]) {
+    for (const [who, child] of [['the next child', 1], ['the same child', 0]]) {
+      await step(`C12 a reload on the way, ${what}, and ${who} signs in in another window this one is not told of: "Continue" is asked first`, async () => {
+        const work = await reloadOnTheWay(`(path, count) => path === '${path}' && count === 1 ? '${how}' : null`);
+        await anAnswerIsHeld();
+        const fresh = await signInElsewhere(child);
+        assert.notEqual(fresh, work.session);
+        await release();
+        await page.waitFor('#someone-else-title');
+        await sleep(200);
+        assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going/);
+        assert.deepEqual([(await kept()).session, await mark(), await studentStatus()], [fresh, null, 200]);
+        await page.click('#someone-else-continue');
+        await page.waitForText('#student-hello', child ? /Hello, Benedikt!/ : /Hello, Adabelle!/);
+        if (child === 0) return savedOnce(work);
+        assert.equal(await answers(work), work.before, 'not sent by the next child');
+        await page.click('#student-logout');
+        await page.waitFor('#who-title');
+        await signIn();
+        return savedOnce(work);
+      });
+    }
+  }
+
+  await step('C12 the note of a later sign-out is not cleared by the end of an earlier one', async () => {
+    await reloadOnTheWay(`(path) => path === '${LOGOUT}' ? 'hold' : null`);
+    await anAnswerIsHeld();
+    await page.eval(`localStorage.setItem('gek_signed_out_v1', JSON.stringify({ session: 'a-later-sign-in' })); true`);
     await release();
-    await page.waitFor('#parent-signin');
-    assert.equal(await studentStatus(), 200);
-    await page.eval('window.mend(); true');
+    await page.waitFor('#who-title');
+    assert.match(await mark(), /a-later-sign-in/);
+    await page.reload();
+    await page.waitFor('#who-title');
+    assert.equal(await mark(), null);
+    assert.deepEqual(page.problems, []);
+  });
+
+  await step('C12 the next child is already signed in when the page finds the note of the child before: "Continue" is asked first', async () => {
+    for (const plan of ['() => null', `(path) => path === '${LOGOUT}' ? 'fail' : null`]) {
+      if (await page.text('#who-title')) await signIn();
+      await page.waitFor('#student-hello');
+      const old = (await kept()).session;
+      const fresh = await signInElsewhere(1);
+      await page.eval(`localStorage.setItem('gek_signed_out_v1', JSON.stringify({ session: ${JSON.stringify(old)} })); true`);
+      await loadWith(plan);
+      await page.waitFor('#someone-else-title');
+      assert.deepEqual([(await kept()).session, await mark()], [fresh, null]);
+      await page.eval('window.restart(() => null); true');
+      await page.click('#someone-else-continue');
+      await page.waitForText('#student-hello', /Hello, Benedikt!/);
+      await page.click('#student-logout');
+      await page.waitFor('#who-title');
+    }
+  });
+
+  await step('C11 this browser cannot forget the child: the note stays, and nobody can keep going offline', async () => {
+    const REFUSE = "(() => { const remove = Storage.prototype.removeItem; window.mend = () => { Storage.prototype.removeItem = remove; }; Storage.prototype.removeItem = function (key) { if (key === 'gek_identity_v1') throw new Error('storage refused (test)'); return remove.call(this, key); }; })();";
+    await signIn();
+    await homeWithWaiting();
+    await page.eval(`window.restart(() => null); ${REFUSE} true`);
+    const old = (await kept()).session;
+    await page.click('#student-logout');
+    await page.waitFor('#who-title');
+    for (const plan of ["(path) => path === '/api/session' ? 'fail' : null", "() => 'fail'"]) {
+      assert.deepEqual([(await kept()).session, JSON.parse(await mark()).session], [old, old]);
+      await loadWith(plan, REFUSE);
+      await page.waitFor('#signed-out-title');
+      assert.equal(await page.text('#resume-offline'), null);
+    }
+    await page.reload();
+    await page.waitFor('#who-title');
+    assert.deepEqual([await kept(), await mark()], [null, null]);
     assert.deepEqual(page.problems, []);
   });
 

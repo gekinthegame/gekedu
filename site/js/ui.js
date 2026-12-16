@@ -32,6 +32,8 @@ export function showWait() {
   show(h('p', { class: 'muted', id: 'one-moment', role: 'status' }, 'One moment…'));
   return before;
 }
+/** Say something on top of whatever screen is showing. */
+export const addWarning = (text) => app.prepend(h('p', { class: 'error', id: 'page-warning', role: 'alert' }, text));
 /** Another tab signed someone else in on this computer. This tab stops, sends nothing, deletes nothing. */
 export function someoneElseScreen(render) {
   show(h('div', { class: 'student' },

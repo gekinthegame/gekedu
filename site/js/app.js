@@ -7,7 +7,7 @@ import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
-import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
+import { setIdentity, forgetPageIdentity, rememberedIdentity, forgetRemembered, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
 // student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -112,14 +112,26 @@ async function studentView() {
   forgetPageIdentity();
   // "Signed out here" comes first: before any saved lesson is shown and before the sign-in cookie
   // is used for anything. The server is told which sign-in to end; only then is the mark removed.
+  // What this browser kept of that sign-in goes first: whatever fails after this, nobody can go on with it.
   const mark = signedOutMark();
+  if (mark) forgetRemembered(mark.session);
+  // Whoever is kept here besides is newer than the note, or than this page's start. They are never
+  // shown here without "Continue", also when this window was not told of them (finding CD-3).
+  const keptSignIn = () => { const kept = rememberedIdentity()?.session ?? null; return mark && kept === mark.session ? null : kept; };
+  const atStart = mark ? null : keptSignIn();
+  const someoneCame = () => keptSignIn() !== atStart;
   if (mark) {
+    // The note stays while this browser cannot forget the sign-in it names: it keeps that closed.
+    const clearNote = () => { if (signedOutMark()?.session === mark.session && forgetRemembered(mark.session)) clearSignedOutMark(); };
     try {
       await api('POST', '/api/logout', mark.session ? { session: mark.session } : {});
-      clearSignedOutMark();
+      clearNote();
     } catch (err) {
-      if (err instanceof ApiError && err.status === 0) return signedOutScreen();
-      throw err;
+      if (!someoneCame()) {
+        if (err instanceof ApiError && err.status === 0) return signedOutScreen();
+        throw err;
+      }
+      clearNote();   // the newer sign-in ended the one the note names
     }
   }
   let session;
@@ -129,11 +141,13 @@ async function studentView() {
     if (!(err instanceof ApiError) || err.status !== 0) throw err;
     // The server cannot be reached: the child who was signed in here can go on with a lesson
     // already started. Nobody signed in here means nothing to show.
+    if (someoneCame()) return someoneElseScreen(render);
     const remembered = rememberedIdentity();
-    if (!remembered) return signedOutScreen();
+    if (!remembered || (mark && (remembered.session ?? null) === mark.session)) return signedOutScreen();
     setIdentity(remembered);
     return studentHome(render, { offline: true });
   }
+  if (someoneCame()) return someoneElseScreen(render);
   if (session.role === 'student') {
     setIdentity({ family: session.family, child: session.child, session: session.sessionId });
     return studentHome(render);

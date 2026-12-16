@@ -154,8 +154,14 @@ The same is done when a child presses "I'm done" (room #914). The child's name a
 waiting is sent, so that nothing on the page can be used meanwhile (findings CD-1 and CD-2: another screen opened in
 between made the page drop the sign-out or its answer). Back, Forward and other addresses wait for the end of it, and a
 reload on the way leaves the note that this computer signed out. If neither the server nor this computer could take
-note, the page comes back and says so. Only the sign-in of the tap is ended, forgotten in storage and cleared from the
+note, the page comes back, or the one of the address chosen meanwhile opens, and it is said there. Only the sign-in of the tap is ended, forgotten in storage and cleared from the
 page; if someone, also the same child, signed in since, the page says so and waits for "Continue" (CD-3).
+
+A page that starts and finds the note "signed out here" first forgets that sign-in in storage, and only then tells the
+server, so that a failed or offline start has nothing to keep going with. If the browser refuses to forget it, the note
+stays and keeps it closed. Until it has drawn its first screen it
+compares the sign-in kept in storage with the one in the note and the one at its start; if a newer one is there, it
+says so and waits for "Continue" as well.
 A child's page still has no time limit.
 
 ## 6. The operator
@@ -227,9 +233,11 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | O9 | An operator's sign-out over only after a fresh sign-in leaves the fresh page | Chrome |
 | I28, O11 | Leaving a grown-up's page for another kind of page, "Sign out now" and Sign out each take the screen away at once, a new code included, also while the server is slow to say what comes next; going on within the same kind of page keeps the time running (OI-1 to OI-3) | Chrome |
 | C1, C2, C3 | "I'm done": the child's page goes at once though the next answer is slow, after the server confirmed and after only this computer noted it; if neither worked it stays and says so (`child-done.e2e.mjs`) | Chrome |
-| C4, C8 | While the last answer, the sign-out or its reply is slow, nothing is left to press and Back or another address draws nothing; the sign-out ends and the answer is saved once. If it fails, the new address opens (`child-done.e2e.mjs`) | Chrome |
+| C4, C8 | While the last answer, the sign-out or its reply is slow, nothing is left to press and Back or another address draws nothing; the sign-out ends and the answer is saved once. If it fails, the new address opens and says so (`child-done.e2e.mjs`) | Chrome |
 | C5, C6 | A reload on the way does not undo "I'm done", and the waiting answer is sent at the next sign-in; after a failed sign-out the page works again | Chrome |
 | C7, C9 | Someone signed in since, also the same child, in a window this one was or was not told of: their sign-in, storage and page are left alone; the old window waits for "Continue" | Chrome |
+| C11 | A reload on the way and then no server, at once or after the sign-in was ended: "You are signed out", nothing to keep going with, also after another reload, and if the browser refuses to forget the child; the waiting answer is sent at its owner's next sign-in | Chrome |
+| C12 | A reload on the way, and someone signs in in another window while the repeated sign-out or the next question is slow or lost: "Continue" is asked first, the newer sign-in and the waiting answer are kept, also if it was there before the page started; the note of a later sign-out stays | Chrome |
 | C10 | The page was made to ask again who is here meanwhile: the child is still signed out | Chrome |
 | O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |

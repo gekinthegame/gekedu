@@ -1,7 +1,7 @@
 // The student's side of Phase 2a: today's lessons. One stage at a time is in lesson-session.js.
 // Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
-import { h, show, showWait, someoneElseScreen, act } from './ui.js';
+import { h, show, showWait, someoneElseScreen, addWarning, explain, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
 import { identity, moment, rememberedIdentity, forgetRemembered, forgetPageIdentity, markSignedOut, clearSignedOutMark, signedOutMark, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
@@ -42,10 +42,15 @@ async function signOut(render, error) {
   } catch (err) {
     if (!stillHere()) return;
     leaving = null;
-    if (location.hash !== address) return await render();
-    show(before);   // still signed in: the page comes back and says so
-    if (!(err instanceof ApiError) || err.status !== 0) throw err;
-    error.textContent = NOT_SIGNED_OUT;
+    // Still signed in: the page comes back, or the one of the address chosen meanwhile opens, and it is said there.
+    const warning = err instanceof ApiError && err.status === 0 ? NOT_SIGNED_OUT : explain(err);
+    if (location.hash === address) {
+      show(before);
+      error.textContent = warning;
+    } else {
+      await render();
+      if (!replaced()) addWarning(warning);
+    }
     return;
   } finally {
     window.removeEventListener('pagehide', onLeave);
@@ -72,8 +77,9 @@ async function endChildSignIn({ session, replaced, stillHere }) {
     forgetRemembered(session);
     return;
   }
-  forgetRemembered(session);
-  if (signedOutMark()?.session === session) clearSignedOutMark();   // written by a reload that did not happen
+  // If this browser cannot forget the sign-in, the note keeps it closed instead.
+  if (!forgetRemembered(session)) markSignedOut(session);
+  else if (signedOutMark()?.session === session) clearSignedOutMark();   // written by a reload that did not happen
 }
 
 /** The server cannot be reached. Work that was already started can continue from this computer. */

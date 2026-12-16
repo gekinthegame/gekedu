@@ -60,10 +60,14 @@ export function rememberedIdentity() {
   return valid(id) ? id : null;
 }
 
-/** Forget this one sign-in in storage, if it is still the one kept there. A newer one, also of the same child, stays. */
+/**
+ * Forget this one sign-in in storage, if it is still the one kept there. A newer one, also of the
+ * same child, stays. Returns false if storage refused and it is still kept.
+ */
 export function forgetRemembered(session) {
-  const kept = rememberedIdentity();
-  if (kept && (kept.session ?? null) === session) try { localStorage.removeItem(IDENTITY_KEY); } catch { /* storage refused: nothing more can be done */ }
+  const isKept = () => { const kept = rememberedIdentity(); return kept !== null && (kept.session ?? null) === session; };
+  if (isKept()) try { localStorage.removeItem(IDENTITY_KEY); } catch { /* storage refused: the answer says so */ }
+  return !isKept();
 }
 
 /** The "signed out here" mark, or null. Unreadable storage counts as no mark. */
