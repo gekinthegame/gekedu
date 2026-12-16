@@ -11,6 +11,8 @@
 //                      shows the sign-in screen instead of putting the previous child back in.
 //                      It normally stands in gek_identity_v1 instead, as { left: session }, which
 //                      needs no room of its own; this key is used only if that was refused.
+//                      If the sign-in has no name here, the note says whose it was (`of`: "family.child");
+//                      once the server has named it, a note with the name stands beside that one.
 //
 //   gek_signin_v1      a random value that is replaced whenever anyone signs in or out in this
 //                      browser: a parent, a child or the operator. It names nobody. A grown-up's page
@@ -91,23 +93,26 @@ export function closeRemembered() {
   if (id === null) return;
   const session = id.session ?? null;
   ended.add(session);
-  if (read(MARK_KEY) === null && tried(() => localStorage.setItem(MARK_KEY, JSON.stringify({ session })))) return;
+  if (read(MARK_KEY) === null && tried(() => localStorage.setItem(MARK_KEY, JSON.stringify({ session, ...whose(session, `${id.family}.${id.child}`) })))) return;
   forgetRemembered(session);
 }
 
 // Where "signed out here" may be noted, the newest first. `names` says which sign-in the note is
 // about, or null if there is none there. Unreadable storage counts as no note.
-const named = (session) => ({ session: typeof session === 'string' && ID.test(session) ? session : null });
+const named = (session, note) => ({ session: typeof session === 'string' && ID.test(session) ? session : null, of: typeof note.of === 'string' ? note.of : null, found: note.found === true });
+// What a note adds when the sign-in has no name here: the child it was, so that no other child's is ended for it.
+const whose = (session, child) => (session === null && child !== null ? { of: child } : {});
 const inWindow = () => { try { return JSON.parse(sessionStorage.getItem(MARK_KEY)); } catch { return null; } };
 const isObject = (note) => note !== null && typeof note === 'object';
 const NOTES = [
   // In the place of the remembered child: shorter than what stood there, so it also fits when storage is full.
-  { inPlace: true, whole: true, names: () => { const note = read(IDENTITY_KEY); return isObject(note) && Object.hasOwn(note, 'left') ? named(note.left) : null; }, remove: () => localStorage.removeItem(IDENTITY_KEY) },
-  { whole: true, names: () => { const note = read(MARK_KEY); return isObject(note) ? named(note.session) : null; }, remove: () => localStorage.removeItem(MARK_KEY) },
+  { inPlace: true, whole: true, names: () => { const note = read(IDENTITY_KEY); return isObject(note) && Object.hasOwn(note, 'left') ? named(note.left, note) : null; }, remove: () => localStorage.removeItem(IDENTITY_KEY) },
+  { whole: true, names: () => { const note = read(MARK_KEY); return isObject(note) ? named(note.session, note) : null; }, remove: () => localStorage.removeItem(MARK_KEY) },
   // Only for this window, and only when this browser's shared storage refuses both.
-  { whole: false, names: () => { const note = inWindow(); return isObject(note) ? named(note.session) : null; }, remove: () => sessionStorage.removeItem(MARK_KEY) },
+  { whole: false, names: () => { const note = inWindow(); return isObject(note) ? named(note.session, note) : null; }, remove: () => sessionStorage.removeItem(MARK_KEY) },
 ];
-const namesOf = (note) => { const names = note.names(); return names === null ? [] : [names.session]; };
+// A note with a name that was found is about the sign-in without a name as well: it is the same one.
+const namesOf = (note) => { const names = note.names(); return names === null ? [] : names.found ? [names.session, null] : [names.session]; };
 // "Signed out here" as other windows wrote it while this page was open. The note itself can be gone by the time it matters.
 const told = new Set();
 window.addEventListener('storage', (event) => {
@@ -132,16 +137,35 @@ export function signOutsFromNow() {
 }
 // Sign-ins the server has ended for this page: their notes ask for nothing more here.
 const settled = new Set();
-/** The sign-ins that "signed out here" is noted of and that the server has not ended for this page yet. */
-export const signedOutSessions = () => [...new Set(NOTES.flatMap(namesOf))].filter((session) => !settled.has(session));
+const allNames = () => NOTES.map((note) => note.names()).filter((names) => names !== null);
+/**
+ * The sign-ins that "signed out here" is noted of and that the server has not ended for this page yet.
+ * A note without a name asks for nothing more once the name was found.
+ */
+export function signedOutSessions() {
+  const isFound = allNames().some((names) => names.found);
+  return [...new Set(NOTES.flatMap(namesOf))].filter((session) => !settled.has(session) && !(session === null && isFound));
+}
+/** May a note without a name be about this child ("family.child")? One that does not say whose it is may be about any. */
+export const mayBeUnnamed = (child) => allNames().some((names) => names.session === null && (names.of === null || names.of === child));
 export function clearSignedOutMark() { for (const note of NOTES) if (note.names()) tried(note.remove); }
 
 /** Record that this browser signed out of `session`, before anything is waited for. Returns false if it could be noted nowhere. */
 export function noteSignOut(session) {
-  const text = JSON.stringify({ session, at: Date.now() });
-  if (isStored(session) && tried(() => localStorage.setItem(IDENTITY_KEY, JSON.stringify({ left: session })))) return true;
+  const more = whose(session, owner());
+  if (isStored(session) && tried(() => localStorage.setItem(IDENTITY_KEY, JSON.stringify({ left: session, ...more })))) return true;
+  return noteBeside({ session, ...more });
+}
+function noteBeside(note) {
+  const text = JSON.stringify({ ...note, at: Date.now() });
   return tried(() => localStorage.setItem(MARK_KEY, text)) || tried(() => sessionStorage.setItem(MARK_KEY, text));
 }
+/**
+ * The server has named the sign-in that was noted without a name. From now on only that one is ended,
+ * whoever signs in next, also after a reload (finding CD-4R5). The note without a name is not written
+ * over: in its place a newer sign-in may stand that this window does not see yet.
+ */
+export const noteFoundName = (session) => noteBeside({ session, found: true });
 /**
  * The sign-in is over on the server. Its notes go, unless this browser cannot forget it: then they
  * keep it closed. The note in the place of the remembered child is only no longer heeded here: windows
@@ -150,15 +174,19 @@ export function noteSignOut(session) {
  * server again at every start would end whatever sign-in there is by then.
  */
 export function settleSignOut(session) {
-  if (!forgetRemembered(session)) return;
-  settled.add(session);
-  for (const note of NOTES) { const names = note.names(); if ((!note.inPlace || session === null) && names !== null && names.session === session) tried(note.remove); }
+  const wasFound = allNames().some((names) => names.session === session && names.found);
+  const both = wasFound ? [session, null] : [session];
+  if (both.map(forgetRemembered).includes(false)) return;
+  for (const one of both) {
+    settled.add(one);
+    for (const note of NOTES) { const names = note.names(); if ((!note.inPlace || one === null) && names !== null && names.session === one) tried(note.remove); }
+  }
 }
 /** True if a child signed out here, but another window could still go on with that lesson while there is no server. */
 export function isLeftOpen() {
   const id = stored();
   if (id === null) return false;
-  const isAbout = (note) => { const names = note.names(); return names !== null && names.session === (id.session ?? null); };
+  const isAbout = (note) => namesOf(note).includes(id.session ?? null);
   return (ended.has(id.session ?? null) || NOTES.some(isAbout)) && !NOTES.some((note) => note.whole && isAbout(note));
 }
 

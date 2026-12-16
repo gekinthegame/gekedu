@@ -1010,6 +1010,62 @@ try {
     await leaveAgain();
   });
 
+  // What is lost of "I'm done" is told again by the page that comes next, or by one that starts after a reload. Someone has
+  // signed in by then, and their window has not stored it yet.
+  const loseOnce = (path) => `(path, count) => path === '${path}' && count === 1 ? 'lose' : null`;
+  for (const [what, path, children] of [['the sign-out', LOGOUT, WHO], ['the question who is here', SESSION, [WHO[0]]]]) {
+    for (const [who, child] of children) {
+      for (const reloaded of [false, true]) {
+        await step(`C18 what is kept does not name the sign-in, ${what} is lost, and ${who} signed in meanwhile in a window that has not stored it${reloaded ? '; this page is loaded again' : ''}: that sign-in stays`, async () => {
+          const work = await unnamedHome();
+          await doneWith(loseOnce(path));
+          const fresh = await signInElsewhere(child, { store: false });
+          if (reloaded) await page.reload(); else await release();
+          await page.waitFor('#someone-else-title');
+          await sleep(300);
+          assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going/);
+          assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
+          await noNote();
+          await other.eval('window.store(); true');
+          await sleep(200);
+          await page.click('#someone-else-continue');
+          await page.waitForText('#student-hello', HELLO[child]);
+          assert.equal((await kept()).session, fresh);
+          if (child) { await leaveAgain(); await signIn(); }
+          await savedOnce(work);
+          await leaveAgain();
+        });
+      }
+    }
+  }
+
+  await step('C18 the same child signs in again before the server could be asked at all: only here that one is ended too; the waiting answer is kept and sent once', async () => {
+    const work = await unnamedHome();
+    await doneWith(loseOnce(SESSION));
+    await signInElsewhere(0, { store: false });
+    await release();
+    await page.waitFor('#who-title');
+    assert.deepEqual([await studentStatus(), await answers(work) - work.before], [401, 0]);
+    await signIn();
+    await savedOnce(work);
+    await leaveAgain();
+  });
+
+  await step('C18 the place of the child cannot be changed, and the sign-out is lost: the note with the name keeps that child closed, also offline', async () => {
+    const work = await unnamedHome();
+    const refused = refusing('removing', 'writing');
+    await page.eval(`window.restart((path) => path === '${LOGOUT}' ? 'fail' : null); ${refused} true`);
+    await page.click('#student-logout');
+    await page.waitFor('#signed-out-title');
+    assert.deepEqual([(await place()).session ?? null, JSON.parse(await mark()).session], [null, work.session]);
+    await staysClosed([OFFLINE], refused);
+    await page.reload();
+    await page.waitFor('#who-title');
+    assert.equal(await studentStatus(), 401);
+    await noNote();
+    await savedOnce(work);
+  });
+
   await step('C18 only the question who is here is lost: the page that comes next asks again and ends the child\'s sign-in', async () => {
     const work = await unnamedHome();
     await page.eval(`window.restart((path, count) => path === '${SESSION}' && count === 1 ? 'fail' : null); true`);

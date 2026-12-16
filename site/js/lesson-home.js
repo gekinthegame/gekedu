@@ -3,7 +3,7 @@
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, showWait, addWarning, explain, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
-import { identity, moment, rememberedIdentity, forgetPageIdentity, forgetRemembered, noteSignOut, settleSignOut, askBeforeOpening, supersede } from './identity.js';
+import { identity, moment, rememberedIdentity, forgetPageIdentity, forgetRemembered, noteSignOut, noteFoundName, settleSignOut, askBeforeOpening, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
@@ -84,19 +84,23 @@ async function endChildSignIn({ session, replaced, isNoted }) {
   let named = session;
   let unknown = null;
   // Asked before anything else is waited for: whoever signs in during that wait has another sign-in.
-  if (session === null) { try { named = await signInOfThisChild(); } catch (err) { unknown = err; } }
+  if (session === null) {
+    try { named = await signInOfThisChild(); } catch (err) { unknown = err; }
+    if (named !== null) noteFoundName(named);
+  }
   try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
   if (replaced()) return;
+  const both = new Set([named, session]);   // the same one twice, unless its name had to be asked for
   try {
     if (unknown) throw unknown;
     if (named !== null) await api('POST', '/api/logout', { session: named }, { anyScreen: true, onlyThat: true });
   } catch (err) {
     if (replaced()) return;
     if (!isNoted) throw err;
-    forgetRemembered(session);   // the note stays: the next start of the page tells the server
+    both.forEach(forgetRemembered);   // the note stays: the next start of the page tells the server
     return;
   }
-  settleSignOut(session);
+  both.forEach(settleSignOut);
 }
 
 /** The server cannot be reached. Work that was already started can continue from this computer. */
