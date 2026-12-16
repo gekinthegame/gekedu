@@ -12,6 +12,8 @@
 //   4. The same for lessons in the new format: only lessons.js may write library_lesson,
 //      library_lesson_file and library_lesson_event, and it registers operator routes only
 //      (docs/LESSON_FORMAT.md section 11, check K11).
+//   5. Games: only games.js may write a game, its files and its previews, and only game-bindings.js
+//      which game goes with a lesson (docs/LESSON_FORMAT_L5.md section 3).
 //
 // Run: node tools/check-scope.mjs [--root <project>]. Exit code 1 lists every problem.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -42,10 +44,12 @@ export function checkScope(root) {
       }
     });
   }
-  // Rules 3 and 4. Statements may span lines, so each file is read as a whole.
+  // Rules 3 to 5. Statements may span lines, so each file is read as a whole.
   const OWNERS = [
     { file: 'library.js', tables: 'library_pack|library_event', what: "the operator's library and the start-up import" },
     { file: 'lessons.js', tables: 'library_lesson|library_lesson_file|library_lesson_event', what: "the operator's lessons and the start-up import" },
+    { file: 'games.js', tables: 'library_game|library_game_content|library_game_file|library_game_preview|library_game_event', what: "the operator's games and the start-up import" },
+    { file: 'game-bindings.js', tables: 'library_lesson_game', what: 'which game goes with a lesson' },
   ];
   for (const name of readdirSync(dir).filter((f) => f.endsWith('.js')).sort()) {
     const text = readFileSync(path.join(dir, name), 'utf8');

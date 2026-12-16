@@ -39,11 +39,12 @@ export function themeKit(pin, kits) {
   return manifest.requiresAccuracyReview === false ? {} : { note: `Its ${named} is marked as needing an accuracy review. Read the lesson with that in mind before releasing it.` };
 }
 
-function lessonFoldersUnder(dir, depth = 0, found = []) {
+/** Every folder under `dir` that holds a file named `marker`; a folder inside such a folder is its own. */
+export function foldersWith(marker, dir, depth = 0, found = []) {
   if (found.length >= MAX_FOLDERS || !existsSync(dir) || lstatSync(dir).isSymbolicLink() || !lstatSync(dir).isDirectory()) return found;
   const names = readdirSync(dir).sort();
-  if (names.includes('lesson.json')) { found.push(dir); return found; }
-  if (depth < MAX_DEPTH) for (const name of names) if (!name.startsWith('.')) lessonFoldersUnder(path.join(dir, name), depth + 1, found);
+  if (names.includes(marker)) { found.push(dir); return found; }
+  if (depth < MAX_DEPTH) for (const name of names) if (!name.startsWith('.')) foldersWith(marker, path.join(dir, name), depth + 1, found);
   return found;
 }
 
@@ -57,7 +58,7 @@ function lessonFoldersUnder(dir, depth = 0, found = []) {
  */
 export function checkedLessonFolders(root, { kits = THEME_KITS } = {}) {
   const standards = loadStandards();
-  return lessonFoldersUnder(root).map((dir) => {
+  return foldersWith('lesson.json', root).map((dir) => {
     const name = path.relative(root, dir).split(path.sep).join('/') || '.';
     const read = checkLesson(dir, { standards });
     if (read.problems.length > 0) return { name, problems: read.problems };

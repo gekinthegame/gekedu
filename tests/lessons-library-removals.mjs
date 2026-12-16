@@ -24,7 +24,7 @@ const trigger = (name) => new RegExp(`CREATE TRIGGER ${name}\\b[\\s\\S]*?END;\\n
 const REMOVALS = [
   { name: 'a release need not name the draft\'s identity', file: LESSONS, from: ' || c.body.sha256 !== row.sha256) throw', to: ') throw', expect: K(5) },
   { name: 'a release ignores what blocks it', file: LESSONS, from: 'if (blockers.length > 0) throw new HttpError(409, blockers[0], { blockers });', to: '', expect: K(4) },
-  { name: 'a lesson that names a game is not blocked', file: LESSONS, from: "if (row.has_game === 1) blockers.push('games_not_available');", to: '', expect: K(4) },
+  { name: 'a lesson that names a game is not blocked', file: LESSONS, from: 'blockers: [...blockers, ...pair.blockers]', to: 'blockers', expect: K(4) },
   { name: 'a draft from another checker is not blocked', file: LESSONS, from: "if (row.checker !== c.env.lessonChecker) blockers.push('recheck_needed');", to: '', expect: K(3) },
   { name: 'a test lesson is released on a strict server', file: LESSONS, from: "if (row.test_lesson === 1 && !c.config.allowTestPacks) blockers.push('test_lessons_not_allowed');", to: '', expect: K(5) },
   { name: 'stored files are not worked out again at release', file: LESSONS, from: "if ((await identityOfFiles(stored)) !== row.sha256) throw new HttpError(409, 'lesson_files_damaged');", to: '', expect: K(5) },
@@ -47,7 +47,7 @@ const REMOVALS = [
   { name: 'the parent\'s lesson routes are open to a child', file: 'api/src/app.js', from: 'registerLessonLibrary({ route, PARENT });', to: 'registerLessonLibrary({ route, PARENT: STUDENT });', expect: K(9) },
   ...['library_lesson_content_frozen', 'library_lesson_state_forward', 'library_lesson_keep_history', 'library_lesson_file_insert_draft_only', 'library_lesson_file_update_draft_only',
     'library_lesson_file_delete_draft_only', 'library_lesson_event_no_update', 'library_lesson_event_no_delete'].map((name) => ({ name: `the database rule ${name}`, file: MIGRATION, from: trigger(name), to: '', expect: /✖ K[67]:/ })),
-  { name: 'a pinned theme blocks a release again', file: LESSONS, from: "if (row.has_game === 1) blockers.push('games_not_available');", to: "if (row.has_game === 1 || row.themed === 1) blockers.push('games_not_available');", expect: K(16) },
+  { name: 'a pinned theme blocks a release again', file: LESSONS, from: 'if (!pin) return { blockers, pin, previewId: null };', to: "if (row.themed === 1) blockers.push('themed');\n  if (!pin) return { blockers, pin, previewId: null };", expect: K(16) },
   { name: 'a folder whose theme kit is not here is stored anyway', file: FOLDERS, from: "if (kit.problem) return { name, problems: [{ rule: 'theme-kit', message: kit.problem }] };", to: '', expect: K(17) },
   { name: 'a theme pin is not held to the kit\'s bytes', file: FOLDERS, from: "if (createHash('sha256').update(bytes).digest('hex') !== pin.manifestSha256) return", to: 'if (false) return', expect: K(17) },
   { name: 'a kit may say it is another theme', file: FOLDERS, from: 'if (manifest.themeId !== pin.themeId || manifest.version !== pin.version) return', to: 'if (false) return', expect: K(17) },

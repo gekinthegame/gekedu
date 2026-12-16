@@ -117,13 +117,13 @@ test('K4: the operator reads a draft: its reading sheet, its files, and why it c
   const { folders } = await importLessons(db, [(f) => { f.lesson.version = 1; }, versioned(2)]);
   const desk = await operatorOf(db);
   const list = (await desk.get('/api/operator/lessons')).json;
-  assert.deepEqual(list.lessons.map((l) => [l.version, l.state, l.blockers]), [[2, 'draft', []], [1, 'draft', ['games_not_available']]]);
+  assert.deepEqual(list.lessons.map((l) => [l.version, l.state, l.blockers]), [[2, 'draft', []], [1, 'draft', ['game_not_here']]]);
   assert.ok(!JSON.stringify(list).includes('TEST QUESTION'), 'no lesson text in the list');
   const view = (await desk.get(`/api/operator/lessons/${L}/2`)).json;
   assert.equal(view.sheet, folders[1].sheet);
   assert.equal(view.lesson.sha256, folders[1].identity);
   assert.deepEqual(view.files, folders[1].files.map((f) => ({ path: f.path, bytes: f.bytes.length })).sort((a, b) => (a.path < b.path ? -1 : 1)));
-  assert.deepEqual(reply(await release(desk, folders[0].identity, 1)), [409, 'games_not_available']);
+  assert.deepEqual(reply(await release(desk, folders[0].identity, 1)), [409, 'game_not_here']);
   assert.deepEqual(reply(await desk.get(`/api/operator/lessons/${L}/9`)), [404, 'not_found']);
   assert.deepEqual(reply(await desk.get(`/api/operator/lessons/${L}/x`)), [404, 'not_found']);
 });
@@ -325,8 +325,8 @@ test('K16: a lesson with a pinned theme that also names a game is still not rele
     assert.deepEqual(problems, []);
     const desk = await operatorOf(db);
     desk.env.config = STRICT;
-    assert.deepEqual((await desk.get(`/api/operator/lessons/${L}/1`)).json.lesson.blockers, ['games_not_available']);
-    assert.deepEqual(reply(await release(desk, folders[0].identity)), [409, 'games_not_available']);
+    assert.deepEqual((await desk.get(`/api/operator/lessons/${L}/1`)).json.lesson.blockers, ['game_not_here']);
+    assert.deepEqual(reply(await release(desk, folders[0].identity)), [409, 'game_not_here']);
     assert.equal(lessonRow(db).state, 'draft');
   } finally {
     rmSync(kits.root, { recursive: true, force: true });

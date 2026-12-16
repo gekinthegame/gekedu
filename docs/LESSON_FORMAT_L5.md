@@ -1,6 +1,7 @@
 # Part L5: a connected game draws a lesson's questions
 
-Design, second version, 2026-12-16, by the builder (Claude). **Not accepted and not built.** Codex returned the first version (`750b200`) with
+Design, second version, 2026-12-16, by the builder (Claude). **Accepted as a plan by Codex** at `702c3ec`
+([recheck](reviews/codex/L5_1056_DESIGN_RECHECK.md), room #1058). The server side of part L5a is built (section 12) and awaits its review. Codex returned the first version (`750b200`) with
 L5-P1 to P4 ([review](reviews/codex/L5_1051_DESIGN_REVIEW.md)); Chad added notes on the lesson ([lesson fit](reviews/chad/NUMBER_FORGE_1051_LESSON_FIT.md)). Section 11 says what changed. On that day the parent said yes, in the builder's session, to
 this: start connecting the games to lessons now, with none released to the children until the parent has played it. Before that the parent
 asked whether a connected game can still be edited and changed. The answer given, which this design has to keep: yes; a changed game is
@@ -15,7 +16,7 @@ It builds on two agreed texts and changes neither without saying so: the
 | --- | --- |
 | Message rules, bundle checker, test host, stand-in game | Built and accepted by Codex for the test setup only ([re-audit](GAME_HARNESS_REAUDIT_2.md)) |
 | The answer queue's repair (GC 8) | Built and in the application. A game's answers are a new kind of entry in it |
-| Lesson files | Can pin a game and hold game stages; the checker tests both. A lesson with a game cannot be released (`games_not_available` in `api/src/lessons.js`) |
+| Lesson files | Can pin a game and hold game stages; the checker tests both. Before L5a a lesson with a game could not be released at all |
 | AG's games | Playable previews that make and mark their own questions. `assets/games/` has art and no game bundle. **No game follows the contract yet** |
 | Lessons | None of the 29 lesson folders pins a game. Most math questions of Map 1 are `multi-field`, which a game cannot be sent |
 
@@ -104,7 +105,7 @@ again, and the child's own mode before the next one. No new message is needed.
 - The server sends it to the host only with the reply that finishes the question. Before that, no reply holds it.
 - After a right answer to `build-number`: the child's own make-up as a sum, for example 200 + 140 + 2 = 342, and the lesson's explanation. The game goes on.
 - After the third miss: **one way** to build it within the caps, called "one way", as a sum, and the explanation. The host gives the next question only after the child
-  presses Continue there. The way is worked out by a fixed rule: as many hundreds as allowed, then tens, then ones; if the number can be built within the caps at all, this finds a way.
+  presses Continue there. The way is worked out by a fixed rule: as many hundreds as allowed, then tens, then ones; a piece that is not offered counts as none allowed; if the number can be built within the caps at all, this finds a way.
 - For `number-entry`: the answer and the explanation.
 - The message to the game holds the sum alone, as `feedback` or `reveal`. Its length is checked when the lesson comes in, not cut when it is sent.
 - It is read out to a screen reader, takes the focus when the child has to press Continue, and gives it back to the game after. After a reload, a worked answer that was not yet passed by Continue is shown again.
@@ -137,7 +138,7 @@ AG may start from the harness today. Nothing of the application is needed for it
 A new version of the chosen lesson with a `game` pin, at least one stage, and questions **only for the game**. A check may not use a question the game can ask (LF 3.8 rule 5).
 Prompts are at most 300 characters and carry no figure. A limit such as "use at most two hundreds" stands in the prompt and
 in the pieces' caps. Chad's notes on M1-L02, which the builder supports: two questions with the **same number and different caps**, each with its own id, so that a child
-really makes it in two ways (342 with caps 3, 9, 9 has one make-up; with 2, 20, 20 it has two); fresh numbers beside the 342 that the lesson teaches with; drawings and equations stay on
+really makes it in two ways. Each must have a solution, and no make-up may fit both: the number cannot be built with the lower cap of each column (342 with caps 3, 9, 9 has one make-up; with 2, 20, 20 it has two); fresh numbers beside the 342 that the lesson teaches with; drawings and equations stay on
 the worksheet; version 1 stays available. The pin needs the hash of AG's manifest, so it is filled in last.
 
 ## 8. Order of work
@@ -193,3 +194,27 @@ Each protection is also removed once, and a named check must then fail.
 Chad's notes on the lesson are in section 7.
 
 AIslop is run on the game and on the host's code each by itself, when they are built.
+
+## 12. L5a as built: the server side
+
+`api/migrations/0014_games.sql`, `api/src/games.js`, `game-bindings.js` and `child-games.js`, with small changes in `lessons.js`, `lesson-library.js` and `child-lessons.js`. Folders
+are read from `content/games/<id>/<version>/` when the server starts. No page shows any of it yet: the pages come as a part of their own. No file of a game is served.
+
+- **Nothing can be released yet outside tests.** A release needs a finished preview, and nothing in the application writes one until L5b.
+- A game's release, the release of a lesson that names a game, and an offer each need `played: true` in the request, beside the finished preview. For the last two it must be a preview
+  of that very pair; for a game's own release, a preview with any lesson that has not changed since.
+- A lesson and the binding to the game it names are written in one step, or neither is.
+- Giving a lesson that has a game names the game, or `null` for "no game". Leaving it out is refused, so nothing is chosen without the parent. A parent may also turn a child's game off
+  later. The design did not name that choice; it needs no access, and choosing a game needs access as giving a lesson does.
+- An offered version must list **every** item type and role the lesson's own pin lists, also one that no stage uses. That is stricter than 3.3 and simpler.
+- Limits: 300 files, 12 MB for one file, 40 MB for a game. They are the builder's, not the contract's.
+- Choosing while a lesson is stopped is allowed and opens nothing. A withdrawn game can still be turned off for a child.
+
+Migration 0013 belongs to the learning record, which is not merged yet; this one is 0014 so that neither has to be renamed. An installation may take them in either order: they share no table.
+
+| # | Check |
+| --- | --- |
+| G15 | The database refuses by itself what the routes refuse; the upgrade changes no row that was there; a broken game folder stops neither the server nor the other folders |
+
+Checks G1 to G4, G11, G12 and G15 are in `tests/unit/games.test.mjs`, as far as they need no sitting of a child. Still open for L5b and L5c: a new sitting at the same moment as a choice or a
+withdrawal, and a sitting that resumes on its own version (G4); starting a sitting (G3); verifying stored bytes when they are served (G11). `npm run test:games-removals` takes each safeguard out once.
