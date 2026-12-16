@@ -5,7 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
-export function migrate(db, dir, { failAfter = null } = {}) {
+/** @param {{ failAfter?: string, alongside?: Record<string, (db: object) => void> }} options `alongside`: what has to be stored together with a migration, by its file name; both are kept or neither */
+export function migrate(db, dir, { failAfter = null, alongside = {} } = {}) {
   db.exec('CREATE TABLE IF NOT EXISTS schema_migration (name TEXT PRIMARY KEY, sha256 TEXT NOT NULL, applied_at INTEGER NOT NULL)');
   const applied = new Map(db.sqlite.prepare('SELECT name, sha256 FROM schema_migration').all().map((r) => [r.name, r.sha256]));
   const files = readdirSync(dir).filter((f) => /^\d{4}_[a-z0-9_]+\.sql$/.test(f)).sort();
@@ -23,6 +24,7 @@ export function migrate(db, dir, { failAfter = null } = {}) {
     db.exec('BEGIN IMMEDIATE');
     try {
       db.exec(sql);
+      alongside[name]?.(db);
       // Tests only: fail after the statements ran, inside the transaction, to prove the rollback.
       if (failAfter === name) throw new Error('forced test failure');
       db.sqlite.prepare('INSERT INTO schema_migration (name, sha256, applied_at) VALUES (?, ?, ?)').run(name, sha256, Date.now());
