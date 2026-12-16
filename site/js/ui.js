@@ -70,6 +70,7 @@ export const MESSAGES = {
   subscription_needed: 'Your family needs a subscription for this. See “Subscription” at the top of the Parent page. Nothing was changed.',
   already_subscribed: 'Your family already has a subscription. Press “Check again” to see it.',
   payment_being_checked: 'Your payment is still being checked. Wait a moment, then press “Check again”. You do not need to pay again.',
+  price_unavailable: 'You cannot subscribe at this moment. Nothing was changed. Please try again later.',
   no_subscription: 'There is nothing to manage yet.',
   billing_busy: 'Your subscription is being checked at this moment. Wait a moment, then try again.',
   stripe_unavailable: 'Stripe, the payment company, cannot be reached right now. Nothing was changed. Please try again later.',

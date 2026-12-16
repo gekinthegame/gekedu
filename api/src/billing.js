@@ -7,6 +7,8 @@ import { familyDb, rowOf, readRow, inTurn, writeInTurn, settle, hint, freshRow, 
 import { shared, crossFamily } from './scope.js';
 
 const PRICE_KEPT_MS = 10 * 60 * 1000;
+/** What a family pays each month, as the owner decided on 2026-12-15. A price at Stripe that differs is neither shown nor charged. */
+const PROMISED = Object.freeze({ amount: 2500, currency: 'usd' });
 /** The only places a parent is ever sent. */
 const STRIPE_PAGES = ['https://checkout.stripe.com/', 'https://billing.stripe.com/'];
 /** The notices that can mean a family's state has changed. */
@@ -15,20 +17,24 @@ const ABOUT_A_SUBSCRIPTION = /^(customer\.subscription\.|invoice\.(paid|payment_
 const needBilling = (c) => { if (!c.config.billing) throw new HttpError(404, 'not_found'); };
 
 const knownPrices = new Map();
-/** What Stripe charges each month, or null if it cannot say now. Kept for ten minutes. */
-async function priceNow(c) {
+/**
+ * The price as Stripe holds it, or null if it is not the one the parents are promised. Throws if
+ * Stripe cannot say now. A right one is kept for ten minutes.
+ */
+async function rightPrice(c) {
   const id = c.config.billing.price;
   const known = knownPrices.get(id);
   if (known && c.now - known.at < PRICE_KEPT_MS && c.now >= known.at) return known.price;
-  try {
-    const said = await askStripe(c, 'GET', `/v1/prices/${id}`);
-    const right = said.livemode === false && said.active === true && Number.isInteger(said.unit_amount) && said.recurring?.interval === 'month' && (said.recurring.interval_count ?? 1) === 1;
-    if (!right) { c.env.log?.('STRIPE_PRICE is not an active test price charged once a month.'); return null; }
-    const price = { amount: said.unit_amount, currency: said.currency };
-    knownPrices.set(id, { at: c.now, price });
-    return price;
-  } catch { return null; }
+  const said = await askStripe(c, 'GET', `/v1/prices/${id}`);
+  const { interval, interval_count: every = 1, usage_type: usage = 'licensed' } = said.recurring ?? {};
+  const right = said.livemode === false && said.active === true && said.unit_amount === PROMISED.amount && said.currency === PROMISED.currency
+    && interval === 'month' && every === 1 && usage === 'licensed';
+  if (!right) { c.env.log?.('STRIPE_PRICE is not an active test price of 25 US dollars a month. Nobody can subscribe.'); return null; }
+  knownPrices.set(id, { at: c.now, price: PROMISED });
+  return PROMISED;
 }
+/** The price to show, or null if it cannot be shown now. */
+const priceToShow = (c) => rightPrice(c).catch((err) => { if (err instanceof StripeError) return null; throw err; });
 
 // -- the parent --
 
@@ -50,7 +56,7 @@ async function billing(c) {
   const q = familyDb(c);
   await rowOf(q);
   const row = await freshRow(c, q);
-  return { ...shown(c, row), price: isStanding(row.status) ? null : await priceNow(c) };
+  return { ...shown(c, row), price: isStanding(row.status) ? null : await priceToShow(c) };
 }
 
 async function refresh(c) {
@@ -87,6 +93,8 @@ async function customerOf(c, q, turn) {
  */
 async function checkout(c) {
   needBilling(c);
+  // Before any address is given out, the stored page's included: whoever comes here without our page gets no other price.
+  if (!await rightPrice(c)) throw new HttpError(503, 'price_unavailable');
   const q = familyDb(c);
   await rowOf(q);
   return inTurn(c, q, async (turn) => {

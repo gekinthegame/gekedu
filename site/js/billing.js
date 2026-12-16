@@ -18,13 +18,18 @@ const until = (ms) => (ms === null ? '' : ` until ${day(ms)}`);
 const STATES = {
   active: (b) => (b.endsAt === null
     ? [true, `Your family is subscribed.${b.paidUntil === null ? '' : ` It is paid until ${day(b.paidUntil)}, and then goes on by itself each month.`}`]
-    : [true, `You have ended your subscription. It still works${until(b.endsAt)}, and no more payments will be taken.`]),
+    : b.endsAt > (b.paidUntil ?? 0)
+      // Stripe can be told to end one later than the month that is paid, and then it goes on charging until that day.
+      ? [true, `Your subscription ends on ${day(b.endsAt)}. Until then it goes on as before, and so do its monthly payments.`]
+      : [true, `You have ended your subscription. It still works${until(b.endsAt)}, and no more monthly payments will be taken.`]),
   trialing: (b) => [true, `Your family's subscription works${until(b.endsAt ?? b.paidUntil)}.`],
   past_due: () => [false, 'Your last payment did not go through. Everything still works for now. Please check your card at Stripe, so that your subscription does not end.'],
   unpaid: () => [false, 'Your payments did not go through, so your subscription has stopped. Please check your card at Stripe.'],
   paused: () => [false, 'Your subscription is paused.'],
   canceled: (b) => [false, `Your subscription ended${b.endsAt === null ? '' : ` on ${day(b.endsAt)}`}.`],
 };
+/** The states that give access while Stripe's answer is fresh enough (api/src/billing-state.js). */
+const LETS_IN = new Set(['active', 'trialing', 'past_due']);
 const NONE = () => [false, 'Your family has no subscription.'];
 
 function sentence(b) {
@@ -33,10 +38,13 @@ function sentence(b) {
       ? 'Your family has free access. There is nothing to pay.'
       : 'Your family has free access, and a subscription as well. You do not need the subscription, and you can end it at Stripe.'];
   }
-  const [well, words] = (Object.hasOwn(STATES, b.status ?? '') ? STATES[b.status] : NONE)(b);
-  // Paid for as far as we know, but not confirmed for too long.
-  if (well && !b.access) return [false, 'Your paid time is over, and Stripe has not told us yet whether it goes on.'];
-  return [well, words];
+  // A state that gives access, but not confirmed for too long after the paid time: whatever it was, it no longer holds.
+  if (!b.access && LETS_IN.has(b.status)) {
+    return [false, b.status === 'past_due'
+      ? 'Your last payment did not go through, and Stripe has not told us since whether it was put right. Please check your card at Stripe.'
+      : 'Your paid time is over, and Stripe has not told us yet whether it goes on.'];
+  }
+  return (Object.hasOwn(STATES, b.status ?? '') ? STATES[b.status] : NONE)(b);
 }
 
 /** Draws the card again from `b`, the server's word. */

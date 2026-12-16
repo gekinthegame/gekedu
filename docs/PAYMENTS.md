@@ -25,10 +25,13 @@ Not taken:
 ## 2. What the parent sees
 
 On the parent's first screen, a "Subscription" part: the state in one sentence, and one button.
-- No subscription: the price each month as Stripe holds it, and **Subscribe**, which opens Stripe's page.
+- No subscription: the price each month, and **Subscribe**, which opens Stripe's page. Both only if the price
+  at Stripe is the one decided: active, a test price, 25.00 US dollars, charged once every month. The server checks
+  that for showing it and again before it gives out any address to pay on. A new price is a change of the code.
 - Subscribed: paid until when, and **Manage or cancel**, which opens Stripe's customer portal
   (card, receipts, cancel). Cancelling lasts to the end of the time already paid for.
-- A payment failed: what is wrong, until when access lasts if known, and the same button.
+- A payment failed: what is wrong, and the same button. "Everything still works" is said only while it does.
+- An end set for later than the month already paid: the day, and that the monthly payments go on until then.
 - Coming back from Stripe: "Checking with Stripe…", then the true state. The address the parent
   returns to proves nothing; the server asks Stripe.
 While `BILLING` is `off` none of this is shown and everything works as it does today.
@@ -109,8 +112,7 @@ A page whose reply or storing was lost was shown to nobody, and expires at Strip
 alone. Before anything *new* is begun, by the parent or the child, and when the parent's page is opened, the stored answer must be fresh:
 no unanswered hint, less than a day old, the paid time not over; and a refusal less than a minute old.
 Otherwise Stripe is asked there and then. If it does not answer, it is asked again after ten minutes at the earliest, and meanwhile the last answer
-holds, but **never longer than three days after the paid time** (proposed; the parent may choose another
-number). After that new things stop until Stripe can be asked. A family that just paid is let in the same way. `answered_at` and `tried_at` are kept apart.
+holds, but **never longer than three days after the paid time** (agreed by the parent on 2026-12-15). After that new things stop until Stripe can be asked. A family that just paid is let in the same way. `answered_at` and `tried_at` are kept apart.
 
 The route is the only one without an `Origin`. It takes no cookie, reads the body as it came (up to
 256 KB), and can do nothing except cause that question to Stripe.
@@ -154,8 +156,7 @@ All without Stripe, against a stand-in that speaks the same protocol and can del
 
 ## 7. Still open
 
-1. Three days after the paid time when Stripe cannot be reached (section 4): for the parent.
-2. For P15: the account's test keys, put on this computer by the parent. Never in a chat.
+1. For P15: the account's test keys, put on this computer by the parent. Never in a chat.
 Before anything live, separately: the account is shared with Idle Athlete, so parents would see that
 business's name on the page to pay on and perhaps on their card statement, and Idle Athlete's own route would be sent notices about
 GEK families; terms and refunds; tax; Stripe's notices reaching a server that is online.

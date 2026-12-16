@@ -179,17 +179,30 @@ test('P9: the page names no price, and only an address of Stripe\'s own is passe
   }
 }));
 
-test('a price that is not a monthly test price, or that Stripe cannot give, is not shown', () => world(async ({ stripe, clock, family }) => {
+test('a price that is not 25 dollars a month, or that Stripe cannot give, is neither shown nor charged', () => world(async ({ stripe, clock, family }) => {
   const parent = await family();
-  const changes = [{ livemode: true }, { active: false }, { unit_amount: null }, { recurring: null }, { recurring: { interval: 'year', interval_count: 1 } }, { recurring: { interval: 'month', interval_count: 3 } }];
+  const changes = [{ livemode: true }, { active: false }, { unit_amount: null }, { recurring: null }, { recurring: { interval: 'year', interval_count: 1 } }, { recurring: { interval: 'month', interval_count: 3 } },
+    { unit_amount: 2400 }, { currency: 'cad' }, { recurring: { interval: 'month', interval_count: 1, usage_type: 'metered' } }];
   const right = stripe.price;
   clock.t += 11 * MINUTE;   // nothing remembered from another test
   for (const change of changes) {
     stripe.price = { ...right, ...change };
     assert.equal((await look(parent)).price, null, JSON.stringify(change));
+    assert.deepEqual(reply(await parent.post(CHECKOUT, {})), [503, 'price_unavailable'], JSON.stringify(change));
   }
+  stripe.before = (_method, asked) => { if (asked.startsWith('/v1/prices/')) throw new Error('no connection'); };
+  assert.equal((await look(parent)).price, null);
+  assert.deepEqual(reply(await parent.post(CHECKOUT, {})), [502, 'stripe_unavailable']);
+  assert.deepEqual([stripe.customers.size, stripe.pages.size], [0, 0], 'nothing was made at Stripe');
+  stripe.before = null;
   stripe.price = right;
-  assert.equal((await look(parent)).price.amount, 2500);
+  assert.deepEqual((await look(parent)).price, { amount: 2500, currency: 'usd' });
+  assert.equal((await parent.post(CHECKOUT, {})).status, 200);
+  // An open page is not given out again either once its price is not the promised one.
+  assert.equal((await parent.post('/api/parent/active', { session: (await parent.get('/api/session')).json.sessionId })).status, 200);
+  clock.t += 11 * MINUTE;
+  stripe.price = { ...right, active: false };
+  assert.deepEqual(reply(await parent.post(CHECKOUT, {})), [503, 'price_unavailable']);
 }));
 
 test('P10: without access only what is new stops; with access it goes on, and nothing was lost', () => world(async ({ db, stripe, clock, env, family, paid }) => {

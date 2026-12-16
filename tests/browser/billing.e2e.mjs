@@ -179,8 +179,18 @@ try {
     await tell('customer.subscription.updated', subscription);
     // The Back button of the browser, not an address of Stripe's: the page shows what is true now.
     await home.eval('history.back(); true');
-    await state(/^You have ended your subscription\. It still works until \w+ \d+, \d{4}, and no more payments will be taken\.$/);
+    await state(/^You have ended your subscription\. It still works until \w+ \d+, \d{4}, and no more monthly payments will be taken\.$/);
     await home.shot('billing-ending');
+  });
+
+  await step('a later end is told without a promise about payments', async () => {
+    Object.assign(subscription, { cancel_at_period_end: false, cancel_at: subscription.items.data[0].current_period_end + 30 * 86400 });
+    await tell('customer.subscription.updated', subscription);
+    await toHome();
+    await state(/^Your subscription ends on \w+ \d+, \d{4}\. Until then it goes on as before, and so do its monthly payments\.$/);
+    Object.assign(subscription, { cancel_at_period_end: true, cancel_at: null });
+    await tell('customer.subscription.updated', subscription);
+    await toHome();
   });
 
   await step('when Stripe does not answer, what it told us last stays, with a word about it', async () => {
@@ -214,6 +224,20 @@ try {
     await toHome();
     await state(/^Your subscription ended on \w+ \d+, \d{4}\.$/);
     assert.deepEqual(await buttons(), ['Subscribe', 'Past payments', 'Check again']);
+  });
+
+  await step('a failed payment that nobody could ask about for too long: the page does not say that all still works', async () => {
+    const paidUntil = subscription.items.data[0].current_period_end;
+    Object.assign(subscription, { status: 'past_due', ended_at: null, cancel_at_period_end: false });
+    subscription.items.data[0].current_period_end = Math.floor(Date.now() / 1000) - 4 * 86400;
+    await tell('invoice.payment_failed', subscription);
+    await toHome();
+    await state(/did not go through, and Stripe has not told us since/);
+    assert.equal(await has(home, '#billing-stopped'), true);
+    assert.doesNotMatch(await home.text('#billing'), /still works/);
+    Object.assign(subscription, { status: 'canceled', ended_at: Math.floor(Date.now() / 1000) });
+    subscription.items.data[0].current_period_end = paidUntil;
+    await tell('customer.subscription.deleted', subscription);
   });
 
   await step('without a price from Stripe nothing can be subscribed to', async () => {
