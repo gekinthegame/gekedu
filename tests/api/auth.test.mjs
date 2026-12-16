@@ -23,7 +23,7 @@ test('a fresh server says nothing about accounts, and nobody can sign up until t
   const b = new Browser(server);
   assert.deepEqual((await b.get('/api/health')).json, { ok: true });
   assert.deepEqual((await b.get('/api/session')).json, {
-    role: null, sessionId: null, idle: null, family: null, child: null, deviceApproved: false, legacyPasskey: false, signupOpen: false, operator: null, operatorSetUp: false,
+    role: null, sessionId: null, idle: null, family: null, child: null, deviceApproved: false, legacyPasskey: false, signupOpen: false, operator: null, operatorSessionId: null, operatorIdle: null, operatorSetUp: false,
   });
   const begin = await b.post('/api/signup/begin');
   assert.deepEqual([begin.status, begin.json], [403, { error: 'signup_closed' }]);
