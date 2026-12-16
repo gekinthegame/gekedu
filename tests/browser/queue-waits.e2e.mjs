@@ -162,7 +162,8 @@ async function teachingScreen(page, want = 'teaching') {
   for (let n = 0; n < 60; n += 1) {
     const now = await where();
     if (now === want) return;
-    if (NEXT[now]) await page.click(NEXT[now]);
+    // Looked up and pressed in one go: the page may have moved on since `where`, and is then asked again.
+    if (NEXT[now]) await page.eval(`document.querySelector(${JSON.stringify(NEXT[now])})?.click(); true`);
     await sleep(150);
   }
   throw new Error('no teaching screen of Learn could be reached');

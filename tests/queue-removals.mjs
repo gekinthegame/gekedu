@@ -162,7 +162,8 @@ try {
     writeFileSync(file, original);
     const noticed = !passed && output.includes(removal.fails);
     report(noticed, `removed: ${removal.what} (${removal.file}). ${removal.check} ${passed ? 'still PASSED' : noticed ? `failed at "${removal.fails}"` : `failed, but not at "${removal.fails}"`}`);
-    if (!passed && !noticed) console.log(output.split('\n').filter((line) => line.trim()).slice(-8).join('\n'));
+    // What went wrong is at the first FAIL; the last lines may be only what the test server printed.
+    if (!passed && !noticed) { const lines = output.split('\n').filter((line) => line.trim()); console.log(lines.slice(Math.max(0, lines.findIndex((line) => line.includes('FAIL')))).slice(0, 14).join('\n')); }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });
