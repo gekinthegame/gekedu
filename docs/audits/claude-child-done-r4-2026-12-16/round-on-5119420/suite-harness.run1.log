@@ -1,0 +1,12 @@
+Browser: Chrome/159.0.8154.59
+Invented data only; the lesson server is simulated.
+
+  ok   B2 a normal bundle asks only for its own files and its theme
+  ok   B3 storage is out of reach, and a normal bundle does not need it
+  ok   B4 connect, ready and init start the game in fast and in calm mode
+  ok   B4 a bundle that never says ready gets the host's message and a way out
+  ok   B4 a bundle that claims to be another bundle is not started
+  ok   B5 the game shows right or wrong only when the host says, and says what the host says
+  ok   B6 one answer per commit; a pending answer blocks more and stops the clock; a slow result is handled
+  ok   B6 a bundle that sends two answers at once gets one recorded
+  ok   B6 running out of time is not an attempt, and help is given and recorded by the server
