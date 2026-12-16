@@ -202,6 +202,12 @@ ol.preview-list { padding-left: 1.25rem; }
 ul.lesson-list { list-style: none; padding: 0; margin: 0.5rem 0; }
 ul.lesson-list > li { border-top: 1px solid var(--line); padding: 1rem 0; }
 ul.lesson-list > li:first-child { border-top: 0; }
+/* The parent's curriculum view: a lesson's row holds its title line, what it builds on, and a line for each child. */
+ul.curriculum-lessons li { display: block; }
+ul.curriculum-lessons li > .row { flex-wrap: wrap; gap: 0.5rem 1rem; }
+.curriculum-child { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; justify-content: space-between; margin-top: 0.35rem; padding-left: 1rem; }
+.curriculum-builds-on, .curriculum-gap { margin: 0.35rem 0 0; }
+.curriculum-group h3 { margin: 1.25rem 0 0.25rem; }
 ul.lesson-list ul.list { margin: 0.5rem 0 0; padding: 0.25rem 1rem; background: var(--page); border-radius: var(--radius-small); }
 .child-picker { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.5rem 0 1rem; }
 /* Long codes (a lesson's id, a device label) may break anywhere rather than push the page wide. */

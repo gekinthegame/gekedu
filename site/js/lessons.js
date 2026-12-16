@@ -150,22 +150,12 @@ async function giveCard(lesson, again) {
     error);
 }
 
-export async function parentLessonsCard(render) {
-  const { lessons } = await api('GET', '/api/parent/lesson-library');
-  const error = h('p', { class: 'error', id: 'lesson-library-error', role: 'alert' });
-  const showLesson = async (lesson) => {
-    const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
-    const card = await giveCard(data.lesson, () => showLesson(lesson));
-    sheetScreen(data, render, 'Released.', [card], { url: `${lessonUrl('/api/parent/lesson-library', lesson)}/print`, again: () => showLesson(lesson) });
-  };
-  const open = (lesson) => opening(error, () => showLesson(lesson));
-  return h('section', { class: 'card', id: 'lesson-library-card' },
-    h('h2', {}, 'New lessons to read'),
-    h('p', { class: 'muted' }, 'Lessons in the new format that GEK has released. You can read every question and its answer, then give a lesson to a child to work on their own screen.'),
-    lessons.length === 0 ? h('p', { class: 'muted', id: 'no-lesson-library' }, 'None yet.') : null,
-    h('ul', { class: 'list', id: 'lesson-library-list' }, lessons.map((lesson) => h('li', { 'data-lesson': lesson.lessonId, 'data-version': String(lesson.version) },
-      h('span', {}, h('strong', {}, lesson.title), h('span', { class: 'muted' }, ` — ${line(lesson)}`)),
-      h('button', { class: 'plain small lesson-preview', onclick: open(lesson) }, 'Read')))),
-    error,
-  );
+/**
+ * For the parent's curriculum view (curriculum.js): open one released version's reading sheet, with
+ * its print pages and the card that gives it to a child. Back from it goes to `render`.
+ */
+export async function showParentLesson(lesson, render) {
+  const data = await api('GET', lessonUrl('/api/parent/lesson-library', lesson));
+  const card = await giveCard(data.lesson, () => showParentLesson(lesson, render));
+  sheetScreen(data, render, 'Released.', [card], { url: `${lessonUrl('/api/parent/lesson-library', lesson)}/print`, again: () => showParentLesson(lesson, render) });
 }

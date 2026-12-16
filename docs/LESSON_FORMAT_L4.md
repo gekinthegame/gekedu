@@ -257,17 +257,139 @@ stylesheet. The questions as asked:
    rules at 640px. Is a full-width view on a phone what you want, or a fixed letter-width page
    the parent can scroll?
 
-## 5. Slice L4b in outline: the curriculum view
+## 5. Slice L4b: the curriculum view
 
-Not specified yet. What it is meant to give the parent, on one screen:
+Started on the owner's word of 2026-12-15 ("We need to continue with gekeducation"), after Codex
+accepted L4a (room message #543). Items marked **(choice)** are the builder's and can be changed.
 
-- The released lessons in the curriculum's own order: subject, then map, then position, which
-  each `lesson.json` already carries.
-- For each lesson and each child: not given, given, stopped, or withdrawn; how many of the
-  worksheet's questions have a try; when the child last worked on it.
-- From each row: read the lesson, print (L4a), give it to a child, see the child's work.
+### 5.1 What the parent gets
 
-Open before it is written out: whether grade, subject, map and position are stored as columns
-at import (a migration, with existing rows filled from their stored `lesson.json`) or read
-from the stored file when asked; how prerequisites are shown; what a parent sees for a map
-with no released lesson yet.
+The plan (`NEW_PLAN.md`, confirmed by the parent on December 1): "Provide a parent curriculum
+view ordered by subject and lesson sequence; printing must not depend on game progress, map
+unlocks, child assignment or worksheet completion."
+
+On the parent's first screen, the card "New lessons to read" becomes "Curriculum". It shows:
+
+- The lessons GEK has released, in the curriculum's own order: grade, then subject, then map,
+  then position in the map. Each lesson's file already carries all four.
+- For each lesson: its place ("Lesson 4"), title, standard, how many worksheet questions it has,
+  and what it builds on.
+- For each lesson and each child of the family: not given; has it; stopped; or had it and GEK
+  withdrew it. For a child who was given it: how many of the worksheet's questions have at least
+  one checked or handed-in answer, and when the child last worked on it.
+- From each lesson: **Read** (the existing lesson screen, which also gives the lesson to a child,
+  stops it and brings it back), **Print** (L4a's print screen, straight from the row), and for a
+  child who was given it, **See their work** (L3b's screen).
+
+Printing from a row needs nothing but a released lesson: no child, no assignment, no work, no game.
+
+### 5.2 Choices on what the outline left open
+
+- **Where grade, subject, map and position come from (choice): the stored `lesson.json`, read
+  when asked; no new columns.** A released version's row cannot change (migration 0008), so
+  columns could not be filled for the versions already released without loosening that rule.
+  The server reads `lesson.json` once for each identity and remembers the few facts it needs; a
+  lesson's files never change under an identity. No migration, no change to import.
+- **Giving stays on the lesson's own screen (choice).** A give names the identity of the files
+  whose reading sheet is on the page, and its button says "I have read it." A Give button in
+  the list would let a parent hand out a lesson without its answers ever having been on their
+  screen. The row's Read button leads there in one press.
+- **Places with no lesson (choice): said, not listed.** The application knows only what is
+  in its library; the scope and sequence files are the author's working documents and are not
+  loaded. Where positions are missing before or between the listed lessons of a map, one line
+  says so ("Lessons 1 to 3 are not available"). It says no more than that, because the page
+  cannot tell why: nothing may have been released there yet, a version may have been withdrawn,
+  or a lesson's files may be unreadable (Codex's review point, room message #565). Nothing is
+  said about lessons after the last listed one, or about maps with none, because the
+  application does not know how many there will be. A grade or subject with no listed lesson
+  does not appear.
+- **What a lesson builds on (choice).** `prerequisites` holds standard codes. Each is shown as
+  the title of a released lesson that teaches that standard, when there is one in the view, and
+  otherwise as the code with "no lesson available". Nothing is locked by it: the parent decides
+  the order, and a child can be given any released lesson.
+- **Withdrawn versions (choice).** A withdrawn version is listed only when a child of this
+  family was given it, marked "GEK withdrew this lesson", with See their work and no Read or
+  Print (L4a's rule: a parent prints released versions only).
+- **Two released versions of one lesson** are two rows, each marked with its version and each
+  standing at the place its own file gives it. When they share a place (the usual case) the
+  newest is first; a version that moved to another map or position stands there, apart from
+  the older one. Nothing is carried from one version to another: a child given version 1 is
+  shown under version 1, with the work done on version 1.
+- **What "tried" and "last worked" mean (choice).** Tried is the number of different worksheet
+  questions with at least one checked or handed-in answer; trying one question again does not
+  raise it, and it says nothing about right answers, mastery or finishing. The count is out of
+  all the worksheet's questions, the optional extension included. Last worked is the server's
+  own time, never one the child's screen sent: the later of the last try received and the last
+  draft saved. Clearing the answers is something the child did, so it moves the time; it never
+  changes the count, because tries are kept.
+- **When something is wrong (choice).** If the curriculum cannot be fetched, the card says so
+  and offers Try again; the rest of the parent's screen is drawn as usual, and the failure is
+  never shown as an empty curriculum. If GEK withdraws a lesson while the list is open, Read
+  and Print on it say that it cannot be opened now and the list stays usable; the server
+  decides, not the list. A reply that arrives after the sign-in changed is not used (the
+  existing rule for every parent request).
+- **No filter and no chosen child (choice).** The card shows every listed lesson and every
+  child at once, each child on a line of their own under the lesson, so nothing is selected
+  and nothing needs restoring on the way back. It is a list, not a table: at 320 pixels
+  nothing scrolls sideways.
+- **Test lessons** follow the rule everything else follows (`usable`): listed only where the
+  server allows them.
+
+### 5.3 The server
+
+One new route, a parent's only, through the family's doorway:
+
+`GET /api/parent/curriculum`
+
+```
+{ children: [{ id, displayName }],
+  lessons: [{ lessonId, version, sha256, title, standard, grade, subject, map, position,
+              questions, prerequisites: [code], withdrawn,
+              children: [{ childId, state: 'approved'|'stopped', givenAt, changedAt, tried, lastWorkedAt }] }],
+  unavailable }
+```
+
+- Lessons: every version the family may use now (released, and a test lesson only where
+  allowed), and every withdrawn version a child of this family was given. Sorted by grade,
+  subject, map, position, lesson id, then version newest first.
+- `questions` is the number of worksheet questions; `tried` is how many of them have at least
+  one row in `worksheet_try` for that child; `lastWorkedAt` is the later of the child's last try
+  and last saved draft for that version, or null.
+- A child with no row for a lesson is simply absent from that lesson's `children`.
+- Nothing of the lesson's text or key is in the reply, and nothing of any other family: the
+  three family tables are read through the doorway that adds the family to every statement.
+- A lesson whose stored `lesson.json` is missing, is not JSON, or does not have a grade, subject,
+  map, position, prerequisites and worksheet of the expected shape is left out and counted in
+  `unavailable`, so one damaged lesson does not take the list away. Only lessons this parent
+  would have been shown are counted.
+- One request for the whole card, whatever the number of lessons and children. The server runs
+  three statements (children, lessons, the family's rows with their counts) and one small read
+  for each lesson identity it has not seen since it started; what it remembers is cleared when
+  it passes 500 identities.
+- Reading the view writes nothing.
+
+No table, migration, or existing route changes. The existing `GET /api/parent/lesson-library`
+stays (the lesson screen and older tests use it).
+
+### 5.4 Acceptance checks
+
+| Check | What must hold |
+|---|---|
+| C1 | The reply lists exactly the versions the family may use, plus withdrawn versions one of its children was given; a draft, and a withdrawn version nobody in the family was given, are absent. |
+| C2 | The order is grade, subject, map, position (numbers by size: map 10 after map 2), then lesson id, whatever the titles say and whatever order the lessons were imported or released in. Each version stands at its own file's place. |
+| C3 | Each lesson's grade, subject, map, position, question count and prerequisites are those of its stored `lesson.json`. |
+| C4 | A child's state, tried count and last-worked time are that child's own: counted from their tries and drafts on that version only. A second try on one question does not raise the count; a saved draft or a clearing moves the time but not the count. A newer version takes over nothing from an older one. Reading the view writes nothing. |
+| C5 | Another family's children, rows and work are never in the reply; a student, the operator and a visitor are refused. |
+| C6 | Nothing of a lesson's questions, answers or key is in the reply. |
+| C7 | On the page the lessons stand under their subject and map in order, each with its place, and a gap in positions is said in one line that claims no reason. |
+| C8 | Print from a row opens L4a's print screen for that version, for a lesson given to nobody. (That the print route asks for no child is L4a's check P1.) |
+| C9 | Read from a row opens the lesson screen; Back returns to the first screen. See their work opens that child's work. |
+| C10 | A child's line says not given, has it, stopped or withdrawn, with the tried count and when they last worked, and changes after the child answers. |
+| C13 | A lesson whose stored `lesson.json` cannot be read is left out and counted; the others are still listed, and the page says how many are missing. |
+| C14 | A lesson withdrawn while the list is open: Read and Print say it cannot be opened, nothing of it is shown, and the list stays usable. |
+| C15 | At 320 and 390 pixels wide nothing is cut off or scrolls sideways, a long title wraps, every button names its lesson or child, and the keyboard reaches the buttons in page order with a visible focus mark. |
+| C16 | When the curriculum cannot be fetched the card says so and offers Try again; the rest of the screen is drawn; it is not shown as empty. |
+| C17 | A curriculum reply that arrives after the parent signed out in another tab draws nothing. |
+| C11 | Removing any one safeguard above makes a named check fail (a removals tool). |
+| C12 | The AIslop scanner gives 90 or more for the changed server files, the changed page files, and the test files touched, under plain source names. |
+

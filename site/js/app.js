@@ -1,10 +1,10 @@
 // Sign-in, sign-up, recovery, the parent dashboard, and the operator's page. The lesson itself is in
 // lesson.js and the parent's lesson studio is in studio.js.
 import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded } from './api.js';
-import { h, show, when, explain, act } from './ui.js';
+import { h, show, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
-import { lessonsCard, learningCard, operatorLibraryCard } from './studio.js';
-import { operatorLessonsCard, parentLessonsCard } from './lessons.js';
+import { dashboard, forgetShownChild } from './parent-home.js';
+import { operatorView } from './operator-view.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, acceptSignIn } from './identity.js';
 
@@ -255,259 +255,12 @@ function recoveryScreen() {
   );
 }
 
-function picturePicker(pictures, count, onSave) {
-  const chosen = [];
-  const slots = h('div', { class: 'chosen' });
-  const save = h('button', { id: 'save-pictures', disabled: true, onclick: () => onSave([...chosen]) }, 'Save pictures');
-  const draw = () => {
-    slots.replaceChildren(...Array.from({ length: count }, (_, i) => {
-      const picture = pictures.find((p) => p.id === chosen[i]);
-      return h('span', { class: picture ? 'filled' : '' }, picture ? picture.glyph : '');
-    }));
-    save.disabled = chosen.length !== count;
-  };
-  draw();
-  return h('div', { id: 'picture-picker' },
-    h('p', {}, `Choose ${count} pictures in order with your child. The order matters, and a picture may be used twice.`),
-    slots,
-    h('div', { class: 'pictures' }, pictures.map((p) => h('button', {
-      type: 'button', 'data-id': p.id, 'aria-label': p.label, title: p.label,
-      onclick: () => { if (chosen.length < count) { chosen.push(p.id); draw(); } },
-    }, p.glyph))),
-    h('div', { class: 'row' }, save, h('button', { class: 'plain', type: 'button', onclick: () => { chosen.length = 0; draw(); } }, 'Start over')),
-  );
-}
-
-/** Which child's learning record the parent is looking at. Kept only for this page view. */
-let shownChild = null;
-
-async function dashboard() {
-  const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
-  const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
-  shownChild = child?.id ?? null;
-  const [lessons, learning, newLessons] = await Promise.all([lessonsCard(render), child ? learningCard(render, child) : null, parentLessonsCard(render)]);
-  const error = h('p', { class: 'error', id: 'parent-error', role: 'alert' });
-  const refresh = async () => { await render(); };
-  const thisDevice = me.devices.find((d) => d.thisDevice && d.revokedAt === null);
-  const activeDevices = me.devices.filter((d) => d.revokedAt === null);
-  const deviceLabel = h('input', { type: 'text', id: 'device-label', maxlength: '40', value: 'Family laptop' });
-  const newChild = h('input', { type: 'text', id: 'child-name', autocomplete: 'off', maxlength: '40', required: true });
-  const addChild = h('button', { id: 'add-child', type: 'submit' }, 'Add child');
-
-  // One block per child. The first keeps the ids the single-child screens always had.
-  const childBlock = (k, first) => {
-    const pickerHost = h('div', {});
-    const id = (name) => (first ? { id: name } : {});
-    return h('div', { class: 'child', 'data-child': k.id },
-      h('p', {}, 'Name: ', h('strong', { class: 'child-name', ...id('dash-student-name') }, k.displayName)),
-      h('p', { class: `child-pictures-status ${k.picturesSet ? 'ok' : 'error'}`, ...id('pictures-status') }, k.picturesSet ? 'Secret pictures are set.' : 'Secret pictures are not chosen yet.'),
-      k.lockedUntil ? h('p', { class: 'error child-locked', ...id('student-locked') }, `Picture sign-in is locked until ${when(k.lockedUntil)} after too many wrong tries. `,
-        h('button', { class: 'small child-unlock', ...id('unlock-student'), onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', `/api/parent/children/${encodeURIComponent(k.id)}/unlock`); await refresh(); }) }, 'Unlock now')) : null,
-      h('button', {
-        class: 'plain child-set-pictures', ...id('set-pictures'),
-        onclick: () => pickerHost.replaceChildren(picturePicker(me.pictures, me.pictureCount, (pictures) => act(null, error, async () => {
-          await api('PUT', `/api/parent/children/${encodeURIComponent(k.id)}`, { pictures });
-          await refresh();
-        }))),
-      }, k.picturesSet ? 'Change pictures' : 'Choose pictures'),
-      pickerHost,
-    );
-  };
-
-  show(
-    h('div', { class: 'row spread' },
-      h('h1', { id: 'dashboard-title' }, 'Parent'),
-      h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout'); await refresh(); }) }, 'Sign out'),
-    ),
-    error,
-
-    lessons,
-    newLessons,
-    me.children.length > 1 ? h('p', { id: 'child-switch' }, 'Show the learning record of: ', me.children.map((k) => h('button', {
-      class: `plain small pick-child${k.id === shownChild ? ' current' : ''}`, 'data-child': k.id, 'aria-pressed': String(k.id === shownChild),
-      onclick: () => { shownChild = k.id; refresh(); },
-    }, k.displayName))) : null,
-    learning,
-
-    h('section', { class: 'card', id: 'children-card' },
-      h('h2', {}, me.children.length === 1 ? 'Student' : 'Children'),
-      me.children.length === 0 ? h('p', { id: 'no-children' }, 'Add your child to begin. Only a first name is needed; it is kept private and is never part of the public site.') : null,
-      me.children.map((k, i) => childBlock(k, i === 0)),
-      h('form', {
-        onsubmit: (e) => {
-          e.preventDefault();
-          act(addChild, error, async () => { await api('POST', '/api/parent/children', { displayName: newChild.value }); await refresh(); });
-        },
-      },
-      h('label', { for: 'child-name' }, me.children.length ? "Another child's first name" : "Child's first name"), newChild,
-      h('p', {}, addChild)),
-    ),
-
-    h('section', { class: 'card' },
-      h('h2', {}, 'Computers your children may use'),
-      thisDevice
-        ? h('p', { class: 'ok', id: 'device-status' }, `This computer is approved as “${thisDevice.label}”.`)
-        : me.deviceOfAnotherFamily
-          ? h('p', { class: 'error', id: 'device-status' }, 'This computer is approved by another family, so it cannot be approved for yours. A computer belongs to one family.')
-          : h('div', {},
-            h('p', { class: 'error', id: 'device-status' }, 'This computer is not approved for student sign-in.'),
-            h('label', { for: 'device-label' }, 'Name for this computer'), deviceLabel,
-            h('p', {}, h('button', { id: 'approve-device', onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/parent/devices/approve', { label: deviceLabel.value }); await refresh(); }) }, 'Approve this computer'))),
-      activeDevices.length ? h('ul', { class: 'list', id: 'device-list' }, activeDevices.map((d) => h('li', {},
-        h('span', {}, d.label, d.thisDevice ? ' (this computer)' : '', h('span', { class: 'muted' }, ` — approved ${when(d.approvedAt)}`)),
-        h('button', { class: 'plain small revoke-device', 'data-id': d.id, onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', `/api/parent/devices/${encodeURIComponent(d.id)}/revoke`); await refresh(); }) }, 'Remove'),
-      ))) : null,
-    ),
-
-    h('section', { class: 'card' },
-      h('h2', {}, 'Your passkeys'),
-      h('ul', { class: 'list', id: 'passkey-list' }, me.passkeys.map((p) => h('li', {},
-        h('span', {}, p.label, p.legacy ? h('span', { class: 'muted' }, ' (from before the update)') : null, h('span', { class: 'muted' }, ` — added ${when(p.createdAt)}`)),
-        h('button', { class: 'plain small remove-passkey', disabled: me.passkeys.length < 2, onclick: (e) => act(e.currentTarget, error, async () => { await api('DELETE', `/api/parent/passkeys/${encodeURIComponent(p.id)}`); await refresh(); }) }, 'Remove'),
-      ))),
-      me.passkeys.some((p) => p.legacy) ? h('p', { class: 'muted', id: 'legacy-note' }, 'A passkey from before the update may only work on a computer you have approved. Add a new passkey here so you can sign in anywhere.') : null,
-      me.passkeys.length < 2 ? h('p', { class: 'muted' }, 'Add a second passkey on another device so losing one does not lock you out.') : null,
-      h('button', {
-        class: 'plain', id: 'add-passkey',
-        onclick: (e) => act(e.currentTarget, error, async () => {
-          const begin = await api('POST', '/api/parent/passkeys/begin');
-          const credential = await createPasskey(begin.publicKey);
-          await api('POST', '/api/parent/passkeys/finish', { challengeId: begin.challengeId, credential, label: `Passkey ${me.passkeys.length + 1}` });
-          await refresh();
-        }),
-      }, 'Add a passkey'),
-    ),
-
-    h('section', { class: 'card' },
-      h('h2', {}, 'Recovery code'),
-      h('p', {}, `Created ${when(me.recoveryCodeCreatedAt)}. It is not shown again.`),
-      h('button', { class: 'plain', id: 'rotate-recovery', onclick: (e) => act(e.currentTarget, error, async () => { const r = await api('POST', '/api/parent/recovery-code/rotate'); recoveryCodeScreen(r.recoveryCode, 'New recovery code'); }) }, 'Replace recovery code'),
-    ),
-
-    h('details', { class: 'card' },
-      h('summary', {}, 'Recent sign-in activity'),
-      h('ul', { class: 'list', id: 'audit-list' }, audit.events.slice(0, 25).map((e) => h('li', {}, h('span', {}, e.event.replaceAll('_', ' ')), h('span', { class: 'muted' }, when(e.at))))),
-    ),
-    // Handing the computer to a child ends the parent's session first. The approved-computer
-    // cookie is separate and stays, so a child can still sign in with pictures.
-    h('p', { class: 'muted' }, h('button', {
-      class: 'plain', id: 'to-student',
-      onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout'); location.hash = '#/'; await render(); }),
-    }, 'Sign out and go to student sign-in')),
-  );
-}
-
 async function parentView() {
   const session = await api('GET', '/api/session');
-  if (session.role === 'parent') return dashboard();
+  if (session.role === 'parent') return dashboard({ render, recoveryCodeScreen });
   if (session.role === 'parent-recovery') return recoveryScreen();
   if (location.hash.startsWith('#/signup')) return signUpScreen(session);
   return signInScreen(session);
-}
-
-// operator: runs the service, belongs to no family, sees no family's records
-async function operatorView() {
-  const session = await api('GET', '/api/session');
-  const error = h('p', { class: 'error', id: 'operator-error', role: 'alert' });
-  const signOut = (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout', { operator: true }); await render(); });
-  const newPasskey = async (label) => {
-    const begin = await api('POST', '/api/operator/passkeys/begin');
-    return api('POST', '/api/operator/passkeys/finish', { challengeId: begin.challengeId, credential: await createPasskey(begin.publicKey), label });
-  };
-
-  if (!session.operatorSetUp) {
-    const code = h('input', { type: 'password', id: 'operator-code', autocomplete: 'off', required: true });
-    const button = h('button', { id: 'operator-setup', type: 'submit' }, 'Create the operator passkey');
-    return show(
-      h('h1', {}, 'Set up the operator'),
-      h('form', {
-        class: 'card',
-        onsubmit: (e) => {
-          e.preventDefault();
-          act(button, error, async () => {
-            const begin = await api('POST', '/api/operator/setup/begin', { setupCode: code.value });
-            const done = await api('POST', '/api/operator/setup/finish', { challengeId: begin.challengeId, credential: await createPasskey(begin.publicKey) });
-            recoveryCodeScreen(done.recoveryCode, 'The operator is set up', { note: "This code is the operator's own. It is separate from any family's recovery code." });
-          });
-        },
-      },
-      h('p', {}, 'The operator runs this service: it decides whether new families may sign up. It is a separate account from any family and cannot see any family’s children or records.'),
-      h('label', { for: 'operator-code' }, 'One-time setup code'), code,
-      h('p', { class: 'muted' }, 'Shown in the terminal where the server was started. It works once and for 15 minutes; restart the server for a new one.'),
-      h('p', {}, button), error, noPasskeys()),
-    );
-  }
-
-  if (session.operator === 'operator-recovery') {
-    return show(
-      h('h1', {}, 'Create a new operator passkey'),
-      h('div', { class: 'card' },
-        h('p', {}, "The operator's recovery code was accepted. Create a new passkey to finish. You will get a new recovery code."),
-        h('button', { id: 'operator-new-passkey', onclick: (e) => act(e.currentTarget, error, async () => { const done = await newPasskey('Recovery passkey'); recoveryCodeScreen(done.recoveryCode, 'The operator is back in'); }) }, 'Create new passkey'),
-        h('button', { class: 'plain', id: 'operator-cancel', onclick: signOut }, 'Cancel'),
-        error),
-    );
-  }
-
-  if (session.operator !== 'operator') {
-    const recovery = h('input', { type: 'text', id: 'operator-recovery-input', autocomplete: 'off', spellcheck: 'false' });
-    const recoverButton = h('button', { class: 'plain', id: 'operator-recovery-submit', type: 'submit' }, 'Use recovery code');
-    return show(
-      h('h1', {}, 'Operator sign-in'),
-      h('div', { class: 'card' },
-        h('button', {
-          id: 'operator-signin',
-          onclick: (e) => act(e.currentTarget, error, async () => {
-            const begin = await api('POST', '/api/operator/login/begin');
-            await api('POST', '/api/operator/login/finish', { challengeId: begin.challengeId, credential: await usePasskey(begin.publicKey) });
-            await render();
-          }),
-        }, 'Sign in with the operator passkey'),
-        error),
-      h('form', {
-        class: 'card',
-        onsubmit: (e) => { e.preventDefault(); act(recoverButton, error, async () => { await api('POST', '/api/operator/recover', { recoveryCode: recovery.value }); await render(); }); },
-      },
-      h('h2', {}, 'Lost the operator passkey?'),
-      h('label', { for: 'operator-recovery-input' }, "Operator's recovery code"), recovery,
-      h('p', {}, recoverButton)),
-      h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Parent sign-in')),
-    );
-  }
-
-  const [data, library, newLessons] = await Promise.all([api('GET', '/api/operator/overview'), operatorLibraryCard(render), operatorLessonsCard(render)]);
-  const { signup } = data;
-  const setSignup = (open) => (e) => act(e.currentTarget, error, async () => { await api('PUT', '/api/operator/signup', { open }); await render(); });
-  return show(
-    h('div', { class: 'row spread' },
-      h('h1', { id: 'operator-title' }, 'Operator'),
-      h('button', { class: 'plain', id: 'operator-logout', onclick: signOut }, 'Sign out')),
-    error,
-    h('section', { class: 'card' },
-      h('h2', {}, 'Families'),
-      h('p', {}, 'Families with an account: ', h('strong', { id: 'family-count' }, String(data.families))),
-      h('p', { class: 'muted' }, 'The operator can see how many families there are, and nothing else about them: no names, children, lessons, answers, or records.')),
-    library,
-    newLessons,
-    h('section', { class: 'card' },
-      h('h2', {}, 'New family sign-up'),
-      h('p', { id: 'signup-state', class: signup.open ? 'ok' : 'error' }, signup.open ? 'Sign-up is ON: anyone who can reach this site can create a family account.' : 'Sign-up is OFF: nobody can create a family account.'),
-      signup.deployment !== 'allowed' ? h('p', { class: 'error', id: 'signup-deployment' }, 'This installation is set not to allow sign-up at all. The switch below has no effect until that setting is changed where the service is run.') : null,
-      signup.switchedOn
-        ? h('button', { id: 'signup-off', onclick: setSignup(false) }, 'Turn sign-up off')
-        : h('button', { id: 'signup-on', onclick: setSignup(true) }, 'Turn sign-up on'),
-      h('p', { class: 'muted' }, `Limits: ${signup.limits.familiesPerAddressPerDay} new families a day from one network address, ${signup.limits.familiesPerDay} a day in all.`)),
-    h('section', { class: 'card' },
-      h('h2', {}, 'Operator passkeys'),
-      h('ul', { class: 'list', id: 'operator-passkeys' }, data.passkeys.map((p) => h('li', {},
-        h('span', {}, p.label, h('span', { class: 'muted' }, ` — added ${when(p.createdAt)}`)),
-        h('button', { class: 'plain small', disabled: data.passkeys.length < 2, onclick: (e) => act(e.currentTarget, error, async () => { await api('DELETE', `/api/operator/passkeys/${encodeURIComponent(p.id)}`); await render(); }) }, 'Remove')))),
-      h('button', { class: 'plain', id: 'operator-add-passkey', onclick: (e) => act(e.currentTarget, error, async () => { await newPasskey(`Operator passkey ${data.passkeys.length + 1}`); await render(); }) }, 'Add a passkey')),
-    h('section', { class: 'card' },
-      h('h2', {}, "Operator's recovery code"),
-      h('p', {}, `Created ${when(data.recoveryCodeCreatedAt)}. It is not shown again.`),
-      h('button', { class: 'plain', id: 'operator-rotate', onclick: (e) => act(e.currentTarget, error, async () => { const r = await api('POST', '/api/operator/recovery-code/rotate'); recoveryCodeScreen(r.recoveryCode, "New operator recovery code"); }) }, 'Replace recovery code')),
-  );
 }
 
 // router
@@ -517,7 +270,7 @@ async function render(retry = true) {
   supersede();
   acceptSignIn();
   try {
-    if (location.hash.startsWith('#/operator')) await operatorView();
+    if (location.hash.startsWith('#/operator')) await operatorView({ render, recoveryCodeScreen, noPasskeys });
     else if (location.hash.startsWith('#/parent') || location.hash.startsWith('#/signup')) await parentView();
     else await studentView();
   } catch (err) {
@@ -546,7 +299,7 @@ const signInMovedElsewhere = () => {
   if (onStudentPage()) return;
   acceptSignIn();
   supersede();
-  shownChild = null;
+  forgetShownChild();
   signInChangedScreen();
 };
 onSignInChange(signInMovedElsewhere);
