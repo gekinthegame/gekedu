@@ -481,16 +481,18 @@ test('G15: the local server brings a game folder in as a draft, and starts witho
   } finally { await server.stop(); chmodSync(closed, 0o600); rmSync(root, { recursive: true, force: true }); }
 });
 
-test('G15: a listed file or a manifest that cannot be read is that one folder\'s problem; a good folder after it still comes in', async () => {
-  for (const name of ['game.js', 'manifest.json']) {
+test('G15: a file, a game folder, or a place on the way to one that cannot be read is told by name; a good folder after it still comes in', async () => {
+  // What is closed, how, and the name it is told by. 0o444: the names in it can be listed and nothing more.
+  for (const [closed, mode, name] of [['g1/1/game.js', 0, 'g1/1'], ['g1/1/manifest.json', 0, 'g1/1'], ['g1/1', 0, 'g1/1'], ['g1', 0, 'g1'], ['g1', 0o444, 'g1/1']]) {
     const root = gameRoot(null, gameVersion(2));
-    const closed = path.join(root, 'g1', '1', name);
+    const place = path.join(root, closed);
     const db = memoryDatabase();
     try {
-      chmodSync(closed, 0o000);
+      chmodSync(place, mode);
       const problems = await importGameDrafts(db, checkedGameFolders(root), 1);
-      assert.deepEqual(problems, ['g1/1: the bundle checker refuses it: it could not be read (EACCES)'], name);
+      assert.deepEqual(problems, [`${name}: the bundle checker refuses it: it could not be read (EACCES)`], `${closed} ${mode}`);
       assert.deepEqual(rows(db, 'SELECT version, state FROM library_game'), [{ version: 2, state: 'draft' }]);
-    } finally { chmodSync(closed, 0o600); rmSync(root, { recursive: true, force: true }); }
+    } finally { chmodSync(place, 0o700); rmSync(root, { recursive: true, force: true }); }
   }
+  assert.deepEqual(checkedGameFolders(path.join(tmpdir(), 'gek-no-such-folder')), [], 'no folder at all is no problem');
 });

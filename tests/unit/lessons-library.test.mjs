@@ -408,3 +408,18 @@ test('K18: a theme kit file that is not a manifest, or cannot be read, refuses t
     rmSync(good.root, { recursive: true, force: true });
   }
 });
+
+test('K18: a file, a lesson folder, or a place on the way to one that cannot be read is told by name, and the others are still imported', async () => {
+  for (const [closed, name] of [['a/v1/lesson.json', 'a/v1'], ['a/v1', 'a/v1'], ['a', 'a']]) {
+    const root = lessonRoot(versioned(1), versioned(2));
+    const place = path.join(root, closed);
+    const db = memoryDatabase();
+    try {
+      chmodSync(place, 0);
+      const problems = await importLessonDrafts(db, config, checkedLessonFolders(root), 1);
+      assert.equal(problems.length, 1, closed);
+      assert.match(problems[0], new RegExp(`^${name}: the lesson checker refuses it: .*(could not be read|EACCES)`), closed);
+      assert.deepEqual(rows(db, 'SELECT version, state FROM library_lesson'), [{ version: 2, state: 'draft' }], closed);
+    } finally { chmodSync(place, 0o700); rmSync(root, { recursive: true, force: true }); }
+  }
+});

@@ -211,7 +211,8 @@ are read from `content/games/<id>/<version>/` when the server starts. No page sh
 - **Who played and who says so.** A release or an offer may rest on a preview made in an earlier operator sign-in, of exactly the same files, with a fresh statement in the request. The
   records name both: `played by` is the preview's sign-in and `said by` is the one that asked. An installation has one operator account, so neither says which person it was, and
   neither proves attentive play.
-- A folder that cannot be read is that folder's problem alone: the others still come in.
+- A file, a game folder, or a folder on the way to one that cannot be read is told by name when the server starts, and the others still come in. Lesson folders
+  are found by the same code, so the same now holds for them.
 - Choosing while a lesson is stopped is allowed and opens nothing. A withdrawn game can still be turned off for a child.
 
 Migration 0013 belongs to the learning record, which is not merged yet; this one is 0014 so that neither has to be renamed. An installation may take them in either order: they share no table.
