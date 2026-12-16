@@ -67,7 +67,7 @@ test('F1-I3: the preserved app runs restored data, resumes old work, and can be 
     // different name so the next upgrade can take and verify a fresh backup of the changed data.
     renameSync(backup, `${backup}.original`);
     server = await runServer({ args: old.args });
-    assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql']);
+    assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql']);
     const upgraded = new Browser(server);
     assert.equal((await parentLogin(upgraded, old.passkeys.discoverable)).status, 200);
     const attempts = (await upgraded.get(`/api/parent/learning/sessions/${old.work.guidedId}`)).json.attempts;

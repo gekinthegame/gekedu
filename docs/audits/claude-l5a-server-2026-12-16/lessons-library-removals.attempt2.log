@@ -1,0 +1,46 @@
+  ok   control: the library tests pass on the unchanged copy
+  ok   control: the ownership tests pass on the unchanged copy
+  ok   a release need not name the draft's identity: noticed by ✖ K5:
+  ok   a release ignores what blocks it: noticed by ✖ K4:
+  ok   a lesson that names a game is not blocked: noticed by ✖ K4:
+  ok   a draft from another checker is not blocked: noticed by ✖ K3:
+  ok   a test lesson is released on a strict server: noticed by ✖ K5:
+  ok   stored files are not worked out again at release: noticed by ✖ K5:
+  ok   the release write does not name the identity: noticed by ✖ K5:
+  ok   a release that changed nothing still says it did: noticed by ✖ K5:
+  ok   a withdrawal does not need a released version: noticed by ✖ K7:
+  ok   a withdrawal that changed nothing still says it did: noticed by ✖ K7:
+  ok   a withdrawal needs no reason: noticed by ✖ K7:
+  ok   imported files are not held to the checked identity: noticed by ✖ K2:
+  ok   any file name may be imported: noticed by ✖ K2:
+  ok   a refused folder is stored anyway: noticed by ✖ K2:
+  ok   a test lesson is imported on a strict server: noticed by ✖ K2:
+  ok   a changed folder is not refused for a released version: noticed by ✖ K6:
+  ok   a replaced draft keeps its old files: noticed by ✖ K3:
+  ok   a draft is not checked again by a new checker: noticed by ✖ K3:
+  ok   two folders with one number overwrite each other: noticed by ✖ K3:
+  ok   a parent may read a version that is not released: noticed by ✖ K8:
+  ok   a parent's list holds versions that are not released: noticed by ✖ K8:
+  ok   the operator's lesson routes are open to a parent: noticed by ✖ K9:
+  ok   the parent's lesson routes are open to a child: noticed by ✖ K9:
+  ok   the database rule library_lesson_content_frozen: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_state_forward: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_keep_history: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_file_insert_draft_only: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_file_update_draft_only: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_file_delete_draft_only: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_event_no_update: noticed by ✖ K[67]:
+  ok   the database rule library_lesson_event_no_delete: noticed by ✖ K[67]:
+  ok   a pinned theme blocks a release again: noticed by ✖ K16:
+  ok   a folder whose theme kit is not here is stored anyway: noticed by ✖ K17:
+  ok   a theme pin is not held to the kit's bytes: noticed by ✖ K17:
+  ok   a kit may say it is another theme: noticed by ✖ K17:
+  ok   a theme id may be a path: noticed by ✖ K17:
+  ok   a kit marked for an accuracy review is not mentioned: noticed by ✖ K17:
+  ok   a draft accepted before the theme-kit rule is not checked again: noticed by ✖ K17:
+  ok   a kit file that is not JSON stops every folder: noticed by ✖ K18:
+  ok   a kit file that is not an object stops every folder: noticed by ✖ K18:
+  ok   a kit file that cannot be read stops every folder: noticed by ✖ K18:
+  ok   the ownership check does not cover the new lesson tables: noticed by ✖ K11:
+
+All 42 removals were noticed; 2 controls passed.

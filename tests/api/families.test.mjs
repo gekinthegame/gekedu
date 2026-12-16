@@ -128,6 +128,9 @@ const WHO = {
   'POST /api/student/sessions/:id/attempts': ['student'], 'POST /api/student/sessions/:id/complete': ['student'],
   // Lessons in the new format (docs/LESSON_FORMAT.md section 11): the operator's, and what a parent may read. No student route.
   'GET /api/operator/lessons': ['operator'], 'GET /api/operator/lessons/:lesson/:version': ['operator'], 'GET /api/operator/lessons/:lesson/:version/print': ['operator'],
+  'GET /api/operator/lessons/:lesson/:version/games': ['operator'], 'POST /api/operator/lessons/:lesson/:version/games': ['operator'],
+  'GET /api/operator/games': ['operator'], 'GET /api/operator/games/:game/:version': ['operator'],
+  'POST /api/operator/games/:game/:version/release': ['operator'], 'POST /api/operator/games/:game/:version/withdraw': ['operator'],
   'POST /api/operator/lessons/:lesson/:version/release': ['operator'], 'POST /api/operator/lessons/:lesson/:version/withdraw': ['operator'],
   'GET /api/parent/curriculum': ['parent'], 'POST /api/parent/active': ['parent'], 'POST /api/operator/active': ['operator'],
   'GET /api/parent/billing': ['parent'], 'POST /api/parent/billing/checkout': ['parent'], 'POST /api/parent/billing/portal': ['parent'], 'POST /api/parent/billing/refresh': ['parent'],
@@ -135,6 +138,7 @@ const WHO = {
   'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version/print': ['parent'],
   // Part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a lesson to a child; the child opens its worksheet.
   'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],
+  'POST /api/parent/children/:id/child-lessons/:lesson/:version/game': ['parent'],
   'POST /api/parent/children/:id/child-lessons/:lesson/:version/stop': ['parent'], 'POST /api/parent/children/:id/child-lessons/:lesson/:version/bring-back': ['parent'],
   'GET /api/student/worksheets': ['student'], 'GET /api/student/worksheets/:lesson/:version': ['student'], 'GET /api/student/worksheets/:lesson/:version/print': ['student'],
   // Part L3b: a child's drafts and tries, and the parent's reading of them.

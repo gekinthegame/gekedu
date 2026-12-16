@@ -158,7 +158,11 @@ try {
     await signIn(ada, 'Adabelle');
     assert.match(await kids.text('.lesson-card'), new RegExp(TITLE));
     await tab.startStage('learn');
-    for (let i = 0; i < 12 && !(await kids.eval("Boolean(document.querySelector('#stage-done'))")); i += 1) await tab.next();
+    // Looked for and pressed in one step: after the last question the page goes on by itself, and Next is gone.
+    for (let i = 0; i < 60 && !(await kids.eval("Boolean(document.querySelector('#stage-done'))")); i += 1) {
+      await kids.eval("document.querySelector('#next')?.click(); true");
+      await sleep(60);
+    }
     await tab.stageDone(/./);
     await kids.click('#student-logout');
     await kids.send('Page.close').catch(() => {});
