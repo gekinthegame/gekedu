@@ -173,7 +173,7 @@ disturbed, also by "I'm done" on a child's page that was still open (CD-4R4). A 
 child signed in by then, never a parent, and goes after that. If what is kept of the child itself does not
 name the sign-in, "I'm done" first asks the server who is here, before it waits for anything else, and ends that child's
 sign-in by its name; if a grown-up, another child or nobody is here by then, it ends nothing (CD-4R5). The name is noted at once,
-beside the note without one, so that a lost sign-out is told again about that one only. The note without a name says which child it
+beside the note without one, so that a lost sign-out is told again about that one only. If storage refuses that, the page itself knows it until it is closed. The note without a name says which child it
 was: if the question itself was lost, no other child is signed out for it. One case cannot be told apart: the same child signs in
 again, in a window that has not stored it, before the server was ever asked successfully. Then the newer one is ended, and the child
 taps the pictures once more; waiting answers stay. If a

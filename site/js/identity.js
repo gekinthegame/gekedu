@@ -104,12 +104,15 @@ const named = (session, note) => ({ session: typeof session === 'string' && ID.t
 const whose = (session, child) => (session === null && child !== null ? { of: child } : {});
 const inWindow = () => { try { return JSON.parse(sessionStorage.getItem(MARK_KEY)); } catch { return null; } };
 const isObject = (note) => note !== null && typeof note === 'object';
+// The name that was found for a sign-in noted without one, as this page knows it: also when storage refuses to keep it.
+let foundHere = null;
 const NOTES = [
   // In the place of the remembered child: shorter than what stood there, so it also fits when storage is full.
   { inPlace: true, whole: true, names: () => { const note = read(IDENTITY_KEY); return isObject(note) && Object.hasOwn(note, 'left') ? named(note.left, note) : null; }, remove: () => localStorage.removeItem(IDENTITY_KEY) },
   { whole: true, names: () => { const note = read(MARK_KEY); return isObject(note) ? named(note.session, note) : null; }, remove: () => localStorage.removeItem(MARK_KEY) },
   // Only for this window, and only when this browser's shared storage refuses both.
   { whole: false, names: () => { const note = inWindow(); return isObject(note) ? named(note.session, note) : null; }, remove: () => sessionStorage.removeItem(MARK_KEY) },
+  { whole: false, names: () => (foundHere === null ? null : { session: foundHere, of: null, found: true }), remove: () => { foundHere = null; } },
 ];
 // A note with a name that was found is about the sign-in without a name as well: it is the same one.
 const namesOf = (note) => { const names = note.names(); return names === null ? [] : names.found ? [names.session, null] : [names.session]; };
@@ -165,7 +168,7 @@ function noteBeside(note) {
  * whoever signs in next, also after a reload (finding CD-4R5). The note without a name is not written
  * over: in its place a newer sign-in may stand that this window does not see yet.
  */
-export const noteFoundName = (session) => noteBeside({ session, found: true });
+export function noteFoundName(session) { foundHere = session; noteBeside({ session, found: true }); }
 /**
  * The sign-in is over on the server. Its notes go, unless this browser cannot forget it: then they
  * keep it closed. The note in the place of the remembered child is only no longer heeded here: windows

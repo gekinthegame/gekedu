@@ -1051,6 +1051,39 @@ try {
     await leaveAgain();
   });
 
+  await step('C18 the name that was found can be noted nowhere, the sign-out is lost, and the same child signed in meanwhile: this page still knows which one to end', async () => {
+    const work = await unnamedHome();
+    await page.eval(`window.restart(${loseOnce(LOGOUT)}); ${refusing('the note', 'the window note')} true`);
+    await page.click('#student-logout');
+    await anAnswerIsHeld();
+    const fresh = await signInElsewhere(0, { store: false });
+    await release();
+    await page.waitFor('#someone-else-title');
+    await sleep(300);
+    assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
+    await page.eval('window.mend(); true');
+    await other.eval('window.store(); true');
+    await sleep(200);
+    await page.click('#someone-else-continue');
+    await page.waitForText('#student-hello', HELLO[0]);
+    assert.equal((await kept()).session, fresh);
+    await savedOnce(work);
+    await leaveAgain();
+  });
+
+  await step('C18 nothing can be noted and only the sign-out is lost: the page comes back and stays, also when it is drawn again', async () => {
+    await unnamedHome();
+    await refuseNote(`(path, count) => path === '${LOGOUT}' && count === 1 ? 'fail' : null`);
+    await page.click('#student-logout');
+    await page.waitForText('#home-error', /Signing out did not work/);
+    await page.eval('window.mend(); true');
+    await page.click('#retry-online');
+    await page.waitForText('#student-hello', HELLO[0]);
+    assert.equal(await studentStatus(), 200);
+    await leaveAgain();
+    assert.equal(await studentStatus(), 401);
+  });
+
   await step('C18 the place of the child cannot be changed, and the sign-out is lost: the note with the name keeps that child closed, also offline', async () => {
     const work = await unnamedHome();
     const refused = refusing('removing', 'writing');

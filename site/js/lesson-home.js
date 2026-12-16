@@ -86,7 +86,7 @@ async function endChildSignIn({ session, replaced, isNoted }) {
   // Asked before anything else is waited for: whoever signs in during that wait has another sign-in.
   if (session === null) {
     try { named = await signInOfThisChild(); } catch (err) { unknown = err; }
-    if (named !== null) noteFoundName(named);
+    if (named !== null && isNoted) noteFoundName(named);   // not noted: the child's page may have to come back
   }
   try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
   if (replaced()) return;
