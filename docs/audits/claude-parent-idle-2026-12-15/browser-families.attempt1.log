@@ -1,0 +1,17 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a computer with two children asks who is learning, and shows only this family
+  FAIL Adabelle answers two screens online, then one with the server unreachable: it waits under her own name
+       Expected values to be strictly equal:
+
+1 !== 2
+
+
+Families browser check FAILED: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle/tests/browser/families.e2e.mjs:95:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle/tests/browser/families.e2e.mjs:89:3
