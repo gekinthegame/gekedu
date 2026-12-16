@@ -1,0 +1,275 @@
+  ok   control: the child lesson tests pass on the unchanged copy
+  ok   control: the worksheet work tests pass on the unchanged copy
+  ok   control: the two-screens browser tests pass on the unchanged copy
+  ok   control: the leaving browser tests pass on the unchanged copy
+  ok   a lesson is given whatever identity the request names: noticed by ✖ W1[:,]
+  ok   a child of another family is not looked for before giving: noticed by ✖ W1[:,]
+  ok   a version that is not released counts as usable: noticed by ✖ W1[:,]
+  ok   a test lesson is usable on a strict server: noticed by ✖ W1[:,]
+  ok   one child may be named twice in a request: noticed by ✖ W1[:,]
+  ok   giving reports success without looking at what is held: noticed by ✖ W1[:,]
+  ok   stopping writes whatever the state: noticed by ✖ W2[:,]
+  ok   a change is recorded when nothing changed: noticed by ✖ W2[:,]
+  ok   bringing back a still-approved lesson of a withdrawn version says it worked: noticed by ✖ W1[:,]
+  ok   a stopped lesson can be opened: noticed by ✖ W2[:,]
+  ok   the key file may be read for a child: noticed by ✖ W6[:,]
+  ok   the parent and child routes are swapped: noticed by ✖ W
+  ok   a child is sent every question of the lesson: noticed by ✖ W5[:,]
+  ok   a child is sent the checks: noticed by ✖ W5[:,]
+  ok   a family row is sent with its placeholders: noticed by ✖ W5[:,]
+  ok   the table is not on the list of tables that must name their child: noticed by ✖ W6[:,]
+  ok   the database rule child_library_lesson_released_only: noticed by ✖ W3[:,]
+  ok   the database rule child_library_lesson_back_released_only: noticed by ✖ W3[:,]
+  ok   the database rule child_library_lesson_owner_fixed: noticed by ✖ W3[:,]
+  ok   the database rule child_library_lesson_keep_history: noticed by ✖ W3[:,]
+  ok   something that is not an answer is stored as a try: noticed by ✖ A2[:,]
+  ok   a question that is not on the worksheet can be answered: noticed by ✖ A2[:,]
+  ok   every box is named as wrong: noticed by ✖ A1[:,]
+  ok   the same try id may carry another answer: noticed by ✖ A3[:,]
+  ok   a press sent again is not looked for before the lesson is: noticed by ✖ A6[:,]
+  ok   one more try than the limit is kept: noticed by ✖ A3[:,]
+  ok   a try is attempted without the marking rules: noticed by ✖ A7[:,]
+  ok   a draft is saved on top of any revision: noticed by ✖ A4[:,]
+  ok   a save that did not land says it did: noticed by ✖ A4[:,]
+  ok   a draft of any size is kept: noticed by ✖ A4[:,]
+  ok   a first save replaces a draft that is already there: noticed by ✖ A4[:,]
+  ok   a page is told answers can be taken when they cannot: noticed by ✖ A7[:,]
+  ok   the work routes of parent and child are swapped: noticed by ✖ A
+  ok   the work tables are not on the list of tables that must name their child: noticed by ✖ A8[:,]
+  ok   clearing leaves no mark on a question that had no draft: noticed by ✖ A5[:,]
+  ok   the same removal, seen from two screens: noticed by FAIL .*L3b-R2
+  ok   a refused save is sent again on top of what the server holds: noticed by FAIL .*L3b-R
+  ok   a save with no reply is not sent again before newer typing: noticed by FAIL .*a lost reply
+  ok   the boxes are emptied only the first time the answers are cleared: noticed by FAIL .*L3b-R3
+  FAIL a cleared question keeps its old boxes on the screen: NOT noticed by FAIL .*L3b-R3
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:55446","apiOrigin":"http://localhost:55447","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-q30BSA","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:55446
+  API:  http://localhost:55447
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-q30BSA
+
+  Operator setup: open http://localhost:55446/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL a late "Use the other one" is used whatever the child did meanwhile: NOT noticed by FAIL .*L3b-R5
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:55960","apiOrigin":"http://localhost:55962","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-ehE0oc","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:55960
+  API:  http://localhost:55962
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-ehE0oc
+
+  Operator setup: open http://localhost:55960/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL typing is not counted as something the child did to the question: NOT noticed by FAIL .*after the child typed again.*L3b-R5
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:56447","apiOrigin":"http://localhost:56448","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-n1dKNc","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:56447
+  API:  http://localhost:56448
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-n1dKNc
+
+  Operator setup: open http://localhost:56447/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL a clearing is not counted as something the child did to the question: NOT noticed by FAIL .*after the child cleared.*L3b-R5
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-eiUprJ/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:56845","apiOrigin":"http://localhost:56846","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-QwCXtj","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:56845
+  API:  http://localhost:56846
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-QwCXtj
+
+  Operator setup: open http://localhost:56845/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  ok   keeping this screen's answer is not counted as a choice: noticed by FAIL .*after the child cleared.*L3b-R5
+  ok   a late verdict is shown whatever the boxes hold now: noticed by FAIL .*L3b-R4
+  ok   a second Back leaves unsaved answers: noticed by FAIL .*#worksheet-back: Back never
+  ok   the message stands at the top whichever Back was pressed: noticed by FAIL .*#worksheet-back-end: Back never
+  ok   the message is not brought into view: noticed by FAIL .*the message and its buttons can be seen
+  ok   a button whose message was closed meanwhile is never given back: noticed by FAIL .*an answer changed while
+  ok   a new edit leaves the message open: noticed by FAIL .*a new edit closes
+  ok   the message does not follow what becomes of the save: noticed by FAIL .*"Try saving again" says
+  ok   the focus does not go on to what comes next: noticed by FAIL .*"Try saving again" says
+  ok   the database rule worksheet_try_open_only: noticed by ✖ A6[:,]
+  ok   the database rule worksheet_try_no_update: noticed by ✖ A3[:,]
+  ok   the database rule worksheet_try_no_delete: noticed by ✖ A3[:,]
+  ok   the database rule worksheet_draft_forward: noticed by ✖ A4[:,]
+  ok   the database rule worksheet_draft_keep: noticed by ✖ A4[:,]
+
+4 problem(s).

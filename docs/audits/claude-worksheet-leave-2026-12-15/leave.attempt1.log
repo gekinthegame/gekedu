@@ -1,0 +1,29 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a TEST lesson is released and given to a child, who opens its worksheet
+  ok   #worksheet-back: Back never leaves unsaved answers, however often it is pressed; the message and its buttons stand beside it
+  ok   #worksheet-back-end: Back never leaves unsaved answers, however often it is pressed; the message and its buttons stand beside it
+       {"width":320,"root":16,"back":"#worksheet-back","top":257,"bottom":424,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":320,"root":16,"back":"#worksheet-back-end","top":388,"bottom":555,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":320,"root":32,"back":"#worksheet-back","top":39,"bottom":1607,"noteHit":true,"wide":false,"reached":[{"atOnce":false,"hit":true},{"atOnce":false,"hit":true}]}
+       {"width":320,"root":32,"back":"#worksheet-back-end","top":39,"bottom":1607,"noteHit":false,"wide":false,"reached":[{"atOnce":false,"hit":false},{"atOnce":false,"hit":false}]}
+       {"width":360,"root":16,"back":"#worksheet-back","top":287,"bottom":424,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":360,"root":16,"back":"#worksheet-back-end","top":448,"bottom":585,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":360,"root":32,"back":"#worksheet-back","top":38,"bottom":1194,"noteHit":true,"wide":false,"reached":[{"atOnce":false,"hit":true},{"atOnce":false,"hit":true}]}
+       {"width":360,"root":32,"back":"#worksheet-back-end","top":38,"bottom":1194,"noteHit":false,"wide":false,"reached":[{"atOnce":false,"hit":false},{"atOnce":false,"hit":false}]}
+       {"width":390,"root":16,"back":"#worksheet-back","top":287,"bottom":424,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":390,"root":16,"back":"#worksheet-back-end","top":448,"bottom":585,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":390,"root":32,"back":"#worksheet-back","top":38,"bottom":959,"noteHit":true,"wide":false,"reached":[{"atOnce":false,"hit":true},{"atOnce":false,"hit":true}]}
+       {"width":390,"root":32,"back":"#worksheet-back-end","top":38,"bottom":959,"noteHit":false,"wide":false,"reached":[{"atOnce":false,"hit":false},{"atOnce":false,"hit":true}]}
+       {"width":1100,"root":16,"back":"#worksheet-back","top":318,"bottom":396,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":1100,"root":16,"back":"#worksheet-back-end","top":567,"bottom":646,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":1100,"root":32,"back":"#worksheet-back","top":183,"bottom":397,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+       {"width":1100,"root":32,"back":"#worksheet-back-end","top":183,"bottom":397,"noteHit":false,"wide":false,"reached":[{"atOnce":true,"hit":true},{"atOnce":true,"hit":true}]}
+  ok   the message and its buttons can be seen and pressed at phone sizes and with doubled text
+  ok   a new edit closes the message, and the next Back asks again about what is there now (SITE-MATH-3)
+  ok   "Try saving again" says so when it fails again, and when it works Back leaves and nothing is lost
+  ok   "Leave without saving" leaves, and only what was not saved is gone
+  ok   an answer changed on another screen: the message says so and leads to that question; once settled, Back leaves
+  ok   no script errors or security-policy violations were reported by the browser
+
+Worksheet leaving browser check passed: 9 steps in Chrome/159.0.8154.59.

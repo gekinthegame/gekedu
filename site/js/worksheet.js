@@ -9,6 +9,7 @@ import { figureOf } from './worksheet-figures.js';
 import { answerOf, draftFrom, draftOfAnswer, emptyDraft, feedbackFor, sameValue } from './worksheet-answers.js';
 import { controlsFor } from './worksheet-controls.js';
 import { draftSaver } from './worksheet-save.js';
+import { leaving } from './worksheet-leave.js';
 
 const TEACHING = [['goal', 'Goal and preparation'], ['teach', 'Learn the idea'], ['worked', 'Worked examples']];
 const PRACTICE = [['guided', 'Guided practice'], ['independent', 'Practice on your own'], ['apply', 'Apply and explain'], ['extension', 'Extension']];
@@ -66,7 +67,7 @@ function answering(q, page) {
   // every choice between two screens. A reply that was asked for before the latest of these is for
   // a question that has moved on, and is not used (audit finding L3b-R5).
   let turn = 0;
-  const changed = () => { turn += 1; say('', ''); page.saver.changed(q.id, draft); };
+  const changed = () => { turn += 1; say('', ''); page.exit.edited(); page.saver.changed(q.id, draft); };
   let controls = controlsFor(q, draft, changed);
   /** Show `next` in fresh boxes. Used every time the answers are cleared, and when another screen's answer is taken. */
   const fill = (next) => {
@@ -176,6 +177,13 @@ function saveBar(page) {
   return h('div', { class: 'worksheet-bar', id: 'worksheet-bar' }, state, retry, clear, error);
 }
 
+/** Bring a question that was changed on another screen into view, at the two buttons that settle it. */
+function showQuestion(id) {
+  const choose = document.querySelector(`.worksheet-question[data-question="${CSS.escape(id)}"] .ws-keep-mine`);
+  choose?.focus({ preventScroll: true });
+  choose?.scrollIntoView({ block: 'center' });
+}
+
 /** Open one worksheet for the child who is signed in. `render` goes back to the child's home. */
 export async function worksheetScreen(render, { lessonId, version }) {
   const still = checkpoint();
@@ -184,21 +192,11 @@ export async function worksheetScreen(render, { lessonId, version }) {
   const work = sheet.canAnswer ? await api('GET', `${base}/work`) : null;
   still();
   const page = work ? { base, work, resets: [], otherScreen: new Map(), tell: () => {} } : null;
-  if (page) page.saver = draftSaver(base, work.drafts, (name, why) => page.tell(name, why), (id) => page.otherScreen.get(id)?.());
-  const note = h('p', { class: 'error', id: 'worksheet-leave-note', role: 'alert' });
-  let warned = false;
-  // Leaving sends what is waiting first. If that cannot be saved, the child is told, and a second press leaves anyway.
-  const leave = (e) => act(e.currentTarget, null, async () => {
-    if (page) {
-      await page.saver.flush();
-      if (page.saver.unsaved() && !warned) { warned = true; note.textContent = 'Your latest answers are not saved yet. Press Back again to leave anyway.'; return; }
-      page.saver.stop();
-    }
-    await render();
-  });
+  if (page) page.saver = draftSaver(base, work.drafts, (name, why) => { page.tell(name, why); page.exit.told(name); }, (id) => page.otherScreen.get(id)?.());
+  if (page) page.exit = leaving(page.saver, showQuestion, render);
+  const leave = page ? page.exit.back : (e) => act(e.currentTarget, null, render);
   show(h('div', { class: 'student worksheet', id: 'worksheet' },
     h('div', { class: 'row spread' }, h('h1', { id: 'worksheet-title' }, sheet.title), h('button', { class: 'plain', id: 'worksheet-back', onclick: leave }, 'Back')),
-    note,
     page ? saveBar(page) : h('p', { class: 'worksheet-note', id: 'worksheet-read-only', role: 'note' }, 'You can read this lesson here. Answers cannot be checked on this screen right now. Work the questions on paper, or talk them through with your grown-up.'),
     sections(sheet, page),
     h('p', {}, h('button', { class: 'plain', id: 'worksheet-back-end', onclick: leave }, 'Back to my lessons'))));

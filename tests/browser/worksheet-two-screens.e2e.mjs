@@ -163,7 +163,7 @@ try {
     assert.equal(await value(two, `${Q('w-ip4')} input`), '99', 'what was typed is still on this screen');
     assert.deepEqual((await held()).drafts['w-ip4'], { value: null, revision: 1 }, 'the server holds the cleared answer');
     await two.click('#worksheet-back');
-    await two.waitForText('#worksheet-leave-note', /not saved yet\. Press Back again to leave anyway/);
+    await two.waitForText('#worksheet-leave-note', /^An answer was changed on another screen, so what you wrote here is not saved\./);
     await two.click(`${Q('w-ip4')} .ws-take-other`);
     await saved(two);
     assert.equal(await value(two, `${Q('w-ip4')} input`), '');

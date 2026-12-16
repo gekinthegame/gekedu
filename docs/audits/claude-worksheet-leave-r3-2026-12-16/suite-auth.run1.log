@@ -1,0 +1,21 @@
+Browser: Chrome/159.0.8154.59
+Site: http://localhost:60309  API: http://localhost:60310
+
+  ok   a new computer shows the student "not set up yet", not a sign-in
+  ok   before the operator exists, nobody can create a family account
+  ok   operator setup refuses a wrong code, then accepts the one-time code and shows a recovery code once
+  ok   sign-up is off until the operator turns it on; the operator sees a count and nothing else
+  ok   a parent creates a family account with a passkey and sees a recovery code once
+  ok   the parent approves this computer and chooses the pictures
+  ok   sign-in cookies are HttpOnly and SameSite=Lax; the page stores nothing private
+  ok   handing the computer to the student ends the parent session (audit finding F1)
+  ok   the student signs in with pictures; wrong pictures are refused
+  ok   the signed-in student cannot read or change parent records from the page
+  ok   a different browser profile cannot sign the student in, even with the right pictures
+  ok   a page on another origin cannot use the API with the family cookies
+  ok   the student signs out and the parent signs in with the passkey
+  ok   recovery: with the passkey lost, the recovery code allows only creating a new passkey
+  ok   removing this computer blocks student sign-in from it
+  ok   no script errors or security-policy violations were reported by the browser
+
+Browser check passed: 16 steps in Chrome/159.0.8154.59.
