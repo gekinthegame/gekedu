@@ -1,0 +1,18 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   Q18f: Codex's interleaving: a late refusal of the first "finished" does not reopen a step the second one is closing
+  ok   Q18f (control): with both refusals applied before the second "finished", the retry is admitted and stored first
+  ok   Q18g: a refusal of an earlier "finished" released after a later one was stored: the step stays closed
+  ok   Q18h: one "finished" sent by two tabs and stored twice, replies applied A then B: one outcome, and a newer one waiting is not dropped
+  ok   Q18h: one "finished" sent by two tabs and refused twice, replies applied A then B: one outcome and no second notice
+  ok   Q18h: one "finished" sent by two tabs and stored twice, replies applied B then A: one outcome, and a newer one waiting is not dropped
+  ok   Q18h: one "finished" sent by two tabs and refused twice, replies applied B then A: one outcome and no second notice
+  ok   Q18i: Codex's fourth case: a duplicate "finished" that arrives after the step moved on is refused as out of date, not completed
+  ok   Q18i (control): with both copies decided before the missing answers, both are refused for the same reason
+  ok   Q18j: the same with the first reply lost: the step is completed only by a request that counted every answer
+  ok   Q18j: the same with the second tab closed while its request was on its way
+  ok   Q18l: Codex's fifth case: a refusal from before the count was refreshed does not reopen the step while the refreshed request is on its way
+  ok   Q18l: an out-of-date reply released late does not lower the count
+  ok   Q18l (control): with the old refusal applied before any refresh, the step is unfinished and takes answers again
+
+Answer-queue checks, late and duplicate replies passed.

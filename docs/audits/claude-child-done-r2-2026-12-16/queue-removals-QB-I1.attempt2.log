@@ -1,0 +1,25 @@
+ok   removed: QB-I1: starting a step stops if the sign-in changed while the count of answers was being kept (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: starting a step asks the server for nothing if the sign-in changed while answers were being sent (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: the line under a question is not followed by a new screen if the sign-in changed while the queue was read (site/js/lesson-session.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+FAIL removed: QB-I1: "not finished" is not drawn if the sign-in changed while the queue was read (site/js/lesson-session.js). tests/browser/queue-waits.e2e.mjs failed, but not at "FAIL QB-I1 a "finished" that cannot be sent"
+GEK_READY {"siteOrigin":"http://localhost:63084","apiOrigin":"http://localhost:63085","dataDir":"/tmp/gek-test-yjr3gL","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+GEK Education (local development)
+  Site: http://localhost:63084
+  API:  http://localhost:63085
+  Data: /tmp/gek-test-yjr3gL
+  Operator setup: open http://localhost:63084/#/operator and enter this one-time code (valid for 15 minutes):
+      test-operator-code-0123456789
+  Press Ctrl+C to stop.
+ok   removed: QB-I1: the lessons page with no connection is not drawn if the sign-in changed while the queue was read (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 the lessons page with no connection"
+FAIL removed: QB-I1: "I'm done" ends no sign-in if the sign-in changed while answers were being sent (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed, but not at "FAIL QB-I1 "I'm done""
+GEK_READY {"siteOrigin":"http://localhost:53149","apiOrigin":"http://localhost:53150","dataDir":"/tmp/gek-test-PrF5I2","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+GEK Education (local development)
+  Site: http://localhost:53149
+  API:  http://localhost:53150
+  Data: /tmp/gek-test-PrF5I2
+  Operator setup: open http://localhost:53149/#/operator and enter this one-time code (valid for 15 minutes):
+      test-operator-code-0123456789
+  Press Ctrl+C to stop.
+ok   removed: QB-I1: the parent's learning record is not drawn if the sign-in changed while this browser's storage was read (site/js/studio.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 the parent's learning record"
+
+2 problem(s).

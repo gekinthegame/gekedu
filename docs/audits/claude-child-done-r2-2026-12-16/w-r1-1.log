@@ -1,0 +1,27 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   QB-I2 (control): with a healthy queue the line under the question says "Saved."
+  ok   QB-I2: with a damaged list from an older page the answer still reaches the server, and the line says the computer cannot check, never "Saved."
+  ok   QB-I2: with a damaged record in the new queue the same holds; the lessons page says it too and starts nothing
+  ok   QB-I2 (control): once the damaged record is gone the line says "Saved." again
+  ok   QB-I1 starting or going back to a step (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 starting or going back to a step: the child signs out in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 starting or going back to a step: another child signs in in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 giving an answer (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 giving an answer: the child signs out in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 giving an answer: another child signs in in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 finishing a step (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 finishing a step: the child signs out in the other window during each of its 17 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 finishing a step: another child signs in in the other window during each of its 17 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 "I'm done" (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 "I'm done": another child signs in in the other window during each of its 3 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 the parent's learning record (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 the parent's learning record: a child signs in in the other window during each of its 1 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 a "finished" that cannot be sent (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 a "finished" that cannot be sent: the child signs out in the other window during each of its 7 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 a "finished" that cannot be sent: another child signs in in the other window during each of its 7 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 the lessons page with no connection (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 the lessons page with no connection: the child signs out in the other window during each of its 6 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 the lessons page with no connection: another child signs in in the other window during each of its 6 waits on storage: nothing of the path is drawn, kept or sent afterwards
+
+Answer-queue checks, waits on storage and a damaged queue passed.
