@@ -12,11 +12,11 @@ It builds on two agreed texts and changes neither without saying so: the
 
 | Piece | State on 2026-12-16 |
 | --- | --- |
-| Message rules, bundle checker, test host, stand-in game | Built and accepted by Codex for the test setup only (GAME_HARNESS_REAUDIT_2.md) |
+| Message rules, bundle checker, test host, stand-in game | Built and accepted by Codex for the test setup only ([re-audit](GAME_HARNESS_REAUDIT_2.md)) |
 | The answer queue's repair (GC 8) | Built and in the application. A game's answers are a new kind of entry in it |
 | Lesson files | Can pin a game and hold game stages; the checker tests both. A lesson with a game cannot be released (`games_not_available` in `api/src/lessons.js`) |
 | AG's games | Playable previews that make and mark their own questions. `assets/games/` has art and no game bundle. **No game follows the contract yet** |
-| Lessons | All 27 looked at have no game. Most math questions of Map 1 are `multi-field`, which a game cannot be sent |
+| Lessons | None of the 29 lesson folders pins a game. Most math questions of Map 1 are `multi-field`, which a game cannot be sent |
 
 So three people have work: the builder (this document), AG (section 6) and Clapp (section 7).
 
