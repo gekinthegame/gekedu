@@ -127,7 +127,7 @@ try {
     // The connection is back. The page's first act is to end that sign-in on the server.
     await page.reload();
     await page.waitFor('#who-title');
-    assert.equal(await stored(page, 'gek_identity_v1'), null, 'the mark is removed once the server has confirmed');
+    assert.deepEqual(await stored(page, 'gek_identity_v1'), { left: adaSession }, 'nobody is remembered; the mark stays until the next sign-in is written over it');
     assert.equal((await page.fetchStatus(server.apiOrigin, 'GET', '/api/student/me')).status, 401, 'the old sign-in is ended on the server');
     assert.equal((await attemptsOf(ada, adaLearn)).length, 2, 'the waiting answer was not sent while nobody was signed in');
   });

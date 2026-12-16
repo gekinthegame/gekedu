@@ -119,6 +119,10 @@ try {
     assert.match(await words(), /Hello, Adabelle!/);
     assert.match(await words(), /Signing out did not work/);
     await page.eval('window.mend(); window.restart(() => null); true');
+    await page.hash('#/parent');
+    await page.waitFor('#parent-signin');
+    await page.hash('#/');
+    await page.waitForText('#student-hello', /Hello, Adabelle!/);   // still her sign-in: nothing to press "Continue" for
     await page.click('#student-logout');
     await page.waitFor('#who-title');
     assert.equal(await studentStatus(), 401);
@@ -520,6 +524,11 @@ try {
     assert.deepEqual([await studentStatus(), await page.text('#resume-offline')], [401, null]);
     await staysClosed([OFFLINE], refused);
     await page.waitForText('#page-warning', /still on this computer/);
+    await page.eval("history.replaceState(null, '', '#/parent'); true");
+    await loadWith('() => null', refused);
+    await page.waitFor('#parent-signin');
+    await page.waitForText('#page-warning', /still on this computer/);
+    await page.eval("history.replaceState(null, '', '#/'); true");
     await loadWith('() => null', refused);
     await page.waitFor('#who-title');
     await page.waitForText('#page-warning', /still on this computer/);
@@ -752,6 +761,28 @@ try {
       await leaveAgain();
     });
   }
+
+  await step('C9 the same child signs in again in another window while "I\'m done" waits: this window asks for "Continue" at once', async () => {
+    await page.reload();
+    await signIn();
+    await doneWith(`(path, count) => path === '${LOGOUT}' && count === 1 ? 'hold' : null`);
+    const fresh = await signInElsewhere(0, { store: false });
+    // Written over the note in one go, so that this window never sees the place empty.
+    await other.eval(`import('./js/identity.js').then((id) => id.setIdentity(${JSON.stringify({ family: f.familyId, child: f.children[0] })}) && true)`);
+    await page.waitFor('#someone-else-title');
+    await other.eval('window.store(); true');
+    await release();
+    await page.click('#someone-else-continue');
+    await page.waitForText('#student-hello', HELLO[0]);
+    assert.equal((await kept()).session, fresh);
+    // A note about a sign-in that is not shown here is no news to this page.
+    for (const change of ["localStorage.setItem('gek_signed_out_v1', JSON.stringify({ session: 'somebody-else' }))", "localStorage.removeItem('gek_signed_out_v1')"]) {
+      await other.eval(`${change}; true`);
+      await sleep(300);
+      assert.deepEqual([await page.text('#someone-else-title'), HELLO[0].test(await page.text('#student-hello'))], [null, true]);
+    }
+    await leaveAgain();
+  });
 
   await step('C14 another child signs in in a third window while the answer to a sign-in is awaited: that window asks for "Continue"', async () => {
     const tab = await signingIn(0);

@@ -160,7 +160,7 @@ const REMOVALS = [
     ['the note is taken from a place where a newer sign-in may stand', 'if (!note.inPlace && names', 'if (names', 'C9'],
     ['a sign-out the server has ended is asked for again', '.filter((session) => !settled.has(session))', '', 'C1'],
     ['the warning does not know a note for this window', '(ended.has(id.session ?? null) || NOTES.some(isAbout))', 'ended.has(id.session ?? null)', 'C13'],
-    ['the late answer "nobody is signed in" empties the place', '  if (id === null) return;\n  const session', '  if (id === null) { localStorage.removeItem(IDENTITY_KEY); return; }\n  const session', 'C9'],
+    ['the late answer "nobody is signed in" empties the place', '  if (id === null) return;\n  const session', '  if (id === null) { tried(() => localStorage.removeItem(IDENTITY_KEY)); return; }\n  const session', 'C9'],
     ['a child that is still kept is taken away on a late answer', '  if (read(MARK_KEY) === null && tried(() => localStorage.setItem(MARK_KEY, JSON.stringify({ session })))) return;\n', '', 'C9|C13'],
     ['the same child signing in again is no news to the page that child left', ' && !(other && asks)) return;', ') return;', 'C9'],
     ['a note about somebody else disturbs a page', 'if (about !== null && about !== (current?.session ?? null)) return;', '', 'C\\d+'],
