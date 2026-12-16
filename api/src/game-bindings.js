@@ -22,7 +22,7 @@ export const gameRow = (db, gameId, version) => db.first('SELECT * FROM library_
 
 /** The finished preview of exactly this game with exactly this lesson, the latest if there are more. */
 export const previewOf = (db, game, lesson) => db.first(
-  `SELECT id FROM library_game_preview WHERE game_id = ? AND game_version = ? AND manifest_sha256 = ?
+  `SELECT id, made_by FROM library_game_preview WHERE game_id = ? AND game_version = ? AND manifest_sha256 = ?
      AND lesson_id = ? AND lesson_version = ? AND lesson_sha256 = ? ORDER BY completed_at DESC, id LIMIT 1`,
   ...parts(game), lesson.lesson_id, lesson.version, lesson.sha256);
 
@@ -38,18 +38,19 @@ function lacks(row, pin) {
  * @param {object} lesson a library_lesson row
  * @param {{ gameId: string, version: number, manifestSha256: string }} game
  * @param {{ itemTypes: string[], roles: string[] }} pin the lists the lesson itself holds
- * @returns {Promise<{ blockers: string[], previewId: string | null }>}
+ * @returns {Promise<{ blockers: string[], preview: { id: string, made_by: string } | null }>} `made_by` is the sign-in that
+ *   played it, which need not be the one that releases or offers
  */
 export async function pairing(db, lesson, game, pin) {
   const row = await gameRow(db, game.gameId, game.version);
-  if (!row) return { blockers: ['game_not_here'], previewId: null };
+  if (!row) return { blockers: ['game_not_here'], preview: null };
   const blockers = [];
   if (row.manifest_sha256 !== game.manifestSha256) blockers.push('game_differs');
   if (row.state !== 'released') blockers.push(row.state === 'draft' ? 'game_not_released' : 'game_withdrawn');
   if (lacks(row, pin).length > 0) blockers.push('game_lacks_parts');
   const preview = await previewOf(db, game, lesson);
   if (!preview) blockers.push('game_not_played_with_lesson');
-  return { blockers, previewId: preview?.id ?? null };
+  return { blockers, preview };
 }
 
 /**

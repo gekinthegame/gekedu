@@ -15,7 +15,11 @@ export const GAMES_CHECKED_BY = 'gek-bundle-check/1';
  */
 export function checkedGameFolders(root) {
   return foldersWith('manifest.json', root).map((dir) => {
-    const { contents, ...read } = checkBundle(dir);
-    return { name: path.relative(root, dir).split(path.sep).join('/') || '.', ...read, files: contents.map((f) => ({ ...f, bytes: new Uint8Array(f.bytes) })), checker: GAMES_CHECKED_BY };
+    const name = path.relative(root, dir).split(path.sep).join('/') || '.';
+    let checked;
+    // A file that cannot be read is this one folder's problem. It must not stop the others (L5A-R2).
+    try { checked = checkBundle(dir); } catch (err) { checked = { problems: [`it could not be read (${err.code ?? err.message})`], notes: [], manifest: null, manifestSha256: null, manifestText: null, contents: [] }; }
+    const { contents, ...read } = checked;
+    return { name, ...read, files: contents.map((f) => ({ ...f, bytes: new Uint8Array(f.bytes) })), checker: GAMES_CHECKED_BY };
   });
 }

@@ -64,10 +64,10 @@ export const named = (db, version = 1) => ({ gameId: GAME, version, manifestSha2
 
 let played = 0;
 /** A finished preview, written straight into the database: nothing else can write one until part L5b. */
-export function previewed(db, version = 1, { lesson = 1, manifestSha256, lessonSha256 } = {}) {
+export function previewed(db, version = 1, { lesson = 1, manifestSha256, lessonSha256, by = 'test-operator' } = {}) {
   played += 1;
   db.sqlite.prepare('INSERT INTO library_game_preview (id, made_by, game_id, game_version, manifest_sha256, lesson_id, lesson_version, lesson_sha256, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(`test-preview-${played}`, 'test-operator', GAME, version, manifestSha256 ?? gameRowOf(db, version).manifest_sha256, LESSON, lesson, lessonSha256 ?? lessonOf(db, lesson).sha256, played);
+    .run(`test-preview-${played}`, by, GAME, version, manifestSha256 ?? gameRowOf(db, version).manifest_sha256, LESSON, lesson, lessonSha256 ?? lessonOf(db, lesson).sha256, played);
 }
 
 const gameUrl = (version, action) => `/api/operator/games/${GAME}/${version}/${action}`;

@@ -41,9 +41,10 @@ async function refusal(checked) {
   if (manifest?.kind !== 'game') return 'it is not a game; only games are kept here';
   if (!GAME_ID.test(manifest.id) || !Number.isInteger(manifest.version) || manifest.version < 1) return 'it needs an id and a whole-number version';
   if (typeof checker !== 'string' || checker.length < 1 || checker.length > 60) return 'it came without its checker';
-  const total = files.reduce((sum, f) => sum + f.bytes.length, 0);
-  if (files.length > MAX_GAME_FILES || total > MAX_GAME_BYTES || files.some((f) => f.bytes.length > MAX_GAME_FILE_BYTES)) {
-    return `it is too large: at most ${MAX_GAME_FILES} files, ${MAX_GAME_FILE_BYTES / 1e6} MB for one file and ${MAX_GAME_BYTES / 1e6} MB together`;
+  // The manifest is stored too, so it counts as a file like the others (L5A-R1).
+  const sizes = [utf8(String(manifestText)).length, ...files.map((f) => f.bytes.length)];
+  if (sizes.length > MAX_GAME_FILES || sizes.reduce((sum, n) => sum + n, 0) > MAX_GAME_BYTES || sizes.some((n) => n > MAX_GAME_FILE_BYTES)) {
+    return `it is too large: at most ${MAX_GAME_FILES} files with its manifest, ${MAX_GAME_FILE_BYTES / 1e6} MB for one file and ${MAX_GAME_BYTES / 1e6} MB together`;
   }
   const same = typeof manifestText === 'string' && (await sha256Hex(utf8(manifestText))) === manifestSha256 && (await filesMatch(manifest, files));
   return same ? null : 'its files are not the ones its manifest lists; start the server again';
@@ -126,7 +127,7 @@ async function storedSound(db, row) {
 
 /** The latest finished preview of this game's present files with a lesson that has not changed since. */
 const gamePreview = (db, row) => db.first(
-  `SELECT p.id, p.lesson_id, p.lesson_version, p.lesson_sha256, p.completed_at FROM library_game_preview p
+  `SELECT p.id, p.made_by, p.lesson_id, p.lesson_version, p.lesson_sha256, p.completed_at FROM library_game_preview p
      JOIN library_lesson l ON l.lesson_id = p.lesson_id AND l.version = p.lesson_version AND l.sha256 = p.lesson_sha256
      WHERE p.game_id = ? AND p.game_version = ? AND p.manifest_sha256 = ? ORDER BY p.completed_at DESC, p.id LIMIT 1`,
   row.game_id, row.version, row.manifest_sha256);
@@ -184,7 +185,7 @@ export function registerGames({ route, OPERATOR }) {
     needsWord(c);
     if (!(await storedSound(db, row))) throw new HttpError(409, 'game_files_damaged');
     const changeId = randomToken(12);
-    const rests = `${row.manifest_sha256.slice(0, 12)} played by ${c.session.publicId} with ${preview.lesson_id} v${preview.lesson_version} ${preview.lesson_sha256.slice(0, 12)}`;
+    const rests = `${row.manifest_sha256.slice(0, 12)} played by ${preview.made_by} with ${preview.lesson_id} v${preview.lesson_version} ${preview.lesson_sha256.slice(0, 12)}, said by ${c.session.publicId}`;
     try {
       await db.batch([
         db.stmt("UPDATE library_game SET state = 'released', released_at = ?, preview_id = ?, change_id = ? WHERE game_id = ? AND version = ? AND state = 'draft' AND manifest_sha256 = ? AND checker = ?",
@@ -240,16 +241,16 @@ export function registerGames({ route, OPERATOR }) {
     if (!pin || pin.gameId !== game.gameId || game.version <= pin.version) throw new HttpError(409, 'not_a_later_version');
     const offered = await bindings(db, { lesson: row });
     if (offered.some((b) => b.version === game.version)) throw new HttpError(409, 'already_offered');
-    const { blockers, previewId } = await pairing(db, row, game, pin);
+    const { blockers, preview } = await pairing(db, row, game, pin);
     if (blockers.length > 0) throw new HttpError(409, blockers[0], { blockers });
     needsWord(c);
     try {
       await db.batch([
-        bindingWrite(db, row, game, { pinned: false, previewId, now: c.now, only: "state = 'released'", values: [] }),
+        bindingWrite(db, row, game, { pinned: false, previewId: preview.id, now: c.now, only: "state = 'released'", values: [] }),
         db.stmt(
           `INSERT INTO library_game_event (at, event, game_id, version, detail) SELECT ?, 'offered', ?, ?, ?
              WHERE EXISTS (SELECT 1 FROM library_lesson_game WHERE lesson_id = ? AND lesson_version = ? AND game_id = ? AND game_version = ?)`,
-          c.now, game.gameId, game.version, `for ${row.lesson_id} v${row.version} ${row.sha256.slice(0, 12)}, played by ${c.session.publicId}`, row.lesson_id, row.version, game.gameId, game.version),
+          c.now, game.gameId, game.version, `for ${row.lesson_id} v${row.version} ${row.sha256.slice(0, 12)}, played by ${preview.made_by}, said by ${c.session.publicId}`, row.lesson_id, row.version, game.gameId, game.version),
       ]);
     } catch (err) {
       if (REFUSED_BY_RULE.test(String(err?.message))) throw new HttpError(409, 'changed_since_preview');

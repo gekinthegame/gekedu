@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { mkdirSync, mkdtempSync, readdirSync, cpSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, mkdirSync, mkdtempSync, readdirSync, cpSync, rmSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { ROOT, runServer } from '../helpers/server.mjs';
 import { memoryDatabase, gatedDatabase, waitForGate, DirectBrowser } from '../helpers/direct.mjs';
@@ -15,7 +15,7 @@ import {
 } from '../helpers/game-library.mjs';
 import { checkedGameFolders } from '../../tools/lib/game-folders.mjs';
 import { fromBase64 } from '../../api/src/lessons.js';
-import { MAX_GAME_FILE_BYTES } from '../../api/src/games.js';
+import { importGameDrafts, MAX_GAME_FILES, MAX_GAME_FILE_BYTES, MAX_GAME_BYTES } from '../../api/src/games.js';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate } from '../../tools/lib/migrate.mjs';
 import { backupBefore, contentFingerprint } from '../../tools/lib/backup.mjs';
@@ -71,8 +71,39 @@ test('G1: a folder the checker refuses, bytes that are not the ones checked, a m
   await refused(/not the ones its manifest lists/, [null], one((f) => ({ manifestText: `${f.manifestText} ` })));
   await refused(/it is not a game/, [null], one((f) => ({ manifest: { ...f.manifest, kind: 'map' } })));
   await refused(/without its checker/, [null], one(() => ({ checker: undefined })));
-  await refused(/it is too large/, [null], one((f) => ({ files: [...f.files, { ...f.files[0], bytes: new Uint8Array(MAX_GAME_FILE_BYTES + 1) }] })));
   for (const table of ['library_game', 'library_game_file', 'library_game_content', 'library_game_event']) assert.deepEqual(rows(db, `SELECT * FROM ${table}`), [], table);
+});
+
+test('G1: the limits count the manifest too, and what is exactly at a limit is stored', async () => {
+  // Each folder is real: its files are padded on the disk and its manifest is padded with spaces JSON allows.
+  const bytesOf = (dir) => readdirSync(dir).reduce((sum, name) => sum + statSync(path.join(dir, name)).size, 0);
+  const padManifest = (dir, to) => { const file = path.join(dir, 'manifest.json'); appendFileSync(file, ' '.repeat(to - statSync(file).size)); };
+  const stored = async (change, pad = () => {}) => {
+    const root = gameRoot(change);
+    try {
+      pad(path.join(root, 'g1', '1'));
+      const db = memoryDatabase();
+      const problems = await importGameDrafts(db, checkedGameFolders(root), 1);
+      assert.equal(rows(db, 'SELECT * FROM library_game').length, problems.length ? 0 : 1);
+      if (problems.length) assert.match(problems[0], /it is too large/);
+      return problems.length === 0;
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  };
+  const art = (sizes) => (manifest, dir) => sizes.forEach((size, i) => {
+    writeFileSync(path.join(dir, `art${i}.png`), Buffer.alloc(size, i));
+    manifest.files.push({ path: `art${i}.png`, type: 'image/png', origin: 'TEST', licence: 'project-owned' });
+  });
+  assert.equal(await stored(art([MAX_GAME_FILE_BYTES])), true);
+  assert.equal(await stored(art([MAX_GAME_FILE_BYTES + 1])), false, 'one file');
+  assert.equal(await stored(null, (dir) => padManifest(dir, MAX_GAME_FILE_BYTES)), true);
+  assert.equal(await stored(null, (dir) => padManifest(dir, MAX_GAME_FILE_BYTES + 1)), false, 'the manifest alone');
+  const three = art([MAX_GAME_FILE_BYTES, MAX_GAME_FILE_BYTES, MAX_GAME_FILE_BYTES]);
+  const fill = (over) => (dir) => padManifest(dir, statSync(path.join(dir, 'manifest.json')).size + MAX_GAME_BYTES - bytesOf(dir) + over);
+  assert.equal(await stored(three, fill(0)), true);
+  assert.equal(await stored(three, fill(1)), false, 'all together, by the manifest');
+  const others = readdirSync(STANDIN).length;
+  assert.equal(await stored(art(Array(MAX_GAME_FILES - others).fill(1))), true);
+  assert.equal(await stored(art(Array(MAX_GAME_FILES - others + 1).fill(1))), false, 'the number of files');
 });
 
 test('G1: the same folder again changes nothing, a changed draft is replaced whole, and a released or withdrawn version never is', async () => {
@@ -122,9 +153,24 @@ test('G2: a game is released only as it was played to its end with a lesson that
   assert.deepEqual(reply(await releaseGame(desk, sha)), [409, 'not_a_draft']);
   const { detail } = rows(db, "SELECT detail FROM library_game_event WHERE event = 'released'")[0];
   const who = rows(db, "SELECT public_id FROM session WHERE role = 'operator'")[0].public_id;
-  assert.equal(detail, `${sha.slice(0, 12)} played by ${who} with ${LESSON} v1 ${lessonOf(db).sha256.slice(0, 12)}`);
+  assert.equal(detail, `${sha.slice(0, 12)} played by test-operator with ${LESSON} v1 ${lessonOf(db).sha256.slice(0, 12)}, said by ${who}`);
   assert.deepEqual(reply(await releaseGame(desk, sha, 9)), [404, 'not_found']);
   assert.deepEqual(reply(await desk.get(`/api/operator/games/${GAME}/x`)), [404, 'not_found']);
+});
+
+test('G2: the record names who played it and who says so, for a game, a lesson and an offer; they may be two sign-ins', async () => {
+  const { db, desk, sha } = await drafts(gameVersion(2));
+  previewed(db, 1, { by: 'played-game-one' });
+  await releaseGame(desk, named(db).manifestSha256);
+  previewed(db, 1, { by: 'played-lesson' });
+  await releaseLesson(desk, sha);
+  previewed(db, 2, { by: 'played-game-two' });
+  await releaseGame(desk, named(db, 2).manifestSha256, 2);
+  await offer(desk, named(db, 2), sha);
+  const who = rows(db, "SELECT public_id FROM session WHERE role = 'operator'")[0].public_id;
+  const said = [...rows(db, "SELECT detail FROM library_game_event WHERE event IN ('released', 'offered') ORDER BY id"), ...rows(db, "SELECT detail FROM library_lesson_event WHERE event = 'released'")]
+    .map(({ detail }) => [/played by (\S+?)(,| with)/.exec(detail)[1], / said by (\S+)$/.exec(detail)[1]]);
+  assert.deepEqual(said, [['played-game-one', who], ['played-game-two', who], ['played-game-two', who], ['played-lesson', who]]);
 });
 
 test('G2: a preview no longer counts once the game or the lesson changed, also between the look and the write', async () => {
@@ -416,15 +462,35 @@ test('G15: the upgrade adds the tables and changes no row that was there', async
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('G15: the local server brings a game folder in as a draft, and starts without one that is broken', async () => {
+test('G15: the local server brings a game folder in as a draft, and starts without those that are broken or cannot be read', async () => {
   const root = gameRoot(null, (m) => { m.contract = 5; });
   mkdirSync(path.join(root, 'g3', '1'), { recursive: true });
   writeFileSync(path.join(root, 'g3', '1', 'manifest.json'), 'not JSON');
+  // The first folder the server meets has a file it may not read.
+  cpSync(path.join(root, 'g1'), path.join(root, 'g0'), { recursive: true });
+  const closed = path.join(root, 'g0', '1', 'game.js');
+  chmodSync(closed, 0o000);
   const server = await runServer({ env: { GEK_TEST_GAME_DIR: root } });
   try {
     const db = new LocalD1(path.join(server.dataDir, 'gek.sqlite'));
     try { assert.deepEqual(rows(db, 'SELECT game_id, version, state FROM library_game'), [{ game_id: GAME, version: 1, state: 'draft' }]); } finally { db.sqlite.close(); }
     assert.match(server.output(), /Game folder not imported: g2\/1: the bundle checker refuses it/);
     assert.match(server.output(), /Game folder not imported: g3\/1: the bundle checker refuses it: manifest\.json is not JSON/);
-  } finally { await server.stop(); rmSync(root, { recursive: true, force: true }); }
+    assert.match(server.output(), /Game folder not imported: g0\/1: the bundle checker refuses it: it could not be read \(EACCES\)/);
+    assert.doesNotMatch(server.output(), /none can be released/);
+  } finally { await server.stop(); chmodSync(closed, 0o600); rmSync(root, { recursive: true, force: true }); }
+});
+
+test('G15: a listed file or a manifest that cannot be read is that one folder\'s problem; a good folder after it still comes in', async () => {
+  for (const name of ['game.js', 'manifest.json']) {
+    const root = gameRoot(null, gameVersion(2));
+    const closed = path.join(root, 'g1', '1', name);
+    const db = memoryDatabase();
+    try {
+      chmodSync(closed, 0o000);
+      const problems = await importGameDrafts(db, checkedGameFolders(root), 1);
+      assert.deepEqual(problems, ['g1/1: the bundle checker refuses it: it could not be read (EACCES)'], name);
+      assert.deepEqual(rows(db, 'SELECT version, state FROM library_game'), [{ version: 2, state: 'draft' }]);
+    } finally { chmodSync(closed, 0o600); rmSync(root, { recursive: true, force: true }); }
+  }
 });

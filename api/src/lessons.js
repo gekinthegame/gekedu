@@ -152,9 +152,9 @@ async function releaseState(c, row) {
   // A pinned theme does not block: the import held the pin to the theme kit on this computer, and
   // this part draws nothing of a theme.
   const pin = await pinOf(shared(c.db), row);
-  if (!pin) return { blockers, pin, previewId: null };
+  if (!pin) return { blockers, pin, preview: null };
   const pair = await pairing(shared(c.db), row, pin, pin);
-  return { blockers: [...blockers, ...pair.blockers], pin, previewId: pair.previewId };
+  return { blockers: [...blockers, ...pair.blockers], pin, preview: pair.preview };
 }
 
 /** One lesson version without its files or its reading sheet. */
@@ -196,18 +196,18 @@ export function registerLessons({ route, OPERATOR }) {
     if (!row) throw new HttpError(404, 'not_found');
     if (row.state !== 'draft') throw new HttpError(409, 'not_a_draft', { state: row.state });
     if (typeof c.body.sha256 !== 'string' || !SHA256.test(c.body.sha256) || c.body.sha256 !== row.sha256) throw new HttpError(409, 'changed_since_preview');
-    const { blockers, pin, previewId } = await releaseState(c, row);
+    const { blockers, pin, preview } = await releaseState(c, row);
     if (blockers.length > 0) throw new HttpError(409, blockers[0], { blockers });
     if (pin && c.body.played !== true) throw new HttpError(400, 'say_you_played_it');
     const stored = (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: fromBase64(file.content) }));
     if ((await identityOfFiles(stored)) !== row.sha256) throw new HttpError(409, 'lesson_files_damaged');
     const db = shared(c.db);
     const changeId = randomToken(12);
-    const withGame = pin ? ` with ${pin.gameId} v${pin.version} ${pin.manifestSha256.slice(0, 12)}, played by ${c.session.publicId}` : '';
+    const withGame = pin ? ` with ${pin.gameId} v${pin.version} ${pin.manifestSha256.slice(0, 12)}, played by ${preview.made_by}, said by ${c.session.publicId}` : '';
     try {
       await db.batch([
         // The game the lesson names is bound to it in the same step, or neither is written.
-        ...(pin ? [bindingWrite(db, row, pin, { pinned: true, previewId, now: c.now, only: "state = 'draft' AND checker = ?", values: [row.checker] })] : []),
+        ...(pin ? [bindingWrite(db, row, pin, { pinned: true, previewId: preview.id, now: c.now, only: "state = 'draft' AND checker = ?", values: [row.checker] })] : []),
         db.stmt("UPDATE library_lesson SET state = 'released', released_at = ?, change_id = ? WHERE lesson_id = ? AND version = ? AND state = 'draft' AND sha256 = ? AND checker = ?",
           c.now, changeId, row.lesson_id, row.version, row.sha256, row.checker),
         eventWrite(db, c.now, 'released', row.lesson_id, row.version, `${row.sha256.slice(0, 12)}${withGame}`, changeId),

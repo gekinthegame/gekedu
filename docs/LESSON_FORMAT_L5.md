@@ -207,7 +207,11 @@ are read from `content/games/<id>/<version>/` when the server starts. No page sh
 - Giving a lesson that has a game names the game, or `null` for "no game". Leaving it out is refused, so nothing is chosen without the parent. A parent may also turn a child's game off
   later. The design did not name that choice; it needs no access, and choosing a game needs access as giving a lesson does.
 - An offered version must list **every** item type and role the lesson's own pin lists, also one that no stage uses. That is stricter than 3.3 and simpler.
-- Limits: 300 files, 12 MB for one file, 40 MB for a game. They are the builder's, not the contract's.
+- Limits: 300 files, 12,000,000 bytes for one file, 40,000,000 bytes for a game, the manifest counted in each. The checker reads a file before its size is judged. They are the builder's, not the contract's.
+- **Who played and who says so.** A release or an offer may rest on a preview made in an earlier operator sign-in, of exactly the same files, with a fresh statement in the request. The
+  records name both: `played by` is the preview's sign-in and `said by` is the one that asked. An installation has one operator account, so neither says which person it was, and
+  neither proves attentive play.
+- A folder that cannot be read is that folder's problem alone: the others still come in.
 - Choosing while a lesson is stopped is allowed and opens nothing. A withdrawn game can still be turned off for a child.
 
 Migration 0013 belongs to the learning record, which is not merged yet; this one is 0014 so that neither has to be renamed. An installation may take them in either order: they share no table.
