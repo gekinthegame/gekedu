@@ -1,0 +1,11 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   S0-F2: with optional Learn open after mastery, a due review is offered
+  ok   S0-F2: the review starts from there, Learn is set aside, and two answers are given
+  ok   S0-F2: back in Learn, the set-aside review is offered and resumes at the same question with its answers
+  ok   S0-F4: with an answer waiting that cannot be sent, the switch is refused and nothing changes
+  ok   S0-F4: when this computer cannot read its queue, the switch is refused with a plain message; the answer stays waiting
+  ok   S0-F4: a damaged queue is not treated as empty: the switch is refused and the stored queue is left as it was
+  ok   S0-F4: once the queue can be read again, the waiting answer is saved first and then the switch happens
+
+Open-check states browser check passed: 7 steps in Chrome/159.0.8154.59.
