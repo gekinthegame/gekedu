@@ -1,6 +1,3 @@
-// Shared bundle server & security headers (docs/GAME_INTEGRATION_CONTRACT.md section 5 and
-// docs/LESSON_FORMAT_L5.md section 4). Used by both tools/dev-server.mjs (from the SQLite store +
-// released theme kits) and harness/servers.mjs (from the test registry).
 import http from 'node:http';
 import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -132,7 +129,9 @@ export function createAppGameServer({ db, config, siteOrigin, now = Date.now, th
     if (!expectedManifestSha && game.state !== 'released') return null;
     let manifest;
     try { manifest = JSON.parse(game.manifest); } catch { return null; }
-    if (!Array.isArray(manifest.files) || !manifest.files.some((f) => f.path === filePath)) return null;
+    const listed = (Array.isArray(manifest.files) && manifest.files.some((f) => f.path === filePath))
+      || (Array.isArray(manifest.engines) && manifest.engines.some((e) => e.file === filePath));
+    if (!listed) return null;
     const row = db.sqlite.prepare(
       `SELECT f.type, f.sha256, c.content
          FROM library_game_file f
@@ -165,67 +164,58 @@ export function createAppGameServer({ db, config, siteOrigin, now = Date.now, th
     return pass;
   }
 
-  let origin = '';
-  const server = http.createServer((req, res) => {
+  function resolveThemeUrl(query, isEntry, fallbackTheme = null) {
+    if (query !== null) {
+      if (!isEntry) return undefined;
+      const parsed = parseThemeQuery(query, (k) => themeAssets.has(k));
+      return parsed ? `${origin}/t/${parsed.id}/${parsed.version}/` : undefined;
+    }
+    if (isEntry && fallbackTheme?.id && fallbackTheme?.version && themeAssets.has(`${fallbackTheme.id}.${fallbackTheme.version}`)) {
+      return `${origin}/t/${fallbackTheme.id}/${fallbackTheme.version}/`;
+    }
+    return null;
+  }
+
+  function handleRequest(req, res) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return sendPlainRefusal(res, 405);
     const { pathname, query } = splitRequestUrl(req.url);
     if (!cleanPathname(pathname)) return sendPlainRefusal(res, 404);
 
-    // 1. Public released theme kits: /t/<id>/<version>/<file>
     const themeMatch = /^\/t\/([a-z0-9-]{1,40})\/([0-9]{1,6})\/(.+)$/.exec(pathname);
     if (themeMatch) {
       if (query !== null) return sendPlainRefusal(res, 404);
       const asset = themeAssets.get(`${themeMatch[1]}.${themeMatch[2]}`)?.get(themeMatch[3]);
-      if (!asset) return sendPlainRefusal(res, 404);
-      return sendBundleFile(res, req.method, asset);
+      return asset ? sendBundleFile(res, req.method, asset) : sendPlainRefusal(res, 404);
     }
 
-    // 2. Public released game bundles: /b/<gameId>/<version>/<file>
     const pubMatch = /^\/b\/([a-z0-9][a-z0-9-]{0,39})\/([0-9]{1,6})\/(.+)$/.exec(pathname);
     if (pubMatch) {
-      const [, gameId, verText, filePath] = pubMatch;
-      const version = Number(verText);
+      const version = Number(pubMatch[2]);
       if (!Number.isInteger(version) || version < 1) return sendPlainRefusal(res, 404);
-      const file = loadStoredGameFile(gameId, version, filePath);
+      const file = loadStoredGameFile(pubMatch[1], version, pubMatch[3]);
       if (!file) return sendPlainRefusal(res, 404);
-      let themeUrl = null;
-      if (query !== null) {
-        if (!file.entry) return sendPlainRefusal(res, 404);
-        const parsed = parseThemeQuery(query, (k) => themeAssets.has(k));
-        if (!parsed) return sendPlainRefusal(res, 404);
-        themeUrl = `${origin}/t/${parsed.id}/${parsed.version}/`;
-      }
-      const csp = file.entry
-        ? bundleCsp({ baseUrl: `${origin}/b/${gameId}/${version}/`, themeUrl, policy: file.policy, framedBy: [siteOrigin] })
-        : null;
+      const themeUrl = resolveThemeUrl(query, file.entry);
+      if (themeUrl === undefined) return sendPlainRefusal(res, 404);
+      const csp = file.entry ? bundleCsp({ baseUrl: `${origin}/b/${pubMatch[1]}/${version}/`, themeUrl, policy: file.policy, framedBy: [siteOrigin] }) : null;
       return sendBundleFile(res, req.method, { bytes: file.bytes, type: file.type, csp });
     }
 
-    // 3. Operator draft preview passes (256-bit bearer pass, SHA-256 stored): /draft/<pass>/<file>
     const draftMatch = /^\/draft\/([A-Za-z0-9_-]{32,96})\/(.+)$/.exec(pathname);
     if (draftMatch) {
-      const [, passToken, filePath] = draftMatch;
-      const pass = validDraftPass(passToken);
-      if (!pass) return sendPlainRefusal(res, 404);
-      const file = loadStoredGameFile(pass.game_id, pass.game_version, filePath, pass.manifest_sha256);
+      const pass = validDraftPass(draftMatch[1]);
+      const file = pass ? loadStoredGameFile(pass.game_id, pass.game_version, draftMatch[2], pass.manifest_sha256) : null;
       if (!file) return sendPlainRefusal(res, 404);
-      let themeUrl = null;
-      if (query !== null) {
-        if (!file.entry) return sendPlainRefusal(res, 404);
-        const parsed = parseThemeQuery(query, (k) => themeAssets.has(k));
-        if (!parsed) return sendPlainRefusal(res, 404);
-        themeUrl = `${origin}/t/${parsed.id}/${parsed.version}/`;
-      } else if (file.entry && pass.theme_id && pass.theme_version && themeAssets.has(`${pass.theme_id}.${pass.theme_version}`)) {
-        themeUrl = `${origin}/t/${pass.theme_id}/${pass.theme_version}/`;
-      }
-      const csp = file.entry
-        ? bundleCsp({ baseUrl: `${origin}/draft/${passToken}/`, themeUrl, policy: file.policy, framedBy: [siteOrigin] })
-        : null;
+      const themeUrl = resolveThemeUrl(query, file.entry, { id: pass.theme_id, version: pass.theme_version });
+      if (themeUrl === undefined) return sendPlainRefusal(res, 404);
+      const csp = file.entry ? bundleCsp({ baseUrl: `${origin}/draft/${draftMatch[1]}/`, themeUrl, policy: file.policy, framedBy: [siteOrigin] }) : null;
       return sendBundleFile(res, req.method, { bytes: file.bytes, type: file.type, csp });
     }
 
     return sendPlainRefusal(res, 404);
-  });
+  }
+
+  let origin = '';
+  const server = http.createServer(handleRequest);
 
   return {
     server,

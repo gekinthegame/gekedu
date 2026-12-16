@@ -1,6 +1,7 @@
 // Application game host (docs/LESSON_FORMAT_L5.md sections 4 and 5, GC sections 5 to 8).
 // Reuses site/js/game-protocol.js directly so one contract governs both host and tests.
 import { LIMITS, FROM_HOST, FROM_BUNDLE, HOST_LEGAL, checkMessage, legalNow, answerShape, stateOk } from './game-protocol.js';
+import { onSignInChange, onSignInEnded, signInChangedElsewhere, acceptSignIn } from './identity.js';
 import { API_ORIGIN, GAME_ORIGIN } from '../config.js';
 
 const params = new URLSearchParams(location.search);
@@ -8,34 +9,20 @@ const $ = (id) => document.getElementById(id);
 const roleParam = params.get('role') === 'operator' ? 'operator' : 'parent';
 const API_PREFIX = roleParam === 'operator' ? '/api/operator/game-previews' : '/api/parent/game-previews';
 const ACTIVE_PATH = roleParam === 'operator' ? '/api/operator/active' : '/api/parent/active';
-
 const parseTarget = () => {
   const b = params.get('b');
-  if (b && b.includes('.')) {
-    const [gameId, ver] = b.split('.');
-    return { gameId, gameVersion: Number(ver) };
-  }
+  if (b && b.includes('.')) { const [gameId, ver] = b.split('.'); return { gameId, gameVersion: Number(ver) }; }
   return { gameId: params.get('gameId') ?? '', gameVersion: Number(params.get('gameVersion') ?? 1) };
 };
-
-const settings = {
-  mode: params.get('mode') === 'calm' ? 'calm' : 'fast',
-  reducedMotion: params.get('reduced') === '1',
-  sound: true,
-};
-
+const settings = { mode: params.get('mode') === 'calm' ? 'calm' : 'fast', reducedMotion: params.get('reduced') === '1', sound: true };
 let mount = null;
 let startSeq = 0;
 
-class ApiFail extends Error {
-  constructor(status, code) { super(code); this.status = status; this.code = code; }
-}
+class ApiFail extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 
 async function req(method, path, body) {
   const init = {
-    method,
-    credentials: 'include',
-    cache: 'no-store',
+    method, credentials: 'include', cache: 'no-store',
     headers: body === undefined ? {} : { 'content-type': 'application/json' },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   };
@@ -45,18 +32,15 @@ async function req(method, path, body) {
   if (reply.ok && data) return data;
   throw new ApiFail(reply.status, data?.error ?? `http_${reply.status}`);
 }
-
-function heartbeat() {
-  req('POST', ACTIVE_PATH, {}).catch(() => {});
-}
+const heartbeat = () => req('POST', ACTIVE_PATH, {}).catch(() => {});
 
 async function readSessionActor() {
   try {
     const s = await req('GET', '/api/session');
     if (roleParam === 'operator') {
-      return s.operator === 'operator' && s.operatorSessionId ? { role: 'operator', key: s.operatorSessionId } : null;
+      return s.operator === 'operator' && s.operatorSessionId ? { role: 'operator', sessionId: s.operatorSessionId, key: s.operatorSessionId } : null;
     }
-    return s.role === 'parent' && s.sessionId && s.family ? { role: 'parent', key: `${s.family}:${s.sessionId}` } : null;
+    return s.role === 'parent' && s.sessionId && s.family ? { role: 'parent', sessionId: s.sessionId, key: `${s.family}:${s.sessionId}` } : null;
   } catch {
     return undefined;
   }
@@ -64,6 +48,7 @@ async function readSessionActor() {
 
 async function sameActor(m) {
   if (m.closed) return false;
+  if (signInChangedElsewhere()) { endMount(m, 'signed-out', 'Your sign-in changed or ended. Sign in again to continue.', false); return false; }
   const now = await readSessionActor();
   if (m.closed) return false;
   if (now && now.key === m.actorKey) return true;
@@ -363,13 +348,13 @@ function frameUrl(sitting, draftPass) {
   return `${GAME_ORIGIN}/b/${sitting.gameId}/${sitting.gameVersion}/index.html${themeQ}`;
 }
 
-function createMount(actorKey, sitting, draftPass) {
+function createMount(actor, sitting, draftPass) {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.title = 'Game preview';
   frame.src = frameUrl(sitting, draftPass);
   const m = {
-    actorKey, sitting, itemTypes: ['build-number', 'number-entry', 'choose-one'],
+    actorKey: actor.key, actorSessionId: actor.sessionId, sitting, itemTypes: ['build-number', 'number-entry', 'choose-one'],
     frame, port: null, closed: false, paused: false, state: 'connecting', loads: 0, drops: 0,
     current: null, pendingId: null, waitingTimer: null, readyTimer: null,
     noClock: Boolean(sitting.noClock), pendingContinue: Boolean(sitting.pendingContinue && sitting.worked),
@@ -395,6 +380,7 @@ function createMount(actorKey, sitting, draftPass) {
 async function start() {
   startSeq += 1;
   const mine = startSeq;
+  acceptSignIn();
   if (mount) { endMount(mount, 'restarted', '', false); mount = null; }
   $('role-tag').textContent = roleParam === 'operator' ? 'Operator Preview' : 'Parent Preview';
   const actor = await readSessionActor();
@@ -402,32 +388,23 @@ async function start() {
   if (actor === undefined) { $('notice').textContent = 'Could not reach the server.'; $('again').hidden = false; return; }
   if (!actor) { $('who').textContent = 'Not signed in'; $('notice').textContent = `Sign in as ${roleParam} first.`; return; }
   $('who').textContent = `Signed in (${actor.role})`;
-
   const existingId = params.get('sittingId');
   let started;
   try {
-    if (existingId) {
-      started = await req('GET', `${API_PREFIX}/${existingId}`);
-    } else {
-      const target = parseTarget();
-      started = await req('POST', API_PREFIX, {
-        ...target,
-        lessonId: params.get('lessonId') ?? '',
-        lessonVersion: Number(params.get('lessonVersion') ?? 1),
-        ...(params.get('stage') ? { stage: params.get('stage') } : {}),
-        mode: settings.mode,
-      });
-    }
+    started = existingId
+      ? await req('GET', `${API_PREFIX}/${existingId}`)
+      : await req('POST', API_PREFIX, { ...parseTarget(), lessonId: params.get('lessonId') ?? '', lessonVersion: Number(params.get('lessonVersion') ?? 1), ...(params.get('stage') ? { stage: params.get('stage') } : {}), mode: settings.mode });
   } catch (err) {
-    if (mine === startSeq) {
-      $('notice').textContent = `Could not start preview (${err.code}).`;
-      $('again').hidden = false;
-    }
+    if (mine === startSeq) { $('notice').textContent = `Could not start preview (${err.code}).`; $('again').hidden = false; }
     return;
   }
   if (mine !== startSeq) return;
-  mount = createMount(actor.key, started.sitting, started.draftPass ?? null);
+  mount = createMount(actor, started.sitting, started.draftPass ?? null);
 }
+
+const stopForSignOut = () => { if (mount) endMount(mount, 'signed-out', 'Your sign-in changed or ended. Sign in again to continue.', false); };
+onSignInChange(stopForSignOut);
+onSignInEnded((sid) => { if (mount && mount.actorSessionId === sid) stopForSignOut(); });
 
 const press = (id, on) => $(id).setAttribute('aria-pressed', String(on));
 $('pause').addEventListener('click', () => { heartbeat(); pauseMount(mount); });
@@ -435,25 +412,9 @@ $('resume').addEventListener('click', () => { heartbeat(); resumeMount(mount); }
 $('leave').addEventListener('click', () => leaveMount(mount));
 $('worked-continue').addEventListener('click', () => continueWorked(mount));
 $('again').addEventListener('click', () => { heartbeat(); start(); });
-$('sound').addEventListener('click', () => {
-  heartbeat();
-  settings.sound = !settings.sound;
-  press('sound', settings.sound);
-  pushSettings(mount);
-});
-$('calm').addEventListener('click', () => {
-  heartbeat();
-  settings.mode = settings.mode === 'calm' ? 'fast' : 'calm';
-  press('calm', settings.mode === 'calm');
-  pushSettings(mount);
-});
-$('reduced').addEventListener('click', () => {
-  heartbeat();
-  settings.reducedMotion = !settings.reducedMotion;
-  press('reduced', settings.reducedMotion);
-  pushSettings(mount);
-});
+$('sound').addEventListener('click', () => { heartbeat(); settings.sound = !settings.sound; press('sound', settings.sound); pushSettings(mount); });
+$('calm').addEventListener('click', () => { heartbeat(); settings.mode = settings.mode === 'calm' ? 'fast' : 'calm'; press('calm', settings.mode === 'calm'); pushSettings(mount); });
+$('reduced').addEventListener('click', () => { heartbeat(); settings.reducedMotion = !settings.reducedMotion; press('reduced', settings.reducedMotion); pushSettings(mount); });
 press('calm', settings.mode === 'calm');
 press('reduced', settings.reducedMotion);
-
 start();

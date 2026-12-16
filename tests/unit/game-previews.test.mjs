@@ -61,8 +61,17 @@ before(async () => {
     f.lesson.theme = kits.pin;
     f.lesson.stages = [{ name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2', 'g-n3', 'g-b1'] } }] }];
   });
+  const written2 = writeLesson((f) => {
+    delete f.lesson.themeExempt;
+    f.lesson.theme = kits.pin;
+    f.lesson.lessonId = 'grade-2/math/unreleased-lesson';
+    f.key.lessonId = 'grade-2/math/unreleased-lesson';
+    f.lesson.stages = [{ name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2'] } }] }];
+  });
   cpSync(written, path.join(lessonDir, 'a', 'v1'), { recursive: true });
+  cpSync(written2, path.join(lessonDir, 'b', 'v1'), { recursive: true });
   rmSync(written, { recursive: true, force: true });
+  rmSync(written2, { recursive: true, force: true });
   roots = [kits.root, gameDir, lessonDir];
 
   server = await runServer({
@@ -285,14 +294,23 @@ test('G13: draft pass headers, CSP, theme kit, traversal, revocation, expiry, lo
   assert.equal((await operator.post(`/api/operator/game-previews/${sitting.id}/end`, {})).status, 200);
   assert.equal((await fetchGame(`/draft/${draftPass}/index.html`)).status, 404);
 
-  // 30-min clock expiry revokes pass
+  // 16-min operator idle timeout (< 30m pass expiry) revokes draft pass immediately
+  const sIdle = (await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
+  })).json;
+  assert.equal((await fetchGame(`/draft/${sIdle.draftPass}/index.html`)).status, 200);
+  server.setControl({ clockOffsetMs: 16 * 60 * 1000 });
+  assert.equal((await fetchGame(`/draft/${sIdle.draftPass}/index.html`)).status, 404);
+  server.setControl({ clockOffsetMs: 0 });
+  assert.equal((await operatorLogin(operator, operatorKey)).status, 200);
+
+  // 30-min clock expiry revokes pass even without waiting
   const sExp = (await operator.post('/api/operator/game-previews', {
     gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
   })).json;
   server.setControl({ clockOffsetMs: 31 * 60 * 1000 });
   assert.equal((await fetchGame(`/draft/${sExp.draftPass}/index.html`)).status, 404);
   server.setControl({ clockOffsetMs: 0 });
-  // Operator session expired due to idle above as well, so log back in
   assert.equal((await operatorLogin(operator, operatorKey)).status, 200);
 
   // Explicit logout revokes pass
@@ -354,6 +372,7 @@ test('G12 + G9: role isolation holds and parent previews before and after child 
   assert.equal((await recoveryA.post('/api/parent/game-previews', payload)).status, 403);
   assert.equal((await famA.parent.post('/api/parent/game-previews', { ...payload, gameVersion: 99 })).status, 404);
   assert.equal((await famA.parent.post('/api/parent/game-previews', { ...payload, lessonVersion: 99 })).status, 404);
+  assert.equal((await famA.parent.post('/api/parent/game-previews', { ...payload, lessonId: 'grade-2/math/unreleased-lesson' })).status, 404);
 
   const before = snapshotFamilyDb(server.dataDir);
   // Parent A previews BEFORE assigning lesson to child
