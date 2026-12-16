@@ -16,7 +16,7 @@
 // other file touches the database directly.
 
 /** Tables whose rows belong to one family. */
-export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 'session', 'audit_event', 'pack_version', 'approval_request', 'approval_request_pair'];
+export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 'session', 'audit_event', 'pack_version', 'approval_request', 'approval_request_pair', 'family_billing'];
 /** Tables whose rows belong to one child of one family. */
 export const LEARNING_TABLES = [
   'learning_session', 'attempt', 'mastery_day', 'mastery', 'review_schedule', 'activity_log', 'session_switch', 'session_switch_refused',
@@ -29,6 +29,7 @@ export const CROSS_FAMILY_REASONS = new Set([
   'find-passkey',         // which account does this credential belong to?
   'find-recovery-code',   // which family does this recovery code belong to?
   'create-family',        // sign-up
+  'find-billing-customer', // whose customer is this Stripe notice about?
   'operator',             // the operator's own account, and the count of families
   'housekeeping',         // deleting expired sessions and challenges; filling in start days at start-up
 ]);

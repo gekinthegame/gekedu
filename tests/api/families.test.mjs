@@ -129,7 +129,9 @@ const WHO = {
   // Lessons in the new format (docs/LESSON_FORMAT.md section 11): the operator's, and what a parent may read. No student route.
   'GET /api/operator/lessons': ['operator'], 'GET /api/operator/lessons/:lesson/:version': ['operator'], 'GET /api/operator/lessons/:lesson/:version/print': ['operator'],
   'POST /api/operator/lessons/:lesson/:version/release': ['operator'], 'POST /api/operator/lessons/:lesson/:version/withdraw': ['operator'],
-  'GET /api/parent/curriculum': ['parent'],
+  'GET /api/parent/curriculum': ['parent'], 'POST /api/parent/active': ['parent'],
+  'GET /api/parent/billing': ['parent'], 'POST /api/parent/billing/checkout': ['parent'], 'POST /api/parent/billing/portal': ['parent'], 'POST /api/parent/billing/refresh': ['parent'],
+  'PUT /api/operator/free-access': ['operator'], 'POST /api/stripe/webhook': 'anyone',
   'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version/print': ['parent'],
   // Part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a lesson to a child; the child opens its worksheet.
   'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],

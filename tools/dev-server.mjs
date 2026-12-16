@@ -5,7 +5,7 @@
 //   node tools/dev-server.mjs [--site-port 8090] [--api-port 8787] [--data .local-data-v2]
 //
 // Settings may also come from the environment (SITE_PORT, API_PORT, GEK_DATA_DIR, OPERATOR_SETUP_CODE,
-// SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
+// SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, PARENT_IDLE_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
 // Port 0 picks a free port. When ready, prints one line starting with "GEK_READY " and JSON.
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
@@ -140,8 +140,13 @@ try {
     SIGNUP: process.env.SIGNUP ?? 'allowed',
     SCHOOL_TZ: process.env.SCHOOL_TZ,
     PARENT_SESSION_SECONDS: process.env.PARENT_SESSION_SECONDS,
+    PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,
     STUDENT_SESSION_SECONDS: process.env.STUDENT_SESSION_SECONDS,
     RECOVERY_SESSION_SECONDS: process.env.RECOVERY_SESSION_SECONDS,
+    BILLING: process.env.BILLING,
+    STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+    STRIPE_PRICE: process.env.STRIPE_PRICE,
     // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.
     ALLOW_TEST_PACKS: process.argv.includes('--no-test-packs') ? '0' : (process.env.ALLOW_TEST_PACKS ?? '1'),
   });
@@ -303,6 +308,11 @@ if (controlFile) {
   };
 }
 
+// (Tests only, never `npm start`: GEK_TEST_STRIPE is the port of a stand-in for Stripe on this
+// computer. Every request for Stripe then goes there, and none leaves this computer.)
+const standInPort = controlFile && process.env.GEK_TEST_STRIPE ? port(process.env.GEK_TEST_STRIPE, 'GEK_TEST_STRIPE') : null;
+const stripeFetch = standInPort === null ? undefined : (url, request) => fetch(Object.assign(new URL(url), { protocol: 'http:', host: `${HOST}:${standInPort}` }), request);
+
 // API (private)
 const serveApi = async (req, res) => {
   try {
@@ -323,7 +333,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, lessonMarking, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, lessonMarking, stripeFetch, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -350,6 +360,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0011_session_active.sql') && backupTaken) console.log('\n  A parent is now signed out after a time without use. Nothing a family has was changed.');
 if (migration.applied.includes('0010_worksheet_work.sql') && backupTaken) console.log('\n  A child can now answer a worksheet on the screen, and the answers are kept. Nothing a family has was changed.');
 if (migration.applied.includes('0009_child_lessons.sql') && backupTaken) console.log('\n  A parent can now give a lesson in the new format to a child. Nothing a family has was changed.');
 if (migration.applied.includes('0008_lessons.sql') && backupTaken) console.log('\n  This installation can now hold lessons in the new format. Nothing a family has was changed.');

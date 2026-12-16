@@ -13,12 +13,13 @@
 //                  another checker cannot be released (local server only)
 //   lessonMarking  the lesson checker's marking rules ({ TYPES }); without them a child can read a
 //                  worksheet and no answer is taken (local server only)
+//   stripeFetch    optional: takes the place of fetch for requests to Stripe (tests)
 //   localHome      optional: the first family created on this database is recorded as this
 //                  computer's own family (local server only; no longer decides where lessons go)
 //
 // Access rule: every route declares who may call it. Anything not declared is not reachable.
 // Ownership rule: family-owned data is reached only through scope.js (see that file).
-import { HttpError, readJson, parseCookies, cookie } from './http.js';
+import { HttpError, readJson, readText, parseCookies, cookie } from './http.js';
 import {
   randomToken, sha256Hex, equalSecret, pbkdf2Hex, newRecoveryCode, normalizeRecoveryCode,
 } from './util.js';
@@ -34,6 +35,8 @@ import { registerChildLessons } from './child-lessons.js';
 import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
+import { idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
+import { registerBilling, billingOverview } from './billing.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -150,12 +153,12 @@ async function newSession(c, role, lifetimeMs, { familyId = null, childId = null
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   const publicId = randomToken(12);
-  const sql = `INSERT INTO session (token_hash, public_id, role, family_id, child_id, device_id, created_at, expires_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?${onlyIf ? ` WHERE ${onlyIf.sql}` : ''}`;
-  const args = [tokenHash, publicId, role, familyId, childId, deviceId, c.now, c.now + lifetimeMs, ...(onlyIf?.args ?? [])];
+  const sql = `INSERT INTO session (token_hash, public_id, role, family_id, child_id, device_id, created_at, expires_at, active_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?${onlyIf ? ` WHERE ${onlyIf.sql}` : ''}`;
+  const args = [tokenHash, publicId, role, familyId, childId, deviceId, c.now, c.now + lifetimeMs, role === 'parent' ? c.now : null, ...(onlyIf?.args ?? [])];
   // The family written here comes from the server (a verified passkey, recovery code, or device).
   const statement = (role.startsWith('operator') ? crossFamily(c.db, 'operator') : crossFamily(c.db, 'resolve-session')).stmt(sql, ...args);
   const setCookie = cookie(cookieFor(role), token, { maxAgeSeconds: Math.ceil(lifetimeMs / 1000), secure: c.config.cookieSecure });
-  return { statement, setCookie, tokenHash, publicId };
+  return { statement, setCookie, tokenHash, publicId, expiresAt: c.now + lifetimeMs };
 }
 
 async function resolveDevice(c) {
@@ -165,19 +168,24 @@ async function resolveDevice(c) {
   return row ? { id: row.id, familyId: row.family_id, label: row.label } : null;
 }
 
-async function resolveSession(c, cookieName = SESSION_COOKIE) {
+async function resolveSession(c, cookieName = SESSION_COOKIE, again = false) {
   const token = c.cookies[cookieName];
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
   const row = await crossFamily(c.db, 'resolve-session').first(
-    'SELECT token_hash, public_id, role, family_id, child_id, device_id, expires_at FROM session WHERE token_hash = ?', tokenHash,
+    'SELECT token_hash, public_id, role, family_id, child_id, device_id, expires_at, COALESCE(active_at, created_at) AS active_at FROM session WHERE token_hash = ?', tokenHash,
   );
   if (!row || row.expires_at <= c.now) return null;
+  // A parent's sign-in also ends after a time without use. No request gets past this line with one that has.
+  if (row.role === 'parent' && idleEnded(c, row.active_at)) {
+    // Lengthened between the two statements: it has not ended, so look at it again.
+    return again || await removeIdle(c, tokenHash) ? null : resolveSession(c, cookieName, true);
+  }
   // An operator sign-in is only ever read from the operator's cookie, and a family's from its own.
   if (cookieFor(row.role) !== cookieName) return null;
   // A student session is only valid on the approved computer it was created on, for that family.
   if (row.role === 'student' && (!c.device || c.device.id !== row.device_id || c.device.familyId !== row.family_id)) return null;
-  return { tokenHash: row.token_hash, publicId: row.public_id, role: row.role, familyId: row.family_id, childId: row.child_id, deviceId: row.device_id };
+  return { tokenHash: row.token_hash, publicId: row.public_id, role: row.role, familyId: row.family_id, childId: row.child_id, deviceId: row.device_id, activeAt: row.active_at, expiresAt: row.expires_at };
 }
 
 async function newChallengeRow(c, purpose, { boundSession = null, familyId = null, data = null } = {}) {
@@ -212,7 +220,7 @@ const housekeeping = async (c) => {
   const db = crossFamily(c.db, 'housekeeping');
   // Sign-up challenges are kept for an hour so starts can be counted; everything else goes when it expires.
   await db.run("DELETE FROM challenge WHERE (purpose <> 'signup' AND expires_at <= ?) OR created_at <= ?", c.now, c.now - HOUR);
-  await db.run('DELETE FROM session WHERE expires_at <= ?', c.now);
+  await db.run("DELETE FROM session WHERE expires_at <= ? OR (role = 'parent' AND COALESCE(active_at, created_at) <= ?)", c.now, c.now - c.config.parentIdleMs);
   await db.run('DELETE FROM signup_log WHERE at <= ?', c.now - 24 * HOUR);
 };
 
@@ -256,6 +264,8 @@ route('GET', '/api/session', PUBLIC, async (c) => {
     role: s?.role ?? null,
     // Not secret: names this sign-in so a later sign-out can say which one it means.
     sessionId: s?.publicId ?? null,
+    // For a parent: how long without use ends this sign-in, and how much of that is left.
+    idle: s?.role === 'parent' ? idleFor(c, s) : null,
     family: s?.familyId ?? null,
     child: s?.childId ?? null,
     deviceApproved: Boolean(c.device),
@@ -280,7 +290,9 @@ route('POST', '/api/logout', PUBLIC, async (c) => {
     crossFamily(c.db, 'resolve-session').stmt('DELETE FROM session WHERE token_hash = ?', session.tokenHash),
     auditStmt(c, 'logout', null, { role: session.role, familyId: session.familyId }),
   ]);
-  c.setCookies.push(cookie(which, '', { maxAgeSeconds: 0, secure: c.config.cookieSecure }));
+  // The cookie is left alone: it names a sign-in that no longer exists, so it opens nothing. Every tab
+  // shares it, and this reply may arrive after the next person has signed in; removing the cookie then
+  // would sign that person out.
   return { ok: true, ended: true };
 });
 
@@ -365,7 +377,7 @@ route('POST', '/api/signup/finish', PUBLIC, async (c) => {
     throw still ? new HttpError(429, 'signup_limited') : new HttpError(400, 'challenge_invalid');
   }
   c.setCookies.push(session.setCookie);
-  return { recoveryCode };
+  return { recoveryCode, ...newlySignedIn(c, session) };
 });
 
 // -- parent sign-in --
@@ -443,7 +455,7 @@ route('POST', '/api/parent/login/finish', PUBLIC, async (c) => {
     auditStmt(c, 'parent_login', null, { role: 'parent', familyId }),
   ]);
   c.setCookies.push(session.setCookie);
-  return { ok: true };
+  return { ok: true, ...newlySignedIn(c, session) };
 });
 
 // -- recovery: a limited session that can only add a passkey --
@@ -528,7 +540,7 @@ route('POST', '/api/parent/passkeys/finish', PARENT_OR_RECOVERY, async (c) => {
     await shared(c.db).run("DELETE FROM challenge WHERE purpose = 'register' AND family_id = ?", familyId);
     await audit(c, 'recovery_completed', label, { role: 'parent', familyId });
     c.setCookies.push(session.setCookie);
-    return { ok: true, recoveryCode };
+    return { ok: true, recoveryCode, ...newlySignedIn(c, session) };
   } catch (err) {
     // The credential id is already stored (by this or any other account). Same reply as any refusal.
     if (/constraint/i.test(String(err?.message))) throw new HttpError(400, 'passkey_rejected');
@@ -853,6 +865,7 @@ route('GET', '/api/operator/overview', OPERATOR, async (c) => {
     signup: { deployment: c.config.signup, switchedOn: (await setting(c, 'signup_open')) === '1', open: await signupOpen(c), limits: SIGNUP_LIMITS },
     passkeys: await op.all("SELECT id, label, created_at AS createdAt, last_used_at AS lastUsedAt FROM passkey WHERE owner = 'operator' ORDER BY created_at"),
     recoveryCodeCreatedAt: (await op.first('SELECT recovery_created_at FROM operator WHERE id = 1')).recovery_created_at,
+    ...await billingOverview(c),
   };
 });
 
@@ -896,10 +909,13 @@ registerChildLessons({ route, PARENT, STUDENT });
 registerWorksheetWork({ route, PARENT, STUDENT });
 registerLessonPrint({ route, PARENT, STUDENT, OPERATOR });
 registerCurriculum({ route, PARENT });
+registerParentIdle({ route, PARENT });
+registerBilling({ route, PUBLIC, PARENT, OPERATOR });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling
 const SAFE_METHODS = new Set(['GET', 'HEAD']);
+const MAX_NOTICE_BYTES = 256 * 1024;
 
 function respond(status, body, { cors = {}, setCookies = [], extra = {} } = {}) {
   const headers = new Headers({
@@ -916,7 +932,8 @@ function respond(status, body, { cors = {}, setCookies = [], extra = {} } = {}) 
 
 export async function handle(request, env) {
   const { db, config } = env;
-  const now = env.now ? env.now() : Date.now();
+  const clock = env.now ?? Date.now;
+  const now = clock();
   const url = new URL(request.url);
   const origin = request.headers.get('origin');
   const originAllowed = origin !== null && config.siteOrigins.includes(origin);
@@ -925,7 +942,7 @@ export async function handle(request, env) {
     ? { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-expose-headers': AS_HEADER }
     : {};
   const c = {
-    request, env, db, config, now, url, setCookies: [], params: {}, body: {}, session: null, device: null,
+    request, env, db, config, now, clock, url, setCookies: [], params: {}, body: {}, session: null, device: null,
     // Supplied by the host from the connection itself. A request header is never consulted.
     address: typeof env.clientAddress === 'string' && env.clientAddress.length > 0 ? env.clientAddress.slice(0, 100) : 'unknown',
   };
@@ -940,6 +957,13 @@ export async function handle(request, env) {
         cors: { ...cors, 'access-control-allow-methods': 'GET, POST, PUT, DELETE', 'access-control-allow-headers': `content-type, ${FOR_HEADER}`, 'access-control-max-age': '600' },
       });
     }
+    // A notice from another server carries a signature and no Origin. Its route takes no cookie, and
+    // a browser, which always sends an Origin, does not get in this way.
+    const signed = origin === null && routes.find((r) => r.signed && r.method === request.method && r.pattern.test(url.pathname));
+    if (signed) {
+      c.text = await readText(request, MAX_NOTICE_BYTES);
+      return respond(200, await signed.handler(c));
+    }
     // State-changing requests must come from a page on an allowed origin. Browsers always send
     // Origin on such requests, so its absence means the request did not come from our site.
     if (!SAFE_METHODS.has(request.method) && !originAllowed) throw new HttpError(403, 'origin_required');
@@ -947,6 +971,7 @@ export async function handle(request, env) {
     const candidates = routes.filter((r) => r.pattern.test(url.pathname));
     if (candidates.length === 0) throw new HttpError(404, 'not_found');
     const matched = candidates.find((r) => r.method === request.method);
+    if (matched?.signed) throw new HttpError(403, 'signature_required');
     if (!matched) throw new HttpError(405, 'method_not_allowed');
     matched.pattern.exec(url.pathname).slice(1).forEach((value, i) => { c.params[matched.names[i]] = decodeURIComponent(value); });
 

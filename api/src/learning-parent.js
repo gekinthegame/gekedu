@@ -1,5 +1,6 @@
 // The parent's lessons: what the family holds, what the library offers, and approving, stopping
 // and bringing back a lesson for one child (family slice F2, docs/FAMILY_TRACK_F2.md).
+import { requireAccess } from './billing-state.js';
 import { HttpError } from './http.js';
 import { randomToken, sha256Hex } from './util.js';
 import { checkContent, previewOf } from './library.js';
@@ -283,7 +284,7 @@ export function registerParentLessons(route, PARENT) {
   route('GET', '/api/parent/packs/:pack/:version', PARENT, heldPack);
   route('GET', '/api/parent/library', PARENT, libraryList);
   route('GET', '/api/parent/library/:pack/:version', PARENT, libraryPack);
-  route('POST', '/api/parent/lessons/approve', PARENT, approve);
+  route('POST', '/api/parent/lessons/approve', PARENT, async (c) => { await requireAccess(c); return approve(c); });
   route('POST', '/api/parent/children/:id/lessons/:pack/:version/stop', PARENT, stopLesson);
   route('POST', '/api/parent/children/:id/lessons/:pack/:version/bring-back', PARENT, bringBack);
 }

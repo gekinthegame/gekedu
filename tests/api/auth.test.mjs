@@ -23,7 +23,7 @@ test('a fresh server says nothing about accounts, and nobody can sign up until t
   const b = new Browser(server);
   assert.deepEqual((await b.get('/api/health')).json, { ok: true });
   assert.deepEqual((await b.get('/api/session')).json, {
-    role: null, sessionId: null, family: null, child: null, deviceApproved: false, legacyPasskey: false, signupOpen: false, operator: null, operatorSetUp: false,
+    role: null, sessionId: null, idle: null, family: null, child: null, deviceApproved: false, legacyPasskey: false, signupOpen: false, operator: null, operatorSetUp: false,
   });
   const begin = await b.post('/api/signup/begin');
   assert.deepEqual([begin.status, begin.json], [403, { error: 'signup_closed' }]);
@@ -371,7 +371,8 @@ test('logout ends the session; the old cookie stops working; a named sign-out en
   const mine = (await b.get('/api/session')).json.sessionId;
   const ended = await b.post('/api/logout', { session: mine });
   assert.deepEqual([ended.status, ended.json.ended], [200, true]);
-  assert.equal(b.cookies.has('gek_s'), false);
+  // The cookie itself stays and opens nothing: see tests/unit/late-sign-out.test.mjs.
+  assert.deepEqual([b.cookies.get('gek_s') === stolen.cookies.get('gek_s'), (await b.get('/api/parent/me')).status], [true, 401]);
   assert.equal((await stolen.get('/api/parent/me')).status, 401);
   assert.equal((await b.get('/api/session')).json.role, null);
 });

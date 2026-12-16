@@ -10,13 +10,15 @@ import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT, runServer, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
-import { directFamily } from '../helpers/lesson-family.mjs';
+import { beforeSessionActive, directFamily } from '../helpers/lesson-family.mjs';
 import { seedLibrary } from '../helpers/direct.mjs';
 import { lessonRoot, noGame, LESSON } from '../helpers/lesson-library.mjs';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate } from '../../tools/lib/migrate.mjs';
 
 const NEW_TABLES = ['library_lesson', 'library_lesson_file', 'library_lesson_event', 'child_library_lesson', 'worksheet_try', 'worksheet_draft'];
+// From the payments migration, which has its own upgrade check (tests/unit/billing.test.mjs).
+const BILLING_TABLES = ['family_billing', 'billing_notice'];
 function readDatabase(file, read) {
   const db = new DatabaseSync(file, { readOnly: true });
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
@@ -42,8 +44,7 @@ async function installationBefore0008() {
     migrate(db, earlier);
     db.sqlite.prepare("UPDATE setting SET value = '1' WHERE key = 'signup_open'").run();
     seedLibrary(db);
-    const family = await directFamily(db);
-    await family.play('learn');
+    await beforeSessionActive(db, async () => { await (await directFamily(db)).play('learn'); });
   } finally {
     db.sqlite.close();
     rmSync(earlier, { recursive: true, force: true });
@@ -71,7 +72,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
       for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);
@@ -80,7 +81,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES].sort());
     assert.equal(earlierRows(file, tables), before, 'every earlier row is as it was');
     const drafts = readDatabase(file, (all) => all('SELECT lesson_id, version, state FROM library_lesson'));
     assert.deepEqual(drafts, [{ lesson_id: LESSON, version: 1, state: 'draft' }], 'the lesson folder arrived as a draft');

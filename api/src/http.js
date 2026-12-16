@@ -24,6 +24,13 @@ export async function readJson(request) {
   return body;
 }
 
+/** The body exactly as it came, for a notice whose signature covers every character. */
+export async function readText(request, maxBytes) {
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  if (bytes.length > maxBytes) throw new HttpError(413, 'body_too_large');
+  return new TextDecoder().decode(bytes);
+}
+
 export function parseCookies(request) {
   const out = {};
   for (const part of (request.headers.get('cookie') ?? '').split(';')) {
