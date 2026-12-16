@@ -87,10 +87,11 @@ test('I2: a sign-in that has ended is not brought back, even by a message that w
   assert.equal((await inUse(parent, sessionId)).status, 200);
   assert.equal(activeAt(), later, 'a message that is overtaken does not move the time back');
   for (const [column, value] of [['active_at', clock.t - LIMIT], ['expires_at', clock.t]]) {
-    const before = { ...db.sqlite.prepare('SELECT active_at, expires_at FROM session WHERE public_id = ?').get(sessionId) };
+    const before = { ...db.sqlite.prepare('SELECT * FROM session WHERE public_id = ?').get(sessionId) };
     parent.db = meanwhile(`UPDATE session SET ${column} = ? WHERE public_id = ?`, value, sessionId);
     assert.deepEqual(reply(await inUse(parent, sessionId)), refused, `${column} ran out meanwhile`);
-    db.sqlite.prepare('UPDATE session SET active_at = ?, expires_at = ? WHERE public_id = ?').run(before.active_at, before.expires_at, sessionId);
+    // Refused for want of use, it was removed as well: the row is put back as it was for the next case.
+    db.sqlite.prepare(`INSERT OR REPLACE INTO session (${Object.keys(before)}) VALUES (${Object.keys(before).map(() => '?')})`).run(...Object.values(before));
   }
   // Held up until the time is over: the time is taken again at the moment of writing.
   const pausing = { prepare: (text) => { if (text.startsWith('SELECT token_hash')) queueMicrotask(() => { clock.t += 2 * LIMIT; }); return db.prepare(text); }, batch: (statements) => db.batch(statements) };
@@ -126,6 +127,45 @@ test('I2: once a sign-in has been refused, a message that was let in earlier can
     if (text.startsWith('DELETE FROM session WHERE token_hash')) db.sqlite.prepare('UPDATE session SET active_at = ? WHERE public_id = ?').run(clock.t - 1, again.sessionId);
     return db.prepare(text);
   }, batch: (statements) => db.batch(statements) };
+  assert.equal((await parent.get('/api/parent/me')).status, 200);
+}));
+
+test('I2: use that is itself refused at the limit removes the sign-in too, so an earlier one cannot bring it back', () => withFamily(async ({ db, clock, parent, passkey }) => {
+  const around = (prepare) => ({ prepare, batch: (statements) => db.batch(statements) });
+  const there = (id) => Boolean(db.sqlite.prepare('SELECT 1 FROM session WHERE public_id = ?').get(id));
+  const { sessionId } = await signIn(parent, passkey);
+  const end = clock.t + LIMIT;
+  clock.t = end - 1;
+  // One clock for all. The earlier message is held up where it writes; a second is let in before the
+  // limit, writes after it, and is refused; then the first goes on (Chad's finding on PI-6, 2026-12-15).
+  let second;
+  parent.db = around((text) => {
+    const statement = db.prepare(text);
+    if (!text.startsWith('UPDATE session')) return statement;
+    return { bind: (...args) => ({ first: async (...f) => {
+      parent.db = around((sql) => { if (sql.startsWith('SELECT token_hash')) queueMicrotask(() => { clock.t = end; }); return db.prepare(sql); });
+      second = [reply(await inUse(parent, sessionId)), there(sessionId)];
+      parent.db = db;
+      return statement.bind(...args).first(...f);
+    } }) };
+  });
+  assert.deepEqual(reply(await inUse(parent, sessionId)), refused, 'the earlier one finds nothing to lengthen');
+  assert.deepEqual(second, [refused, false]);
+  assert.deepEqual(reply(await parent.get('/api/parent/me')), refused);
+
+  // The other order: at the limit, but another message lengthens the sign-in before it is removed. It
+  // was never refused, so it lives, and this one counts as well.
+  const again = await signIn(parent, passkey);
+  const over = clock.t + LIMIT;
+  clock.t = over - 1;
+  parent.db = around((text) => {
+    if (text.startsWith('SELECT token_hash')) queueMicrotask(() => { clock.t = over; });
+    if (text.startsWith('DELETE FROM session WHERE token_hash')) db.sqlite.prepare('UPDATE session SET active_at = ? WHERE public_id = ?').run(over - 1, again.sessionId);
+    return db.prepare(text);
+  });
+  const answer = await inUse(parent, again.sessionId);
+  assert.deepEqual([answer.status, answer.json.idle.leftMs], [200, LIMIT]);
+  parent.db = db;
   assert.equal((await parent.get('/api/parent/me')).status, 200);
 }));
 

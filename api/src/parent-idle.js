@@ -37,12 +37,17 @@ export function registerParentIdle({ route, PARENT }) {
     const now = c.clock();
     // One statement: the sign-in must still be alive, by both limits, at the moment of writing, so
     // one that has ended is never brought back; and the time of last use never moves back.
-    const row = await crossFamily(c.db, 'resolve-session').first(
+    const lengthen = () => crossFamily(c.db, 'resolve-session').first(
       `UPDATE session SET active_at = MAX(COALESCE(active_at, created_at), ?)
        WHERE token_hash = ? AND role = 'parent' AND expires_at > ? AND COALESCE(active_at, created_at) > ?
        RETURNING active_at AS activeAt, expires_at AS expiresAt`,
       now, c.session.tokenHash, now, now - c.config.parentIdleMs,
     );
+    // Found ended here, it is removed before that is said, as everywhere else (removeIdle). If it was
+    // not there to remove, another message lengthened it in between, at this same `now`: then it is
+    // alive and is lengthened after all, unless it is gone or its 8 hours are over.
+    let row = await lengthen();
+    if (!row && !await removeIdle({ ...c, now }, c.session.tokenHash)) row = await lengthen();
     if (!row) throw new HttpError(401, 'not_signed_in');
     return { ok: true, sessionId: c.session.publicId, idle: idleFor({ ...c, now }, row) };
   });

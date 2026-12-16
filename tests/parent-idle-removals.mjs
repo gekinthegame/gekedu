@@ -7,7 +7,7 @@
 // Such a run says nothing about a safeguard, whichever step it stopped in: it is reported and repeated,
 // and after six refusals it counts as a failure.
 //
-//   node tests/parent-idle-removals.mjs [--only <words in the names, separated by |>]
+//   node tests/parent-idle-removals.mjs [--no-browser] [--only <words in the names, separated by |>]
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -45,6 +45,8 @@ const REMOVALS = [
   server('the time of last use can move back', IDLE, 'active_at = MAX(COALESCE(active_at, created_at), ?)', 'active_at = ?', /✖ I2: a sign-in/),
   server('renewal does not look at the 8-hour limit again', IDLE, 'AND expires_at > ? AND COALESCE(active_at, created_at) > ?', 'AND ? > 0 AND COALESCE(active_at, created_at) > ?', /✖ I2: a sign-in/),
   server('renewal does not look at the time without use again', IDLE, 'AND expires_at > ? AND COALESCE(active_at, created_at) > ?', 'AND expires_at > ? AND ? > 0', /✖ I2: a sign-in/),
+  server('use refused at the limit leaves the sign-in there', IDLE, 'if (!row && !await removeIdle({ ...c, now }, c.session.tokenHash)) row = await lengthen();', '', /✖ I2: use that is itself refused/),
+  server('use is refused though another message lengthened the sign-in', IDLE, 'if (!row && !await removeIdle({ ...c, now }, c.session.tokenHash)) row = await lengthen();', 'if (!row) await removeIdle({ ...c, now }, c.session.tokenHash);', /✖ I2: use that is itself refused/),
   server('"in use" need not name the sign-in it means', IDLE, "if (c.body.session !== c.session.publicId) throw new HttpError(409, 'different_sign_in');", '', /✖ I4:/),
   server('the time left is not cut by the 8 hours', IDLE, 'Math.min(activeAt + c.config.parentIdleMs - c.now, endsInMs)', 'activeAt + c.config.parentIdleMs - c.now', /✖ I2: use/),
   server('every request counts as use', APP, "  // A student session is only valid on", "  if (row.role === 'parent') await crossFamily(c.db, 'resolve-session').run('UPDATE session SET active_at = ? WHERE token_hash = ?', c.now, tokenHash);\n  // A student session is only valid on", /✖ I3:/),
@@ -88,7 +90,9 @@ const REMOVALS = [
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-parent-idle-removals-'));
 let failed = 0;
-const chosen = REMOVALS.filter((r) => !ONLY || ONLY.test(r.name));
+const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS]]
+  .filter(([, args]) => !process.argv.includes('--no-browser') || args[0] === '--test');
+const chosen = REMOVALS.filter((r) => kinds.some(([, args]) => args === r.run) && (!ONLY || ONLY.test(r.name)));
 try {
   for (const entry of ['api', 'tools', 'tests', 'harness', 'site', 'publish', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
   for (const entry of [['content', 'packs'], ['inputs', 'standards']]) {
@@ -105,7 +109,7 @@ try {
       if (attempt === TRIES) return { code: result.code, text: `NO RESULT\n${result.text}`, refused };
     }
   };
-  for (const [label, args] of [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS]]) {
+  for (const [label, args] of kinds) {
     const control = run(args);
     if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n---- the whole output of that run ----\n${control.text}\n---- end ----`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
@@ -126,5 +130,5 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-report(failed === 0 ? `\nAll ${chosen.length} of ${REMOVALS.length} removals chosen were noticed; 4 controls passed.` : `\n${failed} problem(s).`);
+report(failed === 0 ? `\nAll ${chosen.length} of ${REMOVALS.length} removals chosen were noticed; ${kinds.length} controls passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);

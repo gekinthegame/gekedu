@@ -140,7 +140,7 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 |---|---|---|
 | I1 | A parent's sign-in works just before 15 minutes without use and is refused at 15 minutes, on **every** parent route, taken from the written route list | unit, clock |
 | I2 | "In use" moves the limit on; it never passes the 8-hour limit; it cannot bring back an ended sign-in, also when two arrive together; the time left is cut by both limits; time does not go backwards | unit, clock |
-| I20 | A message let in before the limit and written after it lengthens nothing; a sign-in once refused is never seen alive again | unit, clock |
+| I20 | A message let in before the limit and written after it lengthens nothing; a sign-in once refused for want of use, whether by another request or by such a message itself, is removed and never seen alive again | unit, clock |
 | I21 | The server lengthened the sign-in but its answer was lost: the screen is cleared, and neither the button nor a reload goes back in without the passkey | Chrome |
 | I22 | One tab is cleared while the server is still answering another tab's use: the busy tab stays signed in, also after a reload, and the first tab's button leads back in | Chrome |
 | I23 | Storage refused and an answer lost: the cleared tab shows nothing, the way back lasts until the server's limit and no longer | Chrome |
