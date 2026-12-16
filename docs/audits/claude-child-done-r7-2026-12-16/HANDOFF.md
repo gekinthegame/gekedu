@@ -1,7 +1,7 @@
 # "I'm done", sixth repair: CD-4R5
 
 Candidate: `40accb228a23c83b05984c9148e4315c5d80b26b` on `child-done-r7`, on top of the returned `668a644`. Reviewer: Chad. Product code is that of `3cbffca` (branch child-done-r6);
-the three commits after it only add to `tests/browser/child-done.e2e.mjs`. Design: `docs/PARENT_IDLE_SIGN_OUT.md`, check C18.
+the four commits after it only add to `tests/browser/child-done.e2e.mjs`. Design: `docs/PARENT_IDLE_SIGN_OUT.md`, check C18.
 
 ## What changed
 What this browser keeps of a child can lack the name of the sign-in, and the page may have opened without a server. "I'm done" then:
