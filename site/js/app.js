@@ -7,7 +7,7 @@ import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
-import { setIdentity, moment, mustAsk, askBeforeOpening, closeRemembered, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, signedOutSessions, mayBeUnnamed, isOver, signOutsFromNow, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
+import { setIdentity, moment, mustAsk, askBeforeOpening, closeRemembered, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, noteFoundName, signedOutSessions, mayBeUnnamed, isOver, signOutsFromNow, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
 // student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -126,12 +126,14 @@ async function picturesScreen(child, { pictures, count }, many) {
 /**
  * Tell the server that this sign-in is over. Only the pages that show it are told of it. A note from before
  * sign-ins had names ends the child signed in by now, if any, and never a parent. If the note says which
- * child it was, no other child's sign-in is ended for it.
+ * child it was, no other child's sign-in is ended for it. The name that was found is kept before the server is
+ * told: if that is lost, the next time is about the same sign-in.
  */
 async function endSignedOut(session) {
   const named = session ?? (await api('GET', '/api/session').then((now) => (now.role === 'student' && mayBeUnnamed(`${now.family}.${now.child}`) ? now.sessionId : null)));
+  if (named !== session) noteFoundName(named);
   if (named !== null) await api('POST', '/api/logout', { session: named }, { onlyThat: true });
-  settleSignOut(session);
+  new Set([named, session]).forEach((one) => settleSignOut(one));
 }
 
 async function studentView() {

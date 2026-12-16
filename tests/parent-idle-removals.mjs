@@ -169,6 +169,7 @@ const REMOVALS = [
   ].map(([name, from, to]) => (Array.isArray(from)
     ? chrome(name, 'site/js/lesson-home.js', from.join(''), to(...from), 'C18')
     : chrome(name, 'site/js/lesson-home.js', from, to, 'C18'))),
+  chrome('the name that a starting page found is not kept', SCREENS, '  if (named !== session) noteFoundName(named);\n', '', 'C18'),
   chrome('a note without a name ends another child\'s sign-in', SCREENS, ' && mayBeUnnamed(`${now.family}.${now.child}`)', '', 'C18'),
   ...[
     ['the note without a name does not say whose it was', "session === null && child !== null ? { of: child } : {}", '{}'],

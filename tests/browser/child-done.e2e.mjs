@@ -1039,6 +1039,29 @@ try {
     }
   }
 
+  for (const reloaded of [false, true]) {
+    await step(`C18 the question is lost, the next page finds the name but its sign-out is lost too, and the same child signs in again: ${reloaded ? 'loading the page again' : '"Try again"'} ends only the old one`, async () => {
+      const work = await unnamedHome();
+      await page.eval(`window.restart((path, count) => (path === '${SESSION}' && count === 1) || path === '${LOGOUT}' ? 'fail' : null); true`);
+      await page.click('#student-logout');
+      await page.waitFor('#signed-out-title');
+      const fresh = await signInElsewhere(0, { store: false });
+      await page.eval('window.restart(() => null); true');
+      if (reloaded) await page.reload(); else await page.click('#retry-online');
+      await page.waitFor('#someone-else-title');
+      await sleep(300);
+      assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
+      await noNote();
+      await other.eval('window.store(); true');
+      await sleep(200);
+      await page.click('#someone-else-continue');
+      await page.waitForText('#student-hello', HELLO[0]);
+      assert.equal((await kept()).session, fresh);
+      await savedOnce(work);
+      await leaveAgain();
+    });
+  }
+
   await step('C18 the same child signs in again before the server could be asked at all: only here that one is ended too; the waiting answer is kept and sent once', async () => {
     const work = await unnamedHome();
     await doneWith(loseOnce(SESSION));
