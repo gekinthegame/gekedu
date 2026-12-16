@@ -7,7 +7,7 @@ import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
-import { setIdentity, forgetPageIdentity, rememberedIdentity, forgetRemembered, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
+import { setIdentity, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
 // student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -70,6 +70,7 @@ async function picturesScreen(child, { pictures, count }, many) {
       const done = await api('POST', '/api/student/login', { childId: child.id, pictures: [...chosen] });
       // A deliberate sign-in replaces any earlier one here, including one that was only marked ended.
       clearSignedOutMark();
+      askFirst = false;
       setIdentity({ family: done.family, child: done.child, session: done.sessionId });
       await render();
     } catch (err) {
@@ -107,6 +108,9 @@ async function picturesScreen(child, { pictures, count }, many) {
   ));
 }
 
+// A child signed out here, and nobody signed in here or pressed "Continue" since: whoever is signed in
+// by now did so in another window, and is not shown before "Continue".
+let askFirst = false;
 async function studentView() {
   // Start from what the server says, not from who this page was showing a moment ago.
   forgetPageIdentity();
@@ -117,21 +121,20 @@ async function studentView() {
   if (mark) forgetRemembered(mark.session);
   // Whoever is kept here besides is newer than the note, or than this page's start. They are never
   // shown here without "Continue", also when this window was not told of them (finding CD-3).
-  const keptSignIn = () => { const kept = rememberedIdentity()?.session ?? null; return mark && kept === mark.session ? null : kept; };
-  const atStart = mark ? null : keptSignIn();
+  const keptSignIn = () => rememberedIdentity()?.session ?? null;
+  if (mark) askFirst = true;
+  const atStart = askFirst ? null : keptSignIn();
   const someoneCame = () => keptSignIn() !== atStart;
   if (mark) {
-    // The note stays while this browser cannot forget the sign-in it names: it keeps that closed.
-    const clearNote = () => { if (signedOutMark()?.session === mark.session && forgetRemembered(mark.session)) clearSignedOutMark(); };
     try {
       await api('POST', '/api/logout', mark.session ? { session: mark.session } : {});
-      clearNote();
+      settleSignOut(mark.session);
     } catch (err) {
       if (!someoneCame()) {
         if (err instanceof ApiError && err.status === 0) return signedOutScreen();
         throw err;
       }
-      clearNote();   // the newer sign-in ended the one the note names
+      settleSignOut(mark.session);   // the newer sign-in ended the one the note names
     }
   }
   let session;
@@ -143,11 +146,12 @@ async function studentView() {
     // already started. Nobody signed in here means nothing to show.
     if (someoneCame()) return someoneElseScreen(render);
     const remembered = rememberedIdentity();
-    if (!remembered || (mark && (remembered.session ?? null) === mark.session)) return signedOutScreen();
+    if (!remembered) return signedOutScreen();
     setIdentity(remembered);
     return studentHome(render, { offline: true });
   }
-  if (someoneCame()) return someoneElseScreen(render);
+  // The server can know a newer sign-in before the window it was made in has stored it.
+  if (someoneCame() || (askFirst && session.role === 'student')) return someoneElseScreen(render);
   if (session.role === 'student') {
     setIdentity({ family: session.family, child: session.child, session: session.sessionId });
     return studentHome(render);
@@ -325,9 +329,11 @@ async function parentView() {
 }
 
 // router
-async function render(retry = true) {
+async function render({ retry = true, childLeft = false, goOn = false } = {}) {
   // "I'm done" is under way: it ends by drawing whatever the address names then (findings CD-1, CD-2).
   if (childIsLeaving()) return;
+  if (childLeft) askFirst = true;
+  if (goOn) askFirst = false;
   // A new screen: whatever an earlier screen was still waiting for is no longer wanted, and who is
   // signed in is asked afresh, so a change made in another tab before now is already accounted for.
   supersede();
@@ -340,7 +346,7 @@ async function render(retry = true) {
     else await studentView();
   } catch (err) {
     // A session that ended between two requests: draw the screen again from the current state.
-    if (retry && err instanceof ApiError && err.status === 401) { await render(false); return; }
+    if (retry && err instanceof ApiError && err.status === 401) { await render({ retry: false }); return; }
     // A reply meant for another child was discarded; the screen for that is already showing.
     // Work overtaken by a newer screen stops quietly; the newer screen draws itself.
     if (isSuperseded(err) || (err instanceof ApiError && err.code === 'wrong_child')) return;

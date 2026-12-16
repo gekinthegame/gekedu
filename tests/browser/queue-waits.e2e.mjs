@@ -63,8 +63,9 @@ function windows(lab, a, b) {
     await tab.page.tapPictures(PICTURES);
   };
   // What "I'm done" does, without that button's own wait on storage (which the busy database
-  // would hold up): the server ends the sign-in and the page's identity is cleared.
-  const leave = () => b.page.eval("(async () => { const id = await import('./js/identity.js'); await (await import('./js/api.js')).api('POST', '/api/logout', { session: id.identity().session }); id.setIdentity(null); return true; })()");
+  // would hold up): the server ends the sign-in and the page's identity is cleared. If "I'm done" was
+  // pressed in the first window, this one was told and shows nobody any more: nothing to do here.
+  const leave = () => b.page.eval("(async () => { const id = await import('./js/identity.js'); if (!id.identity()) return true; await (await import('./js/api.js')).api('POST', '/api/logout', { session: id.identity().session }); id.setIdentity(null); return true; })()");
   const changes = {
     'the child signs out in the other window': leave,
     'another child signs in in the other window': async () => { await leave(); await b.page.reload(); await signIn(b, ben); },

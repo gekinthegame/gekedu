@@ -3,13 +3,14 @@
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, showWait, someoneElseScreen, addWarning, explain, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
-import { identity, moment, rememberedIdentity, forgetRemembered, forgetPageIdentity, markSignedOut, clearSignedOutMark, signedOutMark, supersede } from './identity.js';
+import { identity, moment, rememberedIdentity, forgetPageIdentity, noteSignOut, keepSignOutNote, settleSignOut, isPutAway, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
 import { printScreen } from './print-view.js';
 
 const NOT_SIGNED_OUT = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
+const NOT_PUT_AWAY = 'Your lesson is still on this computer. Get your grown-up before anyone else uses it.';
 let leaving = null;   // the "I'm done" under way: a function that says whether this page still waits for it
 /** True while "I'm done" is under way here. No other screen is drawn then; it draws the next one itself. */
 export const childIsLeaving = () => leaving !== null && leaving();
@@ -33,12 +34,11 @@ async function signOut(render, error) {
   const stillHere = () => began === moment();
   // Someone signed in after the tap, so this sign-in is over already: the server ends it then.
   const replaced = () => { const kept = rememberedIdentity(); return kept !== null && (kept.session ?? null) !== session; };
-  // Reloading or closing the page must not undo the tap.
-  const onLeave = () => { if (!replaced()) markSignedOut(session); };
+  // Before anything is waited for, so that reloading or closing the page cannot undo the tap.
+  const isNoted = replaced() || noteSignOut(session);
   leaving = stillHere;
-  window.addEventListener('pagehide', onLeave);
   try {
-    await endChildSignIn({ session, replaced, stillHere });
+    await endChildSignIn({ session, replaced, stillHere, isNoted });
   } catch (err) {
     if (!stillHere()) return;
     leaving = null;
@@ -53,33 +53,29 @@ async function signOut(render, error) {
     }
     return;
   } finally {
-    window.removeEventListener('pagehide', onLeave);
     if (leaving === stillHere) leaving = null;
   }
-  if (!stillHere() && (identity() === null || identity().session !== session)) return;   // the page is somebody else's by now
+  if (!stillHere()) return;   // the page is somebody else's by now
   forgetPageIdentity();
   // This page may not have been told of the newer sign-in. It never opens that child's page by itself (CD-3).
   if (replaced()) return someoneElseScreen(render);
-  showWait();
-  await render();
+  await render({ childLeft: true });
+  if (!isPutAway(session)) addWarning(NOT_PUT_AWAY);
 }
 
-/** Send what is waiting and end this one sign-in. Throws if neither the server nor this computer could take note. */
-async function endChildSignIn({ session, replaced, stillHere }) {
+/** Send what is waiting and end this one sign-in. Throws if the server did not end it and it could not be noted here. */
+async function endChildSignIn({ session, replaced, stillHere, isNoted }) {
   try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
   if (replaced() || (session === null && !stillHere())) return;
   try {
     await api('POST', '/api/logout', session ? { session } : {}, { anyScreen: true });
   } catch (err) {
-    if (!(err instanceof ApiError) || err.status !== 0) throw err;
     if (replaced()) return;
-    if (!markSignedOut(session)) throw err;
-    forgetRemembered(session);
+    if (!isNoted) throw err;
+    keepSignOutNote(session);   // the next start of the page tells the server
     return;
   }
-  // If this browser cannot forget the sign-in, the note keeps it closed instead.
-  if (!forgetRemembered(session)) markSignedOut(session);
-  else if (signedOutMark()?.session === session) clearSignedOutMark();   // written by a reload that did not happen
+  settleSignOut(session);
 }
 
 /** The server cannot be reached. Work that was already started can continue from this computer. */

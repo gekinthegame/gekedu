@@ -39,7 +39,7 @@ export function someoneElseScreen(render) {
   show(h('div', { class: 'student' },
     h('h1', { id: 'someone-else-title' }, 'Someone else is signed in now'),
     h('p', { id: 'someone-else-text' }, 'This computer was signed in again in another window. Nothing here was changed.'),
-    h('button', { id: 'someone-else-continue', onclick: () => render() }, 'Continue'),
+    h('button', { id: 'someone-else-continue', onclick: () => render({ goOn: true }) }, 'Continue'),
   ));
 }
 
