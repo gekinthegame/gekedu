@@ -1,6 +1,6 @@
 # The parent's learning record: a dated log and a packet to print
 
-**State: design passed by Chad at `7e6af3b` ([review](reviews/chad/LEARNING_RECORD_0993_DESIGN_RECHECK.md)); built, not yet reviewed.**
+**State: design passed by Chad at `7e6af3b` ([review](reviews/chad/LEARNING_RECORD_0993_DESIGN_RECHECK.md)); server part accepted by Chad at `d222451` (room #1027); page and print built, not yet reviewed.**
 First slice of "Add evidence and the portfolio" (NEW_PLAN.md, build
 order 8). Proposed in room #943. Everything marked **(choice)** is the builder's and can be changed.
 
@@ -67,7 +67,9 @@ no zone is refused, not given one. If `SCHOOL_TZ` later says something else, the
 and at the zone of its database for every request, because both can be changed while it runs. The cover names the zone.
 
 What is read for some days is read from the first to the last moment of those days in the school's zone, so the limits
-of 3.4 and 6 count nothing of the days beside them.
+of 3.4 and 6 count nothing of the days beside them. This takes each day as one unbroken stretch of time, which holds for
+everything the server has received itself. A few old clock changes just after midnight split a day in two (LR-S5), so an import of old
+worksheets would first have to handle that or refuse it.
 
 ### 3.2 Titles of readings
 
