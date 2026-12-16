@@ -76,7 +76,7 @@ export const MESSAGES = {
   stripe_unavailable: 'Stripe, the payment company, cannot be reached right now. Nothing was changed. Please try again later.',
   bad_days: 'Choose two real days, the first one first.',
   too_many_days: 'That is more than a year. Choose at most 366 days.',
-  record_too_long: 'That is too much for one record. Choose fewer days.',
+  record_too_long: 'That is too much for one record. Choose fewer days, or fewer subjects for a print.',
   days_too_full: 'There is too much in these days to read at once. Choose fewer days.',
   sample_too_long: 'The samples hold too many answers for one print. Choose fewer days, subjects or samples. Nothing was left out on its own.',
   sample_not_in_record: 'A sample you chose is not in these days and subjects any more. Show the days again and choose anew.',
