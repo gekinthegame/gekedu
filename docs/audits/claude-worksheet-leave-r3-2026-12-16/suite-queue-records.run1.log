@@ -1,0 +1,14 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   Q6e: the same id with different content in the old list and in the new form: neither is sent, both stay as they are, both are shown as not counted
+  ok   Q6g: after an entry was stored, its content is changed under the same id: it is not skipped, not sent, and shown as not counted; the stored record stays
+  ok   Q6h: a refused old entry is hidden, then the page is reloaded and sends ten times: it is not sent again and no notice returns
+  ok   Q6i: an old page puts back entries it saw earlier: with the same content they stay skipped; altered, it is a conflict
+  ok   Q6j: a refusal released after the parent hid the notice does not bring it back or restore the answer
+  ok   Q6j (control): with both replies applied before hiding, there is one notice, and hiding it holds
+  ok   Q22b: a refused answer of the new form is hidden while a second send of it is on its way: nothing returns
+  ok   Q22: the parent sees the uncounted answers of their own child, marked as kept on this device only; nobody else's
+  ok   Q22: hiding one line leaves every other line, child and family as it was; when all are hidden the child's page shows no notice
+  ok   Q22: a sign-in change clears the parent's view; the child's page shows no notice after reloads and further sends
+
+Answer-queue checks, records and the parent's view passed.

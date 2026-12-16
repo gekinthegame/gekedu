@@ -294,6 +294,37 @@ try {
     await home.eval("document.documentElement.style.fontSize = ''; true");
   });
 
+  // Finding LR-UI1: the two lists kept the browser's own small letters.
+  await step('E16 the form for an entry at 320 wide: doubled text doubles the letters in every box, nothing slides sideways, and every box and button can be pressed', async () => {
+    await open(ada);
+    await home.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 844, deviceScaleFactor: 1, mobile: false });
+    await home.click('#add-entry');
+    await home.waitFor('#entry-kind');
+    const FORM = '#entry-day, #entry-kind, #entry-title, #entry-subject, #entry-minutes, #entry-readings, #entry-note';
+    const letters = () => home.eval(`Object.fromEntries([...document.querySelectorAll('${FORM}')].map((el) => [el.id, parseFloat(getComputedStyle(el).fontSize)]))`);
+    const sizes = [];
+    for (const root of ['16px', '32px']) {
+      await home.eval(`document.documentElement.style.fontSize = '${root}'; true`);
+      await sleep(100);
+      sizes.push(await letters());
+      assert.equal(await home.eval('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), true, `${root}: the page is no wider than the window`);
+      const covered = await home.eval(`[...document.querySelector('#entry-form').querySelectorAll('input, select, textarea, button')].filter((el) => {
+        el.scrollIntoView({ block: 'center' });
+        const { left, right, top, height } = el.getBoundingClientRect();
+        const hit = document.elementFromPoint((left + right) / 2, top + height / 2);
+        return left < 0 || right > document.documentElement.clientWidth || (hit !== el && !el.contains(hit));
+      }).map((el) => el.id || el.textContent)`);
+      assert.deepEqual(covered, [], root);
+    }
+    const [usual, doubled] = sizes;
+    assert.equal(Object.keys(usual).length, 7);
+    assert.equal(new Set(Object.values(usual)).size, 1, `one size in every box: ${JSON.stringify(usual)}`);
+    for (const [id, size] of Object.entries(usual)) assert.equal(doubled[id], size * 2, id);
+    await home.shot('record-4-form-doubled');
+    await home.send('Emulation.clearDeviceMetricsOverride');
+    await home.eval("document.documentElement.style.fontSize = ''; true");
+  });
+
   await step('E16 the saved PDF holds the whole packet on letter pages, with page numbers, long headings and figures', async () => {
     await pick(`.pick-sample[data-sample="${KEY}"]`);
     await preview();
