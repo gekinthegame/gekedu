@@ -1,39 +1,79 @@
 // The student's side of Phase 2a: today's lessons. One stage at a time is in lesson-session.js.
 // Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
-import { h, show, showWait, act } from './ui.js';
+import { h, show, showWait, someoneElseScreen, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
-import { identity, setIdentity, markSignedOut, supersede } from './identity.js';
+import { identity, moment, rememberedIdentity, forgetRemembered, forgetPageIdentity, markSignedOut, clearSignedOutMark, signedOutMark, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
 import { printScreen } from './print-view.js';
 
+const NOT_SIGNED_OUT = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
+let leaving = null;   // the "I'm done" under way: a function that says whether this page still waits for it
+/** True while "I'm done" is under way here. No other screen is drawn then; it draws the next one itself. */
+export const childIsLeaving = () => leaving !== null && leaving();
+
 /**
- * "I'm done". What is waiting is sent first. Then the server is asked to end this sign-in. If the
+ * "I'm done". From the tap on, the child's page is gone and nothing on it can be used. What is
+ * waiting is sent first. Then the server is asked to end this sign-in. If the
  * server cannot be reached, this browser records that it signed out, so that reloading or the
  * connection coming back never puts this child back in; the server is told as soon as it can be.
  * Waiting answers are never thrown away: they stay under this child's name for their next sign-in.
+ *
+ * Everything here is about the sign-in of the tap (findings CD-1 to CD-3): what is kept in storage
+ * and what this page shows are each cleared only if they still belong to it.
  */
 async function signOut(render, error) {
-  // If someone else signs in here while the last answers are being sent, this stops: the sign-in
-  // that would be ended is no longer this child's.
-  const still = checkpoint();
-  await flush();
-  still();
   const session = identity()?.session ?? null;
+  const address = location.hash;
+  supersede();   // whatever this page was still opening is not wanted any more
+  const before = showWait();
+  const began = moment();
+  const stillHere = () => began === moment();
+  // Someone signed in after the tap, so this sign-in is over already: the server ends it then.
+  const replaced = () => { const kept = rememberedIdentity(); return kept !== null && (kept.session ?? null) !== session; };
+  // Reloading or closing the page must not undo the tap.
+  const onLeave = () => { if (!replaced()) markSignedOut(session); };
+  leaving = stillHere;
+  window.addEventListener('pagehide', onLeave);
   try {
-    await api('POST', '/api/logout', session ? { session } : {});
+    await endChildSignIn({ session, replaced, stillHere });
+  } catch (err) {
+    if (!stillHere()) return;
+    leaving = null;
+    if (location.hash !== address) return await render();
+    show(before);   // still signed in: the page comes back and says so
+    if (!(err instanceof ApiError) || err.status !== 0) throw err;
+    error.textContent = NOT_SIGNED_OUT;
+    return;
+  } finally {
+    window.removeEventListener('pagehide', onLeave);
+    if (leaving === stillHere) leaving = null;
+  }
+  if (!stillHere() && (identity() === null || identity().session !== session)) return;   // the page is somebody else's by now
+  forgetPageIdentity();
+  // This page may not have been told of the newer sign-in. It never opens that child's page by itself (CD-3).
+  if (replaced()) return someoneElseScreen(render);
+  showWait();
+  await render();
+}
+
+/** Send what is waiting and end this one sign-in. Throws if neither the server nor this computer could take note. */
+async function endChildSignIn({ session, replaced, stillHere }) {
+  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
+  if (replaced() || (session === null && !stillHere())) return;
+  try {
+    await api('POST', '/api/logout', session ? { session } : {}, { anyScreen: true });
   } catch (err) {
     if (!(err instanceof ApiError) || err.status !== 0) throw err;
-    if (!markSignedOut(session)) {
-      error.textContent = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
-      return;
-    }
+    if (replaced()) return;
+    if (!markSignedOut(session)) throw err;
+    forgetRemembered(session);
+    return;
   }
-  setIdentity(null);
-  showWait();   // the child's name and lessons go now, not when the server has answered
-  await render();
+  forgetRemembered(session);
+  if (signedOutMark()?.session === session) clearSignedOutMark();   // written by a reload that did not happen
 }
 
 /** The server cannot be reached. Work that was already started can continue from this computer. */

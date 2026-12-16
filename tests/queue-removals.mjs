@@ -90,7 +90,7 @@ const REMOVALS = [
   { what: 'QB-I1: the lessons page with no connection is not drawn if the sign-in changed while the queue was read', file: 'site/js/lesson-home.js',
     find: '    const kept = await queueState();\n    still();', put: '    const kept = await queueState();', check: WAITS, fails: 'FAIL QB-I1 the lessons page with no connection' },
   { what: 'QB-I1: "I\'m done" ends no sign-in if the sign-in changed while answers were being sent', file: 'site/js/lesson-home.js',
-    find: '  await flush();\n  still();\n  const session = identity()', put: '  await flush();\n  const session = identity()', check: WAITS, fails: 'FAIL QB-I1 "I\'m done"' },
+    find: '  if (replaced() || (session === null', put: '  if ((session === null', check: WAITS, fails: 'FAIL QB-I1 "I\'m done"' },
   { what: 'QB-I1: the parent\'s learning record is not drawn if the sign-in changed while this browser\'s storage was read', file: 'site/js/studio.js',
     find: '  still();\n  const nextText', put: '  const nextText', check: WAITS, fails: "FAIL QB-I1 the parent's learning record" },
   { what: 'QB-I2: a damaged record is never "Saved." under a question', file: 'site/js/lesson-session.js',

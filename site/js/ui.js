@@ -23,8 +23,24 @@ export function h(tag, attrs = {}, ...children) {
 }
 /** Replace the screen. Lists are flattened and empty entries skipped, as in h(). */
 export const show = (...nodes) => { app.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false)); };
-/** What stands there while the server is asked what comes next, so that nothing of whoever was here stays on the screen. */
-export const showWait = () => show(h('p', { class: 'muted', id: 'one-moment', role: 'status' }, 'One moment…'));
+/**
+ * What stands there while the server is asked what comes next, so that nothing of whoever was here
+ * stays on the screen. Returns what it replaced, for a caller that may have to put it back.
+ */
+export function showWait() {
+  const before = [...app.childNodes];
+  show(h('p', { class: 'muted', id: 'one-moment', role: 'status' }, 'One moment…'));
+  return before;
+}
+/** Another tab signed someone else in on this computer. This tab stops, sends nothing, deletes nothing. */
+export function someoneElseScreen(render) {
+  show(h('div', { class: 'student' },
+    h('h1', { id: 'someone-else-title' }, 'Someone else is signed in now'),
+    h('p', { id: 'someone-else-text' }, 'This computer was signed in again in another window. Nothing here was changed.'),
+    h('button', { id: 'someone-else-continue', onclick: () => render() }, 'Continue'),
+  ));
+}
+
 export const when = (ms) => new Date(ms).toLocaleString();
 
 export const MESSAGES = {

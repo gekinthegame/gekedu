@@ -1,8 +1,8 @@
 // Sign-in, sign-up, recovery, the parent dashboard, and the operator's page. The lesson itself is in
 // lesson.js and the parent's lesson studio is in studio.js.
 import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded, checkpoint } from './api.js';
-import { h, show, explain, act } from './ui.js';
-import { studentHome } from './lesson.js';
+import { h, show, someoneElseScreen, explain, act } from './ui.js';
+import { studentHome, childIsLeaving } from './lesson.js';
 import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
@@ -19,15 +19,6 @@ function signedOutScreen() {
     h('p', { id: 'signed-out-text' }, 'The server cannot be reached right now. When it can, you can sign in again.'),
     h('p', {}, h('button', { class: 'plain', id: 'retry-online', onclick: () => render() }, 'Try again')),
     grownUps(),
-  ));
-}
-
-/** Another tab signed someone else in on this computer. This tab stops, sends nothing, deletes nothing. */
-function someoneElseScreen() {
-  show(h('div', { class: 'student' },
-    h('h1', { id: 'someone-else-title' }, 'Someone else is signed in now'),
-    h('p', { id: 'someone-else-text' }, 'This computer was signed in again in another window. Nothing here was changed.'),
-    h('button', { id: 'someone-else-continue', onclick: () => render() }, 'Continue'),
   ));
 }
 
@@ -321,6 +312,8 @@ async function parentView() {
 
 // router
 async function render(retry = true) {
+  // "I'm done" is under way: it ends by drawing whatever the address names then (findings CD-1, CD-2).
+  if (childIsLeaving()) return;
   // A new screen: whatever an earlier screen was still waiting for is no longer wanted, and who is
   // signed in is asked afresh, so a change made in another tab before now is already accounted for.
   supersede();
@@ -347,7 +340,7 @@ const onStudentPage = () => grownUpHere() === null;
 // Another tab signed someone in or out on this computer, or a reply arrived that was meant for a
 // different child: this tab stops showing what it had. It sends nothing and deletes nothing.
 // Whatever it was waiting for is dropped when it arrives (forgetPageIdentity moves the moment on).
-const standAside = () => { if (onStudentPage()) { forgetPageIdentity(); someoneElseScreen(); } };
+const standAside = () => { if (onStudentPage()) { forgetPageIdentity(); someoneElseScreen(render); } };
 onIdentityChange(standAside);
 onForeignReply(standAside);
 // Another tab signed someone in or out (a parent, a child or the operator) while this tab showed a
