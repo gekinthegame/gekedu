@@ -151,12 +151,12 @@ try {
     await ended(home);
     await sleep(150);
     assert.equal(await everythingSent(home), before, 'the press added no child and sent nothing');
-    // A screen reader presses a button with a click alone: no pointer and no key comes before it.
+    // A screen reader presses a button with a click alone: no pointer and no key comes before it. The
+    // button is not in a form, so nothing but the page itself keeps this click from acting.
     await signedIn();
-    await home.type('#child-name', 'Dorothea');
-    const sentBefore = await everythingSent(home);
     await clockTo(40 * MINUTE);
-    await home.click('#add-child');
+    const sentBefore = await everythingSent(home);
+    await home.click('#rotate-recovery');
     await ended(home);
     await sleep(150);
     assert.equal(await everythingSent(home), sentBefore, 'a click alone does not act either');
