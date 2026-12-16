@@ -90,10 +90,29 @@ export function onIdentityChange(handler) {
 // means another tab signed someone in or out since.
 const readSignIn = () => { try { return localStorage.getItem(SIGNIN_KEY); } catch { return null; } };
 let seenSignIn = readSignIn();
-/** Say, to every other tab, that who is signed in here is changing or has changed. Says nothing about who. */
+/**
+ * Say, to every other tab, that who is signed in here is changing or has changed. Says nothing about
+ * who. Returns the value written, for isLatestChange().
+ */
 export function announceSignInChange() {
   try { localStorage.setItem(SIGNIN_KEY, crypto.randomUUID()); } catch { /* storage refused: other tabs are not told */ }
   seenSignIn = readSignIn();
+  return seenSignIn;
+}
+/** Is the change announced with this value still the latest one in this browser? */
+export const isLatestChange = (value) => readSignIn() === value;
+// Written and taken away again at once, so it is never kept: one named sign-in has ended.
+const ENDED_KEY = 'gek_signin_ended_v1';
+/**
+ * Say that this one sign-in has ended. For a sign-out that is over only after someone has signed in
+ * since: whoever that is must not be disturbed, but a tab still showing the old sign-in must be told.
+ */
+export function announceSignInEnded(session) {
+  try { localStorage.setItem(ENDED_KEY, session); localStorage.removeItem(ENDED_KEY); } catch { /* storage refused: other tabs are not told */ }
+}
+/** Call `handler(session)` when another tab says that one sign-in has ended. */
+export function onSignInEnded(handler) {
+  window.addEventListener('storage', (event) => { if (event.key === ENDED_KEY && event.newValue) handler(event.newValue); });
 }
 /** True if another tab signed someone in or out and this tab has not yet acted on it. */
 export const signInChangedElsewhere = () => readSignIn() !== seenSignIn;

@@ -218,15 +218,16 @@ try {
     await at(15 * MINUTE);
     await ended(home);
     assert.equal((await home.eval('document.body.innerText')).includes(code), false);
-    assert.match(await home.text('#idle-ended-code'), /still works if you wrote it down/);
+    assert.match(await home.text('#idle-ended-code'), /If you wrote it down, it works/);
     assert.deepEqual([home.problems, other.problems], [[], []]);
   });
 
-  await step('on its own timers, from sign-up on: the warning comes and the screen is cleared with nobody touching it', async () => {
-    const quick = await runServer({ env: { PARENT_IDLE_SECONDS: '8' } });
+  await step('on its own timers, from sign-up on, with the shortest time that can be set: the warning comes and can be answered; then the screen is cleared with nobody touching it, though the computer\'s clock is set back', async () => {
+    const quick = await runServer({ env: { PARENT_IDLE_SECONDS: '10' } });
     cleanup.push(() => quick.stop());
     const desk = await browser.openPage('operator of the quick server', await context());
     await operatorOpensSignup(desk, quick);
+    await browser.cdp.send('Target.closeTarget', { targetId: desk.targetId });
     const page = await browser.openPage('quick', await context());
     await page.goto(`${quick.siteOrigin}/#/signup`);
     await page.click('#signup-submit');
@@ -234,10 +235,16 @@ try {
     const began = Date.now();
     await page.waitFor('#idle-warning[open]');
     const warned = Date.now() - began;
-    await page.waitFor('#idle-ended-title');
-    const cleared = Date.now() - began;
-    assert.ok(warned > 3000 && warned < 5000 && cleared > 7000 && cleared < 9000, `${warned} ${cleared}`);
-    assert.equal(await page.eval("Boolean(document.querySelector('#idle-ended-code'))"), true);
+    await sleep(700);
+    await page.click('#idle-stay');
+    await page.waitFor('#idle-warning', { gone: true });
+    const stayed = Date.now();
+    assert.equal(await has(page, '#recovery-code'), true);
+    await page.eval('(() => { const real = Date.now.bind(Date); Date.now = () => real() - 3600000; return true; })()');
+    await page.waitFor('#idle-ended-title', { timeout: 15000 });
+    const cleared = Date.now() - stayed;
+    assert.ok(warned > 4000 && warned < 6000 && cleared > 9000 && cleared < 11000, `${warned} ${cleared}`);
+    assert.equal(await has(page, '#idle-ended-code'), true);
     assert.equal((await page.fetchStatus(quick.apiOrigin, 'GET', '/api/parent/me')).status, 401);
   });
 
