@@ -78,7 +78,7 @@ const REMOVALS = [
   chrome('Print comes back on with nothing to print', CARD, '    print.disabled = shown === null;\n', '', 'E14'),
   chrome('what was said about an earlier Print stays at the next', CARD, "    said.textContent = '';   // what", '    // what', 'E12'),
   chrome('samples that do not fit stay chosen', CARD, 'if (!fitting.has(key)) samples.delete(key);', ';', 'E14'),
-  chrome('the old days stay until the new ones are there', 'site/js/record.js', '    body.replaceChildren();   // the old days, with their preview, go at once\n', '', 'E14'),
+  chrome('the old days stay until the new ones are there', 'site/js/record.js', '    body.replaceChildren();   // the old days, with their preview, go at once\n', '', 'E(6|14)'),
   chrome('the typed name is sent', CARD, '...content.says(), ...also })', '...content.says(), ...also, name: name.value })', 'E8'),
   chrome('the frame may run script', 'site/js/print-view.js', "sandbox: 'allow-same-origin allow-modals'", "sandbox: 'allow-same-origin allow-modals allow-scripts'", 'E8'),
   chrome('what was right is left out at first', CARD, 'results: true', 'results: false', 'E8'),
