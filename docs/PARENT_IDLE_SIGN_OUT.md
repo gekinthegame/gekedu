@@ -94,8 +94,12 @@ opened from it, and the screen that shows a new recovery code.
    storage, which sign-in it cleared (`gek_parent_cleared_v1 { session }`). If that sign-in turns out
    to be alive, on **Sign in again**, a reload or in another tab, the page ends it and asks for the
    passkey; until the server can be told, nothing of the family is shown. Tabs that share the time
-   clear together, so this ends nobody's work. Where storage is refused there is no such note: then a
-   lost answer leaves a way back in for at most 15 minutes. The sign-out screen does not claim that the
+   clear together. One case is left: a second tab's use was on its way to the server when the first tab
+   reached the limit and cleared itself. When the server confirms that use, the second tab takes the
+   note away, so neither its own reload nor the first tab's button ends a sign-in that is in use. A
+   tab that has itself been cleared never takes the note away. Where storage is refused there is no
+   such note: then a lost answer leaves a way back in until the server's own limit, which is at most
+   one full idle time (`PARENT_IDLE_SECONDS`) after the server took that last use. The sign-out screen does not claim that the
    server was told.
 6. **Sleep and hidden tabs.** Timers stop in sleep and run slowly in hidden tabs, so the time is also
    checked when the page becomes visible, gets the focus or is restored, and before any press or key is
@@ -138,6 +142,8 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | I2 | "In use" moves the limit on; it never passes the 8-hour limit; it cannot bring back an ended sign-in, also when two arrive together; the time left is cut by both limits; time does not go backwards | unit, clock |
 | I20 | A message let in before the limit and written after it lengthens nothing; a sign-in once refused is never seen alive again | unit, clock |
 | I21 | The server lengthened the sign-in but its answer was lost: the screen is cleared, and neither the button nor a reload goes back in without the passkey | Chrome |
+| I22 | One tab is cleared while the server is still answering another tab's use: the busy tab stays signed in, also after a reload, and the first tab's button leads back in | Chrome |
+| I23 | Storage refused and an answer lost: the cleared tab shows nothing, the way back lasts until the server's limit and no longer | Chrome |
 | I3 | Parent requests without "in use", and `GET /api/session`, do not move the limit | unit, clock |
 | I4 | "In use" that names another sign-in is refused and moves neither; a child, the operator, a recovery sign-in and a visitor are refused | unit, route list |
 | I5 | A child's, the operator's and a recovery sign-in last exactly as long as before | unit, clock |

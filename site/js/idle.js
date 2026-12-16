@@ -45,6 +45,11 @@ export function wasCleared(session) {
   try { return JSON.parse(localStorage.getItem(CLEARED_KEY))?.session === session; } catch { return false; }
 }
 
+/** The server has just confirmed that a person is using this sign-in in this tab, so another tab's clearing does not close it. */
+function reopen(session) {
+  try { if (wasCleared(session)) localStorage.removeItem(CLEARED_KEY); } catch { /* storage refused: there is no note */ }
+}
+
 /** The time is up: forget the sign-in, then clear the screen. Nothing is sent. */
 function end({ byChoice = false } = {}) {
   const codeWasShown = Boolean(document.getElementById('recovery-code'));
@@ -109,7 +114,9 @@ async function tell() {
   watched.toldAt = sentAt;
   try {
     const said = await api('POST', '/api/parent/active', { session }, { anyScreen: true });
-    if (watched?.session === session) watchParent(said, sentAt);
+    if (watched?.session !== session) return;   // cleared meanwhile: the lock stays
+    reopen(session);
+    watchParent(said, sentAt);
   } catch (err) {
     // The server had already ended it.
     if (err instanceof ApiError && err.status === 401 && watched?.session === session) end();

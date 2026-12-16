@@ -80,7 +80,7 @@ const REMOVALS = [
   chrome('a failed request is shown as an empty curriculum', '    return failedCard(render, err);\n', '    reply = { children: [], lessons: [], unavailable: 0 };\n', 16),
   chrome('the failed card has no way to try again', "h('p', {}, h('button', { class: 'plain', id: 'curriculum-again', onclick: (e) => act(e.currentTarget, error, () => render()) }, 'Try again'))", 'null', 16),
   { name: 'a long title pushes the row wider than a phone', file: 'site/style.css', from: 'ul.curriculum-lessons li { display: block; }', to: 'ul.curriculum-lessons li { display: block; white-space: nowrap; }', run: CHROME_TESTS, expect: step(15) },
-  { name: 'a late reply is used after the sign-in changed in another tab', file: 'site/js/api.js', from: '    stillWanted();\n    sameSignIn();\n', to: '', run: CHROME_TESTS, expect: step(17) },
+  { name: 'a late reply is used after the sign-in changed in another tab', file: 'site/js/api.js', from: '    if (!anyScreen) stillWanted();\n    sameSignIn();\n', to: '', run: CHROME_TESTS, expect: step(17) },
 ];
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-curriculum-removals-'));

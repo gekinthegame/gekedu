@@ -362,6 +362,51 @@ try {
     }
   });
 
+  await step('I22 one tab is cleared while the server is answering the other\'s use: the busy tab is not signed out, by its reload or by the first tab\'s button', async () => {
+    await signedIn();
+    await draw(other);
+    await other.waitFor('#dashboard-title');
+    await clockTo(13 * MINUTE);
+    await flag(other, 'hold', '/api/parent/active');
+    await other.send('Page.bringToFront');
+    await theirs.key('Shift', SHIFT);
+    await sleep(150);
+    assert.equal(await other.eval('window.net.waiting.length'), 1);
+    await clockTo(15 * MINUTE + 1 * SECOND);
+    await home.eval("window.dispatchEvent(new Event('pageshow')); true");
+    await ended(home);
+    await flag(other, 'hold', null);
+    await other.eval('window.net.release()');
+    await sleep(150);
+    await look(other);
+    assert.equal(await has(other, '#dashboard-title'), true);
+    await draw(other);
+    await other.waitFor('#dashboard-title');
+    assert.deepEqual(await asParent(other), ['Adabelle']);
+    await home.click('#idle-ended-signin');
+    await home.waitFor('#dashboard-title');
+    assert.deepEqual(await asParent(other), ['Adabelle']);
+  });
+
+  await step('I23 storage refused and an answer lost: the screen is cleared, and the way back lasts until the server\'s limit and no longer', async () => {
+    for (const [minute, role] of [[24, 'parent'], [25, null]]) {
+      await signedIn();
+      await flag(home, 'blind', '1');
+      await clockTo(10 * MINUTE);
+      await flag(home, 'hold', '/api/parent/active');
+      await mine.key('Shift', SHIFT);
+      await sleep(150);
+      assert.equal(await home.eval('window.net.waiting.length'), 1);
+      await at(15 * MINUTE);
+      await ended(home);
+      await flag(home, 'hold', null);
+      await clockTo(minute * MINUTE + 1 * SECOND);
+      await home.click('#idle-ended-signin');
+      await home.waitFor(role ? '#dashboard-title' : '#parent-signin');
+      assert.equal((await sessionOf(home)).role, role);
+    }
+  });
+
   await step('I13 a reply that comes after the limit draws nothing', async () => {
     await signedIn();
     await flag(home, 'hold', '/api/parent/(me|library|curriculum|learning)');
