@@ -107,6 +107,7 @@ export function operatorBillingCard(billing) {
   if (!billing) return null;
   const error = h('p', { class: 'error', id: 'free-access-error', role: 'alert' });
   const done = h('p', { class: 'ok', id: 'free-access-done', role: 'status' });
+  const count = h('strong', { id: 'free-access-count' }, String(billing.freeAccess));
   const reference = h('input', { type: 'text', id: 'free-access-reference', autocomplete: 'off', spellcheck: 'false', maxlength: '40' });
   const set = (on) => (e) => act(e.currentTarget, error, async () => {
     done.textContent = '';
@@ -117,13 +118,14 @@ export function operatorBillingCard(billing) {
       return;
     }
     done.textContent = `${on ? 'Free access given to' : 'Free access taken from'} the family with the reference ${given}.`;
+    count.textContent = String((await api('GET', '/api/operator/overview')).billing.freeAccess);
   });
   return h('section', { class: 'card', id: 'operator-billing' },
     h('h2', {}, 'Subscriptions (test mode)'),
     billing.states.length
       ? h('ul', { class: 'list', id: 'billing-states' }, billing.states.map(({ status, n }) => h('li', { 'data-status': status }, `${status.replaceAll('_', ' ')}: ${n}`)))
       : h('p', { class: 'muted', id: 'billing-states' }, 'No family has subscribed yet.'),
-    h('p', {}, 'Families with free access: ', h('strong', { id: 'free-access-count' }, String(billing.freeAccess))),
+    h('p', {}, 'Families with free access: ', count),
     billing.paidTwice.length ? h('div', { id: 'paid-twice' },
       h('p', { class: 'error' }, 'These families have more than one subscription and may be paying twice. Look for the reference at Stripe and end one:'),
       h('ul', { class: 'list' }, billing.paidTwice.map((ref) => h('li', {}, h('code', {}, ref))))) : null,

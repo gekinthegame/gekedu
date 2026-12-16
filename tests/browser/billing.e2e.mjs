@@ -45,7 +45,8 @@ try {
     page.went = [];
     cdp.listeners.push(({ sessionId, method, params }) => {
       if (sessionId !== page.sessionId || method !== 'Fetch.requestPaused') return;
-      page.went.push(params.request.url);
+      // Chrome asks by itself for the icon of a page it has opened; that is not a page the parent was sent to.
+      if (!params.request.url.endsWith('/favicon.ico')) page.went.push(params.request.url);
       page.send('Fetch.fulfillRequest', { requestId: params.requestId, responseCode: 200, responseHeaders: [{ name: 'content-type', value: 'text/html' }], body: Buffer.from('<title>away</title><p id="away">Not this site.</p>').toString('base64') });
     });
     await page.send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] });
@@ -66,7 +67,7 @@ try {
     const before = home.went.length;
     await home.click(selector);
     await home.waitFor('#away');
-    assert.equal(home.went.length, before + 1, 'one address was opened');
+    assert.equal(home.went.length, before + 1, `one address was opened: ${home.went.slice(before).join(' ')}`);
     return home.went.at(-1);
   };
   /** Stripe sends the parent back to the address it was given. */
@@ -191,7 +192,6 @@ try {
     Object.assign(subscription, { status: 'canceled', ended_at: Math.floor(Date.now() / 1000) });
     await tell('customer.subscription.deleted', subscription);
     await kids.goto(`${server.siteOrigin}/`);
-    await kids.click('.child-choice');
     await kids.tapPictures(PICTURES);
     await kids.waitFor('#student-hello');
     const seen = [await kids.eval('document.body.innerText')];
@@ -247,11 +247,13 @@ try {
     await operator.type('#free-access-reference', ` ${reference.toUpperCase()} `);
     await operator.click('#free-access-give');
     await operator.waitForText('#free-access-done', /^Free access given/);
+    await operator.waitForText('#free-access-count', /^1$/);
     await toHome();
     await state(/^Your family has free access\. There is nothing to pay\.$/);
     assert.deepEqual(await buttons(), ['Past payments']);
     await operator.click('#free-access-take');
     await operator.waitForText('#free-access-done', /^Free access taken/);
+    await operator.waitForText('#free-access-count', /^0$/);
     await operator.shot('billing-operator');
     await toHome();
     await state(/Your subscription ended/);
