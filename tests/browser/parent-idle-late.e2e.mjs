@@ -139,13 +139,14 @@ try {
     const page = await browser.openPage('late', await context());
     await page.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTALL });
     let late = 0;
-    /** Press something whose reply is held back until the page's time is up. */
-    const tooLate = async (reply, press, { code }) => {
+    /** Press something whose reply is held back until the page's time is up; with `clearedFirst`, until the page has been cleared as well. */
+    const tooLate = async (reply, press, { code, clearedFirst = false }) => {
       await flag(page, 'hold', reply);
       await press();
       await waits(page);
       late += 15 * MINUTE + SECOND;
       await flag(page, 'skew', String(late));
+      if (clearedFirst) await cleared(page);
       await release(page);
       await page.eval("window.dispatchEvent(new Event('focus')); true");
       await sleep(200);
@@ -160,7 +161,7 @@ try {
     await signIn();
     await tooLate('/api/session', () => page.eval("location.hash = '#/parent?again'; true"), { code: false });
     await signIn();
-    await tooLate('/api/parent/recovery-code/rotate', () => page.click('#rotate-recovery'), { code: true });
+    await tooLate('/api/parent/recovery-code/rotate', () => page.click('#rotate-recovery'), { code: true, clearedFirst: true });
     await signIn();
     await page.click('#rotate-recovery');
     await page.waitFor('#recovery-code');
