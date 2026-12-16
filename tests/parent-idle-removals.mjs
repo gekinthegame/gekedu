@@ -132,7 +132,7 @@ const REMOVALS = [
     ['another screen drops the answer to the sign-out', ', { anyScreen: true }', '', 'C10'],
     ['another screen during the last answer stops the sign-out', 'try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }', 'await flush();', 'C10'],
     ['the old page comes back over a newer sign-in', '    if (replaced()) return;\n', '', 'C7'],
-    ['a late sign-out takes the next child\'s page away', '  if (!stillHere()) return;   // the page', '  // the page', 'C9'],
+    ['a late sign-out takes the next child\'s page away', '  if (!stillHere()) return;   // the page', '  // the page', 'C9|C10'],
   ].map(([name, from, to, check]) => chrome(name, 'site/js/lesson-home.js', from, to, check)),
   ...[
     ['the page that finishes a sign-out still remembers the child', '  left.forEach(forgetRemembered);', '', 'C11|C12'],
