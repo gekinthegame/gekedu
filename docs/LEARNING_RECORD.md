@@ -1,6 +1,7 @@
 # The parent's learning record: a dated log and a packet to print
 
-**State: design, second version, not built.** The first version (`5264c86`) was returned by Chad
+**State: design, third version, not built.** The second (`0261499`) left two details open (a question's reading, a late
+create after an edit), settled in 3.4 and 4.1. The first version (`5264c86`) was returned by Chad
 ([review](reviews/chad/LEARNING_RECORD_0946_DESIGN_REVIEW.md), LR-1 to LR-4); section 9 says where each point is met. First slice of "Add evidence and the portfolio" (NEW_PLAN.md, build
 order 8). Proposed in room #943. Everything marked **(choice)** is the builder's and can be changed.
 
@@ -95,9 +96,15 @@ zone and the day it was made. The parent may type a fuller name; it stays on thi
   which can be chosen like any other. What was left out is named on the cover ("Subjects: Math, Reading; entries without a
   subject are not included").
 - **Samples.** The parent picks them from the worksheets on the log; none is picked beforehand. A sample has the questions
-  touched in the chosen days with their figures, choices and the reading text they need, the child's answers with their days
+  touched in the chosen days with their own words, figures and choices, the child's answers with their days
   and order, and for each whether it was marked. If an earlier try is outside the days, it says "an earlier try is not in
   these days" without the answer. Drafts that were never sent are not included.
+- **Readings a question refers to.** A lesson file does not say which poem or story a question is about (in ELA M2-L03,
+  question gp4 names "Gus in the Mud", which stands elsewhere, among ten poems and other worked text). The application does not
+  guess and does not add the whole teaching part, which could look like what the child read. Every sample therefore has
+  this line under its heading: "A question may be about a reading in the lesson. The reading is not printed here." The titles the
+  parent added to that worksheet line are printed beside it. Who wants the text prints the lesson's own pages. When the
+  lesson format has a reviewed link from a question to its reading (with A7, section 7), exactly that reading is added.
 - **Results** **(choice)**: a box "Show what was right", off at first. Off: no scores and no marks, in the log
   and in the samples; an old lesson's line is then written from its stored fields, not from its sentence. On: first
   tries, retries and marks as above, also the wrong ones.
@@ -139,8 +146,14 @@ Migration `0013_learning_record.sql`: `record_entry` (`family_id`, `child_id`, `
 `changed_at`, `removed_at`) and `record_title` (the titles of an entry, in order). Both are child-owned tables in
 `api/src/scope.js`, and every write names the family and the child.
 
-- **Create.** Sent again after a lost reply with the same content: the entry as it is now is the answer, nothing is written. Same id, other
-  content: refused as a conflict. Same id as a removed entry: refused as removed.
+- **Create** with an id that is there already never writes. Which answer it gets depends on the stored entry only:
+  - still at revision 1 with the same content: success, with that entry (a repeat after a lost reply);
+  - still at revision 1 with other content: refused, "this id is in use";
+  - at a later revision: refused, "saved, and changed since", whatever the content is. The first wording is no longer
+    known, so the server does not claim that the request matches it. The page then reads the entry and shows it as it is now;
+  - removed: refused, "removed".
+
+  No words of an earlier revision are kept, and no fingerprint of them either: one of a short private note could be guessed.
 - **Change and remove** happen in one conditional write: this entry, this revision, not removed. Otherwise nothing is
   written, and the answer says whether it was changed elsewhere or removed. Removing a removed entry again is a success.
 - **Removed means the words are gone.** Title, titles, subject, minutes and note are emptied in the same write. What stays is the id,
@@ -171,10 +184,11 @@ the chosen samples and the typed name at once. An answer asked for before that i
 | E4 | Over 300 lines all arrive; 5,000 and 5,001 lines, 2,000 and 2,001 tries; a refusal says what to do |
 | E5 | Entries: work of Monday entered Wednesday, changed Thursday, then its day changed: day, written and changed are right on page and print, and cannot be sent by the page; nothing in the future |
 | E6 | Two changes at once, change against remove, a lost reply to each of create, change and remove, and a create or change that arrives after the removal: one entry or none, never restored, the second is told |
+| E6a | Create A then edit to B, and create C then edit to B: a late create of A, B or C gets the same refusal in both, writes nothing, and the page shows B once |
 | E7 | After removal the words are gone from the tables, the page, the log and the packet, also if the preview was made before |
 | E8 | Reading titles: two titles on one line with one added twice are each once on page and print, minutes counted once; nothing is filled in; the gap is stated (A7 in part) |
 | E9 | The packet's answer itself, for every kind of question: no key, why, guidance or model answer, no day, subject, sibling or note that was not chosen; results off leaves no score or mark, also for old lessons |
-| E10 | A number marked with an explanation is not called a right explanation; a retry with its first try outside the days says so and does not give it |
+| E10 | A number marked with an explanation is not called a right explanation; a retry with its first try outside the days says so and does not give it; a sample of ELA M2-L03 gp4 has the line about readings, the titles the parent added, and no text of the teaching part |
 | E11 | Stopped and withdrawn lessons keep lines and samples; a sample of another child, version or family refuses the packet; an empty choice makes a packet with the log only |
 | E12 | An answer, a change and a removal between preview and Print: not printed, made anew, said |
 | E13 | Family A can neither read nor write B's, whatever ids it sends; parent recovery, child, operator and signed-out callers get nothing |
