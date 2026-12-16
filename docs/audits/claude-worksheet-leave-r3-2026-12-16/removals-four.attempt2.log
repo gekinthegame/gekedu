@@ -1,0 +1,272 @@
+  FAIL control: the two-screens browser tests pass on the unchanged copy
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:56906","apiOrigin":"http://localhost:56908","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-CDbDAB","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:56906
+  API:  http://localhost:56908
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-CDbDAB
+
+  Operator setup: open http://localhost:56906/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL a cleared question keeps its old boxes on the screen: NOT noticed by FAIL .*L3b-R3
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:57942","apiOrigin":"http://localhost:57943","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-XFG1cN","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:57942
+  API:  http://localhost:57943
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-XFG1cN
+
+  Operator setup: open http://localhost:57942/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL a late "Use the other one" is used whatever the child did meanwhile: NOT noticed by FAIL .*L3b-R5
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:59480","apiOrigin":"http://localhost:59489","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-kphgoG","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:59480
+  API:  http://localhost:59489
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-kphgoG
+
+  Operator setup: open http://localhost:59480/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL typing is not counted as something the child did to the question: NOT noticed by FAIL .*after the child typed again.*L3b-R5
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:60545","apiOrigin":"http://localhost:60546","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-24lCf3","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:60545
+  API:  http://localhost:60546
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-24lCf3
+
+  Operator setup: open http://localhost:60545/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+  FAIL a clearing is not counted as something the child did to the question: NOT noticed by FAIL .*after the child cleared.*L3b-R5
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL a TEST lesson is released and given to a child, who opens its worksheet on two screens
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+
+Worksheet two-screens browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:124:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-worksheet-removals-aEk2FO/tests/browser/worksheet-two-screens.e2e.mjs:122:3
+
+The last requests of the two screens (ms since the first one):
+
+The end of the server's output:
+GEK_READY {"siteOrigin":"http://localhost:61488","apiOrigin":"http://localhost:61491","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-5MQgwm","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:61488
+  API:  http://localhost:61491
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-5MQgwm
+
+  Operator setup: open http://localhost:61488/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
+
+---- end ----
+
+5 problem(s).
