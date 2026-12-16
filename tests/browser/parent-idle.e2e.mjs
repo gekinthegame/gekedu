@@ -151,6 +151,15 @@ try {
     await ended(home);
     await sleep(150);
     assert.equal(await everythingSent(home), before, 'the press added no child and sent nothing');
+    // A screen reader presses a button with a click alone: no pointer and no key comes before it. The
+    // button is not in a form, so nothing but the page itself keeps this click from acting.
+    await signedIn();
+    await clockTo(40 * MINUTE);
+    const sentBefore = await everythingSent(home);
+    await home.click('#rotate-recovery');
+    await ended(home);
+    await sleep(150);
+    assert.equal(await everythingSent(home), sentBefore, 'a click alone does not act either');
   });
 
   await step('I12 without a connection Stay signed in says that it failed and the box stays; at the limit the screen is cleared', async () => {
