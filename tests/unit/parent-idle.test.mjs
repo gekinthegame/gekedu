@@ -62,10 +62,11 @@ test('I2: use moves the limit on, up to the 8-hour limit and never past it', () 
   while (clock.t + 14 * MINUTE < began + 8 * HOUR) {
     clock.t += 14 * MINUTE;
     const said = await inUse(parent);
-    assert.deepEqual([said.status, said.json.idle], [200, { limitMs: LIMIT, leftMs: LIMIT }]);
+    const endsInMs = began + 8 * HOUR - clock.t;
+    assert.deepEqual([said.status, said.json.idle], [200, { limitMs: LIMIT, leftMs: Math.min(LIMIT, endsInMs), endsInMs }]);
   }
   clock.t = began + 8 * HOUR - 1;
-  assert.equal((await inUse(parent)).status, 200);
+  assert.deepEqual((await inUse(parent)).json.idle, { limitMs: LIMIT, leftMs: 1, endsInMs: 1 }, 'the time left is cut by the 8 hours');
   clock.t += 1;
   assert.deepEqual(reply(await parent.get('/api/parent/me')), refused);
 }));
@@ -170,7 +171,7 @@ test('I6: a sign-in from before the upgrade keeps its row and ends by the time i
     const clock = { t: START + LIMIT - 1 };
     const browser = new DirectBrowser(db, clock);
     browser.cookies.set('gek_s', 'an-old-token');
-    assert.deepEqual((await sessionOf(browser)).idle, { limitMs: LIMIT, leftMs: 1 });
+    assert.deepEqual((await sessionOf(browser)).idle, { limitMs: LIMIT, leftMs: 1, endsInMs: 8 * HOUR - LIMIT + 1 });
     clock.t += 1;
     assert.equal((await sessionOf(browser)).role, null);
     clock.t -= 1;
@@ -184,12 +185,12 @@ test('I6: a sign-in from before the upgrade keeps its row and ends by the time i
 });
 
 test('I7: only a parent is told the time left; the replies that sign a parent in say it too', () => withFamily(async ({ db, clock, parent, passkey, student }) => {
-  const whole = { limitMs: LIMIT, leftMs: LIMIT };
+  const whole = { limitMs: LIMIT, leftMs: LIMIT, endsInMs: 8 * HOUR };
   const made = await signIn(parent, passkey);
   const now = await sessionOf(parent);
   assert.deepEqual([made.sessionId, made.idle, now.sessionId, now.idle], [now.sessionId, whole, now.sessionId, whole]);
   clock.t += 5 * MINUTE;
-  assert.deepEqual((await sessionOf(parent)).idle, { limitMs: LIMIT, leftMs: 10 * MINUTE });
+  assert.deepEqual((await sessionOf(parent)).idle, { limitMs: LIMIT, leftMs: 10 * MINUTE, endsInMs: 8 * HOUR - 5 * MINUTE });
   assert.equal((await sessionOf(student)).idle, null);
   assert.equal((await sessionOf(new DirectBrowser(db, clock))).idle, null);
 
@@ -207,22 +208,14 @@ test('I7: only a parent is told the time left; the replies that sign a parent in
   assert.deepEqual([finished.sessionId, finished.idle], [(await sessionOf(recovering)).sessionId, whole]);
 }));
 
-test('a sign-out for want of use is recorded as that, only for a parent; ended sign-ins are cleared away', () => withFamily(async ({ db, clock, parent, passkey, student, familyId }) => {
-  const events = () => db.sqlite.prepare("SELECT event, role FROM audit_event WHERE family_id = ? AND event IN ('logout', 'parent_idle_signed_out') ORDER BY id").all(familyId).map((r) => `${r.role} ${r.event}`);
+test('sign-ins that ended for want of use are cleared away', () => withFamily(async ({ db, clock, parent, passkey }) => {
   const { sessionId } = await signIn(parent, passkey);
-  assert.deepEqual((await parent.post('/api/logout', { session: sessionId, idle: true })).json, { ok: true, ended: true });
-  await signIn(parent, passkey);
-  await parent.post('/api/logout', {});
-  await student.post('/api/logout', { idle: true });
-  assert.deepEqual(events(), ['parent parent_idle_signed_out', 'parent logout', 'student logout']);
-
-  const stale = new DirectBrowser(db, clock);
-  const old = await signIn(stale, passkey);
-  const left = () => db.sqlite.prepare('SELECT COUNT(*) AS n FROM session WHERE public_id = ?').get(old.sessionId).n;
+  const left = () => db.sqlite.prepare('SELECT COUNT(*) AS n FROM session WHERE public_id = ?').get(sessionId).n;
+  const visitor = new DirectBrowser(db, clock);
   clock.t += LIMIT - 1;
-  await parent.post('/api/parent/login/begin', {});
+  await visitor.post('/api/parent/login/begin', {});
   assert.equal(left(), 1);
   clock.t += 1;
-  await parent.post('/api/parent/login/begin', {});
+  await visitor.post('/api/parent/login/begin', {});
   assert.equal(left(), 0);
 }));

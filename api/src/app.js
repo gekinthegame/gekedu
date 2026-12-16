@@ -156,7 +156,7 @@ async function newSession(c, role, lifetimeMs, { familyId = null, childId = null
   // The family written here comes from the server (a verified passkey, recovery code, or device).
   const statement = (role.startsWith('operator') ? crossFamily(c.db, 'operator') : crossFamily(c.db, 'resolve-session')).stmt(sql, ...args);
   const setCookie = cookie(cookieFor(role), token, { maxAgeSeconds: Math.ceil(lifetimeMs / 1000), secure: c.config.cookieSecure });
-  return { statement, setCookie, tokenHash, publicId };
+  return { statement, setCookie, tokenHash, publicId, expiresAt: c.now + lifetimeMs };
 }
 
 async function resolveDevice(c) {
@@ -180,7 +180,7 @@ async function resolveSession(c, cookieName = SESSION_COOKIE) {
   if (cookieFor(row.role) !== cookieName) return null;
   // A student session is only valid on the approved computer it was created on, for that family.
   if (row.role === 'student' && (!c.device || c.device.id !== row.device_id || c.device.familyId !== row.family_id)) return null;
-  return { tokenHash: row.token_hash, publicId: row.public_id, role: row.role, familyId: row.family_id, childId: row.child_id, deviceId: row.device_id, activeAt: row.active_at };
+  return { tokenHash: row.token_hash, publicId: row.public_id, role: row.role, familyId: row.family_id, childId: row.child_id, deviceId: row.device_id, activeAt: row.active_at, expiresAt: row.expires_at };
 }
 
 async function newChallengeRow(c, purpose, { boundSession = null, familyId = null, data = null } = {}) {
@@ -260,7 +260,7 @@ route('GET', '/api/session', PUBLIC, async (c) => {
     // Not secret: names this sign-in so a later sign-out can say which one it means.
     sessionId: s?.publicId ?? null,
     // For a parent: how long without use ends this sign-in, and how much of that is left.
-    idle: s?.role === 'parent' ? idleFor(c, s.activeAt) : null,
+    idle: s?.role === 'parent' ? idleFor(c, s) : null,
     family: s?.familyId ?? null,
     child: s?.childId ?? null,
     deviceApproved: Boolean(c.device),
@@ -283,8 +283,7 @@ route('POST', '/api/logout', PUBLIC, async (c) => {
   if (!session || (named && named !== session.publicId)) return { ok: true, ended: false };
   await c.db.batch([
     crossFamily(c.db, 'resolve-session').stmt('DELETE FROM session WHERE token_hash = ?', session.tokenHash),
-    // A sign-out the page made because nobody was using it says so in the record.
-    auditStmt(c, c.body.idle === true && session.role === 'parent' ? 'parent_idle_signed_out' : 'logout', null, { role: session.role, familyId: session.familyId }),
+    auditStmt(c, 'logout', null, { role: session.role, familyId: session.familyId }),
   ]);
   c.setCookies.push(cookie(which, '', { maxAgeSeconds: 0, secure: c.config.cookieSecure }));
   return { ok: true, ended: true };

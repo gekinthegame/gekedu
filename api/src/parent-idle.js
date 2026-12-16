@@ -8,13 +8,13 @@ import { HttpError } from './http.js';
 export const idleEnded = (c, activeAt) => activeAt <= c.now - c.config.parentIdleMs;
 
 /** What a page is told: lengths of time, never clock times, so that a wrong clock there does not matter. */
-export const idleFor = (c, activeAt) => ({
-  limitMs: c.config.parentIdleMs,
-  leftMs: Math.max(0, Math.min(c.config.parentIdleMs, activeAt + c.config.parentIdleMs - c.now)),
-});
+export const idleFor = (c, { activeAt, expiresAt }) => {
+  const endsInMs = Math.max(0, expiresAt - c.now);
+  return { limitMs: c.config.parentIdleMs, leftMs: Math.max(0, Math.min(activeAt + c.config.parentIdleMs - c.now, endsInMs)), endsInMs };
+};
 
 /** For the replies that make a parent's sign-in: which one it is, and its time. */
-export const newlySignedIn = (c, session) => ({ sessionId: session.publicId, idle: idleFor(c, c.now) });
+export const newlySignedIn = (c, session) => ({ sessionId: session.publicId, idle: idleFor(c, { activeAt: c.now, expiresAt: session.expiresAt }) });
 
 export function registerParentIdle({ route, PARENT }) {
   // "A person is using this page." Names the sign-in it means, so a message sent late from a page
@@ -26,10 +26,10 @@ export function registerParentIdle({ route, PARENT }) {
     const row = await crossFamily(c.db, 'resolve-session').first(
       `UPDATE session SET active_at = MAX(COALESCE(active_at, created_at), ?)
        WHERE token_hash = ? AND role = 'parent' AND expires_at > ? AND COALESCE(active_at, created_at) > ?
-       RETURNING active_at`,
+       RETURNING active_at AS activeAt, expires_at AS expiresAt`,
       c.now, c.session.tokenHash, c.now, c.now - c.config.parentIdleMs,
     );
     if (!row) throw new HttpError(401, 'not_signed_in');
-    return { ok: true, sessionId: c.session.publicId, idle: idleFor(c, row.active_at) };
+    return { ok: true, sessionId: c.session.publicId, idle: idleFor(c, row) };
   });
 }

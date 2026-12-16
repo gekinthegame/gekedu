@@ -1,7 +1,7 @@
 # Parent sign-out after a time without use
 
 **Owner's word:** asked for on November 30; "yes start the auto parent sign out" on December 15, 2026.
-**State:** design, for review before any code. Nothing here is built.
+**State:** design, revised after Chad's review of the first version (room message #693).
 
 ## 1. What it is for
 
@@ -26,19 +26,20 @@ enough to matter. The owner may set other numbers.
 
 ## 3. What counts as use
 
-On a grown-up's screen of the parent: pressing a key, a press or touch, and scrolling (the wheel, a
-drag, or the page itself moving, which is how scrolling over a print page shows itself).
+On a grown-up's screen of the parent: pressing a key, a press or touch, turning the wheel, and dragging
+a finger, also over a print page in its frame.
 
 These do **not** count:
-- **Moving the mouse,** which a bumped desk can do.
+- **Moving the mouse,** which a bumped desk can do, and **the page moving by itself:** a scroll made by
+  the browser or the program is not a person. Dragging the scroll bar alone may not be seen; the warning
+  covers that.
 - **Anything on a child's page.** The parent's sign-in may still be in the browser while a child picks
   a name; a child's taps must never keep it alive.
 - **Requests by themselves.** Opening a page, or the browser restoring its tabs, is not proof of a
   person. Only the page's own "in use" message and signing in move the time on.
-- **Anything done while the warning shows,** except its **Stay signed in** button. A stray key must not
-  answer the question.
+- **Anything done while the warning shows,** except its **Stay signed in** button.
 - **A press or key that arrives after the time is up,** for example the first one after the computer
-  wakes. It finds the parent signed out.
+  wakes. It finds the parent signed out, and does nothing else.
 
 ## 4. The server decides
 
@@ -54,50 +55,61 @@ the upgrade keeps.
   does; if another is in force it is refused (`409 different_sign_in`) and moves nothing. The write is
   one statement that requires the sign-in to be a parent's and still alive, by both limits, at that
   moment: an ended sign-in can never be brought back. Time never moves backwards.
-- **What a page is told:** `GET /api/session` gains `idle: { limitMs, leftMs }` for a parent, and
-  `null` for everyone else. The three replies that make a parent's sign-in (sign-up, sign-in, finished
-  recovery) and the "in use" reply carry `sessionId` and `idle` too. Times are lengths, not clock
-  times, so a wrong clock on the computer does not matter.
-- **Housekeeping** removes parents' sign-ins that ended this way.
-- **The record:** a sign-out the page makes at the time limit is recorded as `parent_idle_signed_out`
-  and not as `logout`. Sign-ins that simply lapse on the server are not recorded, as today for the
-  8-hour limit.
+- **What a page is told:** `GET /api/session` gains `idle: { limitMs, leftMs, endsInMs }` for a parent,
+  and `null` for everyone else. `leftMs` is what is left by **both** limits; `endsInMs` is what is left
+  of the 8 hours. The three replies that make a parent's sign-in (sign-up, sign-in, finished recovery)
+  and the "in use" reply carry `sessionId` and `idle` too. Times are lengths, not clock times, so a
+  wrong clock on the computer does not matter.
+- **Housekeeping** removes parents' sign-ins that ended this way. Sign-ins that lapse are not recorded,
+  as today for the 8-hour limit.
 
 A request the server has already accepted is finished, even if the time runs out while it works.
 
 ## 5. The page
 
-A new file, `site/js/idle.js`, watches while a parent's screen is showing: the home screen, and
-everything opened from it, and the screen that shows a new recovery code.
+A new file, `site/js/idle.js`, watches while a parent's screen is showing: the home screen, everything
+opened from it, and the screen that shows a new recovery code.
 
-1. **One time for all tabs.** The last use is kept in browser storage as
-   `gek_parent_active_v1 { session, at }`: an opaque id and a time, no name. A tab left alone does not
-   sign out a parent who is busy in another, and use in one tab closes the warning in the others.
-   A time stored for a different sign-in, or one in the future, is ignored.
+1. **The page keeps the time the server gave it,** counted from when it *sent* the request, so it
+   never believes in more time than the server does. Use that the server has not yet confirmed is only
+   waiting; it does not lengthen anything.
 2. **Telling the server.** The first use is sent at once, and after that at most once a minute; a use
-   in between is sent when the minute is over, or when the page is hidden. So the server may end a
-   sign-in up to a minute later than the page does, never earlier while the server can be reached.
-3. **At the time limit,** before anything else: the screen is cleared, work that is still waiting for a
-   reply is dropped (the existing rule for replies that come late), and the tab forgets the chosen
-   child. Then the server is told to end that sign-in, by name. Other tabs clear themselves as they do
-   for any sign-out.
-4. **Sleep and hidden tabs.** Timers stop in sleep and run slowly in hidden tabs, so the time is also
-   checked when the page becomes visible, gets the focus or is restored, and before any use is counted.
-   The old screen may be visible for an instant on waking, before the browser lets the page act.
-5. **No connection.** The screen is cleared on time all the same. The page says that the server could
-   not be told; the server ends the sign-in by its own clock. If "in use" cannot be sent, the page goes
-   on, and the server may then end the sign-in first; the next request shows the sign-in screen.
-6. **Storage refused.** Each tab counts alone, so a tab left alone can sign the parent out of the
-   others. That errs on the safe side and is accepted.
-7. **The computer's clock is moved back.** The page may then close late. The server does not.
+   in between is sent when the minute is over. Waiting use is forgotten, not sent, when the warning
+   opens, when the time is up, when the sign-in changes, when the screen is no longer a parent's, and
+   when it is more than about a minute old, as after sleep.
+3. **All tabs share the confirmed time,** in browser storage as `gek_parent_until_v1 { session, until }`:
+   an opaque id and a time, no name. A tab takes a later time from there only for its own sign-in and
+   never more than the limit from now. Use in one tab closes the warning in the others.
+4. **When the time is up the page only clears itself.** It drops work still waiting for a reply (the
+   existing rule for late replies), forgets the chosen child and says why. **It sends nothing:** the
+   server ends the sign-in by its own clock at the same moment or just after. So a tab that knows less
+   than another, for example because storage is refused, can clear only its own screen and can never
+   sign out a parent who is busy elsewhere; its button then leads straight back in. No reply of ours
+   can arrive late and disturb whoever signs in next.
+5. **Sleep and hidden tabs.** Timers stop in sleep and run slowly in hidden tabs, so the time is also
+   checked when the page becomes visible, gets the focus or is restored, and before any press or key is
+   acted on. The old screen may be visible for an instant on waking, before the browser lets the page act.
+6. **No connection.** The time the server gave runs out and the screen is cleared, also if the parent
+   was using it: without the server the page cannot know that the sign-in still holds.
+7. **The computer's clock is moved back.** The page may then close late, by the limit at most. The
+   server does not.
 
-**The warning** is an `alertdialog` with the focus on "Stay signed in", and gives the focus back when it
-closes. It says how long is left when it opens and is not read out every second. What is behind it
-cannot be reached with the keyboard. With "reduce motion" nothing moves.
+**The warning** is an `alertdialog`. It says how long is left when it opens and is not read out every
+second. The focus goes to its heading, not to a button, so a key that is being held or typed answers
+nothing, and presses in the first half second are not taken. What is behind it cannot be reached.
+**Stay signed in** asks the server and closes the box only when the server has agreed; if that fails
+the box says so and stays. The focus then goes back to where it was. If it is the 8 hours that are
+running out, the box says that instead and offers no Stay button, since nothing can lengthen them.
+**Sign out now** is the ordinary sign-out.
 
 **What is lost.** Anything typed and not sent, such as a child's name. If a new recovery code was on the
 screen, it is gone from the screen and still valid; the sign-out screen says in that case that a parent
 who had not written it down can make a new one after signing in.
+
+**A fault found on the way** (Chad, room message #693), in today's program: a sign-out's reply removes
+the cookie. If it arrives late, after the next person has signed in, it removes *their* cookie. The
+sign-in it meant is already gone from the server, so the reply need not touch the cookie at all. This is
+corrected in a commit of its own.
 
 ## 6. Not in this slice
 
@@ -112,21 +124,22 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | Check | What must be true | How |
 |---|---|---|
 | I1 | A parent's sign-in works just before 15 minutes without use and is refused at 15 minutes, on **every** parent route, taken from the written route list | unit, clock |
-| I2 | "In use" moves the limit on; it never passes the 8-hour limit; it cannot bring back an ended sign-in, also when two arrive together; time does not go backwards | unit, clock |
+| I2 | "In use" moves the limit on; it never passes the 8-hour limit; it cannot bring back an ended sign-in, also when two arrive together; the time left is cut by both limits; time does not go backwards | unit, clock |
 | I3 | Parent requests without "in use", and `GET /api/session`, do not move the limit | unit, clock |
 | I4 | "In use" that names another sign-in is refused and moves neither; a child, the operator, a recovery sign-in and a visitor are refused | unit, route list |
 | I5 | A child's, the operator's and a recovery sign-in last exactly as long as before | unit, clock |
 | I6 | The upgrade keeps every earlier row; a sign-in from before it ends by its creation time; a backup is kept | upgrade test |
 | I7 | `idle` is given to parents only and names nobody; the setting is checked like the others | unit |
-| I8 | The warning comes in the last minute; "Stay signed in" keeps the screen and what was typed; "Sign out now" signs out; a key or press elsewhere does not answer it | Chrome, short limits |
-| I9 | At the limit the screen is cleared before the server is told, the server then refuses the old sign-in, and the reason is shown | Chrome, server held |
-| I10 | Two tabs: use in one keeps the other and closes its warning; at the limit both are cleared; a different parent who signed in meanwhile is not signed out | Chrome |
-| I11 | A jump in time with the timers stopped (sleep): the first press signs out and does not act on what it pressed | Chrome |
-| I12 | No connection at the limit: the screen is cleared and the page says what it could not do | Chrome |
+| I8 | The warning comes in the last minute; "Stay signed in" keeps the screen and what was typed; "Sign out now" signs out; a key held from before, a key or a press elsewhere does not answer it; with the 8 hours running out it offers no Stay | Chrome, short limits |
+| I9 | At the limit the screen is cleared and the reason shown, nothing is sent, and the server refuses the old sign-in; time is counted from the sending of a request whose reply is slow | Chrome |
+| I10 | Two tabs: use in one keeps the other and closes its warning; at the limit both are cleared; a tab that cannot see the other's use clears itself and does not end the other's sign-in; a different parent who signed in meanwhile is not disturbed | Chrome |
+| I11 | A jump in time with the timers stopped (sleep): the first press finds the parent signed out and does not act on what it pressed; use from before the sleep is not sent | Chrome |
+| I12 | No connection: Stay signed in says it failed and the box stays; at the limit the screen is cleared | Chrome |
 | I13 | A reply that comes after the limit draws nothing | Chrome |
 | I14 | Presses on a child's page do not keep the parent signed in; a child's lesson is never interrupted by this | Chrome |
-| I15 | Scrolling over a print page counts as use; moving the mouse does not | Chrome |
+| I15 | Turning the wheel over a print page counts as use; moving the mouse, and a scroll made by the program, do not | Chrome |
 | I16 | The warning at 320 px with doubled text: both buttons reachable, focus held and given back | Chrome |
+| I19 | A sign-out reply held back until the next person has signed in does not sign that person out | unit, Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |
 | I18 | The whole unit and browser suites, scope and publish checks pass; scanner 90 or more for each scope | suites |
 
