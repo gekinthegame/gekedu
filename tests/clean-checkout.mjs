@@ -36,7 +36,7 @@ try {
     await new Promise((r) => setTimeout(r, 50));
   }
   const info = JSON.parse(output.split('\n').find((l) => l.startsWith('GEK_READY ')).slice(10));
-  assert.deepEqual(info.migrationsApplied, ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql'], 'a fresh database was created and migrated');
+  assert.deepEqual(info.migrationsApplied, ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0014_games.sql'], 'a fresh database was created and migrated');
   assert.equal(info.operatorSetUp, false);
   assert.equal(path.resolve(info.dataDir), path.resolve(await import('node:fs').then((fs) => fs.realpathSync(copy)), '.local-data-v2'));
   assert.match(output, /Operator setup: open http:\/\/localhost:\d+\/#\/operator and enter this one-time code/);

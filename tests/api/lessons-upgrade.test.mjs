@@ -19,6 +19,8 @@ import { migrate } from '../../tools/lib/migrate.mjs';
 const NEW_TABLES = ['library_lesson', 'library_lesson_file', 'library_lesson_event', 'child_library_lesson', 'worksheet_try', 'worksheet_draft'];
 // From the payments migration, which has its own upgrade check (tests/unit/billing.test.mjs).
 const BILLING_TABLES = ['family_billing', 'billing_notice'];
+// From the games migration (tests/unit/games.test.mjs, G15).
+const GAME_TABLES = ['library_game', 'library_game_content', 'library_game_file', 'library_game_preview', 'library_game_event', 'library_lesson_game', 'child_lesson_game'];
 function readDatabase(file, read) {
   const db = new DatabaseSync(file, { readOnly: true });
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
@@ -72,7 +74,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0014_games.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
       for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);
@@ -81,7 +83,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, ...GAME_TABLES].sort());
     assert.equal(earlierRows(file, tables), before, 'every earlier row is as it was');
     const drafts = readDatabase(file, (all) => all('SELECT lesson_id, version, state FROM library_lesson'));
     assert.deepEqual(drafts, [{ lesson_id: LESSON, version: 1, state: 'draft' }], 'the lesson folder arrived as a draft');

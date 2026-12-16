@@ -17,7 +17,12 @@ const STATE = { draft: 'Draft (no family can see it)', released: 'Released (pare
 const BLOCKER = {
   recheck_needed: 'It was accepted by an earlier lesson checker. Put its folder back in content/lessons and start the server again, so it is checked again.',
   test_lessons_not_allowed: 'It is a test lesson with no theme, and this server does not allow test lessons.',
-  games_not_available: 'It names a game. Lessons with a game cannot be released until games can draw a lesson’s questions.',
+  game_not_here: 'It names a game that is not in the library on this computer.',
+  game_differs: 'It names a game version whose files are not the ones in the library.',
+  game_not_released: 'The game it names is not released yet.',
+  game_withdrawn: 'The game it names was withdrawn.',
+  game_lacks_parts: 'The game it names cannot show everything this lesson asks of it.',
+  game_not_played_with_lesson: 'The game has not been played to its end with this lesson yet.',
 };
 /**
  * A tap that opens one lesson. From the tap on, anything this page asked for earlier is out of

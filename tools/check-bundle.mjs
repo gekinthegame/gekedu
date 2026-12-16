@@ -181,6 +181,7 @@ function checkFiles(c, files) {
     if (!text(entry.origin)) c.bad(`${entry.path}: origin is missing`);
     if (!text(entry.licence)) c.bad(`${entry.path}: licence is missing`);
     const bytes = checkBytes(c, entry.path, entry, 'file');
+    if (bytes) c.contents.push({ path: entry.path, kind: 'file', type: entry.type, sha256: entry.sha256, bytes });
     if (bytes && TEXT.has(ext)) inspectText(c, entry.path, ext, bytes.toString('utf8'));
   }
 }
@@ -189,7 +190,8 @@ function checkEngines(c, engines) {
   for (const entry of engines) {
     if (path.extname(entry.file) !== '.js') c.bad(`${entry.file}: an engine file is a .js file`);
     for (const key of ['name', 'version', 'licence', 'source']) if (!text(entry[key])) c.bad(`engine ${entry.file}: ${key} is missing`);
-    checkBytes(c, entry.file, entry, 'engine');
+    const bytes = checkBytes(c, entry.file, entry, 'engine');
+    if (bytes) c.contents.push({ path: entry.file, kind: 'engine', type: TYPES['.js'], sha256: entry.sha256, bytes });
   }
 }
 
@@ -209,12 +211,15 @@ function checkFolder(c) {
 
 /**
  * @param {string} dir the bundle folder
- * @returns {{ problems: string[], notes: string[], manifest: object|null, manifestSha256: string|null }}
+ * @returns {{ problems: string[], notes: string[], manifest: object|null, manifestSha256: string|null, manifestText: string|null,
+ *   contents: { path: string, kind: 'file' | 'engine', type: string, sha256: string, bytes: Buffer }[] }} `contents` are the very
+ *   bytes that were checked, for whoever stores them: nothing is read a second time
  */
 export function checkBundle(dir) {
   const problems = [];
   const notes = [];
-  const result = (manifest = null, manifestSha256 = null) => ({ problems, notes, manifest, manifestSha256 });
+  const contents = [];
+  const result = (manifest = null, manifestSha256 = null, manifestText = null) => ({ problems, notes, manifest, manifestSha256, manifestText, contents });
   if (!existsSync(dir) || !lstatSync(dir).isDirectory()) { problems.push(`${dir} is not a folder`); return result(); }
   const manifestFile = path.join(dir, 'manifest.json');
   if (!existsSync(manifestFile) || !lstatSync(manifestFile).isFile()) { problems.push('there is no manifest.json'); return result(); }
@@ -226,11 +231,11 @@ export function checkBundle(dir) {
 
   checkFields(m, bad);
   const { listed, files, engines } = indexEntries(m, bad);
-  const c = { dir, problems, notes, bad, listed };
+  const c = { dir, problems, notes, bad, listed, contents };
   checkFiles(c, files);
   checkEngines(c, engines);
   checkFolder(c);
-  return result(m, sha256(manifestBytes));
+  return result(m, sha256(manifestBytes), manifestBytes.toString('utf8'));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -13,6 +13,7 @@
 import { HttpError } from './http.js';
 import { randomToken, sha256Hex, utf8, concatBytes } from './util.js';
 import { shared } from './scope.js';
+import { pairing, bindingWrite } from './game-bindings.js';
 
 export const LESSON_PATH = /^(lesson\.json|key\.json|print\/[a-z0-9][a-z0-9._-]{0,60}\.(html|css))$/;
 export const LESSON_ID = /^grade-(k|[1-5])\/[a-z][a-z0-9-]{0,30}\/[a-z0-9][a-z0-9-]{0,40}$/;
@@ -128,15 +129,32 @@ export async function importLessonDrafts(rawDb, config, checkedFolders, now) {
   return problems;
 }
 
-/** Why a draft cannot be released as things stand, as codes the screen puts into words. */
-export function releaseBlockers(c, row) {
+/**
+ * The game a lesson version names (docs/LESSON_FORMAT.md 3.9), from its stored lesson.json, or null.
+ * @returns {Promise<{ gameId: string, version: number, manifestSha256: string, itemTypes: string[], roles: string[] } | null>}
+ */
+export async function pinOf(db, row) {
+  if (row.has_game !== 1) return null;
+  const file = await db.first("SELECT content FROM library_lesson_file WHERE lesson_id = ? AND version = ? AND path = 'lesson.json'", row.lesson_id, row.version);
+  const { bundleId, version, manifestSha256, itemTypes, roles } = JSON.parse(new TextDecoder().decode(fromBase64(file.content))).game;
+  return { gameId: bundleId, version, manifestSha256, itemTypes, roles };
+}
+
+/**
+ * Why a draft cannot be released as things stand, as codes the screen puts into words, and what its
+ * game is released with. A lesson that names a game waits for that exact game to be released and
+ * played with this lesson (docs/LESSON_FORMAT_L5.md section 3).
+ */
+async function releaseState(c, row) {
   const blockers = [];
   if (row.checker !== c.env.lessonChecker) blockers.push('recheck_needed');
   if (row.test_lesson === 1 && !c.config.allowTestPacks) blockers.push('test_lessons_not_allowed');
   // A pinned theme does not block: the import held the pin to the theme kit on this computer, and
-  // this part draws nothing of a theme. A game does, until games can draw a lesson's questions (L5).
-  if (row.has_game === 1) blockers.push('games_not_available');
-  return blockers;
+  // this part draws nothing of a theme.
+  const pin = await pinOf(shared(c.db), row);
+  if (!pin) return { blockers, pin, preview: null };
+  const pair = await pairing(shared(c.db), row, pin, pin);
+  return { blockers: [...blockers, ...pair.blockers], pin, preview: pair.preview };
 }
 
 /** One lesson version without its files or its reading sheet. */
@@ -155,18 +173,18 @@ export function registerLessons({ route, OPERATOR }) {
   };
   const lessonRow = (c) => shared(c.db).first('SELECT * FROM library_lesson WHERE lesson_id = ? AND version = ?', c.params.lesson, version(c));
   const filesOf = (c, row) => shared(c.db).all('SELECT path, bytes, content FROM library_lesson_file WHERE lesson_id = ? AND version = ? ORDER BY path', row.lesson_id, row.version);
-  const forOperator = (c, row) => ({ ...describeLesson(row), checker: row.checker, notes: JSON.parse(row.notes), blockers: row.state === 'draft' ? releaseBlockers(c, row) : [] });
+  const forOperator = async (c, row) => ({ ...describeLesson(row), checker: row.checker, notes: JSON.parse(row.notes), blockers: row.state === 'draft' ? (await releaseState(c, row)).blockers : [] });
 
   // The library says nothing about any family.
   route('GET', '/api/operator/lessons', OPERATOR, async (c) => ({
-    lessons: (await shared(c.db).all('SELECT * FROM library_lesson ORDER BY lesson_id, version DESC')).map((row) => forOperator(c, row)),
+    lessons: await Promise.all((await shared(c.db).all('SELECT * FROM library_lesson ORDER BY lesson_id, version DESC')).map((row) => forOperator(c, row))),
     importProblems: c.env.lessonImportProblems ?? [],
   }));
 
   route('GET', '/api/operator/lessons/:lesson/:version', OPERATOR, async (c) => {
     const row = await lessonRow(c);
     if (!row) throw new HttpError(404, 'not_found');
-    return { lesson: forOperator(c, row), sheet: row.sheet, files: (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: file.bytes })) };
+    return { lesson: await forOperator(c, row), sheet: row.sheet, files: (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: file.bytes })) };
   });
 
   // A release names the exact files the operator read about. Four things are bound together: the
@@ -178,21 +196,31 @@ export function registerLessons({ route, OPERATOR }) {
     if (!row) throw new HttpError(404, 'not_found');
     if (row.state !== 'draft') throw new HttpError(409, 'not_a_draft', { state: row.state });
     if (typeof c.body.sha256 !== 'string' || !SHA256.test(c.body.sha256) || c.body.sha256 !== row.sha256) throw new HttpError(409, 'changed_since_preview');
-    const blockers = releaseBlockers(c, row);
+    const { blockers, pin, preview } = await releaseState(c, row);
     if (blockers.length > 0) throw new HttpError(409, blockers[0], { blockers });
+    if (pin && c.body.played !== true) throw new HttpError(400, 'say_you_played_it');
     const stored = (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: fromBase64(file.content) }));
     if ((await identityOfFiles(stored)) !== row.sha256) throw new HttpError(409, 'lesson_files_damaged');
     const db = shared(c.db);
     const changeId = randomToken(12);
-    await db.batch([
-      db.stmt("UPDATE library_lesson SET state = 'released', released_at = ?, change_id = ? WHERE lesson_id = ? AND version = ? AND state = 'draft' AND sha256 = ? AND checker = ?",
-        c.now, changeId, row.lesson_id, row.version, row.sha256, row.checker),
-      eventWrite(db, c.now, 'released', row.lesson_id, row.version, row.sha256.slice(0, 12), changeId),
-    ]);
+    const withGame = pin ? ` with ${pin.gameId} v${pin.version} ${pin.manifestSha256.slice(0, 12)}, played by ${preview.made_by}, said by ${c.session.publicId}` : '';
+    try {
+      await db.batch([
+        // The game the lesson names is bound to it in the same step, or neither is written.
+        ...(pin ? [bindingWrite(db, row, pin, { pinned: true, previewId: preview.id, now: c.now, only: "state = 'draft' AND checker = ?", values: [row.checker] })] : []),
+        db.stmt("UPDATE library_lesson SET state = 'released', released_at = ?, change_id = ? WHERE lesson_id = ? AND version = ? AND state = 'draft' AND sha256 = ? AND checker = ?",
+          c.now, changeId, row.lesson_id, row.version, row.sha256, row.checker),
+        eventWrite(db, c.now, 'released', row.lesson_id, row.version, `${row.sha256.slice(0, 12)}${withGame}`, changeId),
+      ]);
+    } catch (err) {
+      // The game was withdrawn between the look and the write. Nothing was written.
+      if (pin && /constraint|joined only/i.test(String(err?.message))) throw new HttpError(409, 'changed_since_preview');
+      throw err;
+    }
     const now = await lessonRow(c);
     // The draft was replaced, or another request released it, between the check and the write.
     if (now.change_id !== changeId) throw new HttpError(409, now.state === 'draft' ? 'changed_since_preview' : 'not_a_draft', { state: now.state });
-    return { ok: true, lesson: forOperator(c, now) };
+    return { ok: true, lesson: await forOperator(c, now) };
   });
 
   // A withdrawal cannot be undone. Whether the version is released is decided by the write itself.
@@ -210,6 +238,6 @@ export function registerLessons({ route, OPERATOR }) {
     ]);
     const now = await lessonRow(c);
     if (now.change_id !== changeId) throw new HttpError(409, 'not_released', { state: now.state });
-    return { ok: true, lesson: forOperator(c, now) };
+    return { ok: true, lesson: await forOperator(c, now) };
   });
 }

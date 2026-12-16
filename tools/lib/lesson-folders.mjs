@@ -39,12 +39,39 @@ export function themeKit(pin, kits) {
   return manifest.requiresAccuracyReview === false ? {} : { note: `Its ${named} is marked as needing an accuracy review. Read the lesson with that in mind before releasing it.` };
 }
 
-function lessonFoldersUnder(dir, depth = 0, found = []) {
-  if (found.length >= MAX_FOLDERS || !existsSync(dir) || lstatSync(dir).isSymbolicLink() || !lstatSync(dir).isDirectory()) return found;
-  const names = readdirSync(dir).sort();
-  if (names.includes('lesson.json')) { found.push(dir); return found; }
-  if (depth < MAX_DEPTH) for (const name of names) if (!name.startsWith('.')) lessonFoldersUnder(path.join(dir, name), depth + 1, found);
+const unread = (err) => `it could not be read (${err.code ?? err.message})`;
+/**
+ * Every folder under `dir` that holds a file named `marker`; a folder inside such a folder is its own.
+ * A place that cannot be looked into is in the list too, with the `error`, and the others are still found.
+ */
+function foldersWith(marker, dir, depth = 0, found = []) {
+  if (found.length >= MAX_FOLDERS) return found;
+  let names;
+  try {
+    if (!lstatSync(dir).isDirectory()) return found;   // also a link, wherever it leads
+    names = readdirSync(dir).sort();
+  } catch (error) {
+    if (error.code !== 'ENOENT') found.push({ dir, error });
+    return found;
+  }
+  if (names.includes(marker)) { found.push({ dir }); return found; }
+  if (depth < MAX_DEPTH) for (const name of names) if (!name.startsWith('.')) foldersWith(marker, path.join(dir, name), depth + 1, found);
   return found;
+}
+/**
+ * Check every folder under `root` that holds a file named `marker`. A folder that cannot be read is that
+ * folder's problem alone, whether it is met in looking for it or in checking it (L5A-R2).
+ * @param {(dir: string) => object} check what is told of a folder besides its name
+ * @param {(problem: string) => object} refused the same for one that could not be read
+ */
+export function checkEach(marker, root, check, refused) {
+  return foldersWith(marker, root).map(({ dir, error }) => {
+    const name = path.relative(root, dir).split(path.sep).join('/') || '.';
+    try {
+      if (error) throw error;
+      return { name, ...check(dir) };
+    } catch (err) { return { name, ...refused(unread(err)) }; }
+  });
 }
 
 /**
@@ -57,14 +84,13 @@ function lessonFoldersUnder(dir, depth = 0, found = []) {
  */
 export function checkedLessonFolders(root, { kits = THEME_KITS } = {}) {
   const standards = loadStandards();
-  return lessonFoldersUnder(root).map((dir) => {
-    const name = path.relative(root, dir).split(path.sep).join('/') || '.';
+  return checkEach('lesson.json', root, (dir) => {
     const read = checkLesson(dir, { standards });
-    if (read.problems.length > 0) return { name, problems: read.problems };
+    if (read.problems.length > 0) return { problems: read.problems };
     const kit = read.lesson.theme ? themeKit(read.lesson.theme, kits) : {};
-    if (kit.problem) return { name, problems: [{ rule: 'theme-kit', message: kit.problem }] };
+    if (kit.problem) return { problems: [{ rule: 'theme-kit', message: kit.problem }] };
     if (kit.note) read.notes.push(kit.note);
     const files = [...readFolder(dir).files].map(([rel, bytes]) => ({ path: rel, bytes: new Uint8Array(bytes) }));
-    return { name, problems: [], identity: read.identity, lesson: read.lesson, notes: read.notes, sheet: readingSheet(read, standards.get(read.lesson.standard)), checker: CHECKED_BY, files };
-  });
+    return { problems: [], identity: read.identity, lesson: read.lesson, notes: read.notes, sheet: readingSheet(read, standards.get(read.lesson.standard)), checker: CHECKED_BY, files };
+  }, (message) => ({ problems: [{ rule: 'folder', message }] }));
 }

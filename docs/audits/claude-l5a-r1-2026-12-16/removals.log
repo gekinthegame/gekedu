@@ -1,0 +1,86 @@
+  ok   control: the game checks pass on the unchanged copy
+  ok   control: the ownership checks pass on the unchanged copy
+  ok   a refused folder is stored: noticed by ✖ G1:
+  ok   a map is stored: noticed by ✖ G1:
+  ok   no checker is needed: noticed by ✖ G1:
+  ok   any size is stored: noticed by ✖ G1:
+  ok   the manifest is not counted in the size: noticed by ✖ G1:
+  ok   one file may be any size: noticed by ✖ G1:
+  ok   all files together may be any size: noticed by ✖ G1:
+  ok   there may be any number of files: noticed by ✖ G1:
+  ok   whoever releases a game is taken for who played it: noticed by ✖ G2:
+  ok   whoever offers a game is taken for who played it: noticed by ✖ G2:
+  ok   whoever releases a lesson is taken for who played it: noticed by ✖ G2:
+  ok   bytes are not held to their hash: noticed by ✖ G1:
+  ok   a missing or further file is stored: noticed by ✖ G1:
+  ok   the manifest is not held to its hash: noticed by ✖ G1:
+  ok   two folders with one number: noticed by ✖ G1:
+  ok   a released version is replaced by changed files: noticed by ✖ G1:
+  ok   a draft is not checked again by a new checker: noticed by ✖ G1:
+  ok   a replaced draft keeps its old files: noticed by ✖ G1:
+  ok   bytes nobody uses are kept: noticed by ✖ G1:
+  ok   a release needs no preview: noticed by ✖ G2:
+  ok   a preview of other files of the game counts: noticed by ✖ G2:
+  ok   a preview with a lesson that changed counts: noticed by ✖ G2:
+  ok   a release does not need the operator's word: noticed by ✖ G2:
+  ok   any word will do: noticed by ✖ G2:
+  ok   a release need not name the files: noticed by ✖ G2:
+  ok   a game accepted by another checker is released: noticed by ✖ G2:
+  ok   stored bytes are not worked out again: noticed by ✖ G2:
+  ok   the stored manifest is not worked out again: noticed by ✖ G2:
+  ok   a release that changed nothing says it did: noticed by ✖ G2:
+  ok   a withdrawal needs no reason: noticed by ✖ G4:
+  ok   a withdrawal that changed nothing says it did: noticed by ✖ G4:
+  ok   an offer for a lesson that is not released: noticed by ✖ G4:
+  ok   an offer need not name the lesson's files: noticed by ✖ G4:
+  ok   another game, or an earlier version, is offered: noticed by ✖ G4:
+  ok   an offer is not looked at for what is in its way: noticed by ✖ G4:
+  ok   an offer does not need the operator's word: noticed by ✖ G4:
+  ok   an offer that was not written says it was: noticed by ✖ G4:
+  ok   a preview with another lesson counts: noticed by ✖ G4:
+  ok   missing parts are not noticed: noticed by ✖ G[34]:
+  ok   missing roles are not noticed: noticed by ✖ G[34]:
+  ok   other files under the same number are not noticed: noticed by ✖ G[34]:
+  ok   a game that is not released goes with a lesson: noticed by ✖ G3:
+  ok   a parent is shown withdrawn games: noticed by ✖ G4:
+  ok   a lesson's game is not looked at: noticed by ✖ G3:
+  ok   a lesson with a game is released without the operator's word: noticed by ✖ G3:
+  ok   a lesson is released without its binding: noticed by ✖ G3:
+  ok   a game that is not one is taken as none: noticed by ✖ G4:
+  ok   the same choice is written again: noticed by ✖ G4:
+  ok   a choice is not recorded: noticed by ✖ G4:
+  ok   a withdrawn game looks like any other: noticed by ✖ G4:
+  ok   a child who was not given the lesson gets a game: noticed by ✖ G12:
+  ok   a lesson without a game takes one: noticed by ✖ G4:
+  ok   giving a lesson need not name its game: noticed by ✖ G4:
+  ok   a game named for a lesson without one is passed over: noticed by ✖ G4:
+  ok   giving changes the game of a child who has the lesson: noticed by ✖ G4:
+  ok   the choice of game is open to a child: noticed by ✖ G12:
+  ok   the games are open to a parent: noticed by ✖ G12:
+  ok   a broken game folder stops the others: noticed by ✖ G1(5)?:
+  ok   a file that cannot be read stops the others: noticed by ✖ G15:
+  ok   the database rule library_game_content_frozen: noticed by ✖ G(2|15):
+  ok   the database rule library_game_state_forward: noticed by ✖ G(2|15):
+  ok   the database rule library_game_starts_as_draft: noticed by ✖ G(2|15):
+  ok   the database rule library_game_release_previewed: noticed by ✖ G(2|15):
+  ok   the database rule library_game_keep_history: noticed by ✖ G(2|15):
+  ok   the database rule library_game_file_insert_draft_only: noticed by ✖ G(2|15):
+  ok   the database rule library_game_file_no_update: noticed by ✖ G(2|15):
+  ok   the database rule library_game_file_delete_draft_only: noticed by ✖ G(2|15):
+  ok   the database rule library_game_content_no_update: noticed by ✖ G(2|15):
+  ok   the database rule library_game_preview_no_update: noticed by ✖ G(2|15):
+  ok   the database rule library_game_preview_no_delete: noticed by ✖ G(2|15):
+  ok   the database rule library_game_event_no_update: noticed by ✖ G(2|15):
+  ok   the database rule library_game_event_no_delete: noticed by ✖ G(2|15):
+  ok   the database rule library_lesson_game_sound: noticed by ✖ G(2|15):
+  ok   the database rule library_lesson_game_no_update: noticed by ✖ G(2|15):
+  ok   the database rule library_lesson_game_no_delete: noticed by ✖ G(2|15):
+  ok   the database rule library_lesson_release_with_game: noticed by ✖ G(2|15):
+  ok   the database rule child_lesson_game_offered_update: noticed by ✖ G(2|15):
+  ok   the database rule child_lesson_game_owner_fixed: noticed by ✖ G(2|15):
+  ok   the database rule child_lesson_game_keep: noticed by ✖ G(2|15):
+  ok   the database rule child_lesson_game_offered_insert: noticed by ✖ G4:
+  ok   another file writes a game: noticed by may change the library
+  ok   another file writes a binding: noticed by may change the library
+
+All 82 removals were noticed; 2 controls passed.

@@ -9,6 +9,7 @@
 //   packImportProblems  optional list of sentences about lesson files that could not be imported
 //                  into the library; shown to the operator (local server only)
 //   lessonImportProblems  the same for lesson folders in the new format (api/src/lessons.js)
+//   gameImportProblems, gameChecker  the same two for game folders (api/src/games.js)
 //   lessonChecker  the name of the lesson checker this server ran at start; a draft accepted by
 //                  another checker cannot be released (local server only)
 //   lessonMarking  the lesson checker's marking rules ({ TYPES }); without them a child can read a
@@ -30,8 +31,10 @@ import { PICTURES, PICTURE_IDS, PICTURE_COUNT } from './pictures.js';
 import { registerLearning } from './learning.js';
 import { registerLibrary } from './library.js';
 import { registerLessons } from './lessons.js';
+import { registerGames } from './games.js';
 import { registerLessonLibrary } from './lesson-library.js';
 import { registerChildLessons } from './child-lessons.js';
+import { registerChildGames } from './child-games.js';
 import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
@@ -907,8 +910,10 @@ route('POST', '/api/operator/recovery-code/rotate', OPERATOR, async (c) => {
 // -- the library (operator), each family's lessons, and the lesson itself --
 registerLibrary({ route, OPERATOR });
 registerLessons({ route, OPERATOR });
+registerGames({ route, OPERATOR });
 registerLessonLibrary({ route, PARENT });
 registerChildLessons({ route, PARENT, STUDENT });
+registerChildGames({ route, PARENT });
 registerWorksheetWork({ route, PARENT, STUDENT });
 registerLessonPrint({ route, PARENT, STUDENT, OPERATOR });
 registerCurriculum({ route, PARENT });
