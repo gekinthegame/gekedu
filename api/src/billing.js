@@ -1,80 +1,18 @@
-// A family's subscription with Stripe, in test mode (docs/PAYMENTS.md).
-//
-// Stripe holds the truth; family_billing holds its last answer. Nothing a browser says, and nothing a
-// notice says, is taken for the state of a subscription: both only cause the question to be put to Stripe.
+// A family's subscription with Stripe, in test mode: what the parent, Stripe and the operator can ask
+// (docs/PAYMENTS.md). Nothing a browser says, and nothing a notice says, is taken for the state of a
+// subscription: both only cause the question to be put to Stripe (api/src/billing-state.js).
 import { HttpError } from './http.js';
 import { askStripe, readNotice, StripeError } from './stripe.js';
-import { givesAccess, hasAccess } from './billing-access.js';
-import { randomBytes, hex } from './util.js';
-import { scoped, shared, crossFamily } from './scope.js';
+import { familyDb, rowOf, readRow, inTurn, writeInTurn, settle, hint, freshRow, hasAccess, isStanding } from './billing-state.js';
+import { shared, crossFamily } from './scope.js';
 
-const DAY = 24 * 3600 * 1000;
-const HOUR = 3600 * 1000;
 const PRICE_KEPT_MS = 10 * 60 * 1000;
-/** States in which a subscription still exists, so that a second must not be begun. */
-const STANDING = new Set(['active', 'trialing', 'past_due', 'unpaid', 'paused']);
 /** The only places a parent is ever sent. */
 const STRIPE_PAGES = ['https://checkout.stripe.com/', 'https://billing.stripe.com/'];
 /** The notices that can mean a family's state has changed. */
 const ABOUT_A_SUBSCRIPTION = /^(customer\.subscription\.|invoice\.(paid|payment_failed)$|checkout\.session\.(completed|async_payment_succeeded)$)/;
 
 const needBilling = (c) => { if (!c.config.billing) throw new HttpError(404, 'not_found'); };
-const familyDb = (c, familyId = c.session.familyId) => scoped(c.db, { familyId });
-const ROW = 'SELECT * FROM family_billing WHERE family_id = @family';
-const event = (c, q, name, detail = null) => q.stmt(
-  'INSERT INTO audit_event (family_id, at, event, role, device_id, detail) VALUES (@family, ?, ?, ?, NULL, ?)', c.now, name, c.session?.role ?? null, detail,
-);
-
-/** The family's row, made now if it has none. */
-async function billingRow(c, q) {
-  await q.run('INSERT OR IGNORE INTO family_billing (family_id, billing_ref) VALUES (@family, ?)', hex(randomBytes(12)));
-  return q.first(ROW);
-}
-
-// -- what Stripe says --
-
-const inMs = (seconds) => (Number.isFinite(seconds) ? seconds * 1000 : null);
-function described(subscription) {
-  if (!subscription) return { id: null, status: null, paidUntil: null, endsAt: null };
-  const ends = (subscription.items?.data ?? []).map((item) => item.current_period_end).filter(Number.isFinite);
-  const paidUntil = ends.length ? inMs(Math.min(...ends)) : null;
-  // Stripe says "ends" in one of two ways, depending on how the subscription is billed.
-  const endsAt = inMs(subscription.ended_at) ?? inMs(subscription.cancel_at) ?? (subscription.cancel_at_period_end ? paidUntil : null);
-  return { id: subscription.id, status: String(subscription.status), paidUntil, endsAt };
-}
-
-/** The subscription that counts: one that gives access before one that does not, then the newest. */
-function bestOf(subscriptions) {
-  const rank = (s) => (givesAccess(s.status) ? 2 : STANDING.has(s.status) ? 1 : 0);
-  return [...subscriptions].sort((a, b) => rank(b) - rank(a) || b.created - a.created)[0] ?? null;
-}
-
-/**
- * Ask Stripe for this customer's subscriptions and store the answer, with `also` in the same write.
- * The answer is marked with the moment the question was put, and an older one never replaces a newer.
- */
-async function settle(c, q, row, also = []) {
-  const askedAt = c.clock();
-  const { data } = await askStripe(c, 'GET', '/v1/subscriptions', { fields: { customer: row.customer_id, status: 'all', limit: 100 } });
-  if (!Array.isArray(data) || data.some((s) => s.livemode !== false || s.customer !== row.customer_id)) throw new StripeError(false, 'not the answer asked for');
-  const now = described(bestOf(data));
-  const doubled = data.filter((s) => givesAccess(s.status)).length > 1 ? 1 : 0;
-  await q.batch([
-    q.stmt(
-      `INSERT INTO audit_event (family_id, at, event, role, device_id, detail)
-         SELECT @family, ?, 'billing_state', ?, NULL, ? FROM family_billing
-         WHERE family_id = @family AND COALESCE(asked_at, 0) <= ? AND (status IS NOT ? OR ends_at IS NOT ?)`,
-      c.now, c.session?.role ?? null, `${now.status ?? 'none'}${now.endsAt ? ', ending' : ''}`, askedAt, now.status, now.endsAt,
-    ),
-    q.stmt(
-      `UPDATE family_billing SET subscription_id = ?, status = ?, paid_until = ?, ends_at = ?, doubled = ?, asked_at = ?
-         WHERE family_id = @family AND COALESCE(asked_at, 0) <= ?`,
-      now.id, now.status, now.paidUntil, now.endsAt, doubled, askedAt, askedAt,
-    ),
-    ...also,
-  ]);
-  return q.first(ROW);
-}
 
 const knownPrices = new Map();
 /** What Stripe charges each month, or null if it cannot say now. Kept for ten minutes. */
@@ -101,25 +39,26 @@ const shown = (c, row) => ({
   status: row.status,
   paidUntil: row.paid_until,
   endsAt: row.ends_at,
+  // Stripe has been asked since it last answered: what is shown may be out of date.
+  unchecked: row.tried_at !== null && row.tried_at > (row.answered_at ?? 0),
   canManage: Boolean(row.customer_id && row.subscription_id),
-  canSubscribe: !STANDING.has(row.status),
+  canSubscribe: !isStanding(row.status),
 });
 
 async function billing(c) {
   needBilling(c);
   const q = familyDb(c);
-  let row = await billingRow(c, q);
-  // The paid time is long over and no notice has said what came of it: ask, but not at every look.
-  const overdue = givesAccess(row.status) && row.paid_until !== null && row.paid_until < c.now - 3 * DAY && row.asked_at < c.now - HOUR;
-  if (overdue) row = await settle(c, q, row).catch(() => row);
-  return { ...shown(c, row), price: STANDING.has(row.status) ? null : await priceNow(c) };
+  await rowOf(q);
+  const row = await freshRow(c, q);
+  return { ...shown(c, row), price: isStanding(row.status) ? null : await priceNow(c) };
 }
 
 async function refresh(c) {
   needBilling(c);
   const q = familyDb(c);
-  const row = await billingRow(c, q);
-  return shown(c, row.customer_id ? await settle(c, q, row) : row);
+  await rowOf(q);
+  await inTurn(c, q, (turn) => settle(c, q, turn));
+  return shown(c, await readRow(q));
 }
 
 const toStripe = (url) => {
@@ -128,52 +67,59 @@ const toStripe = (url) => {
 };
 const backTo = (c, how) => `${c.request.headers.get('origin')}/#/parent?billing=${how}`;
 
-/** The family's customer at Stripe. The same reference always gives the same customer, however often it is asked for. */
-async function customerOf(c, q, row) {
+/**
+ * The family's customer at Stripe. If the reply to the request that made one is lost, the same
+ * reference gives the same customer again. After a day Stripe forgets that, and a second customer is
+ * made: the first then has no page and no subscription, since neither is made before this is stored.
+ */
+async function customerOf(c, q, turn) {
+  const row = await readRow(q);
   if (row.customer_id) return row;
   const customer = await askStripe(c, 'POST', '/v1/customers', { once: `customer-${row.billing_ref}`, fields: { metadata: { billing_ref: row.billing_ref } } });
-  await q.run('UPDATE family_billing SET customer_id = ? WHERE family_id = @family AND customer_id IS NULL', customer.id);
-  return q.first(ROW);
+  await writeInTurn(q, turn, 'customer_id = ?', [customer.id]);
+  return readRow(q);
 }
 
-/** Close a Checkout page so that it can no longer be paid. One that is already closed or paid is left as it is. */
-async function closeCheckout(c, id) {
-  try { await askStripe(c, 'POST', `/v1/checkout/sessions/${id}/expire`); } catch (err) { if (!err.declined) throw err; }
-}
-
+/**
+ * The page on which this family pays. Nobody can pay on a page whose address was never given out, and
+ * an address is given out only after it was stored in our turn; so at most one page that can be paid
+ * exists: the stored one. While that is open it is given out again, and no other is made.
+ */
 async function checkout(c) {
   needBilling(c);
   const q = familyDb(c);
-  let row = await customerOf(c, q, await billingRow(c, q));
-  // First the old page is closed, then Stripe is asked: in this order a payment made meanwhile is seen.
-  if (row.checkout_id) await closeCheckout(c, row.checkout_id);
-  row = await settle(c, q, row);
-  if (STANDING.has(row.status)) throw new HttpError(409, 'already_subscribed');
-  const page = await askStripe(c, 'POST', '/v1/checkout/sessions', {
-    fields: {
-      mode: 'subscription',
-      customer: row.customer_id,
-      client_reference_id: row.billing_ref,
-      line_items: [{ price: c.config.billing.price, quantity: 1 }],
-      success_url: backTo(c, 'back'),
-      cancel_url: backTo(c, 'left'),
-    },
+  await rowOf(q);
+  return inTurn(c, q, async (turn) => {
+    const row = await customerOf(c, q, turn);
+    // First the page, then the subscriptions: in this order a payment made in between is seen.
+    const last = row.checkout_id ? await askStripe(c, 'GET', `/v1/checkout/sessions/${row.checkout_id}`) : null;
+    const ours = await settle(c, q, turn);
+    if (ours.some((s) => isStanding(s.status))) throw new HttpError(409, 'already_subscribed');
+    if (last?.status === 'open') return toStripe(last.url);
+    // Paid, but the subscription it made is not told of yet.
+    if (last?.status === 'complete' && !ours.some((s) => s.id === last.subscription)) throw new HttpError(409, 'payment_being_checked');
+    if (last && !['complete', 'expired'].includes(last.status)) throw new StripeError(false, 'a page in a state we do not know');
+    const page = await askStripe(c, 'POST', '/v1/checkout/sessions', {
+      fields: {
+        mode: 'subscription',
+        customer: row.customer_id,
+        client_reference_id: row.billing_ref,
+        line_items: [{ price: c.config.billing.price, quantity: 1 }],
+        success_url: backTo(c, 'back'),
+        cancel_url: backTo(c, 'left'),
+      },
+    });
+    const address = toStripe(page.url);
+    await writeInTurn(q, turn, 'checkout_id = ?', [page.id], [
+      q.stmt("INSERT INTO audit_event (family_id, at, event, role, device_id, detail) SELECT @family, ?, 'billing_checkout_opened', 'parent', NULL, NULL FROM family_billing WHERE family_id = @family AND turn = ?", c.now, turn),
+    ]);
+    return address;
   });
-  const [kept] = await q.batch([
-    q.stmt('UPDATE family_billing SET checkout_id = ? WHERE family_id = @family AND checkout_id IS ?', page.id, row.checkout_id),
-    event(c, q, 'billing_checkout_opened'),
-  ]);
-  if (kept.meta.changes !== 1) {
-    // Another press was quicker. Its page is the one that stays open.
-    await closeCheckout(c, page.id);
-    throw new HttpError(409, 'checkout_open_elsewhere');
-  }
-  return toStripe(page.url);
 }
 
 async function portal(c) {
   needBilling(c);
-  const row = await familyDb(c).first(ROW);
+  const row = await readRow(familyDb(c));
   if (!row?.customer_id) throw new HttpError(409, 'no_subscription');
   const page = await askStripe(c, 'POST', '/v1/billing_portal/sessions', { fields: { customer: row.customer_id, return_url: backTo(c, 'back') } });
   return toStripe(page.url);
@@ -187,14 +133,16 @@ async function notice(c) {
   if (said.livemode !== false) throw new HttpError(400, 'notice_refused');
   const customer = said.data?.object?.customer;
   if (!ABOUT_A_SUBSCRIPTION.test(said.type) || typeof customer !== 'string') return { received: true };
-  const notices = shared(c.db);
-  if (await notices.first('SELECT 1 AS x FROM billing_notice WHERE id = ?', said.id)) return { received: true };
+  if (await shared(c.db).first('SELECT 1 AS x FROM billing_notice WHERE id = ?', said.id)) return { received: true };
   const owner = await crossFamily(c.db, 'find-billing-customer').first('SELECT family_id FROM family_billing WHERE customer_id = ?', customer);
   if (!owner) return { received: true };
-  // If Stripe does not answer, or the write fails, this fails with it, and Stripe sends the notice again.
-  await settle(c, familyDb(c, owner.family_id), { customer_id: customer }, [
-    notices.stmt('INSERT OR IGNORE INTO billing_notice (id, kind, at) VALUES (?, ?, ?)', said.id, said.type, c.now),
-  ]);
+  const q = familyDb(c, owner.family_id);
+  // Kept first: if Stripe never delivers this again, the next thing that needs an answer asks for one.
+  await hint(q);
+  // If another holds the turn, Stripe does not answer or the write fails, this fails with it, and Stripe sends it again.
+  await inTurn(c, q, (turn) => settle(c, q, turn, [
+    q.stmt('INSERT OR IGNORE INTO billing_notice (id, kind, at) SELECT ?, ?, ? FROM family_billing WHERE family_id = @family AND turn = ?', said.id, said.type, c.now, turn),
+  ]));
   return { received: true };
 }
 

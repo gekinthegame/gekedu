@@ -1,57 +1,21 @@
-// A family's subscription (docs/PAYMENTS.md, checks P1 to P12), against a stand-in for Stripe. The
-// application's own handler runs; nothing leaves this computer.
+// What a parent, a child and the operator can do about a family's subscription (docs/PAYMENTS.md,
+// checks P1, P2 and P7 to P12). Against a stand-in for Stripe; nothing leaves this computer.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
-import { handle } from '../../api/src/app.js';
 import { validateConfig, ConfigError } from '../../api/src/config.js';
-import { givesAccess } from '../../api/src/billing-access.js';
 import { ROOT } from '../../tools/check-publishable.mjs';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate } from '../../tools/lib/migrate.mjs';
-import { DirectBrowser, memoryDatabase } from '../helpers/direct.mjs';
-import { signUp, studentLogin, approveAndSetPictures } from '../helpers/client.mjs';
-import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
+import { DirectBrowser } from '../helpers/direct.mjs';
+import { studentLogin, approveAndSetPictures } from '../helpers/client.mjs';
 import { PACK, approveLesson } from '../helpers/lesson-family.mjs';
 import { operatorOf, LESSON, rows, reply } from '../helpers/lesson-library.mjs';
-import { FakeStripe, SETTINGS } from '../helpers/fake-stripe.mjs';
-
-const DAY = 24 * 3600 * 1000;
-const MINUTE = 60 * 1000;
-const START = Date.parse('2026-12-15T15:00:00Z');
-const config = validateConfig(SETTINGS);
-const CHECKOUT = '/api/parent/billing/checkout';
-const REFRESH = '/api/parent/billing/refresh';
-const NEEDED = [402, 'subscription_needed'];
-
-/** One family, a stand-in for Stripe and a clock. `log` is everything the server wrote down. */
-async function world(run) {
-  const db = memoryDatabase();
-  const stripe = new FakeStripe();
-  const clock = { t: START };
-  const log = [];
-  const env = { config, stripeFetch: stripe.fetch, log: (line) => log.push(String(line)) };
-  const browser = (address) => Object.assign(new DirectBrowser(db, clock, { address }), { env });
-  const family = async () => { const parent = browser(); await signUp(parent, new SoftAuthenticator()); return parent; };
-  const row = (parent) => ({ ...db.sqlite.prepare('SELECT * FROM family_billing WHERE family_id = ?').get(parent.familyId) });
-  const deliver = async ({ text, signature }, headers = {}) => {
-    const response = await handle(new Request('http://localhost:8787/api/stripe/webhook', { method: 'POST', body: text, headers: { ...(signature ? { 'stripe-signature': signature } : {}), ...headers } }), { db, clientAddress: 'stripe', now: () => clock.t, ...env });
-    return [response.status, (await response.json()).error ?? null];
-  };
-  /** Subscribe and pay, as a parent would, up to the notice. */
-  const paid = async (parent, more) => {
-    const opened = await parent.post(CHECKOUT, {});
-    assert.equal(opened.status, 200);
-    const subscription = stripe.pay(opened.json.url.split('/').at(-1), clock.t, more);
-    assert.deepEqual(await deliver(await stripe.notice('customer.subscription.created', subscription, clock.t)), [200, null]);
-    return subscription;
-  };
-  try { await run({ db, stripe, clock, log, env, browser, family, row, deliver, paid }); } finally { db.close(); }
-}
-const look = async (parent) => (await parent.get('/api/parent/billing')).json;
+import { SETTINGS } from '../helpers/fake-stripe.mjs';
+import { DAY, MINUTE, START, CHECKOUT, REFRESH, NEEDED, world, BUSY, held, forSubscriptions, look } from '../helpers/billing-world.mjs';
 
 test('P1: with billing off nothing is different: the routes do not exist, nothing is limited, and Stripe is not asked', () => world(async ({ stripe, db, family, env, deliver }) => {
   env.config = validateConfig({ ...SETTINGS, BILLING: undefined });
@@ -73,99 +37,7 @@ test('P2: a live key, a missing setting or a wrong one stops the start, and the 
   }
 });
 
-test('P3: a notice gets in only with a right, recent signature over exactly its text', () => world(async ({ stripe, clock, family, row, deliver, paid }) => {
-  const parent = await family();
-  const subscription = await paid(parent);
-  const asked = stripe.requests.length;
-  const good = await stripe.notice('invoice.paid', { customer: subscription.customer }, clock.t);
-  const refused = [400, 'notice_refused'];
-  const wrong = await stripe.notice('invoice.paid', { customer: subscription.customer }, clock.t, { secret: 'whsec_other' });
-  assert.deepEqual(await deliver(wrong), refused);
-  assert.deepEqual(await deliver({ text: good.text }), refused);
-  assert.deepEqual(await deliver({ ...good, text: `${good.text} ` }), refused);
-  for (const signature of ['', 't=,v1=', 'v1=ab', good.signature.replace(/t=\d+/, `t=${clock.t / 1000 - 1}`), good.signature.replace('v1=', 'v0=')]) assert.deepEqual(await deliver({ ...good, signature }), refused, signature);
-  assert.deepEqual(await deliver(await stripe.notice('invoice.paid', { customer: subscription.customer }, clock.t - 5 * MINUTE - 1000)), refused);
-  assert.deepEqual(await deliver(await stripe.notice('invoice.paid', { customer: subscription.customer }, clock.t, { livemode: true })), refused, 'a live notice');
-  assert.deepEqual(await deliver({ ...good, text: 'x'.repeat(256 * 1024 + 1) }), [413, 'body_too_large']);
-  assert.equal(stripe.requests.length, asked, 'nothing refused asked Stripe anything');
-  // While a secret is being changed there are two signatures, and the right one may be either.
-  const [time, right] = good.signature.split(',');
-  assert.deepEqual(await deliver({ ...good, signature: `${time},${wrong.signature.split(',')[1]},${right}` }), [200, null]);
-  assert.equal(stripe.requests.length, asked + 1);
-  // A browser does not get in this way, with or without a signature.
-  const before = row(parent);
-  assert.deepEqual(await deliver(good, { origin: 'http://localhost:8090' }), [403, 'signature_required']);
-  assert.deepEqual(await deliver(good, { origin: 'https://evil.example' }), [403, 'origin_not_allowed']);
-  assert.deepEqual(row(parent), before);
-}));
-
-test('P4: a notice that comes twice, at once, out of order or about nobody we know leaves one right state', () => world(async ({ db, stripe, clock, family, row, deliver, paid }) => {
-  const parent = await family();
-  const subscription = await paid(parent);
-  const asked = stripe.requests.length;
-  const again = await stripe.notice('invoice.paid', { customer: subscription.customer }, clock.t, { id: 'evt_same' });
-  assert.deepEqual(await Promise.all([deliver(again), deliver(again)]), [[200, null], [200, null]]);
-  const askedOnce = stripe.requests.length;
-  assert.deepEqual(await deliver(again), [200, null]);
-  assert.equal(stripe.requests.length, askedOnce, 'one already acted on asks nothing more');
-  assert.ok(askedOnce > asked);
-  assert.equal(rows(db, "SELECT * FROM billing_notice WHERE id = 'evt_same'").length, 1);
-  // It has ended, and the notice of its beginning comes after the notice of its end.
-  const begun = structuredClone(subscription);
-  Object.assign(subscription, { status: 'canceled', ended_at: clock.t / 1000 });
-  clock.t += 1000;
-  assert.deepEqual(await deliver(await stripe.notice('customer.subscription.deleted', subscription, clock.t)), [200, null]);
-  assert.deepEqual(await deliver(await stripe.notice('customer.subscription.created', begun, clock.t)), [200, null]);
-  assert.equal(row(parent).status, 'canceled');
-  // Others use the same Stripe account: their customers, and kinds that mean nothing here, change nothing.
-  const still = [row(parent), rows(db, 'SELECT id FROM billing_notice').length, stripe.requests.length];
-  for (const [type, object] of [['invoice.paid', { customer: 'cus_of_another_shop' }], ['payment_intent.succeeded', { customer: subscription.customer }], ['checkout.session.completed', { customer: null }]]) {
-    assert.deepEqual(await deliver(await stripe.notice(type, object, clock.t)), [200, null]);
-  }
-  assert.deepEqual([row(parent), rows(db, 'SELECT id FROM billing_notice').length, stripe.requests.length], still);
-}));
-
-test('P4: when Stripe does not answer or the write fails, the notice is refused and its second delivery does the work', () => world(async ({ db, stripe, clock, env, family, row, deliver, paid }) => {
-  const parent = await family();
-  const subscription = await paid(parent);
-  subscription.status = 'past_due';
-  const sent = await stripe.notice('invoice.payment_failed', { customer: subscription.customer }, clock.t);
-  stripe.before = () => { throw new Error('no connection'); };
-  assert.deepEqual(await deliver(sent), [502, 'stripe_unavailable']);
-  stripe.before = null;
-  env.db = { prepare: (sql) => db.prepare(sql), batch: async () => { throw new Error('the disk is full'); } };
-  assert.deepEqual(await deliver(sent), [500, 'server_error']);
-  delete env.db;
-  assert.equal(row(parent).status, 'active');
-  assert.deepEqual(await deliver(sent), [200, null]);
-  assert.equal(row(parent).status, 'past_due');
-}));
-
-test('P5: an answer to an earlier question that arrives last does not replace a later one', () => world(async ({ stripe, clock, family, row, deliver, paid }) => {
-  const parent = await family();
-  const subscription = await paid(parent);
-  let letGo;
-  const waiting = new Promise((go) => { letGo = go; });
-  let reached;
-  const atStripe = new Promise((go) => { reached = go; });
-  stripe.after = async () => { stripe.after = null; reached(); await waiting; };
-  const slow = deliver(await stripe.notice('invoice.paid', { customer: subscription.customer }, clock.t));
-  await atStripe;
-  clock.t += 1000;
-  Object.assign(subscription, { status: 'canceled', ended_at: clock.t / 1000 });
-  stripe.subscriptions[0] = structuredClone(subscription);
-  assert.deepEqual(await deliver(await stripe.notice('customer.subscription.deleted', subscription, clock.t)), [200, null]);
-  letGo();
-  assert.deepEqual(await slow, [200, null]);
-  assert.equal(row(parent).status, 'canceled');
-}));
-
-test('P6: which states give access', () => {
-  for (const status of ['active', 'trialing', 'past_due']) assert.equal(givesAccess(status), true, status);
-  for (const status of ['unpaid', 'paused', 'canceled', 'incomplete', 'incomplete_expired', 'a word Stripe adds later', null, undefined, '']) assert.equal(givesAccess(status), false, String(status));
-});
-
-test('a parent subscribes, sees what was paid for, ends it and begins again', () => world(async ({ stripe, clock, family, paid }) => {
+test('a parent subscribes, sees what was paid for, ends it and begins again', () => world(async ({ clock, family, paid }) => {
   const parent = await family();
   const first = await look(parent);
   assert.deepEqual([first.access, first.freeAccess, first.status, first.canSubscribe, first.canManage], [false, false, null, true, false]);
@@ -212,46 +84,87 @@ test('P7: another family, a child and someone signed out reach none of it', () =
   assert.deepEqual(rows(db, 'SELECT free_access FROM family_billing WHERE free_access = 1'), []);
 }));
 
-test('P8: pressing Subscribe twice makes one customer and leaves one page open; a family that has a subscription cannot begin another', () => world(async ({ stripe, clock, family, row, deliver }) => {
+test('P8: there is never more than one page a family can pay on, and none while it has a subscription', () => world(async ({ stripe, clock, family, row, deliver }) => {
   const parent = await family();
-  const open = () => [...stripe.pages.values()].filter((p) => p.status === 'open').map((p) => p.id);
-  assert.equal((await parent.post(CHECKOUT, {})).status, 200);
-  assert.equal((await parent.post(CHECKOUT, {})).status, 200);
-  assert.deepEqual([stripe.customers.size, open()], [1, [row(parent).checkout_id]]);
-  // Exactly at once: the first is held while its page is being made, and the second does everything meanwhile.
-  let letGo;
-  const waiting = new Promise((go) => { letGo = go; });
-  let reached;
-  const atStripe = new Promise((go) => { reached = go; });
-  stripe.after = async (_method, asked) => { if (asked !== '/v1/checkout/sessions') return; stripe.after = null; reached(); await waiting; };
-  const slow = parent.post(CHECKOUT, {});
-  await atStripe;
-  assert.equal((await parent.post(CHECKOUT, {})).status, 200);
-  letGo();
-  assert.deepEqual(reply(await slow), [409, 'checkout_open_elsewhere']);
-  assert.deepEqual([stripe.customers.size, open()], [1, [row(parent).checkout_id]]);
-  // Paid, and no notice has come yet: the second press finds it out by asking.
-  stripe.pay(row(parent).checkout_id, clock.t);
-  assert.deepEqual(reply(await parent.post(CHECKOUT, {})), [409, 'already_subscribed']);
-  for (const status of ['past_due', 'unpaid', 'paused', 'trialing']) {
-    stripe.subscriptions[0].status = status;
-    assert.deepEqual(reply(await parent.post(CHECKOUT, {})), [409, 'already_subscribed'], status);
+  const press = async () => { const res = await parent.post(CHECKOUT, {}); return res.status === 200 ? res.json.url : reply(res); };
+  // Two presses at once: one is told to come back, and then gets the same page.
+  const slow = held(stripe, (method, asked) => asked === '/v1/checkout/sessions');
+  const first = press();
+  await slow.atStripe;
+  assert.deepEqual(await press(), BUSY);
+  slow.letGo();
+  const page = await first;
+  assert.equal(await press(), page);
+  assert.deepEqual([stripe.customers.size, stripe.pages.size], [1, 1]);
+
+  // Closed without paying: a new one. The old can no longer be paid.
+  stripe.pages.get(row(parent).checkout_id).status = 'expired';
+  const next = await press();
+  assert.notEqual(next, page);
+
+  // Paid, and the subscription not told of yet: no second page meanwhile.
+  const paidPage = stripe.pages.get(row(parent).checkout_id);
+  Object.assign(paidPage, { status: 'complete', subscription: 'sub_coming' });
+  assert.deepEqual(await press(), [409, 'payment_being_checked']);
+  const subscription = stripe.subscribe(row(parent).customer_id, clock.t);
+  paidPage.subscription = subscription.id;
+  for (const status of ['active', 'past_due', 'unpaid', 'paused', 'trialing']) {
+    subscription.status = status;
+    assert.deepEqual(await press(), [409, 'already_subscribed'], status);
   }
-  // Two all the same (begun by hand at Stripe): the one that gives access counts, and the operator is told.
-  stripe.subscriptions[0].status = 'past_due';
-  clock.t += 1000;
+  assert.equal(stripe.pages.size, 2);
+  // Paid between the look at the page and the look at the subscriptions.
+  subscription.status = 'canceled';
+  const again = await press();
+  assert.match(again, /cs_test_/);
+  const between = held(stripe, forSubscriptions, { unasked: true });
+  const late = press();
+  await between.atStripe;
+  stripe.pay(row(parent).checkout_id, clock.t);
+  between.letGo();
+  assert.deepEqual(await late, [409, 'already_subscribed']);
+
+  // Two all the same, begun by hand at Stripe: the one with access counts, and the operator is told.
+  stripe.subscriptions.at(-1).status = 'unpaid';
   const second = stripe.subscribe(row(parent).customer_id, clock.t);
   await deliver(await stripe.notice('customer.subscription.created', second, clock.t));
-  assert.deepEqual([row(parent).doubled, row(parent).subscription_id], [1, second.id]);
+  assert.deepEqual([row(parent).doubled, row(parent).subscription_id, row(parent).status], [1, second.id, 'active']);
   second.status = 'canceled';
   await parent.post(REFRESH, {});
-  assert.deepEqual([row(parent).doubled, row(parent).status], [0, 'past_due']);
+  assert.deepEqual([row(parent).doubled, row(parent).status], [0, 'unpaid']);
 }));
 
-test('P8: a first sign of two presses at once still makes one customer', () => world(async ({ stripe, family }) => {
+test('P8: whatever is lost on the way, no page that was not stored is ever given out, and the next press goes on', () => world(async ({ db, stripe, clock, env, family, row }) => {
   const parent = await family();
-  await Promise.all([parent.post(CHECKOUT, {}), parent.post(CHECKOUT, {})]);
+  const press = async () => reply(await parent.post(CHECKOUT, {}));
+  const lost = (path) => { stripe.after = async (_method, asked) => { if (asked === path) { stripe.after = null; throw new Error('the reply is lost'); } }; };
+  // The customer was made and the reply lost: asking again gives the same one.
+  lost('/v1/customers');
+  assert.deepEqual(await press(), [502, 'stripe_unavailable']);
+  assert.deepEqual([row(parent).customer_id, stripe.customers.size], [null, 1]);
+  assert.match(row(parent).billing_ref, /^[0-9a-f]{24}$/);
+  assert.deepEqual(await press(), [200, null]);
   assert.equal(stripe.customers.size, 1);
+  stripe.pages.get(row(parent).checkout_id).status = 'expired';
+  // The page was made and the reply lost, or it could not be stored: its address went nowhere.
+  const stored = row(parent).checkout_id;
+  lost('/v1/checkout/sessions');
+  assert.deepEqual(await press(), [502, 'stripe_unavailable']);
+  let writes = 0;
+  env.db = { prepare: (sql) => db.prepare(sql), batch: (statements) => { writes += 1; if (writes === 3) throw new Error('the disk is full'); return db.batch(statements); } };
+  assert.deepEqual(await press(), [500, 'server_error']);
+  delete env.db;
+  assert.equal(row(parent).checkout_id, stored);
+  // Overtaken while the page was being made: it is not given out either.
+  const slow = held(stripe, (method, asked) => asked === '/v1/checkout/sessions');
+  const old = press();
+  await slow.atStripe;
+  clock.t += MINUTE;
+  assert.deepEqual(await press(), [200, null]);
+  const kept = row(parent).checkout_id;
+  slow.letGo();
+  assert.deepEqual(await old, BUSY);
+  assert.equal(row(parent).checkout_id, kept);
 }));
 
 test('P9: the page names no price, and only an address of Stripe\'s own is passed on', () => world(async ({ stripe, family }) => {
@@ -261,6 +174,7 @@ test('P9: the page names no price, and only an address of Stripe\'s own is passe
   assert.deepEqual([asked['line_items[0][price]'], asked['line_items[0][quantity]'], asked.mode], ['price_monthly', '1', 'subscription']);
   for (const address of ['https://checkout.stripe.com.evil.example/', 'http://checkout.stripe.com/', 'javascript:']) {
     stripe.pageAddress = address;
+    for (const page of stripe.pages.values()) page.status = 'expired';
     assert.deepEqual(reply(await parent.post(CHECKOUT, {})), [502, 'stripe_unavailable'], address);
   }
 }));
@@ -335,24 +249,6 @@ test('the operator gives and takes free access by the reference the parent reads
   for (const secret of [parent.familyId, row(parent).customer_id]) assert.equal(JSON.stringify(overview).includes(secret), false);
   const events = (await parent.get('/api/parent/audit')).json.events.map((e) => e.event);
   for (const name of ['free_access_given', 'free_access_taken', 'billing_checkout_opened', 'billing_state']) assert.ok(events.includes(name), name);
-}));
-
-test('when the paid time is long over and nothing was heard, opening the page asks Stripe, at most once an hour; with no answer access stays', () => world(async ({ stripe, clock, family, row, paid, db }) => {
-  const parent = await family();
-  await paid(parent);
-  const set = (until, askedAt) => db.sqlite.prepare('UPDATE family_billing SET paid_until = ?, asked_at = ?').run(until, askedAt);
-  const asks = async () => { const before = stripe.requests.length; await look(parent); return stripe.requests.length - before; };
-  set(clock.t - 2 * DAY, clock.t - 2 * DAY);
-  assert.equal(await asks(), 0, 'Stripe may still be trying');
-  set(clock.t - 4 * DAY, clock.t - MINUTE);
-  assert.equal(await asks(), 0, 'asked a moment ago');
-  set(clock.t - 4 * DAY, clock.t - 4 * DAY);
-  stripe.before = () => { throw new Error('no connection'); };
-  assert.equal((await look(parent)).access, true);
-  stripe.before = null;
-  stripe.subscriptions[0].status = 'unpaid';
-  assert.equal(await asks(), 1);
-  assert.equal(row(parent).status, 'unpaid');
 }));
 
 test('P11: every family that is there before the upgrade has free access after it, a new one has not', async () => {

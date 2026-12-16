@@ -5,7 +5,7 @@
 // A child's lesson belongs to a family, so every statement here goes through the request's scoped
 // doorway and names its family or its child. The lesson library is only read: releasing and
 // withdrawing stay with lessons.js. A child is never sent anything of key.json (worksheet-view.js).
-import { requireAccess } from './billing-access.js';
+import { requireAccess } from './billing-state.js';
 import { HttpError } from './http.js';
 import { randomToken } from './util.js';
 import { scoped } from './scope.js';

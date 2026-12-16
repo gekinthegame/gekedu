@@ -1,6 +1,6 @@
 // The parent's lessons: what the family holds, what the library offers, and approving, stopping
 // and bringing back a lesson for one child (family slice F2, docs/FAMILY_TRACK_F2.md).
-import { requireAccess } from './billing-access.js';
+import { requireAccess } from './billing-state.js';
 import { HttpError } from './http.js';
 import { randomToken, sha256Hex } from './util.js';
 import { checkContent, previewOf } from './library.js';

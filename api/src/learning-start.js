@@ -13,7 +13,7 @@
 // (session_switch) or a refusal (session_switch_refused). The database allows an id only one of
 // the two (migration 0005), and decides which at the moment of writing, so two copies of one
 // request that overlap are both answered with the same, recorded outcome.
-import { requireAccess } from './billing-access.js';
+import { requireAccess } from './billing-state.js';
 import { HttpError } from './http.js';
 import { randomToken } from './util.js';
 import { CORRECTED_SEED_MARK } from './generators.js';

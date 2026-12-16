@@ -20,6 +20,8 @@ export class FakeStripe {
     this.pageAddress = 'https://checkout.stripe.com/c/pay/';
     /** Set to a function (method, path) => Response | Promise | undefined to fail or delay a request. */
     this.before = null;
+    /** How many subscriptions one answer holds at most. */
+    this.pageSize = 100;
     this.n = 0;
     this.fetch = this.fetch.bind(this);
   }
@@ -45,7 +47,14 @@ export class FakeStripe {
   answer({ method, path, fields }) {
     const missing = [404, { error: { type: 'invalid_request_error', code: 'resource_missing', message: 'No such thing: someone@example.com' } }];
     if (method === 'GET' && path.startsWith('/v1/prices/')) return path.endsWith(this.price.id) ? [200, this.price] : missing;
-    if (method === 'GET' && path === '/v1/subscriptions') return [200, { data: this.subscriptions.filter((s) => s.customer === fields.customer) }];
+    if (method === 'GET' && path === '/v1/subscriptions') {
+      const all = this.subscriptions.filter((s) => s.customer === fields.customer && (fields.status === 'all' || s.status !== 'canceled')).reverse();
+      const from = fields.starting_after ? all.findIndex((s) => s.id === fields.starting_after) + 1 : 0;
+      const until = from + Math.min(Number(fields.limit ?? 10), this.pageSize);
+      return [200, { data: structuredClone(all.slice(from, until)), has_more: until < all.length }];
+    }
+    const asked = /^\/v1\/checkout\/sessions\/(\w+)$/.exec(path);
+    if (method === 'GET' && asked) { const page = this.pages.get(asked[1]); return page ? [200, { ...page, url: page.status === 'open' ? page.url : null }] : missing; }
     if (method !== 'POST') return missing;
     this.n += 1;
     if (path === '/v1/customers') {
@@ -58,13 +67,6 @@ export class FakeStripe {
       this.pages.set(page.id, page);
       return [200, page];
     }
-    const closing = /^\/v1\/checkout\/sessions\/(\w+)\/expire$/.exec(path);
-    if (closing) {
-      const page = this.pages.get(closing[1]);
-      if (page?.status !== 'open') return [400, { error: { type: 'invalid_request_error', message: 'not open' } }];
-      page.status = 'expired';
-      return [200, page];
-    }
     if (path === '/v1/billing_portal/sessions') return [200, { url: `https://billing.stripe.com/p/session/${this.n}` }];
     return missing;
   }
@@ -74,7 +76,9 @@ export class FakeStripe {
     const page = this.pages.get(pageId);
     if (page.status !== 'open') throw new Error('the page is not open');
     page.status = 'complete';
-    return this.subscribe(page.customer, at, more);
+    const subscription = this.subscribe(page.customer, at, more);
+    page.subscription = subscription.id;
+    return subscription;
   }
 
   subscribe(customer, at, { status = 'active', days = 30, ...more } = {}) {
