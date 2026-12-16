@@ -1104,6 +1104,7 @@ try {
     await page.waitFor('#someone-else-title');
     await sleep(300);
     assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going|did not work/);
+    assert.equal(await place(), null, 'nothing is left of this child to keep going with when the server is away');
     assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
     await page.eval('window.mend(); true');
     await other.eval('window.store(); true');
