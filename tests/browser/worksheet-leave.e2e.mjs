@@ -5,9 +5,9 @@
 // pressed and can be seen at phone sizes, also with doubled text, and a new edit closes them.
 // The lesson is invented and labelled TEST.
 //
-//   node tests/browser/worksheet-leave.e2e.mjs [--style <stylesheet to use instead>] [--shots <folder>] [--headed]
+//   node tests/browser/worksheet-leave.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
-import { readFileSync, rmSync } from 'node:fs';
+import { rmSync } from 'node:fs';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep } from '../helpers/server.mjs';
 import { PICTURES } from '../helpers/client.mjs';
@@ -16,11 +16,11 @@ import { lessonRoot, noGame } from '../helpers/lesson-library.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
-const styleAt = process.argv.indexOf('--style');
-const STYLE = styleAt === -1 ? null : readFileSync(process.argv[styleAt + 1], 'utf8');
 const BOX = '.worksheet-question[data-question="w-gp1"] input';
 const OTHER_BOX = '.worksheet-question[data-question="w-ip3"] input';
 const CANNOT = /^Your latest answers are not saved yet: the server cannot be reached\. If you leave now, they are lost\.$/;
+/** Three rows of four to count, as in the Math lessons: a row must never be broken in two (room #937). */
+const GRID = ['■ ■ ■ ■', '■ ■ ■ ■', '■ ■ ■ ■'];
 let browser;
 let failed = false;
 const cleanup = [];
@@ -28,8 +28,8 @@ const cleanup = [];
 try {
   browser = await launchChrome();
   const { version, openPage, cdp } = browser;
-  console.log(`Browser: ${version.product}${STYLE ? ', with the stylesheet named' : ''}\n`);
-  const lessons = lessonRoot(noGame);
+  console.log(`Browser: ${version.product}\n`);
+  const lessons = lessonRoot((f) => { noGame(f); f.lesson.teaching.worked.push({ id: 'w-grid', kind: 'list', items: GRID }); });
   cleanup.push(() => rmSync(lessons, { recursive: true, force: true }));
   const server = await runServer({ env: { GEK_TEST_SEED_PACKS: '0', GEK_TEST_LESSON_DIR: lessons, ALLOW_TEST_PACKS: '1' } });
   cleanup.push(() => server.stop());
@@ -69,9 +69,6 @@ try {
     await home.waitFor('#child-lesson-list li[data-state="approved"]');
     kids = await openPage('child', familyContext);
     pages.push(kids);
-    if (STYLE) {
-      await kids.send('Page.addScriptToEvaluateOnNewDocument', { source: `document.addEventListener('DOMContentLoaded', () => { const s = new CSSStyleSheet(); s.replaceSync(${JSON.stringify(STYLE)}); for (const l of document.querySelectorAll('link[rel="stylesheet"]')) l.disabled = true; document.adoptedStyleSheets = [s]; });` });
-    }
     await kids.goto(`${server.siteOrigin}/`);
     await kids.waitFor('.child-choice, .pictures');
     if (await has(kids, '.child-choice')) await kids.click('.child-choice');
@@ -119,8 +116,7 @@ try {
     for (const s of seen) console.log(`       ${JSON.stringify(s)}`);
     await kids.eval("document.documentElement.style.fontSize = ''; true");
     await kids.send('Emulation.clearDeviceMetricsOverride');
-    // Doubled text is asked of the named stylesheet only: in the one before it the save bar covers the page then (SITE-MATH-2).
-    for (const s of seen.filter((one) => STYLE || one.root === 16)) {
+    for (const s of seen) {
       const where = `${s.width} wide, text ${s.root}, ${s.back}`;
       assert.ok(s.top >= 0 && s.top < 844 && s.noteHit, `the message starts in view: ${where}`);
       assert.ok(s.reached.every((b) => b.hit), `both buttons can be reached: ${where}`);
@@ -129,6 +125,26 @@ try {
     await kids.click('#worksheet-back-end');
     await kids.waitFor('#worksheet-leave');
     await kids.shot('worksheet-leave');
+  });
+
+  await step('rows of four stay rows of four, nothing is wider than the page, and the save bar covers no control, at phone sizes and with doubled text', async () => {
+    for (const width of [320, 360, 390, 1100]) for (const root of [16, 32]) {
+      await kids.send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false });
+      await kids.eval(`document.documentElement.style.fontSize = '${root}px'; true`);
+      await sleep(80);
+      const look = await kids.eval(`(() => {
+        const rows = [...document.querySelectorAll('#worksheet li')].filter((li) => li.textContent.trim() === ${JSON.stringify(GRID[0])});
+        const lines = rows.map((li) => { const range = document.createRange(); range.selectNodeContents(li); return new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size; });
+        const controls = [...document.querySelectorAll('#worksheet button, #worksheet input, #worksheet textarea, #worksheet select')].filter((el) => el.getClientRects().length && !el.disabled);
+        const covered = controls.filter((el) => { el.focus(); el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(hit === el || el.contains(hit) || hit?.closest('label')?.contains(el)); }).map((el) => el.id || el.className || el.name);
+        return { lines, controls: controls.length, covered, wide: document.documentElement.scrollWidth - innerWidth };
+      })()`);
+      console.log(`       ${width} wide, text ${root}: ${JSON.stringify(look)}`);
+      assert.deepEqual([look.lines, look.covered], [[1, 1, 1], []], `${width} wide, text ${root}`);
+      assert.ok(look.controls > 10);
+    }
+    await kids.eval("document.documentElement.style.fontSize = ''; true");
+    await kids.send('Emulation.clearDeviceMetricsOverride');
   });
 
   await step('a new edit closes the message, and the next Back asks again about what is there now (SITE-MATH-3)', async () => {
