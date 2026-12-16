@@ -1,7 +1,7 @@
 // The student's side of Phase 2a: today's lessons. One stage at a time is in lesson-session.js.
 // Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
-import { h, show, act } from './ui.js';
+import { h, show, showWait, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
 import { identity, setIdentity, markSignedOut, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
@@ -32,6 +32,7 @@ async function signOut(render, error) {
     }
   }
   setIdentity(null);
+  showWait();   // the child's name and lessons go now, not when the server has answered
   await render();
 }
 

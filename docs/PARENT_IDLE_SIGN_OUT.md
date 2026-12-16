@@ -150,6 +150,10 @@ corrected in a commit of its own.
 or signs out, the page first shows only "One moment…" and then asks the server who is signed in. That answer can
 be slow, and until it came the old screen used to stay without anything counting its time.
 
+The same is done when a child presses "I'm done" (room #914): once the server has ended the sign-in, or this computer
+has noted that it must be ended, the child's name and lessons go at once. If neither worked, the page stays and says so.
+A child's page still has no time limit.
+
 ## 6. The operator
 
 The operator can turn family sign-up on and release or withdraw lessons, so a page left open matters as
@@ -218,6 +222,7 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | O8 | At the limit the page is cleared, nothing is sent, the server refuses; after a lost answer the passkey is asked for | Chrome |
 | O9 | An operator's sign-out over only after a fresh sign-in leaves the fresh page | Chrome |
 | I28, O11 | Leaving a grown-up's page for another kind of page, "Sign out now" and Sign out each take the screen away at once, a new code included, also while the server is slow to say what comes next; going on within the same kind of page keeps the time running (OI-1 to OI-3) | Chrome |
+| C1, C2, C3 | "I'm done": the child's page goes at once though the next answer is slow, after the server confirmed and after only this computer noted it; if neither worked it stays and says so (`child-done.e2e.mjs`) | Chrome |
 | O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |
 | I18 | The whole unit and browser suites, scope and publish checks pass; scanner 90 or more for each scope | suites |

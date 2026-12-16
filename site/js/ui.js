@@ -23,6 +23,8 @@ export function h(tag, attrs = {}, ...children) {
 }
 /** Replace the screen. Lists are flattened and empty entries skipped, as in h(). */
 export const show = (...nodes) => { app.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false)); };
+/** What stands there while the server is asked what comes next, so that nothing of whoever was here stays on the screen. */
+export const showWait = () => show(h('p', { class: 'muted', id: 'one-moment', role: 'status' }, 'One moment…'));
 export const when = (ms) => new Date(ms).toLocaleString();
 
 export const MESSAGES = {

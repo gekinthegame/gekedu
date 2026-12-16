@@ -22,13 +22,14 @@ const TAB_TESTS = ['tests/browser/parent-idle-tabs.e2e.mjs'];
 const LAST_TESTS = ['tests/browser/parent-idle-late.e2e.mjs'];
 const OPERATOR_TESTS = ['--test', 'tests/unit/operator-idle.test.mjs'];
 const DESK_TESTS = ['tests/browser/operator-idle.e2e.mjs'];
+const DONE_TESTS = ['tests/browser/child-done.e2e.mjs'];
 const DESK = 'site/js/operator-view.js';
 const APP = 'api/src/app.js';
 const IDLE = 'api/src/parent-idle.js';
 const PAGE = 'site/js/idle.js';
 const SCREENS = 'site/js/app.js';
 const server = (name, file, from, to, expect) => ({ name, file, from, to, run: SERVER_TESTS, expect });
-const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('O') ? DESK_TESTS : /^I2[4-8]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
+const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('C') ? DONE_TESTS : words.startsWith('O') ? DESK_TESTS : /^I2[4-8]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
 
 const TRIES = 6;
 const PASSKEY_REFUSED = /The passkey request was cancelled or timed out/;
@@ -122,12 +123,15 @@ const REMOVALS = [
     chrome(`${who} presses Sign out now and a new code waits there`, SCREENS, 'if (what.byChoice) { putAway(); render(); }', 'if (what.byChoice) { render(); }', check),
     chrome(`${who} signs out and the page waits there`, home, from, to, check),
   ]),
+  chrome('a child\'s page waits there after "I\'m done"', 'site/js/lesson-home.js', '  showWait();', '', 'C1'),
+  chrome('a child\'s page waits there after a sign-out the server was not told of', 'site/js/lesson-home.js', '  showWait();', '  if (!localStorage.getItem(\'gek_signed_out_v1\')) showWait();', 'C2'),
+  chrome('a child\'s page goes though the sign-out did not work', 'site/js/lesson-home.js', "      error.textContent = 'Signing out did not work:", "      showWait();\n      error.textContent = 'Signing out did not work:", 'C3'),
   chrome('a parent and the operator share one note of time', PAGE, "operator: 'gek_operator_cleared_v1'", "operator: 'gek_parent_cleared_v1'", 'O10'),
 ];
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-parent-idle-removals-'));
 let failed = 0;
-const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS], ['late-reply browser', LAST_TESTS], ['operator server', OPERATOR_TESTS], ['operator browser', DESK_TESTS]]
+const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS], ['late-reply browser', LAST_TESTS], ['operator server', OPERATOR_TESTS], ['operator browser', DESK_TESTS], ['child browser', DONE_TESTS]]
   .filter(([, args]) => !process.argv.includes('--no-browser') || args[0] === '--test');
 const chosen = REMOVALS.filter((r) => kinds.some(([, args]) => args === r.run) && (!ONLY || ONLY.test(r.name)));
 try {
