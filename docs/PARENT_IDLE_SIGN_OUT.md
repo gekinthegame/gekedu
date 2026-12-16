@@ -22,7 +22,7 @@ It does not help in the first minutes after the parent walks away. "Sign out" st
 | The 8-hour limit | Unchanged. Use never extends a sign-in past it |
 | Who | Parents. Children, the operator and the 15-minute recovery sign-in keep the rules they have |
 
-15 minutes and 1 minute are proposals: long enough to read a lesson without touching anything, short
+15 minutes and 1 minute were agreed by the parent on 2026-12-15: long enough to read a lesson without touching anything, short
 enough to matter. The owner may set other numbers.
 
 ## 3. What counts as use
@@ -146,7 +146,7 @@ corrected in a commit of its own.
 
 ## 6. Not in this slice
 
-The operator's sign-in (the same method would serve; it needs the owner's word). A choice of time for
+The operator's sign-in (the parent decided on 2026-12-15 that it gets the same rule; it is the next slice, not part of this one). A choice of time for
 each family. A quick lock that keeps the parent's place. Any change to children's sign-ins, where
 leaving work for a while is normal. The warning's final look is AG's; it is built plain here.
 

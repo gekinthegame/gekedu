@@ -1,0 +1,113 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the late sign-out tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  ok   control: the two-tab browser tests pass on the unchanged copy
+  ok   control: the late-reply browser tests pass on the unchanged copy
+  ok   the server does not end a sign-in for want of use: noticed by ✖ I1:
+  ok   the limit applies to every kind of sign-in: noticed by ✖ I5:
+  ok   the limit is reached one moment late: noticed by ✖ I1:
+  ok   a sign-in found ended is refused but not removed: noticed by ✖ I2: once
+  ok   one lengthened meanwhile is refused all the same: noticed by ✖ I2: once
+  ok   a sign-in lengthened meanwhile is removed: noticed by ✖ I2: once
+  ok   the time of renewal is when the request came in: noticed by ✖ I2: a sign-in
+  ok   the time of last use can move back: noticed by ✖ I2: a sign-in
+  ok   renewal does not look at the 8-hour limit again: noticed by ✖ I2: a sign-in
+  ok   renewal does not look at the time without use again: noticed by ✖ I2: a sign-in
+  ok   use refused at the limit leaves the sign-in there: noticed by ✖ I2: use that is itself refused
+  ok   use is refused though another message lengthened the sign-in: noticed by ✖ I2: use that is itself refused
+  ok   "in use" need not name the sign-in it means: noticed by ✖ I4:
+  ok   the time left is not cut by the 8 hours: noticed by ✖ I2: use
+  ok   every request counts as use: noticed by ✖ I3:
+  ok   everyone is told a time left: noticed by ✖ I7:
+  ok   signing in does not say the time left: noticed by ✖ I7:
+  ok   sign-ins that ended are never cleared away: noticed by ✖ sign-ins that ended
+  ok   sign-ins that have not ended are cleared away: noticed by ✖ sign-ins that ended
+  ok   a sign-out's reply removes the cookie: noticed by ✖ I19:
+  ok   no warning is given: noticed by FAIL .*(I8 the warning)
+  ok   the focus goes to a button: noticed by FAIL .*(I8 the warning)
+  ok   a press in the first moment counts: noticed by FAIL .*(I8 the warning)
+  ok   any use answers the warning: noticed by FAIL .*(I8 the warning)
+  ok   Escape closes the warning: noticed by FAIL .*(I8 the warning)
+  ok   Stay closes the box without the server's word: noticed by FAIL .*(I12)
+  ok   Stay is offered when the 8 hours run out: noticed by FAIL .*(I8 Sign out now)
+  ok   the screen is not cleared at the limit: noticed by FAIL .*(I9 at the limit)
+  FAIL the time is counted from when the reply came: the text to remove was found 0 times, not once
+  ok   moving the mouse is use: noticed by FAIL .*(use is told)
+  ok   a held key is use: noticed by FAIL .*(use is told)
+  ok   a script's press is use: noticed by FAIL .*(use is told)
+  ok   every use is sent at once: noticed by FAIL .*(use is told)
+  ok   use within the minute is never sent: noticed by FAIL .*(use is told)
+  ok   a tab does not learn the time of the others: noticed by FAIL .*(I10 two tabs)
+  FAIL a tab that clears itself ends the sign-in on the server: the text to remove was found 0 times, not once
+  ok   the first press after the limit is let through: noticed by FAIL .*(I11)
+  ok   a press does not look at the clock first: noticed by FAIL .*(I11)
+  ok   use from before the sleep is sent after it: noticed by FAIL .*(I11)
+  ok   a cleared screen is not a lock: noticed by FAIL .*(I21)
+  ok   a sign-in another tab shows is ended all the same: noticed by FAIL .*(I25 the cleared)
+  FAIL a closed tab still counts as showing it: NOT noticed by FAIL .*(I25 if the busy)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  ok   I25 the cleared tab's button is pressed before the busy tab has its answer: it asks for the passkey, ends nothing, and lets the parent in once the answer is there
+  FAIL I25 the busy tab reloaded before its answer is there has no confirmed time left: it asks for the passkey too
+       Expected values to be strictly equal:
++ actual - expected
+
++ [
++   'Adabelle'
++ ]
+- 401
+
+
+
+Parent idle sign-out, late replies: browser check FAILED: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ [
++   'Adabelle'
++ ]
+- 401
+
+    at file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-L9No1Q/tests/browser/parent-idle-late.e2e.mjs:67:12
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-L9No1Q/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-L9No1Q/tests/browser/parent-idle-late.e2e.mjs:63:3
+
+---- end ----
+  ok   the cleared tab does not learn that the sign-in is in use: noticed by FAIL .*(I25 the cleared)
+  ok   a late sign-out is told as a change of sign-in: noticed by FAIL .*(I26 a sign-out)
+  ok   a late sign-out is told to nobody: noticed by FAIL .*(I26 a tab)
+  ok   the sign-in that ended is not looked at: noticed by FAIL .*(I26 a tab)
+  ok   the parent's page is asked for after the time is up: noticed by FAIL .*(I24)
+  ok   a new code is drawn after the time is up: noticed by FAIL .*(I24)
+  FAIL a replaced code that came too late is not spoken of: NOT noticed by FAIL .*(I24)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  ok   I25 the cleared tab's button is pressed before the busy tab has its answer: it asks for the passkey, ends nothing, and lets the parent in once the answer is there
+  ok   I25 the busy tab reloaded before its answer is there has no confirmed time left: it asks for the passkey too
+  ok   I25 if the busy tab is closed instead, the sign-in is ended and not only hidden
+  ok   I26 a sign-out that is over only after a fresh sign-in does not disturb it: the page and what was typed stay
+  ok   I26 a tab that still shows the sign-in that was ended is told, and an ordinary sign-out is told to every tab as before
+  ok   I27 the cleared page says what it did, and does not say that the server has signed the parent out
+  ok   I24 a reply that comes after the time is up draws nothing over the cleared page: the parent's page, a new family, a replaced code, a finished recovery
+
+Parent idle sign-out, late replies: browser check passed: 7 steps in Chrome/159.0.8154.59.
+
+
+---- end ----
+  ok   a new family whose page was cleared is offered to make another: noticed by FAIL .*(I24)
+  ok   the cleared page claims a sign-out: noticed by FAIL .*(I27)
+  ok   a use the server confirms does not lift another tab's lock: noticed by FAIL .*(I22)
+  ok   a late reply is drawn over the cleared screen: noticed by FAIL .*(I13)
+  ok   a child's page is watched as the parent's: noticed by FAIL .*(I14)
+  ok   what happens in a print frame is not seen: noticed by FAIL .*(I15)
+  ok   what is behind the warning can be reached: noticed by FAIL .*(I8 the warning|I16)
+  ok   the warning is wider than a small phone: noticed by FAIL .*(I16)
+  ok   a lost recovery code is not spoken of: noticed by FAIL .*(a new recovery code)
+  ok   a new account is not watched until its next screen: noticed by FAIL .*(on its own timers)
+  ok   the page never looks by itself: noticed by FAIL .*(on its own timers)
+  ok   the computer's clock alone is believed: noticed by FAIL .*(on its own timers)
+  ok   the running clock alone is believed: noticed by FAIL .*(I8 the warning)
+  ok   the setting is not passed to the server: noticed by FAIL .*(on its own timers)
+
+4 problem(s).
