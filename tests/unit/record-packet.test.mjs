@@ -58,7 +58,11 @@ test('E9, E10: a number marked beside an explanation is not a marked explanation
   assert.deepEqual(tried(on), { 'w-gp1': [true, 1, 'yes', true], 'w-ae1': [false, 1, 'number', true], 'w-ext1': [false, 1, 'no', undefined] });
   assert.deepEqual(tried(off), { 'w-gp1': [true, 1, undefined, undefined], 'w-ae1': [false, 1, undefined, undefined], 'w-ext1': [false, 1, undefined, undefined] });
   assert.deepEqual(keysIn(off).filter((k) => ['marked', 'right', 'retries', 'kept', 'summary', 'wrongFields', 'result', 'detail'].includes(k)), []);
-  assert.equal(JSON.stringify(on).includes('99'), false, 'the excluded answer is not in it');
+  assert.equal(JSON.stringify(on.samples).includes('99'), false, 'the excluded answer is not in it');
+  // The answers of the day next to the chosen ones are read with them, because days are not cut at the same hour everywhere.
+  addTries(w, w.ada, [['w-gp1', 3, 'wrong', NOV + DAY, NOV + DAY, { number: 77 }]]);
+  const day = await given(w, w.ada, { from: '2026-11-02', to: '2026-11-02', samples: SHEET });
+  assert.deepEqual(day.samples[0].questions.map((q) => [q.id, q.tries.length]), [['w-gp1', 1], ['w-ae1', 1], ['w-ext1', 1]], 'an answer of the next day is not in it');
 });
 
 test('E9: days, subjects, children and notes that were not chosen are not in it; the subjects left out are named', async () => {
