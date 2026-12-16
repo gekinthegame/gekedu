@@ -23,6 +23,7 @@ import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
 import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
+import { createAppGameServer } from './lib/game-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
@@ -48,6 +49,7 @@ function port(value, name) {
 
 const sitePortWanted = port(option('site-port', 'SITE_PORT', '8090'), 'site port');
 const apiPortWanted = port(option('api-port', 'API_PORT', '8787'), 'API port');
+const gamePortWanted = port(option('game-port', 'GAME_PORT', process.env.GEK_TEST_CONTROL ? '0' : '8191'), 'game port');
 const dataDir = path.resolve(ROOT, option('data', 'GEK_DATA_DIR', '.local-data-v2'));
 
 // The superseded build's data must never be opened or migrated by this application.
@@ -223,8 +225,8 @@ const serveSite = async (req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, siteOrigin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
   if (pathname === '/') pathname = '/index.html';
-  // The one difference from the published files: the API address is this computer's, not the hosted one.
-  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(apiOrigin)};\n`);
+  // The one difference from the published files: the API and game server addresses are this computer's, not the hosted ones.
+  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(apiOrigin)};\nexport const GAME_ORIGIN = ${JSON.stringify(gameOrigin)};\n`);
   // Serve a file only if it passes the publish check's hard rules right now: no symbolic links or
   // hidden folders anywhere in the path, allowed type and size, no secret (including this
   // computer's setup code) in its text. Checked on every request, so a file that becomes unsafe
@@ -234,6 +236,25 @@ const serveSite = async (req, res) => {
   try {
     const verdict = checkPublishableFile(ROOT, pathname, allowlist, { secrets: operatorSetupCode ? [operatorSetupCode] : [] });
     if (!verdict.ok) return send(404, 'text/plain', 'not found');
+    if (pathname === '/play.html') {
+      const reqUrl = new URL(req.url, siteOrigin);
+      const bParam = reqUrl.searchParams.get('b');
+      let frameSrc = "'none'";
+      if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
+        const [bId, bVer] = bParam.split('.');
+        frameSrc = `${gameOrigin}/b/${bId}/${bVer}/index.html`;
+      } else if (reqUrl.searchParams.get('draft') === '1') {
+        frameSrc = `${gameOrigin}/draft/`;
+      }
+      res.writeHead(200, {
+        'content-type': TYPES['.html'],
+        'cache-control': 'no-store',
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'no-referrer',
+        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,
+      });
+      return res.end(req.method === 'HEAD' ? undefined : readFileSync(verdict.full));
+    }
     return send(200, TYPES[path.extname(verdict.full).toLowerCase()] ?? 'application/octet-stream', readFileSync(verdict.full));
   } catch {
     return send(404, 'text/plain', 'not found');
@@ -289,10 +310,13 @@ for (const problem of gameImportProblems) console.error(`Game folder not importe
 // The marking rules for a child's worksheet answers are the lesson checker's own. They too are an
 // addition: without them the server starts, children can read their worksheets, and no answer is taken.
 let lessonMarking = null;
+let lessonDealing = null;
 try {
   // (Tests only, never `npm start`: GEK_TEST_NO_MARKING starts the server as if the rules could not be loaded.)
   if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_NO_MARKING) throw new Error('left out for a test');
   lessonMarking = { TYPES: (await import('./lesson/marking.mjs')).TYPES };
+  const draws = await import('./lesson/draws.mjs');
+  lessonDealing = { dealSitting: draws.dealSitting, itemsOf: draws.itemsOf, sittingsOf: draws.sittingsOf };
 } catch (err) {
   console.error(`The marking rules could not be loaded, so children can read worksheets but not answer on them: ${err.message}`);
 }
@@ -349,7 +373,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, stripeFetch, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -364,16 +388,27 @@ const serveApi = async (req, res) => {
   }
 };
 
+const gameApp = createAppGameServer({
+  db,
+  config,
+  siteOrigin,
+  now: testControl.now,
+  themesDir: themeKits || path.join(ROOT, 'assets', 'themes'),
+});
+const gamePort = await listenOrFail(gameApp.server, gamePortWanted, 'game');
+const gameOrigin = `http://127.0.0.1:${gamePort}`;
+gameApp.setOrigin(gameOrigin);
+
 // Unfinished sessions from before the open-check change get their start day (docs/PHASE_2B.md, slice 0).
 await backfillStartDays(db, config.schoolTz);
 
-// Everything is ready: the two servers start answering.
+// Everything is ready: the three servers start answering.
 siteHandler = serveSite;
 apiHandler = serveApi;
 
 // Nothing about any family is printed here.
-console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
-console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
+console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, gameOrigin, dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
+console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Game: ${gameOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
 if (migration.applied.includes('0011_session_active.sql') && backupTaken) console.log('\n  A parent is now signed out after a time without use. Nothing a family has was changed.');
@@ -384,4 +419,4 @@ if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
 console.log('  Press Ctrl+C to stop.\n');
 
-shutdown = () => { siteServer.close(); apiServer.close(); db.close(); process.exit(0); };
+shutdown = () => { siteServer.close(); apiServer.close(); gameApp.server.close(); db.close(); process.exit(0); };

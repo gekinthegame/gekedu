@@ -1,0 +1,397 @@
+// Lesson format part L5b (docs/LESSON_FORMAT_L5.md sections 4 and 5): operator & parent game
+// previews, draft passes, worked answers, timeout calm mode, hash integrity, and actor isolation.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { runServer } from '../helpers/server.mjs';
+import { Browser, setupOperator, operatorLogin, studentLogin } from '../helpers/client.mjs';
+import { httpFamily } from '../helpers/lesson-family.mjs';
+import { STANDIN, writeLesson } from '../helpers/lesson-fixture.mjs';
+import { testKits } from '../helpers/lesson-library.mjs';
+import { FAMILY_TABLES, LEARNING_TABLES } from '../../api/src/scope.js';
+import { workedAnswer, greedyBuild, formatBuildSum } from '../../api/src/game-worked.js';
+import { fromBase64, toBase64 } from '../../api/src/lessons.js';
+
+const L = encodeURIComponent('grade-2/math/test-lesson');
+const PASS_RE = /[A-Za-z0-9_-]{32,96}/;
+const sha256Hex = (buf) => createHash('sha256').update(buf).digest('hex');
+
+let roots = [];
+let server;
+let operator;
+let operatorKey;
+let famA;
+let famB;
+let studentA;
+let recoveryA;
+let lessonSha;
+let gameManifestSha;
+
+function snapshotFamilyDb(dataDir) {
+  const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'), { readOnly: true });
+  try {
+    const out = {};
+    for (const table of [...FAMILY_TABLES, ...LEARNING_TABLES]) {
+      if (table === 'session') continue;
+      out[table] = db.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all();
+    }
+    return JSON.stringify(out);
+  } finally {
+    db.close();
+  }
+}
+
+async function fetchGame(urlPath, { method = 'GET' } = {}) {
+  const res = await fetch(`${server.gameOrigin}${urlPath}`, { method });
+  return { status: res.status, headers: res.headers, text: method === 'HEAD' ? '' : await res.text() };
+}
+
+before(async () => {
+  const kits = testKits();
+  writeFileSync(path.join(kits.root, 'test-theme', 'v1', 'badge.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>');
+  const gameDir = mkdtempSync(path.join(tmpdir(), 'gek-gprev-games-'));
+  cpSync(STANDIN, path.join(gameDir, 'standin', '1'), { recursive: true });
+  const lessonDir = mkdtempSync(path.join(tmpdir(), 'gek-gprev-lessons-'));
+  const written = writeLesson((f) => {
+    delete f.lesson.themeExempt;
+    f.lesson.theme = kits.pin;
+    f.lesson.stages = [{ name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2', 'g-n3', 'g-b1'] } }] }];
+  });
+  cpSync(written, path.join(lessonDir, 'a', 'v1'), { recursive: true });
+  rmSync(written, { recursive: true, force: true });
+  roots = [kits.root, gameDir, lessonDir];
+
+  server = await runServer({
+    env: {
+      GEK_TEST_GAME_DIR: gameDir,
+      GEK_TEST_LESSON_DIR: lessonDir,
+      GEK_TEST_THEME_DIR: kits.root,
+    },
+  });
+
+  operator = new Browser(server);
+  ({ passkey: operatorKey } = await setupOperator(operator));
+  assert.equal((await operator.put('/api/operator/signup', { open: true })).status, 200);
+  famA = await httpFamily({ server, children: ['Adabelle'] });
+  famB = await httpFamily({ server, children: ['Cyprian'] });
+
+  studentA = famA.student;
+
+  const rot = (await famA.parent.post('/api/parent/recovery-code/rotate')).json.recoveryCode;
+  recoveryA = new Browser(server);
+  assert.equal((await recoveryA.post('/api/parent/recover', { recoveryCode: rot })).status, 200);
+
+  const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'), { readOnly: true });
+  try {
+    lessonSha = db.prepare("SELECT sha256 FROM library_lesson WHERE lesson_id = 'grade-2/math/test-lesson' AND version = 1").get()?.sha256;
+    gameManifestSha = db.prepare("SELECT manifest_sha256 FROM library_game WHERE game_id = 'standin' AND version = 1").get()?.manifest_sha256;
+  } finally {
+    db.close();
+  }
+  assert.ok(lessonSha && gameManifestSha, `missing lessonSha=${lessonSha} or gameManifestSha=${gameManifestSha}`);
+});
+
+after(async () => {
+  await server?.stop();
+  for (const r of roots) rmSync(r, { recursive: true, force: true });
+});
+
+test('G14: workedAnswer computes own build sums, greedy one-way builds, and bounds gameMessage at 200 chars', () => {
+  const caps = { hundreds: 1, tens: 20, ones: 20 };
+  const pieces = ['hundreds', 'tens', 'ones'];
+  assert.deepEqual(greedyBuild(234, pieces, caps), { hundreds: 1, tens: 13, ones: 4 });
+  assert.equal(formatBuildSum({ hundreds: 1, tens: 13, ones: 4 }, 234), '100 + 130 + 4 = 234');
+
+  const own = workedAnswer({ itemType: 'build-number', data: { pieces, caps }, keyEntry: { answer: 234, explanation: 'Exp.' }, value: { hundreds: 0, tens: 23, ones: 4 }, correct: true });
+  assert.equal(own.answerText, '230 + 4 = 234');
+  assert.equal(own.gameMessage, '230 + 4 = 234');
+
+  const miss = workedAnswer({ itemType: 'build-number', data: { pieces, caps }, keyEntry: { answer: 234, explanation: 'Exp.' }, value: { hundreds: 0, tens: 0, ones: 1 }, correct: false });
+  assert.equal(miss.answerText, 'One way: 100 + 130 + 4 = 234');
+  assert.equal(miss.gameMessage, 'One way: 100 + 130 + 4 = 234');
+
+  const exact200 = 'a'.repeat(200);
+  const w200 = workedAnswer({ itemType: 'choose-one', data: { options: [{ id: 'o1', label: exact200 }] }, keyEntry: { answer: 'o1', explanation: 'E'.repeat(599) }, value: { option: 'o2' }, correct: false });
+  assert.equal(w200.gameMessage, exact200);
+  assert.equal(w200.explanation.length, 599);
+
+  const over201 = 'b'.repeat(201);
+  const w201 = workedAnswer({ itemType: 'choose-one', data: { options: [{ id: 'o1', label: over201 }] }, keyEntry: { answer: 'o1', explanation: 'Full.' }, value: { option: 'o2' }, correct: false });
+  assert.equal(w201.gameMessage, null);
+  assert.equal(w201.answerText, over201);
+  assert.equal(w201.explanation, 'Full.');
+});
+
+test('G7 + G8 + G14 + G2: operator preview hides keys early, persists timeout calm mode and worked continue, and unlocks release only on completion', async () => {
+  const start = await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1, stage: 'stage-2', mode: 'fast',
+  });
+  assert.equal(start.status, 200);
+  const { sitting, draftPass } = start.json;
+  assert.ok(PASS_RE.test(draftPass));
+  assert.equal(sitting.total, 3);
+  assert.equal(sitting.item.itemId, sitting.item.itemId);
+  assert.equal(sitting.item.prompt.includes('2 more than 40'), true);
+
+  // Incomplete preview must NOT unlock game release, and parent cannot preview draft game/lesson
+  const preRel = await operator.post('/api/operator/games/standin/1/release', { manifestSha256: gameManifestSha, played: true });
+  assert.equal(preRel.status, 409);
+  assert.equal((await famA.parent.post('/api/parent/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
+  })).status, 404);
+
+  // G7: No early key/answer/explanation leak in start, GET, hint, or tries 1 & 2
+  const leakCheck = (obj) => {
+    const s = JSON.stringify(obj);
+    assert.equal(s.includes('TEST EXPLANATION'), false);
+    assert.equal(s.includes('"answer"'), false);
+    assert.equal(s.includes('"explanation"'), false);
+    assert.equal(obj.worked ?? obj.sitting?.worked ?? null, null);
+    assert.equal(obj.reveal, undefined);
+    assert.equal(s.includes('"is":42'), false);
+  };
+  leakCheck(start.json);
+  const loaded = await operator.get(`/api/operator/game-previews/${sitting.id}`);
+  leakCheck(loaded.json);
+  const hint1 = await operator.post(`/api/operator/game-previews/${sitting.id}/hint`, { itemId: sitting.item.itemId });
+  assert.equal(hint1.status, 200);
+  leakCheck(hint1.json);
+
+  const id1 = sitting.item.itemId;
+  const t1 = await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item1-try1', itemId: id1, value: { number: 10 } });
+  assert.equal(t1.status, 200);
+  assert.equal(t1.json.correct, false);
+  assert.equal(t1.json.done, false);
+  leakCheck(t1.json);
+
+  const t2 = await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item1-try2', itemId: id1, value: { number: 11 } });
+  assert.equal(t2.status, 200);
+  assert.equal(t2.json.done, false);
+  leakCheck(t2.json);
+
+  // G8: Timeout sets noClock=true, preserves order & tryNumber=3 across reload, is idempotent, clears on next item
+  const sk1 = await operator.post(`/api/operator/game-previews/${sitting.id}/skip`, { itemId: id1 });
+  assert.deepEqual(sk1.json, { ok: true, itemId: id1, noClock: true });
+  const sk2 = await operator.post(`/api/operator/game-previews/${sitting.id}/skip`, { itemId: id1 });
+  assert.deepEqual(sk2.json, { ok: true, itemId: id1, noClock: true });
+
+  const reloadedAfterSkip = (await operator.get(`/api/operator/game-previews/${sitting.id}`)).json.sitting;
+  assert.equal(reloadedAfterSkip.noClock, true);
+  assert.equal(reloadedAfterSkip.done, 0);
+  assert.equal(reloadedAfterSkip.item.itemId, id1);
+  assert.equal(reloadedAfterSkip.item.tryNumber, 3);
+
+  const t3 = await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item1-try3', itemId: id1, value: { number: 42 } });
+  assert.equal(t3.status, 200);
+  assert.equal(t3.json.correct, true);
+  assert.equal(t3.json.done, true);
+
+  // G14: Item 2 starts with noClock=false; 3 wrong tries trigger pendingContinue + reload persistence
+  const s2 = (await operator.get(`/api/operator/game-previews/${sitting.id}`)).json.sitting;
+  assert.equal(s2.noClock, false);
+  const id2 = s2.item.itemId;
+  await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item2-try1', itemId: id2, value: { number: 1 } });
+  await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item2-try2', itemId: id2, value: { number: 2 } });
+  const m3 = await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item2-try3', itemId: id2, value: { number: 3 } });
+  assert.equal(m3.json.correct, false);
+  assert.equal(m3.json.done, true);
+  assert.equal(m3.json.pendingContinue, true);
+  assert.equal(m3.json.worked.answerText, '43');
+  assert.equal(m3.json.worked.explanation, 'TEST EXPLANATION.');
+  assert.equal(m3.json.reveal, '43');
+
+  const blocked = await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, { attemptId: 'att-item2-extra', itemId: id2, value: { number: 43 } });
+  assert.equal(blocked.status, 409);
+  const pendingReload = (await operator.get(`/api/operator/game-previews/${sitting.id}`)).json.sitting;
+  assert.equal(pendingReload.pendingContinue, true);
+  assert.equal(pendingReload.item, null);
+  assert.equal(pendingReload.worked.answerText, '43');
+
+  const cont = await operator.post(`/api/operator/game-previews/${sitting.id}/continue`, {});
+  assert.equal(cont.status, 200);
+  assert.equal(cont.json.sitting.pendingContinue, false);
+  const id3 = cont.json.sitting.item.itemId;
+
+  // Complete final build-number item (127 = 12 tens + 7 ones)
+  const fin = await operator.post(`/api/operator/game-previews/${sitting.id}/attempts`, {
+    attemptId: 'att-item3-try1', itemId: id3, value: { hundreds: 0, tens: 12, ones: 7 },
+  });
+  assert.equal(fin.status, 200);
+  assert.equal(fin.json.correct, true);
+  assert.equal(fin.json.worked.answerText, '120 + 7 = 127');
+
+  const doneView = (await operator.get(`/api/operator/game-previews/${sitting.id}`)).json.sitting;
+  assert.equal(doneView.finished, true);
+  assert.equal(doneView.completionRecorded, true);
+
+  // G2: Exact hashes recorded & release unlocked
+  const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'), { readOnly: true });
+  try {
+    const pv = db.prepare("SELECT * FROM library_game_preview WHERE game_id = 'standin' AND lesson_id = 'grade-2/math/test-lesson' ORDER BY rowid DESC LIMIT 1").get();
+    assert.equal(pv.manifest_sha256, gameManifestSha);
+    assert.equal(pv.lesson_sha256, lessonSha);
+  } finally {
+    db.close();
+  }
+  assert.equal((await operator.post('/api/operator/games/standin/1/release', { manifestSha256: gameManifestSha, played: true })).status, 200);
+  assert.equal((await operator.post(`/api/operator/lessons/${L}/1/release`, { sha256: lessonSha, played: true })).status, 200);
+});
+
+test('G13: draft pass headers, CSP, theme kit, traversal, revocation, expiry, logout, idle, and newer operator sign-in', async () => {
+  const start = await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1, stage: 'stage-2', mode: 'fast',
+  });
+  assert.equal(start.status, 200);
+  const { sitting, draftPass } = start.json;
+
+  // Valid GET & HEAD without any cookie, plus pinned theme
+  const entry = await fetchGame(`/draft/${draftPass}/index.html?t=test-theme.1`);
+  assert.equal(entry.status, 200);
+  const csp = entry.headers.get('content-security-policy') || '';
+  assert.ok(csp.includes(`frame-ancestors ${server.siteOrigin}`));
+  assert.ok(csp.includes('sandbox allow-scripts'));
+  assert.ok(csp.includes(`${server.gameOrigin}/t/test-theme/1/`));
+  assert.equal(entry.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(entry.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(entry.headers.get('cache-control'), 'no-store');
+  assert.equal((await fetchGame(`/draft/${draftPass}/index.html`, { method: 'HEAD' })).status, 200);
+  assert.equal((await fetchGame('/t/test-theme/1/badge.svg')).status, 200);
+
+  // Refusals: POST, bad pass, outside-manifest, traversal, non-existent bundle version; pass never echoed
+  assert.equal((await fetchGame(`/draft/${draftPass}/index.html`, { method: 'POST' })).status, 405);
+  const fakePass = 'x'.repeat(40);
+  const bad = await fetchGame(`/draft/${fakePass}/index.html`);
+  assert.equal(bad.status, 404);
+  assert.equal(bad.text, '');
+  assert.equal(JSON.stringify([...bad.headers]).includes(fakePass), false);
+  assert.equal((await fetchGame(`/draft/${draftPass}/not-in-manifest.js`)).status, 404);
+  assert.equal((await fetchGame(`/draft/${draftPass}/../index.html`)).status, 404);
+  assert.equal((await fetchGame('/b/standin/99/index.html')).status, 404);
+  assert.equal(server.output().includes(draftPass), false);
+
+  // /play.html narrows frame-src per request
+  const playB = await fetch(`${server.siteOrigin}/play.html?b=standin.1`);
+  assert.ok((playB.headers.get('content-security-policy') || '').includes(`frame-src ${server.gameOrigin}/b/standin/1/index.html`));
+  const playD = await fetch(`${server.siteOrigin}/play.html?draft=1`);
+  assert.ok((playD.headers.get('content-security-policy') || '').includes(`frame-src ${server.gameOrigin}/draft/`));
+  const playNone = await fetch(`${server.siteOrigin}/play.html`);
+  assert.ok((playNone.headers.get('content-security-policy') || '').includes("frame-src 'none'"));
+
+  // Leave revokes pass immediately
+  assert.equal((await operator.post(`/api/operator/game-previews/${sitting.id}/end`, {})).status, 200);
+  assert.equal((await fetchGame(`/draft/${draftPass}/index.html`)).status, 404);
+
+  // 30-min clock expiry revokes pass
+  const sExp = (await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
+  })).json;
+  server.setControl({ clockOffsetMs: 31 * 60 * 1000 });
+  assert.equal((await fetchGame(`/draft/${sExp.draftPass}/index.html`)).status, 404);
+  server.setControl({ clockOffsetMs: 0 });
+  // Operator session expired due to idle above as well, so log back in
+  assert.equal((await operatorLogin(operator, operatorKey)).status, 200);
+
+  // Explicit logout revokes pass
+  const sOut = (await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
+  })).json;
+  assert.equal((await fetchGame(`/draft/${sOut.draftPass}/index.html`)).status, 200);
+  assert.equal((await operator.post('/api/logout', { operator: true })).status, 200);
+  assert.equal((await fetchGame(`/draft/${sOut.draftPass}/index.html`)).status, 404);
+  assert.equal((await operatorLogin(operator, operatorKey)).status, 200);
+
+  // Newer operator sign-in in another browser revokes old pass immediately
+  const sNew = (await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
+  })).json;
+  assert.equal((await fetchGame(`/draft/${sNew.draftPass}/index.html`)).status, 200);
+  const op2 = new Browser(server);
+  assert.equal((await operatorLogin(op2, operatorKey)).status, 200);
+  assert.equal((await fetchGame(`/draft/${sNew.draftPass}/index.html`)).status, 404);
+  operator = op2;
+});
+
+test('G11: tampered stored game content or manifest in SQLite is refused by the game server', async () => {
+  assert.equal((await fetchGame('/b/standin/1/game.css')).status, 200);
+  const sTamper = (await operator.post('/api/operator/game-previews', {
+    gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1,
+  })).json;
+  assert.equal((await fetchGame(`/draft/${sTamper.draftPass}/game.css`)).status, 200);
+  const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'));
+  const fileRow = db.prepare("SELECT f.sha256, c.content FROM library_game_file f JOIN library_game_content c ON c.sha256 = f.sha256 WHERE f.game_id = 'standin' AND f.version = 1 AND f.path = 'game.css'").get();
+  const gameRow = db.prepare("SELECT manifest FROM library_game WHERE game_id = 'standin' AND version = 1").get();
+  const triggerDef = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'trigger' AND name IN ('library_game_content_no_update', 'library_game_content_frozen')").all();
+  try {
+    const tampered = toBase64(Buffer.from(`${new TextDecoder().decode(fromBase64(fileRow.content))} `));
+    db.prepare('DROP TRIGGER IF EXISTS library_game_content_no_update').run();
+    db.prepare('DROP TRIGGER IF EXISTS library_game_content_frozen').run();
+    db.prepare('UPDATE library_game_content SET content = ? WHERE sha256 = ?').run(tampered, fileRow.sha256);
+    assert.equal((await fetchGame('/b/standin/1/game.css')).status, 404);
+    assert.equal((await fetchGame(`/draft/${sTamper.draftPass}/game.css`)).status, 404);
+    db.prepare('UPDATE library_game_content SET content = ? WHERE sha256 = ?').run(fileRow.content, fileRow.sha256);
+
+    db.prepare('UPDATE library_game SET manifest = ? WHERE game_id = ? AND version = 1').run(`${gameRow.manifest} `, 'standin');
+    assert.equal((await fetchGame('/b/standin/1/index.html')).status, 404);
+  } finally {
+    db.prepare('UPDATE library_game_content SET content = ? WHERE sha256 = ?').run(fileRow.content, fileRow.sha256);
+    db.prepare('UPDATE library_game SET manifest = ? WHERE game_id = ? AND version = 1').run(gameRow.manifest, 'standin');
+    for (const t of triggerDef) db.exec(t.sql);
+    db.close();
+  }
+  assert.equal((await fetchGame('/b/standin/1/game.css')).status, 200);
+});
+
+test('G12 + G9: role isolation holds and parent previews before and after child assignment leave zero family/learning changes', async () => {
+  const payload = { gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1, stage: 'stage-2' };
+  const anon = new Browser(server);
+  assert.equal((await anon.post('/api/parent/game-previews', payload)).status, 401);
+  assert.equal((await studentA.post('/api/parent/game-previews', payload)).status, 403);
+  assert.equal((await studentA.post('/api/operator/game-previews', payload)).status, 401);
+  assert.equal((await recoveryA.post('/api/parent/game-previews', payload)).status, 403);
+  assert.equal((await famA.parent.post('/api/parent/game-previews', { ...payload, gameVersion: 99 })).status, 404);
+  assert.equal((await famA.parent.post('/api/parent/game-previews', { ...payload, lessonVersion: 99 })).status, 404);
+
+  const before = snapshotFamilyDb(server.dataDir);
+  // Parent A previews BEFORE assigning lesson to child
+  const p1 = await famA.parent.post('/api/parent/game-previews', { ...payload, mode: 'calm' });
+  assert.equal(p1.status, 200);
+  const ps1 = p1.json.sitting;
+  assert.equal((await famB.parent.get(`/api/parent/game-previews/${ps1.id}`)).status, 404);
+  assert.equal((await operator.get(`/api/operator/game-previews/${ps1.id}`)).status, 404);
+
+  const a1 = await famA.parent.post(`/api/parent/game-previews/${ps1.id}/attempts`, { attemptId: 'parent-attempt-1', itemId: ps1.item.itemId, value: { number: 42 } });
+  assert.equal(a1.status, 200);
+  assert.equal(a1.json.correct, true);
+  assert.equal(snapshotFamilyDb(server.dataDir), before, 'zero family/learning DB changes before assignment');
+
+  // Assign lesson to Adabelle, then parent previews again
+  const given = await famA.parent.post('/api/parent/child-lessons/give', {
+    lessonId: 'grade-2/math/test-lesson', version: 1, sha256: lessonSha,
+    childIds: [famA.children[0]], game: { gameId: 'standin', version: 1, manifestSha256: gameManifestSha },
+  });
+  assert.equal(given.status, 200);
+  const assignedSnap = snapshotFamilyDb(server.dataDir);
+  const p2 = await famA.parent.post('/api/parent/game-previews', { ...payload, mode: 'fast' });
+  assert.equal(p2.status, 200);
+  assert.equal((await famA.parent.post(`/api/parent/game-previews/${p2.json.sitting.id}/end`, {})).status, 200);
+  assert.equal(snapshotFamilyDb(server.dataDir), assignedSnap, 'zero family/learning DB changes after assignment');
+});
+
+test('K12: server boots cleanly without lessonMarking and refuses preview start with content_unavailable', async () => {
+  const noMark = await runServer({ env: { GEK_TEST_NO_MARKING: '1' } });
+  try {
+    const b = new Browser(noMark);
+    await setupOperator(b);
+    const health = await b.get('/api/health');
+    assert.equal(health.status, 200);
+    const r = await b.post('/api/operator/game-previews', { gameId: 'x', gameVersion: 1, lessonId: 'y', lessonVersion: 1 });
+    assert.equal(r.status, 409);
+    assert.equal(r.json.error, 'content_unavailable');
+  } finally {
+    await noMark.stop();
+  }
+});

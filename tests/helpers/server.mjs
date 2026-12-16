@@ -11,7 +11,7 @@ export const OPERATOR_CODE = 'test-operator-code-0123456789';
 
 export function runServer({ env = {}, args, root = ROOT, wait = true } = {}) {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-test-'));
-  const child = spawn(process.execPath, [path.join(root, 'tools', 'dev-server.mjs'), ...(args ?? ['--site-port', '0', '--api-port', '0', '--data', dataDir])], {
+  const child = spawn(process.execPath, [path.join(root, 'tools', 'dev-server.mjs'), ...(args ?? ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir])], {
     cwd: root,
     // The control file lets a test move the server's clock or force one database failure.
     env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, GEK_TEST_CONTROL: path.join(dataDir, 'test-control.json'), ...env },

@@ -32,6 +32,7 @@ import { registerLearning } from './learning.js';
 import { registerLibrary } from './library.js';
 import { registerLessons } from './lessons.js';
 import { registerGames } from './games.js';
+import { registerGamePreviews } from './game-preview.js';
 import { registerLessonLibrary } from './lesson-library.js';
 import { registerChildLessons } from './child-lessons.js';
 import { registerChildGames } from './child-games.js';
@@ -911,6 +912,7 @@ route('POST', '/api/operator/recovery-code/rotate', OPERATOR, async (c) => {
 registerLibrary({ route, OPERATOR });
 registerLessons({ route, OPERATOR });
 registerGames({ route, OPERATOR });
+registerGamePreviews({ route, OPERATOR, PARENT });
 registerLessonLibrary({ route, PARENT });
 registerChildLessons({ route, PARENT, STUDENT });
 registerChildGames({ route, PARENT });
