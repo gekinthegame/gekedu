@@ -158,14 +158,18 @@ the sign-in of the tap is ended, forgotten in storage and cleared from the page.
 **The note "signed out here"** is written at the tap, before anything is waited for, so that a reload or a closed window
 cannot undo it. It takes the place of the remembered child and is shorter than that, so it also fits when the browser's
 storage is full. If that is refused a note of its own is tried, and then one in the storage of this window only, which
-survives a reload but not a new window. It goes when the server has ended the sign-in (from the place of
-the remembered child only when the server says that nobody is signed in: windows see each other's storage a little
-late, and an old window could otherwise take away a newer sign-in that stands there by now), and stays while the server
+survives a reload but not a new window. It goes when the server has ended the sign-in, and stays while the server
 cannot be reached, answers with an error, or the browser cannot forget the child. If no note can be written and the
 server does not end the sign-in either, the page comes back, or the one of the address chosen meanwhile opens, and it is
-said there. If at the end the child is still remembered with no note that every window sees, the page says that the
-lesson is still on this computer and to get a grown-up: another window, or with no note at all a reload, can offer it
-while there is no server.
+said there. As long as the child is still remembered with no note that every window sees, every screen says that the
+lesson is still on this computer and to get a grown-up, also after a reload if there is a note for this window: another window,
+or with no note at all a reload, can offer the lesson while there is no server.
+
+**The place of the remembered child is never emptied on the word of an old answer** (CD-3R3c). Windows see each other's storage a
+little late, and an answer "nobody is signed in" can be older than a sign-in made elsewhere. So the note in that place stays
+until the next sign-in is written over it; each start tells the server once more, which changes nothing. If a
+child is still remembered there when the server says that nobody is signed in, a note is written beside it, and the next start
+takes the child away. A page that starts handles every note it finds.
 
 **A page that starts** and finds a note first forgets that sign-in, and only then tells the server, so that a failed or
 offline start has nothing to keep going with. A page also never goes on with a sign-in it has ended itself, whatever
@@ -173,7 +177,9 @@ storage still holds.
 
 **After a sign-out, any child the server or storage names is a newer sign-in** (CD-3), also the same child, and also if
 storage does not have it yet. The page says that someone else is signed in and waits for "Continue"; until then it
-stores nothing and sends no waiting answer. Any other starting page does the same if the remembered sign-in changes
+stores nothing and sends no waiting answer. This holds from the tap on, whatever becomes of the sign-out, and through Back,
+Forward and other addresses (CD-3R3a). The window where the new child taps the pictures is not disturbed by "Continue" pressed
+elsewhere before it has its answer: it waits for the answer, and asks only if another sign-in is kept by then (CD-3R3b). Any other starting page does the same if the remembered sign-in changes
 before its first screen.
 
 A child's page still has no time limit.
@@ -252,9 +258,9 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | C7, C9 | Someone signed in since, also the same child, in a window this one was or was not told of: their sign-in, storage and page are left alone; the old window waits for "Continue" | Chrome |
 | C11 | A reload on the way and then no server, at once or after the sign-in was ended: "You are signed out", nothing to keep going with, also after another reload, and if the browser refuses to forget the child; the waiting answer is sent at its owner's next sign-in | Chrome |
 | C12 | A reload on the way, and someone signs in in another window while the repeated sign-out or the next question is slow or lost: "Continue" is asked first, the newer sign-in and the waiting answer are kept, also if it was there before the page started; the note of a later sign-out stays | Chrome |
-| C13 | Only a note for this window, or none, can be written: nothing to keep going with here, also after a reload if there is a note, and the page says that the lesson is still on this computer; a window opened later offers it only while there is no server | Chrome |
+| C13 | Only a note for this window, or none, can be written: nothing to keep going with here, also after a reload if there is a note, and every screen says that the lesson is still on this computer, as long as it is so, also after a reload or "Try again"; a window opened later offers it only while there is no server | Chrome |
 | C15 | The browser's storage is really full and the page is reloaded during the last answer: the child stays signed out, online and offline. The server answers the sign-out with an error: signed out here, told again at the next start, and a newer sign-in waits for "Continue" | Chrome |
-| C14 | After a sign-out, also one finished by a reload, the server knows of a newer sign-in that storage does not have yet: "Continue" is asked first, nothing is stored and no waiting answer is sent before it | Chrome |
+| C14 | After a sign-out, also one finished by a reload, the server knows of a newer sign-in that storage does not have yet: "Continue" is asked first, nothing is stored and no waiting answer is sent before it. The signing-in window opens by itself whether "Continue" comes before or after its answer; if a third window signed someone else in, it asks | Chrome |
 | C10 | The page was made to ask again who is here meanwhile: the child is still signed out | Chrome |
 | O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |

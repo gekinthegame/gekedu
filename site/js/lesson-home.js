@@ -3,14 +3,13 @@
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, showWait, addWarning, explain, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
-import { identity, moment, rememberedIdentity, forgetPageIdentity, forgetRemembered, noteSignOut, settleSignOut, isPutAway, supersede } from './identity.js';
+import { identity, moment, rememberedIdentity, forgetPageIdentity, forgetRemembered, noteSignOut, settleSignOut, askBeforeOpening, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
 import { printScreen } from './print-view.js';
 
 const NOT_SIGNED_OUT = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
-const NOT_PUT_AWAY = 'Your lesson is still on this computer. Get your grown-up before anyone else uses it.';
 let leaving = null;   // the "I'm done" under way: a function that says whether this page still waits for it
 /** True while "I'm done" is under way here. No other screen is drawn then; it draws the next one itself. */
 export const childIsLeaving = () => leaving !== null && leaving();
@@ -37,11 +36,14 @@ async function signOut(render, error) {
   // Before anything is waited for, so that reloading or closing the page cannot undo the tap.
   const isNoted = replaced() || noteSignOut(session);
   leaving = stillHere;
+  // Whoever is signed in after this signed in since, and is never opened here without "Continue" (CD-3).
+  askBeforeOpening(true);
   try {
     await endChildSignIn({ session, replaced, stillHere, isNoted });
   } catch (err) {
     if (!stillHere()) return;
     leaving = null;
+    if (!replaced()) askBeforeOpening(false);
     // Still signed in: the page comes back, or the one of the address chosen meanwhile opens, and it is said there.
     const warning = err instanceof ApiError && err.status === 0 ? NOT_SIGNED_OUT : explain(err);
     if (location.hash === address) {
@@ -57,9 +59,7 @@ async function signOut(render, error) {
   }
   if (!stillHere()) return;   // the page is somebody else's by now
   forgetPageIdentity();
-  // Whoever is signed in by now signed in since, and is never opened here without "Continue" (CD-3).
-  await render({ childLeft: true });
-  if (!isPutAway(session)) addWarning(NOT_PUT_AWAY);
+  await render();
 }
 
 /** Send what is waiting and end this one sign-in. Throws if the server did not end it and it could not be noted here. */

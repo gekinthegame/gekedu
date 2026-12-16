@@ -1,6 +1,7 @@
 // Small shared helpers for every screen: building elements, showing a screen, and turning errors
 // into sentences. Text is always set as text, never as HTML.
 import { ApiError, isSuperseded } from './api.js';
+import { isLeftOpen } from './identity.js';
 
 const app = document.getElementById('app');
 
@@ -21,8 +22,16 @@ export function h(tag, attrs = {}, ...children) {
   }
   return el;
 }
-/** Replace the screen. Lists are flattened and empty entries skipped, as in h(). */
-export const show = (...nodes) => { app.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false)); };
+const NOT_PUT_AWAY = 'Your lesson is still on this computer. Get your grown-up before anyone else uses it.';
+const isNotPutAway = (node) => node.dataset?.notPutAway !== undefined;
+/**
+ * Replace the screen. Lists are flattened and empty entries skipped, as in h(). Every screen says so
+ * as long as a lesson could not be put away, whichever screen comes next.
+ */
+export const show = (...nodes) => {
+  app.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false && !isNotPutAway(n)));
+  if (isLeftOpen()) app.prepend(h('p', { class: 'error', id: 'page-warning', role: 'alert', 'data-not-put-away': true }, NOT_PUT_AWAY));
+};
 /**
  * What stands there while the server is asked what comes next, so that nothing of whoever was here
  * stays on the screen. Returns what it replaced, for a caller that may have to put it back.

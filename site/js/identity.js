@@ -46,16 +46,20 @@ export const identity = () => current;
 /** Forget who this page was showing, without touching what is stored. Used before asking the server who is signed in. */
 export function forgetPageIdentity() { current = null; supersede(); }
 
-/** Set (or clear) who this page is for. Returns false if it could not be recorded in storage. */
+/** Set who this page is for. Returns false if it could not be recorded in storage. */
 export function setIdentity(id) {
   const before = owner();
-  current = valid(id) ? { family: id.family, child: id.child, session: typeof id.session === 'string' ? id.session : null } : null;
+  current = { family: id.family, child: id.child, session: typeof id.session === 'string' ? id.session : null };
   if (owner() !== before) supersede();
-  try {
-    if (current) localStorage.setItem(IDENTITY_KEY, JSON.stringify(current)); else localStorage.removeItem(IDENTITY_KEY);
-    return true;
-  } catch { return false; }
+  return tried(() => localStorage.setItem(IDENTITY_KEY, JSON.stringify(current)));
 }
+
+// "I'm done" was pressed here, or someone signed in in another window, and nobody has signed in here
+// or pressed "Continue" since: whoever is signed in by now is not shown before "Continue". It holds
+// from the tap on, whatever happens to the sign-out or to this page's address after it.
+let asks = false;
+export const mustAsk = () => asks;
+export const askBeforeOpening = (yes) => { asks = yes; };
 // The sign-ins this page has ended or found ended. Whatever storage still holds of them, nobody goes on with one here.
 const ended = new Set();
 const stored = () => { const id = read(IDENTITY_KEY); return valid(id) ? id : null; };
@@ -77,6 +81,20 @@ export function forgetRemembered(session) {
   return !isStored(session);
 }
 
+/**
+ * The server says that nobody is signed in. What is still kept of a sign-in is closed by a note beside
+ * it and taken away at a later start: this answer, and what this window reads of storage, can both be
+ * older than a sign-in made in another window, and that one must not be lost.
+ */
+export function closeRemembered() {
+  const id = stored();
+  if (id === null) return;
+  const session = id.session ?? null;
+  ended.add(session);
+  if (read(MARK_KEY) === null && tried(() => localStorage.setItem(MARK_KEY, JSON.stringify({ session })))) return;
+  forgetRemembered(session);
+}
+
 // Where "signed out here" may be noted, the newest first. `names` says which sign-in the note is
 // about, or null if there is none there. Unreadable storage counts as no note.
 const named = (session) => ({ session: typeof session === 'string' && ID.test(session) ? session : null });
@@ -91,8 +109,8 @@ const NOTES = [
 ];
 // Sign-ins the server has ended for this page: their notes ask for nothing more here.
 const settled = new Set();
-/** The "signed out here" mark, or null. */
-export const signedOutMark = () => NOTES.map((note) => note.names()).find((names) => names !== null && !settled.has(names.session)) ?? null;
+/** The sign-ins that "signed out here" is noted of and that the server has not ended for this page yet. */
+export const signedOutSessions = () => [...new Set(NOTES.map((note) => note.names()).filter((names) => names !== null).map((names) => names.session))].filter((session) => !settled.has(session));
 export function clearSignedOutMark() { for (const note of NOTES) if (note.names()) tried(note.remove); }
 
 /** Record that this browser signed out of `session`, before anything is waited for. Returns false if it could be noted nowhere. */
@@ -105,23 +123,35 @@ export function noteSignOut(session) {
  * The sign-in is over on the server. Its notes go, unless this browser cannot forget it: then they
  * keep it closed. The note in the place of the remembered child is only no longer heeded here: windows
  * see each other's storage a little late, and taking it away could take a newer sign-in that stands
- * there by now. That place is cleared when the server says that nobody is signed in (setIdentity).
+ * there by now. The next sign-in is written over it.
  */
 export function settleSignOut(session) {
   if (!forgetRemembered(session)) return;
   settled.add(session);
   for (const note of NOTES) { const names = note.names(); if (!note.inPlace && names !== null && names.session === session) tried(note.remove); }
 }
-/** False if another window, or this one opened anew, could go on with this sign-in's lesson while there is no server. */
-export const isPutAway = (session) => !isStored(session) || NOTES.some((note) => note.whole && note.names()?.session === session);
+/** True if a child signed out here, but another window could still go on with that lesson while there is no server. */
+export function isLeftOpen() {
+  const id = stored();
+  if (id === null) return false;
+  const isAbout = (note) => { const names = note.names(); return names !== null && names.session === (id.session ?? null); };
+  return (ended.has(id.session ?? null) || NOTES.some(isAbout)) && !NOTES.some((note) => note.whole && isAbout(note));
+}
 
 /** Call `handler` when another tab signs someone in or out on this browser. */
 export function onIdentityChange(handler) {
   window.addEventListener('storage', (event) => {
     if (event.key !== IDENTITY_KEY && event.key !== MARK_KEY) return;
+    if (event.key === MARK_KEY) {
+      // A note about a sign-in this page does not show changes nothing here.
+      let about = null;
+      try { about = JSON.parse(event.newValue ?? event.oldValue)?.session ?? null; } catch { /* unreadable: heeded */ }
+      if (about !== null && about !== (current?.session ?? null)) return;
+    }
     if (event.key === IDENTITY_KEY) {
       const other = rememberedIdentity();
-      if ((other ? `${other.family}.${other.child}` : null) === owner()) return;
+      // The same child again is nothing new, except on a page that child is leaving or has left.
+      if ((other ? `${other.family}.${other.child}` : null) === owner() && !(other && asks)) return;
     }
     handler();
   });

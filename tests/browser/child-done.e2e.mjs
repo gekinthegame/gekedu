@@ -86,6 +86,10 @@ try {
   };
   const release = () => page.eval('window.restart(() => null); window.held.splice(0).forEach((go) => go()); true');
 
+  const place = () => page.eval("JSON.parse(localStorage.getItem('gek_identity_v1'))");
+  /** The child this browser remembers. A note in that place that somebody left is nobody. */
+  const kept = async () => { const there = await place(); return there && 'child' in there ? there : null; };
+
   await step('C1 the server has ended the sign-in and is slow to say what comes next: the child\'s page is gone already', async () => {
     await page.goto(`${server.siteOrigin}/`);
     await signIn();
@@ -104,7 +108,7 @@ try {
     assert.match(await page.eval("localStorage.getItem('gek_identity_v1')"), /^\{"left":/);
     await release();
     await page.waitFor('#who-title');
-    assert.deepEqual([await studentStatus(), await page.eval("localStorage.getItem('gek_identity_v1')")], [401, null]);
+    assert.deepEqual([await studentStatus(), await kept()], [401, null]);
   });
 
   await step('C3 neither the server nor this computer could take note: the page stays, and says that signing out did not work', async () => {
@@ -124,9 +128,6 @@ try {
   // Findings CD-1 to CD-3. Every case starts from the home of a child whose last answer is not sent yet.
   const LOGOUT = '/api/logout';
   const waiting = () => page.eval(`import('./js/outbox.js').then((m) => m.queueState()).then((q) => q.waiting)`);
-  const place = () => page.eval("JSON.parse(localStorage.getItem('gek_identity_v1'))");
-  /** The child this browser remembers. A note in that place that somebody left is nobody. */
-  const kept = async () => { const there = await place(); return there && 'child' in there ? there : null; };
   const ATTEMPT = /\/attempts$/.source;
   /** A question of Learn that is not its last, so that answering it finishes nothing. */
   const learn = async () => {
@@ -217,6 +218,22 @@ try {
     if (${store}) window.store();
     return done.sessionId;
   })()`);
+
+  /** What this window reads of who is kept stays as it is now, until the page is loaded again. */
+  const LATE_STORAGE = `(() => { const get = Storage.prototype.getItem; const was = localStorage.getItem('gek_identity_v1'); Storage.prototype.getItem = function (key) { return key === 'gek_identity_v1' ? was : get.call(this, key); }; return true; })()`;
+  /** A new window where a child has tapped the pictures; the server has answered, the window does not know it yet. */
+  const signingIn = async (child) => {
+    const tab = await browser.openPage('the window of the next child');
+    await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: PLAN });
+    await tab.goto(`${server.siteOrigin}/`);
+    await tab.waitFor('#who-title');
+    await tab.click(`.child-choice[data-child="${f.children[child]}"]`);
+    await tab.waitFor('#picture-who');
+    await tab.eval("window.restart((path) => path === '/api/student/login' ? 'hold' : null); true");
+    await tab.tapPictures(PICTURES);
+    for (let i = 0; i < 100 && await tab.eval('window.held.length') === 0; i += 1) await sleep(30);
+    return tab;
+  };
 
   await step('C9 the next child signs in in another window and goes on in this one: the late end of "I\'m done" leaves that child\'s page alone', async () => {
     if (await page.text('#who-title')) await signIn();
@@ -363,6 +380,8 @@ try {
         await anAnswerIsHeld();
         const fresh = await signInElsewhere(child);
         assert.notEqual(fresh, work.session);
+        // Windows see each other's storage a little late; without a server this page can only go by what it sees.
+        for (let i = 0; i < 100 && (await kept())?.session !== fresh; i += 1) await sleep(30);
         await release();
         await page.waitFor('#someone-else-title');
         await sleep(200);
@@ -497,11 +516,17 @@ try {
     await doneWith(`(path) => /${ATTEMPT}/.test(path) ? 'before' : null`);
     await loadWith(SESSION_LOST, refused);
     await page.waitFor('#signed-out-title');
+    await page.waitForText('#page-warning', /still on this computer/);
     assert.deepEqual([await studentStatus(), await page.text('#resume-offline')], [401, null]);
     await staysClosed([OFFLINE], refused);
+    await page.waitForText('#page-warning', /still on this computer/);
+    await loadWith('() => null', refused);
+    await page.waitFor('#who-title');
+    await page.waitForText('#page-warning', /still on this computer/);
     await page.reload();
     await page.waitFor('#who-title');
     assert.equal(await kept(), null);
+    assert.equal(await page.text('#page-warning'), null, 'said only as long as it is so');
     await signIn();
     await savedOnce(work);
     await page.eval(`${refused} true`);
@@ -532,10 +557,14 @@ try {
     await page.click('#retry-online');
     await sleep(200);
     assert.deepEqual([await page.text('#signed-out-title'), await page.text('#resume-offline')], ['You are signed out', null]);
+    await page.waitForText('#page-warning', /still on this computer/);
     await page.eval('window.mend(); window.restart(() => null); true');
     await page.click('#retry-online');
     await page.waitFor('#who-title');
-    assert.equal(await kept(), null);
+    assert.deepEqual([JSON.parse(await mark()).session, await page.text('#page-warning')], [(await kept()).session, null], 'closed by a note beside it');
+    await page.reload();
+    await page.waitFor('#who-title');
+    assert.deepEqual([await kept(), await mark()], [null, null], 'and gone at the next start');
   });
 
   for (const [what, plan] of [['the page starts again', '() => null'], ['there is no server', OFFLINE]]) {
@@ -618,7 +647,7 @@ try {
       await signIn();
       await doneWith(`(path, count) => path === '${LOGOUT}' && count === 1 ? '${how}' : null`);
       // What this window reads of that place stays as it is now, until the page is loaded again.
-      await page.eval(`(() => { const get = Storage.prototype.getItem; const was = localStorage.getItem('gek_identity_v1'); Storage.prototype.getItem = function (key) { return key === 'gek_identity_v1' ? was : get.call(this, key); }; return true; })()`);
+      await page.eval(LATE_STORAGE);
       const fresh = await signInElsewhere(1);
       await release();
       await page.waitFor('#someone-else-title');
@@ -661,6 +690,104 @@ try {
       });
     }
   }
+
+  const HELLO = [/Hello, Adabelle!/, /Hello, Benedikt!/];
+  const WHO = [['the next child', 1], ['the same child', 0]];
+  const leaveAgain = async () => { await page.click('#student-logout'); await page.waitFor('#who-title'); };
+  for (const [who, child] of WHO) {
+    for (const [when, first] of [['while this window asks for "Continue"', false], ['while this window is already at the grown-ups\' page', true]]) {
+      await step(`C9 ${who} signs in in another window before "I'm done" is over, ${when}: Back and Forward do not go past "Continue"`, async () => {
+        await page.reload();
+        await signIn();
+        const work = await homeWithWaiting();
+        await doneWith(`(path, count) => path === '${LOGOUT}' && count === 1 ? 'hold' : null`);
+        if (first) await page.hash('#/parent');
+        const fresh = await signInElsewhere(child);
+        if (!first) await page.waitFor('#someone-else-title');
+        await release();
+        await sleep(200);
+        if (!first) { await page.hash('#/parent'); await page.waitFor('#parent-signin'); }
+        await page.eval('history.back(); true');
+        await page.waitFor('#someone-else-title');
+        await page.eval('history.forward(); true');
+        await page.waitFor('#parent-signin');
+        await page.eval('history.back(); true');
+        await page.waitFor('#someone-else-title');
+        await sleep(200);
+        assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going/);
+        assert.deepEqual([(await kept()).session, await studentStatus(), await answers(work)], [fresh, 200, work.before + 1]);
+        await page.click('#someone-else-continue');
+        await page.waitForText('#student-hello', HELLO[child]);
+        await leaveAgain();
+      });
+    }
+    for (const [order, early] of [['before', true], ['after', false]]) {
+      await step(`C14 "Continue" is pressed here ${order} the window where ${who} signs in has its answer: that window opens too, and asks nothing`, async () => {
+        await page.reload();
+        await signIn();
+        await doneWith("(path) => path === '/api/session' ? 'before' : null");
+        const tab = await signingIn(child);
+        await release();
+        await page.waitFor('#someone-else-title');
+        const here = async () => { await page.click('#someone-else-continue'); await page.waitForText('#student-hello', HELLO[child]); };
+        const there = async () => { await tab.eval('window.restart(() => null); window.held.splice(0).forEach((go) => go()); true'); await tab.waitForText('#student-hello', HELLO[child]); };
+        for (const go of early ? [here, there] : [there, here]) { await go(); await sleep(200); }
+        for (const one of [page, tab]) assert.deepEqual([await one.text('#someone-else-title'), HELLO[child].test(await one.text('#student-hello'))], [null, true]);
+        await tab.send('Page.close').catch(() => {});
+        await leaveAgain();
+      });
+    }
+    await step(`C9 the late answer "nobody is signed in", in a window that sees storage late, leaves the new sign-in of ${who} alone`, async () => {
+      await page.reload();
+      await signIn();
+      await doneWith("(path) => path === '/api/session' ? 'hold' : null");
+      await page.eval(LATE_STORAGE);
+      const fresh = await signInElsewhere(child);
+      await release();
+      await page.waitFor('#who-title');
+      await sleep(200);
+      assert.deepEqual([(await other.eval("JSON.parse(localStorage.getItem('gek_identity_v1'))"))?.session, await studentStatus()], [fresh, 200]);
+      await page.reload();
+      await page.waitForText('#student-hello', HELLO[child]);
+      await leaveAgain();
+    });
+  }
+
+  await step('C14 another child signs in in a third window while the answer to a sign-in is awaited: that window asks for "Continue"', async () => {
+    const tab = await signingIn(0);
+    await signInElsewhere(1);
+    await tab.eval('window.restart(() => null); window.held.splice(0).forEach((go) => go()); true');
+    await tab.waitFor('#someone-else-title');
+    await tab.click('#someone-else-continue');
+    await tab.waitForText('#student-hello', HELLO[1]);
+    await tab.click('#student-logout');
+    await tab.waitFor('#who-title');
+    await tab.send('Page.close').catch(() => {});
+  });
+
+  await step('C9 a sign-in that ended elsewhere and is still kept here: the late answer "nobody is signed in" closes it, and not the newer one', async () => {
+    await page.reload();
+    await signIn();
+    const was = await kept();
+    await other.eval(`fetch('${server.apiOrigin}/api/logout', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: '{}' }).then(() => true)`);
+    for (const newer of [false, true]) {
+      await page.eval(`localStorage.setItem('gek_identity_v1', ${JSON.stringify(JSON.stringify(was))}); true`);
+      await loadWith("(path, count) => path === '/api/session' && count === 1 ? 'hold' : null", "window.addEventListener('storage', (event) => event.stopImmediatePropagation());");
+      await anAnswerIsHeld();
+      await page.eval(LATE_STORAGE);
+      const fresh = newer ? await signInElsewhere(1) : null;
+      await release();
+      await page.waitFor('#who-title');
+      if (newer) assert.equal((await other.eval("JSON.parse(localStorage.getItem('gek_identity_v1'))")).session, fresh);
+      await loadWith(OFFLINE);
+      await page.waitFor(newer ? '#someone-else-title' : '#signed-out-title');
+      assert.equal(await page.text('#resume-offline'), null);
+      await page.reload();
+      if (!newer) await page.waitFor('#who-title');
+    }
+    await page.waitForText('#student-hello', HELLO[1]);
+    await leaveAgain();
+  });
 
   console.log(`\nChild's sign-out browser check passed: ${steps.length} steps in ${browser.version.product}.`);
 } catch (err) {

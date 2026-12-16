@@ -7,7 +7,7 @@ import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
-import { setIdentity, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
+import { setIdentity, moment, mustAsk, askBeforeOpening, closeRemembered, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, signedOutSessions, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
 // student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -52,6 +52,12 @@ function idleEndedScreen({ who, codeWasMade }) {
   document.getElementById('idle-ended-title').focus();
 }
 
+/**
+ * The pictures were tapped and the server has not answered yet: { began, moved }. Another window can
+ * learn of this sign-in and store it before this page does, so a change is only noted here (`moved`)
+ * until the answer says whether it was this very sign-in.
+ */
+let signingIn = null;
 async function picturesScreen(child, { pictures, count }, many) {
   const chosen = [];
   const error = h('p', { class: 'error', id: 'picture-error', role: 'alert' });
@@ -66,15 +72,22 @@ async function picturesScreen(child, { pictures, count }, many) {
   const setBusy = (busy) => { for (const b of grid.querySelectorAll('button')) b.disabled = busy; };
   const submit = async () => {
     setBusy(true);
+    const mine = { began: moment(), moved: false };
+    signingIn = mine;
     try {
       const done = await api('POST', '/api/student/login', { childId: child.id, pictures: [...chosen] });
+      signingIn = null;
+      const kept = mine.moved ? rememberedIdentity() : null;
+      if (kept && kept.session !== done.sessionId) { standAside(); return; }
       // A deliberate sign-in replaces any earlier one here, including one that was only marked ended.
       clearSignedOutMark();
-      askFirst = false;
+      askBeforeOpening(false);
       setIdentity({ family: done.family, child: done.child, session: done.sessionId });
       await render();
     } catch (err) {
+      if (signingIn === mine) signingIn = null;
       if (isSuperseded(err)) return;
+      if (mine.moved) { standAside(); return; }
       chosen.length = 0;
       drawSlots();
       setBusy(false);
@@ -108,33 +121,30 @@ async function picturesScreen(child, { pictures, count }, many) {
   ));
 }
 
-// A child signed out here, and nobody signed in here or pressed "Continue" since: whoever is signed in
-// by now did so in another window, and is not shown before "Continue".
-let askFirst = false;
 async function studentView() {
   // Start from what the server says, not from who this page was showing a moment ago.
   forgetPageIdentity();
   // "Signed out here" comes first: before any saved lesson is shown and before the sign-in cookie
-  // is used for anything. The server is told which sign-in to end; only then is the mark removed.
-  // What this browser kept of that sign-in goes first: whatever fails after this, nobody can go on with it.
-  const mark = signedOutMark();
-  if (mark) forgetRemembered(mark.session);
+  // is used for anything. The server is told which sign-ins to end; only then are their notes removed.
+  // What this browser kept of them goes first: whatever fails after this, nobody can go on with it.
+  const left = signedOutSessions();
+  left.forEach(forgetRemembered);
   // Whoever is kept here besides is newer than the note, or than this page's start. They are never
   // shown here without "Continue", also when this window was not told of them (finding CD-3).
   const keptSignIn = () => rememberedIdentity()?.session ?? null;
-  if (mark) askFirst = true;
-  const atStart = askFirst ? null : keptSignIn();
+  if (left.length > 0) askBeforeOpening(true);
+  const atStart = mustAsk() ? null : keptSignIn();
   const someoneCame = () => keptSignIn() !== atStart;
-  if (mark) {
+  for (const session of left) {
     try {
-      await api('POST', '/api/logout', mark.session ? { session: mark.session } : {});
-      settleSignOut(mark.session);
+      await api('POST', '/api/logout', session ? { session } : {});
+      settleSignOut(session);
     } catch (err) {
       if (!someoneCame()) {
         if (err instanceof ApiError && err.status === 0) return signedOutScreen();
         throw err;
       }
-      settleSignOut(mark.session);   // the newer sign-in ended the one the note names
+      settleSignOut(session);   // the newer sign-in ended the one the note names
     }
   }
   let session;
@@ -151,12 +161,12 @@ async function studentView() {
     return studentHome(render, { offline: true });
   }
   // The server can know a newer sign-in before the window it was made in has stored it.
-  if (someoneCame() || (askFirst && session.role === 'student')) return someoneElseScreen(render);
+  if (someoneCame() || (mustAsk() && session.role === 'student')) return someoneElseScreen(render);
   if (session.role === 'student') {
     setIdentity({ family: session.family, child: session.child, session: session.sessionId });
     return studentHome(render);
   }
-  setIdentity(null);
+  closeRemembered();
   let list = null;
   if (session.deviceApproved) {
     try { list = await api('GET', '/api/student/children'); } catch (err) { if (!(err instanceof ApiError) || err.code !== 'device_not_approved') throw err; }
@@ -329,11 +339,10 @@ async function parentView() {
 }
 
 // router
-async function render({ retry = true, childLeft = false, goOn = false } = {}) {
+async function render({ retry = true, goOn = false } = {}) {
   // "I'm done" is under way: it ends by drawing whatever the address names then (findings CD-1, CD-2).
   if (childIsLeaving()) return;
-  if (childLeft) askFirst = true;
-  if (goOn) askFirst = false;
+  if (goOn) askBeforeOpening(false);
   // A new screen: whatever an earlier screen was still waiting for is no longer wanted, and who is
   // signed in is asked afresh, so a change made in another tab before now is already accounted for.
   supersede();
@@ -360,8 +369,8 @@ const onStudentPage = () => grownUpHere() === null;
 // Another tab signed someone in or out on this computer, or a reply arrived that was meant for a
 // different child: this tab stops showing what it had. It sends nothing and deletes nothing.
 // Whatever it was waiting for is dropped when it arrives (forgetPageIdentity moves the moment on).
-const standAside = () => { if (onStudentPage()) { forgetPageIdentity(); someoneElseScreen(render); } };
-onIdentityChange(standAside);
+const standAside = () => { if (onStudentPage()) { forgetPageIdentity(); askBeforeOpening(true); someoneElseScreen(render); } };
+onIdentityChange(() => { if (signingIn?.began === moment()) signingIn.moved = true; else standAside(); });
 onForeignReply(standAside);
 // Another tab signed someone in or out (a parent, a child or the operator) while this tab showed a
 // grown-up's page. The sign-in cookies are shared by every tab, so what this page shows, and
