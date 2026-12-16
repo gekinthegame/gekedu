@@ -1,0 +1,47 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   a date that does not exist is taken: noticed by ✖ .*E1
+  ok   a span may be longer than 366 days: noticed by ✖ .*E1
+  ok   another time zone is taken: noticed by ✖ .*E1
+  FAIL the time zone is looked at only after the update: the text to remove was found 0 times, not once
+  ok   tries beside the days are counted: noticed by ✖ .*(E1|E2)
+  ok   a day begins at midnight in UTC: noticed by ✖ .*E1
+  ok   the hosted server looks at the zone only once: noticed by ✖ .*E1: the hosted
+  ok   the hosted server keeps its first settings: noticed by ✖ .*E1: the hosted
+  ok   the first try in these days counts as a first try: noticed by ✖ .*E2
+  ok   written work counts as marked: noticed by ✖ .*E2
+  ok   two versions share a line: noticed by ✖ .*E2
+  ok   a clock that gives no day is used: noticed by ✖ .*(E1|E3)
+  ok   another day of the computer's clock is not named: noticed by ✖ .*E3
+  ok   a log that is too long is sent: noticed by ✖ .*E4
+  ok   lines of subjects left out count towards the most: noticed by ✖ .*E4
+  ok   more than is read is cut off: noticed by ✖ .*E4
+  ok   the time zone is noted after the upgrade, not with it: noticed by ✖ .*start that fails
+  ok   a missing time zone is not noticed: noticed by ✖ .*start that fails
+  ok   too many answers in the samples are cut off: noticed by ✖ .*E4
+  ok   an entry can be of tomorrow: noticed by ✖ .*E5
+  ok   a title given twice is kept twice: noticed by ✖ .*E8
+  ok   titles differ by capitals: noticed by ✖ .*E8
+  ok   titles go to a worksheet nobody worked on that day: noticed by ✖ .*(E5|E8)
+  ok   a late create is answered after a change: noticed by ✖ .*E6
+  ok   a create with other words passes for the same: noticed by ✖ .*E6
+  ok   a change does not look at the revision: noticed by ✖ .*E6
+  ok   a change that was not made passes for made: noticed by ✖ .*E6
+  ok   a removal does not look at the revision: noticed by ✖ .*E6
+  ok   a removed entry can be brought back: noticed by ✖ .*E7
+  ok   an entry can be deleted: noticed by ✖ .*E7
+  ok   two sets of titles for one worksheet: noticed by ✖ .*E8
+  ok   any family's child is taken: noticed by ✖ .*E13
+  ok   a child may ask: noticed by ✖ .*E13
+  ok   hints are in the samples: noticed by ✖ .*E9
+  ok   results are in the log though not chosen: noticed by ✖ .*E9
+  ok   marks are in the samples though not chosen: noticed by ✖ .*E9
+  ok   notes are in it though not chosen: noticed by ✖ .*E9
+  ok   every subject is in it: noticed by ✖ .*(E9|E11)
+  ok   the subjects left out are not named: noticed by ✖ .*E9
+  ok   a sample holds answers of other days: noticed by ✖ .*E(4|9|10)
+  ok   an earlier try is not told of: noticed by ✖ .*E9, E10
+  ok   an explanation beside a number passes for marked: noticed by ✖ .*E9, E10
+  ok   a sample that does not fit is left out in silence: noticed by ✖ .*E11
+  ok   the day it is made is compared: noticed by ✖ .*E1[12]
+
+1 problem(s).
