@@ -106,6 +106,7 @@ export async function act(button, errorEl, fn) {
     if (errorEl) errorEl.textContent = explain(err);
     else console.error(err);
   } finally {
-    if (button && button.isConnected) button.disabled = false;
+    // Also when it is off the page just now: some buttons are shown again later (audit finding WL-R1).
+    if (button) button.disabled = false;
   }
 }

@@ -1,0 +1,11 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   Q18a (control): a retry kept before the "finished" is stored before the "finished" is sent
+  ok   Q18b: a retry tried in another tab after the "finished" was kept is not admitted: never sent, never waiting, shown as not counted
+       (released together: stored before the "finished" in 6 runs, not admitted in 2)
+  ok   Q18c: a retry and a "finished" kept at the same moment, many times: the retry is stored before the "finished" or not admitted, never admitted and then refused
+  ok   Q18e: with no connection, a "finished" is not sent before the waiting answers of its step
+  ok   Q18e: while the lesson file is missing, a "finished" is not sent before the waiting answers of its step
+  ok   Q18k: another device stores an answer while a "finished" waits: it is sent again with the new count and completes, never shown as refused
+
+Answer-queue checks, finishing a step passed.

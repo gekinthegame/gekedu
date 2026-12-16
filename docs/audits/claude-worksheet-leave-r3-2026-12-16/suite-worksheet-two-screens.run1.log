@@ -1,0 +1,15 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a TEST lesson is released and given to a child, who opens its worksheet on two screens
+  ok   a first save on its way when the other screen clears does not put the answer back; the child is told and chooses (L3b-R2)
+  ok   an older save arriving after newer typing on the other screen does not replace it; either answer can be kept (L3b-R1)
+  ok   an older save arriving after the other screen cleared does not bring the answer back (L3b-R1)
+  ok   "Use the other one" answered after the child typed again does not replace that typing or call it saved (L3b-R5)
+  ok   "Use the other one" answered after the child cleared does not put the answer back on the screen (L3b-R5)
+  ok   a lost reply to this screen's own save is not taken for another screen: the next typing is saved on top
+  ok   "Clear my answers" empties the boxes every time, and the tries stay on record (L3b-R3)
+  ok   a verdict that arrives after the answer was changed or cleared is not shown; the try is kept as it was sent (L3b-R4)
+  ok   an answer sent again after its reply was lost is one try, not two
+  ok   no script errors or security-policy violations were reported by the browser
+
+Worksheet two-screens browser check passed: 11 steps in Chrome/159.0.8154.59.

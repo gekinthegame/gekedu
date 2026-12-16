@@ -234,7 +234,7 @@ try {
     await press('w-ip4');
     await told('w-ip4', /^This answer could not be sent, so it has not been checked\./);
     await kids.click('#worksheet-back');
-    await kids.waitForText('#worksheet-leave-note', /not saved yet\. Press Back again to leave anyway/);
+    await kids.waitForText('#worksheet-leave-note', /^Your latest answers are not saved yet: the server cannot be reached\./);
     assert.equal(await kids.eval(`document.querySelector('${Q('w-ip4')} input').value`), '37', 'the work is still on the screen');
     await reachable(true);
     await kids.click('#worksheet-save-retry');
