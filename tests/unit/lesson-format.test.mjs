@@ -8,10 +8,11 @@ import { mkdtempSync, symlinkSync, linkSync, writeFileSync, appendFileSync, rena
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { checkLesson, ALL_RULES, PRINT_RULES_SHA256 } from '../../tools/lesson/check.mjs';
+import { ITEM_DATA, LIMITS } from '../../harness/protocol.mjs';
 import { summaryOf } from '../../tools/lesson/sheet.mjs';
 import { checked, writeLesson, STANDIN } from '../helpers/lesson-fixture.mjs';
 import { FILE_CASES, SHAPE_CASES } from '../helpers/lesson-cases-shape.mjs';
-import { MEANING_CASES } from '../helpers/lesson-cases-meaning.mjs';
+import { MEANING_CASES, longAnswer } from '../helpers/lesson-cases-meaning.mjs';
 import { PRINT_CASES, swap } from '../helpers/lesson-cases-print.mjs';
 
 const CASES = [...FILE_CASES, ...SHAPE_CASES, ...MEANING_CASES, ...PRINT_CASES];
@@ -65,6 +66,15 @@ test('folder-files: links and other things that are not plain files are refused'
   const big = linked((dir) => appendFileSync(path.join(dir, 'print', 'sheet.css'), ' '.repeat(1_000_001)));
   assert.match(said(big), /sheet\.css: is larger than 1000000 bytes/);
   assert.match(said(checkLesson(path.join(tmpdir(), 'gek-no-such-lesson-folder'))), /\[folder-files\] this is not a folder/);
+});
+
+test('L5 5.3: an answer of exactly 200 characters is accepted, a longer one is no matter on the worksheet, and no build is ever too long', () => {
+  accepted(checked((f) => longAnswer(f, 200)));
+  accepted(checked((f) => { longAnswer(f, 201); f.lesson.questions.push({ ...f.lesson.questions.find((q) => q.id === 'g-n2'), id: 'w-x9', prompt: 'TEST QUESTION 12: Write one of the TEST NUMBERS.' }); f.key.entries['w-x9'] = f.key.entries['g-n2']; f.key.entries['g-n2'] = { answer: { is: 42 }, explanation: 'TEST EXPLANATION.' }; f.lesson.worksheet.independent.push('w-x9'); }));
+  const pieces = ['hundreds', 'tens', 'ones'];
+  const build = (most) => ITEM_DATA['build-number']({ shown: 'digits', pieces, caps: { hundreds: most, tens: most, ones: most } }).ok;
+  assert.deepEqual([build(30), build(31)], [true, false], 'the most of each piece a question may allow');
+  assert.ok('3000 + 300 + 30 = 3330'.length <= LIMITS.textChars, 'the longest sum a build can need');
 });
 
 test('F3: what teaching rightly shows is accepted', () => {

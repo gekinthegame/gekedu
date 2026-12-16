@@ -209,6 +209,11 @@ function checkFolder(c) {
   }
 }
 
+/** 'file', 'missing', or why it cannot be used. A folder whose names can be listed but not opened hides a file that is there. */
+function lookAt(file) {
+  try { return lstatSync(file).isFile() ? 'file' : 'is not a plain file'; } catch (error) { return error.code === 'ENOENT' ? 'missing' : `cannot be opened (${error.code})`; }
+}
+
 /**
  * @param {string} dir the bundle folder
  * @returns {{ problems: string[], notes: string[], manifest: object|null, manifestSha256: string|null, manifestText: string|null,
@@ -222,7 +227,8 @@ export function checkBundle(dir) {
   const result = (manifest = null, manifestSha256 = null, manifestText = null) => ({ problems, notes, manifest, manifestSha256, manifestText, contents });
   if (!existsSync(dir) || !lstatSync(dir).isDirectory()) { problems.push(`${dir} is not a folder`); return result(); }
   const manifestFile = path.join(dir, 'manifest.json');
-  if (!existsSync(manifestFile) || !lstatSync(manifestFile).isFile()) { problems.push('there is no manifest.json'); return result(); }
+  const manifestIs = lookAt(manifestFile);
+  if (manifestIs !== 'file') { problems.push(manifestIs === 'missing' ? 'there is no manifest.json' : `manifest.json ${manifestIs}`); return result(); }
   const manifestBytes = readFileSync(manifestFile);
   let m;
   try { m = JSON.parse(manifestBytes.toString('utf8')); } catch { problems.push('manifest.json is not JSON'); return result(); }

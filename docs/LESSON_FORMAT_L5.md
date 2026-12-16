@@ -107,7 +107,7 @@ again, and the child's own mode before the next one. No new message is needed.
 - After the third miss: **one way** to build it within the caps, called "one way", as a sum, and the explanation. The host gives the next question only after the child
   presses Continue there. The way is worked out by a fixed rule: as many hundreds as allowed, then tens, then ones; a piece that is not offered counts as none allowed; if the number can be built within the caps at all, this finds a way.
 - For `number-entry`: the answer and the explanation.
-- The message to the game holds the sum alone, as `feedback` or `reveal`. Its length is checked when the lesson comes in, not cut when it is sent.
+- The message to the game holds the sum alone, as `feedback` or `reveal`. Its length is checked when the lesson comes in, not cut when it is sent (checker `gek-lesson-check/3`, section 13).
 - It is read out to a screen reader, takes the focus when the child has to press Continue, and gives it back to the game after. After a reload, a worked answer that was not yet passed by Continue is shown again.
 
 **5.4 Asking twice changes nothing.** Starting, asking for the question, answering, asking for help and finishing can each be repeated after a lost reply with the same
@@ -223,3 +223,16 @@ Migration 0013 belongs to the learning record, which is not merged yet; this one
 
 Checks G1 to G4, G11, G12 and G15 are in `tests/unit/games.test.mjs`, as far as they need no sitting of a child. Still open for L5b and L5c: a new sitting at the same moment as a choice or a
 withdrawal, and a sitting that resumes on its own version (G4); starting a sitting (G3); verifying stored bytes when they are served (G11). `npm run test:games-removals` takes each safeguard out once.
+
+## 13. After the first lesson for a game was written (2026-12-16)
+
+Clapp wrote the first lesson version that names a game (M1-L02 version 2, room #1143) and reported five gaps. Codex left one note on L5a (L5A-N1, #1150).
+
+| Gap | What is done |
+| --- | --- |
+| No rule held 5.3's limit of 200 characters on what a game is told | New rule `game-answer`: a question a stage can reach is refused if its answer, written out, is longer than 200 characters. Only a number question with a long list of accepted numbers can be. A sum for `build-number` never is: the longest is `3000 + 300 + 30 = 3330`. A test holds both. The checker is now `gek-lesson-check/3`, so drafts are checked again when the server next starts; released versions are not judged again |
+| `lesson:sheet` could not be given the game | `--bundle <folder>`, as `lesson:check` has it. A sheet is not printed if the game is not the one the lesson names |
+| The parent's printed guide leaves out the game's questions | **Proposed:** they stay off paper, because a child never meets them on paper. In L5b the parent's page of a lesson lists them with their answers, and the parent can play the preview there. Not built |
+| A lesson's teaching notes are shared by all its versions | **Proposed, for Clapp's print tool:** notes named for a version are used for that version when they are there, and the shared ones otherwise. Nothing in the application reads these notes |
+| One explanation serves a right answer and a third miss | It stays one. The host says which it is ("one way" or the child's own make-up, 5.3), so the explanation is written to be true after both |
+| L5A-N1: a game folder whose names can be listed but not opened was said to have no manifest | It now says that the manifest cannot be opened, and why |

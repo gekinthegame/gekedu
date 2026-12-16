@@ -85,6 +85,7 @@ const REMOVALS = [
   { name: 'a file that cannot be read stops the others', file: 'tools/lib/lesson-folders.mjs', from: '} catch (err) { return { name, ...refused(unread(err)) }; }', to: '} catch (err) { throw err; }', expect: G(15) },
   { name: 'a place that cannot be looked into stops the others', file: 'tools/lib/lesson-folders.mjs', from: "if (error.code !== 'ENOENT') found.push({ dir, error });", to: "if (error.code !== 'ENOENT') throw error;", expect: G(15) },
   { name: 'a place that cannot be looked into is passed over without a word', file: 'tools/lib/lesson-folders.mjs', from: "if (error.code !== 'ENOENT') found.push({ dir, error });", to: '', expect: G(15) },
+  { name: 'a manifest that cannot be opened is said not to be there', file: 'tools/check-bundle.mjs', from: "error.code === 'ENOENT' ? 'missing' : `cannot be opened (${error.code})`", to: "'missing'", expect: G(15) },
   { name: 'a server without game folders counts as a problem', file: 'tools/lib/lesson-folders.mjs', from: "if (error.code !== 'ENOENT') ", to: '', expect: G(15) },
   ...['library_game_content_frozen', 'library_game_state_forward', 'library_game_starts_as_draft', 'library_game_release_previewed', 'library_game_keep_history', 'library_game_file_insert_draft_only',
     'library_game_file_no_update', 'library_game_file_delete_draft_only', 'library_game_content_no_update', 'library_game_preview_no_update', 'library_game_preview_no_delete', 'library_game_event_no_update',

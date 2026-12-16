@@ -227,6 +227,10 @@ but `media` and `type`, and stylesheet text that fetches nothing however it is s
 escapes are read). The rule is `print-showable`; see
 [LESSON_FORMAT_L4.md](LESSON_FORMAT_L4.md) section 3.7.
 
+**Added 2026-12-16 with part L5 (checker `gek-lesson-check/3`).** A question a game stage can
+reach must have an answer of at most 200 characters, written out, because the game is told it in
+one message. The rule is `game-answer`; see [LESSON_FORMAT_L5.md](LESSON_FORMAT_L5.md) section 13.
+
 ## 5. What "no answer reaches a child" means in L1 (LF-P3)
 
 L1 is a checker of files. It can enforce structure; it cannot test delivery, which does not

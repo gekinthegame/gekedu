@@ -70,4 +70,13 @@ export const MEANING_CASES = [
   { rule: 'game-bundle', name: 'a pin that is not the bundle\'s hash', options: { bundle: STANDIN }, change: (f) => { f.lesson.game.manifestSha256 = '0'.repeat(64); }, expect: /the pin does not match the bundle folder/ },
   { rule: 'game-bundle', name: 'a copied list that is not the manifest\'s', options: { bundle: STANDIN }, change: (f) => { f.lesson.game.roles = ['main', 'bonus', 'boss']; }, expect: /itemTypes and roles are not the lists in the bundle's manifest/ },
   { rule: 'game-bundle', name: 'a folder that is not a bundle', options: { bundle: '/nonexistent-bundle-folder' }, expect: /is not a valid bundle/ },
+  { rule: 'game-answer', name: 'L5 5.3: a stage question whose answer, written out, is one character more than a game can be told', change: (f) => { longAnswer(f, 201); }, expect: /stage stage-2: g-n2 has an answer of 201 characters written out; a game can be told 200/ },
+  { rule: 'game-answer', name: 'L5 5.3: the same through a pool', change: (f) => { longAnswer(f, 201); f.lesson.pools['mixed-pool'] = ['g-n2', 'g-n3']; stage(f, 2).segments = [{ role: 'main', draw: { pool: 'mixed-pool', count: 1 } }]; }, expect: /stage stage-2: g-n2 has an answer of 201 characters/ },
 ];
+
+/** Gives the stage question g-n2 a set of accepted numbers that takes `characters` to write out: 200 or 201. */
+export function longAnswer(f, characters) {
+  q(f, 'g-n2').data = { maxDigits: 4 };
+  const three = characters === 200 ? [101, 102] : [101];
+  entry(f, 'g-n2').answer = { oneOf: [...three, ...Array.from({ length: 34 - three.length }, (_, i) => 1000 + i)] };
+}
