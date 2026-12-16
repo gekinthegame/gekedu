@@ -1,0 +1,18 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a slow Stripe does not keep the rest of the page waiting
+  ok   without a subscription the parent is told what stops and what stays, and the price as Stripe holds it
+  ok   what is refused says why
+  ok   leaving Stripe's page without paying changes nothing, and the same page is opened again
+  ok   the address one comes back to proves nothing: Stripe is asked, and says no
+  ok   paid, with no notice yet: coming back shows it, once, and new lessons go on
+  ok   a failed payment and an ended subscription are said in plain words; the button leads to Stripe's own page
+  ok   a later end is told without a promise about payments
+  FAIL a page that Back brought back just as it was left is drawn again with what is true now
+       home: #billing-state never matched /^You have ended your subscription\. It still works until/; it shows "Your subscription ends on February 13, 2027. Until then it goes on as before, and so do its monthly payments."
+
+Subscription browser check FAILED: Error: home: #billing-state never matched /^You have ended your subscription\. It still works until/; it shows "Your subscription ends on February 13, 2027. Until then it goes on as before, and so do its monthly payments."
+    at Page.waitForText (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle-r1/tests/helpers/chrome.mjs:105:49)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle-r1/tests/browser/billing.e2e.mjs:198:5
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle-r1/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle-r1/tests/browser/billing.e2e.mjs:193:3
