@@ -160,12 +160,13 @@ const REMOVALS = [
     ['"I\'m done" without a name ends whoever is signed in', "now.role === 'student' ? now.sessionId : null", 'now.sessionId'],
     ['"I\'m done" without a name names no sign-in to the server', 'if (named !== null) await api(\'POST\', \'/api/logout\', { session: named }, { anyScreen: true, onlyThat: true });', "await api('POST', '/api/logout', named ? { session: named } : {}, { anyScreen: true, onlyThat: named !== null });"],
     ['"I\'m done" without a name ends nothing', 'try { named = await signInOfThisChild(); } catch (err) { unknown = err; }', ''],
-    ['who is here is asked only after the answers are sent', ['  if (session === null) {\n    try { named = await signInOfThisChild(); } catch (err) { unknown = err; }\n    if (named !== null && isNoted) noteFoundName(named);   // not noted: the child\'s page may have to come back\n  }\n', "  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }\n"], (first, second) => second + first],
+    ['who is here is asked only after the answers are sent', ['  if (session === null) {\n    try { named = await signInOfThisChild(); } catch (err) { unknown = err; }\n    // Not if the child signed in again elsewhere meanwhile: it is that sign-in. Nor if nothing was noted: the page may have to come back.\n    if (named !== null && isNoted && !replaced()) noteFoundName(named);\n  }\n', "  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }\n"], (first, second) => second + first],
     ['another child who is signed in by now counts as a failure', "if (err instanceof ApiError && err.code === 'wrong_child') return null;", ''],
     ['a question who is here that was lost counts as an answer', 'if (unknown) throw unknown;', ''],
     ['another screen drops the answer who is here', ', undefined, { anyScreen: true }', ''],
-    ['the name that was found is not noted', 'if (named !== null && isNoted) noteFoundName(named);', ''],
-    ['the name that was found is noted though "I\'m done" could not be', 'named !== null && isNoted', 'named !== null'],
+    ['the name that was found is not noted', 'if (named !== null && isNoted && !replaced()) noteFoundName(named);', ''],
+    ['a newer sign-in of the same child is noted as the one that is over', ' && !replaced()) noteFoundName', ') noteFoundName'],
+    ['the name that was found is noted though "I\'m done" could not be', 'named !== null && isNoted && ', 'named !== null && '],
   ].map(([name, from, to]) => (Array.isArray(from)
     ? chrome(name, 'site/js/lesson-home.js', from.join(''), to(...from), 'C18')
     : chrome(name, 'site/js/lesson-home.js', from, to, 'C18'))),

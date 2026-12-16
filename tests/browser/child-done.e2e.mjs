@@ -1025,12 +1025,12 @@ try {
           await sleep(300);
           assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going/);
           assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
-          await noNote();
           await other.eval('window.store(); true');
           await sleep(200);
           await page.click('#someone-else-continue');
           await page.waitForText('#student-hello', HELLO[child]);
-          assert.equal((await kept()).session, fresh);
+          // The waiting answer can show this page the other child first; then the note goes only now.
+          assert.deepEqual([(await kept()).session, await mark()], [fresh, null]);
           if (child) { await leaveAgain(); await signIn(); }
           await savedOnce(work);
           await leaveAgain();
@@ -1062,13 +1062,13 @@ try {
     });
   }
 
-  await step('C18 the same child signs in again before the server could be asked at all: only here that one is ended too; the waiting answer is kept and sent once', async () => {
+  await step('C18 the same child signs in again before the server could be asked at all: only here that one is ended too; the waiting answer is saved once', async () => {
     const work = await unnamedHome();
     await doneWith(loseOnce(SESSION));
     await signInElsewhere(0, { store: false });
     await release();
     await page.waitFor('#who-title');
-    assert.deepEqual([await studentStatus(), await answers(work) - work.before], [401, 0]);
+    assert.equal(await studentStatus(), 401);
     await signIn();
     await savedOnce(work);
     await leaveAgain();
