@@ -288,7 +288,9 @@ route('POST', '/api/logout', PUBLIC, async (c) => {
     crossFamily(c.db, 'resolve-session').stmt('DELETE FROM session WHERE token_hash = ?', session.tokenHash),
     auditStmt(c, 'logout', null, { role: session.role, familyId: session.familyId }),
   ]);
-  c.setCookies.push(cookie(which, '', { maxAgeSeconds: 0, secure: c.config.cookieSecure }));
+  // The cookie is left alone: it names a sign-in that no longer exists, so it opens nothing. Every tab
+  // shares it, and this reply may arrive after the next person has signed in; removing the cookie then
+  // would sign that person out.
   return { ok: true, ended: true };
 });
 

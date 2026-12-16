@@ -371,7 +371,8 @@ test('logout ends the session; the old cookie stops working; a named sign-out en
   const mine = (await b.get('/api/session')).json.sessionId;
   const ended = await b.post('/api/logout', { session: mine });
   assert.deepEqual([ended.status, ended.json.ended], [200, true]);
-  assert.equal(b.cookies.has('gek_s'), false);
+  // The cookie itself stays and opens nothing: see tests/unit/late-sign-out.test.mjs.
+  assert.deepEqual([b.cookies.get('gek_s') === stolen.cookies.get('gek_s'), (await b.get('/api/parent/me')).status], [true, 401]);
   assert.equal((await stolen.get('/api/parent/me')).status, 401);
   assert.equal((await b.get('/api/session')).json.role, null);
 });

@@ -70,7 +70,7 @@ export async function operatorOf(db) {
   db.sqlite.prepare('INSERT INTO operator_setup_code (id, code_hash, expires_at, used_at) VALUES (1, ?, ?, NULL)').run(createHash('sha256').update(OPERATOR_CODE).digest('hex'), Date.now() + 600000);
   const desk = new DirectBrowser(db);
   Object.assign(desk.env, ENV);
-  await setupOperator(desk);
+  desk.passkey = (await setupOperator(desk)).passkey;
   return desk;
 }
 
