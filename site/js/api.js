@@ -21,7 +21,7 @@ export function checkpoint(began = moment()) {
   return () => { if (began !== moment()) throw new ApiError(409, 'superseded'); };
 }
 
-let foreignReply = () => {};
+let foreignReply = null;
 /** Called when a reply turns out to be for a different child than the one this page is showing. */
 export const onForeignReply = (handler) => { foreignReply = handler; };
 
@@ -33,7 +33,7 @@ const SIGN_IN_CHANGES = new Set([
   '/api/operator/setup/finish', '/api/operator/login/finish', '/api/operator/recover', '/api/operator/passkeys/finish',
 ]);
 const forGrownUp = (path) => path.startsWith('/api/parent/') || path.startsWith('/api/operator/');
-let signInMoved = () => {};
+let signInMoved = null;
 /** Called when a grown-up's reply arrives after the sign-in changed in another tab. The reply is not used. */
 export const onSignInMoved = (handler) => { signInMoved = handler; };
 
@@ -57,7 +57,7 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
   // tab's announcement normally clears this page first; this is the check at the moment of use.
   const sameSignIn = () => {
     if (!forGrownUp(path) || !signInChangedElsewhere()) return;
-    signInMoved();
+    signInMoved?.();
     throw new ApiError(409, 'superseded');
   };
   let res = null;
@@ -67,7 +67,7 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
       method,
       credentials: 'include',
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
     data = await res.json().catch(() => null);
   } catch {
@@ -86,7 +86,7 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
   // Every reply to a signed-in child names that child. One meant for somebody else is never used.
   const replyFor = res.headers.get('x-gek-as');
   if (replyFor && actor && replyFor !== actor) {
-    foreignReply();
+    foreignReply?.();
     throw new ApiError(409, 'wrong_child');
   }
   if (!res.ok) throw new ApiError(res.status, data?.error ?? 'error', data);

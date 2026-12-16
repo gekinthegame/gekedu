@@ -19,7 +19,7 @@ const SETTLE_MS = 500;
 let watched = null;
 let warning = null;
 let timer = null;
-let ended = () => {};
+let ended = null;
 /**
  * Called when the time is up, with { codeWasShown, byChoice }. The screen must be cleared at once.
  * `byChoice`: the parent pressed "Sign out now" in the warning, and the server has ended the sign-in.
@@ -55,7 +55,7 @@ function end({ byChoice = false } = {}) {
   const codeWasShown = Boolean(document.getElementById('recovery-code'));
   try { localStorage.setItem(CLEARED_KEY, JSON.stringify({ session: watched.session })); } catch { /* storage refused: see the design, section 5 */ }
   stopWatching();
-  ended({ codeWasShown, byChoice });
+  ended?.({ codeWasShown, byChoice });
 }
 
 /**

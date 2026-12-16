@@ -75,7 +75,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     const text = readFileSync(path.join(oldRoot, 'content', 'packs', 'math-MA.2.NSO.1.1-v1.json'), 'utf8');
     for (const v of [2, 3]) writeFileSync(path.join(oldRoot, 'content', 'packs', `math-MA.2.NSO.1.1-v${v}.json`), text.replace('"version": 1', `"version": ${v}`).replace('Read and write numbers to 1,000', `Version ${v}, from before the library`));
 
-    // ---- F1, as it was: three families use the pre-F2 application ---------------------------------
+    // F1, as it was: three families use the pre-F2 application.
     server = await runServer({ root: oldRoot, args });
     assert.deepEqual(server.migrationsApplied.at(-1), '0006_families.sql');
     const oldApprove = async (parent, v) => {
@@ -132,7 +132,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     };
     assert.deepEqual([before.packs.map((p) => `${p.version}:${p.state}`).sort(), before.drafts], [['1:approved', '1:approved', '2:retired'], [1, 2, 3]]);
 
-    // ---- a failed upgrade changes nothing ---------------------------------------------------------
+    // A failed upgrade changes nothing.
     const failed = await startAndExit(args, { GEK_TEST_FAIL_MIGRATION: '0007_library.sql' });
     assert.equal(failed.code, 2);
     assert.match(failed.output, /Nothing was changed/);
@@ -140,7 +140,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     const backup = path.join(dataDir, 'backups', 'before-0007_library.sqlite');
     assert.equal(fingerprintOf(backup), before.fingerprint, 'and the checked backup holds exactly that');
 
-    // ---- L14: the upgrade (lesson files are not released for anyone: this is what `npm start` does) ----
+    // L14: the upgrade (lesson files are not released for anyone: this is what `npm start` does).
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
     assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql']);
     assert.equal(server.backup.kept, true, 'the backup taken before the failed try is kept, since the data has not changed');
@@ -194,7 +194,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     assert.match(refused.output, /0007_library\.sql that is missing/);
     assert.equal(fingerprintOf(database), upgraded);
 
-    // ---- L15: the way back ------------------------------------------------------------------------
+    // L15: the way back.
     copyFileSync(backup, database);
     for (const suffix of ['-wal', '-shm']) rmSync(database + suffix, { force: true });
     assert.equal(fingerprintOf(database), before.fingerprint, 'the restored database is the pre-upgrade one');

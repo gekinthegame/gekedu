@@ -14,12 +14,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SERVER_TESTS = ['--test', 'tests/unit/parent-idle.test.mjs'];
 const LATE_TESTS = ['--test', 'tests/unit/late-sign-out.test.mjs'];
 const CHROME_TESTS = ['tests/browser/parent-idle.e2e.mjs'];
+const TAB_TESTS = ['tests/browser/parent-idle-tabs.e2e.mjs'];
 const APP = 'api/src/app.js';
 const IDLE = 'api/src/parent-idle.js';
 const PAGE = 'site/js/idle.js';
 const SCREENS = 'site/js/app.js';
 const server = (name, file, from, to, expect) => ({ name, file, from, to, run: SERVER_TESTS, expect });
-const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
+const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
 
 /** This script's report goes to the terminal, one line at a time. */
 const report = (line) => process.stdout.write(`${line}\n`);
@@ -85,7 +86,7 @@ try {
     cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });
   }
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
-  for (const [label, args] of [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS]]) {
+  for (const [label, args] of [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS]]) {
     const control = run(args);
     if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n---- the whole output of that run ----\n${control.text}\n---- end ----`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
@@ -106,5 +107,5 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 3 controls passed.` : `\n${failed} problem(s).`);
+report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 4 controls passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);

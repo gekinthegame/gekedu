@@ -15,7 +15,7 @@ import path from 'node:path';
 import { ROOT } from '../../tools/check-publishable.mjs';
 import { contentFingerprint } from '../../tools/lib/backup.mjs';
 import { runServer, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
-import { Browser, parentLogin, setupOperator, signUp, studentLogin, approveAndSetPictures, PICTURES } from '../helpers/client.mjs';
+import { Browser, parentLogin, setupOperator, signUp, studentLogin, approveAndSetPictures } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 import { preUpgradeFamily, OLD_PACK } from '../helpers/pre-upgrade.mjs';
 import { right } from '../helpers/lesson-family.mjs';
@@ -254,7 +254,7 @@ test('X9b: the operator setup code runs out, and the operator has a recovery of 
   }
 });
 
-// ---- audit finding F1-I3: a start that is refused changes nothing ---------------------------------
+// Audit finding F1-I3: a start that is refused changes nothing.
 /** The pre-upgrade database is exactly as it was: same rows, same five migrations, no backup made. */
 function assertUntouched(old) {
   assert.equal(fingerprintOf(path.join(old.dataDir, 'gek.sqlite')).sha256, old.fingerprint.sha256, 'every table and row is as it was');

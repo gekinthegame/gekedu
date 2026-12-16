@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, statSync, mkdtempSync, rmSync, cpSync, mkdirSync, writeFileSync, symlinkSync, readdirSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, rmSync, cpSync, mkdirSync, writeFileSync, symlinkSync, readdirSync, realpathSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';

@@ -1,9 +1,6 @@
-// Lesson format part L4a (docs/LESSON_FORMAT_L4.md section 3.3): the screen that shows a lesson's
-// print pages and prints them. Used by the parent, the child and the operator; the server decides
-// which pages each of them is sent.
-//
-// A page is shown in a frame of the application's own. The frame may not run script, so nothing
-// in an author's page can act, whatever it holds. Print prints the frame alone.
+// The screen that shows a lesson's print pages and prints them (docs/LESSON_FORMAT_L4.md section 3.3).
+// The parent, the child and the operator use it; the server decides which pages each is sent.
+// A page is shown in a frame that may not run script, so an author's page cannot act.
 import { api, checkpoint, isSuperseded } from './api.js';
 import { h, show, act } from './ui.js';
 import { printPage } from './print-page.js';
