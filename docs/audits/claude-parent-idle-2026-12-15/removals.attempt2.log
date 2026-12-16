@@ -1,0 +1,290 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the late sign-out tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  ok   control: the two-tab browser tests pass on the unchanged copy
+  ok   the server does not end a sign-in for want of use: noticed by ✖ I1:
+  ok   the limit applies to every kind of sign-in: noticed by ✖ I5:
+  ok   the limit is reached one moment late: noticed by ✖ I1:
+  ok   a sign-in found ended is refused but not removed: noticed by ✖ I2: once
+  ok   one lengthened meanwhile is refused all the same: noticed by ✖ I2: once
+  ok   a sign-in lengthened meanwhile is removed: noticed by ✖ I2: once
+  ok   the time of renewal is when the request came in: noticed by ✖ I2: a sign-in
+  ok   the time of last use can move back: noticed by ✖ I2: a sign-in
+  ok   renewal does not look at the 8-hour limit again: noticed by ✖ I2: a sign-in
+  ok   renewal does not look at the time without use again: noticed by ✖ I2: a sign-in
+  ok   "in use" need not name the sign-in it means: noticed by ✖ I4:
+  ok   the time left is not cut by the 8 hours: noticed by ✖ I2: use
+  ok   every request counts as use: noticed by ✖ I3:
+  ok   everyone is told a time left: noticed by ✖ I7:
+  ok   signing in does not say the time left: noticed by ✖ I7:
+  ok   sign-ins that ended are never cleared away: noticed by ✖ sign-ins that ended
+  ok   sign-ins that have not ended are cleared away: noticed by ✖ sign-ins that ended
+  ok   a sign-out's reply removes the cookie: noticed by ✖ I19:
+  FAIL no warning is given: NOT noticed by FAIL .*(I8 the warning)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  FAIL the focus goes to a button: NOT noticed by FAIL .*(I8 the warning)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  ok   a press in the first moment counts: noticed by FAIL .*(I8 the warning)
+  ok   any use answers the warning: noticed by FAIL .*(I8 the warning)
+  ok   Escape closes the warning: noticed by FAIL .*(I8 the warning)
+  ok   Stay closes the box without the server's word: noticed by FAIL .*(I12)
+  ok   Stay is offered when the 8 hours run out: noticed by FAIL .*(I8 Sign out now)
+  ok   the screen is not cleared at the limit: noticed by FAIL .*(I9 at the limit)
+  ok   the time is counted from when the reply came: noticed by FAIL .*(I9 the time)
+  ok   moving the mouse is use: noticed by FAIL .*(use is told)
+  ok   a held key is use: noticed by FAIL .*(use is told)
+  ok   a script's press is use: noticed by FAIL .*(use is told)
+  FAIL every use is sent at once: NOT noticed by FAIL .*(use is told)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  ok   use within the minute is never sent: noticed by FAIL .*(use is told)
+  ok   a tab does not learn the time of the others: noticed by FAIL .*(I10 two tabs)
+  FAIL a tab that clears itself ends the sign-in on the server: the text to remove was found 0 times, not once
+  FAIL the first press after the limit is let through: NOT noticed by FAIL .*(I11)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  ok   a press does not look at the clock first: noticed by FAIL .*(I11)
+  FAIL use from before the sleep is sent after it: NOT noticed by FAIL .*(I11)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  ok   a cleared screen is not a lock: noticed by FAIL .*(I21)
+  ok   a use the server confirms does not lift another tab's lock: noticed by FAIL .*(I22)
+  ok   a late reply is drawn over the cleared screen: noticed by FAIL .*(I13)
+  FAIL a child's page is watched as the parent's: NOT noticed by FAIL .*(I14)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  ok   I10 two tabs: use in one closes the warning in the other; at the limit both are cleared
+  ok   I10 a tab that cannot see the other's use clears only itself, and its button leads straight back in
+  ok   I10 a parent of another family who signed in meanwhile is not disturbed
+  ok   I21 the server lengthened the sign-in but its answer was lost: the cleared screen is a lock, for the button and for a reload
+  ok   I22 one tab is cleared while the server is answering the other's use: the busy tab is not signed out, by its reload or by the first tab's button
+  ok   I23 storage refused and an answer lost: the screen is cleared, and the way back lasts until the server's limit and no longer
+  ok   I13 a reply that comes after the limit draws nothing
+  ok   I14 presses on a child's page do not keep the parent signed in, and a child's own screen is not interrupted
+
+Parent idle sign-out, tabs: browser check passed: 8 steps in Chrome/159.0.8154.59.
+
+
+---- end ----
+  ok   what happens in a print frame is not seen: noticed by FAIL .*(I15)
+  FAIL what is behind the warning can be reached: NOT noticed by FAIL .*(I8 the warning|I16)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  FAIL the warning is wider than a small phone: NOT noticed by FAIL .*(I16)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  FAIL a lost recovery code is not spoken of: NOT noticed by FAIL .*(a new recovery code)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  FAIL a new account is not watched until its next screen: NOT noticed by FAIL .*(on its own timers)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  FAIL the page never looks by itself: NOT noticed by FAIL .*(on its own timers)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-nnGwQW/tests/browser/parent-idle.e2e.mjs:25:155
+
+---- end ----
+  ok   the setting is not passed to the server: noticed by FAIL .*(on its own timers)
+
+12 problem(s).

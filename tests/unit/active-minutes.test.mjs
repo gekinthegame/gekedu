@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { activeMinutes, IDLE_LIMIT_MS } from '../../api/src/learning.js';
 import { memoryDatabase } from '../helpers/direct.mjs';
+import { parentLogin } from '../helpers/client.mjs';
 import { directFamily, PACK } from '../helpers/lesson-family.mjs';
 
 const MIN = 60 * 1000;
@@ -19,7 +20,7 @@ async function learnMinutes(scenario) {
   const db = memoryDatabase();
   try {
     const clock = { t: Date.now() };
-    const { parent, student } = await directFamily(db, clock);
+    const { parent, student, passkey } = await directFamily(db, clock);
 
     const started = await student.post('/api/student/sessions', { sessionId: randomUUID(), packId: PACK, stage: 'learn' });
     assert.equal(started.status, 200, JSON.stringify(started.json));
@@ -37,6 +38,8 @@ async function learnMinutes(scenario) {
     // A repeated completion must not write a second entry or change the minutes.
     clock.t += 2 * HOUR;
     assert.equal((await student.post(`/api/student/sessions/${sid}/complete`, {})).status, 200);
+    // The parent comes back hours later, so signs in again (docs/PARENT_IDLE_SIGN_OUT.md).
+    assert.equal((await parentLogin(parent, passkey)).status, 200);
     const record = await parent.get('/api/parent/learning');
     assert.equal(record.status, 200, 'the parent can read the completed lesson record');
     const log = record.json.activityLog;

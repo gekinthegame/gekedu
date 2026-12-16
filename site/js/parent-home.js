@@ -6,6 +6,10 @@ import { h, show, when, act } from './ui.js';
 import { lessonsCard, learningCard } from './studio.js';
 import { parentLessonsCard } from './curriculum.js';
 import { createPasskey } from './passkey.js';
+import { watchedSession, bringingCode } from './idle.js';
+
+/** Ends the sign-in this page shows, and no other, however late the server gets to it. */
+const signOut = () => { const session = watchedSession(); return api('POST', '/api/logout', session ? { session } : {}); };
 
 function picturePicker(pictures, count, onSave) {
   const chosen = [];
@@ -136,7 +140,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
   show(
     h('div', { class: 'row spread' },
       h('h1', { id: 'dashboard-title' }, 'Parent'),
-      h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout'); await refresh(); }) }, 'Sign out'),
+      h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await signOut(); await refresh(); }) }, 'Sign out'),
     ),
     error,
 
@@ -155,7 +159,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
     h('section', { class: 'card' },
       h('h2', {}, 'Recovery code'),
       h('p', {}, `Created ${when(me.recoveryCodeCreatedAt)}. It is not shown again.`),
-      h('button', { class: 'plain', id: 'rotate-recovery', onclick: (e) => act(e.currentTarget, error, async () => { const r = await api('POST', '/api/parent/recovery-code/rotate'); recoveryCodeScreen(r.recoveryCode, 'New recovery code'); }) }, 'Replace recovery code'),
+      h('button', { class: 'plain', id: 'rotate-recovery', onclick: (e) => act(e.currentTarget, error, async () => { const r = await bringingCode(api('POST', '/api/parent/recovery-code/rotate')); recoveryCodeScreen(r.recoveryCode, 'New recovery code'); }) }, 'Replace recovery code'),
     ),
 
     h('details', { class: 'card' },
@@ -166,7 +170,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
     // cookie is separate and stays, so a child can still sign in with pictures.
     h('p', { class: 'muted' }, h('button', {
       class: 'plain', id: 'to-student',
-      onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout'); location.hash = '#/'; await render(); }),
+      onclick: (e) => act(e.currentTarget, error, async () => { await signOut(); location.hash = '#/'; await render(); }),
     }, 'Sign out and go to student sign-in')),
   );
 }

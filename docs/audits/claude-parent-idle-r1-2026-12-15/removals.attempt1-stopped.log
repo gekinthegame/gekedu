@@ -1,0 +1,37 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the late sign-out tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  --   no result: Chrome refused a passkey (attempt 1 of 6)
+  --   no result: Chrome refused a passkey (attempt 2 of 6)
+  --   no result: Chrome refused a passkey (attempt 3 of 6)
+  --   no result: Chrome refused a passkey (attempt 4 of 6)
+  --   no result: Chrome refused a passkey (attempt 5 of 6)
+  --   no result: Chrome refused a passkey (attempt 6 of 6)
+  FAIL control: the two-tab browser tests pass on the unchanged copy
+---- the whole output of that run ----
+NO RESULT
+Browser: Chrome/159.0.8154.59
+
+
+
+Parent idle sign-out, tabs: browser check FAILED: Error: home: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-V0vjgi/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-V0vjgi/tests/helpers/lesson-page.mjs:83:3)
+    at async idleFamily (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-V0vjgi/tests/helpers/idle-page.mjs:102:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-parent-idle-removals-V0vjgi/tests/browser/parent-idle-tabs.e2e.mjs:22:129
+
+---- end ----
+  --   no result: Chrome refused a passkey (attempt 1 of 6)
+  --   no result: Chrome refused a passkey (attempt 2 of 6)
+  --   no result: Chrome refused a passkey (attempt 3 of 6)
+  --   no result: Chrome refused a passkey (attempt 4 of 6)

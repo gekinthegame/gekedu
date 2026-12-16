@@ -1,0 +1,36 @@
+Browser: Chrome/159.0.8154.59
+Site: http://localhost:65117  API: http://localhost:65118
+
+  ok   a new computer shows the student "not set up yet", not a sign-in
+  ok   before the operator exists, nobody can create a family account
+  ok   operator setup refuses a wrong code, then accepts the one-time code and shows a recovery code once
+  ok   sign-up is off until the operator turns it on; the operator sees a count and nothing else
+  ok   a parent creates a family account with a passkey and sees a recovery code once
+  ok   the parent approves this computer and chooses the pictures
+  FAIL sign-in cookies are HttpOnly and SameSite=Lax; the page stores nothing private
+       nothing else is kept in browser storage
++ actual - expected
+
+  [
+    [
+      'gek_signin_v1',
++     'gek_parent_until_v1'
+    ],
+    0
+  ]
+
+
+Browser check FAILED: AssertionError [ERR_ASSERTION]: nothing else is kept in browser storage
++ actual - expected
+
+  [
+    [
+      'gek_signin_v1',
++     'gek_parent_until_v1'
+    ],
+    0
+  ]
+
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle/tests/browser/auth.e2e.mjs:130:12
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle/tests/browser/auth.e2e.mjs:120:3
