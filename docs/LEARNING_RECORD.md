@@ -62,7 +62,8 @@ when the answer is sent, so it proves no more. If it is a usable date and gives 
 computer's own clock said …"; if it is not usable it is ignored.
 
 **The school's time zone must not change the past.** Old sittings keep their stored day. For worksheets the zone in force is noted
-in the database together with the upgrade itself: both are stored, or neither. If `SCHOOL_TZ` later says something else, the server does not start and says why. A hosted server looks at its settings
+in the database together with the upgrade itself: both are stored, or neither. A database that has the records but
+no zone is refused, not given one. If `SCHOOL_TZ` later says something else, the server does not start and says why. A hosted server looks at its settings
 and at the zone of its database for every request, because both can be changed while it runs. The cover names the zone.
 
 What is read for some days is read from the first to the last moment of those days in the school's zone, so the limits

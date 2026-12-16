@@ -177,6 +177,9 @@ test('a start that fails after the learning record was made has noted its time z
     const other = await start(base, { SCHOOL_TZ: 'America/Chicago' });
     assert.deepEqual([other.code, /SCHOOL_TZ=America\/New_York/.test(other.output)], [2, true], other.output);
     assert.match((await start(base)).output, /GEK_READY/);
+    read('DELETE FROM record_zone');
+    const lost = await start(base);
+    assert.deepEqual([lost.code, /time zone of the learning records is missing[\s\S]*Nothing was changed/.test(lost.output), read('SELECT zone FROM record_zone')], [2, true, []], lost.output);
   } finally {
     rmSync(dataDir, { recursive: true, force: true });
   }

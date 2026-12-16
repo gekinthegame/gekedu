@@ -40,6 +40,7 @@ const REMOVALS = [
   server('lines of subjects left out count towards the most', LOG, '  refuse(lines, MOST_LINES', '  refuse(all, MOST_LINES', 'E4'),
   server('more than is read is cut off', LOG, "refuse(rows, MOST_READ, 'days_too_full')", 'void rows', 'E4'),
   server('the time zone is noted after the upgrade, not with it', 'tools/dev-server.mjs', /    alongside: \{.*\},\n/, '', 'start that fails'),
+  server('a missing time zone is not noticed', 'tools/dev-server.mjs', 'await checkZone(db, config.schoolTz) === null)', 'await checkZone(db, config.schoolTz) === 0)', 'start that fails'),
   server('too many answers in the samples are cut off', PACKET, 'count > MOST_SAMPLE_TRIES || more[i].length > MOST_SAMPLE_TRIES', 'false', 'E4'),
   server('an entry can be of tomorrow', ENTRIES, "if (day > dayOf(c.config.schoolTz, c.now)) throw bad('future');", '', 'E5'),
   server('a title given twice is kept twice', ENTRIES, 'if (title && !titles.has(title.toLowerCase()))', 'if (title)', 'E8'),

@@ -147,8 +147,13 @@ test('E4: lines of subjects left out do not count towards the most; what only fe
   const one = await given(w, w.ada, { ...SPAN, subjects: ['math'] });
   assert.deepEqual([one.lines.length, one.leftOut], [1, ['ela']]);
   assert.equal((await given(w, w.ada, { ...SPAN, subjects: ['ela'] })).lines.length, 5000);
+  // The only chosen line is the last of all that is read: 5,001 others stand before it.
+  fill('ela', 5000, 5001);
+  assert.equal(w.db.sqlite.prepare('SELECT subject FROM record_entry ORDER BY created_at, id LIMIT 1 OFFSET 5001').get().subject, 'math');
+  assert.equal((await given(w, w.ada, { ...SPAN, subjects: ['math'] })).lines.length, 1);
   assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, subjects: ['ela', 'math'] })), [409, 'record_too_long']);
-  fill('ela', 5000, 20_000);
+  assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, subjects: ['ela'] })), [409, 'record_too_long'], '5,001 chosen lines');
+  fill('ela', 5001, 20_000);
   assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, subjects: ['math'] })), [409, 'days_too_full']);
   assert.equal((await given(w, w.ada, { from: '2026-11-01', to: '2026-11-01', subjects: ['math'] })).lines.length, 0);
 });
@@ -161,7 +166,9 @@ test('E4: what is of the days beside the chosen ones does not count towards the 
   addTries(w, w.ada, [['w-ext1', 1, 'kept', NOV + DAY]]);
   for (const [day, count] of [['2026-11-02', 2000], ['2026-11-03', 1]]) {
     const out = await given(w, w.ada, { from: day, to: day, samples: SHEET });
-    assert.equal(out.samples[0].questions.reduce((sum, q) => sum + q.tries.length, 0), count, day);
+    const tries = out.samples[0].questions.flatMap((q) => q.tries.map((t) => `${q.id} ${t.tryNumber} ${t.day}`)).sort();
+    const wanted = count === 1 ? ['w-ext1 1 2026-11-03'] : ALL.slice(0, 8).flatMap((id) => Array.from({ length: 250 }, (_, i) => `${id} ${i + 1} 2026-11-02`)).sort();
+    assert.deepEqual(tries, wanted, day);
   }
   assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, samples: SHEET })), [409, 'sample_too_long']);
 });

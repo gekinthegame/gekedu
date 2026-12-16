@@ -175,7 +175,10 @@ function databaseIsOursAlone() {
 const migrationDir = path.join(ROOT, 'api', 'migrations');
 // Another time zone than the one noted is refused before anything is backed up or changed.
 try {
-  if (db.sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'record_zone'").get()) await checkZone(db, config.schoolTz);
+  if (db.sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'record_zone'").get() && await checkZone(db, config.schoolTz) === null) {
+    // The zone is stored with the table itself, so this is no database this application made. Any zone noted now could move work to another day.
+    throw new ZoneError('the time zone of the learning records is missing from the database. Put a backup back (docs/RESTORE.md).');
+  }
 } catch (err) {
   fail(err instanceof ZoneError ? `${err.message} Nothing was changed.` : String(err));
 }

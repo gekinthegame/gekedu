@@ -52,11 +52,20 @@ test('E1: the hosted server looks at the settings and the zone of every request,
   await noteZone(other, 'America/Chicago');
   const ask = (db, zone) => worker.fetch(new Request('http://localhost:8787/api/session'), { DB: db, SITE_ORIGINS: 'http://localhost:8090', SCHOOL_TZ: zone });
   assert.equal((await ask(one, NY)).status, 200);
+  const everything = (db) => JSON.stringify(rows(db, "SELECT name FROM sqlite_master WHERE type = 'table'").map(({ name }) => rows(db, `SELECT * FROM "${name}"`)));
+  const before = everything(one);
+  const begin = new Request('http://localhost:8787/api/signup/options', { method: 'POST', headers: { origin: 'http://localhost:8090', 'content-type': 'application/json' }, body: '{}' });
+  await assert.rejects(worker.fetch(begin, { DB: one, SITE_ORIGINS: 'http://localhost:8090', SCHOOL_TZ: 'America/Chicago' }), ZoneError);
+  assert.equal(everything(one), before, 'a refused request writes nothing');
   for (const [db, zone] of [[one, 'America/Chicago'], [other, NY]]) {
     await assert.rejects(ask(db, zone), ZoneError);
     assert.deepEqual(rows(db, 'SELECT zone FROM record_zone'), [{ zone: db === one ? NY : 'America/Chicago' }]);
   }
   for (const [db, zone] of [[other, 'America/Chicago'], [one, NY]]) assert.equal((await ask(db, zone)).status, 200);
+  // Several first requests at once, and with two settings: one zone is kept, and whoever has the other one is refused.
+  const fresh = memoryDatabase();
+  const replies = await Promise.allSettled([NY, NY, 'America/Chicago', NY].map((zone) => ask(fresh, zone)));
+  assert.deepEqual([replies.map((r) => r.status), rows(fresh, 'SELECT zone FROM record_zone')], [['fulfilled', 'fulfilled', 'rejected', 'fulfilled'], [{ zone: NY }]]);
 });
 
 test('E1: the first and the last day count, and the ones beside them do not', async () => {
