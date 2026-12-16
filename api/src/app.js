@@ -34,6 +34,7 @@ import { registerChildLessons } from './child-lessons.js';
 import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
+import { idleEnded, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -150,8 +151,8 @@ async function newSession(c, role, lifetimeMs, { familyId = null, childId = null
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   const publicId = randomToken(12);
-  const sql = `INSERT INTO session (token_hash, public_id, role, family_id, child_id, device_id, created_at, expires_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?${onlyIf ? ` WHERE ${onlyIf.sql}` : ''}`;
-  const args = [tokenHash, publicId, role, familyId, childId, deviceId, c.now, c.now + lifetimeMs, ...(onlyIf?.args ?? [])];
+  const sql = `INSERT INTO session (token_hash, public_id, role, family_id, child_id, device_id, created_at, expires_at, active_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?${onlyIf ? ` WHERE ${onlyIf.sql}` : ''}`;
+  const args = [tokenHash, publicId, role, familyId, childId, deviceId, c.now, c.now + lifetimeMs, role === 'parent' ? c.now : null, ...(onlyIf?.args ?? [])];
   // The family written here comes from the server (a verified passkey, recovery code, or device).
   const statement = (role.startsWith('operator') ? crossFamily(c.db, 'operator') : crossFamily(c.db, 'resolve-session')).stmt(sql, ...args);
   const setCookie = cookie(cookieFor(role), token, { maxAgeSeconds: Math.ceil(lifetimeMs / 1000), secure: c.config.cookieSecure });
@@ -170,14 +171,16 @@ async function resolveSession(c, cookieName = SESSION_COOKIE) {
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
   const row = await crossFamily(c.db, 'resolve-session').first(
-    'SELECT token_hash, public_id, role, family_id, child_id, device_id, expires_at FROM session WHERE token_hash = ?', tokenHash,
+    'SELECT token_hash, public_id, role, family_id, child_id, device_id, expires_at, COALESCE(active_at, created_at) AS active_at FROM session WHERE token_hash = ?', tokenHash,
   );
   if (!row || row.expires_at <= c.now) return null;
+  // A parent's sign-in also ends after a time without use. No request gets past this line with one that has.
+  if (row.role === 'parent' && idleEnded(c, row.active_at)) return null;
   // An operator sign-in is only ever read from the operator's cookie, and a family's from its own.
   if (cookieFor(row.role) !== cookieName) return null;
   // A student session is only valid on the approved computer it was created on, for that family.
   if (row.role === 'student' && (!c.device || c.device.id !== row.device_id || c.device.familyId !== row.family_id)) return null;
-  return { tokenHash: row.token_hash, publicId: row.public_id, role: row.role, familyId: row.family_id, childId: row.child_id, deviceId: row.device_id };
+  return { tokenHash: row.token_hash, publicId: row.public_id, role: row.role, familyId: row.family_id, childId: row.child_id, deviceId: row.device_id, activeAt: row.active_at };
 }
 
 async function newChallengeRow(c, purpose, { boundSession = null, familyId = null, data = null } = {}) {
@@ -212,7 +215,7 @@ const housekeeping = async (c) => {
   const db = crossFamily(c.db, 'housekeeping');
   // Sign-up challenges are kept for an hour so starts can be counted; everything else goes when it expires.
   await db.run("DELETE FROM challenge WHERE (purpose <> 'signup' AND expires_at <= ?) OR created_at <= ?", c.now, c.now - HOUR);
-  await db.run('DELETE FROM session WHERE expires_at <= ?', c.now);
+  await db.run("DELETE FROM session WHERE expires_at <= ? OR (role = 'parent' AND COALESCE(active_at, created_at) <= ?)", c.now, c.now - c.config.parentIdleMs);
   await db.run('DELETE FROM signup_log WHERE at <= ?', c.now - 24 * HOUR);
 };
 
@@ -256,6 +259,8 @@ route('GET', '/api/session', PUBLIC, async (c) => {
     role: s?.role ?? null,
     // Not secret: names this sign-in so a later sign-out can say which one it means.
     sessionId: s?.publicId ?? null,
+    // For a parent: how long without use ends this sign-in, and how much of that is left.
+    idle: s?.role === 'parent' ? idleFor(c, s.activeAt) : null,
     family: s?.familyId ?? null,
     child: s?.childId ?? null,
     deviceApproved: Boolean(c.device),
@@ -278,7 +283,8 @@ route('POST', '/api/logout', PUBLIC, async (c) => {
   if (!session || (named && named !== session.publicId)) return { ok: true, ended: false };
   await c.db.batch([
     crossFamily(c.db, 'resolve-session').stmt('DELETE FROM session WHERE token_hash = ?', session.tokenHash),
-    auditStmt(c, 'logout', null, { role: session.role, familyId: session.familyId }),
+    // A sign-out the page made because nobody was using it says so in the record.
+    auditStmt(c, c.body.idle === true && session.role === 'parent' ? 'parent_idle_signed_out' : 'logout', null, { role: session.role, familyId: session.familyId }),
   ]);
   c.setCookies.push(cookie(which, '', { maxAgeSeconds: 0, secure: c.config.cookieSecure }));
   return { ok: true, ended: true };
@@ -365,7 +371,7 @@ route('POST', '/api/signup/finish', PUBLIC, async (c) => {
     throw still ? new HttpError(429, 'signup_limited') : new HttpError(400, 'challenge_invalid');
   }
   c.setCookies.push(session.setCookie);
-  return { recoveryCode };
+  return { recoveryCode, ...newlySignedIn(c, session) };
 });
 
 // -- parent sign-in --
@@ -443,7 +449,7 @@ route('POST', '/api/parent/login/finish', PUBLIC, async (c) => {
     auditStmt(c, 'parent_login', null, { role: 'parent', familyId }),
   ]);
   c.setCookies.push(session.setCookie);
-  return { ok: true };
+  return { ok: true, ...newlySignedIn(c, session) };
 });
 
 // -- recovery: a limited session that can only add a passkey --
@@ -528,7 +534,7 @@ route('POST', '/api/parent/passkeys/finish', PARENT_OR_RECOVERY, async (c) => {
     await shared(c.db).run("DELETE FROM challenge WHERE purpose = 'register' AND family_id = ?", familyId);
     await audit(c, 'recovery_completed', label, { role: 'parent', familyId });
     c.setCookies.push(session.setCookie);
-    return { ok: true, recoveryCode };
+    return { ok: true, recoveryCode, ...newlySignedIn(c, session) };
   } catch (err) {
     // The credential id is already stored (by this or any other account). Same reply as any refusal.
     if (/constraint/i.test(String(err?.message))) throw new HttpError(400, 'passkey_rejected');
@@ -896,6 +902,7 @@ registerChildLessons({ route, PARENT, STUDENT });
 registerWorksheetWork({ route, PARENT, STUDENT });
 registerLessonPrint({ route, PARENT, STUDENT, OPERATOR });
 registerCurriculum({ route, PARENT });
+registerParentIdle({ route, PARENT });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling

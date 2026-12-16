@@ -10,7 +10,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT, runServer, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
-import { directFamily } from '../helpers/lesson-family.mjs';
+import { beforeSessionActive, directFamily } from '../helpers/lesson-family.mjs';
 import { seedLibrary } from '../helpers/direct.mjs';
 import { lessonRoot, noGame, LESSON } from '../helpers/lesson-library.mjs';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
@@ -42,8 +42,7 @@ async function installationBefore0008() {
     migrate(db, earlier);
     db.sqlite.prepare("UPDATE setting SET value = '1' WHERE key = 'signup_open'").run();
     seedLibrary(db);
-    const family = await directFamily(db);
-    await family.play('learn');
+    await beforeSessionActive(db, async () => { await (await directFamily(db)).play('learn'); });
   } finally {
     db.sqlite.close();
     rmSync(earlier, { recursive: true, force: true });
@@ -71,7 +70,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
       for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);

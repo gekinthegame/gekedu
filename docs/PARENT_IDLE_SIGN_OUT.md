@@ -43,8 +43,9 @@ These do **not** count:
 ## 4. The server decides
 
 Migration `0011_session_active.sql` adds one column, `session.active_at`, which may be empty. Empty
-means "since it was created": rows from before the upgrade, or written by the earlier program after a
-return to it.
+means "since it was created", which is what rows from before the upgrade get. The earlier program
+refuses to start on an upgraded database, as after every migration; going back means the backup that
+the upgrade keeps.
 
 - **Ended by the server.** A parent's sign-in is refused, as if it did not exist, when its last use is
   15 minutes old or more. This is checked in the one place every request is resolved, so no route can
@@ -115,7 +116,7 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | I3 | Parent requests without "in use", and `GET /api/session`, do not move the limit | unit, clock |
 | I4 | "In use" that names another sign-in is refused and moves neither; a child, the operator, a recovery sign-in and a visitor are refused | unit, route list |
 | I5 | A child's, the operator's and a recovery sign-in last exactly as long as before | unit, clock |
-| I6 | The upgrade keeps every earlier row; a sign-in from before it ends by its creation time; the earlier program still works on the upgraded database | upgrade test |
+| I6 | The upgrade keeps every earlier row; a sign-in from before it ends by its creation time; a backup is kept | upgrade test |
 | I7 | `idle` is given to parents only and names nobody; the setting is checked like the others | unit |
 | I8 | The warning comes in the last minute; "Stay signed in" keeps the screen and what was typed; "Sign out now" signs out; a key or press elsewhere does not answer it | Chrome, short limits |
 | I9 | At the limit the screen is cleared before the server is told, the server then refuses the old sign-in, and the reason is shown | Chrome, server held |

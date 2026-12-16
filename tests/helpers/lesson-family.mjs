@@ -58,6 +58,15 @@ export function lessonCalls({ parent, student }) {
   return calls;
 }
 
+/**
+ * Fill a database as it stood before migration 0011 with today's handler, which writes the column
+ * that migration adds: it is there while `fill` runs and gone afterwards.
+ */
+export async function beforeSessionActive(db, fill) {
+  db.exec('ALTER TABLE session ADD COLUMN active_at INTEGER');
+  try { return await fill(); } finally { db.exec('ALTER TABLE session DROP COLUMN active_at'); }
+}
+
 /** A bystander family that has approved the lesson and left Learn open with one answer given. */
 async function busyBystander(browser) {
   const { parent, child } = await bystanderFamily(browser);

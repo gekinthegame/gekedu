@@ -67,6 +67,8 @@ export function validateConfig(raw) {
   try { new Intl.DateTimeFormat('en-US', { timeZone: schoolTz }); } catch { problems.push(`SCHOOL_TZ "${schoolTz}" is not a known time zone`); }
 
   const parentSessionMs = seconds(raw.PARENT_SESSION_SECONDS, 'PARENT_SESSION_SECONDS', 8 * 3600, problems);
+  // A parent is signed out after this long without use, within the limit above (docs/PARENT_IDLE_SIGN_OUT.md).
+  const parentIdleMs = seconds(raw.PARENT_IDLE_SECONDS, 'PARENT_IDLE_SECONDS', 15 * 60, problems);
   const studentSessionMs = seconds(raw.STUDENT_SESSION_SECONDS, 'STUDENT_SESSION_SECONDS', 12 * 3600, problems);
   const recoverySessionMs = seconds(raw.RECOVERY_SESSION_SECONDS, 'RECOVERY_SESSION_SECONDS', 15 * 60, problems, { max: 3600 });
 
@@ -83,6 +85,7 @@ export function validateConfig(raw) {
     signup,
     schoolTz,
     parentSessionMs,
+    parentIdleMs,
     studentSessionMs,
     recoverySessionMs,
     cookieSecure: secure,

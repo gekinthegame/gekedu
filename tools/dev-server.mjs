@@ -350,6 +350,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0011_session_active.sql') && backupTaken) console.log('\n  A parent is now signed out after a time without use. Nothing a family has was changed.');
 if (migration.applied.includes('0010_worksheet_work.sql') && backupTaken) console.log('\n  A child can now answer a worksheet on the screen, and the answers are kept. Nothing a family has was changed.');
 if (migration.applied.includes('0009_child_lessons.sql') && backupTaken) console.log('\n  A parent can now give a lesson in the new format to a child. Nothing a family has was changed.');
 if (migration.applied.includes('0008_lessons.sql') && backupTaken) console.log('\n  This installation can now hold lessons in the new format. Nothing a family has was changed.');
