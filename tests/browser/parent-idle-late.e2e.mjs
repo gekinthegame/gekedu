@@ -22,7 +22,7 @@ try {
   const url = (hash) => `${server.siteOrigin}/${hash}`;
   const waits = async (page) => {
     for (let i = 0; i < 100; i += 1) { if (await page.eval('window.net.waiting.length') > 0) return; await sleep(30); }
-    throw new Error(`${page.name}: no reply is held back`);
+    throw new Error(`${page.name}: no reply is held back. Sent: ${await page.eval("window.net.sent.slice(-6).join(', ')")}. Page shows: ${await page.eval('document.body.innerText.slice(0, 300)')}`);
   };
   const release = async (page) => { await flag(page, 'hold', null); await page.eval('window.net.release()'); await sleep(300); };
   const cleared = async (page) => { await page.eval("window.dispatchEvent(new Event('pageshow')); true"); await ended(page); };
@@ -123,7 +123,17 @@ try {
     await other.waitFor('#signin-changed-title');
   });
 
+  await step('I27 the cleared page says what it did, and does not say that the server has signed the parent out', async () => {
+    await signedIn();
+    await clockTo(15 * MINUTE);
+    await cleared(home);
+    assert.equal(await home.text('#idle-ended-title'), 'This page was closed');
+    assert.doesNotMatch(await home.eval('document.body.innerText'), /signed out/i);
+  });
+
   await step('I24 a reply that comes after the time is up draws nothing over the cleared page: the parent\'s page, a new family, a replaced code, a finished recovery', async () => {
+    // Chrome makes a passkey only in the page that has the focus, and others open beside it can take that.
+    for (const { targetId } of [home, other]) await browser.cdp.send('Target.closeTarget', { targetId });
     const page = await browser.openPage('late', await context());
     await page.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTALL });
     let late = 0;
@@ -162,14 +172,6 @@ try {
     await page.newAuthenticator();
     await tooLate('/api/parent/passkeys/finish', () => page.click('#recovery-new-passkey'), { code: true });
     await signIn();
-  });
-
-  await step('I27 the cleared page says what it did, and does not say that the server has signed the parent out', async () => {
-    await signedIn();
-    await clockTo(15 * MINUTE);
-    await cleared(home);
-    assert.equal(await home.text('#idle-ended-title'), 'This page was closed');
-    assert.doesNotMatch(await home.eval('document.body.innerText'), /signed out/i);
   });
 
   console.log(`\nParent idle sign-out, late replies: browser check passed: ${steps.length} steps in ${browser.version.product}.`);

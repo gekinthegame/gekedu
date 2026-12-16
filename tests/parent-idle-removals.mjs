@@ -86,6 +86,7 @@ const REMOVALS = [
   chrome('the parent\'s page is asked for after the time is up', SCREENS, 'if (!watchParent(session, sentAt)) return null;', 'watchParent(session, sentAt);', 'I24'),
   chrome('a new code is drawn after the time is up', SCREENS, 'if (watchParent(done, sentAt)) recoveryCodeScreen', 'watchParent(done, sentAt); if (done) recoveryCodeScreen', 'I24'),
   chrome('a replaced code that came too late is not spoken of', 'site/js/parent-home.js', "await bringingCode(api('POST', '/api/parent/recovery-code/rotate'))", "await api('POST', '/api/parent/recovery-code/rotate')", 'I24'),
+  chrome('a new family whose page was cleared is offered to make another', SCREENS, "history.replaceState(history.state, '', '#/parent'); return render();", 'return render();', 'I24'),
   chrome('the cleared page claims a sign-out', SCREENS, "'This page was closed'", "'You are signed out'", 'I27'),
   chrome('a use the server confirms does not lift another tab\'s lock', PAGE, '    reopen(session);\n', '', 'I22'),
   chrome('a late reply is drawn over the cleared screen', SCREENS, 'onIdleEnd((what) => {\n  supersede();\n', 'onIdleEnd((what) => {\n', 'I13'),

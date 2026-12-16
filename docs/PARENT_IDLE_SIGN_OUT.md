@@ -120,7 +120,7 @@ opened from it, and the screen that shows a new recovery code.
    most the set time. The server does not.
 9. **Replies that come when the time is already up** draw nothing: not the parent's page, and not a new
    recovery code (a new family, a finished recovery, a replaced code). Such a code exists all the same, so the
-   cleared page speaks of it.
+   cleared page speaks of it, and its button leads to signing in, also from the page for new families.
 10. **A sign-out that is over late.** Every tab is told twice that the sign-in changes, before a sign-out
    is sent and when it is over. If someone has signed in between the two, the second word would clear the
    newcomer's page. A sign-out therefore names its sign-in, and if another change was announced

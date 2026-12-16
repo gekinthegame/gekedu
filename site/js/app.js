@@ -49,12 +49,14 @@ function signInChangedScreen() {
  * what this page did. The server ends the sign-in by its own clock, which this page cannot vouch for.
  */
 function idleEndedScreen({ codeWasMade }) {
+  // Also from the sign-up page: the family exists by now, so the way on is to sign in, not to make another.
+  const signInAgain = () => { history.replaceState(history.state, '', '#/parent'); return render(); };
   show(
     h('h1', { id: 'idle-ended-title', tabindex: '-1' }, 'This page was closed'),
     h('div', { class: 'card' },
       h('p', { id: 'idle-ended-text' }, 'It was not used for a while, or the sign-in had reached its longest time, so everything on it was cleared. Anything not yet sent was not kept.'),
       codeWasMade ? h('p', { id: 'idle-ended-code' }, 'A new recovery code was being made or shown. If you wrote it down, it works. If you did not, sign in and choose “Replace recovery code”.') : null,
-      h('button', { id: 'idle-ended-signin', onclick: () => render() }, 'Sign in again')),
+      h('button', { id: 'idle-ended-signin', onclick: signInAgain }, 'Sign in again')),
   );
   document.getElementById('idle-ended-title').focus();
 }
