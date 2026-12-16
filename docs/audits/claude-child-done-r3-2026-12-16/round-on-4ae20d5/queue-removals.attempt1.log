@@ -1,0 +1,36 @@
+ok   control, nothing removed: tests/unit/queue-rules.test.mjs passes
+ok   control, nothing removed: tests/unit/completion-seen.test.mjs passes
+ok   control, nothing removed: tests/browser/queue-tabs.e2e.mjs passes
+ok   control, nothing removed: tests/browser/queue-finish.e2e.mjs passes
+ok   control, nothing removed: tests/browser/queue-replies.e2e.mjs passes
+ok   control, nothing removed: tests/browser/queue-old.e2e.mjs passes
+ok   control, nothing removed: tests/browser/queue-records.e2e.mjs passes
+ok   control, nothing removed: tests/browser/queue-waits.e2e.mjs passes
+ok   control, nothing removed: tests/browser/queue-done.e2e.mjs passes
+ok   removed: the closing rule: a closing, closed or stopped step takes no answer (site/js/queue.js). tests/browser/queue-finish.e2e.mjs failed at "FAIL Q18b"
+ok   removed: keeping a "finished" closes its step in the same transaction (site/js/queue-store.js). tests/browser/queue-finish.e2e.mjs failed at "FAIL Q18b"
+ok   removed: a "finished" is never sent ahead of a waiting answer of its step (both guards) (site/js/outbox.js). tests/browser/queue-finish.e2e.mjs failed at "FAIL Q18e"
+ok   removed: a reply to a "finished" is applied only while it is still waiting (site/js/queue.js). tests/browser/queue-replies.e2e.mjs failed at "FAIL Q18"
+ok   removed: a reply to a "finished" is applied only for the version in force (site/js/queue.js). tests/browser/queue-replies.e2e.mjs failed at "FAIL Q18l"
+ok   removed: the same two rules, as the unit tests see them (site/js/queue.js). tests/unit/queue-rules.test.mjs failed at "a reply to a "finished" is applied only while it waits"
+ok   removed: only the "finished" that is closing a step can reopen it (site/js/queue.js). tests/unit/queue-rules.test.mjs failed at "row by row of the plan's table"
+ok   removed: the count of answers never goes down (site/js/queue.js). tests/unit/queue-rules.test.mjs failed at "the count of answers held for a session only ever rises"
+ok   removed: the store asks that rule before it changes the count (site/js/queue-store.js). tests/browser/queue-replies.e2e.mjs failed at "FAIL Q18"
+ok   removed: a reply about an answer is applied only while the answer is still waiting (site/js/queue-store.js). tests/browser/queue-records.e2e.mjs failed at "FAIL Q22b"
+ok   removed: a dismissed record of an old entry is never replaced by a reply (site/js/queue.js). tests/browser/queue-records.e2e.mjs failed at "FAIL Q6j"
+ok   removed: the same rule, as the unit tests see it (site/js/queue.js). tests/unit/queue-rules.test.mjs failed at "a reply about an old-list answer"
+ok   removed: an old entry is skipped only when a record matches its whole identity and content (site/js/outbox.js). tests/browser/queue-records.e2e.mjs failed at "FAIL Q6g"
+ok   removed: an id already used with other content is a conflict and is not sent (site/js/outbox.js). tests/browser/queue-records.e2e.mjs failed at "FAIL Q6e"
+ok   removed: the queue is read again after a conflict is recorded (site/js/outbox.js). tests/browser/queue-records.e2e.mjs failed at "FAIL Q6e"
+ok   removed: hiding an old entry keeps its record, so it is never sent or shown again (site/js/queue-store.js). tests/browser/queue-records.e2e.mjs failed at "FAIL Q6h"
+ok   removed: a refusal for good is kept, not removed (site/js/queue-store.js). tests/browser/queue-tabs.e2e.mjs failed at "FAIL Q9"
+ok   removed: a missing lesson file is not a refusal for good (site/js/queue.js). tests/browser/queue-tabs.e2e.mjs failed at "FAIL Q10"
+ok   removed: a damaged record does not stop the others (site/js/outbox.js). tests/browser/queue-tabs.e2e.mjs failed at "FAIL Q7"
+ok   removed: the new code sends a "finished" with the count of answers (site/js/outbox.js). tests/browser/queue-old.e2e.mjs failed at "FAIL Q18m"
+ok   removed: the server completes a step only if the count named is still the count (api/src/learning-student.js). tests/unit/completion-seen.test.mjs failed at "a "finished" with a wrong count is refused"
+ok   removed: the server compares the value of a repeated attempt id (api/src/learning-student.js). tests/unit/completion-seen.test.mjs failed at "Q12: the same id with another value or item is a conflict"
+ok   removed: the server refuses a count that is not a whole number from 0 up (api/src/learning-student.js). tests/unit/completion-seen.test.mjs failed at "is refused as invalid"
+ok   removed: QB-I1: starting a step stops if the sign-in changed while the count of answers was being kept (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: starting a step asks the server for nothing if the sign-in changed while answers were being sent (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: the line under a question is not followed by a new screen if the sign-in changed while the queue was read (site/js/lesson-session.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: "not finished" is not drawn if the sign-in changed while the queue was read (site/js/lesson-session.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 a "finished" that cannot be sent"

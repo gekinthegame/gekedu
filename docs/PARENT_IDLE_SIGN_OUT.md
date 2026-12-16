@@ -158,7 +158,9 @@ the sign-in of the tap is ended, forgotten in storage and cleared from the page.
 **The note "signed out here"** is written at the tap, before anything is waited for, so that a reload or a closed window
 cannot undo it. It takes the place of the remembered child and is shorter than that, so it also fits when the browser's
 storage is full. If that is refused a note of its own is tried, and then one in the storage of this window only, which
-survives a reload but not a new window. It goes when the server has ended the sign-in, and stays while the server
+survives a reload but not a new window. It goes when the server has ended the sign-in (from the place of
+the remembered child only when the server says that nobody is signed in: windows see each other's storage a little
+late, and an old window could otherwise take away a newer sign-in that stands there by now), and stays while the server
 cannot be reached, answers with an error, or the browser cannot forget the child. If no note can be written and the
 server does not end the sign-in either, the page comes back, or the one of the address chosen meanwhile opens, and it is
 said there. If at the end the child is still remembered with no note that every window sees, the page says that the

@@ -1,9 +1,9 @@
 // The student's side of Phase 2a: today's lessons. One stage at a time is in lesson-session.js.
 // Presentation is deliberately plain; story, sound cues, and celebrations arrive in Phase 2b.
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
-import { h, show, showWait, someoneElseScreen, addWarning, explain, act } from './ui.js';
+import { h, show, showWait, addWarning, explain, act } from './ui.js';
 import { queueState, flush, savedLesson, adoptLegacyWork, noteSeen, StorageError } from './outbox.js';
-import { identity, moment, rememberedIdentity, forgetPageIdentity, noteSignOut, keepSignOutNote, settleSignOut, isPutAway, supersede } from './identity.js';
+import { identity, moment, rememberedIdentity, forgetPageIdentity, forgetRemembered, noteSignOut, settleSignOut, isPutAway, supersede } from './identity.js';
 import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
@@ -57,8 +57,7 @@ async function signOut(render, error) {
   }
   if (!stillHere()) return;   // the page is somebody else's by now
   forgetPageIdentity();
-  // This page may not have been told of the newer sign-in. It never opens that child's page by itself (CD-3).
-  if (replaced()) return someoneElseScreen(render);
+  // Whoever is signed in by now signed in since, and is never opened here without "Continue" (CD-3).
   await render({ childLeft: true });
   if (!isPutAway(session)) addWarning(NOT_PUT_AWAY);
 }
@@ -72,7 +71,7 @@ async function endChildSignIn({ session, replaced, stillHere, isNoted }) {
   } catch (err) {
     if (replaced()) return;
     if (!isNoted) throw err;
-    keepSignOutNote(session);   // the next start of the page tells the server
+    forgetRemembered(session);   // the note stays: the next start of the page tells the server
     return;
   }
   settleSignOut(session);

@@ -109,8 +109,7 @@ try {
     await page.waitFor('#offline-title');
     await page.click('#student-logout');
     await page.waitFor('#signed-out-title');
-    assert.deepEqual(await stored(page, 'gek_signed_out_v1').then((m) => m.session), adaSession, 'the mark names the sign-in it ended');
-    assert.equal(await stored(page, 'gek_identity_v1'), null);
+    assert.deepEqual(await stored(page, 'gek_identity_v1'), { left: adaSession }, 'she is forgotten, and the mark in that place names the sign-in it ended');
     assert.equal((await waitingOf(page, owner(ada))).length, 1, 'her waiting answer was not thrown away');
     await page.shot('51-signed-out-offline');
     // "Back" is tried from the grown-ups' page, so that it returns to this page and not out of the site.
@@ -128,7 +127,7 @@ try {
     // The connection is back. The page's first act is to end that sign-in on the server.
     await page.reload();
     await page.waitFor('#who-title');
-    assert.equal(await stored(page, 'gek_signed_out_v1'), null, 'the mark is removed once the server has confirmed');
+    assert.equal(await stored(page, 'gek_identity_v1'), null, 'the mark is removed once the server has confirmed');
     assert.equal((await page.fetchStatus(server.apiOrigin, 'GET', '/api/student/me')).status, 401, 'the old sign-in is ended on the server');
     assert.equal((await attemptsOf(ada, adaLearn)).length, 2, 'the waiting answer was not sent while nobody was signed in');
   });
