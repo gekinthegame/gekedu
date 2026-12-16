@@ -34,7 +34,7 @@ function previewer({ path, choice, nameOf }) {
   const error = h('p', { class: 'error', id: 'packet-error', role: 'alert' });
   const said = h('p', { id: 'packet-said', role: 'status' });
   const holder = h('div', { class: 'print-holder', id: 'packet-holder' });
-  const print = h('button', { id: 'packet-print', disabled: true, onclick: (e) => act(e.currentTarget, error, printNow) }, 'Print');
+  const print = h('button', { id: 'packet-print', disabled: true, onclick: pressPrint }, 'Print');
   let turn = 0;       // counts every change of the choice
   let shown = null;   // the packet in the preview
 
@@ -82,10 +82,16 @@ function previewer({ path, choice, nameOf }) {
     const packet = await ask();
     if (packet) put(packet);
   }
+  /** A finished button comes back on; Print only if there is something to print. */
+  async function pressPrint() {
+    await act(print, error, printNow);
+    print.disabled = shown === null;
+  }
   /** Print what is shown, if it is still what the record holds. */
   async function printNow() {
     const before = shown;
     if (!before) return;
+    said.textContent = '';   // what was said about an earlier press is over, and the same words may come again
     let packet;
     try { packet = await ask(); } catch (err) { clear(); throw err; }
     if (!packet || shown !== before) return;

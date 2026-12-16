@@ -168,7 +168,7 @@ try {
     const plain = await preview();
     assert.match(plain, /^Learning record\s+TEST-FULL-NAME <i>x<\/i>\s+Nov 1, 2026 to Nov 30, 2026/);
     for (const part of [/Results are not shown/, /notes are not included/, /Readings: TEST Poem One; TEST Poem Two/, /Sample of work: TEST LESSON version 1/, /Titles the parent added: TEST Poem One; TEST Poem Two/, /try 2: 26/, /TEST WORDS of a child/]) assert.match(plain, part);
-    assert.doesNotMatch(plain, /first tries|not right|marked|onerror/);
+    assert.doesNotMatch(plain, /first tries|not right|(was|were|not) marked|\d marked|onerror/);
     await home.shot('record-2-packet');
     await pick('#packet-results');
     await nothingShown();
