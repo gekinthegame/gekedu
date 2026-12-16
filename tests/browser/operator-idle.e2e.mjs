@@ -133,9 +133,10 @@ try {
     await signIn();
     const second = await browser.openPage('second operator tab', shared);
     await second.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTALL });
-    await second.goto(`${server.siteOrigin}/#/operator`);
+    await second.goto(`${server.siteOrigin}/#/signup`);   // nothing to watch there while its clock is set
     tabs.push(second);
     await flag(second, 'skew', String(skew));
+    await second.goto(`${server.siteOrigin}/#/operator`);
     await second.reload();
     await second.waitFor('#operator-title');
     await flag(second, 'hold', '/api/logout');
@@ -160,9 +161,10 @@ try {
     await desk.send('Network.setCookie', { name: 'gek_s', value: outside.cookies.get('gek_s'), url: server.apiOrigin, path: '/', httpOnly: true, sameSite: 'Lax' });
     const home = await browser.openPage('parent', shared);
     await home.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTALL });
-    await home.goto(`${server.siteOrigin}/#/parent`);
+    await home.goto(`${server.siteOrigin}/#/signup`);   // nothing to watch there while its clock is set
     tabs.push(home);
     await flag(home, 'skew', String(skew));
+    await home.goto(`${server.siteOrigin}/#/parent`);
     await home.reload();
     await home.waitFor('#dashboard-title');
     await restart();
