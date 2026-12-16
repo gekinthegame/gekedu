@@ -150,6 +150,55 @@ corrected in a commit of its own.
 or signs out, the page first shows only "One moment…" and then asks the server who is signed in. That answer can
 be slow, and until it came the old screen used to stay without anything counting its time.
 
+The same is done when a child presses "I'm done" (room #914). The child's name and lessons go at the tap, before what is
+waiting is sent, so that nothing on the page can be used meanwhile (findings CD-1 and CD-2: another screen opened in
+between made the page drop the sign-out or its answer). Back, Forward and other addresses wait for the end of it. Only
+the sign-in of the tap is ended, forgotten in storage and cleared from the page.
+
+**The note "signed out here"** is written at the tap, before anything is waited for, so that a reload or a closed window
+cannot undo it. It takes the place of the remembered child and is shorter than that, so it also fits when the browser's
+storage is full. If that is refused a note of its own is tried, and then one in the storage of this window only, which
+survives a reload but not a new window. It goes when the server has ended the sign-in, and stays while the server
+cannot be reached, answers with an error, or the browser cannot forget the child. If no note can be written and the
+server does not end the sign-in either, the page comes back, or the one of the address chosen meanwhile opens, and it is
+said there. As long as the child is still remembered with no note that every window sees, every screen says that the
+lesson is still on this computer and to get a grown-up, also after a reload if there is a note for this window: another window,
+or with no note at all a reload, can offer the lesson while there is no server.
+
+**The place of the remembered child is never emptied on the word of an old answer** (CD-3R3c). Windows see each other's storage a
+little late, and an answer "nobody is signed in" can be older than a sign-in made elsewhere. So the note in that place stays
+until the next sign-in is written over it; each start tells the server once more, which changes nothing. Such a sign-out names
+its sign-in and can end no other, so it is told only to pages that show that one: a grown-up at work in another window is not
+disturbed, also by "I'm done" on a child's page that was still open (CD-4R4). A note from before sign-ins had names ends the
+child signed in by then, never a parent, and goes after that. If what is kept of the child itself does not
+name the sign-in, "I'm done" first asks the server who is here, before it waits for anything else, and ends that child's
+sign-in by its name; if a grown-up, another child or nobody is here by then, it ends nothing (CD-4R5). The name is noted at once,
+beside the note without one, so that a lost sign-out is told again about that one only. If storage refuses that, the page itself knows it until it is closed. The note without a name says which child it
+was: if the question itself was lost, no other child is signed out for it. One case cannot be told apart: the same child signs in
+again, in a window that has not stored it, before the server was ever asked successfully. Then the newer one is ended, and the child
+taps the pictures once more; waiting answers stay. If a
+child is still remembered there when the server says that nobody is signed in, a note is written beside it, and the next start
+takes the child away. A page that starts handles every note it finds.
+
+**A page that starts** and finds a note first forgets that sign-in, and only then tells the server, so that a failed or
+offline start has nothing to keep going with. A page also never goes on with a sign-in it has ended itself, whatever
+storage still holds.
+
+**After a sign-out, any child the server or storage names is a newer sign-in** (CD-3), also the same child, and also if
+storage does not have it yet. The page says that someone else is signed in and waits for "Continue"; until then it
+stores nothing and sends no waiting answer. This holds from the tap on, whatever becomes of the sign-out, and through Back,
+Forward and other addresses (CD-3R3a). The window where the new child taps the pictures is not disturbed by "Continue" pressed
+elsewhere before it has its answer: it waits for the answer, and asks only if another sign-in is kept by then (CD-3R3b). Any other starting page does the same if the remembered sign-in changes
+before its first screen.
+
+**A late answer never opens a sign-in that was signed out of meanwhile** (CD-3R4). Another window can learn of a new sign-in first, go on
+with it and press "I'm done", all before the window where the pictures were tapped has its answer. That window compares: if
+this browser noted any sign-out since the tap, other than of sign-ins known at the tap, the answer opens nothing and the page asks who is here
+again. It remembers such notes also when they are gone again. An answer to a starting page's first question is held to the
+same rule for its own sign-in, and the server is told that it is over.
+
+A child's page still has no time limit.
+
 ## 6. The operator
 
 The operator can turn family sign-up on and release or withdraw lessons, so a page left open matters as
@@ -218,6 +267,19 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | O8 | At the limit the page is cleared, nothing is sent, the server refuses; after a lost answer the passkey is asked for | Chrome |
 | O9 | An operator's sign-out over only after a fresh sign-in leaves the fresh page | Chrome |
 | I28, O11 | Leaving a grown-up's page for another kind of page, "Sign out now" and Sign out each take the screen away at once, a new code included, also while the server is slow to say what comes next; going on within the same kind of page keeps the time running (OI-1 to OI-3) | Chrome |
+| C1, C2, C3 | "I'm done": the child's page goes at once though the next answer is slow, after the server confirmed and after only this computer noted it; if neither worked it stays and says so (`child-done.e2e.mjs`) | Chrome |
+| C4, C8 | While the last answer, the sign-out or its reply is slow, nothing is left to press and Back or another address draws nothing; the sign-out ends and the answer is saved once. If it fails, the new address opens and says so (`child-done.e2e.mjs`) | Chrome |
+| C5, C6 | A reload on the way does not undo "I'm done", and the waiting answer is sent at the next sign-in; after a failed sign-out the page works again | Chrome |
+| C7, C9 | Someone signed in since, also the same child, in a window this one was or was not told of: their sign-in, storage and page are left alone; the old window waits for "Continue" | Chrome |
+| C11 | A reload on the way and then no server, at once or after the sign-in was ended: "You are signed out", nothing to keep going with, also after another reload, and if the browser refuses to forget the child; the waiting answer is sent at its owner's next sign-in | Chrome |
+| C12 | A reload on the way, and someone signs in in another window while the repeated sign-out or the next question is slow or lost: "Continue" is asked first, the newer sign-in and the waiting answer are kept, also if it was there before the page started; the note of a later sign-out stays | Chrome |
+| C13 | Only a note for this window, or none, can be written: nothing to keep going with here, also after a reload if there is a note, and every screen says that the lesson is still on this computer, as long as it is so, also after a reload or "Try again"; a window opened later offers it only while there is no server | Chrome |
+| C15 | The browser's storage is really full and the page is reloaded during the last answer: the child stays signed out, online and offline. The server answers the sign-out with an error: signed out here, told again at the next start, and a newer sign-in waits for "Continue" | Chrome |
+| C14 | After a sign-out, also one finished by a reload, the server knows of a newer sign-in that storage does not have yet: "Continue" is asked first, nothing is stored and no waiting answer is sent before it. The signing-in window opens by itself whether "Continue" comes before or after its answer; if a third window signed someone else in, it asks | Chrome |
+| C16 | The answer to the pictures is late, and meanwhile the child went on in another window and pressed "I'm done", with or without a server on either side, with the first or only the second note: nothing opens, nothing is stored or sent, also after a reload; the waiting answer is sent once at the next sign-in. The same for a newer sign-in that was signed out of, and for a starting page's first question | Chrome |
+| C17 | A child's sign-out, now or told once more at every start, also if it is lost: the parent's or the operator's page in another window stays with what was typed, and only the ended sign-in is spoken of | Chrome |
+| C18 | What is kept of the child does not name the sign-in, and the page opened without a server: "I'm done" leaves a parent's and the operator's page alone, ends the child's own sign-in, and keeps its protections when the question or the sign-out is lost, also after a reload. A newer sign-in stays, except one of the same child made before the server could be asked | Chrome |
+| C10 | The page was made to ask again who is here meanwhile: the child is still signed out | Chrome |
 | O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |
 | I18 | The whole unit and browser suites, scope and publish checks pass; scanner 90 or more for each scope | suites |

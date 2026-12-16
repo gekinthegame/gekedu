@@ -1,0 +1,39 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a TEST lesson is released and given to a child, who opens its worksheet
+  ok   #worksheet-back: Back never leaves unsaved answers, however often it is pressed; the message and its buttons stand beside it
+  ok   #worksheet-back-end: Back never leaves unsaved answers, however often it is pressed; the message and its buttons stand beside it
+       {"width":320,"root":16,"back":"#worksheet-back","top":267,"bottom":384,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":320,"root":16,"back":"#worksheet-back-end","top":473,"bottom":591,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":320,"root":32,"back":"#worksheet-back","top":39,"bottom":510,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":160,"cut":false,"hit":true},{"atOnce":false,"tall":220,"cut":false,"hit":true}]}
+       {"width":320,"root":32,"back":"#worksheet-back-end","top":39,"bottom":510,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":160,"cut":false,"hit":true},{"atOnce":false,"tall":220,"cut":false,"hit":true}]}
+       {"width":360,"root":16,"back":"#worksheet-back","top":267,"bottom":384,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":360,"root":16,"back":"#worksheet-back-end","top":473,"bottom":590,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":360,"root":32,"back":"#worksheet-back","top":39,"bottom":451,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":160,"cut":false,"hit":true},{"atOnce":false,"tall":220,"cut":false,"hit":true}]}
+       {"width":360,"root":32,"back":"#worksheet-back-end","top":39,"bottom":451,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":160,"cut":false,"hit":true},{"atOnce":false,"tall":220,"cut":false,"hit":true}]}
+       {"width":390,"root":16,"back":"#worksheet-back","top":268,"bottom":357,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":390,"root":16,"back":"#worksheet-back-end","top":502,"bottom":591,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":390,"root":32,"back":"#worksheet-back","top":38,"bottom":451,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":160,"cut":false,"hit":true},{"atOnce":true,"tall":160,"cut":false,"hit":true}]}
+       {"width":390,"root":32,"back":"#worksheet-back-end","top":39,"bottom":451,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":160,"cut":false,"hit":true},{"atOnce":true,"tall":160,"cut":false,"hit":true}]}
+       {"width":1100,"root":16,"back":"#worksheet-back","top":309,"bottom":368,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":1100,"root":16,"back":"#worksheet-back-end","top":589,"bottom":648,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":53,"cut":false,"hit":true},{"atOnce":true,"tall":53,"cut":false,"hit":true}]}
+       {"width":1100,"root":32,"back":"#worksheet-back","top":304,"bottom":422,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":101,"cut":false,"hit":true},{"atOnce":true,"tall":101,"cut":false,"hit":true}]}
+       {"width":1100,"root":32,"back":"#worksheet-back-end","top":344,"bottom":461,"noteHit":true,"wide":false,"reached":[{"atOnce":true,"tall":101,"cut":false,"hit":true},{"atOnce":true,"tall":101,"cut":false,"hit":true}]}
+  ok   the message and its buttons can be seen and pressed at phone sizes and with doubled text
+       320 wide, text 16: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       320 wide, text 32: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       360 wide, text 16: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       360 wide, text 32: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       390 wide, text 16: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       390 wide, text 32: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       1100 wide, text 16: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+       1100 wide, text 32: {"lines":[1,1,1],"controls":35,"covered":[],"wide":-15}
+  ok   rows of four stay rows of four, nothing is wider than the page, and the save bar covers no control, at phone sizes and with doubled text
+  ok   a new edit closes the message, and the next Back asks again about what is there now (SITE-MATH-3)
+  ok   "Try saving again" says so when it fails again, and when it works Back leaves and nothing is lost
+  ok   an answer changed while "Try saving again" is on its way: when that fails and Back asks again, the button works (WL-R1)
+  ok   "Leave without saving" leaves, and only what was not saved is gone
+  ok   an answer changed on another screen: the message says so and leads to that question; once settled, Back leaves
+  ok   no script errors or security-policy violations were reported by the browser
+
+Worksheet leaving browser check passed: 11 steps in Chrome/159.0.8154.59.

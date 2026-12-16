@@ -1,0 +1,12 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   I10 two tabs: use in one closes the warning in the other; at the limit both are cleared
+  ok   I10 a tab that cannot see the other's use clears only itself, and its button leads straight back in
+  ok   I10 a parent of another family who signed in meanwhile is not disturbed
+  ok   I21 the server lengthened the sign-in but its answer was lost: the cleared screen is a lock, for the button and for a reload
+  ok   I22 one tab is cleared while the server is answering the other's use: the busy tab is not signed out, by its reload or by the first tab's button
+  ok   I23 storage refused and an answer lost: the screen is cleared, and the way back lasts until the server's limit and no longer
+  ok   I13 a reply that comes after the limit draws nothing
+  ok   I14 presses on a child's page do not keep the parent signed in, and a child's own screen is not interrupted
+
+Parent idle sign-out, tabs: browser check passed: 8 steps in Chrome/159.0.8154.59.

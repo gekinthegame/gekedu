@@ -1,0 +1,25 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a computer with two children asks who is learning, and shows only this family
+  ok   Adabelle answers two screens online, then one with the server unreachable: it waits under her own name
+  FAIL signing out with the server unreachable keeps Adabelle out: reload, back, and reconnect all show the sign-in, never her lesson
+       the mark is removed once the server has confirmed
++ actual - expected
+
++ {
++   left: 'Woe56scrGxdEYE6y'
++ }
+- null
+
+
+Families browser check FAILED: AssertionError [ERR_ASSERTION]: the mark is removed once the server has confirmed
++ actual - expected
+
++ {
++   left: 'Woe56scrGxdEYE6y'
++ }
+- null
+
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/families.e2e.mjs:130:12
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/families.e2e.mjs:107:3

@@ -1,0 +1,14 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   C7 the released lessons stand under their subject and map in order, each with its place; a place not released is said in one line
+  ok   C8 Print from a row opens that lesson's print pages, for a lesson given to nobody
+  ok   C9 Read from a row opens the lesson, where it is given to a child; Back returns to the curriculum, which now says the child has it
+  ok   C10 after the child answers, the row says how many questions were tried and when; See their work opens that child's work
+  ok   C15 at 320 and 390 pixels wide nothing is cut off, a long title wraps, and every button says which lesson or child it is for
+  ok   C13, C16 the page says how many lessons could not be read, and says "None yet." only when the reply holds no lesson
+  ok   C14 a lesson withdrawn after the list was drawn: Read and Print say it cannot be opened, and the list stays usable
+  ok   C16 when the curriculum cannot be fetched the card says so and offers to try again; the rest of the screen is there
+  ok   C17 a curriculum reply that arrives after the parent signed out in another tab is not shown
+  ok   C7, C10 a withdrawn lesson a child was given stays, marked, with the work and no Read or Print; one given to nobody goes
+
+Curriculum browser check passed: 10 steps in Chrome/159.0.8154.59.

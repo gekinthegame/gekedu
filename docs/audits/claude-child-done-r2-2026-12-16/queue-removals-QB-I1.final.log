@@ -1,0 +1,9 @@
+ok   removed: QB-I1: starting a step stops if the sign-in changed while the count of answers was being kept (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: starting a step asks the server for nothing if the sign-in changed while answers were being sent (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: the line under a question is not followed by a new screen if the sign-in changed while the queue was read (site/js/lesson-session.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 starting or going back to a step"
+ok   removed: QB-I1: "not finished" is not drawn if the sign-in changed while the queue was read (site/js/lesson-session.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 a "finished" that cannot be sent"
+ok   removed: QB-I1: the lessons page with no connection is not drawn if the sign-in changed while the queue was read (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 the lessons page with no connection"
+ok   removed: QB-I1: "I'm done" ends no sign-in if the sign-in changed while answers were being sent (site/js/lesson-home.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 "I'm done""
+ok   removed: QB-I1: the parent's learning record is not drawn if the sign-in changed while this browser's storage was read (site/js/studio.js). tests/browser/queue-waits.e2e.mjs failed at "FAIL QB-I1 the parent's learning record"
+
+Every removal was noticed where expected, and every control passed.

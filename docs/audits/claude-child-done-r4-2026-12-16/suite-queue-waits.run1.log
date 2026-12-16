@@ -1,0 +1,39 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   QB-I2 (control): with a healthy queue the line under the question says "Saved."
+  ok   QB-I2: with a damaged list from an older page the answer still reaches the server, and the line says the computer cannot check, never "Saved."
+  ok   QB-I2: with a damaged record in the new queue the same holds; the lessons page says it too and starts nothing
+  ok   QB-I2 (control): once the damaged record is gone the line says "Saved." again
+  ok   QB-I1 starting or going back to a step (control): with no change of sign-in the path ends as it always did
+  FAIL QB-I1 starting or going back to a step: the child signs out in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+       two: TypeError: Cannot read properties of null (reading 'family')
+    at Module.setIdentity (http://localhost:64690/js/identity.js:52:26)
+    at <anonymous>:1:197
+
+Answer-queue checks, waits on storage and a damaged queue FAILED: Error: two: TypeError: Cannot read properties of null (reading 'family')
+    at Module.setIdentity (http://localhost:64690/js/identity.js:52:26)
+    at <anonymous>:1:197
+    at Page.eval (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:83:40)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-waits.e2e.mjs:121:9
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:182:11)
+    at async everyWait (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-waits.e2e.mjs:114:5)
+    at async onlinePaths (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-waits.e2e.mjs:257:3)
+    at async runChecks.children (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-waits.e2e.mjs:369:3)
+    at async runChecks (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/queue-lab.mjs:238:5)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-waits.e2e.mjs:365:1
+
+Server output:
+GEK_READY {"siteOrigin":"http://localhost:64690","apiOrigin":"http://localhost:64691","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-hqs8HG","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:64690
+  API:  http://localhost:64691
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-hqs8HG
+
+  Operator setup: open http://localhost:64690/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+

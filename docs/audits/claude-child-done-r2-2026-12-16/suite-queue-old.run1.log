@@ -1,0 +1,13 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   Q3 (control): on the old code, two pages adding at the arranged moment lose an answer
+  ok   Q5, Q6c: answers waiting in the old list are each sent once; ten more sends store nothing twice and never change the list
+  ok   Q6a: the old page adds while the new page is sending: both answers reach the server once, and the old list holds what the old page wrote
+  ok   Q6b: the old page confirms and removes its entries while the new page sends the newest: one row each, both pages report it stored
+  ok   Q6d: a new page closed after the server's reply and before its record is written: the next send gets the stored outcome, one row
+  ok   Q21: the old page and the new page send the same entry at the same moment: one row, the same outcome to both
+  ok   Q18d: the stated limit: an old page's retry added after the new sender's read is refused by the server and kept as not counted; no page shows it as saved
+  ok   Q18m: a "finished" found in the old list is sent by the new code with the count, follows the same rules, and the list does not change
+  ok   Q6f: through all of this, the page running the new code made no write or removal on any old list
+
+Answer-queue checks, an old page beside new pages passed.

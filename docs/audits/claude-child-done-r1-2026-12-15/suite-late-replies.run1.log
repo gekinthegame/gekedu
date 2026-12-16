@@ -1,0 +1,11 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   a reply for the first child, delivered after the second signed in, does not draw the first child's screen
+  ok   after "Continue", the late replies still cannot replace the second child's screen
+  ok   a late reply after a sign-out (nobody else signed in) is dropped too
+  ok   an answer's late confirmation is not used: the answer stays queued for its owner and is saved once
+  ok   when its owner signs in again the queued answer is recognised, not saved twice
+  ok   a delayed legacy-adoption reply cannot adopt old work after a sibling signs in
+  ok   no script errors or security-policy violations were reported by the browser
+
+Late-replies browser check passed: 7 steps in Chrome/159.0.8154.59.
