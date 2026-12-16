@@ -1,0 +1,71 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the late sign-out tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  ok   control: the two-tab browser tests pass on the unchanged copy
+  ok   control: the late-reply browser tests pass on the unchanged copy
+  ok   control: the operator server tests pass on the unchanged copy
+  ok   control: the operator browser tests pass on the unchanged copy
+  ok   control: the child browser tests pass on the unchanged copy
+  ok   after a failed sign-out the new address is not opened: noticed by FAIL .*(C8)
+  ok   after a failed sign-out the page of the new address says nothing: noticed by FAIL .*(C8)
+  ok   this computer notes a sign-out over a newer sign-in: noticed by FAIL .*(C7)
+  ok   the page that finishes a sign-out still remembers the child: noticed by FAIL .*(C11)
+  FAIL a page that finishes a sign-out opens a newer sign-in: NOT noticed by FAIL .*(C12)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  ok   C1 the server has ended the sign-in and is slow to say what comes next: the child's page is gone already
+  ok   C2 the server could not be told and this computer noted it: the child's page is gone while the server is told again
+  ok   C3 neither the server nor this computer could take note: the page stays, and says that signing out did not work
+  ok   C4 the last answer's reply is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C5 a reload while the last answer is being sent does not undo "I'm done", and the answer is kept
+  ok   C6 a sign-out that failed brings the page back with its buttons working
+  ok   C9 the next child signs in in another window and goes on in this one: the late end of "I'm done" leaves that child's page alone
+  ok   C10 the last answer's reply is slow, and this page was made to ask again who is signed in: the child is still signed out
+  ok   C10 the request to sign out is slow, and this page was made to ask again who is signed in: the child is still signed out
+  ok   C7 the next child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  ok   C8 the address changes to the grown-ups' page meanwhile: the child is signed out and that page opens
+  ok   C8 the address changes to #/parent meanwhile and the sign-out fails: that page opens and says that signing out did not work
+  ok   C8 the address changes to #/begin meanwhile and the sign-out fails: that page opens and says that signing out did not work
+  ok   C11 a reload on the way, and the server ends the sign-in and cannot be reached after that: nobody can keep going with the lesson, also after another reload offline
+  ok   C11 a reload on the way, and the server cannot be reached: nobody can keep going with the lesson, also after another reload offline
+  ok   C12 a reload on the way, the repeated sign-out's reply is slow, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the repeated sign-out's reply is slow, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the repeated sign-out is lost, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the repeated sign-out is lost, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is slow, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is slow, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is lost, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is lost, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 the note of a later sign-out is not cleared by the end of an earlier one
+  ok   C12 the next child is already signed in when the page finds the note of the child before: "Continue" is asked first
+  ok   C11 this browser cannot forget the child: the note stays, and nobody can keep going offline
+
+Child's sign-out browser check passed: 39 steps in Chrome/159.0.8154.59.
+
+
+---- end ----
+  ok   a newer sign-in is not seen when the repeated sign-out is lost: noticed by FAIL .*(C12)
+  ok   a newer sign-in is not seen when the server cannot be reached: noticed by FAIL .*(C12)
+  ok   a newer sign-in is not seen when the page learns who is here: noticed by FAIL .*(C12)
+  ok   a sign-in newer than the note counts as there from the start: noticed by FAIL .*(C12)
+  ok   the note of a later sign-out is cleared: noticed by FAIL .*(C12)
+  ok   the note is cleared though the child is still remembered: noticed by FAIL .*(C11)
+  ok   a child that cannot be forgotten may keep going: noticed by FAIL .*(C11)
+  ok   a child that cannot be forgotten at the sign-out is not noted: noticed by FAIL .*(C11)
+  FAIL a newer sign-in is forgotten with the old one: the text to remove was found 0 times, not once
+
+2 problem(s).

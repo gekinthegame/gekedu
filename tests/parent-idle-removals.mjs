@@ -22,13 +22,14 @@ const TAB_TESTS = ['tests/browser/parent-idle-tabs.e2e.mjs'];
 const LAST_TESTS = ['tests/browser/parent-idle-late.e2e.mjs'];
 const OPERATOR_TESTS = ['--test', 'tests/unit/operator-idle.test.mjs'];
 const DESK_TESTS = ['tests/browser/operator-idle.e2e.mjs'];
+const DONE_TESTS = ['tests/browser/child-done.e2e.mjs'];
 const DESK = 'site/js/operator-view.js';
 const APP = 'api/src/app.js';
 const IDLE = 'api/src/parent-idle.js';
 const PAGE = 'site/js/idle.js';
 const SCREENS = 'site/js/app.js';
 const server = (name, file, from, to, expect) => ({ name, file, from, to, run: SERVER_TESTS, expect });
-const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('O') ? DESK_TESTS : /^I2[4-8]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
+const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('C') ? DONE_TESTS : words.startsWith('O') ? DESK_TESTS : /^I2[4-8]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
 
 const TRIES = 6;
 const PASSKEY_REFUSED = /The passkey request was cancelled or timed out/;
@@ -83,7 +84,7 @@ const REMOVALS = [
   chrome('a sign-in another tab shows is ended all the same', SCREENS, '  if (shown) {\n', '  if (shown && !session) {\n', 'I25 the cleared'),
   chrome('a closed tab still counts as showing it', SCREENS, '  if (shown) {\n', '  if (shown || session) {\n', 'I25 (the busy|if the busy)'),
   chrome('the cleared tab does not learn that the sign-in is in use', SCREENS, 'onReopened(() => { if (keptOutOf) render(); });', '', 'I25 the cleared'),
-  chrome('a late sign-out is told as a change of sign-in', 'site/js/api.js', "if (path === '/api/logout' && body?.session && !isLatestChange(announced)) announceSignInEnded(body.session);\n      else announceSignInChange();", 'announceSignInChange();', 'I26 a sign-out'),
+  chrome('a late sign-out is told as a change of sign-in', 'site/js/api.js', "if (path === '/api/logout' && body?.session && (onlyThat || !isLatestChange(announced))) announceSignInEnded(body.session);\n      else announceSignInChange();", 'announceSignInChange();', 'I26 a sign-out'),
   chrome('a late sign-out is told to nobody', 'site/js/api.js', 'announceSignInEnded(body.session);', ';', 'I26 a tab'),
   chrome('the sign-in that ended is not looked at', SCREENS, 'if (watchedSession() === session) signInMovedElsewhere();', '', 'I26 a tab'),
   chrome('the parent\'s page is asked for after the time is up', SCREENS, "if (!watch('parent', session, sentAt)) return null;", "watch('parent', session, sentAt);", 'I24'),
@@ -122,12 +123,91 @@ const REMOVALS = [
     chrome(`${who} presses Sign out now and a new code waits there`, SCREENS, 'if (what.byChoice) { putAway(); render(); }', 'if (what.byChoice) { render(); }', check),
     chrome(`${who} signs out and the page waits there`, home, from, to, check),
   ]),
+  ...[
+    ['a child\'s page waits there until the sign-out is over', 'const before = showWait();', "const before = [...document.getElementById('app').childNodes];", 'C1|C2|C4'],
+    ['a sign-out nobody could note counts as done', '    if (!isNoted) throw err;\n', '', 'C3'],
+    ['the child\'s page does not come back after a failed sign-out', '    show(before);', '', 'C3'],
+    ['after a failed sign-out the new address is not opened', '    if (location.hash === address) {', '    if (location.hash || true) {', 'C8'],
+    ['after a failed sign-out the page of the new address says nothing', '      if (!replaced()) addWarning(warning);', '', 'C8'],
+    ['another screen drops the answer to the sign-out', '{ anyScreen: true, onlyThat: true }', '{ onlyThat: true }', 'C10'],
+    ['another screen during the last answer stops the sign-out', 'try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }', 'await flush();', 'C10'],
+    ['the old page comes back over a newer sign-in', '    if (replaced()) return;\n', '', 'C7'],
+    ['a late sign-out takes the next child\'s page away', '  if (!stillHere()) return;   // the page', '  // the page', 'C9|C10'],
+  ].map(([name, from, to, check]) => chrome(name, 'site/js/lesson-home.js', from, to, check)),
+  ...[
+    ['the page that finishes a sign-out still remembers the child', '  left.forEach(forgetRemembered);', '', 'C11|C12'],
+    ['a newer sign-in is not seen when the repeated sign-out is lost', '      if (!someoneCame()) {', '      {', 'C12'],
+    ['a newer sign-in is not seen when the server cannot be reached', '    if (someoneCame()) return askFirst();\n    const remembered', '    const remembered', 'C12'],
+    ['a newer sign-in is not seen when the page learns who is here', 'if (someoneCame() || (mustAsk()', 'if ((mustAsk()', 'C12'],
+    ['a sign-in newer than the note counts as there from the start', 'const atStart = mustAsk() ? null : keptSignIn();', 'const atStart = keptSignIn();', 'C12'],
+    ['a sign-in the server knows and storage does not is opened', " || (mustAsk() && session.role === 'student')", '', 'C7|C9|C14'],
+    ['the page does not know it finishes a sign-out', '  if (left.length > 0) askBeforeOpening(true);\n', '', 'C12|C14|C15'],
+    ['only one of several notes is handled', 'const left = signedOutSessions();', 'const left = signedOutSessions().slice(0, 1);', 'C12'],
+    ['a page that stood aside forgets that it must ask', 'forgetPageIdentity(); askBeforeOpening(true); someoneElse', 'forgetPageIdentity(); askBeforeOpening(false); someoneElse', 'C9'],
+    ['"Continue" elsewhere disturbs the window that signs in', 'if (signingIn?.began === moment()) signingIn.moved = true; else standAside();', 'standAside();', 'C14'],
+    ['a late answer to the pictures opens a sign-in that was signed out of since', '      if (mine.signedOutSince()) { askBeforeOpening(true); await render(); return; }\n', '', 'C16'],
+    ['a late answer to the first question opens a sign-in that was signed out of since', "session.role === 'student' && isOver(session.sessionId)", 'false', 'C16'],
+    ['telling the server once more clears the grown-ups\' pages', "{ session: named }, { onlyThat: true }", "{ session: named }, {}", 'C17'],
+    ['a note without a name ends a parent\'s sign-in', "(now.role === 'student' && mayBeUnnamed(`${now.family}.${now.child}`) ? now.sessionId : null)", '(now.role ? now.sessionId : null)', 'C17'],
+    ['a third window\'s sign-in is not heeded', '      if (kept && kept.session !== done.sessionId) { standAside(); return; }\n', '', 'C14'],
+  ].map(([name, from, to, check]) => chrome(name, SCREENS, from, to, check)),
+  chrome('the page does not know from the tap on that it must ask', 'site/js/lesson-home.js', '  askBeforeOpening(true);\n', '', 'C7|C9|C14'),
+  chrome('a child\'s sign-out clears the grown-ups\' pages', 'site/js/lesson-home.js', ', onlyThat: true', '', 'C17'),
+  chrome('the pages are told of a child\'s sign-out before it is sent', 'site/js/api.js', 'changesSignIn && !onlyThat ?', 'changesSignIn ?', 'C17'),
+  chrome('the pages that show a child\'s sign-in that ended are not told', 'site/js/api.js', 'announceSignInEnded(body.session);', '{ if (!onlyThat) announceSignInEnded(body.session); }', 'C17'),
+  chrome('after a failed sign-out "Continue" is asked for the same child', 'site/js/lesson-home.js', '    if (!replaced()) askBeforeOpening(false);\n', '', 'C3|C8'),
+  ...[
+    ['"I\'m done" without a name ends whoever is signed in', "now.role === 'student' ? now.sessionId : null", 'now.sessionId'],
+    ['"I\'m done" without a name names no sign-in to the server', 'if (named !== null) await api(\'POST\', \'/api/logout\', { session: named }, { anyScreen: true, onlyThat: true });', "await api('POST', '/api/logout', named ? { session: named } : {}, { anyScreen: true, onlyThat: named !== null });"],
+    ['"I\'m done" without a name ends nothing', 'try { named = await signInOfThisChild(); } catch (err) { unknown = err; }', ''],
+    ['who is here is asked only after the answers are sent', ['  if (session === null) {\n    try { named = await signInOfThisChild(); } catch (err) { unknown = err; }\n    // Not if the child signed in again elsewhere meanwhile: it is that sign-in. Nor if nothing was noted: the page may have to come back.\n    if (named !== null && isNoted && !replaced()) noteFoundName(named);\n  }\n', "  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }\n"], (first, second) => second + first],
+    ['another child who is signed in by now counts as a failure', "if (err instanceof ApiError && err.code === 'wrong_child') return null;", ''],
+    ['a question who is here that was lost counts as an answer', 'if (unknown) throw unknown;', ''],
+    ['another screen drops the answer who is here', ', undefined, { anyScreen: true }', ''],
+    ['the name that was found is not noted', 'if (named !== null && isNoted && !replaced()) noteFoundName(named);', ''],
+    ['a newer sign-in of the same child is noted as the one that is over', ' && !replaced()) noteFoundName', ') noteFoundName'],
+    ['the name that was found is noted though "I\'m done" could not be', 'named !== null && isNoted && ', 'named !== null && '],
+  ].map(([name, from, to]) => (Array.isArray(from)
+    ? chrome(name, 'site/js/lesson-home.js', from.join(''), to(...from), 'C18')
+    : chrome(name, 'site/js/lesson-home.js', from, to, 'C18'))),
+  chrome('the name that a starting page found is not kept', SCREENS, '  if (named !== session) noteFoundName(named);\n', '', 'C18'),
+  chrome('a note without a name ends another child\'s sign-in', SCREENS, ' && mayBeUnnamed(`${now.family}.${now.child}`)', '', 'C18'),
+  ...[
+    ['the note without a name does not say whose it was', "session === null && child !== null ? { of: child } : {}", '{}'],
+    ['a name that storage refused is forgotten', 'foundHere = session; ', ''],
+    ['the note without a name is still heeded beside the name', ' && !(session === null && isFound)', ''],
+    ['the note without a name stays when the named one goes', 'const both = wasFound ? [session, null] : [session];', 'const both = [session];'],
+    ['a name that was found leaves the child without a name open', 'names.found ? [names.session, null] : [names.session]', '[names.session]'],
+  ].map(([name, from, to]) => chrome(name, 'site/js/identity.js', from, to, 'C18')),
+  chrome('nothing is said when the lesson could not be put away', 'site/js/ui.js', '  if (isLeftOpen()) app.prepend', '  if (false) app.prepend', 'C13'),
+  chrome('a child that cannot be forgotten may keep going', 'site/js/identity.js', 'return id && !isOver(id.session ?? null) ? id : null;', 'return id;', 'C11|C13'),
+  ...[
+    ['a reload undoes "I\'m done"', 'export function noteSignOut(session) {', 'export function noteSignOut(session) {\n  if (!window.mend) return true;', 'C2|C5|C10'],
+    ['the note needs more room than there was', 'JSON.stringify({ left: session, ...more })', "JSON.stringify({ left: session, ...more, ...(localStorage.getItem('filler') ? { more: 'x'.repeat(2000) } : {}) })", 'C15'],
+    ['no note is made for this window', ' || tried(() => sessionStorage.setItem(MARK_KEY, text));', ';', 'C13'],
+    ['a note for this window counts for every window', '!NOTES.some((note) => note.whole && isAbout(note))', '!NOTES.some(isAbout)', 'C13'],
+    ['the note stays after the sign-out', 'if ((!note.inPlace || one === null) && names !== null && names.session === one) tried(note.remove);', '', 'C11|C12'],
+    ['the note is taken from a place where a newer sign-in may stand', 'if ((!note.inPlace || one === null) && names', 'if (names', 'C9'],
+    ['a sign-out the server has ended is asked for again', '!settled.has(session) && ', '', 'C1'],
+    ['the warning does not know a note for this window', '(ended.has(id.session ?? null) || NOTES.some(isAbout))', 'ended.has(id.session ?? null)', 'C13'],
+    ['the late answer "nobody is signed in" empties the place', '  if (id === null) return;\n  const session', '  if (id === null) { tried(() => localStorage.removeItem(IDENTITY_KEY)); return; }\n  const session', 'C9'],
+    ['a child that is still kept is taken away on a late answer', '  if (read(MARK_KEY) === null && tried(() => localStorage.setItem(MARK_KEY, JSON.stringify({ session, ...whose(session, `${id.family}.${id.child}`) })))) return;\n', '', 'C9|C13'],
+    ['the same child signing in again is no news to the page that child left', ' && !(other && asks)) return;', ') return;', 'C9'],
+    ['what other windows noted is forgotten with the note', "if (typeof session === 'string') told.add(session);", '', 'C16'],
+    ['only the notes of this very moment count', 'new Set([...ended, ...told, ...NOTES.flatMap(namesOf)])', 'new Set([...ended, ...told])', 'C16'],
+    ['a note without a name stays for good', '(!note.inPlace || one === null)', '!note.inPlace', 'C17'],
+    ['a note about somebody else disturbs a page', 'if (about !== null && about !== (current?.session ?? null)) return;', '', 'C\\d+'],
+    ['the note of a later sign-out is cleared', 'names !== null && names.session === one) tried', 'names !== null) tried', 'C12'],
+    ['the note is cleared though the child is still remembered', 'if (both.map(forgetRemembered).includes(false)) return;', 'both.map(forgetRemembered);', 'C11'],
+  ].map(([name, from, to, check]) => chrome(name, 'site/js/identity.js', from, to, check)),
+  chrome('Back draws a page while "I\'m done" is under way', SCREENS, '  if (childIsLeaving()) return;\n', '', 'C4'),
+  chrome('a newer sign-in is forgotten with the old one', 'site/js/identity.js', 'if (isStored(session)) tried(() => localStorage.removeItem', 'if (stored()) tried(() => localStorage.removeItem', 'C\\d+'),
   chrome('a parent and the operator share one note of time', PAGE, "operator: 'gek_operator_cleared_v1'", "operator: 'gek_parent_cleared_v1'", 'O10'),
 ];
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-parent-idle-removals-'));
 let failed = 0;
-const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS], ['late-reply browser', LAST_TESTS], ['operator server', OPERATOR_TESTS], ['operator browser', DESK_TESTS]]
+const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS], ['late-reply browser', LAST_TESTS], ['operator server', OPERATOR_TESTS], ['operator browser', DESK_TESTS], ['child browser', DONE_TESTS]]
   .filter(([, args]) => !process.argv.includes('--no-browser') || args[0] === '--test');
 const chosen = REMOVALS.filter((r) => kinds.some(([, args]) => args === r.run) && (!ONLY || ONLY.test(r.name)));
 try {

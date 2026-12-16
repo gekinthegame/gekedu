@@ -1,0 +1,16 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the late sign-out tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  ok   control: the two-tab browser tests pass on the unchanged copy
+  ok   control: the late-reply browser tests pass on the unchanged copy
+  ok   control: the operator server tests pass on the unchanged copy
+  ok   control: the operator browser tests pass on the unchanged copy
+  ok   control: the child browser tests pass on the unchanged copy
+  ok   after a failed sign-out "Continue" is asked for the same child: noticed by FAIL .*(C3|C8)
+  ok   the warning does not know a note for this window: noticed by FAIL .*(C13)
+  ok   the late answer "nobody is signed in" empties the place: noticed by FAIL .*(C9)
+  ok   a child that is still kept is taken away on a late answer: noticed by FAIL .*(C9|C13)
+  ok   the same child signing in again is no news to the page that child left: noticed by FAIL .*(C9)
+  ok   a note about somebody else disturbs a page: noticed by FAIL .*(C\d+)
+
+All 6 of 122 removals chosen were noticed; 8 controls passed.

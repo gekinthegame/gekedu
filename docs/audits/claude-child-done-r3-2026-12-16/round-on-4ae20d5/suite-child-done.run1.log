@@ -1,0 +1,33 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   C1 the server has ended the sign-in and is slow to say what comes next: the child's page is gone already
+  ok   C2 the server could not be told and this computer noted it: the child's page is gone while the server is told again
+  ok   C3 neither the server nor this computer could take note: the page stays, and says that signing out did not work
+  ok   C4 the last answer's reply is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C5 a reload while the last answer is being sent does not undo "I'm done", and the answer is kept
+  ok   C6 a sign-out that failed brings the page back with its buttons working
+  ok   C9 the next child signs in in another window and goes on in this one: the late end of "I'm done" leaves that child's page alone
+  ok   C10 the last answer's reply is slow, and this page was told that the sign-in changed: the child is still signed out
+  ok   C10 the last answer's reply is slow, and this page was told that the sign-in changed, and "Continue" is pressed: the child is still signed out
+  ok   C10 the request to sign out is slow, and this page was told that the sign-in changed: the child is still signed out
+  ok   C10 the request to sign out is slow, and this page was told that the sign-in changed, and "Continue" is pressed: the child is still signed out
+  ok   C7 the next child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  FAIL C7 the same child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+       Cannot read properties of null (reading 'session')
+
+Child's sign-out browser check FAILED: TypeError: Cannot read properties of null (reading 'session')
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r3/tests/browser/child-done.e2e.mjs:278:42
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r3/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r3/tests/browser/child-done.e2e.mjs:262:7

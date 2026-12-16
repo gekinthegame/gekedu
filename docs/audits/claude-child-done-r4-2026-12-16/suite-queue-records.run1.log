@@ -1,0 +1,70 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   Q6e: the same id with different content in the old list and in the new form: neither is sent, both stay as they are, both are shown as not counted
+  ok   Q6g: after an entry was stored, its content is changed under the same id: it is not skipped, not sent, and shown as not counted; the stored record stays
+  ok   Q6h: a refused old entry is hidden, then the page is reloaded and sends ten times: it is not sent again and no notice returns
+  ok   Q6i: an old page puts back entries it saw earlier: with the same content they stay skipped; altered, it is a conflict
+  ok   Q6j: a refusal released after the parent hid the notice does not bring it back or restore the answer
+  ok   Q6j (control): with both replies applied before hiding, there is one notice, and hiding it holds
+  ok   Q22b: a refused answer of the new form is hidden while a second send of it is on its way: nothing returns
+  ok   Q22: the parent sees the uncounted answers of their own child, marked as kept on this device only; nobody else's
+  ok   Q22: hiding one line leaves every other line, child and family as it was; when all are hidden the child's page shows no notice
+  FAIL Q22: a sign-in change clears the parent's view; the child's page shows no notice after reloads and further sends
+       one: timed out waiting for #student-hello. Page shows: Tap your 4 secret pictures
+
+☀️
+🌙
+⭐
+🌳
+🌻
+🍎
+🐟
+🐱
+🐶
+⛵
+🚀
+🪁
+Start over
+
+Grown-ups
+
+Answer-queue checks, records and the parent's view FAILED: Error: one: timed out waiting for #student-hello. Page shows: Tap your 4 secret pictures
+
+☀️
+🌙
+⭐
+🌳
+🌻
+🍎
+🐟
+🐱
+🐶
+⛵
+🚀
+🪁
+Start over
+
+Grown-ups
+    at Page.waitFor (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:94:15)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-records.e2e.mjs:212:5
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:182:11)
+    at async parentsView (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-records.e2e.mjs:205:3)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-records.e2e.mjs:230:3
+    at async runChecks (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/queue-lab.mjs:238:5)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/queue-records.e2e.mjs:223:1
+
+Server output:
+GEK_READY {"siteOrigin":"http://localhost:62771","apiOrigin":"http://localhost:62772","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-Mf9LYY","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:62771
+  API:  http://localhost:62772
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-Mf9LYY
+
+  Operator setup: open http://localhost:62771/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+

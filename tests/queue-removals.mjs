@@ -90,7 +90,7 @@ const REMOVALS = [
   { what: 'QB-I1: the lessons page with no connection is not drawn if the sign-in changed while the queue was read', file: 'site/js/lesson-home.js',
     find: '    const kept = await queueState();\n    still();', put: '    const kept = await queueState();', check: WAITS, fails: 'FAIL QB-I1 the lessons page with no connection' },
   { what: 'QB-I1: "I\'m done" ends no sign-in if the sign-in changed while answers were being sent', file: 'site/js/lesson-home.js',
-    find: '  await flush();\n  still();\n  const session = identity()', put: '  await flush();\n  const session = identity()', check: WAITS, fails: 'FAIL QB-I1 "I\'m done"' },
+    find: '  if (replaced()) return;\n  const both', put: '  const both', check: WAITS, fails: 'FAIL QB-I1 "I\'m done"' },
   { what: 'QB-I1: the parent\'s learning record is not drawn if the sign-in changed while this browser\'s storage was read', file: 'site/js/studio.js',
     find: '  still();\n  const nextText', put: '  const nextText', check: WAITS, fails: "FAIL QB-I1 the parent's learning record" },
   { what: 'QB-I2: a damaged record is never "Saved." under a question', file: 'site/js/lesson-session.js',
@@ -162,7 +162,8 @@ try {
     writeFileSync(file, original);
     const noticed = !passed && output.includes(removal.fails);
     report(noticed, `removed: ${removal.what} (${removal.file}). ${removal.check} ${passed ? 'still PASSED' : noticed ? `failed at "${removal.fails}"` : `failed, but not at "${removal.fails}"`}`);
-    if (!passed && !noticed) console.log(output.split('\n').filter((line) => line.trim()).slice(-8).join('\n'));
+    // What went wrong is at the first FAIL; the last lines may be only what the test server printed.
+    if (!passed && !noticed) { const lines = output.split('\n').filter((line) => line.trim()); console.log(lines.slice(Math.max(0, lines.findIndex((line) => line.includes('FAIL')))).slice(0, 14).join('\n')); }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });

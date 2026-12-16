@@ -1,0 +1,31 @@
+Browser: Chrome/159.0.8154.59
+
+  FAIL the operator releases the TEST lesson; a family with two children signs up
+       family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+
+Worksheet browser check FAILED: Error: family: timed out waiting for #recovery-code. Page shows: Create a family account
+
+This creates an account for your family. You sign in with a passkey: your fingerprint, face, or this computer’s password. No email address or name is asked for.
+
+After this you add your children and approve the computers they may use.
+
+Create my passkey
+
+The passkey request was cancelled or timed out.
+
+I already have an account
+    at Page.waitFor (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:94:15)
+    at async familySignsUp (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/lesson-page.mjs:83:3)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/worksheet.e2e.mjs:80:5
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/child-done-r4/tests/browser/worksheet.e2e.mjs:78:3

@@ -1,0 +1,121 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   C1 the server has ended the sign-in and is slow to say what comes next: the child's page is gone already
+  ok   C2 the server could not be told and this computer noted it: the child's page is gone while the server is told again
+  ok   C3 neither the server nor this computer could take note: the page stays, and says that signing out did not work
+  ok   C4 the last answer's reply is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C5 a reload while the last answer is being sent does not undo "I'm done", and the answer is kept
+  ok   C6 a sign-out that failed brings the page back with its buttons working
+  ok   C9 the next child signs in in another window and goes on in this one: the late end of "I'm done" leaves that child's page alone
+  ok   C10 the last answer's reply is slow, and this page was told that the sign-in changed: the child is still signed out
+  ok   C10 the last answer's reply is slow, and this page was told that the sign-in changed, and "Continue" is pressed: the child is still signed out
+  ok   C10 the request to sign out is slow, and this page was told that the sign-in changed: the child is still signed out
+  ok   C10 the request to sign out is slow, and this page was told that the sign-in changed, and "Continue" is pressed: the child is still signed out
+  ok   C7 the next child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  ok   C8 the address changes to the grown-ups' page meanwhile: the child is signed out and that page opens
+  ok   C8 the address changes to #/parent meanwhile and the sign-out fails: that page opens and says that signing out did not work
+  ok   C8 the address changes to #/begin meanwhile and the sign-out fails: that page opens and says that signing out did not work
+  ok   C11 a reload on the way, and the server ends the sign-in and cannot be reached after that: nobody can keep going with the lesson, also after another reload offline
+  ok   C11 a reload on the way, and the server cannot be reached: nobody can keep going with the lesson, also after another reload offline
+  ok   C12 a reload on the way, the repeated sign-out's reply is slow, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the repeated sign-out's reply is slow, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the repeated sign-out is lost, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the repeated sign-out is lost, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is slow, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is slow, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is lost, and the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 a reload on the way, the question who is here is lost, and the same child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 the note of a later sign-out is not cleared by the end of an earlier one
+  ok   C12 the next child is already signed in when the page finds the note of the child before: "Continue" is asked first
+  ok   C11 this browser cannot remove the child: the note stays, and nobody can keep going offline
+  ok   C11 this browser cannot change what it remembers of the child: the note stays, and nobody can keep going offline
+  ok   C11 the sign-out did not reach the server, and the browser could change nothing it remembers then: a later start without a server forgets the child and keeps the note
+  ok   C7 this browser can note nothing, the answer to the sign-out is lost, and the next child signed in meanwhile: the old page does not come back
+  ok   C13 only a note for this window can be written: a reload does not undo "I'm done", nobody can keep going there, and the page says where the lesson is
+  ok   C13 nothing at all can be noted, and the server is gone after the sign-out: nothing to keep going with on this page, and it says where the lesson is
+  ok   C15 the browser's storage is really full, the page is reloaded during the last answer, and the page starts again: the child stays signed out
+  ok   C15 the browser's storage is really full, the page is reloaded during the last answer, and there is no server: the child stays signed out
+  ok   C15 the server answers the sign-out with an error: the child is signed out here, and the server is told at the next start
+  ok   C15 after such an error the next child signs in in another window this one is not told of: "Try again" here asks for "Continue" first
+  ok   C12 nobody signed out here: while the first question of a starting page is slow, the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C12 nobody signed out here: while the first question of a starting page comes late, the next child signs in in another window this one is not told of: "Continue" is asked first
+  ok   C9 this window sees the newer sign-in in storage late (as windows do); signing out (hold) does not take it away
+  ok   C9 this window sees the newer sign-in in storage late (as windows do); signing out (lose) does not take it away
+  ok   C14 the server knows of the next child's new sign-in before the other window has stored it: "Continue" is asked first, and nothing is stored or sent
+  ok   C14 the server knows of the same child's new sign-in before the other window has stored it: "Continue" is asked first, and nothing is stored or sent
+  ok   C14 a reload on the way, and the server knows of the next child's new sign-in before the other window has stored it: "Continue" is asked first, and nothing is stored or sent
+  ok   C14 a reload on the way, and the server knows of the same child's new sign-in before the other window has stored it: "Continue" is asked first, and nothing is stored or sent
+  ok   C9 the next child signs in in another window before "I'm done" is over, while this window asks for "Continue": Back and Forward do not go past "Continue"
+  ok   C9 the next child signs in in another window before "I'm done" is over, while this window is already at the grown-ups' page: Back and Forward do not go past "Continue"
+  ok   C14 "Continue" is pressed here before the window where the next child signs in has its answer: that window opens too, and asks nothing
+  ok   C14 "Continue" is pressed here after the window where the next child signs in has its answer: that window opens too, and asks nothing
+  ok   C9 the late answer "nobody is signed in", in a window that sees storage late, leaves the new sign-in of the next child alone
+  ok   C9 the same child signs in in another window before "I'm done" is over, while this window asks for "Continue": Back and Forward do not go past "Continue"
+  ok   C9 the same child signs in in another window before "I'm done" is over, while this window is already at the grown-ups' page: Back and Forward do not go past "Continue"
+  ok   C14 "Continue" is pressed here before the window where the same child signs in has its answer: that window opens too, and asks nothing
+  ok   C14 "Continue" is pressed here after the window where the same child signs in has its answer: that window opens too, and asks nothing
+  ok   C9 the late answer "nobody is signed in", in a window that sees storage late, leaves the new sign-in of the same child alone
+  ok   C9 the same child signs in again in another window while "I'm done" waits: this window asks for "Continue" at once
+  ok   C16 the next child signs in in another window, goes on here and presses "I'm done" with no server, and that window has one: the late answer to the pictures opens nothing
+  ok   C16 the next child signs in in another window, goes on here and presses "I'm done" with no server for either window: the late answer to the pictures opens nothing
+  ok   C16 the next child signs in in another window, goes on here and presses "I'm done" and the server ended it, and that window has no server: the late answer to the pictures opens nothing
+  ok   C16 the next child signs in in another window, goes on here and presses "I'm done" and the server ended it: the late answer to the pictures opens nothing
+  ok   C16 the next child signs in in another window, goes on here and presses "I'm done" with no server, and only the second note could be written: the late answer to the pictures opens nothing
+  ok   C16 the next child signs in in another window, goes on here and presses "I'm done" and the server ended it, so that the second note is gone again, and that window has no server: the late answer to the pictures opens nothing
+  ok   C16 the same child signs in in another window, goes on here and presses "I'm done" with no server, and that window has one: the late answer to the pictures opens nothing
+  ok   C16 the same child signs in in another window, goes on here and presses "I'm done" with no server for either window: the late answer to the pictures opens nothing
+  ok   C16 the same child signs in in another window, goes on here and presses "I'm done" and the server ended it, and that window has no server: the late answer to the pictures opens nothing
+  ok   C16 the same child signs in in another window, goes on here and presses "I'm done" and the server ended it: the late answer to the pictures opens nothing
+  ok   C16 the same child signs in in another window, goes on here and presses "I'm done" with no server, and only the second note could be written: the late answer to the pictures opens nothing
+  ok   C16 the same child signs in in another window, goes on here and presses "I'm done" and the server ended it, so that the second note is gone again, and that window has no server: the late answer to the pictures opens nothing
+  ok   C16 the late answer to the pictures is about a sign-in that a newer one replaced, and that one was signed out of too: it opens nothing
+  ok   C16 a window starts while a child signs in and leaves in another one it is not told of: the late answer to its first question opens nothing
+  ok   C17 a child signed out; the parent is at work in another window while the child's page starts again and again, also with a lost answer: that page and what was typed stay
+  ok   C17 a child signed out; the operator is at work in another window while the child's page starts again and again, also with a lost answer: that page and what was typed stay
+  ok   C17 a child's page was still open when the parent signed in: "I'm done" there leaves the parent's page and what was typed alone
+  ok   C18 what is kept has no place for the name of the sign-in, and the parent is at work in another window: "I'm done" leaves that page and what was typed alone
+  ok   C18 what is kept has no place for the name of the sign-in, and the operator is at work in another window: "I'm done" leaves that page and what was typed alone
+  ok   C18 what is kept has no place for the name of the sign-in, and nobody else is there: "I'm done" sends the waiting answer, ends the child's sign-in and announces no other change
+  ok   C18 what is kept says that the sign-in has no name, and the parent is at work in another window: "I'm done" leaves that page and what was typed alone
+  ok   C18 what is kept says that the sign-in has no name, and the operator is at work in another window: "I'm done" leaves that page and what was typed alone
+  ok   C18 what is kept says that the sign-in has no name, and nobody else is there: "I'm done" sends the waiting answer, ends the child's sign-in and announces no other change
+  ok   C18 what is kept does not name the sign-in, and the next child signs in in another window before the question who is here has left: that sign-in stays, and "Continue" is asked first
+  ok   C18 what is kept does not name the sign-in, and the same child signs in in another window before the question who is here has left: that sign-in stays, and "Continue" is asked first
+  ok   C18 what is kept does not name the sign-in, and the next child signs in in another window before the answer who is here has come: that sign-in stays, and "Continue" is asked first
+  ok   C18 what is kept does not name the sign-in, and the next child signs in in another window while the last answer is on its way: that sign-in stays, and "Continue" is asked first
+  ok   C18 what is kept does not name the sign-in, and the same child signs in in another window before the answer who is here has come: that sign-in stays, and "Continue" is asked first
+  ok   C18 what is kept does not name the sign-in, and the same child signs in in another window while the last answer is on its way: that sign-in stays, and "Continue" is asked first
+  ok   C18 what is kept does not name the sign-in, and the server is still gone: the child is signed out here, and the server is told when it is back
+  ok   C18 what is kept does not name the sign-in, the sign-out is lost, and the next child signed in meanwhile in a window that has not stored it: that sign-in stays
+  ok   C18 what is kept does not name the sign-in, the sign-out is lost, and the next child signed in meanwhile in a window that has not stored it; this page is loaded again: that sign-in stays
+  ok   C18 what is kept does not name the sign-in, the sign-out is lost, and the same child signed in meanwhile in a window that has not stored it: that sign-in stays
+  ok   C18 what is kept does not name the sign-in, the sign-out is lost, and the same child signed in meanwhile in a window that has not stored it; this page is loaded again: that sign-in stays
+  ok   C18 what is kept does not name the sign-in, the question who is here is lost, and the next child signed in meanwhile in a window that has not stored it: that sign-in stays
+  ok   C18 what is kept does not name the sign-in, the question who is here is lost, and the next child signed in meanwhile in a window that has not stored it; this page is loaded again: that sign-in stays
+  ok   C18 the question is lost, the next page finds the name but its sign-out is lost too, and the same child signs in again: "Try again" ends only the old one
+  ok   C18 the question is lost, the next page finds the name but its sign-out is lost too, and the same child signs in again: loading the page again ends only the old one
+  ok   C18 the same child signs in again before the server could be asked at all: only here that one is ended too; the waiting answer is saved once
+  ok   C18 the name that was found can be noted nowhere, the sign-out is lost, and the same child signed in meanwhile: this page still knows which one to end
+  ok   C18 nothing can be noted, and the next child signed in meanwhile in a window that has not stored it: this child's sign-in is over, and the page does not come back
+  ok   C18 nothing can be noted and only the sign-out is lost: the page comes back and stays, also when it is drawn again
+  ok   C18 the place of the child cannot be changed, and the sign-out is lost: the note with the name keeps that child closed, also offline
+  ok   C18 only the question who is here is lost: the page that comes next asks again and ends the child's sign-in
+  ok   C18 the question is lost and nothing can be noted: the page comes back and says so
+  ok   C18 the page was told of a change while it asked who is here: the child is still signed out
+  ok   C14 another child signs in in a third window while the answer to a sign-in is awaited: that window asks for "Continue"
+  ok   C9 a sign-in that ended elsewhere and is still kept here: the late answer "nobody is signed in" closes it, and not the newer one
+
+Child's sign-out browser check passed: 117 steps in Chrome/159.0.8154.59.

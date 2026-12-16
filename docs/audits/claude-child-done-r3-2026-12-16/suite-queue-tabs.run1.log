@@ -1,0 +1,15 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   Q1, Q17: two tabs keep answers at the same moment, many times: none is lost and both see one order
+  ok   Q2, Q3: one tab keeps answers while the other is sending and removing: every one reaches the server once
+  ok   Q4: a tab closed in the middle of keeping an answer leaves the whole answer or none of it
+  ok   Q7, Q20: a damaged record is left as it is and reported, and does not stop other answers
+  ok   Q20: when the queue cannot be read, nothing is sent from a partial picture
+  ok   Q9: an answer refused for good is kept with its reason; the page says not counted, also after a reload, and never "Saved"
+  ok   Q19: a "finished" refused because a question has no answer: the page says not finished, also after a reload
+  ok   Q19: answers are admitted again, the page never says everything is saved, and a second "finished" succeeds
+  ok   Q10: while a lesson file is missing its answer waits and others go on; once restored it is stored once, the same answer
+  ok   Q13: when storage fails in the middle of a step and the server refuses the answer, the page says it was not counted and that no note could be kept
+  ok   Q16: with storage blocked from the first page load the page says it cannot check, shows no zero, and changes nothing
+
+Answer-queue checks, new pages passed.
