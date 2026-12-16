@@ -1,6 +1,7 @@
 # The parent's learning record: a dated log and a packet to print
 
-**State: design, not built, not reviewed.** First slice of "Add evidence and the portfolio" (NEW_PLAN.md, build
+**State: design, second version, not built.** The first version (`5264c86`) was returned by Chad
+([review](reviews/chad/LEARNING_RECORD_0946_DESIGN_REVIEW.md), LR-1 to LR-4); section 9 says where each point is met. First slice of "Add evidence and the portfolio" (NEW_PLAN.md, build
 order 8). Proposed in room #943. Everything marked **(choice)** is the builder's and can be changed.
 
 ## 1. What it is for
@@ -12,8 +13,8 @@ A parent who teaches at home in Florida keeps a portfolio. Florida Statute 1002.
 |---|---|
 | (1)(d)1 | "A log of educational activities that is made contemporaneously with the instruction" and that "designates by title any reading materials used" |
 | (1)(d)2 | "Samples of any writings, worksheets, workbooks, or creative materials used or developed by the student" |
-| (1)(e) | The parent decides what is in it, keeps it 2 years, and shows it to the district if asked, with 15 days' written notice |
-| (1)(f) | One way of the yearly evaluation is a certified teacher, chosen by the parent, who reviews the portfolio and talks with the student |
+| (1)(e) | The parent decides what is in it, keeps it 2 years, and makes it available for inspection if the district school superintendent, or the superintendent's agent, asks with 15 days' written notice |
+| (1)(f) | One way of the yearly evaluation: a teacher chosen by the parent, with a valid regular Florida certificate to teach academic subjects at the elementary or secondary level, reviews the portfolio and talks with the student |
 
 The application helps the parent keep and print these two things. It does not say that a record is complete or meets
 the law, registers nobody, sends nothing to anybody, and its scores are not the yearly evaluation. The parent remains
@@ -23,33 +24,84 @@ follow other rules, which this slice does not cover.
 ## 2. What there is today, and what is missing
 
 - `activity_log` gets a line when a sitting of an old-format lesson is finished. The parent's page shows the last 300.
+  Its stored sentence already holds the score ("4 of 5 right on the first try (80%)").
 - Work on a new-format worksheet is kept for good (`worksheet_try`, append-only), but is in no log.
 - Nothing the parent does away from the screen can be noted: a book, PE, an outing, a sheet done on paper.
+- **Titles of readings.** A lesson's title is kept, but not the titles of the poems and stories in it. In ELA M2-L03 "Gus
+  in the Mud" and "Pip's Nap" stand only in running text, so the application cannot tell which were shown.
 - Nothing can be printed as one record.
 
 ## 3. What the parent gets
 
-A page "Learning record" for one child, opened from the parent's page. The parent chooses the first and last day.
-Offered first: this school year from 1 August to today **(choice)**. At most 366 days at once.
+A page "Learning record" for one child, opened from the parent's page. The parent chooses the first and last day and
+the subjects. Offered first: from the latest 1 August up to today (in January, the August before) **(choice)**. At most
+366 days at once.
 
-**The log**, oldest first, one line for each:
-1. finished sitting of an old-format lesson, as today;
-2. day on which the child had answers checked or handed in on a worksheet: title, subject, how many questions, how many
-   of the marked ones were right at the first try. Typing that was never checked or handed in makes no line;
-3. entry of the parent's own.
+### 3.1 The log
 
-**The parent's own entries.** Day, kind, title, and if wanted subject, minutes and a note. Kinds **(choice)**: a book or
-other reading, writing, hands-on work, PE, an outing, something else. For reading the title is the book's. An entry can
-be changed or taken out by the parent. The day cannot be in the future.
+Oldest day first. Every line says where it comes from: "Recorded by the application" or "Written by the parent".
 
-**When it was written is never hidden.** The law asks for a log made at the time. So each entry keeps the day it was
-written. If that is later than the day it is about, the page and the print say "written on …", and after a change
-"changed on …". The application gives no advice about what is late enough to matter.
+1. **A finished sitting of an old-format lesson**, on its stored school day.
+2. **A worksheet on one day**: one line for each child, lesson, version, content identity and school day. It is worked out
+   from the stored tries whenever it is asked for, never stored a second time.
+3. **An entry of the parent's own.**
 
-**The packet to print**: a cover (the name as the family uses it here, the span of days, the day it was printed), the log, then the work samples. The
-parent picks samples from the worksheets worked on in that span; none is picked beforehand. A sample has the questions,
-the child's own answers with their days, and what was marked right or not right. It has no answer key and no guidance for the
-parent. The parent may type a fuller name for the cover; it goes on the print only and is not sent or stored.
+**What a worksheet line counts.** Questions touched: different questions with at least one stored try that day, also if
+it was only a retry or written work. First tries: only tries stored with `try_number` 1 that were marked. Retries: tries
+with a higher number. Handed in and not marked: results stored as `kept`. The first try inside the chosen days is never
+made into a "first try". A day with only retries or writing shows no first-try result. Where only the number of an answer
+is marked and the child also wrote an explanation, the line counts the marked number, and the sample says "the number
+was marked; the explanation was not".
+
+Example: a right second try (the wrong first was the day before), one piece of writing, one right number with an
+explanation, and one right choice make "4 questions, 2 of 2 marked first tries right, 1 retry, 1 handed in and not marked".
+
+**Which day.** The day of a worksheet line is the day the server received the answer, in the school's time zone, and the
+page says so. It is not proof of when the work was done: an answer can wait offline. The browser's own time is sent
+when the answer is sent, so it proves no more. If it is a usable date and gives another day, the line adds "the
+computer's own clock said …"; if it is not usable it is ignored.
+
+**The school's time zone must not change the past.** Old sittings keep their stored day. For worksheets the zone in force is noted
+in the database at the upgrade. If `SCHOOL_TZ` later says something else, the server does not start and says why. The cover
+names the zone.
+
+### 3.2 Titles of readings
+
+- **The parent adds titles**: one or more to any entry of their own, and to any worksheet line ("readings used that
+  day"). They are labelled as written by the parent. A title is kept apart from the note.
+- The page does not fill in titles and does not guess. Under a worksheet line it says "Titles of the readings inside this
+  lesson are not recorded by the application. Add the ones you used."
+- A title added twice to one line is kept once. Minutes belong to the line, not to the titles.
+- **Not in this slice: recording by itself which passages were shown.** It needs a place for passages in the lesson format,
+  which is Clapp's, the checker's and the released lessons' matter. **A7 stays open** until then; what is checked here is its part about
+  the saved titles and the print.
+
+### 3.3 The parent's own entries
+
+Day, kind, title, and if wanted: subject, minutes, titles of readings, a note. Kinds **(choice)**: reading, writing,
+hands-on work, PE, an outing, something else. The day cannot be in the future. The parent can change an entry or
+remove it.
+
+**When it was written is never hidden.** Every entry always shows, on the page and on the print, the day it is about and the day
+it was written. After a change it also shows the day of the last change. Changing the day it is about leaves the day it was
+written as it was. Both stamps are the server's; the page cannot send them. The application does not say what is timely.
+
+### 3.4 The packet to print
+
+A cover, the log, then the samples. The cover has the child's name as used here, the days, the subjects chosen, the time
+zone and the day it was made. The parent may type a fuller name; it stays on this page, is not sent and not stored.
+
+- **Subjects.** Worksheets have the lesson's subject, old lessons the one in their number. Entries without one are under "No subject",
+  which can be chosen like any other. What was left out is named on the cover ("Subjects: Math, Reading; entries without a
+  subject are not included").
+- **Samples.** The parent picks them from the worksheets on the log; none is picked beforehand. A sample has the questions
+  touched in the chosen days with their figures, choices and the reading text they need, the child's answers with their days
+  and order, and for each whether it was marked. If an earlier try is outside the days, it says "an earlier try is not in
+  these days" without the answer. Drafts that were never sent are not included.
+- **Results** **(choice)**: a box "Show what was right", off at first. Off: no scores and no marks, in the log
+  and in the samples; an old lesson's line is then written from its stored fields, not from its sentence. On: first
+  tries, retries and marks as above, also the wrong ones.
+- **The parent's notes** are left out unless the box "Include my notes" is ticked.
 
 A lesson that was stopped or withdrawn since keeps its lines and can still be a sample: the work was done.
 
@@ -57,58 +109,97 @@ A lesson that was stopped or withdrawn since keeps its lines and can still be a 
 
 | Route | Who | Does |
 |---|---|---|
-| `GET /api/parent/children/:id/record?from&to` | parent | the lines of the three kinds in that span |
-| `POST /api/parent/children/:id/record/entries` | parent | writes an entry; the browser chooses its id, so sending it twice writes one |
-| `PUT /api/parent/children/:id/record/entries/:entry` | parent | changes one; names the revision it was read at |
-| `DELETE /api/parent/children/:id/record/entries/:entry` | parent | takes one out; names the revision |
+| `GET /api/parent/children/:id/record?from&to` | parent | the log of those days |
+| `POST /api/parent/children/:id/record/packet` | parent | the log and the chosen samples together, for days, subjects, samples (lesson, version), results and notes; writes nothing |
+| `POST /api/parent/children/:id/record/entries` | parent | writes an entry; the browser chooses its id |
+| `PUT` and `DELETE …/record/entries/:entry` | parent | change or remove one; both name the revision they were read at |
 
-Samples use the existing `GET …/child-lessons/:lesson/:version/work`. It carries the key and the guidance, so what is
-printed is chosen by the page by name, never "everything but" **(choice)**.
+**The packet has its own answer and never reads the key.** It is built from the lesson's content as the child is sent it
+(`sheetOf`, which reads only `lesson.json`) and the stored tries. It does not call `keyOf`, so there is no key, no "why", no guidance
+and no model answer to leave out. The parent's view beside the key stays as it is and is not used for printing. A child has no route to
+the packet, and it does not open a withdrawn lesson for a child.
 
-- Worksheet lines are worked out from `worksheet_try` when asked, not stored a second time, so they cannot disagree
-  with the work. The day is the server's (`received_at`) in the school's time zone, as for the old lessons. An answer that waited
-  offline therefore counts on the day it arrived; the line says so if the browser's own time gives another day.
-- All lines in the span are sent. If there were ever more than 5,000 the answer is an error, never a shortened log.
-- No subscription is needed: it is about work already done (docs/PAYMENTS.md, section 3).
-- A child has no route to any of it. The operator sees none of it.
+**One moment.** Log and samples are read in one database batch by the same code that makes the log, so they cannot
+disagree. The answer carries a fingerprint of its content. Pressing Print asks once more; if the
+fingerprint is another (an answer came in, an entry was changed or removed), nothing is printed, the preview is made
+anew and the page says so.
 
-Migration `0013_learning_record.sql`: one table, `record_entry` (family data, through `scoped()`): `family_id`,
-`child_id`, `id`, `day`, `kind`, `title`, `subject`, `minutes`, `note`, `revision`, `created_at`, `changed_at`, `removed_at`. An entry that
-is taken out is marked and no longer shown; the row stays until the family's data is deleted. The note can hold
-anything the parent types about a child, so it is never logged and never in an error message.
+**Each chosen sample** is checked against that child's own assignment, version, content identity and tries in those days. One that
+does not fit refuses the whole packet.
 
-## 5. Printing
+**Limits.** More than 5,000 lines, or more than 2,000 tries in the samples, is refused with "choose fewer days, subjects or
+samples". Nothing is ever left out silently.
+
+No subscription is needed: it is about work already done (docs/PAYMENTS.md, section 3). The operator sees none of it.
+
+### 4.1 Storage
+
+Migration `0013_learning_record.sql`: `record_entry` (`family_id`, `child_id`, `id`, `day`, `kind`, `title`, `subject`,
+`minutes`, `note`, `lesson_id` and `version` when it adds titles to a worksheet line, `revision`, `created_at`,
+`changed_at`, `removed_at`) and `record_title` (the titles of an entry, in order). Both are child-owned tables in
+`api/src/scope.js`, and every write names the family and the child.
+
+- **Create.** Sent again after a lost reply with the same content: the entry as it is now is the answer, nothing is written. Same id, other
+  content: refused as a conflict. Same id as a removed entry: refused as removed.
+- **Change and remove** happen in one conditional write: this entry, this revision, not removed. Otherwise nothing is
+  written, and the answer says whether it was changed elsewhere or removed. Removing a removed entry again is a success.
+- **Removed means the words are gone.** Title, titles, subject, minutes and note are emptied in the same write. What stays is the id,
+  the child, the revision and the two stamps, so that a late request cannot bring it back. Nobody is shown that row.
+- The page says "Remove from the record" and that it cannot be undone. Copies in backups made before stay until those
+  backups are deleted. Deleting a family's data as a whole is not part of this slice; these tables go with the
+  family's other ones when that is built. The two years of the law are the parent's duty; the application does not delete entries by
+  age.
+- Titles, notes and names are in no log, no error message and no diagnostic.
+
+## 5. Printing and the screen
 
 The packet is put together in the browser in a frame of the application's own, as the print pages are
 (LESSON_FORMAT_L4.md, section 2): same policy, no script in the frame, everything put in as text. Letter size, the
 log's heading again on each page, a sample starts on a new page, the span and page number at the foot. The browser's own
 "Save as PDF" makes the file; the application makes none.
 
+Choosing another child, other days, subjects or samples, leaving the page, and the end of the sign-in each clear the preview,
+the chosen samples and the typed name at once. An answer asked for before that is not used.
+
 ## 6. Checks
 
 | # | Check |
 |---|---|
-| E1 | The span: first and last day count, a day outside does not; midnight in the school's time zone and both clock changes; a wrong or too long span is refused |
-| E2 | Old sittings, worksheet days and entries together, in order; a worksheet worked on two days makes two lines; first tries are counted once |
-| E3 | More than 300 lines all arrive; over the limit is an error and not a shorter log |
-| E4 | An entry sent twice is one; changed on two screens, the second is told; nothing in the future; lengths and kinds held |
-| E5 | "Written on" and "changed on" are right, cannot be set by the page, and are on the print |
-| E6 | Family A can neither read, write, change nor remove B's, whatever ids it sends; a sibling's id does not help; child, operator and signed-out callers get nothing |
-| E7 | A stopped and a withdrawn lesson keep their lines and can be samples |
-| E8 | No key, no "why" and no guidance on the print, for every kind of question |
-| E9 | What was typed as a title, note, answer or name is text on the page and the print, never markup |
-| E10 | The typed cover name is not sent and not stored; notes are in no log |
-| E11 | Real Chrome: write, change, take out, pick, print; 320 px and doubled text; the pages of a long log rendered and looked at |
-| E12 | The time without use signs the parent out here too, and the record is gone from the screen |
-| E13 | Without a subscription it all works; the upgrade keeps existing data, and a failed one changes nothing |
-| E14 | Each safeguard taken out in turn is noticed |
+| E1 | Days: first and last count, the ones outside do not; midnight in the school's zone, the 25-hour and the 23-hour day, 29 February, impossible dates, 366 and 367 days, the first span offered in January; another `SCHOOL_TZ` stops the server |
+| E2 | Worksheet lines: the example of 3.1 exactly; a try sent twice counts once; two days, two versions with the same question ids, and a sibling are kept apart; a day with only retries or writing has no first-try result |
+| E3 | The browser's time: another day is named, an impossible one ignored |
+| E4 | Over 300 lines all arrive; 5,000 and 5,001 lines, 2,000 and 2,001 tries; a refusal says what to do |
+| E5 | Entries: work of Monday entered Wednesday, changed Thursday, then its day changed: day, written and changed are right on page and print, and cannot be sent by the page; nothing in the future |
+| E6 | Two changes at once, change against remove, a lost reply to each of create, change and remove, and a create or change that arrives after the removal: one entry or none, never restored, the second is told |
+| E7 | After removal the words are gone from the tables, the page, the log and the packet, also if the preview was made before |
+| E8 | Reading titles: two titles on one line with one added twice are each once on page and print, minutes counted once; nothing is filled in; the gap is stated (A7 in part) |
+| E9 | The packet's answer itself, for every kind of question: no key, why, guidance or model answer, no day, subject, sibling or note that was not chosen; results off leaves no score or mark, also for old lessons |
+| E10 | A number marked with an explanation is not called a right explanation; a retry with its first try outside the days says so and does not give it |
+| E11 | Stopped and withdrawn lessons keep lines and samples; a sample of another child, version or family refuses the packet; an empty choice makes a packet with the log only |
+| E12 | An answer, a change and a removal between preview and Print: not printed, made anew, said |
+| E13 | Family A can neither read nor write B's, whatever ids it sends; parent recovery, child, operator and signed-out callers get nothing |
+| E14 | Late answers after another child, days, sample or sign-in: not used; preview, choice and name are gone; the time without use signs the parent out here too |
+| E15 | Titles, notes, answers and the name are text on page and print, never markup; none is in a log or error; the name is never sent |
+| E16 | Real Chrome: write, change, remove, choose, print; 320 px and doubled text; a saved PDF opened without a server: long headings, page numbers, figures, readable answers |
+| E17 | Works without a subscription; the upgrade keeps existing data, and a failed one changes nothing |
+| E18 | Each safeguard taken out in turn is noticed |
 
 ## 7. Not in this slice
 
-Photos, recordings and uploads of writing (they need a decision on storing files); other states; scholarship families;
-certificates (D19, open); sending anything to a district or an evaluator; rating the "all grades" habits.
+Recording shown passages by itself (A7 in full); photos, recordings and uploads (they need a decision on storing files;
+A6 stays open); other states; scholarship families; certificates (D19, open); sending anything to a district or an
+evaluator; rating the "all grades" habits; deleting a whole family's data.
 
 ## 8. For the parent to decide (building can start with the choices above)
 
 1. Is the list of kinds right for what you do away from the screen?
-2. Should the print show how many were right at the first try, or only what was done?
+2. Should "Show what was right" be off or on at first? Either way it can be changed for each print.
+
+## 9. Where the review's points are met
+
+| Point | Where |
+|---|---|
+| LR-1 titles of readings, wording of the law | 1, 3.2, E8; A7 stays open |
+| LR-2 what a line counts, which day | 3.1, E1 to E3 |
+| LR-3 a packet of its own, without the key, of one moment | 3.4, 4, 5, E4, E9 to E14 |
+| LR-4 dates always shown, safe removal | 3.3, 4.1, E5 to E7, E15 |
