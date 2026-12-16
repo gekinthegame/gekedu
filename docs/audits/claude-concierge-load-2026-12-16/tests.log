@@ -1,0 +1,23 @@
+     Running unittests src/lib.rs (target/debug/deps/concierge_adapter_codex-f62470793354c960)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/concierge_adapter_jsonl-7d3bcef1e2acd4f1)
+test tests::a_grown_file_looks_up_few_old_events_and_keeps_every_new_one ... ok
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+     Running unittests src/lib.rs (target/debug/deps/concierge_core-f10fd63c0d6064d7)
+test binding::tests::day_event_keys_are_those_day_contains_finds ... ok
+test binding::tests::slow_stats_are_reused_for_a_while_and_fast_ones_never ... ok
+test binding::tests::stats_count_shared_blocks_once_and_leave_orphans_out ... ok
+test binding::tests::store_stats_is_cached_and_busts_when_the_store_changes ... ok
+test result: ok. 437 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 92.11s
+     Running unittests src/lib.rs (target/debug/deps/concierge_kernel-4a2ed2990731ba23)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/concierge_mcp-5446249f07b21b45)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+     Running unittests src/lib.rs (target/debug/deps/concierge_routes-d566d276d2c28826)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running unittests src/lib.rs (target/debug/deps/mem-900ff325dbe2f029)
+test dag::tests::union_stops_at_a_pruned_block_and_asks_about_it_once ... ok
+test ingest::tests::test_source_index_per_file_stats_track_empty_and_failed_files ... ok
+test dag::tests::union_drops_exactly_the_roots_that_reach_a_hole ... ok
+test dag::tests::union_reads_each_block_once ... ok
+test result: ok. 232 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.38s

@@ -1,0 +1,710 @@
+--- a/crates/adapter-jsonl/src/lib.rs
++++ b/crates/adapter-jsonl/src/lib.rs
+@@ -352,10 +352,18 @@
+     B: CoreBinding,
+ {
+     let mut sessions: HashMap<String, SessionState> = HashMap::new();
++    let mut recorded = RecordedDays::default();
+ 
+     for (line_no, env) in items {
+         report.events += 1;
+-        if let Err(reason) = handle(&env, binding, base_dir, &mut sessions, &mut report) {
++        if let Err(reason) = handle(
++            &env,
++            binding,
++            base_dir,
++            &mut sessions,
++            &mut recorded,
++            &mut report,
++        ) {
+             report.skipped.push(SkippedLine { line_no, reason });
+         }
+     }
+@@ -370,6 +378,53 @@
+     }
+ 
+     report
++}
++
++/// What this run has learned about events recorded by earlier runs.
++///
++/// A session file is read again from the start whenever it has grown, so nearly
++/// every event of a long one is an old one, and each `day_contains` resolves the
++/// day and opens its index anew. After a few old events of one day, that day's keys
++/// are fetched together. Only a hit is taken from them: an event that is not there is
++/// asked for as before, so nothing can be recorded twice or left out by it.
++#[derive(Default)]
++struct RecordedDays {
++    days: HashMap<String, RecordedDay>,
++}
++
++#[derive(Default)]
++struct RecordedDay {
++    old_events: usize,
++    keys: HashSet<String>,
++}
++
++impl RecordedDays {
++    /// Fetching a whole day costs more than a few lookups: a run with little to
++    /// re-read (a hook, a tail of a file) never does.
++    const FETCH_AFTER: usize = 32;
++
++    fn contains<B: CoreBinding>(
++        &mut self,
++        binding: &B,
++        date: &str,
++        key: &str,
++    ) -> Result<bool, String> {
++        if let Some(day) = self.days.get(date) {
++            if day.keys.contains(key) {
++                return Ok(true);
++            }
++        }
++        if !binding.day_contains(date, key).map_err(|e| e.to_string())? {
++            return Ok(false);
++        }
++        let day = self.days.entry(date.to_string()).or_default();
++        day.old_events += 1;
++        if day.old_events == Self::FETCH_AFTER {
++            // Without them the run is only slower.
++            day.keys = binding.day_event_keys(date).unwrap_or_default();
++        }
++        Ok(true)
++    }
+ }
+ 
+ /// Map one envelope onto memory operations. Returns `Err(reason)` so the caller
+@@ -379,6 +434,7 @@
+     binding: &B,
+     base_dir: &Path,
+     sessions: &mut HashMap<String, SessionState>,
++    recorded: &mut RecordedDays,
+     report: &mut IngestReport,
+ ) -> Result<(), String> {
+     let sid = session_key(env);
+@@ -394,10 +450,7 @@
+     }
+     // Cross-run idempotency: an event already in its day's HAMT is a no-op, so a
+     // re-ingest of a growing session file doesn't reprocess prior events.
+-    if binding
+-        .day_contains(&date, &ekey)
+-        .map_err(|e| e.to_string())?
+-    {
++    if recorded.contains(binding, &date, &ekey)? {
+         return Ok(());
+     }
+ 
+@@ -746,6 +799,9 @@
+         blob_cids: RefCell<StdHashMap<Vec<u8>, Cid>>,
+         names: RefCell<StdHashMap<String, Cid>>,
+         counter: AtomicUsize,
++        /// Event keys an earlier run recorded, and how often they were asked for singly.
++        old_events: HashSet<String>,
++        lookups: AtomicUsize,
+     }
+ 
+     impl MockBinding {
+@@ -826,11 +882,16 @@
+             Ok(cid)
+         }
+ 
+-        fn day_contains(&self, _date: &str, _event_key: &str) -> concierge_core::Result<bool> {
+-            // The mock has no HAMT; in-run dedup (`seen_events`) covers its tests.
+-            Ok(false)
++        fn day_contains(&self, _date: &str, event_key: &str) -> concierge_core::Result<bool> {
++            // The mock has no HAMT; in-run dedup (`seen_events`) covers most of its tests.
++            self.lookups.fetch_add(1, Ordering::SeqCst);
++            Ok(self.old_events.contains(event_key))
+         }
+ 
++        fn day_event_keys(&self, _date: &str) -> concierge_core::Result<HashSet<String>> {
++            Ok(self.old_events.clone())
++        }
++
+         fn roll_up_calendar(&self) -> concierge_core::Result<()> {
+             Ok(()) // no calendar tiers in the mock
+         }
+@@ -941,6 +1002,37 @@
+     }
+ 
+     #[test]
++    fn a_grown_file_looks_up_few_old_events_and_keeps_every_new_one() {
++        let line = |i: usize| {
++            format!(
++                r#"{{"host_id":"h","session_id":"s","ts":"2026-01-02T10:00:00Z","type":"user_prompt","text":"prompt {i}"}}"#
++            )
++        };
++        let keys = |range: std::ops::Range<usize>| -> HashSet<String> {
++            range
++                .map(|i| event_key(&parse_line(&line(i)).expect("line")))
++                .collect()
++        };
++        // 500 old events, and new ones before, among and after them.
++        let mut old_events = keys(1..501);
++        old_events.remove(&event_key(&parse_line(&line(250)).expect("line")));
++        assert_eq!(old_events.len(), 499);
++        let binding = MockBinding {
++            old_events,
++            ..MockBinding::default()
++        };
++        let stream = (0..510).map(line).collect::<Vec<_>>().join("\n");
++        let report = ingest(stream.as_bytes(), &binding, Path::new("."));
++        assert!(report.skipped.is_empty(), "{:?}", report.skipped);
++        assert_eq!(report.nodes_written, 11);
++        // The first old events, then only the new ones.
++        assert_eq!(
++            binding.lookups.load(Ordering::SeqCst),
++            RecordedDays::FETCH_AFTER + 11
++        );
++    }
++
++    #[test]
+     fn identical_file_content_dedups_to_one_blob_cid() {
+         let (dir, mem) = store();
+         // Two different paths, identical bytes → one blob CID. A third differs.
+--- a/crates/core/src/binding.rs
++++ b/crates/core/src/binding.rs
+@@ -9,7 +9,7 @@
+ use std::collections::{BTreeMap, BTreeSet, HashMap};
+ use std::path::PathBuf;
+ use std::sync::{Arc, Mutex};
+-use std::time::SystemTime;
++use std::time::{Duration, Instant, SystemTime};
+ 
+ use rand_core::{OsRng, RngCore};
+ 
+@@ -242,6 +242,13 @@
+     /// idempotency: a re-ingest of an already-recorded event is a no-op, so the
+     /// hook can re-read a growing session file each turn without reprocessing.
+     fn day_contains(&self, date: &str, event_key: &str) -> Result<bool>;
++
++    /// All event keys in `date`'s day HAMT, for a caller about to ask
++    /// [`Self::day_contains`] many times. A key that is missing here may have been
++    /// recorded since, or not be known to this binding: only a hit is an answer.
++    fn day_event_keys(&self, _date: &str) -> Result<std::collections::HashSet<String>> {
++        Ok(std::collections::HashSet::new())
++    }
+ 
+     /// (Re)build the month/year manifest tiers from the bound `day-*` roots:
+     /// `store → year → month → day` (Phase A.5, DECISIONS.md 0014.8). The tiers
+@@ -642,8 +649,11 @@
+     /// Warm cache of `store_stats()`, shared across clones. The reachability walk it runs is
+     /// O(sum of every named root's subgraph) and takes many seconds on a large store, so the
+     /// long-lived kernel computes it once and reuses it across request threads until the store
+-    /// actually changes (names, blocks, or tombstones) — see `StatsFingerprint`.
++    /// actually changes (names, blocks, or tombstones) — see `StatsFingerprint`. A walk
++    /// that was slow is also reused for a while after a change — see `StatsCache::reuse_for`.
+     stats_cache: Arc<Mutex<Option<StatsCache>>>,
++    /// Held while the stats are counted, so that several callers never count side by side.
++    stats_count: Arc<Mutex<()>>,
+ }
+ 
+ /// A parsed name index plus the fingerprint of the files it was parsed from.
+@@ -667,6 +677,26 @@
+ struct StatsCache {
+     fingerprint: StatsFingerprint,
+     stats: StoreStats,
++    counted_at: Instant,
++    took: Duration,
++}
++
++impl StatsCache {
++    /// How long these stats may be shown although the store has changed since. A busy
++    /// store changes every few seconds, so counting anew at each change never ends. A
++    /// slow count is therefore kept for twenty times as long as it took (at most a
++    /// twentieth of one core), up to ten minutes. A fast one is never shown late.
++    /// After that time the next caller starts a new count and still gets these.
++    fn reuse_for(took: Duration) -> Duration {
++        if took < Duration::from_millis(250) {
++            return Duration::ZERO;
++        }
++        (took * 20).min(Duration::from_secs(600))
++    }
++
++    fn still_good(&self, fingerprint: &StatsFingerprint) -> bool {
++        self.fingerprint == *fingerprint || self.counted_at.elapsed() < Self::reuse_for(self.took)
++    }
+ }
+ 
+ impl MemCli {
+@@ -696,6 +726,7 @@
+             index_backend,
+             index: Arc::new(Mutex::new(None)),
+             stats_cache: Arc::new(Mutex::new(None)),
++            stats_count: Arc::new(Mutex::new(())),
+         }
+     }
+ 
+@@ -1459,67 +1490,113 @@
+     /// root re-opens the store (and re-parses `names.json`) for every node, which
+     /// is O(nodes) store opens — minutes on a large store. This is one open total.
+     pub fn reachable_union(&self, roots: &[Cid]) -> Result<std::collections::HashSet<String>> {
+-        let store = self.open_store()?;
+-        let mut out = std::collections::HashSet::new();
+-        for root in roots {
+-            if let Ok(parsed) = root.0.parse::<mem::cid::Cid>() {
+-                if let Ok(blocks) = store.reachable(&parsed) {
+-                    for block in blocks {
+-                        out.insert(block.to_string());
+-                    }
+-                }
+-            }
+-        }
+-        Ok(out)
++        Ok(self
++            .reachable_blocks(roots)?
++            .iter()
++            .map(|cid| cid.to_string())
++            .collect())
+     }
+ 
++    /// The blocks behind [`Self::reachable_union`]: each read once, however many roots
++    /// share it, and the tombstone ledger (tens of megabytes on an old store) read at
++    /// most once, when the first missing block is met.
++    fn reachable_blocks<'a>(
++        &self,
++        roots: impl IntoIterator<Item = &'a Cid>,
++    ) -> Result<std::collections::HashSet<mem::cid::Cid>> {
++        let blocks = self.blockstore()?;
++        let ledger = std::cell::OnceCell::new();
++        Ok(mem::dag::reachable_union(
++            &blocks,
++            roots.into_iter().filter_map(|root| root.0.parse().ok()),
++            |cid| {
++                ledger
++                    .get_or_init(|| blocks.load_tombstones().ok())
++                    .as_ref()
++                    .is_some_and(|tombstones| tombstones.contains(cid))
++            },
++        ))
++    }
++
++    /// The last counted stats, if they may still be shown for `fingerprint`.
++    fn cached_stats(&self, fingerprint: &StatsFingerprint) -> Option<StoreStats> {
++        let cache = self.stats_cache.lock().ok()?;
++        let entry = cache.as_ref()?;
++        entry.still_good(fingerprint).then(|| entry.stats.clone())
++    }
++
++    /// The last stats, however old, if counting them was slow.
++    fn slow_stats(&self) -> Option<StoreStats> {
++        let cache = self.stats_cache.lock().ok()?;
++        let entry = cache.as_ref()?;
++        (!StatsCache::reuse_for(entry.took).is_zero()).then(|| entry.stats.clone())
++    }
++
+     /// Store / DAG metrics for the explorer's stats rail.
++    ///
++    /// Only the first slow count is waited for. The window gives the kernel twenty
++    /// seconds and then counts the whole store itself, so once there are stats, they are
++    /// returned at once and a new count runs beside them.
+     pub fn store_stats(&self) -> Result<StoreStats> {
+-        let store_root = self.store_dir()?;
+-        let names_path = store_root.join("names.json");
+-        let log_path = store_root.join("names.log");
+-        let blocks_dir = self.blocks_dir()?;
+-        let tomb_path = self
+-            .working_dir
+-            .join(self.config()?.store.root.join("tombstones.json"));
+-
+-        // Cheap change-detector: if nothing the stats depend on has changed since we last
+-        // computed, return the cached result and skip the multi-second reachability walk.
+-        let fingerprint: StatsFingerprint = (
+-            Self::names_fingerprint(&names_path, &log_path),
+-            Self::file_fingerprint(&blocks_dir),
+-            Self::file_fingerprint(&tomb_path),
+-        );
+-        if let Ok(cache) = self.stats_cache.lock() {
+-            if let Some(entry) = cache.as_ref() {
+-                if entry.fingerprint == fingerprint {
+-                    return Ok(entry.stats.clone());
++        if let Some(stats) = self.cached_stats(&self.stats_fingerprint()?) {
++            return Ok(stats);
++        }
++        if let Some(stats) = self.slow_stats() {
++            let mem = self.clone();
++            std::thread::spawn(move || {
++                // Somebody is counting already: theirs will do.
++                let Ok(_counting) = mem.stats_count.try_lock() else {
++                    return;
++                };
++                if mem.count_stats_if_changed().is_err() {
++                    // The next caller counts in person and is told what is wrong.
++                    if let Ok(mut cache) = mem.stats_cache.lock() {
++                        *cache = None;
++                    }
+                 }
+-            }
++            });
++            return Ok(stats);
+         }
++        // One count at a time: whoever waited here takes the result of the one before.
++        let _counting = self.stats_count.lock().unwrap_or_else(|e| e.into_inner());
++        self.count_stats_if_changed()
++    }
+ 
++    fn stats_fingerprint(&self) -> Result<StatsFingerprint> {
++        let store_root = self.store_dir()?;
++        Ok((
++            Self::names_fingerprint(
++                &store_root.join("names.json"),
++                &store_root.join("names.log"),
++            ),
++            Self::file_fingerprint(&self.blocks_dir()?),
++            Self::file_fingerprint(&store_root.join("tombstones.json")),
++        ))
++    }
++
++    /// Count the store, unless the last stats still hold. The caller holds `stats_count`.
++    fn count_stats_if_changed(&self) -> Result<StoreStats> {
++        // Taken before the count: a change during it must not pass for counted.
++        let fingerprint = self.stats_fingerprint()?;
++        if let Some(stats) = self.cached_stats(&fingerprint) {
++            return Ok(stats);
++        }
++        let blocks_dir = self.blocks_dir()?;
++        let tomb_path = self.store_dir()?.join("tombstones.json");
++        let started = Instant::now();
++
+         let names = self.names()?;
+         let blocks = std::fs::read_dir(&blocks_dir)
+             .map(|rd| {
+-                rd.filter(|e| e.as_ref().map(|e| e.path().is_file()).unwrap_or(false))
++                rd.flatten()
++                    .filter(|e| e.file_type().is_ok_and(|kind| kind.is_file()))
+                     .count()
+             })
+             .unwrap_or(0);
+         // Reachable = the union of every named root's subgraph, computed at the
+-        // block level in-process (no record bodies, no spawn) — orders of
+-        // magnitude cheaper than the old `self.walk` per name. Every bound name
++        // block level in-process (no record bodies, no spawn). Every bound name
+         // is a root. This is the expensive part the cache above protects.
+-        let store = self.open_store()?;
+-        let mut reachable: BTreeSet<String> = BTreeSet::new();
+-        for (_name, root) in &names {
+-            if let Ok(parsed) = root.0.parse::<mem::cid::Cid>() {
+-                if let Ok(blocks) = store.reachable(&parsed) {
+-                    for block in blocks {
+-                        reachable.insert(block.to_string());
+-                    }
+-                }
+-            }
+-        }
++        let reachable = self.reachable_blocks(names.iter().map(|(_name, root)| root))?;
+         let tombstones = std::fs::read_to_string(&tomb_path)
+             .ok()
+             .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
+@@ -1540,6 +1617,8 @@
+             *cache = Some(StatsCache {
+                 fingerprint,
+                 stats: stats.clone(),
++                counted_at: Instant::now(),
++                took: started.elapsed(),
+             });
+         }
+         Ok(stats)
+@@ -2174,6 +2253,14 @@
+                     .is_some())
+             }
+         }
++    }
++
++    fn day_event_keys(&self, date: &str) -> Result<std::collections::HashSet<String>> {
++        Ok(self
++            .day_events(date)?
++            .into_iter()
++            .map(|(key, _cid)| key)
++            .collect())
+     }
+ 
+     fn roll_up_calendar(&self) -> Result<()> {
+--- a/crates/core/src/binding/tests.rs
++++ b/crates/core/src/binding/tests.rs
+@@ -1637,4 +1637,95 @@
+ 
+         let _ = std::fs::remove_dir_all(&dir);
+     }
++
++    #[test]
++    fn slow_stats_are_reused_for_a_while_and_fast_ones_never() {
++        let secs = Duration::from_secs;
++        assert_eq!(
++            StatsCache::reuse_for(Duration::from_millis(249)),
++            Duration::ZERO
++        );
++        assert_eq!(StatsCache::reuse_for(secs(3)), secs(60));
++        assert_eq!(StatsCache::reuse_for(secs(300)), secs(600));
++
++        let dir = temp_workdir("store-stats-slow");
++        let mem = MemCli::new(&dir);
++        let put = |name: &str| {
++            let cid = mem
++                .put_node(&Node {
++                    kind: "memory".to_string(),
++                    fields_json: format!(r#"{{"text":"{name}","kind":"project"}}"#),
++                })
++                .expect("put");
++            mem.bind(name, &cid).expect("bind");
++        };
++        put("a");
++        assert_eq!(mem.store_stats().expect("stats").names, 1);
++
++        // As if that count had taken three seconds: a change does not start another.
++        let age = |by: Duration| {
++            let mut cache = mem.stats_cache.lock().unwrap();
++            let entry = cache.as_mut().unwrap();
++            entry.took = secs(3);
++            entry.counted_at = Instant::now().checked_sub(by).expect("uptime");
++        };
++        age(secs(0));
++        put("b");
++        assert_eq!(mem.store_stats().expect("stats").names, 1);
++        // Later the old ones are still returned at once, and a new count follows.
++        age(secs(61));
++        assert_eq!(mem.store_stats().expect("stats").names, 1);
++        let deadline = Instant::now() + secs(20);
++        while mem.stats_cache.lock().unwrap().as_ref().unwrap().stats.names != 2 {
++            assert!(Instant::now() < deadline, "no new count was made");
++            std::thread::sleep(Duration::from_millis(10));
++        }
++        assert_eq!(mem.store_stats().expect("stats").names, 2);
++
++        let _ = std::fs::remove_dir_all(&dir);
++    }
++
++    #[test]
++    fn stats_count_shared_blocks_once_and_leave_orphans_out() {
++        let dir = temp_workdir("store-stats-shared");
++        let mem = MemCli::new(&dir);
++        let blob = mem.put_blob(b"shared", "text/plain").expect("blob");
++        let first = mem.checkpoint("one", &blob, None).expect("one");
++        let second = mem.checkpoint("two", &blob, Some(&first)).expect("two");
++        mem.bind("one", &first).expect("bind");
++        mem.bind("two", &second).expect("bind");
++        mem.put_blob(b"nobody's", "text/plain").expect("orphan");
++
++        let stats = mem.store_stats().expect("stats");
++        let union = mem
++            .reachable_union(&[first.clone(), second.clone()])
++            .expect("union");
++        let walked: std::collections::HashSet<String> = [first, second]
++            .iter()
++            .flat_map(|root| mem.walk(root).expect("walk"))
++            .map(|cid| cid.0)
++            .collect();
++        assert_eq!(union, walked);
++        assert_eq!(stats.reachable, union.len());
++        assert!(stats.orphans >= 1);
++        let _ = std::fs::remove_dir_all(&dir);
++    }
++
++    #[test]
++    fn day_event_keys_are_those_day_contains_finds() {
++        let dir = temp_workdir("day-event-keys");
++        let mem = MemCli::new(&dir);
++        assert!(mem.day_event_keys("2026-01-02").expect("none").is_empty());
++        let cid = mem.put_blob(b"event", "text/plain").expect("blob");
++        for key in ["e1", "e2"] {
++            mem.record_event_in_day("2026-01-02", key, &cid)
++                .expect("record");
++        }
++        let keys = mem.day_event_keys("2026-01-02").expect("keys");
++        assert_eq!(keys.len(), 2);
++        for key in &keys {
++            assert!(mem.day_contains("2026-01-02", key).expect("contains"));
++        }
++        let _ = std::fs::remove_dir_all(&dir);
++    }
+ }
+--- a/crates/mem/src/dag.rs
++++ b/crates/mem/src/dag.rs
+@@ -9,7 +9,7 @@
+ use crate::blockstore::Blockstore;
+ use crate::cid::Cid;
+ use ipld_core::ipld::Ipld;
+-use std::collections::HashSet;
++use std::collections::{HashMap, HashSet};
+ 
+ /// Every CID link inside one block, structural or associative alike.
+ pub(crate) fn block_links<B: Blockstore + ?Sized>(
+@@ -81,6 +81,70 @@
+     Ok(order)
+ }
+ 
++/// The union of [`reachable_from`] over many roots, reading each block once.
++///
++/// Walking each root on its own costs the SUM of the subgraphs, and the roots of
++/// a real store overlap almost entirely (a checkpoint contains its ancestors).
++/// The result is the same as that union, including this: a root whose walk meets
++/// a missing, untombstoned block adds nothing of its own.
++///
++/// `is_pruned` says whether a missing block was pruned on purpose. It is the
++/// caller's, so a large tombstone ledger can be read once, not once per block.
++pub fn reachable_union<B: Blockstore + ?Sized>(
++    store: &B,
++    roots: impl IntoIterator<Item = Cid>,
++    is_pruned: impl Fn(&Cid) -> bool,
++) -> HashSet<Cid> {
++    let mut found: HashSet<Cid> = HashSet::new();
++    let mut pruned: HashSet<Cid> = HashSet::new();
++    // Blocks known to lead to a hole: any later root that reaches one fails too.
++    let mut broken: HashSet<Cid> = HashSet::new();
++    for root in roots {
++        // What this root alone has added, and through which block each was reached.
++        let mut reached_by: HashMap<Cid, Option<Cid>> = HashMap::new();
++        let mut stack = vec![(root, None)];
++        let mut hole = None;
++        while let Some((cid, parent)) = stack.pop() {
++            if broken.contains(&cid) {
++                // Everything on the way here is broken too (nothing, for the root itself).
++                hole = parent;
++                break;
++            }
++            if pruned.contains(&cid) || !found.insert(cid) {
++                continue;
++            }
++            reached_by.insert(cid, parent);
++            match block_links(store, &cid) {
++                Ok(links) => stack.extend(
++                    links
++                        .into_iter()
++                        .filter(|link| !found.contains(link))
++                        .map(|link| (link, Some(cid))),
++                ),
++                Err(_) if is_pruned(&cid) => {
++                    found.remove(&cid);
++                    reached_by.remove(&cid);
++                    pruned.insert(cid);
++                }
++                Err(_) => {
++                    hole = Some(cid);
++                    break;
++                }
++            }
++        }
++        if hole.is_some() {
++            for cid in reached_by.keys() {
++                found.remove(cid);
++            }
++            while let Some(cid) = hole {
++                broken.insert(cid);
++                hole = reached_by.get(&cid).copied().flatten();
++            }
++        }
++    }
++    found
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -240,7 +304,108 @@
+         assert_eq!(set(reachable), set(vec![a, b, c, d]));
+     }
+ 
++    /// A store that counts its reads, so a test can tell one walk from many.
++    struct Counting<'a>(&'a LocalBlocks, std::cell::Cell<usize>);
++    impl Blockstore for Counting<'_> {
++        fn put(&self, bytes: &[u8]) -> anyhow::Result<Cid> {
++            self.0.put(bytes)
++        }
++        fn get(&self, cid: &Cid) -> anyhow::Result<Vec<u8>> {
++            self.1.set(self.1.get() + 1);
++            self.0.get(cid)
++        }
++        fn has(&self, cid: &Cid) -> anyhow::Result<bool> {
++            self.0.has(cid)
++        }
++    }
++
++    /// `len` records, each referring to the one before; `first` is what the oldest refers to.
++    fn chain(bs: &LocalBlocks, label: &str, len: usize, first: Vec<Edge>) -> Vec<Cid> {
++        let mut edges = first;
++        (0..len)
++            .map(|i| {
++                let cid = put(
++                    bs,
++                    mem(&format!("{label}-{i}")),
++                    Source::User,
++                    std::mem::take(&mut edges),
++                );
++                edges = refs(cid);
++                cid
++            })
++            .collect()
++    }
++
++    /// What the union must equal: every root walked on its own, failures left out.
++    fn one_by_one(bs: &LocalBlocks, roots: &[Cid]) -> HashSet<Cid> {
++        roots
++            .iter()
++            .filter_map(|root| reachable_from(bs, root).ok())
++            .flatten()
++            .collect()
++    }
++
+     #[test]
++    fn union_reads_each_block_once() {
++        let (_d, bs) = blocks();
++        let roots = chain(&bs, "c", 40, vec![]);
++        for order in [
++            roots.clone(),
++            roots.iter().rev().copied().collect::<Vec<_>>(),
++        ] {
++            let counting = Counting(&bs, std::cell::Cell::new(0));
++            let union = reachable_union(&counting, order, |_| false);
++            assert_eq!(union, one_by_one(&bs, &roots));
++            assert_eq!(counting.1.get(), 40);
++        }
++    }
++
++    #[test]
++    fn union_drops_exactly_the_roots_that_reach_a_hole() {
++        let (_d, bs) = blocks();
++        let phantom = crate::cid::compute(b"unstored block");
++        let good = chain(&bs, "good", 6, vec![]);
++        let holed = chain(&bs, "holed", 30, refs(phantom));
++        // Reaches both: sound blocks it shares with `good` must survive its failure.
++        let both = put(
++            &bs,
++            mem("both"),
++            Source::User,
++            [refs(good[5]), refs(holed[29])].concat(),
++        );
++        let mut roots = vec![both, phantom];
++        roots.extend(holed.iter().rev());
++        roots.extend(&good);
++        for order in [
++            roots.clone(),
++            roots.iter().rev().copied().collect::<Vec<_>>(),
++        ] {
++            let counting = Counting(&bs, std::cell::Cell::new(0));
++            let union = reachable_union(&counting, order, |_| false);
++            assert_eq!(union, one_by_one(&bs, &roots));
++            assert_eq!(union, good.iter().copied().collect());
++            // 37 records and the hole; a few again, never the chain once per root.
++            assert!(counting.1.get() <= 60, "{} reads", counting.1.get());
++        }
++    }
++
++    #[test]
++    fn union_stops_at_a_pruned_block_and_asks_about_it_once() {
++        let (_d, bs) = blocks();
++        let gone = crate::cid::compute(b"pruned block");
++        let roots = chain(&bs, "c", 5, refs(gone));
++        let asked = std::cell::Cell::new(0);
++        let mut all = roots.clone();
++        all.push(gone);
++        let union = reachable_union(&bs, all, |cid| {
++            asked.set(asked.get() + 1);
++            *cid == gone
++        });
++        assert_eq!(union, roots.into_iter().collect());
++        assert_eq!(asked.get(), 1);
++    }
++
++    #[test]
+     fn missing_root_errors() {
+         let (_d, bs) = blocks();
+         let missing = crate::cid::compute(b"never stored");
