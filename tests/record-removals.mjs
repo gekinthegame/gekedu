@@ -82,6 +82,7 @@ const REMOVALS = [
   chrome('the typed name is sent', CARD, '...content.says(), ...also })', '...content.says(), ...also, name: name.value })', 'E8'),
   chrome('the frame may run script', 'site/js/print-view.js', "sandbox: 'allow-same-origin allow-modals'", "sandbox: 'allow-same-origin allow-modals allow-scripts'", 'E8'),
   chrome('what was right is left out at first', CARD, 'results: true', 'results: false', 'E8'),
+  chrome('the lists of the form keep the browser\'s own small letters', 'site/style.css', 'input[type="date"], select, textarea {', 'input[type="date"], textarea {', 'E16'),
   chrome('the page number is gone from the foot', 'site/js/record-print.js', /@bottom-right \{[^}]*\}/, '', 'E16'),
 ];
 
