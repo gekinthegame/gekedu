@@ -67,6 +67,7 @@ const REMOVALS = [
   chrome('an unanswered question is not told of', PAGE, '...(b.unchecked ?', '...(b.unchecked === null ?', 'does not answer'),
   chrome('a failed payment is said to change nothing though access is over', PAGE, 'if (!b.access && LETS_IN.has(b.status)) {', "if (!b.access && b.status === 'active') {", 'a failed payment that nobody'),
   chrome('a later end promises no more payments', PAGE, 'b.endsAt > (b.paidUntil ?? 0)', 'b.endsAt === 0', 'a later end'),
+  chrome('a page that Back brought back is left as it was', 'site/js/app.js', "if (event.persisted && grownUpHere() === 'parent') render();", '', 'just as it was left'),
   chrome('a child is told about paying', 'site/js/lesson-home.js', "err.code === 'subscription_needed'", "err.code === 'never'", 'a child is told'),
   chrome('a family with free access is offered a subscription', PAGE, 'const offer = !b.freeAccess && b.canSubscribe;', 'const offer = b.canSubscribe;', 'the operator gives'),
   chrome('an unknown reference passes for done', PAGE, "![400, 404].includes(err.status)) throw err;\n      error.textContent = 'No family has that reference. Check it with the parent. Nothing was changed.';\n      return;", '![400, 404].includes(err.status)) throw err;', 'the operator gives'),
