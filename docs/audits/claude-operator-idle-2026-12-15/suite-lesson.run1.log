@@ -1,0 +1,44 @@
+Browser: Chrome/159.0.8154.59
+Site: http://localhost:56262  API: http://localhost:56263
+
+  ok   the parent sets up, approves this computer, and chooses the pictures
+  ok   the parent finds the released lesson in the library, sees every answer, and approves it for the child
+  FAIL the student signs in and finds the lesson waiting at Learn
+       before a lesson starts, this computer holds only who is signed in (opaque ids, no name), until when the parent was (an opaque id and a time) and the random value that changes at each sign-in
++ actual - expected
+
+  [
+    'gek_identity_v1',
++   'gek_operator_until_v1',
+    'gek_parent_until_v1',
+    'gek_signin_v1'
+  ]
+
+
+Lesson browser check FAILED: AssertionError [ERR_ASSERTION]: before a lesson starts, this computer holds only who is signed in (opaque ids, no name), until when the parent was (an opaque id and a time) and the random value that changes at each sign-in
++ actual - expected
+
+  [
+    'gek_identity_v1',
++   'gek_operator_until_v1',
+    'gek_parent_until_v1',
+    'gek_signin_v1'
+  ]
+
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/browser/lesson.e2e.mjs:82:12
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/browser/lesson.e2e.mjs:76:3
+
+Server output:
+GEK Education (local development)
+  Site: http://localhost:56262
+  API:  http://localhost:56263
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-gzJOtB
+
+  Operator setup: open http://localhost:56262/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+

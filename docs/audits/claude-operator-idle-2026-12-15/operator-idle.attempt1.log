@@ -1,0 +1,29 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   O6 the operator's new recovery code comes too late to be shown: it is spoken of, and the button leads to the operator's sign-in
+  ok   O7 the warning comes in the last minute; Stay signed in asks the server and keeps the page; use is told
+  ok   O8 at the limit the page is cleared, nothing is sent and the server refuses the sign-in; one whose answer was lost is not opened again without the passkey
+  FAIL O9 a sign-out that is over only after a fresh sign-in does not disturb it
+       second operator tab: timed out waiting for #operator-title. Page shows: Operator sign-in
+Sign in with the operator passkey
+
+Lost the operator passkey?
+Operator's recovery code
+
+Use recovery code
+
+Parent sign-in
+
+Operator idle sign-out: browser check FAILED: Error: second operator tab: timed out waiting for #operator-title. Page shows: Operator sign-in
+Sign in with the operator passkey
+
+Lost the operator passkey?
+Operator's recovery code
+
+Use recovery code
+
+Parent sign-in
+    at Page.waitFor (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/helpers/chrome.mjs:94:15)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/browser/operator-idle.e2e.mjs:140:5
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/operator-idle/tests/browser/operator-idle.e2e.mjs:132:3

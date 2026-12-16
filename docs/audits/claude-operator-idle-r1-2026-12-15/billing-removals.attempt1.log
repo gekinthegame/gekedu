@@ -1,0 +1,55 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  ok   a live key is taken: noticed by ✖ .*P2
+  ok   a wrong signature is taken: noticed by ✖ .*P3
+  ok   an old notice is taken: noticed by ✖ .*P3
+  ok   only the first of several signatures is looked at: noticed by ✖ .*P3
+  ok   a live notice is taken: noticed by ✖ .*P3
+  ok   a notice is not kept as a hint first: noticed by ✖ .*P[45]
+  ok   a notice is marked as done by a holder that was overtaken: noticed by ✖ .*P5
+  ok   two may speak with Stripe at once: noticed by ✖ .*P[458]
+  ok   a turn is never over: noticed by ✖ .*P5
+  ok   a turn is not given back: noticed by ✖ .*(P|a parent)
+  ok   an overtaken holder writes all the same: noticed by ✖ .*P[58]
+  ok   an overtaken holder is not told: noticed by ✖ .*P[58]
+  ok   any price counts: noticed by ✖ .*only a subscription
+  ok   a subscription to several things counts: noticed by ✖ .*only a subscription
+  ok   only the first page of subscriptions is read: noticed by ✖ .*only a subscription
+  ok   too many to read counts as all: noticed by ✖ .*only a subscription
+  ok   a live subscription or another customer's is believed: noticed by ✖ .*only a subscription
+  ok   an unpaid subscription gives access: noticed by ✖ .*P6
+  ok   an unpaid or paused one does not stop a second: noticed by ✖ .*P8
+  ok   two subscriptions are not told of: noticed by ✖ .*P8
+  ok   an answer is good for ever: noticed by ✖ .*P16
+  ok   a refusal is not looked at again: noticed by ✖ .*P16
+  ok   Stripe is asked at every press while it does not answer: noticed by ✖ .*P16
+  ok   access never ends while Stripe does not answer: noticed by ✖ .*P16
+  ok   access ends with the paid time though Stripe does not answer: noticed by ✖ .*P16
+  ok   a lesson in the new format can be given: noticed by ✖ .*P10
+  ok   a lesson in the old format can be approved: noticed by ✖ .*P10
+  ok   a child can begin a new step: noticed by ✖ .*P1[06]
+  ok   a second page is made while one is open: noticed by ✖ .*P8
+  ok   the page is made for a family that has a subscription: noticed by ✖ .*P8
+  ok   a payment not yet told of is forgotten: noticed by ✖ .*P8
+  ok   the customer is made without a word that makes it one: noticed by ✖ .*P8
+  ok   any address is passed on: noticed by ✖ .*P9
+  ok   a price charged each year is taken: noticed by ✖ .*a price that is not
+  ok   another amount is taken: noticed by ✖ .*a price that is not
+  ok   the price is looked at only to show it: noticed by ✖ .*a price that is not
+  ok   families from before have no free access: noticed by ✖ .*P11
+  ok   what Stripe says of a customer is logged: noticed by ✖ .*P12
+  ok   the page waits for Stripe: noticed by FAIL .*(a slow Stripe)
+  ok   coming back is believed: noticed by FAIL .*(proves nothing|paid, with no notice)
+  ok   every reload counts as coming back: noticed by FAIL .*(leaving Stripe|paid, with no notice)
+  ok   nothing is said of what stops: noticed by FAIL .*(without a subscription)
+  ok   one can subscribe without knowing the price: noticed by FAIL .*(without a price)
+  ok   an unanswered question is not told of: noticed by FAIL .*(does not answer)
+  ok   a failed payment is said to change nothing though access is over: noticed by FAIL .*(a failed payment that nobody)
+  ok   a later end promises no more payments: noticed by FAIL .*(a later end)
+  ok   a page that Back brought back is left as it was: noticed by FAIL .*(just as it was left)
+  ok   a child is told about paying: noticed by FAIL .*(a child is told)
+  ok   a family with free access is offered a subscription: noticed by FAIL .*(the operator gives)
+  ok   an unknown reference passes for done: noticed by FAIL .*(the operator gives)
+  ok   the part is shown with billing off: noticed by FAIL .*(with billing off)
+
+All 51 removals chosen, of 51, were noticed; 2 control(s) passed.

@@ -126,10 +126,10 @@ try {
       assert.equal(byName[name].sameSite, 'Lax', `${name} is SameSite=Lax`);
     }
     assert.equal(await laptop.eval('document.cookie'), '', 'page script cannot read the cookies');
-    // The one thing kept: a random value that changes at each sign-in or sign-out, so other tabs notice (F2-I1). It names nobody.
-    assert.deepEqual(await laptop.eval('[Object.keys(localStorage), sessionStorage.length]'), [['gek_signin_v1', 'gek_parent_until_v1'], 0], 'nothing else is kept in browser storage');
-    // The second holds how long the parent's sign-in lasts: its opaque id and a time (docs/PARENT_IDLE_SIGN_OUT.md).
-    assert.deepEqual(await laptop.eval("Object.entries(JSON.parse(localStorage.getItem('gek_parent_until_v1'))).map(([name, value]) => [name, typeof value])"), [['session', 'string'], ['until', 'number']]);
+    // Kept: a random value that changes at each sign-in or sign-out, so other tabs notice (F2-I1). It names nobody.
+    assert.deepEqual(await laptop.eval('[Object.keys(localStorage).sort(), sessionStorage.length]'), [['gek_operator_until_v1', 'gek_parent_until_v1', 'gek_signin_v1'], 0], 'nothing else is kept in browser storage');
+    // Two hold how long the parent's and the operator's sign-in last: an opaque id and a time each (docs/PARENT_IDLE_SIGN_OUT.md).
+    for (const who of ['parent', 'operator']) assert.deepEqual(await laptop.eval(`Object.entries(JSON.parse(localStorage.getItem('gek_${who}_until_v1'))).map(([name, value]) => [name, typeof value])`), [['session', 'string'], ['until', 'number']]);
     assert.match(await laptop.eval("localStorage.getItem('gek_signin_v1')"), /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
   });
 

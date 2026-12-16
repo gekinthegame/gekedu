@@ -7,7 +7,7 @@ import { lessonsCard, learningCard } from './studio.js';
 import { parentLessonsCard } from './curriculum.js';
 import { createPasskey } from './passkey.js';
 import { billingCard } from './billing.js';
-import { watchedSession, bringingCode } from './idle.js';
+import { putAway, watchedSession, bringingCode } from './idle.js';
 
 /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
 const signOut = () => { const session = watchedSession(); return api('POST', '/api/logout', session ? { session } : {}); };
@@ -141,7 +141,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
   show(
     h('div', { class: 'row spread' },
       h('h1', { id: 'dashboard-title' }, 'Parent'),
-      h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await signOut(); await refresh(); }) }, 'Sign out'),
+      h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await signOut(); putAway(); await refresh(); }) }, 'Sign out'),
     ),
     error,
 

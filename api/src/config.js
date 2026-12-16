@@ -88,7 +88,7 @@ export function validateConfig(raw) {
   try { new Intl.DateTimeFormat('en-US', { timeZone: schoolTz }); } catch { problems.push(`SCHOOL_TZ "${schoolTz}" is not a known time zone`); }
 
   const parentSessionMs = seconds(raw.PARENT_SESSION_SECONDS, 'PARENT_SESSION_SECONDS', 8 * 3600, problems);
-  // A parent is signed out after this long without use, within the limit above (docs/PARENT_IDLE_SIGN_OUT.md).
+  // A parent, and the operator, is signed out after this long without use, within the limit above (docs/PARENT_IDLE_SIGN_OUT.md).
   // The warning takes the last minute, or half of a short time. Below 10 seconds nobody could answer it.
   const parentIdleMs = seconds(raw.PARENT_IDLE_SECONDS, 'PARENT_IDLE_SECONDS', 15 * 60, problems);
   if (parentIdleMs < 10_000) problems.push('PARENT_IDLE_SECONDS must be at least 10, so that the warning can be answered');

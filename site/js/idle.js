@@ -1,16 +1,18 @@
-// A parent is signed out after a time without use: the page's part (docs/PARENT_IDLE_SIGN_OUT.md).
+// A grown-up, a parent or the operator, is signed out after a time without use: the page's part
+// (docs/PARENT_IDLE_SIGN_OUT.md). `who` is 'parent' or 'operator' throughout.
 //
-// The server decides when a parent's sign-in ends. This page holds the time the server last gave it,
+// The server decides when a grown-up's sign-in ends. This page holds the time the server last gave it,
 // tells the server when a person uses the page, warns before the time is up, and clears itself when
 // it is. It never ends a sign-in by itself: a tab that knows less than another can clear only itself.
 import { api, ApiError } from './api.js';
-import { h, act } from './ui.js';
+import { h, show, act } from './ui.js';
 
+// Each kind of grown-up has notes of its own: one browser can hold a parent's sign-in and the operator's.
 // { session, until }: the confirmed time, shared by this browser's tabs. An opaque id and a time.
-const UNTIL_KEY = 'gek_parent_until_v1';
+const UNTIL_KEY = { parent: 'gek_parent_until_v1', operator: 'gek_operator_until_v1' };
 // { session }: the sign-in whose screen was cleared for want of use. The server may still hold it, if
 // its answer to our last "in use" was lost; this browser does not go back into it without a passkey.
-const CLEARED_KEY = 'gek_parent_cleared_v1';
+const CLEARED_KEY = { parent: 'gek_parent_cleared_v1', operator: 'gek_operator_cleared_v1' };
 const MINUTE = 60_000;
 /** Presses this soon after the warning opens were aimed at what was there before. */
 const SETTLE_MS = 500;
@@ -21,7 +23,7 @@ const SETTLE_MS = 500;
 let time = Date.now();
 let seenClock = time;
 let seenRunning = performance.now();
-/** The time by which a parent's sign-in is counted on this page. */
+/** The time by which a grown-up's sign-in is counted on this page. */
 export function now() {
   const clock = Date.now();
   const running = performance.now();
@@ -31,14 +33,14 @@ export function now() {
   return time;
 }
 
-/** What is being watched: { session, limit, until, endsAt, toldAt, usedAt }, or null when no parent's screen is showing. */
+/** What is being watched: { who, session, limit, until, endsAt, toldAt, usedAt }, or null when no grown-up's screen is showing. */
 let watched = null;
 let warning = null;
 let timer = null;
 let ended = null;
 /**
- * Called when the time is up, with { codeWasMade, byChoice }. The screen must be cleared at once.
- * `byChoice`: the parent pressed "Sign out now" in the warning, and the server has ended the sign-in.
+ * Called when the time is up, with { who, codeWasMade, byChoice }. The screen must be cleared at once.
+ * `byChoice`: the person pressed "Sign out now" in the warning, and the server has ended the sign-in.
  */
 export const onIdleEnd = (handler) => { ended = handler; };
 
@@ -46,27 +48,27 @@ const warnMs = () => Math.min(MINUTE, watched.limit / 2);
 const tellMs = () => Math.min(MINUTE, watched.limit / 5);
 
 function shareTime() {
-  try { localStorage.setItem(UNTIL_KEY, JSON.stringify({ session: watched.session, until: watched.until })); } catch { /* storage refused: this tab counts alone */ }
+  try { localStorage.setItem(UNTIL_KEY[watched.who], JSON.stringify({ session: watched.session, until: watched.until })); } catch { /* storage refused: this tab counts alone */ }
 }
 /** Take a later time another tab was given for this same sign-in, if it is one the server could have given. */
 function learnFromTabs() {
   let other = null;
-  try { other = JSON.parse(localStorage.getItem(UNTIL_KEY)); } catch { /* unreadable: nothing to learn */ }
+  try { other = JSON.parse(localStorage.getItem(UNTIL_KEY[watched.who])); } catch { /* unreadable: nothing to learn */ }
   if (other?.session !== watched.session || !Number.isFinite(other.until)) return;
   if (other.until > watched.until && other.until <= Math.min(now() + watched.limit, watched.endsAt)) watched.until = other.until;
 }
 
 /** Was this sign-in's screen cleared here for want of use? It must then be ended, not shown again. */
-export function wasCleared(session) {
-  try { return JSON.parse(localStorage.getItem(CLEARED_KEY))?.session === session; } catch { return false; }
+export function wasCleared(who, session) {
+  try { return JSON.parse(localStorage.getItem(CLEARED_KEY[who]))?.session === session; } catch { return false; }
 }
 
 /** Call `handler` when another tab takes away the note of a cleared screen, because its sign-in is in use there. */
 export function onReopened(handler) {
-  window.addEventListener('storage', (event) => { if (event.key === CLEARED_KEY && event.newValue === null) handler(); });
+  window.addEventListener('storage', (event) => { if (Object.values(CLEARED_KEY).includes(event.key) && event.newValue === null) handler(); });
 }
 
-// While a tab shows a parent's screen it holds a lock named after the sign-in. The browser gives the
+// While a tab shows a grown-up's screen it holds a lock named after the sign-in. The browser gives the
 // lock up by itself when the tab is closed or breaks, so unlike a note in storage it is never out of date.
 const lockOf = (session) => `gek_parent_shown_${session}`;
 let letGo = null;
@@ -81,37 +83,44 @@ export async function isShownElsewhere(session) {
 
 /** The sign-in whose screen this tab is showing, or null. */
 export const watchedSession = () => watched?.session ?? null;
+/** Whose screen this tab is showing: 'parent', 'operator' or null. */
+export const watchedWho = () => watched?.who ?? null;
+
+/** End this one sign-in, and no other, however late the server gets to it. */
+export const endSignIn = (who, session) => api('POST', '/api/logout', who === 'operator' ? { session, operator: true } : { session });
 
 let codesAsked = 0;
-/** Wait for a reply that brings a new recovery code. If the time runs out meanwhile, the parent must be told of that code. */
+/** Wait for a reply that brings a new recovery code. If the time runs out meanwhile, the person must be told of that code. */
 export async function bringingCode(reply) {
   codesAsked += 1;
   try { return await reply; } finally { codesAsked -= 1; }
 }
 
 /** The server has just confirmed that a person is using this sign-in in this tab, so another tab's clearing does not close it. */
-function reopen(session) {
-  try { if (wasCleared(session)) localStorage.removeItem(CLEARED_KEY); } catch { /* storage refused: there is no note */ }
+function reopen({ who, session }) {
+  try { if (wasCleared(who, session)) localStorage.removeItem(CLEARED_KEY[who]); } catch { /* storage refused: there is no note */ }
 }
 
 /** The time is up: forget the sign-in, then clear the screen. Nothing is sent. */
 function end({ byChoice = false } = {}) {
+  const { who } = watched;
   const codeWasMade = codesAsked > 0 || Boolean(document.getElementById('recovery-code'));
-  try { localStorage.setItem(CLEARED_KEY, JSON.stringify({ session: watched.session })); } catch { /* storage refused: see the design, section 5 */ }
+  try { localStorage.setItem(CLEARED_KEY[who], JSON.stringify({ session: watched.session })); } catch { /* storage refused: see the design, section 5 */ }
   stopWatching();
-  ended?.({ codeWasMade, byChoice });
+  ended?.({ who, codeWasMade, byChoice });
 }
 
 /**
- * Watch the parent's sign-in that a reply described, counting from when its request was sent.
+ * Watch the sign-in that a reply described, counting from when its request was sent.
+ * @param {'parent' | 'operator'} who
  * @param {{ sessionId: string, idle: { limitMs: number, leftMs: number, endsInMs: number } }} reply
  * @param {number} sentAt
  * @returns {boolean} false if the time is already up: the screen was cleared, and nothing may be drawn over it
  */
-export function watchParent({ sessionId, idle }, sentAt) {
+export function watch(who, { sessionId, idle }, sentAt) {
   if (watched?.session !== sessionId) {
     stopWatching();
-    watched = { session: sessionId, limit: idle.limitMs, until: 0, endsAt: 0, toldAt: 0, usedAt: null };
+    watched = { who, session: sessionId, limit: idle.limitMs, until: 0, endsAt: 0, toldAt: 0, usedAt: null };
     holdLock(sessionId);
   }
   watched.until = Math.max(watched.until, sentAt + idle.leftMs);
@@ -121,13 +130,23 @@ export function watchParent({ sessionId, idle }, sentAt) {
   return watched !== null;
 }
 
-/** No parent's screen is showing any more, or the sign-in is another one. */
+/** No grown-up's screen is showing any more, or the sign-in is another one. */
 export function stopWatching() {
   clearTimeout(timer);
   watched = null;
   letGo?.();
   letGo = null;
   closeWarning();
+}
+
+/**
+ * A grown-up's screen is left: it goes at once, before the server is asked what comes next. That answer
+ * can be slow, and meanwhile nothing would be counting the time of what still stood there (audit
+ * findings OI-1 to OI-3).
+ */
+export function putAway() {
+  stopWatching();
+  show(h('p', { class: 'muted', id: 'one-moment', role: 'status' }, 'One moment…'));
 }
 
 /** Compare the time with the clock and do what is due. Safe to call at any moment. */
@@ -158,14 +177,14 @@ function tellWaitingUse() {
 
 /** Tell the server a person is using this sign-in. Only its answer lengthens the time. */
 async function tell() {
-  const { session } = watched;
+  const { who, session } = watched;
   const sentAt = now();
   watched.toldAt = sentAt;
   try {
-    const said = await api('POST', '/api/parent/active', { session }, { anyScreen: true });
+    const said = await api('POST', `/api/${who}/active`, { session }, { anyScreen: true });
     if (watched?.session !== session) return;   // cleared meanwhile: the lock stays
-    reopen(session);
-    watchParent(said, sentAt);
+    reopen(watched);
+    watch(who, said, sentAt);
   } catch (err) {
     // The server had already ended it.
     if (err instanceof ApiError && err.status === 401 && watched?.session === session) end();
@@ -179,7 +198,7 @@ function used(event) {
   if (now() >= watched.until) {
     look();
     if (watched) return;
-    // The first press after the time was up finds the parent signed out, and does nothing else.
+    // The first press after the time was up finds them signed out, and does nothing else.
     event.stopImmediatePropagation();
     if (event.cancelable) event.preventDefault();
     return;
@@ -203,7 +222,7 @@ const inWords = (ms) => { const seconds = Math.max(1, Math.round(ms / 1000)); re
 
 function openWarning(left) {
   if (warning) return;
-  const { session } = watched;
+  const { who, session } = watched;
   const lasting = watched.endsAt > watched.until + 1000;   // false when the longest time a sign-in may last is what is running out
   const openedAt = now();
   const error = h('p', { class: 'error', id: 'idle-error', role: 'alert' });
@@ -216,7 +235,7 @@ function openWarning(left) {
       : `You have been signed in for as long as one sign-in lasts. You will be signed out in ${inWords(left)}. Then sign in again to go on.`),
     h('div', { class: 'row' },
       lasting ? h('button', { id: 'idle-stay', type: 'button', onclick: onPress(tell) }, 'Stay signed in') : null,
-      h('button', { class: 'plain', id: 'idle-leave', type: 'button', onclick: onPress(async () => { await api('POST', '/api/logout', { session }); end({ byChoice: true }); }) }, 'Sign out now')),
+      h('button', { class: 'plain', id: 'idle-leave', type: 'button', onclick: onPress(async () => { await endSignIn(who, session); end({ byChoice: true }); }) }, 'Sign out now')),
     error);
   // Escape must not answer it either. A browser may close a dialog on a second Escape all the same.
   warning.addEventListener('cancel', (e) => e.preventDefault());
@@ -239,4 +258,4 @@ countUseIn(window);
 document.addEventListener('visibilitychange', look);
 window.addEventListener('focus', look);
 window.addEventListener('pageshow', look);
-window.addEventListener('storage', (event) => { if (event.key === UNTIL_KEY) look(); });
+window.addEventListener('storage', (event) => { if (watched && event.key === UNTIL_KEY[watched.who]) look(); });

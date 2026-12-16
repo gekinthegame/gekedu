@@ -188,9 +188,15 @@ try {
     await tell('customer.subscription.updated', subscription);
     await toHome();
     await state(/^Your subscription ends on \w+ \d+, \d{4}\. Until then it goes on as before, and so do its monthly payments\.$/);
+  });
+
+  await step('a page that Back brought back just as it was left is drawn again with what is true now', async () => {
     Object.assign(subscription, { cancel_at_period_end: true, cancel_at: null });
     await tell('customer.subscription.updated', subscription);
-    await toHome();
+    // Chrome keeps no page for Back while a check looks in on it, so the page is told here that it was kept.
+    await home.eval("window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); true");
+    await state(/^You have ended your subscription\. It still works until/);
+    assert.deepEqual(home.problems, []);
   });
 
   await step('when Stripe does not answer, what it told us last stays, with a word about it', async () => {
