@@ -6,9 +6,10 @@ import { h, show, when, act } from './ui.js';
 import { operatorLibraryCard } from './studio.js';
 import { operatorLessonsCard } from './lessons.js';
 import { createPasskey, usePasskey } from './passkey.js';
+import { now, watch, stopWatching, bringingCode, endSignIn } from './idle.js';
 
 /** The first visit: the one-time setup code makes the operator's passkey. */
-function setUpScreen({ error, recoveryCodeScreen, noPasskeys }) {
+function setUpScreen({ error, newCode, noPasskeys }) {
   const code = h('input', { type: 'password', id: 'operator-code', autocomplete: 'off', required: true });
   const button = h('button', { id: 'operator-setup', type: 'submit' }, 'Create the operator passkey');
   return show(
@@ -19,8 +20,10 @@ function setUpScreen({ error, recoveryCodeScreen, noPasskeys }) {
         e.preventDefault();
         act(button, error, async () => {
           const begin = await api('POST', '/api/operator/setup/begin', { setupCode: code.value });
-          const done = await api('POST', '/api/operator/setup/finish', { challengeId: begin.challengeId, credential: await createPasskey(begin.publicKey) });
-          recoveryCodeScreen(done.recoveryCode, 'The operator is set up', { note: "This code is the operator's own. It is separate from any family's recovery code." });
+          const credential = await createPasskey(begin.publicKey);
+          const sentAt = now();
+          const done = await api('POST', '/api/operator/setup/finish', { challengeId: begin.challengeId, credential });
+          newCode('operator', done, sentAt, 'The operator is set up', { note: "This code is the operator's own. It is separate from any family's recovery code." });
         });
       },
     },
@@ -32,12 +35,12 @@ function setUpScreen({ error, recoveryCodeScreen, noPasskeys }) {
 }
 
 /** After the recovery code was accepted: a new passkey finishes the way back in. */
-function newPasskeyScreen({ error, signOut, newPasskey, recoveryCodeScreen }) {
+function newPasskeyScreen({ error, signOut, newPasskey, newCode }) {
   return show(
     h('h1', {}, 'Create a new operator passkey'),
     h('div', { class: 'card' },
       h('p', {}, "The operator's recovery code was accepted. Create a new passkey to finish. You will get a new recovery code."),
-      h('button', { id: 'operator-new-passkey', onclick: (e) => act(e.currentTarget, error, async () => { const done = await newPasskey('Recovery passkey'); recoveryCodeScreen(done.recoveryCode, 'The operator is back in'); }) }, 'Create new passkey'),
+      h('button', { id: 'operator-new-passkey', onclick: (e) => act(e.currentTarget, error, async () => { const { done, sentAt } = await newPasskey('Recovery passkey'); newCode('operator', done, sentAt, 'The operator is back in'); }) }, 'Create new passkey'),
       h('button', { class: 'plain', id: 'operator-cancel', onclick: signOut }, 'Cancel'),
       error),
   );
@@ -103,26 +106,40 @@ async function operatorHome({ error, render, signOut, newPasskey, recoveryCodeSc
     h('section', { class: 'card' },
       h('h2', {}, "Operator's recovery code"),
       h('p', {}, `Created ${when(data.recoveryCodeCreatedAt)}. It is not shown again.`),
-      h('button', { class: 'plain', id: 'operator-rotate', onclick: (e) => act(e.currentTarget, error, async () => { const r = await api('POST', '/api/operator/recovery-code/rotate'); recoveryCodeScreen(r.recoveryCode, "New operator recovery code"); }) }, 'Replace recovery code')),
+      h('button', { class: 'plain', id: 'operator-rotate', onclick: (e) => act(e.currentTarget, error, async () => { const r = await bringingCode(api('POST', '/api/operator/recovery-code/rotate')); recoveryCodeScreen(r.recoveryCode, "New operator recovery code"); }) }, 'Replace recovery code')),
   );
 }
 
 /**
  * @param {() => Promise<void>} render draws the page again from the current state
  * @param {(code: string, title: string, options?: { note?: string }) => void} recoveryCodeScreen shows a new recovery code once
+ * @param {(who: 'operator', done: object, sentAt: number, title: string, options?: { note?: string }) => void} newCode the same for a reply that also signed the operator in
+ * @param {(who: 'operator', session: string) => Promise<'open' | 'passkey' | 'again'>} wayIn whether this page may show that sign-in's screen
  * @param {() => (Node | null)} noPasskeys a line saying this browser has no passkeys, when it has none
  */
-export async function operatorView({ render, recoveryCodeScreen, noPasskeys }) {
+export async function operatorView(tools) {
+  const { render } = tools;
+  const askedAt = now();
   const session = await api('GET', '/api/session');
   const error = h('p', { class: 'error', id: 'operator-error', role: 'alert' });
-  const signOut = (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout', { operator: true }); await render(); });
+  const signOut = (e) => act(e.currentTarget, error, async () => { await endSignIn('operator', session.operatorSessionId); await render(); });
   const newPasskey = async (label) => {
     const begin = await api('POST', '/api/operator/passkeys/begin');
-    return api('POST', '/api/operator/passkeys/finish', { challengeId: begin.challengeId, credential: await createPasskey(begin.publicKey), label });
+    const credential = await createPasskey(begin.publicKey);
+    const sentAt = now();
+    return { sentAt, done: await api('POST', '/api/operator/passkeys/finish', { challengeId: begin.challengeId, credential, label }) };
   };
-  const ctx = { error, render, signOut, newPasskey, recoveryCodeScreen, noPasskeys };
+  const ctx = { ...tools, error, signOut, newPasskey };
+  if (session.operator === 'operator') {
+    const way = await tools.wayIn('operator', session.operatorSessionId);
+    if (way === 'again') return operatorView(tools);
+    if (way === 'passkey') return signInScreen(ctx);
+    // Too late already: the page was cleared and says so.
+    if (!watch('operator', { sessionId: session.operatorSessionId, idle: session.operatorIdle }, askedAt)) return null;
+    return operatorHome(ctx);
+  }
+  stopWatching();
   if (!session.operatorSetUp) return setUpScreen(ctx);
   if (session.operator === 'operator-recovery') return newPasskeyScreen(ctx);
-  if (session.operator !== 'operator') return signInScreen(ctx);
-  return operatorHome(ctx);
+  return signInScreen(ctx);
 }

@@ -1,4 +1,4 @@
-// Each safeguard of the parent's sign-out after a time without use is taken out of a scratch copy in
+// Each safeguard of the parent's and the operator's sign-out after a time without use is taken out of a scratch copy in
 // turn; a named test must then fail (docs/PARENT_IDLE_SIGN_OUT.md, check I17). The removals from the
 // page are run in real Chrome. First the tests are run on the unchanged copy and must pass. The
 // repository itself is never changed.
@@ -20,12 +20,15 @@ const LATE_TESTS = ['--test', 'tests/unit/late-sign-out.test.mjs'];
 const CHROME_TESTS = ['tests/browser/parent-idle.e2e.mjs'];
 const TAB_TESTS = ['tests/browser/parent-idle-tabs.e2e.mjs'];
 const LAST_TESTS = ['tests/browser/parent-idle-late.e2e.mjs'];
+const OPERATOR_TESTS = ['--test', 'tests/unit/operator-idle.test.mjs'];
+const DESK_TESTS = ['tests/browser/operator-idle.e2e.mjs'];
+const DESK = 'site/js/operator-view.js';
 const APP = 'api/src/app.js';
 const IDLE = 'api/src/parent-idle.js';
 const PAGE = 'site/js/idle.js';
 const SCREENS = 'site/js/app.js';
 const server = (name, file, from, to, expect) => ({ name, file, from, to, run: SERVER_TESTS, expect });
-const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: /^I2[4-7]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
+const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('O') ? DESK_TESTS : /^I2[4-7]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
 
 const TRIES = 6;
 const PASSKEY_REFUSED = /The passkey request was cancelled or timed out/;
@@ -36,12 +39,12 @@ const ONLY = onlyAt === -1 ? null : new RegExp(process.argv[onlyAt + 1]);
 const report = (line) => process.stdout.write(`${line}\n`);
 
 const REMOVALS = [
-  server('the server does not end a sign-in for want of use', APP, "row.role === 'parent' && idleEnded(c, row.active_at)", "row.role === 'nobody' && idleEnded(c, row.active_at)", /✖ I1:/),
-  server('the limit applies to every kind of sign-in', APP, "row.role === 'parent' && idleEnded(c, row.active_at)", 'idleEnded(c, row.active_at)', /✖ I5:/),
+  server('the server does not end a sign-in for want of use', APP, "endsIdle(row.role) && idleEnded(c, row.active_at)", "row.role === 'nobody' && idleEnded(c, row.active_at)", /✖ I1:/),
+  server('the limit applies to every kind of sign-in', APP, "endsIdle(row.role) && idleEnded(c, row.active_at)", 'idleEnded(c, row.active_at)', /✖ I5:/),
   server('the limit is reached one moment late', IDLE, '=> activeAt <= c.now - c.config.parentIdleMs;', '=> activeAt < c.now - c.config.parentIdleMs;', /✖ I1:/),
   server('a sign-in found ended is refused but not removed', APP, 'return again || await removeIdle(c, tokenHash) ? null : resolveSession(c, cookieName, true);', 'return null;', /✖ I2: once/),
   server('one lengthened meanwhile is refused all the same', APP, 'return again || await removeIdle(c, tokenHash) ? null : resolveSession(c, cookieName, true);', 'await removeIdle(c, tokenHash); return null;', /✖ I2: once/),
-  server('a sign-in lengthened meanwhile is removed', IDLE, "WHERE token_hash = ? AND role = 'parent' AND COALESCE(active_at, created_at) <= ?\", tokenHash, c.now - c.config.parentIdleMs,", "WHERE token_hash = ? AND role = 'parent' AND ? > 0\", tokenHash, c.now,", /✖ I2: once/),
+  server('a sign-in lengthened meanwhile is removed', IDLE, "WHERE token_hash = ? AND role IN ('parent', 'operator') AND COALESCE(active_at, created_at) <= ?\", tokenHash, c.now - c.config.parentIdleMs,", "WHERE token_hash = ? AND role = 'parent' AND ? > 0\", tokenHash, c.now,", /✖ I2: once/),
   server('the time of renewal is when the request came in', IDLE, 'const now = c.clock();', 'const now = c.now;', /✖ I2: a sign-in/),
   server('the time of last use can move back', IDLE, 'active_at = MAX(COALESCE(active_at, created_at), ?)', 'active_at = ?', /✖ I2: a sign-in/),
   server('renewal does not look at the 8-hour limit again', IDLE, 'AND expires_at > ? AND COALESCE(active_at, created_at) > ?', 'AND ? > 0 AND COALESCE(active_at, created_at) > ?', /✖ I2: a sign-in/),
@@ -53,8 +56,8 @@ const REMOVALS = [
   server('every request counts as use', APP, "  // A student session is only valid on", "  if (row.role === 'parent') await crossFamily(c.db, 'resolve-session').run('UPDATE session SET active_at = ? WHERE token_hash = ?', c.now, tokenHash);\n  // A student session is only valid on", /✖ I3:/),
   server('everyone is told a time left', APP, "idle: s?.role === 'parent' ? idleFor(c, s) : null,", 'idle: s ? idleFor(c, s) : null,', /✖ I7:/),
   server('signing in does not say the time left', IDLE, "({ sessionId: session.publicId, idle: idleFor(c, { activeAt: c.now, expiresAt: session.expiresAt }) })", '({})', /✖ I7:/),
-  server('sign-ins that ended are never cleared away', APP, " OR (role = 'parent' AND COALESCE(active_at, created_at) <= ?)\", c.now, c.now - c.config.parentIdleMs);", '", c.now);', /✖ sign-ins that ended/),
-  server('sign-ins that have not ended are cleared away', APP, "OR (role = 'parent' AND COALESCE(active_at, created_at) <= ?)\", c.now, c.now - c.config.parentIdleMs);", "OR (role = 'parent' AND ? > 0)\", c.now, c.now);", /✖ sign-ins that ended/),
+  server('sign-ins that ended are never cleared away', APP, " OR (role IN ('parent', 'operator') AND COALESCE(active_at, created_at) <= ?)\", c.now, c.now - c.config.parentIdleMs);", '", c.now);', /✖ sign-ins that ended/),
+  server('sign-ins that have not ended are cleared away', APP, "OR (role IN ('parent', 'operator') AND COALESCE(active_at, created_at) <= ?)\", c.now, c.now - c.config.parentIdleMs);", "OR (role = 'parent' AND ? > 0)\", c.now, c.now);", /✖ sign-ins that ended/),
   { name: 'a sign-out\'s reply removes the cookie', file: APP, from: '  return { ok: true, ended: true };', to: "  c.setCookies.push(cookie(which, '', { maxAgeSeconds: 0, secure: c.config.cookieSecure }));\n  return { ok: true, ended: true };", run: LATE_TESTS, expect: /✖ I19:/ },
 
   chrome('no warning is given', PAGE, '    openWarning(left);\n', '', 'I8 the warning'),
@@ -65,46 +68,61 @@ const REMOVALS = [
   chrome('Stay closes the box without the server\'s word', PAGE, 'onclick: onPress(tell) }', 'onclick: onPress(async () => { watched.until += watched.limit; look(); await tell(); }) }', 'I12'),
   chrome('Stay is offered when the 8 hours run out', PAGE, 'const lasting = watched.endsAt > watched.until + 1000;', 'const lasting = true;', 'I8 Sign out now'),
   chrome('the screen is not cleared at the limit', PAGE, '  if (left <= 0) { end(); return; }\n', '  if (left <= 0) return;\n', 'I9 at the limit'),
-  chrome('the time is counted from when the reply came', SCREENS, 'if (!watchParent(session, sentAt)) return null;', 'if (!watchParent(session, now())) return null;', 'I9 the time'),
+  chrome('the time is counted from when the reply came', SCREENS, "if (!watch('parent', session, sentAt)) return null;", "if (!watch('parent', session, now())) return null;", 'I9 the time'),
   chrome('moving the mouse is use', PAGE, "for (const type of ['pointerdown', 'keydown', 'click'])", "for (const type of ['pointermove', 'pointerdown', 'keydown', 'click'])", 'use is told'),
   chrome('a held key is use', PAGE, 'if (warning || event.repeat || !event.isTrusted) return;', 'if (warning || !event.isTrusted) return;', 'use is told'),
   chrome('a script\'s press is use', PAGE, 'if (warning || event.repeat || !event.isTrusted) return;', 'if (warning || event.repeat) return;', 'use is told'),
   chrome('every use is sent at once', PAGE, 'Math.max(0, watched.toldAt + tellMs() - now())', '0', 'use is told'),
   chrome('use within the minute is never sent', PAGE, '  if (fresh) tell()', '  if (fresh && watched.toldAt === 0) tell()', 'use is told'),
   chrome('a tab does not learn the time of the others', PAGE, '  learnFromTabs();\n', '', 'I10 two tabs'),
-  chrome('a tab that clears itself ends the sign-in on the server', PAGE, '  stopWatching();\n  ended?.({ codeWasMade, byChoice });', "  const { session } = watched;\n  stopWatching();\n  ended?.({ codeWasMade, byChoice });\n  api('POST', '/api/logout', { session }, { anyScreen: true }).catch(() => {});", 'I9 at the limit|I10 a tab'),
+  chrome('a tab that clears itself ends the sign-in on the server', PAGE, '  stopWatching();\n  ended?.({ who, codeWasMade, byChoice });', "  const { session } = watched;\n  stopWatching();\n  ended?.({ who, codeWasMade, byChoice });\n  api('POST', '/api/logout', { session }, { anyScreen: true }).catch(() => {});", 'I9 at the limit|I10 a tab'),
   chrome('the first press after the limit is let through', PAGE, '    event.stopImmediatePropagation();\n    if (event.cancelable) event.preventDefault();\n', '', 'I11'),
   chrome('a press does not look at the clock first', PAGE, '  if (now() >= watched.until) {', '  if (now() < 0) {', 'I11'),
   chrome('use from before the sleep is sent after it', PAGE, 'const fresh = now() - watched.usedAt <= tellMs() * 1.25;', 'const fresh = true;', 'I11'),
-  chrome('a cleared screen is not a lock', SCREENS, "session.role === 'parent' && wasCleared(session.sessionId)", "session.role === 'nobody' && wasCleared(session.sessionId)", 'I21'),
-  chrome('a sign-in another tab shows is ended all the same', SCREENS, '    if (shown) {\n', '    if (shown && !session.sessionId) {\n', 'I25 the cleared'),
-  chrome('a closed tab still counts as showing it', SCREENS, '    if (shown) {\n', '    if (shown || session.sessionId) {\n', 'I25 (the busy|if the busy)'),
+  chrome('a cleared screen is not a lock', SCREENS, "if (!wasCleared(who, session)) return 'open';", "return 'open';", 'I21'),
+  chrome('a sign-in another tab shows is ended all the same', SCREENS, '  if (shown) {\n', '  if (shown && !session) {\n', 'I25 the cleared'),
+  chrome('a closed tab still counts as showing it', SCREENS, '  if (shown) {\n', '  if (shown || session) {\n', 'I25 (the busy|if the busy)'),
   chrome('the cleared tab does not learn that the sign-in is in use', SCREENS, 'onReopened(() => { if (keptOutOf) render(); });', '', 'I25 the cleared'),
   chrome('a late sign-out is told as a change of sign-in', 'site/js/api.js', "if (path === '/api/logout' && body?.session && !isLatestChange(announced)) announceSignInEnded(body.session);\n      else announceSignInChange();", 'announceSignInChange();', 'I26 a sign-out'),
   chrome('a late sign-out is told to nobody', 'site/js/api.js', 'announceSignInEnded(body.session);', ';', 'I26 a tab'),
   chrome('the sign-in that ended is not looked at', SCREENS, 'if (watchedSession() === session) signInMovedElsewhere();', '', 'I26 a tab'),
-  chrome('the parent\'s page is asked for after the time is up', SCREENS, 'if (!watchParent(session, sentAt)) return null;', 'watchParent(session, sentAt);', 'I24'),
-  chrome('a new code is drawn after the time is up', SCREENS, 'if (watchParent(done, sentAt)) recoveryCodeScreen', 'watchParent(done, sentAt); if (done) recoveryCodeScreen', 'I24'),
+  chrome('the parent\'s page is asked for after the time is up', SCREENS, "if (!watch('parent', session, sentAt)) return null;", "watch('parent', session, sentAt);", 'I24'),
+  chrome('a new code is drawn after the time is up', SCREENS, 'if (watch(who, done, sentAt)) recoveryCodeScreen', 'watch(who, done, sentAt); if (done) recoveryCodeScreen', 'I24'),
   chrome('a replaced code that came too late is not spoken of', 'site/js/parent-home.js', "await bringingCode(api('POST', '/api/parent/recovery-code/rotate'))", "await api('POST', '/api/parent/recovery-code/rotate')", 'I24'),
-  chrome('a new family whose page was cleared is offered to make another', SCREENS, "history.replaceState(history.state, '', '#/parent'); return render();", 'return render();', 'I24'),
+  chrome('a new family whose page was cleared is offered to make another', SCREENS, "history.replaceState(history.state, '', `#/${who}`); return render();", 'return render();', 'I24'),
   chrome('the cleared page claims a sign-out', SCREENS, "'This page was closed'", "'You are signed out'", 'I27'),
-  chrome('a use the server confirms does not lift another tab\'s lock', PAGE, '    reopen(session);\n', '', 'I22'),
+  chrome('a use the server confirms does not lift another tab\'s lock', PAGE, '    reopen(watched);\n', '', 'I22'),
   chrome('a late reply is drawn over the cleared screen', SCREENS, 'onIdleEnd((what) => {\n  supersede();\n', 'onIdleEnd((what) => {\n', 'I13'),
-  chrome('a child\'s page is watched as the parent\'s', SCREENS, '  if (!onParentPage()) stopWatching();\n', '', 'I14'),
+  chrome('a child\'s page is watched as the parent\'s', SCREENS, '  if (watchedWho() !== grownUpHere()) stopWatching();\n', '', 'I14'),
   chrome('what happens in a print frame is not seen', 'site/js/print-view.js', '      countUseIn(doc);   // what happens inside a frame is not seen outside it\n', '', 'I15'),
   chrome('what is behind the warning can be reached', PAGE, '  warning.showModal();\n}\nfunction closeWarning', '  warning.show();\n}\nfunction closeWarning', 'I8 the warning|I16'),
   chrome('the warning is wider than a small phone', 'site/style.css', 'width: min(30rem, calc(100vw - 2rem)); max-height', 'width: 30rem; max-width: none; max-height', 'I16'),
   chrome('a lost recovery code is not spoken of', PAGE, "const codeWasMade = codesAsked > 0 || Boolean(document.getElementById('recovery-code'));", 'const codeWasMade = codesAsked > 0;', 'a new recovery code'),
-  chrome('a new account is not watched until its next screen', SCREENS, "credential });\n          newCode(done, sentAt, 'Your family", "credential });\n          recoveryCodeScreen(done.recoveryCode, 'Your family", 'on its own timers'),
+  chrome('a new account is not watched until its next screen', SCREENS, "credential });\n          newCode('parent', done, sentAt, 'Your family", "credential });\n          recoveryCodeScreen(done.recoveryCode, 'Your family", 'on its own timers'),
   chrome('the page never looks by itself', PAGE, '    timer = setTimeout(look, left);\n', '', 'on its own timers'),
   chrome('the computer\'s clock alone is believed', PAGE, 'Math.max(clock - seenClock, running - seenRunning)', 'clock - seenClock', 'on its own timers'),
   chrome('the running clock alone is believed', PAGE, 'Math.max(clock - seenClock, running - seenRunning)', 'running - seenRunning', 'I8 the warning'),
   chrome('the setting is not passed to the server', 'tools/dev-server.mjs', '    PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,\n', '', 'on its own timers'),
+
+  // The operator's own part (checks O1 to O10). What both share is taken out above.
+  { name: 'the operator is left out of the rule', file: IDLE, from: "role === 'parent' || role === 'operator'", to: "role === 'parent'", run: OPERATOR_TESTS, expect: /✖ O1:/ },
+  { name: 'an operator\'s sign-in found ended is not removed', file: IDLE, from: "AND role IN ('parent', 'operator') AND COALESCE(active_at, created_at) <= ?", to: "AND role = 'parent' AND COALESCE(active_at, created_at) <= ?", run: OPERATOR_TESTS, expect: /✖ O[12]:/ },
+  { name: 'the operator\'s use is not taken', file: IDLE, from: "AND role IN ('parent', 'operator') AND expires_at > ?", to: "AND role = 'parent' AND expires_at > ?", run: OPERATOR_TESTS, expect: /✖ O2:/ },
+  { name: 'an operator\'s recovery sign-in may be lengthened', file: IDLE, from: "route('POST', '/api/operator/active', OPERATOR, inUse);", to: "route('POST', '/api/operator/active', [...OPERATOR, 'operator-recovery'], inUse);", run: OPERATOR_TESTS, expect: /✖ O4:/ },
+  { name: 'operators\' sign-ins that ended are not cleared away', file: APP, from: "OR (role IN ('parent', 'operator') AND", to: "OR (role = 'parent' AND", run: OPERATOR_TESTS, expect: /✖ O5:/ },
+  { name: 'an operator\'s recovery is told a time', file: APP, from: "operatorIdle: operator?.role === 'operator' ?", to: 'operatorIdle: operator ?', run: OPERATOR_TESTS, expect: /✖ O4:/ },
+  chrome('a late code of the operator is not spoken of', DESK, "await bringingCode(api('POST', '/api/operator/recovery-code/rotate'))", "await api('POST', '/api/operator/recovery-code/rotate')", 'O6'),
+  chrome('the operator is led to the parent\'s sign-in', SCREENS, "`#/${who}`); return render();", "'#/parent'); return render();", 'O6'),
+  chrome('the operator\'s page is not watched', DESK, "if (!watch('operator', { sessionId: session.operatorSessionId, idle: session.operatorIdle }, askedAt)) return null;", '', 'O6|O7'),
+  chrome('the operator\'s use is told as a parent\'s', PAGE, '`/api/${who}/active`', "'/api/parent/active'", 'O7'),
+  chrome('the operator\'s cleared page is not a lock', DESK, "const way = await tools.wayIn('operator', session.operatorSessionId);", "const way = 'open';", 'O8'),
+  chrome('the operator\'s sign-out does not name its sign-in', DESK, "await endSignIn('operator', session.operatorSessionId);", "await api('POST', '/api/logout', { operator: true });", 'O9'),
+  chrome('a parent and the operator share one note of time', PAGE, "operator: 'gek_operator_cleared_v1'", "operator: 'gek_parent_cleared_v1'", 'O10'),
 ];
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-parent-idle-removals-'));
 let failed = 0;
-const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS], ['late-reply browser', LAST_TESTS]]
+const kinds = [['server', SERVER_TESTS], ['late sign-out', LATE_TESTS], ['browser', CHROME_TESTS], ['two-tab browser', TAB_TESTS], ['late-reply browser', LAST_TESTS], ['operator server', OPERATOR_TESTS], ['operator browser', DESK_TESTS]]
   .filter(([, args]) => !process.argv.includes('--no-browser') || args[0] === '--test');
 const chosen = REMOVALS.filter((r) => kinds.some(([, args]) => args === r.run) && (!ONLY || ONLY.test(r.name)));
 try {

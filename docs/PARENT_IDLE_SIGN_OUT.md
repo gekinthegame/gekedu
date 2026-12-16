@@ -1,8 +1,10 @@
-# Parent sign-out after a time without use
+# Sign-out of parents and the operator after a time without use
 
 **Owner's word:** asked for on November 30; "yes start the auto parent sign out" on December 15, 2026.
 **State:** design, revised after Chad's reviews of the design (room messages #693 and #699) and of the
 first build (#791, #795, #796).
+
+The parents' part was accepted on 2026-12-15 (room #871). Section 6 adds the operator.
 
 ## 1. What it is for
 
@@ -20,7 +22,7 @@ It does not help in the first minutes after the parent walks away. "Sign out" st
 | Warning | In the last minute (or the last half of a set time under two minutes) a box says "Are you still there?", when the sign-out comes, with **Stay signed in** and **Sign out now** |
 | After the time | The screen is cleared at once and says why, with a button to sign in again |
 | The 8-hour limit | Unchanged. Use never extends a sign-in past it |
-| Who | Parents. Children, the operator and the 15-minute recovery sign-in keep the rules they have |
+| Who | Parents and, by the parent's decision of 2026-12-15, the operator (section 6). Children and the 15-minute recovery sign-ins keep the rules they have |
 
 15 minutes and 1 minute were agreed by the parent on 2026-12-15: long enough to read a lesson without touching anything, short
 enough to matter. The owner may set other numbers.
@@ -124,8 +126,8 @@ opened from it, and the screen that shows a new recovery code.
 10. **A sign-out that is over late.** Every tab is told twice that the sign-in changes, before a sign-out
    is sent and when it is over. If someone has signed in between the two, the second word would clear the
    newcomer's page. A sign-out therefore names its sign-in, and if another change was announced
-   meanwhile, only tabs still showing the one that ended are cleared. The operator's sign-out has no such
-   name yet and works as before.
+   meanwhile, only tabs still showing the one that ended are cleared. The operator's sign-out
+   names its sign-in too.
 
 **The warning** is an `alertdialog`. It says how long is left when it opens and is not read out every
 second. The focus goes to its heading, not to a button, so a key that is being held or typed answers
@@ -144,9 +146,29 @@ the cookie. If it arrives late, after the next person has signed in, it removes 
 sign-in it meant is already gone from the server, so the reply need not touch the cookie at all. This is
 corrected in a commit of its own.
 
-## 6. Not in this slice
+## 6. The operator
 
-The operator's sign-in (the parent decided on 2026-12-15 that it gets the same rule; it is the next slice, not part of this one). A choice of time for
+The operator can turn family sign-up on and release or withdraw lessons, so a page left open matters as
+much as a parent's. It follows sections 2 to 5 word for word, with the same code and the same setting;
+where they say "parent", read "operator". Only this is its own:
+
+- **In use:** `POST /api/operator/active { session }`, with the operator's own cookie. A browser can hold a
+  parent's and the operator's sign-in at once. Each has its own time, and use of one never lengthens the
+  other.
+- **What a page is told:** `GET /api/session` gains `operatorSessionId`, and `operatorIdle` while the
+  operator is signed in. The replies of setting up, signing in and a finished recovery carry `sessionId`
+  and `idle`.
+- **Notes in the browser** are separate: `gek_operator_until_v1` and `gek_operator_cleared_v1`.
+- **After the time** the button leads to the operator's sign-in. A new operator recovery code that came
+  too late or was on the screen is spoken of in the same way.
+- **No new migration:** the column of 0011 serves. A sign-in from before counts from when it was made.
+
+As before, a sign-in or sign-out of any kind clears the other grown-ups' pages in that browser with "The
+sign-in on this computer changed". Being cleared for want of use is not one: it disturbs nobody.
+
+## 6a. Not in this slice
+
+A choice of time for
 each family. A quick lock that keeps the parent's place. Any change to children's sign-ins, where
 leaving work for a while is normal. The warning's final look is AG's; it is built plain here.
 
@@ -169,7 +191,7 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | I28 | The clock set back on an open page lengthens nothing; the shortest set time (10 s) leaves a warning that can be answered, a shorter one is refused at the start | Chrome, unit |
 | I3 | Parent requests without "in use", and `GET /api/session`, do not move the limit | unit, clock |
 | I4 | "In use" that names another sign-in is refused and moves neither; a child, the operator, a recovery sign-in and a visitor are refused | unit, route list |
-| I5 | A child's, the operator's and a recovery sign-in last exactly as long as before | unit, clock |
+| I5 | A child's and a recovery sign-in last exactly as long as before | unit, clock |
 | I6 | The upgrade keeps every earlier row; a sign-in from before it ends by its creation time; a backup is kept | upgrade test |
 | I7 | `idle` is given to parents only and names nobody; the setting is checked like the others | unit |
 | I8 | The warning comes in the last minute; "Stay signed in" keeps the screen and what was typed; "Sign out now" signs out; a key held from before, a key or a press elsewhere does not answer it; with the 8 hours running out it offers no Stay | Chrome, short limits |
@@ -182,6 +204,16 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | I15 | Turning the wheel over a print page counts as use; moving the mouse, and a scroll made by the program, do not | Chrome |
 | I16 | The warning at 320 px with doubled text: both buttons reachable, focus held and given back | Chrome |
 | I19 | A sign-out reply held back until the next person has signed in does not sign that person out | unit, Chrome |
+| O1 | The operator's sign-in works just before 15 minutes without use and is refused at 15 minutes on every operator route of the route list | unit, clock |
+| O2 | Use moves it on, never past 8 hours; asking for pages does not; use at the limit is refused and the sign-in removed | unit, clock |
+| O3 | A parent's use does not lengthen the operator's sign-in, nor the other way round, also in one browser | unit, clock |
+| O4 | The replies that sign the operator in say the time; a recovery sign-in keeps its own rule and is told none | unit, clock |
+| O5 | A sign-in from before the upgrade ends by the time it was made; ended ones are cleared away; a named sign-out ends only that one | unit, clock |
+| O6 | A new or replaced operator code that comes too late is not drawn but spoken of; the button leads to the operator's sign-in | Chrome |
+| O7 | The warning, Stay signed in and Sign out now work for the operator; use is told as the operator's | Chrome |
+| O8 | At the limit the page is cleared, nothing is sent, the server refuses; after a lost answer the passkey is asked for | Chrome |
+| O9 | An operator's sign-out over only after a fresh sign-in leaves the fresh page | Chrome |
+| O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |
 | I18 | The whole unit and browser suites, scope and publish checks pass; scanner 90 or more for each scope | suites |
 

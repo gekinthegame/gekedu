@@ -5,7 +5,7 @@ import { h, show, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
 import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
-import { now, watchParent, stopWatching, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession } from './idle.js';
+import { now, watch, stopWatching, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
@@ -45,12 +45,12 @@ function signInChangedScreen() {
 }
 
 /**
- * The parent did not use this page for too long, or the longest time of a sign-in is over. It says
+ * The parent or the operator (`who`) did not use this page for too long, or the longest time of a sign-in is over. It says
  * what this page did. The server ends the sign-in by its own clock, which this page cannot vouch for.
  */
-function idleEndedScreen({ codeWasMade }) {
+function idleEndedScreen({ who, codeWasMade }) {
   // Also from the sign-up page: the family exists by now, so the way on is to sign in, not to make another.
-  const signInAgain = () => { history.replaceState(history.state, '', '#/parent'); return render(); };
+  const signInAgain = () => { history.replaceState(history.state, '', `#/${who}`); return render(); };
   show(
     h('h1', { id: 'idle-ended-title', tabindex: '-1' }, 'This page was closed'),
     h('div', { class: 'card' },
@@ -185,10 +185,10 @@ function recoveryCodeScreen(code, title, { note = null } = {}) {
     ),
   );
 }
-/** A reply that made a parent's sign-in brought a new recovery code. If it came too late to be shown, that is said instead. */
-function newCode(done, sentAt, title) {
-  if (watchParent(done, sentAt)) recoveryCodeScreen(done.recoveryCode, title);
-  else idleEndedScreen({ codeWasMade: true });
+/** A reply that made a grown-up's sign-in brought a new recovery code. If it came too late to be shown, that is said instead. */
+function newCode(who, done, sentAt, title, options) {
+  if (watch(who, done, sentAt)) recoveryCodeScreen(done.recoveryCode, title, options);
+  else idleEndedScreen({ who, codeWasMade: true });
 }
 const noPasskeys = () => (passkeysSupported() ? null : h('p', { class: 'error' }, 'This browser does not support passkeys.'));
 
@@ -211,7 +211,7 @@ function signUpScreen(session) {
           const credential = await createPasskey(begin.publicKey);
           const sentAt = now();
           const done = await api('POST', '/api/signup/finish', { challengeId: begin.challengeId, credential });
-          newCode(done, sentAt, 'Your family account is ready');
+          newCode('parent', done, sentAt, 'Your family account is ready');
         }),
       }, 'Create my passkey')),
       error, noPasskeys()),
@@ -271,7 +271,7 @@ function recoveryScreen() {
           const credential = await createPasskey(begin.publicKey);
           const sentAt = now();
           const done = await api('POST', '/api/parent/passkeys/finish', { challengeId: begin.challengeId, credential, label: 'Recovery passkey' });
-          newCode(done, sentAt, 'You are back in');
+          newCode('parent', done, sentAt, 'You are back in');
         }),
       }, 'Create new passkey'),
       h('button', { class: 'plain', id: 'recovery-cancel', onclick: (e) => act(e.currentTarget, error, async () => { await api('POST', '/api/logout'); await render(); }) }, 'Cancel'),
@@ -282,27 +282,35 @@ function recoveryScreen() {
 
 /** The sign-in this page was cleared of, while another tab still shows it and it must not be ended. */
 let keptOutOf = null;
+/**
+ * May this page show the screen of this grown-up's sign-in? 'open': yes. 'passkey': ask for the
+ * passkey. 'again': something changed, so ask the server once more who is signed in.
+ */
+async function wayIn(who, session) {
+  if (!wasCleared(who, session)) return 'open';
+  // Its screen was cleared here for want of use, so this way in is closed. If another tab still shows
+  // it, that tab may be waiting for the server's word that it is in use: the sign-in is left to it,
+  // and this page asks for the passkey. If not, it is ended, and then we ask again.
+  const still = checkpoint();
+  const shown = await isShownElsewhere(session);
+  still();
+  if (!wasCleared(who, session)) return 'again';
+  if (shown) {
+    keptOutOf = session;
+    return 'passkey';
+  }
+  await endSignIn(who, session);
+  return 'again';
+}
 
 async function parentView() {
   const sentAt = now();
   const session = await api('GET', '/api/session');
-  if (session.role === 'parent' && wasCleared(session.sessionId)) {
-    // Its screen was cleared here for want of use, so this way in is closed. If another tab still shows
-    // it, that tab may be waiting for the server's word that it is in use: the sign-in is left to it,
-    // and this page asks for the passkey. If not, it is ended, and then we ask again.
-    const still = checkpoint();
-    const shown = await isShownElsewhere(session.sessionId);
-    still();
-    if (!wasCleared(session.sessionId)) return parentView();
-    if (shown) {
-      keptOutOf = session.sessionId;
-      return signInScreen(session);
-    }
-    await api('POST', '/api/logout', { session: session.sessionId });
-    return parentView();
-  }
   if (session.role === 'parent') {
-    if (!watchParent(session, sentAt)) return null;   // the reply came too late: the screen says so already
+    const way = await wayIn('parent', session.sessionId);
+    if (way === 'again') return parentView();
+    if (way === 'passkey') return signInScreen(session);
+    if (!watch('parent', session, sentAt)) return null;   // the reply came too late: the screen says so already
     return dashboard({ render, recoveryCodeScreen });
   }
   stopWatching();
@@ -318,9 +326,9 @@ async function render(retry = true) {
   supersede();
   acceptSignIn();
   keptOutOf = null;
-  if (!onParentPage()) stopWatching();
+  if (watchedWho() !== grownUpHere()) stopWatching();
   try {
-    if (location.hash.startsWith('#/operator')) await operatorView({ render, recoveryCodeScreen, noPasskeys });
+    if (location.hash.startsWith('#/operator')) await operatorView({ render, recoveryCodeScreen, newCode, wayIn, noPasskeys });
     else if (location.hash.startsWith('#/parent') || location.hash.startsWith('#/signup')) await parentView();
     else await studentView();
   } catch (err) {
@@ -333,8 +341,9 @@ async function render(retry = true) {
   }
 }
 
-const onParentPage = () => ['#/parent', '#/signup'].some((prefix) => location.hash.startsWith(prefix));
-const onStudentPage = () => !['#/parent', '#/signup', '#/operator'].some((prefix) => location.hash.startsWith(prefix));
+/** Whose page the address names: 'operator', 'parent', or null for a child's. */
+const grownUpHere = () => (location.hash.startsWith('#/operator') ? 'operator' : ['#/parent', '#/signup'].some((prefix) => location.hash.startsWith(prefix)) ? 'parent' : null);
+const onStudentPage = () => grownUpHere() === null;
 // Another tab signed someone in or out on this computer, or a reply arrived that was meant for a
 // different child: this tab stops showing what it had. It sends nothing and deletes nothing.
 // Whatever it was waiting for is dropped when it arrives (forgetPageIdentity moves the moment on).
@@ -358,7 +367,7 @@ const signInMovedElsewhere = () => {
 onSignInEnded((session) => { if (watchedSession() === session) signInMovedElsewhere(); });
 // The other tab's use was confirmed, so the sign-in is in use and this page may show it again.
 onReopened(() => { if (keptOutOf) render(); });
-// A parent's time without use is up (docs/PARENT_IDLE_SIGN_OUT.md): the page is cleared at once, and
+// A grown-up's time without use is up (docs/PARENT_IDLE_SIGN_OUT.md): the page is cleared at once, and
 // whatever it was waiting for is dropped when it arrives.
 onIdleEnd((what) => {
   supersede();

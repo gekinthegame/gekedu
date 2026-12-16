@@ -33,7 +33,7 @@ export const INSTALL = `(() => {
     if (matches('hold', url)) await new Promise((go) => { state.waiting.push(go); });
     return reply;
   };
-  const blind = (key) => /^gek_parent_/.test(key) && sessionStorage.getItem('blind');
+  const blind = (key) => /^gek_(parent|operator)_/.test(key) && sessionStorage.getItem('blind');
   for (const name of ['getItem', 'setItem']) {
     const was = Storage.prototype[name];
     Storage.prototype[name] = function (key, ...rest) { if (this === localStorage && blind(key)) throw new Error('storage refused (test)'); return was.call(this, key, ...rest); };
@@ -42,7 +42,7 @@ export const INSTALL = `(() => {
 })();`;
 
 /** Real input on a page. */
-function hands(page) {
+export function hands(page) {
   const mouse = (type, x, y, more = {}) => page.send('Input.dispatchMouseEvent', { type, x, y, ...more });
   const middleOf = (selector) => page.eval(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); return [r.x + r.width / 2, Math.min(r.y + r.height / 2, innerHeight - 5)]; })()`);
   const press = async (x, y) => { await mouse('mousePressed', x, y, { button: 'left', clickCount: 1 }); await mouse('mouseReleased', x, y, { button: 'left', clickCount: 1 }); await sleep(60); };
