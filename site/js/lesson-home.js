@@ -75,6 +75,8 @@ async function startWork({ render, error }, lesson, stage, sessionId) {
     // Something changed since this list was drawn (another screen started or finished work, or
     // today's tries are used). Nothing was changed by this tap; show the list as it is now.
     if (err instanceof ApiError && err.status === 409 && ['stage_not_available', 'session_changed'].includes(err.code)) return render();
+    // A child is told nothing about paying (docs/PAYMENTS.md section 2).
+    if (err instanceof ApiError && err.code === 'subscription_needed') { error.textContent = 'You cannot start this right now. Ask your grown-up to look at their page.'; return; }
     throw err;
   }
   // The count of answers the server holds goes with every "finished" sent for this step.

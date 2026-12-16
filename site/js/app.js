@@ -368,4 +368,6 @@ onIdleEnd((what) => {
 onSignInChange(signInMovedElsewhere);
 onSignInMoved(signInMovedElsewhere);
 window.addEventListener('hashchange', () => render());
+// Back from Stripe with the browser's Back button: the page may be the very one that was left, as it was then.
+window.addEventListener('pageshow', (event) => { if (event.persisted && onParentPage()) render(); });
 render();

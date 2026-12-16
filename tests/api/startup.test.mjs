@@ -33,7 +33,7 @@ test('a fresh data directory gets a migrated database, and data survives a resta
   const key = new SoftAuthenticator();
   try {
     const first = await runServer({ args });
-    assert.deepEqual(first.migrationsApplied, ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql']);
+    assert.deepEqual(first.migrationsApplied, ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql']);
     assert.equal(first.operatorSetUp, false);
     assert.equal(first.backup, null, 'a fresh database has nothing to back up');
     await setupFamily(new Browser(first), key);
@@ -41,7 +41,7 @@ test('a fresh data directory gets a migrated database, and data survives a resta
     await first.exited;
 
     const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'), { readOnly: true });
-    assert.deepEqual(db.prepare('SELECT name FROM schema_migration').all().map((r) => r.name), ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql']);
+    assert.deepEqual(db.prepare('SELECT name FROM schema_migration').all().map((r) => r.name), ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql']);
     const tables = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
     for (const t of ['family', 'parent', 'operator', 'passkey', 'child', 'device', 'session', 'challenge', 'throttle', 'audit_event', 'setting']) assert.ok(tables.includes(t), t);
     assert.equal(tables.some((t) => t.startsWith('old_') || t === 'student'), false, 'nothing of the one-family layout is left');
