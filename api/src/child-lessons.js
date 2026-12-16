@@ -11,6 +11,7 @@ import { randomToken } from './util.js';
 import { scoped } from './scope.js';
 import { fromBase64 } from './lessons.js';
 import { worksheetForChild } from './worksheet-view.js';
+import { askedGame, chooseWrites, chosenGames, gameRefused } from './child-games.js';
 
 const SHA256 = /^[0-9a-f]{64}$/;
 export const CHILD_ID = /^[A-Za-z0-9_-]{8,64}$/;
@@ -37,7 +38,8 @@ async function childLessons(c) {
     `SELECT cl.child_id, cl.lesson_id, cl.version, cl.sha256, cl.state, cl.approved_at, cl.changed_at, l.title, l.state AS library_state
        FROM child_library_lesson cl JOIN library_lesson l ON l.lesson_id = cl.lesson_id AND l.version = cl.version
        WHERE cl.family_id = @family ORDER BY cl.lesson_id, cl.version DESC, cl.child_id`);
-  return { lessons: rows.map((r) => ({ childId: r.child_id, lessonId: r.lesson_id, version: r.version, sha256: r.sha256, title: r.title, state: r.state, withdrawn: r.library_state === 'withdrawn', givenAt: r.approved_at, changedAt: r.changed_at })) };
+  const gameFor = await chosenGames(c);
+  return { lessons: rows.map((r) => ({ childId: r.child_id, lessonId: r.lesson_id, version: r.version, sha256: r.sha256, title: r.title, state: r.state, withdrawn: r.library_state === 'withdrawn', givenAt: r.approved_at, changedAt: r.changed_at, game: gameFor(r.child_id, r.lesson_id, r.version) })) };
 }
 
 /** What a give request asks for, checked for shape only. */
@@ -50,7 +52,8 @@ function giveRequest(body) {
   return { lessonId, version, sha256, childIds };
 }
 
-// Give one released lesson version to children of this family. Body: { lessonId, version, sha256, childIds }.
+// Give one released lesson version to children of this family. Body: { lessonId, version, sha256, childIds },
+// and for a lesson with a game also `game`: the exact version the parent chose, or null for none.
 // Everything is one write. Each row is made only for a child of this family and only while the
 // library holds that version released with the identity named; the database refuses it otherwise.
 // A child who already has it is left as they are, and a child it was stopped for gets it back.
@@ -58,9 +61,12 @@ async function give(c) {
   const { lessonId, version, sha256, childIds } = giveRequest(c.body);
   // Another family's child and a child that does not exist get the same reply.
   for (const childId of childIds) if (!(await c.q.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new HttpError(404, 'not_found');
-  const library = await c.q.first(`SELECT l.sha256 FROM library_lesson l WHERE l.lesson_id = ? AND l.version = ? AND ${usable(c)}`, lessonId, version);
+  const library = await c.q.first(`SELECT l.sha256, l.has_game FROM library_lesson l WHERE l.lesson_id = ? AND l.version = ? AND ${usable(c)}`, lessonId, version);
   if (!library) throw new HttpError(409, 'not_available');
   if (library.sha256 !== sha256) throw new HttpError(409, 'changed_since_preview');
+  // Which game comes with it is the parent's to say, so it is asked for and never filled in.
+  const game = library.has_game === 1 ? askedGame(c.body.game) : null;
+  if (library.has_game !== 1 && (c.body.game ?? null) !== null) throw new HttpError(409, 'game_not_offered');
   const writes = [];
   const changes = childIds.map((childId) => ({ childId, changeId: randomToken(12) }));
   for (const { childId, changeId } of changes) {
@@ -74,11 +80,14 @@ async function give(c) {
              WHERE child_library_lesson.state = 'stopped'`,
         c.now, c.now, changeId, lessonId, version, sha256, childId),
       recordIfChanged(c, 'child_lesson_given', { lessonId, version, sha256, childId }, changeId),
+      // Only for a child who is given it, or given it back, by this very request.
+      ...(library.has_game === 1 ? chooseWrites(c, { childId, lessonId, version, game }, { changeId, only: 'cl.change_id = ?', values: [changeId] }) : []),
     );
   }
   try {
     await c.q.batch(writes);
   } catch (err) {
+    if (gameRefused(err)) throw new HttpError(409, 'game_not_offered');
     if (!/constraint|released|brought back/i.test(String(err?.message))) throw err;
     // The version was withdrawn between the look and the write. Nothing was written.
     throw new HttpError(409, 'not_available');

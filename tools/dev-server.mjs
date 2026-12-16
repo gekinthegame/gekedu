@@ -17,6 +17,7 @@ import { handle } from '../api/src/app.js';
 import { backfillStartDays } from '../api/src/learning.js';
 import { importLibraryDrafts } from '../api/src/library.js';
 import { importLessonDrafts } from '../api/src/lessons.js';
+import { importGameDrafts } from '../api/src/games.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
@@ -270,6 +271,21 @@ try {
 } catch (err) {
   lessonImportProblems = [`the lesson checker could not be run, so no lesson folder was read and none can be released: ${err.message}`];
 }
+// Game folders (docs/LESSON_FORMAT_L5.md section 3) are checked and stored in the same way. Nothing
+// of them is served yet, and no child can reach one. They too are an addition: without the bundle
+// checker the server starts and no game can be released.
+// (Tests only, never `npm start`: GEK_TEST_GAME_DIR names another folder of game folders.)
+const gameDir = (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_GAME_DIR) || path.join(ROOT, 'content', 'games');
+let gameChecker = null;
+let gameImportProblems;
+try {
+  const { checkedGameFolders, GAMES_CHECKED_BY } = await import('./lib/game-folders.mjs');
+  gameImportProblems = await importGameDrafts(db, checkedGameFolders(gameDir), Date.now());
+  gameChecker = GAMES_CHECKED_BY;
+} catch (err) {
+  gameImportProblems = [`the game folders could not be read, so none can be released: ${err.message}`];
+}
+for (const problem of gameImportProblems) console.error(`Game folder not imported: ${problem}`);
 // The marking rules for a child's worksheet answers are the lesson checker's own. They too are an
 // addition: without them the server starts, children can read their worksheets, and no answer is taken.
 let lessonMarking = null;
@@ -333,7 +349,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, lessonMarking, stripeFetch, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });

@@ -252,8 +252,10 @@ section is what exists.
   words; one button per question; what the child is told follows the author's preview. A bar at
   the top always says "Your work is saved.", "Saving…" or "Not saved yet: the server cannot be
   reached. Your work is still on this screen." with "Try saving again". A check that could not
-  be sent says it has not been checked. Back sends what is waiting first and, if that fails,
-  says so and leaves on a second press.
+  be sent says it has not been checked. Back sends what is waiting first. If that fails, Back
+  does not leave, however often it is pressed (`worksheet-leave.js`): beside the Back button that was
+  pressed stands what is not saved, "Try saving again" (or, after a change on another screen, "Show
+  me that question") and a separate "Leave without saving". Changing any answer closes that message.
 - Parent (`site/js/child-work.js`): "See their work" beside each child under a lesson: every
   question with the key's answer and why, what to look for in written work, and every try in
   order with its time. Only checked or handed-in answers are there; a draft is not.
@@ -274,8 +276,9 @@ section is what exists.
 | A10 | The page's answer logic (`tests/unit/worksheet-answers.test.mjs`): an empty draft is never sent; every answer the page makes is one the marking rules take; a damaged draft cannot break the boxes; nothing the child is told holds an answer |
 | A11 | In real Chrome on a server started without the marking rules: the child reads the whole worksheet, is told answers cannot be checked, and has nothing to type into (`tests/browser/worksheet-read-only.e2e.mjs`) |
 | A12 | The upgrade from before 0009 applies 0009 and 0010 with a checked backup, changes no earlier row, and a failed upgrade changes nothing |
-| A13 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 50 removals, 3 controls; ten of them are run in real Chrome against A15) |
+| A13 | Removing any one safeguard makes a named test fail (`npm run test:worksheet-removals`: 56 removals, 4 controls; sixteen of them are run in real Chrome against A15 and A16) |
 | A15 | In real Chrome with one child on two screens (`tests/browser/worksheet-two-screens.e2e.mjs`): a save on its way when the other screen typed or cleared replaces nothing and puts nothing back, also for a question never saved; the child is told, the typing stays on that screen, and either answer can be kept; a lost reply of the page's own is not taken for another screen; Clear empties the boxes every time and keeps the tries; a verdict arriving after the answer was changed or cleared is not shown, one arriving for an answer changed and changed back is; an answer sent again after a lost reply is one try; "Use the other one" whose reply comes after the child typed again, cleared, or chose to keep this screen's answer changes nothing (L3b-R5). When a step fails the check prints both screens' last requests with status, failure and whether the reply was readable, the kind of failure the page noted, and the end of the server's output (L3b-T2) |
+| A16 | In real Chrome (`tests/browser/worksheet-leave.e2e.mjs`): with answers that could not be saved neither Back button leaves, however often it is pressed; the message and its buttons stand beside the one that was pressed, take the focus, and can be seen and pressed at 320 to 1100 pixels wide, also with doubled text; there a row of four squares to count stays one row and the save bar covers no control; a new edit closes them and the next Back asks again; trying again keeps the work; a try that fails after its message was closed by a new edit leaves a working button for the next Back (WL-R1); leaving without saving loses only what was not saved; after a change on another screen the message leads to that question (SITE-MATH-2, SITE-MATH-3) |
 | A14 | Every existing suite still passes; the scanner gives 90 or better on each scope of the new code; Codex audits |
 
 ### 4.5 Limits of L3b

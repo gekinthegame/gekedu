@@ -104,6 +104,14 @@ test('npm run lesson:check accepts a folder and says what it read; it refuses a 
     const sheet = run('lesson-sheet.mjs', dir);
     assert.equal(sheet.status, 0, sheet.stderr);
     assert.match(sheet.stdout, /^READING SHEET {3}grade-2\/math\/test-lesson version 1/);
+    assert.match(sheet.stdout, /note: The game bundle itself was not looked at/);
+    const beside = run('lesson-sheet.mjs', dir, '--bundle', STANDIN);
+    assert.equal(beside.status, 0, beside.stderr);
+    assert.doesNotMatch(beside.stdout, /was not looked at/, 'with the game beside it, the sheet says nothing was left out');
+    const other = run('lesson-sheet.mjs', dir, '--bundle', dir);
+    assert.deepEqual([other.status, other.stdout], [1, ''], 'a sheet is not printed for a lesson whose game is not the one given');
+    assert.match(other.stderr, /PROBLEM \[game-bundle\]/);
+    assert.equal(run('lesson-sheet.mjs', dir, '--bundle').status, 2);
     const none = run('lesson-sheet.mjs', broken);
     assert.equal(none.status, 1);
     assert.equal(none.stdout, '', 'a refused folder has no reading sheet');

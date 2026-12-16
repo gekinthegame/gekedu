@@ -163,7 +163,7 @@ async function teachingScreen(page, want = 'teaching') {
   for (let n = 0; n < 60; n += 1) {
     const now = await where();
     if (now === want) return;
-    // Looked up and pressed in one go: the page may have moved on since `where`, and is then asked again.
+    // In one step with looking for it: the page can have moved on since `where` looked, and then there is nothing to press.
     if (NEXT[now]) await page.eval(`document.querySelector(${JSON.stringify(NEXT[now])})?.click(); true`);
     await sleep(150);
   }

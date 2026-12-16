@@ -8,13 +8,13 @@ import { parseHtml } from './html.mjs';
 import { itemsOf } from './draws.mjs';
 import { isObject } from './shapes.mjs';
 import { SHAPE_RULES, TEST_EXEMPTION } from './rules-shape.mjs';
-import { MEANING_RULES } from './rules-meaning.mjs';
+import { MEANING_RULES, ANSWER_RULES } from './rules-meaning.mjs';
 import { PRINT_RULES } from './print.mjs';
 
 /** Names this set of rules. It changes whenever a rule changes what is accepted, so a draft accepted earlier is checked again. */
-export const CHECKER = 'gek-lesson-check/2';
+export const CHECKER = 'gek-lesson-check/3';
 /**
- * The fingerprint (SHA-256) of site/js/print-rules.js as CHECKER 2 knows it. That file is what a
+ * The fingerprint (SHA-256) of site/js/print-rules.js as CHECKER knows it. That file is what a
  * print page may hold, shared with the print screen; it is part of this set of rules. A test fails
  * when the file no longer has this fingerprint: raise CHECKER, then put the new fingerprint here.
  */
@@ -59,6 +59,7 @@ const TIERS = [
   { rules: JSON_RULES, before: () => {} },
   { rules: SHAPE_RULES, before: () => {} },
   { rules: MEANING_RULES, before: (ctx) => { ctx.items = itemsOf(ctx.lesson); } },
+  { rules: ANSWER_RULES, before: () => {} },
   { rules: PRINT_RULES, before: (ctx) => { ctx.pages = pagesOf(ctx); } },
 ];
 export const ALL_RULES = TIERS.flatMap((tier) => tier.rules);

@@ -82,7 +82,18 @@ export const MESSAGES = {
   not_a_draft: 'Only a draft can be released.',
   not_released: 'Only a released version can be withdrawn.',
   themes_not_available: 'Lessons with a theme cannot be released yet.',
-  games_not_available: 'Lessons with a game cannot be released yet.',
+  game_not_here: 'The game this lesson names is not in the library. Nothing was changed.',
+  game_differs: 'The game in the library is not the exact version named here. Nothing was changed.',
+  game_not_released: 'The game this lesson names is not released yet. Nothing was changed.',
+  game_withdrawn: 'That game version was withdrawn. Nothing was changed.',
+  game_lacks_parts: 'That game cannot show everything this lesson asks of it. Nothing was changed.',
+  game_not_played_with_lesson: 'The game has not been played to its end with this lesson yet. Nothing was changed.',
+  game_not_played: 'This game has not been played to its end yet. Nothing was changed.',
+  game_files_damaged: 'The stored files of this game are damaged, so it was not released.',
+  say_you_played_it: 'Say that you have played it to its end first. Nothing was changed.',
+  not_a_later_version: 'Only a later version of the game this lesson names can be offered for it.',
+  already_offered: 'That game version is already offered for this lesson.',
+  game_not_offered: 'That game version is no longer offered for this lesson. Nothing was changed.',
   recheck_needed: 'This draft was accepted by an earlier lesson checker. Start the server again with its folder in place.',
   test_lessons_not_allowed: 'This server does not allow test lessons.',
   lesson_files_damaged: 'The stored files of this lesson do not match it. It was not released.',
@@ -124,6 +135,7 @@ export async function act(button, errorEl, fn) {
     if (errorEl) errorEl.textContent = explain(err);
     else console.error(err);
   } finally {
-    if (button && button.isConnected) button.disabled = false;
+    // Also when it is off the page just now: some buttons are shown again later (audit finding WL-R1).
+    if (button) button.disabled = false;
   }
 }

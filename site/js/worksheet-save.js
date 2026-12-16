@@ -99,6 +99,8 @@ export function draftSaver(base, held, tell, otherScreen) {
     },
     flush,
     unsaved: () => waiting.size > 0,
+    /** The first question that waits for the child to choose between two screens. */
+    asksAbout: () => refusedAt.keys().next().value,
     /** The child chose what is on this screen: it is saved on top of what the server holds now. */
     keepMine(id, draft) {
       revision.set(id, refusedAt.get(id) ?? revision.get(id) ?? 0);

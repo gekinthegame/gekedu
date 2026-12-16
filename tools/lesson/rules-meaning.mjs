@@ -143,6 +143,19 @@ function hostGame(ctx, bad) {
   });
 }
 
+/**
+ * After the last miss a game is told the answer in one message of at most LIMITS.textChars, which is refused
+ * when the lesson comes in and never cut when it is sent (LESSON_FORMAT_L5.md 5.3). A build is sent as a sum
+ * ("200 + 140 + 2 = 342"): its data allows no more than 30 of a piece, so a sum always fits; a test holds that.
+ */
+function gameAnswer(ctx, bad) {
+  if (ctx.lesson.game === null) return;
+  eachReached(ctx, 'stage', (sitting, item) => {
+    const [{ text }] = TYPES[item.type].answers(item, ctx.key.entries[item.identity]);
+    if (text.length > LIMITS.textChars) bad(`stage ${sitting.name}: ${item.identity} has an answer of ${text.length} characters written out; a game can be told ${LIMITS.textChars}`);
+  });
+}
+
 function keyComplete({ key, items }, bad) {
   for (const identity of items.keys()) if (!Object.hasOwn(key.entries, identity)) bad(`key.json: there is no entry for ${identity}`);
   for (const identity of Object.keys(key.entries)) if (!items.has(identity)) bad(`key.json: the entry ${identity} is not a question of this lesson`);
@@ -184,4 +197,9 @@ export const MEANING_RULES = [
   ['key-complete', keyComplete],
   ['key-rule', keyRule],
   ['game-bundle', gameBundle],
+];
+
+/** These read the key's answers, so they run only when every rule above found nothing. */
+export const ANSWER_RULES = [
+  ['game-answer', gameAnswer],
 ];
