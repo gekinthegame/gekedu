@@ -6,6 +6,7 @@ import { h, show, when, act } from './ui.js';
 import { operatorLibraryCard } from './studio.js';
 import { operatorLessonsCard } from './lessons.js';
 import { createPasskey, usePasskey } from './passkey.js';
+import { operatorBillingCard } from './billing.js';
 
 /** The first visit: the one-time setup code makes the operator's passkey. */
 function setUpScreen({ error, recoveryCodeScreen, noPasskeys }) {
@@ -84,6 +85,7 @@ async function operatorHome({ error, render, signOut, newPasskey, recoveryCodeSc
       h('h2', {}, 'Families'),
       h('p', {}, 'Families with an account: ', h('strong', { id: 'family-count' }, String(data.families))),
       h('p', { class: 'muted' }, 'The operator can see how many families there are, and nothing else about them: no names, children, lessons, answers, or records.')),
+    operatorBillingCard(data.billing),
     library,
     newLessons,
     h('section', { class: 'card' },
