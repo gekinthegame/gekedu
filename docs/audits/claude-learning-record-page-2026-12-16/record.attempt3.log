@@ -1,0 +1,30 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   E5, E8, E15 an entry is written, changed and shown with its days; what was typed is text
+  ok   E6, E7 the answer to Save is lost: pressed again it is one entry; a change from another screen is told, not lost; a removal asks first
+  ok   E8, E16 the packet: cover, log and sample, without results and notes; with them when chosen; the typed name is not sent
+  ok   E12 an answer, a change and a removal between the preview and Print: nothing is printed, it is made anew and said
+  FAIL E14 the choice changes while a preview or a print is on its way: the late answer is not used
+       Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    true,
++   false
+-   true
+  ]
+
+
+Learning record browser check FAILED: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    true,
++   false
+-   true
+  ]
+
+    at nothingShown (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/record.e2e.mjs:84:43)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/record.e2e.mjs:219:9
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/record.e2e.mjs:206:3

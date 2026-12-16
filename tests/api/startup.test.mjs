@@ -33,7 +33,7 @@ test('a fresh data directory gets a migrated database, and data survives a resta
   const key = new SoftAuthenticator();
   try {
     const first = await runServer({ args });
-    assert.deepEqual(first.migrationsApplied, ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0014_games.sql']);
+    assert.deepEqual(first.migrationsApplied, ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql']);
     assert.equal(first.operatorSetUp, false);
     assert.equal(first.backup, null, 'a fresh database has nothing to back up');
     await setupFamily(new Browser(first), key);
@@ -41,7 +41,7 @@ test('a fresh data directory gets a migrated database, and data survives a resta
     await first.exited;
 
     const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'), { readOnly: true });
-    assert.deepEqual(db.prepare('SELECT name FROM schema_migration').all().map((r) => r.name), ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0014_games.sql']);
+    assert.deepEqual(db.prepare('SELECT name FROM schema_migration').all().map((r) => r.name), ['0001_foundation.sql', '0002_learning.sql', '0003_open_check.sql', '0004_switch_outcomes.sql', '0005_one_switch_outcome.sql', '0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql']);
     const tables = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
     for (const t of ['family', 'parent', 'operator', 'passkey', 'child', 'device', 'session', 'challenge', 'throttle', 'audit_event', 'setting']) assert.ok(tables.includes(t), t);
     assert.equal(tables.some((t) => t.startsWith('old_') || t === 'student'), false, 'nothing of the one-family layout is left');
@@ -121,6 +121,65 @@ test('invalid settings stop the server with a clear message', async () => {
     const badPort = await start(['--site-port', 'abc', '--data', dataDir]);
     assert.equal(badPort.code, 2);
     assert.match(badPort.output, /site port must be a port number/);
+  } finally {
+    rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('another time zone than the one the records are kept in is refused before anything changes; the old one starts again (LEARNING_RECORD E1, E17)', async () => {
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-zone-'));
+  const base = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const read = () => {
+    const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
+    try { return JSON.stringify([db.prepare('SELECT * FROM record_zone').all(), db.prepare('SELECT name FROM schema_migration').all()]); } finally { db.close(); }
+  };
+  const rename = (from, to) => {
+    const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
+    try { db.prepare('UPDATE schema_migration SET name = ? WHERE name = ?').run(to, from); } finally { db.close(); }
+  };
+  const once = async () => { const server = await runServer({ args: base }); server.child.kill('SIGTERM'); await server.exited; };
+  try {
+    await once();
+    const read0 = read();
+    // As if one update were still to come: the refusal has to be before the backup and the update.
+    rename('0013_learning_record.sql', 'still to come');
+    const before = read();
+    assert.match(before, /America\/New_York/);
+    const { code, output } = await start(base, { SCHOOL_TZ: 'America/Chicago' });
+    assert.equal(code, 2, output);
+    assert.match(output, /SCHOOL_TZ=America\/New_York[\s\S]*Nothing was changed/);
+    assert.equal(read(), before);
+    assert.equal(readdirSync(dataDir).some((name) => /backup/i.test(name)), false, 'no backup was made');
+    rename('still to come', '0013_learning_record.sql');
+    await once();
+    assert.equal(read(), read0);
+  } finally {
+    rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('a start that fails after the learning record was made has noted its time zone; one that fails while it is made has noted nothing (LEARNING_RECORD E1, E17)', async () => {
+  const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-zone-early-'));
+  const base = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const read = (sql) => {
+    const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
+    try { return db.prepare(sql).all().map((row) => ({ ...row })); } finally { db.close(); }
+  };
+  try {
+    const failed = await start(base, { GEK_TEST_FAIL_MIGRATION: '0013_learning_record.sql', SCHOOL_TZ: 'America/Chicago' });
+    assert.equal(failed.code, 2, failed.output);
+    assert.deepEqual(read("SELECT name FROM sqlite_master WHERE name LIKE 'record%'"), []);
+    // The folder of lessons is a file, so this start ends right after the upgrade, before it answers anything.
+    const ended = await start(base, { GEK_TEST_CONTROL: path.join(dataDir, 'none.json'), GEK_TEST_PACK_DIR: path.join(ROOT, 'package.json') });
+    assert.doesNotMatch(ended.output, /GEK_READY/);
+    assert.notEqual(ended.code, 0);
+    assert.deepEqual(read('SELECT zone FROM record_zone'), [{ zone: 'America/New_York' }]);
+    const other = await start(base, { SCHOOL_TZ: 'America/Chicago' });
+    assert.deepEqual([other.code, /SCHOOL_TZ=America\/New_York/.test(other.output)], [2, true], other.output);
+    assert.match((await start(base)).output, /GEK_READY/);
+    read('DELETE FROM record_zone');
+    const lost = await start(base);
+    assert.deepEqual([lost.code, /time zone of the learning records is missing[\s\S]*Nothing was changed/.test(lost.output), read('SELECT zone FROM record_zone')], [2, true, []], lost.output);
   } finally {
     rmSync(dataDir, { recursive: true, force: true });
   }

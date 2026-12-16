@@ -77,7 +77,7 @@ test('W8, A12: the upgrade adds the tables for children\'s lessons and their wor
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0014_games.sql']);
+      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       for (let i = 0; i < 40 && !server.output().includes('give a lesson'); i += 1) await sleep(50);
       assert.match(server.output(), /A parent can now give a lesson in the new format to a child\. Nothing a family has was changed\./);
@@ -86,7 +86,7 @@ test('W8, A12: the upgrade adds the tables for children\'s lessons and their wor
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, ...GAME_TABLES].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES].sort());
     assert.equal(earlierRows(file, tables), before, 'every earlier row is as it was');
     for (const table of NEW_TABLES) assert.deepEqual(readDatabase(file, (all) => all(`SELECT * FROM ${table}`)), [], `${table}: nothing was put there by the upgrade`);
     assert.deepEqual(readDatabase(server.backup.file, (all) => all("SELECT name FROM sqlite_master WHERE name IN ('child_library_lesson', 'worksheet_try', 'worksheet_draft')")), [], 'the backup is the database before the change');

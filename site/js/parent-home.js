@@ -7,6 +7,7 @@ import { lessonsCard, learningCard } from './studio.js';
 import { parentLessonsCard } from './curriculum.js';
 import { createPasskey } from './passkey.js';
 import { billingCard } from './billing.js';
+import { recordCard } from './record.js';
 import { putAway, watchedSession, bringingCode } from './idle.js';
 
 /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
@@ -153,6 +154,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
       onclick: () => { shownChild = k.id; refresh(); },
     }, k.displayName))) : null,
     learning,
+    recordCard(me.children, render, error),
 
     childrenCard(ctx),
     devicesCard(ctx),

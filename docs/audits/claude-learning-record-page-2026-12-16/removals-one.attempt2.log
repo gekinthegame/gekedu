@@ -1,0 +1,21 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  FAIL samples that do not fit stay chosen: NOT noticed by FAIL .*(E14)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  FAIL E5, E8, E15 an entry is written, changed and shown with its days; what was typed is text
+       operator: timed out waiting for #app > *:not(p:only-child), #app h1. Page shows: Loading…
+
+
+Learning record browser check FAILED: Error: operator: timed out waiting for #app > *:not(p:only-child), #app h1. Page shows: Loading…
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-record-removals-W3ZZio/tests/helpers/chrome.mjs:94:15)
+    at async Page.goto (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-record-removals-W3ZZio/tests/helpers/chrome.mjs:113:5)
+    at async operatorOpensSignup (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-record-removals-W3ZZio/tests/helpers/lesson-page.mjs:63:3)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-record-removals-W3ZZio/tests/browser/record.e2e.mjs:87:5
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-record-removals-W3ZZio/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-record-removals-W3ZZio/tests/browser/record.e2e.mjs:86:3
+
+---- end ----
+
+1 problem(s).

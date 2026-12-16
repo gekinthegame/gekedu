@@ -17,7 +17,7 @@ function labelOf(page, pages) {
 }
 
 /** A fresh frame holding nothing. It may not run script; it may open the print dialog. */
-function emptyFrame() {
+export function emptyFrame() {
   const frame = h('iframe', { class: 'print-frame', id: 'print-frame', sandbox: 'allow-same-origin allow-modals', title: 'The page to print' });
   frame.srcdoc = EMPTY;
   return frame;

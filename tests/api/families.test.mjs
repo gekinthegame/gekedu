@@ -153,6 +153,11 @@ const WHO = {
   'GET /api/student/worksheets/:lesson/:version/work': ['student'], 'POST /api/student/worksheets/:lesson/:version/drafts': ['student'],
   'POST /api/student/worksheets/:lesson/:version/clear': ['student'], 'POST /api/student/worksheets/:lesson/:version/tries': ['student'],
   'GET /api/parent/children/:id/child-lessons/:lesson/:version/work': ['parent'],
+  'GET /api/parent/children/:id/record': ['parent'],
+  'POST /api/parent/children/:id/record/packet': ['parent'],
+  'POST /api/parent/children/:id/record/entries': ['parent'],
+  'PUT /api/parent/children/:id/record/entries/:entry': ['parent'],
+  'DELETE /api/parent/children/:id/record/entries/:entry': ['parent'],
 };
 
 test('X1: every route the server has is in the written list of who may call it, and the two agree', () => {

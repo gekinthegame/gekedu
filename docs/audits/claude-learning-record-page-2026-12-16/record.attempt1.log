@@ -1,0 +1,189 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   E5, E8, E15 an entry is written, changed and shown with its days; what was typed is text
+  ok   E6, E7 the answer to Save is lost: pressed again it is one entry; a change from another screen is told, not lost; a removal asks first
+  FAIL E8, E16 the packet: cover, log and sample, without results and notes; with them when chosen; the typed name is not sent
+       The input was expected to not match the regular expression /first tries|not right|marked|onerror/. Input:
+
+'Learning record\n' +
+  '\n' +
+  'TEST-FULL-NAME <i>x</i>\n' +
+  '\n' +
+  'Nov 1, 2026 to Nov 30, 2026\n' +
+  '\n' +
+  'Subjects: Math, No subject.\n' +
+  '\n' +
+  '2 lines in the log, 1 sample of work.\n' +
+  '\n' +
+  'Results are not shown in this print.\n' +
+  '\n' +
+  "The parent's notes are not included in this print.\n" +
+  '\n' +
+  'Dates are in the time zone America/New_York. Made on Dec 16, 2026 with GEK Education. Entries marked “Written by the parent” were made by the parent, with the day they were written. The day of a worksheet is the day its answer reached the server. An answer can wait on a computer without a connection, so the work may have been done before. The application does not record which readings inside a lesson were used. The titles here were added by the parent.\n' +
+  '\n' +
+  'Log of activities\n' +
+  'Day\tSubject\tWhat was done\n' +
+  'Nov 2, 2026\tNo subject\tTEST walk\n' +
+  'Outing.\n' +
+  '45 minutes.\n' +
+  'Readings: TEST Book One; TEST Book Two.\n' +
+  'Written on Dec 16, 2026, last changed on Dec 16, 2026.\n' +
+  'Written by the parent.\n' +
+  '\n' +
+  'Nov 4, 2026\tMath\tTEST LESSON version 1\n' +
+  'Worksheet: 5 questions worked on.\n' +
+  'Readings: TEST Poem One; TEST Poem Two. Written by the parent. Written on Dec 16, 2026.\n' +
+  'Recorded by the application.\n' +
+  'Sample of work: TEST LESSON version 1\n' +
+  '\n' +
+  'Math. Lesson version 1. A question may be about a reading in the lesson. The reading is not printed here. Titles the parent added: TEST Poem One; TEST Poem Two.\n' +
+  '\n' +
+  'Guided practice, question 1\n' +
+  '\n' +
+  'TEST QUESTION 1: What number is point P?\n' +
+  '\n' +
+  '20\n' +
+  '30\n' +
+  'P\n' +
+  'TEST DESCRIPTION: a line from 20 to 30. Point P is six jumps right of 20.\n' +
+  '\n' +
+  'The answers given, in order:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: 26\n' +
+  'Nov 4, 2026, try 2: 26\n' +
+  'Practice on your own, question 1\n' +
+  '\n' +
+  'TEST QUESTION 3: Which is the TEST CHOICE?\n' +
+  '\n' +
+  'TEST CHOICE A\n' +
+  'TEST CHOICE B\n' +
+  'TEST CHOICE C\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: TEST CHOICE B\n' +
+  'Practice on your own, question 5\n' +
+  '\n' +
+  'TEST QUESTION 7: Build two hundred thirty-four.\n' +
+  '\n' +
+  'hundreds\n' +
+  'tens\n' +
+  'ones\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: 2 hundreds, 3 tens, 4 ones\n' +
+  'Apply and explain, question 1\n' +
+  '\n' +
+  'TEST QUESTION 8: TEST PERSON rounded 43 to 50. Find the true answer and explain.\n' +
+  '\n' +
+  'TEST LABEL: 43 rounded\n' +
+  'TEST LABEL: explain\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: 40\n' +
+  'TEST WORDS of a child\n' +
+  'Extension, question 1\n' +
+  '\n' +
+  'TEST QUESTION 9: Explain how you round.\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1\n' +
+  'TEST WORDS of a child'
+
+
+Learning record browser check FAILED: AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /first tries|not right|marked|onerror/. Input:
+
+'Learning record\n' +
+  '\n' +
+  'TEST-FULL-NAME <i>x</i>\n' +
+  '\n' +
+  'Nov 1, 2026 to Nov 30, 2026\n' +
+  '\n' +
+  'Subjects: Math, No subject.\n' +
+  '\n' +
+  '2 lines in the log, 1 sample of work.\n' +
+  '\n' +
+  'Results are not shown in this print.\n' +
+  '\n' +
+  "The parent's notes are not included in this print.\n" +
+  '\n' +
+  'Dates are in the time zone America/New_York. Made on Dec 16, 2026 with GEK Education. Entries marked “Written by the parent” were made by the parent, with the day they were written. The day of a worksheet is the day its answer reached the server. An answer can wait on a computer without a connection, so the work may have been done before. The application does not record which readings inside a lesson were used. The titles here were added by the parent.\n' +
+  '\n' +
+  'Log of activities\n' +
+  'Day\tSubject\tWhat was done\n' +
+  'Nov 2, 2026\tNo subject\tTEST walk\n' +
+  'Outing.\n' +
+  '45 minutes.\n' +
+  'Readings: TEST Book One; TEST Book Two.\n' +
+  'Written on Dec 16, 2026, last changed on Dec 16, 2026.\n' +
+  'Written by the parent.\n' +
+  '\n' +
+  'Nov 4, 2026\tMath\tTEST LESSON version 1\n' +
+  'Worksheet: 5 questions worked on.\n' +
+  'Readings: TEST Poem One; TEST Poem Two. Written by the parent. Written on Dec 16, 2026.\n' +
+  'Recorded by the application.\n' +
+  'Sample of work: TEST LESSON version 1\n' +
+  '\n' +
+  'Math. Lesson version 1. A question may be about a reading in the lesson. The reading is not printed here. Titles the parent added: TEST Poem One; TEST Poem Two.\n' +
+  '\n' +
+  'Guided practice, question 1\n' +
+  '\n' +
+  'TEST QUESTION 1: What number is point P?\n' +
+  '\n' +
+  '20\n' +
+  '30\n' +
+  'P\n' +
+  'TEST DESCRIPTION: a line from 20 to 30. Point P is six jumps right of 20.\n' +
+  '\n' +
+  'The answers given, in order:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: 26\n' +
+  'Nov 4, 2026, try 2: 26\n' +
+  'Practice on your own, question 1\n' +
+  '\n' +
+  'TEST QUESTION 3: Which is the TEST CHOICE?\n' +
+  '\n' +
+  'TEST CHOICE A\n' +
+  'TEST CHOICE B\n' +
+  'TEST CHOICE C\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: TEST CHOICE B\n' +
+  'Practice on your own, question 5\n' +
+  '\n' +
+  'TEST QUESTION 7: Build two hundred thirty-four.\n' +
+  '\n' +
+  'hundreds\n' +
+  'tens\n' +
+  'ones\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: 2 hundreds, 3 tens, 4 ones\n' +
+  'Apply and explain, question 1\n' +
+  '\n' +
+  'TEST QUESTION 8: TEST PERSON rounded 43 to 50. Find the true answer and explain.\n' +
+  '\n' +
+  'TEST LABEL: 43 rounded\n' +
+  'TEST LABEL: explain\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1: 40\n' +
+  'TEST WORDS of a child\n' +
+  'Extension, question 1\n' +
+  '\n' +
+  'TEST QUESTION 9: Explain how you round.\n' +
+  '\n' +
+  'The answer given:\n' +
+  '\n' +
+  'Nov 4, 2026, try 1\n' +
+  'TEST WORDS of a child'
+
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/record.e2e.mjs:171:12
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/record.e2e.mjs:155:3
