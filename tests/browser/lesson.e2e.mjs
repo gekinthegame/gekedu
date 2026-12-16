@@ -79,7 +79,7 @@ try {
     await page.tapPictures(PICTURES);
     await page.waitForText('#student-hello', new RegExp(`Hello, ${STUDENT}!`));
     assert.match(await page.text('.lesson-card'), /Read and write numbers to 1,000Next: Learn\.Start/);
-    assert.deepEqual(await page.eval('Object.keys(localStorage).sort()'), ['gek_identity_v1', 'gek_signin_v1'], 'before a lesson starts, this computer holds only who is signed in (opaque ids, no name) and the random value that changes at each sign-in');
+    assert.deepEqual(await page.eval('Object.keys(localStorage).sort()'), ['gek_identity_v1', 'gek_parent_until_v1', 'gek_signin_v1'], 'before a lesson starts, this computer holds only who is signed in (opaque ids, no name), until when the parent was (an opaque id and a time) and the random value that changes at each sign-in');
     assert.match(await page.eval("localStorage.getItem('gek_signin_v1')"), /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
     assert.equal((await page.eval("localStorage.getItem('gek_identity_v1')")).includes(STUDENT), false);
     await page.shot('11-student-home');

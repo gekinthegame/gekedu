@@ -151,6 +151,15 @@ try {
     await ended(home);
     await sleep(150);
     assert.equal(await everythingSent(home), before, 'the press added no child and sent nothing');
+    // A screen reader presses a button with a click alone: no pointer and no key comes before it.
+    await signedIn();
+    await home.type('#child-name', 'Dorothea');
+    const sentBefore = await everythingSent(home);
+    await clockTo(40 * MINUTE);
+    await home.click('#add-child');
+    await ended(home);
+    await sleep(150);
+    assert.equal(await everythingSent(home), sentBefore, 'a click alone does not act either');
   });
 
   await step('I12 without a connection Stay signed in says that it failed and the box stays; at the limit the screen is cleared', async () => {
