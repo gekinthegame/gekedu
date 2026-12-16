@@ -1,8 +1,7 @@
 # The parent's learning record: a dated log and a packet to print
 
-**State: design, third version, not built.** The second (`0261499`) left two details open (a question's reading, a late
-create after an edit), settled in 3.4 and 4.1. The first version (`5264c86`) was returned by Chad
-([review](reviews/chad/LEARNING_RECORD_0946_DESIGN_REVIEW.md), LR-1 to LR-4); section 9 says where each point is met. First slice of "Add evidence and the portfolio" (NEW_PLAN.md, build
+**State: design passed by Chad at `7e6af3b` ([review](reviews/chad/LEARNING_RECORD_0993_DESIGN_RECHECK.md)); built, not yet reviewed.**
+First slice of "Add evidence and the portfolio" (NEW_PLAN.md, build
 order 8). Proposed in room #943. Everything marked **(choice)** is the builder's and can be changed.
 
 ## 1. What it is for
@@ -104,7 +103,7 @@ zone and the day it was made. The parent may type a fuller name; it stays on thi
   guess and does not add the whole teaching part, which could look like what the child read. Every sample therefore has
   this line under its heading: "A question may be about a reading in the lesson. The reading is not printed here." The titles the
   parent added to that worksheet line are printed beside it. The picker says the same before the parent chooses, so another
-  sample, or the log alone, can be taken instead. Who wants the text prints the lesson's own pages. When the
+  sample, or the log alone, can be taken instead. A released lesson's own pages can be printed from the curriculum. When the
   lesson format has a reviewed link from a question to its reading (with A7, section 7), exactly that reading is added.
 - **Results** **(choice)**: a box "Show what was right", off at first. Off: no scores and no marks, in the log
   and in the samples; an old lesson's line is then written from its stored fields, not from its sentence. On: first
@@ -143,9 +142,10 @@ No subscription is needed: it is about work already done (docs/PAYMENTS.md, sect
 ### 4.1 Storage
 
 Migration `0013_learning_record.sql`: `record_entry` (`family_id`, `child_id`, `id`, `day`, `kind`, `title`, `subject`,
-`minutes`, `note`, `lesson_id` and `version` when it adds titles to a worksheet line, `revision`, `created_at`,
-`changed_at`, `removed_at`) and `record_title` (the titles of an entry, in order). Both are child-owned tables in
-`api/src/scope.js`, and every write names the family and the child.
+`minutes`, `readings`, `note`, `lesson_id` and `version` when it adds titles to a worksheet line, `revision`, `created_at`,
+`changed_at`, `removed_at`) and `record_zone` (the time zone of 3.1, one row). The titles of readings are a list in the
+entry's own row, so an entry and its titles are always written together; the design had them in a table of their own. The entries are a child-owned table in
+`api/src/scope.js`, and every write names the family and the child. One worksheet has one set of titles for one day.
 
 - **Create** with an id that is there already never writes. Which answer it gets depends on the stored entry only:
   - still at revision 1 with the same content: success, with that entry (a repeat after a lost reply);
