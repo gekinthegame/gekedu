@@ -40,7 +40,8 @@ test('invalid settings are all reported', () => {
   assert.match(problems({ ...good, SIGNUP: 'open' }), /SIGNUP must be "allowed" or "closed"/);
   assert.match(problems({ ...good, SCHOOL_TZ: 'Mars/Olympus' }), /time zone/);
   assert.match(problems({ ...good, PARENT_SESSION_SECONDS: '0' }), /PARENT_SESSION_SECONDS/);
-  assert.match(problems({ ...good, PARENT_IDLE_SECONDS: '0' }), /PARENT_IDLE_SECONDS/);
+  for (const tooShort of ['0', '1', '9']) assert.match(problems({ ...good, PARENT_IDLE_SECONDS: tooShort }), /PARENT_IDLE_SECONDS/);
+  assert.equal(validateConfig({ ...good, PARENT_IDLE_SECONDS: '10' }).parentIdleMs, 10_000);
   assert.match(problems({ ...good, STUDENT_SESSION_SECONDS: 'forever' }), /STUDENT_SESSION_SECONDS/);
   assert.match(problems({ ...good, RECOVERY_SESSION_SECONDS: '99999' }), /RECOVERY_SESSION_SECONDS/);
   assert.equal(problems({ ...good, SITE_ORIGINS: 'https://www.gekeducation.ninja', RP_ID: 'gekeducation.ninja' }), null);

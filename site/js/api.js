@@ -1,6 +1,6 @@
 // Talks to the private API. The browser sends the sign-in cookies itself; this page never sees them.
 import { API_ORIGIN } from '../config.js';
-import { owner, moment, announceSignInChange, signInChangedElsewhere } from './identity.js';
+import { owner, moment, announceSignInChange, isLatestChange, announceSignInEnded, signInChangedElsewhere } from './identity.js';
 
 export class ApiError extends Error {
   constructor(status, code, data = null) {
@@ -51,7 +51,7 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
   // before writing anything, if a different child is signed in by the time it arrives.
   if (method !== 'GET' && path.startsWith('/api/student/') && path !== '/api/student/login' && actor) headers['x-gek-for'] = actor;
   const changesSignIn = method === 'POST' && SIGN_IN_CHANGES.has(path);
-  if (changesSignIn) announceSignInChange();
+  const announced = changesSignIn ? announceSignInChange() : null;
   // A parent's or the operator's reply is used only if no other tab signed anyone in or out
   // meanwhile: it was made for whoever was signed in when it was asked for (F2-I1). The other
   // tab's announcement normally clears this page first; this is the check at the moment of use.
@@ -79,8 +79,13 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
     if (!anyScreen) stillWanted();
     sameSignIn();
   } finally {
-    // Whether or not a reply came back, the server may have acted: tell the other tabs again.
-    if (changesSignIn) announceSignInChange();
+    // Whether or not a reply came back, the server may have acted: tell the other tabs again. A
+    // sign-out that names its sign-in can have ended only that one; if someone signed in since, only
+    // the tabs that still show the old one are told.
+    if (changesSignIn) {
+      if (path === '/api/logout' && body?.session && !isLatestChange(announced)) announceSignInEnded(body.session);
+      else announceSignInChange();
+    }
   }
   if (!res) throw new ApiError(0, 'offline');
   // Every reply to a signed-in child names that child. One meant for somebody else is never used.

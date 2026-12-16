@@ -17,7 +17,7 @@ export const HOUR = 60 * MINUTE;
 //   hold     replies to requests matching this are kept back until release()
 //   offline  requests matching this fail as if there were no connection
 //   blind    this tab can neither read nor write what the tabs share, and hears no other tab
-const INSTALL = `(() => {
+export const INSTALL = `(() => {
   const real = Date.now.bind(Date);
   Date.now = () => real() + Number(sessionStorage.getItem('skew') || 0);
   const original = window.fetch.bind(window);
