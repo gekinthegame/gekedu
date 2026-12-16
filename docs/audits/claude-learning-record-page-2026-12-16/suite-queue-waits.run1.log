@@ -1,0 +1,52 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   QB-I2 (control): with a healthy queue the line under the question says "Saved."
+  ok   QB-I2: with a damaged list from an older page the answer still reaches the server, and the line says the computer cannot check, never "Saved."
+  ok   QB-I2: with a damaged record in the new queue the same holds; the lessons page says it too and starts nothing
+  ok   QB-I2 (control): once the damaged record is gone the line says "Saved." again
+  ok   QB-I1 starting or going back to a step (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 starting or going back to a step: the child signs out in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 starting or going back to a step: another child signs in in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 giving an answer (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 giving an answer: the child signs out in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 giving an answer: another child signs in in the other window during each of its 8 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  ok   QB-I1 finishing a step (control): with no change of sign-in the path ends as it always did
+  ok   QB-I1 finishing a step: the child signs out in the other window during each of its 17 waits on storage: nothing of the path is drawn, kept or sent afterwards
+  FAIL QB-I1 finishing a step: another child signs in in the other window during each of its 17 waits on storage: nothing of the path is drawn, kept or sent afterwards
+       one: timed out waiting for .lesson-go[data-stage="learn"], .step-go[data-stage="learn"]. Page shows: You finished: Learn
+
+Saved.
+
+Continue
+
+Answer-queue checks, waits on storage and a damaged queue FAILED: Error: one: timed out waiting for .lesson-go[data-stage="learn"], .step-go[data-stage="learn"]. Page shows: You finished: Learn
+
+Saved.
+
+Continue
+    at Page.waitFor (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/helpers/chrome.mjs:94:15)
+    at async Page.click (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/helpers/chrome.mjs:125:27)
+    at async teachingScreen (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/queue-waits.e2e.mjs:165:20)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/queue-waits.e2e.mjs:116:9
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/helpers/chrome.mjs:182:11)
+    at async everyWait (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/queue-waits.e2e.mjs:113:5)
+    at async onlinePaths (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/queue-waits.e2e.mjs:273:3)
+    at async runChecks.children (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/queue-waits.e2e.mjs:367:3)
+    at async runChecks (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/helpers/queue-lab.mjs:238:5)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/learning-record-page/tests/browser/queue-waits.e2e.mjs:363:1
+
+Server output:
+GEK_READY {"siteOrigin":"http://localhost:56145","apiOrigin":"http://localhost:56146","dataDir":"/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-P0e41h","operatorSetUp":false,"migrationsApplied":["0001_foundation.sql","0002_learning.sql","0003_open_check.sql","0004_switch_outcomes.sql","0005_one_switch_outcome.sql","0006_families.sql","0007_library.sql","0008_lessons.sql","0009_child_lessons.sql","0010_worksheet_work.sql","0011_session_active.sql","0012_billing.sql","0013_learning_record.sql"],"backup":null}
+
+GEK Education (local development)
+  Site: http://localhost:56145
+  API:  http://localhost:56146
+  Data: /var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-test-P0e41h
+
+  Operator setup: open http://localhost:56145/#/operator and enter this one-time code (valid for 15 minutes):
+
+      test-operator-code-0123456789
+
+  Press Ctrl+C to stop.
+
+
