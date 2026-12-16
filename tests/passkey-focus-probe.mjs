@@ -11,7 +11,8 @@
 // and are also stopped when the probe ends, however it ends. It changes nothing in the repository.
 //
 //   node tests/passkey-focus-probe.mjs [--workers 0] [--rounds 4]
-//   (each round is one Chrome, one server and three sign-ups; the whole run is limited to five minutes)
+//   (each round is one Chrome, one server and three sign-ups; the whole run is limited to five minutes,
+//   or to less with --limit-ms, which is there so that the limit's own way out can be tried)
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import { requireChrome, launchChrome } from './helpers/chrome.mjs';
@@ -22,7 +23,7 @@ const option = (name, otherwise) => { const at = process.argv.indexOf(`--${name}
 const WORKERS = option('workers', 0);
 const ROUNDS = option('rounds', 4);
 const SIGNUPS = 3; // the server lets one address begin only a few families a day
-const LIMIT_MS = 5 * 60 * 1000;
+const LIMIT_MS = Math.min(option('limit-ms', 5 * 60 * 1000), 5 * 60 * 1000); // a shorter limit can be asked for, never a longer one
 /** A worker: it keeps one processor busy for the number of milliseconds it is given, then ends. */
 const BUSY = 'const end = Date.now() + Number(process.argv[1]); while (Date.now() < end) {}';
 const say = (line) => process.stdout.write(`${line}\n`);
@@ -39,9 +40,17 @@ const workers = [];
 const stopWorkers = () => { for (const worker of workers.splice(0)) worker.kill('SIGKILL'); };
 // Whatever this probe has open now (a Chrome, a server), each as the function that closes it.
 const open = new Set();
-/** Open something and remember how to close it; the returned function closes it once. */
+/**
+ * Open something and remember how to close it. The returned function closes it once: every call
+ * gets the same promise, and the thing stays remembered until that closing has finished, so a stop
+ * that arrives while it is being closed waits for the closing and does not exit over it.
+ */
 function opened(close) {
-  const once = async () => { if (open.delete(once)) await close(); };
+  let closing = null;
+  const once = () => {
+    closing ??= Promise.resolve().then(close).finally(() => open.delete(once));
+    return closing;
+  };
   open.add(once);
   return once;
 }
@@ -50,7 +59,8 @@ let ending = null;
 function finish(code) {
   ending ??= (async () => {
     stopWorkers();
-    await Promise.allSettled([...open].map((close) => close()));
+    // Again until nothing is left: work that was under way may have opened one more thing after the first look.
+    while (open.size > 0) await Promise.allSettled([...open].map((close) => close()));
     process.exit(code);
   })();
   return ending;
@@ -71,9 +81,11 @@ async function signUps() {
     let closeServer = async () => {};
     try {
       const browser = await launching;
+      if (stopping()) break; // nothing more is started once a stop has begun
       const starting = runServer({ env: { GEK_TEST_SEED_PACKS: '0' } });
       closeServer = opened(async () => { const made = await starting.catch(() => null); if (made) await made.stop(); });
       const server = await starting;
+      if (stopping()) break;
       const operator = await browser.openPage('operator');
       await operatorOpensSignup(operator, server);
       for (let n = 0; n < SIGNUPS && !stopping(); n += 1) {
