@@ -1,7 +1,7 @@
 // A parent's own entries in a child's learning record (docs/LEARNING_RECORD.md sections 3.3 and 4.1).
 // Every request here goes through c.q, the doorway of one child of the signed-in family.
 import { HttpError } from './http.js';
-import { dayOf, isDay, roughly } from './record-days.js';
+import { dayOf, isDay, timesOf } from './record-days.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const KINDS = new Set(['reading', 'writing', 'hands-on', 'pe', 'outing', 'other', 'worksheet']);
@@ -42,9 +42,8 @@ function readingsOf(value) {
 /** The worksheet an entry of titles belongs to. The child must have worked on it that day. */
 async function worksheetOf(c, { day, lessonId, version }) {
   if (typeof lessonId !== 'string' || lessonId.length > 80 || !Number.isSafeInteger(version) || version < 1) throw bad('lesson');
-  const [first, last] = roughly({ from: day, to: day });
-  const tries = await c.q.all('SELECT received_at FROM worksheet_try WHERE child_id = @child AND lesson_id = ? AND version = ? AND received_at BETWEEN ? AND ?', lessonId, version, first, last);
-  if (!tries.some((t) => dayOf(c.config.schoolTz, t.received_at) === day)) throw bad('lesson');
+  const worked = await c.q.first('SELECT 1 AS yes FROM worksheet_try WHERE child_id = @child AND lesson_id = ? AND version = ? AND received_at BETWEEN ? AND ?', lessonId, version, ...timesOf(c.config.schoolTz, { from: day, to: day }));
+  if (!worked) throw bad('lesson');
   return { lesson_id: lessonId, version };
 }
 

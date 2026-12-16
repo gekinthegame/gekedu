@@ -6,16 +6,13 @@ import { handle } from './app.js';
 import { validateConfig } from './config.js';
 import { noteZone } from './record-days.js';
 
-let cached;
-let ready;
-
 export default {
   async fetch(request, env) {
-    cached ??= validateConfig(env);
-    // Nothing is answered, and so nothing is written, with another time zone than the one noted (docs/LEARNING_RECORD.md section 3.1).
-    ready ??= noteZone(env.DB, cached.schoolTz).catch((err) => { ready = undefined; throw err; });
-    await ready;
+    // The settings and the database of this request: a running Worker can be given others without being loaded anew.
+    const config = validateConfig(env);
+    // Nothing is answered, and so nothing is written, with another time zone than the one noted there (docs/LEARNING_RECORD.md section 3.1).
+    await noteZone(env.DB, config.schoolTz);
     // The caller's address comes from the platform, never from a header a caller can set.
-    return handle(request, { db: env.DB, config: cached, clientAddress: request.headers.get('cf-connecting-ip') ?? 'unknown', log: (m) => console.error(m) });
+    return handle(request, { db: env.DB, config, clientAddress: request.headers.get('cf-connecting-ip') ?? 'unknown', log: (m) => console.error(m) });
   },
 };

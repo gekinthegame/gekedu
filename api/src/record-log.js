@@ -3,7 +3,7 @@
 // Everything is read in one batch, so the log and the samples of a packet are of one moment.
 import { HttpError } from './http.js';
 import { STAGE_LABEL } from './library.js';
-import { dayOf, roughly } from './record-days.js';
+import { dayOf, timesOf } from './record-days.js';
 import { ENTRY_COLUMNS, entryForParent } from './record-entries.js';
 
 export const MOST_LINES = 5000;
@@ -19,7 +19,7 @@ const sittings = (c, { from, to }) => c.q.stmt(
 const tries = (c, span) => c.q.stmt(
   `SELECT t.lesson_id, t.version, t.sha256, t.question_id, t.try_number, t.result, t.client_at, t.received_at, l.title, l.state AS library_state
      FROM worksheet_try t JOIN library_lesson l ON l.lesson_id = t.lesson_id AND l.version = t.version
-     WHERE t.child_id = @child AND t.received_at BETWEEN ? AND ? ORDER BY t.received_at, t.rowid LIMIT ?`, ...roughly(span), MOST_TRIES_READ + 1);
+     WHERE t.child_id = @child AND t.received_at BETWEEN ? AND ? ORDER BY t.received_at, t.rowid LIMIT ?`, ...timesOf(c.config.schoolTz, span), MOST_TRIES_READ + 1);
 const entries = (c, { from, to }) => c.q.stmt(
   `SELECT ${ENTRY_COLUMNS} FROM record_entry WHERE child_id = @child AND removed_at IS NULL AND day BETWEEN ? AND ? ORDER BY created_at, id LIMIT ?`, from, to, MOST_LINES + 1);
 
@@ -29,11 +29,10 @@ const sittingLine = (r) => ({
 });
 
 /** One line for each worksheet, version, content and day. Counts come from the stored tries alone. */
-function worksheetLines(zone, { from, to }, rows) {
+function worksheetLines(zone, rows) {
   const lines = new Map();
   for (const t of rows) {
     const day = dayOf(zone, t.received_at);
-    if (day < from || day > to) continue;
     const id = `${t.lesson_id} ${t.version} ${t.sha256} ${day}`;
     if (!lines.has(id)) {
       lines.set(id, {
@@ -75,7 +74,7 @@ const refuse = (rows, most) => { if (rows.length > most) throw new HttpError(409
 export async function readLog(c, span, more = []) {
   const [a, t, e, ...rest] = (await c.q.batch([sittings(c, span), tries(c, span), entries(c, span), ...more])).map((r) => r.results);
   refuse(t, MOST_TRIES_READ);
-  const sheets = worksheetLines(c.config.schoolTz, span, t);
+  const sheets = worksheetLines(c.config.schoolTz, t);
   const lines = [...a.map(sittingLine), ...sheets, ...withEntries(sheets, e)];
   refuse(lines, MOST_LINES);
   lines.sort((x, y) => (x.day < y.day ? -1 : x.day > y.day ? 1 : x.at - y.at || (x.id < y.id ? -1 : 1)));

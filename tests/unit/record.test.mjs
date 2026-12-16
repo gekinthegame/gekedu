@@ -6,7 +6,8 @@ import { randomUUID } from 'node:crypto';
 import { memoryDatabase } from '../helpers/direct.mjs';
 import { rows, reply, L, LESSON } from '../helpers/lesson-library.mjs';
 import { recordWorld, addTries, at, entry, WRITTEN } from '../helpers/record-world.mjs';
-import { isDay, dayOf, firstSpan, spanOf, checkZone, noteZone, ZoneError } from '../../api/src/record-days.js';
+import { isDay, dayOf, firstSpan, spanOf, checkZone, noteZone, ZoneError, timesOf } from '../../api/src/record-days.js';
+import worker from '../../api/src/worker.js';
 
 const NY = 'America/New_York';
 const code = (fn) => { try { fn(); return null; } catch (err) { return err.code ?? err.message; } };
@@ -33,6 +34,29 @@ test('E1: the zone is noted once; another one is refused and changes nothing, an
   await assert.rejects(noteZone(db, 'America/Chicago'), (err) => err instanceof ZoneError && /America\/New_York/.test(err.message));
   assert.deepEqual(rows(db, 'SELECT * FROM record_zone'), before);
   await noteZone(db, NY);
+});
+
+test('E1: the times of a day are exactly its own, in zones far from UTC and where the clocks change', () => {
+  for (const zone of [NY, 'America/Chicago', 'UTC', 'Pacific/Kiritimati', 'Pacific/Pago_Pago', 'Australia/Lord_Howe', 'America/Havana', 'Asia/Kathmandu']) {
+    for (const [from, to] of [['2026-11-01', '2026-11-01'], ['2027-03-14', '2027-03-14'], ['2028-02-29', '2028-02-29'], ['2026-12-31', '2027-01-01'], ['2026-08-01', '2027-07-31']]) {
+      const [first, last] = timesOf(zone, { from, to });
+      assert.deepEqual([dayOf(zone, first - 1) < from, dayOf(zone, first), dayOf(zone, last), dayOf(zone, last + 1) > to], [true, from, to, true], `${zone} ${from}`);
+    }
+  }
+  const hours = (day) => { const [first, last] = timesOf(NY, { from: day, to: day }); return (last + 1 - first) / 3600000; };
+  assert.deepEqual(['2026-11-01', '2027-03-14', '2026-11-02'].map(hours), [25, 23, 24]);
+});
+
+test('E1: the hosted server looks at the settings and the zone of every request, also after they were changed while it runs', async () => {
+  const [one, other] = [memoryDatabase(), memoryDatabase()];
+  await noteZone(other, 'America/Chicago');
+  const ask = (db, zone) => worker.fetch(new Request('http://localhost:8787/api/session'), { DB: db, SITE_ORIGINS: 'http://localhost:8090', SCHOOL_TZ: zone });
+  assert.equal((await ask(one, NY)).status, 200);
+  for (const [db, zone] of [[one, 'America/Chicago'], [other, NY]]) {
+    await assert.rejects(ask(db, zone), ZoneError);
+    assert.deepEqual(rows(db, 'SELECT zone FROM record_zone'), [{ zone: db === one ? NY : 'America/Chicago' }]);
+  }
+  for (const [db, zone] of [[other, 'America/Chicago'], [one, NY]]) assert.equal((await ask(db, zone)).status, 200);
 });
 
 test('E1: the first and the last day count, and the ones beside them do not', async () => {

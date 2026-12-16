@@ -36,8 +36,18 @@ export function spanOf(from, to) {
   return { from, to };
 }
 
-/** Times that can fall on those days in any zone. The exact day is decided by dayOf. */
-export const roughly = ({ from, to }) => [Date.parse(`${from}T00:00:00Z`) - 24 * 3600 * 1000, Date.parse(`${to}T00:00:00Z`) + 48 * 3600 * 1000];
+/** The first millisecond of a day in a zone. A day there begins within a day of the same date's midnight in UTC. */
+function beginningOf(zone, day) {
+  const midnight = Date.parse(`${day}T00:00:00Z`);
+  let [before, from] = [midnight - 24 * 3600 * 1000, midnight + 24 * 3600 * 1000];
+  while (from - before > 1) {
+    const middle = Math.floor((before + from) / 2);
+    if (dayOf(zone, middle) < day) before = middle; else from = middle;
+  }
+  return from;
+}
+/** The first and the last millisecond of those days. What is read between them is of those days, so a limit on it counts nothing else. */
+export const timesOf = (zone, { from, to }) => [beginningOf(zone, from), beginningOf(zone, addDays(to, 1)) - 1];
 
 export class ZoneError extends Error {}
 const notedZone = async (db) => (await shared(db).first('SELECT zone FROM record_zone WHERE id = 1'))?.zone ?? null;
@@ -51,6 +61,7 @@ export async function checkZone(db, zone) {
 }
 /** Note the zone if none is noted yet, then check it. Of two that start together, the first is kept. */
 export async function noteZone(db, zone) {
+  if (await checkZone(db, zone) !== null) return;
   await shared(db).run('INSERT INTO record_zone (id, zone) VALUES (1, ?) ON CONFLICT (id) DO NOTHING', zone);
   await checkZone(db, zone);
 }

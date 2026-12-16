@@ -7,7 +7,7 @@
 import { HttpError } from './http.js';
 import { sha256Hex } from './util.js';
 import { sheetOf } from './child-lessons.js';
-import { spanOf, dayOf, roughly } from './record-days.js';
+import { spanOf, dayOf, timesOf } from './record-days.js';
 import { SUBJECT } from './record-entries.js';
 import { readLog, without } from './record-log.js';
 
@@ -34,7 +34,7 @@ function lineFor(line, { results, notes }) {
 const sampleTries = (c, { lessonId, version }, span) => c.q.stmt(
   `SELECT question_id, try_number, answer, result, detail, received_at FROM worksheet_try
      WHERE child_id = @child AND lesson_id = ? AND version = ? AND received_at BETWEEN ? AND ? ORDER BY question_id, try_number LIMIT ?`,
-  lessonId, version, ...roughly(span), MOST_SAMPLE_TRIES + 1);
+  lessonId, version, ...timesOf(c.config.schoolTz, span), MOST_SAMPLE_TRIES + 1);
 
 /** How far an answer was marked: a number beside an explanation is marked, the explanation is not. */
 const markedOf = (type, result) => (result === 'kept' ? 'no' : type === 'value-and-written' ? 'number' : 'yes');
@@ -48,12 +48,11 @@ function tryFor(question, t, day, results) {
 /** One worksheet with the questions touched in these days and the answers given then. */
 async function sampleOf(c, lines, rows, { results }) {
   const { lessonId, version, sha256 } = lines[0];
-  const days = new Set(lines.map((l) => l.day));
   const sheet = await sheetOf(c, { lesson_id: lessonId, version, sha256 });
   const questions = [];
   for (const [section, list] of Object.entries(sheet.worksheet)) {
     list.forEach((q, i) => {
-      const given = rows.filter((t) => t.question_id === q.id && days.has(dayOf(c.config.schoolTz, t.received_at)));
+      const given = rows.filter((t) => t.question_id === q.id);
       if (given.length === 0) return;
       questions.push({
         id: q.id, section, number: i + 1, type: q.type, prompt: q.prompt, data: q.data, ...(q.figure ? { figure: q.figure } : {}),

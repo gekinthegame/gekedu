@@ -138,6 +138,19 @@ test('E4: 2,000 answers in the samples are the most, and one more is refused and
   assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, samples: SHEET })), [409, 'sample_too_long']);
 });
 
+test('E4: what is of the days beside the chosen ones does not count towards the most', async () => {
+  const w = await recordWorld();
+  w.db.exec('BEGIN');
+  addTries(w, w.ada, ALL.slice(0, 8).flatMap((id) => Array.from({ length: 250 }, (_, i) => [id, i + 1, 'kept', NOV + i])));
+  w.db.exec('COMMIT');
+  addTries(w, w.ada, [['w-ext1', 1, 'kept', NOV + DAY]]);
+  for (const [day, count] of [['2026-11-02', 2000], ['2026-11-03', 1]]) {
+    const out = await given(w, w.ada, { from: day, to: day, samples: SHEET });
+    assert.equal(out.samples[0].questions.reduce((sum, q) => sum + q.tries.length, 0), count, day);
+  }
+  assert.deepEqual(reply(await w.packet(w.ada, { ...SPAN, samples: SHEET })), [409, 'sample_too_long']);
+});
+
 test('E17: without a subscription the record can be read, written and printed', async () => {
   const w = await recordWorld();
   w.db.exec('UPDATE family_billing SET free_access = 0');
