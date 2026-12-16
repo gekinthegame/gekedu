@@ -208,6 +208,7 @@ async function parentsView(lab, a, x) {
     assert.equal(await parent.text('#uncounted'), null);
     // The child signs in again in this browser. The hidden entry is still in the old list.
     await lab.signInAs(a.page, lab.family.student);
+    await a.page.eval("localStorage.removeItem('gek_signed_out_v1'); true");   // as tapping the pictures does
     await a.page.goto(`${lab.siteOrigin}/`);
     await a.page.waitFor('#student-hello');
     assert.equal(JSON.parse(await a.oldList(lab.owner)).length, 1);
