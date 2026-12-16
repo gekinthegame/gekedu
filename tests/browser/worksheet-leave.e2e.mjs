@@ -107,8 +107,8 @@ try {
         const note = document.querySelector('#worksheet-leave-note').getBoundingClientRect();
         // What a person meets at a button's middle, once the button has been brought up by going to it.
         const reached = ['retry', 'anyway'].map((which) => { const b = document.querySelector('#worksheet-leave-' + which);
-          const r0 = b.getBoundingClientRect(); const atOnce = r0.top >= 0 && r0.bottom <= innerHeight;
-          b.focus(); const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { atOnce, hit: hit === b }; });
+          const r0 = b.getBoundingClientRect(); const atOnce = r0.top >= 0 && r0.bottom <= innerHeight; const tall = Math.round(r0.height); const cut = b.scrollWidth > b.clientWidth;
+          b.focus(); const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { atOnce, tall, cut, hit: hit === b }; });
         return { top: Math.round(note.top), bottom: Math.round(note.bottom), noteHit: document.querySelector('#worksheet-leave').contains(document.elementFromPoint(note.left + 8, Math.max(note.top + 8, 1))), wide: document.documentElement.scrollWidth > innerWidth, reached };
       })()`);
       seen.push({ width, root, back, ...look });
@@ -120,6 +120,8 @@ try {
       const where = `${s.width} wide, text ${s.root}, ${s.back}`;
       assert.ok(s.top >= 0 && s.top < 844 && s.noteHit, `the message starts in view: ${where}`);
       assert.ok(s.reached.every((b) => b.hit), `both buttons can be reached: ${where}`);
+      assert.ok(s.reached.every((b) => b.tall < 844 && !b.cut), `each button can be read whole: ${where}`);
+      assert.equal(s.wide, false, `nothing is wider than the window: ${where}`);
       if (s.root === 16) assert.ok(s.bottom <= 844 && s.reached.every((b) => b.atOnce), `all of it is in view at once: ${where}`);
     }
     await kids.click('#worksheet-back-end');
@@ -140,7 +142,7 @@ try {
         return { lines, controls: controls.length, covered, wide: document.documentElement.scrollWidth - innerWidth };
       })()`);
       console.log(`       ${width} wide, text ${root}: ${JSON.stringify(look)}`);
-      assert.deepEqual([look.lines, look.covered], [[1, 1, 1], []], `${width} wide, text ${root}`);
+      assert.deepEqual([look.lines, look.covered, look.wide <= 0], [[1, 1, 1], [], true], `${width} wide, text ${root}`);
       assert.ok(look.controls > 10);
     }
     await kids.eval("document.documentElement.style.fontSize = ''; true");
