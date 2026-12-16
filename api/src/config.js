@@ -21,6 +21,27 @@ function seconds(raw, name, fallback, problems, { min = 1, max = 86400 } = {}) {
 }
 
 /**
+ * Payments (docs/PAYMENTS.md): off, or with Stripe's test mode. There is no live setting. A message
+ * about a key never shows the key.
+ */
+function billingFrom(raw, problems) {
+  const mode = String(raw.BILLING ?? 'off').trim().toLowerCase();
+  if (mode === 'off' || mode === '') return null;
+  if (mode !== 'test') { problems.push('BILLING must be "off" or "test"'); return null; }
+  const need = (name, shape, what) => {
+    const value = String(raw[name] ?? '').trim();
+    if (!shape.test(value)) problems.push(`${name} must be ${what}`);
+    return value;
+  };
+  const billing = {
+    secretKey: need('STRIPE_SECRET_KEY', /^(sk|rk)_test_[A-Za-z0-9]+$/, 'a Stripe test key (it begins with sk_test_ or rk_test_); a live key is refused'),
+    webhookSecret: need('STRIPE_WEBHOOK_SECRET', /^whsec_[A-Za-z0-9+/=]+$/, 'the signing secret of the Stripe webhook (it begins with whsec_)'),
+    price: need('STRIPE_PRICE', /^price_[A-Za-z0-9]+$/, 'the id of the monthly Stripe price (it begins with price_)'),
+  };
+  return Object.freeze(billing);
+}
+
+/**
  * @param {Record<string, string|undefined>} raw
  * @returns validated, frozen configuration
  */
@@ -77,6 +98,8 @@ export function validateConfig(raw) {
   if (!['', '0', '1', 'true', 'false'].includes(rawTest)) problems.push(`ALLOW_TEST_PACKS must be 1 or 0 (got "${raw.ALLOW_TEST_PACKS}")`);
   const allowTestPacks = rawTest === '1' || rawTest === 'true';
 
+  const billing = billingFrom(raw, problems);
+
   if (problems.length) throw new ConfigError(problems);
   return Object.freeze({
     siteOrigins: Object.freeze(siteOrigins),
@@ -90,5 +113,6 @@ export function validateConfig(raw) {
     recoverySessionMs,
     cookieSecure: secure,
     allowTestPacks,
+    billing,
   });
 }

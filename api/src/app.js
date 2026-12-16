@@ -13,12 +13,13 @@
 //                  another checker cannot be released (local server only)
 //   lessonMarking  the lesson checker's marking rules ({ TYPES }); without them a child can read a
 //                  worksheet and no answer is taken (local server only)
+//   stripeFetch    optional: takes the place of fetch for requests to Stripe (tests)
 //   localHome      optional: the first family created on this database is recorded as this
 //                  computer's own family (local server only; no longer decides where lessons go)
 //
 // Access rule: every route declares who may call it. Anything not declared is not reachable.
 // Ownership rule: family-owned data is reached only through scope.js (see that file).
-import { HttpError, readJson, parseCookies, cookie } from './http.js';
+import { HttpError, readJson, readText, parseCookies, cookie } from './http.js';
 import {
   randomToken, sha256Hex, equalSecret, pbkdf2Hex, newRecoveryCode, normalizeRecoveryCode,
 } from './util.js';
@@ -35,6 +36,7 @@ import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
 import { idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
+import { registerBilling, billingOverview } from './billing.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -863,6 +865,7 @@ route('GET', '/api/operator/overview', OPERATOR, async (c) => {
     signup: { deployment: c.config.signup, switchedOn: (await setting(c, 'signup_open')) === '1', open: await signupOpen(c), limits: SIGNUP_LIMITS },
     passkeys: await op.all("SELECT id, label, created_at AS createdAt, last_used_at AS lastUsedAt FROM passkey WHERE owner = 'operator' ORDER BY created_at"),
     recoveryCodeCreatedAt: (await op.first('SELECT recovery_created_at FROM operator WHERE id = 1')).recovery_created_at,
+    ...await billingOverview(c),
   };
 });
 
@@ -907,10 +910,12 @@ registerWorksheetWork({ route, PARENT, STUDENT });
 registerLessonPrint({ route, PARENT, STUDENT, OPERATOR });
 registerCurriculum({ route, PARENT });
 registerParentIdle({ route, PARENT });
+registerBilling({ route, PUBLIC, PARENT, OPERATOR });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling
 const SAFE_METHODS = new Set(['GET', 'HEAD']);
+const MAX_NOTICE_BYTES = 256 * 1024;
 
 function respond(status, body, { cors = {}, setCookies = [], extra = {} } = {}) {
   const headers = new Headers({
@@ -952,6 +957,13 @@ export async function handle(request, env) {
         cors: { ...cors, 'access-control-allow-methods': 'GET, POST, PUT, DELETE', 'access-control-allow-headers': `content-type, ${FOR_HEADER}`, 'access-control-max-age': '600' },
       });
     }
+    // A notice from another server carries a signature and no Origin. Its route takes no cookie, and
+    // a browser, which always sends an Origin, does not get in this way.
+    const signed = origin === null && routes.find((r) => r.signed && r.method === request.method && r.pattern.test(url.pathname));
+    if (signed) {
+      c.text = await readText(request, MAX_NOTICE_BYTES);
+      return respond(200, await signed.handler(c));
+    }
     // State-changing requests must come from a page on an allowed origin. Browsers always send
     // Origin on such requests, so its absence means the request did not come from our site.
     if (!SAFE_METHODS.has(request.method) && !originAllowed) throw new HttpError(403, 'origin_required');
@@ -959,6 +971,7 @@ export async function handle(request, env) {
     const candidates = routes.filter((r) => r.pattern.test(url.pathname));
     if (candidates.length === 0) throw new HttpError(404, 'not_found');
     const matched = candidates.find((r) => r.method === request.method);
+    if (matched?.signed) throw new HttpError(403, 'signature_required');
     if (!matched) throw new HttpError(405, 'method_not_allowed');
     matched.pattern.exec(url.pathname).slice(1).forEach((value, i) => { c.params[matched.names[i]] = decodeURIComponent(value); });
 

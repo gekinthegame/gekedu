@@ -143,6 +143,10 @@ try {
     PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,
     STUDENT_SESSION_SECONDS: process.env.STUDENT_SESSION_SECONDS,
     RECOVERY_SESSION_SECONDS: process.env.RECOVERY_SESSION_SECONDS,
+    BILLING: process.env.BILLING,
+    STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+    STRIPE_PRICE: process.env.STRIPE_PRICE,
     // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.
     ALLOW_TEST_PACKS: process.argv.includes('--no-test-packs') ? '0' : (process.env.ALLOW_TEST_PACKS ?? '1'),
   });
