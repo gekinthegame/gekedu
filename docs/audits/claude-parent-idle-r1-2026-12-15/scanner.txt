@@ -1,2 +1,10 @@
-product 100 [] api/src/parent-idle.js
-tests 100 [] tests/unit/parent-idle.test.mjs tests/parent-idle-removals.mjs
+product: score 97 over 10 files: api/src/app.js api/src/config.js api/src/parent-idle.js site/js/api.js site/js/app.js site/js/identity.js site/js/idle.js site/js/parent-home.js site/js/print-view.js tools/dev-server.mjs
+   complexity/file-too-large api/src/app.js 0
+tests: score 93 over 24 files: tests/api/auth.test.mjs tests/api/families.test.mjs tests/api/lessons-upgrade.test.mjs tests/api/library-upgrade.test.mjs tests/api/rollback.test.mjs tests/api/startup.test.mjs tests/api/upgrade.test.mjs tests/api/worksheet-upgrade.test.mjs tests/browser/auth.e2e.mjs tests/browser/families.e2e.mjs tests/browser/lesson.e2e.mjs tests/browser/parent-idle-late.e2e.mjs tests/browser/parent-idle-tabs.e2e.mjs tests/browser/parent-idle.e2e.mjs tests/clean-checkout.mjs tests/curriculum-removals.mjs tests/helpers/idle-page.mjs tests/helpers/lesson-family.mjs tests/helpers/lesson-library.mjs tests/parent-idle-removals.mjs tests/unit/active-minutes.test.mjs tests/unit/config.test.mjs tests/unit/late-sign-out.test.mjs tests/unit/parent-idle.test.mjs
+   complexity/file-too-large tests/api/families.test.mjs 0
+   complexity/function-too-long tests/api/library-upgrade.test.mjs 71
+   ai-slop/narrative-comment tests/api/auth.test.mjs 307
+   ai-slop/hardcoded-url tests/api/auth.test.mjs 39
+   ai-slop/hardcoded-url tests/api/auth.test.mjs 149
+   ai-slop/hardcoded-url tests/unit/config.test.mjs 34
+   ai-slop/hardcoded-url tests/unit/config.test.mjs 35

@@ -1,0 +1,28 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   I25 the cleared tab's button is pressed before the busy tab has its answer: it asks for the passkey, ends nothing, and lets the parent in once the answer is there
+  ok   I25 the busy tab reloaded before its answer is there has no confirmed time left: it asks for the passkey too
+  ok   I25 if the busy tab is closed instead, the sign-in is ended and not only hidden
+  ok   I26 a sign-out that is over only after a fresh sign-in does not disturb it: the page and what was typed stay
+  ok   I26 a tab that still shows the sign-in that was ended is told, and an ordinary sign-out is told to every tab as before
+  FAIL I24 a reply that comes after the time is up draws nothing over the cleared page: the parent's page, a new family, a replaced code, a finished recovery
+       late: no reply is held back. Sent: GET /api/parent/curriculum, POST /api/logout, GET /api/session, POST /api/parent/recover, GET /api/session, POST /api/parent/passkeys/begin. Page shows: Create a new passkey
+
+Your recovery code was accepted. Create a new passkey to finish. You will get a new recovery code, and the old one will stop working.
+
+Create new passkeyCancel
+
+The passkey request was cancelled or timed out.
+
+Parent idle sign-out, late replies: browser check FAILED: Error: late: no reply is held back. Sent: GET /api/parent/curriculum, POST /api/logout, GET /api/session, POST /api/parent/recover, GET /api/session, POST /api/parent/passkeys/begin. Page shows: Create a new passkey
+
+Your recovery code was accepted. Create a new passkey to finish. You will get a new recovery code, and the old one will stop working.
+
+Create new passkeyCancel
+
+The passkey request was cancelled or timed out.
+    at waits (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle-r1/tests/browser/parent-idle-late.e2e.mjs:25:11)
+    at async tooLate (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle-r1/tests/browser/parent-idle-late.e2e.mjs:134:7)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle-r1/tests/browser/parent-idle-late.e2e.mjs:163:5
+    at async step (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle-r1/tests/helpers/chrome.mjs:182:11)
+    at async file:///Users/quinonesfam/.local/share/gekeducation-worktrees/idle-r1/tests/browser/parent-idle-late.e2e.mjs:126:3
