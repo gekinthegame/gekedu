@@ -167,7 +167,10 @@ or with no note at all a reload, can offer the lesson while there is no server.
 
 **The place of the remembered child is never emptied on the word of an old answer** (CD-3R3c). Windows see each other's storage a
 little late, and an answer "nobody is signed in" can be older than a sign-in made elsewhere. So the note in that place stays
-until the next sign-in is written over it; each start tells the server once more, which changes nothing. If a
+until the next sign-in is written over it; each start tells the server once more, which changes nothing. Such a sign-out names
+its sign-in and can end no other, so it is told only to pages that show that one: a grown-up at work in another window is not
+disturbed, also by "I'm done" on a child's page that was still open (CD-4R4). A note from before sign-ins had names ends the
+child signed in by then, never a parent, and goes after that. If a
 child is still remembered there when the server says that nobody is signed in, a note is written beside it, and the next start
 takes the child away. A page that starts handles every note it finds.
 
@@ -181,6 +184,12 @@ stores nothing and sends no waiting answer. This holds from the tap on, whatever
 Forward and other addresses (CD-3R3a). The window where the new child taps the pictures is not disturbed by "Continue" pressed
 elsewhere before it has its answer: it waits for the answer, and asks only if another sign-in is kept by then (CD-3R3b). Any other starting page does the same if the remembered sign-in changes
 before its first screen.
+
+**A late answer never opens a sign-in that was signed out of meanwhile** (CD-3R4). Another window can learn of a new sign-in first, go on
+with it and press "I'm done", all before the window where the pictures were tapped has its answer. That window compares: if
+this browser noted any sign-out since the tap, other than of sign-ins known at the tap, the answer opens nothing and the page asks who is here
+again. It remembers such notes also when they are gone again. An answer to a starting page's first question is held to the
+same rule for its own sign-in, and the server is told that it is over.
 
 A child's page still has no time limit.
 
@@ -261,6 +270,8 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | C13 | Only a note for this window, or none, can be written: nothing to keep going with here, also after a reload if there is a note, and every screen says that the lesson is still on this computer, as long as it is so, also after a reload or "Try again"; a window opened later offers it only while there is no server | Chrome |
 | C15 | The browser's storage is really full and the page is reloaded during the last answer: the child stays signed out, online and offline. The server answers the sign-out with an error: signed out here, told again at the next start, and a newer sign-in waits for "Continue" | Chrome |
 | C14 | After a sign-out, also one finished by a reload, the server knows of a newer sign-in that storage does not have yet: "Continue" is asked first, nothing is stored and no waiting answer is sent before it. The signing-in window opens by itself whether "Continue" comes before or after its answer; if a third window signed someone else in, it asks | Chrome |
+| C16 | The answer to the pictures is late, and meanwhile the child went on in another window and pressed "I'm done", with or without a server on either side, with the first or only the second note: nothing opens, nothing is stored or sent, also after a reload; the waiting answer is sent once at the next sign-in. The same for a newer sign-in that was signed out of, and for a starting page's first question | Chrome |
+| C17 | A child's sign-out, now or told once more at every start, also if it is lost: the parent's or the operator's page in another window stays with what was typed, and only the ended sign-in is spoken of | Chrome |
 | C10 | The page was made to ask again who is here meanwhile: the child is still signed out | Chrome |
 | O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |

@@ -7,7 +7,7 @@ import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
-import { setIdentity, moment, mustAsk, askBeforeOpening, closeRemembered, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, signedOutSessions, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
+import { setIdentity, moment, mustAsk, askBeforeOpening, closeRemembered, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, signedOutSessions, isOver, signOutsFromNow, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
 // student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -72,13 +72,15 @@ async function picturesScreen(child, { pictures, count }, many) {
   const setBusy = (busy) => { for (const b of grid.querySelectorAll('button')) b.disabled = busy; };
   const submit = async () => {
     setBusy(true);
-    const mine = { began: moment(), moved: false };
+    const mine = { began: moment(), moved: false, signedOutSince: signOutsFromNow() };
     signingIn = mine;
     try {
       const done = await api('POST', '/api/student/login', { childId: child.id, pictures: [...chosen] });
       signingIn = null;
       const kept = mine.moved ? rememberedIdentity() : null;
       if (kept && kept.session !== done.sessionId) { standAside(); return; }
+      // Another window went on with this sign-in, or with a newer one, and has signed out of it since (CD-3R4).
+      if (mine.signedOutSince()) { askBeforeOpening(true); await render(); return; }
       // A deliberate sign-in replaces any earlier one here, including one that was only marked ended.
       clearSignedOutMark();
       askBeforeOpening(false);
@@ -121,6 +123,16 @@ async function picturesScreen(child, { pictures, count }, many) {
   ));
 }
 
+/**
+ * Tell the server that this sign-in is over. Only the pages that show it are told of it. A note from before
+ * sign-ins had names ends the child signed in by now, if any, and never a parent.
+ */
+async function endSignedOut(session) {
+  const named = session ?? (await api('GET', '/api/session').then((now) => (now.role === 'student' ? now.sessionId : null)));
+  if (named !== null) await api('POST', '/api/logout', { session: named }, { onlyThat: true });
+  settleSignOut(session);
+}
+
 async function studentView() {
   // Start from what the server says, not from who this page was showing a moment ago.
   forgetPageIdentity();
@@ -135,10 +147,10 @@ async function studentView() {
   if (left.length > 0) askBeforeOpening(true);
   const atStart = mustAsk() ? null : keptSignIn();
   const someoneCame = () => keptSignIn() !== atStart;
+  const askFirst = () => { askBeforeOpening(true); return someoneElseScreen(render); };
   for (const session of left) {
     try {
-      await api('POST', '/api/logout', session ? { session } : {});
-      settleSignOut(session);
+      await endSignedOut(session);
     } catch (err) {
       if (!someoneCame()) {
         if (err instanceof ApiError && err.status === 0) return signedOutScreen();
@@ -154,14 +166,20 @@ async function studentView() {
     if (!(err instanceof ApiError) || err.status !== 0) throw err;
     // The server cannot be reached: the child who was signed in here can go on with a lesson
     // already started. Nobody signed in here means nothing to show.
-    if (someoneCame()) return someoneElseScreen(render);
+    if (someoneCame()) return askFirst();
     const remembered = rememberedIdentity();
     if (!remembered) return signedOutScreen();
     setIdentity(remembered);
     return studentHome(render, { offline: true });
   }
+  // Another window signed out of this very sign-in while the answer was on its way (CD-3R4).
+  if (session.role === 'student' && isOver(session.sessionId)) {
+    askBeforeOpening(true);
+    try { await endSignedOut(session.sessionId); } catch (err) { if (err instanceof ApiError && err.status === 0) return signedOutScreen(); throw err; }
+    return studentView();
+  }
   // The server can know a newer sign-in before the window it was made in has stored it.
-  if (someoneCame() || (mustAsk() && session.role === 'student')) return someoneElseScreen(render);
+  if (someoneCame() || (mustAsk() && session.role === 'student')) return askFirst();
   if (session.role === 'student') {
     setIdentity({ family: session.family, child: session.child, session: session.sessionId });
     return studentHome(render);

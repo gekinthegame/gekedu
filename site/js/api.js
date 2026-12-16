@@ -42,8 +42,11 @@ export const onSignInMoved = (handler) => { signInMoved = handler; };
  *   the child this page is showing (a queued answer keeps the owner it was written under).
  * @param options.anyScreen the reply is wanted whatever screen is showing when it comes: it is about
  *   the sign-in, not about a screen.
+ * @param options.onlyThat a child's sign-out that names its sign-in. It can end no other, so only the
+ *   pages that still show that one are told (finding CD-4R4): it may be sent long after the tap, and
+ *   again at every start, while a grown-up is at work in another tab.
  */
-export async function api(method, path, body, { as, anyScreen = false } = {}) {
+export async function api(method, path, body, { as, anyScreen = false, onlyThat = false } = {}) {
   const headers = body === undefined ? {} : { 'content-type': 'application/json' };
   const actor = as ?? owner();
   const stillWanted = checkpoint();
@@ -51,7 +54,7 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
   // before writing anything, if a different child is signed in by the time it arrives.
   if (method !== 'GET' && path.startsWith('/api/student/') && path !== '/api/student/login' && actor) headers['x-gek-for'] = actor;
   const changesSignIn = method === 'POST' && SIGN_IN_CHANGES.has(path);
-  const announced = changesSignIn ? announceSignInChange() : null;
+  const announced = changesSignIn && !onlyThat ? announceSignInChange() : null;
   // A parent's or the operator's reply is used only if no other tab signed anyone in or out
   // meanwhile: it was made for whoever was signed in when it was asked for (F2-I1). The other
   // tab's announcement normally clears this page first; this is the check at the moment of use.
@@ -83,7 +86,7 @@ export async function api(method, path, body, { as, anyScreen = false } = {}) {
     // sign-out that names its sign-in can have ended only that one; if someone signed in since, only
     // the tabs that still show the old one are told.
     if (changesSignIn) {
-      if (path === '/api/logout' && body?.session && !isLatestChange(announced)) announceSignInEnded(body.session);
+      if (path === '/api/logout' && body?.session && (onlyThat || !isLatestChange(announced))) announceSignInEnded(body.session);
       else announceSignInChange();
     }
   }

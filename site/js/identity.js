@@ -68,7 +68,7 @@ const tried = (change) => { try { change(); return true; } catch { return false;
 /** The child last signed in on this browser, from storage. Used only when the server cannot be reached. */
 export function rememberedIdentity() {
   const id = stored();
-  return id && !ended.has(id.session ?? null) ? id : null;
+  return id && !isOver(id.session ?? null) ? id : null;
 }
 
 /**
@@ -107,10 +107,33 @@ const NOTES = [
   // Only for this window, and only when this browser's shared storage refuses both.
   { whole: false, names: () => { const note = inWindow(); return isObject(note) ? named(note.session) : null; }, remove: () => sessionStorage.removeItem(MARK_KEY) },
 ];
+const namesOf = (note) => { const names = note.names(); return names === null ? [] : [names.session]; };
+// "Signed out here" as other windows wrote it while this page was open. The note itself can be gone by the time it matters.
+const told = new Set();
+window.addEventListener('storage', (event) => {
+  if (event.key !== IDENTITY_KEY && event.key !== MARK_KEY) return;
+  let note = null;
+  try { note = JSON.parse(event.newValue); } catch { /* unreadable: no note */ }
+  const session = isObject(note) ? (event.key === IDENTITY_KEY ? note.left : note.session) : null;
+  if (typeof session === 'string') told.add(session);
+});
+const over = () => new Set([...ended, ...told, ...NOTES.flatMap(namesOf)]);
+/** Did someone sign out of this sign-in on this browser, as far as this page can know? Then no late answer may open it again. */
+export const isOver = (session) => over().has(session);
+/**
+ * Remember which sign-ins are over or kept here now. The returned function says whether any other has
+ * been signed out of since: then an answer asked for before that is too old to open a child's page.
+ */
+export function signOutsFromNow() {
+  const known = over();
+  const id = stored();
+  if (id !== null) known.add(id.session ?? null);
+  return () => [...over()].some((session) => !known.has(session));
+}
 // Sign-ins the server has ended for this page: their notes ask for nothing more here.
 const settled = new Set();
 /** The sign-ins that "signed out here" is noted of and that the server has not ended for this page yet. */
-export const signedOutSessions = () => [...new Set(NOTES.map((note) => note.names()).filter((names) => names !== null).map((names) => names.session))].filter((session) => !settled.has(session));
+export const signedOutSessions = () => [...new Set(NOTES.flatMap(namesOf))].filter((session) => !settled.has(session));
 export function clearSignedOutMark() { for (const note of NOTES) if (note.names()) tried(note.remove); }
 
 /** Record that this browser signed out of `session`, before anything is waited for. Returns false if it could be noted nowhere. */
@@ -123,12 +146,13 @@ export function noteSignOut(session) {
  * The sign-in is over on the server. Its notes go, unless this browser cannot forget it: then they
  * keep it closed. The note in the place of the remembered child is only no longer heeded here: windows
  * see each other's storage a little late, and taking it away could take a newer sign-in that stands
- * there by now. The next sign-in is written over it.
+ * there by now. The next sign-in is written over it. A note that names no sign-in does go: telling the
+ * server again at every start would end whatever sign-in there is by then.
  */
 export function settleSignOut(session) {
   if (!forgetRemembered(session)) return;
   settled.add(session);
-  for (const note of NOTES) { const names = note.names(); if (!note.inPlace && names !== null && names.session === session) tried(note.remove); }
+  for (const note of NOTES) { const names = note.names(); if ((!note.inPlace || session === null) && names !== null && names.session === session) tried(note.remove); }
 }
 /** True if a child signed out here, but another window could still go on with that lesson while there is no server. */
 export function isLeftOpen() {

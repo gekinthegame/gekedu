@@ -67,7 +67,7 @@ async function endChildSignIn({ session, replaced, stillHere, isNoted }) {
   try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
   if (replaced() || (session === null && !stillHere())) return;
   try {
-    await api('POST', '/api/logout', session ? { session } : {}, { anyScreen: true });
+    await api('POST', '/api/logout', session ? { session } : {}, { anyScreen: true, onlyThat: session !== null });
   } catch (err) {
     if (replaced()) return;
     if (!isNoted) throw err;
