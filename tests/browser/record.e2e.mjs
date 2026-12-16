@@ -104,6 +104,7 @@ try {
     await home.click('#add-entry');
     await home.click('#entry-save');
     await home.waitForText('#entry-error', /Choose what kind/);
+    assert.deepEqual(await home.eval("[...document.querySelectorAll('#entry-kind option')].map((o) => o.textContent)"), ['Choose…', 'Reading', 'Writing', 'Worksheet on paper', 'Hands-on work', 'Lab', 'Art', 'PE', 'Outing', 'Something else']);
     await choose('#entry-kind', 'outing');
     await home.type('#entry-title', MARKUP);
     await home.type('#entry-readings', 'TEST Book One\nTEST Book Two\ntest book one');
@@ -165,6 +166,9 @@ try {
     assert.match(await home.text('#sample-warning'), /The reading is not printed here/);
     await pick(`.pick-sample[data-sample="${KEY}"]`);
     await home.type('#packet-name-typed', 'TEST-FULL-NAME <i>x</i>');
+    assert.deepEqual(await home.eval("[document.querySelector('#packet-results').checked, document.querySelector('#packet-notes').checked]"), [true, false], 'what was right is shown at first, the notes are not');
+    assert.match(await preview(), /2 of 4 marked first tries right/, 'as the box says, before anything is pressed');
+    await pick('#packet-results', false);
     const plain = await preview();
     assert.match(plain, /^Learning record\s+TEST-FULL-NAME <i>x<\/i>\s+Nov 1, 2026 to Nov 30, 2026/);
     for (const part of [/Results are not shown/, /notes are not included/, /Readings: TEST Poem One; TEST Poem Two/, /Sample of work: TEST LESSON version 1/, /Titles the parent added: TEST Poem One; TEST Poem Two/, /try 2: 26/, /TEST WORDS of a child/]) assert.match(plain, part);

@@ -4,7 +4,7 @@ import { HttpError } from './http.js';
 import { dayOf, isDay, timesOf } from './record-days.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const KINDS = new Set(['reading', 'writing', 'hands-on', 'pe', 'outing', 'other', 'worksheet']);
+const KINDS = new Set(['reading', 'writing', 'paper', 'hands-on', 'lab', 'art', 'pe', 'outing', 'other', 'worksheet']);
 export const SUBJECT = /^[a-z][a-z-]{0,29}$/;
 const MOST_READINGS = 20;
 const FIELDS = ['day', 'kind', 'title', 'subject', 'minutes', 'readings', 'note', 'lesson_id', 'version'];

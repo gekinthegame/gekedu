@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { memoryDatabase } from '../helpers/direct.mjs';
 import { rows, reply, L, LESSON } from '../helpers/lesson-library.mjs';
+import { KIND } from '../../site/js/record-words.js';
 import { recordWorld, addTries, at, entry, WRITTEN } from '../helpers/record-world.mjs';
 import { isDay, dayOf, firstSpan, spanOf, checkZone, noteZone, ZoneError, timesOf } from '../../api/src/record-days.js';
 import worker from '../../api/src/worker.js';
@@ -143,6 +144,14 @@ test('E5: an entry that is not in order is refused and names the field', async (
     assert.deepEqual([res.status, res.json.field], [422, field], field);
   }
   assert.equal(rows(w.db, 'SELECT 1 FROM record_entry').length, 0);
+});
+
+test('E5: every kind the parent asked for can be written and comes back; the page has a word for each', async () => {
+  const w = await recordWorld();
+  const kinds = ['reading', 'writing', 'paper', 'hands-on', 'lab', 'art', 'pe', 'outing', 'other'];
+  for (const kind of kinds) assert.equal((await w.write(w.ada, entry({ kind }))).status, 200, kind);
+  assert.deepEqual((await w.log(w.ada, '2026-11-01', '2026-11-01')).lines.map((line) => line.kind).sort(), [...kinds].sort());
+  assert.deepEqual(Object.keys(KIND), kinds);
 });
 
 test('E6: a create sent again is one entry; a changed or a removed one is never written over, whatever the first words were', async () => {

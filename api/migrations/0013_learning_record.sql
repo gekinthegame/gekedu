@@ -4,6 +4,7 @@
 --     entry stays removed: its words are emptied in the same write, and only the id, the child, the
 --     revision and the stamps stay, so a request that comes late cannot bring it back.
 --   * created_at is when it was written. It never changes, whatever day the entry is about.
+--   * 'paper' is a worksheet done on paper, written down by the parent. 'worksheet' is one of the application's own.
 --   * An entry with a lesson holds the titles of the readings used on that day's worksheet.
 --
 -- record_zone holds the school's time zone (section 3.1): with another one, work that was done would
@@ -16,7 +17,7 @@ CREATE TABLE record_entry (
   child_id    TEXT    NOT NULL,
   id          TEXT    NOT NULL,                       -- chosen by the browser
   day         TEXT,                                   -- the day it is about
-  kind        TEXT    CHECK (kind IN ('reading', 'writing', 'hands-on', 'pe', 'outing', 'other', 'worksheet')),
+  kind        TEXT    CHECK (kind IN ('reading', 'writing', 'paper', 'hands-on', 'lab', 'art', 'pe', 'outing', 'other', 'worksheet')),
   title       TEXT,
   subject     TEXT,
   minutes     INTEGER CHECK (minutes BETWEEN 1 AND 1440),

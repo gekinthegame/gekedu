@@ -81,6 +81,7 @@ const REMOVALS = [
   chrome('the old days stay until the new ones are there', 'site/js/record.js', '    body.replaceChildren();   // the old days, with their preview, go at once\n', '', 'E14'),
   chrome('the typed name is sent', CARD, '...content.says(), ...also })', '...content.says(), ...also, name: name.value })', 'E8'),
   chrome('the frame may run script', 'site/js/print-view.js', "sandbox: 'allow-same-origin allow-modals'", "sandbox: 'allow-same-origin allow-modals allow-scripts'", 'E8'),
+  chrome('what was right is left out at first', CARD, 'results: true', 'results: false', 'E8'),
   chrome('the page number is gone from the foot', 'site/js/record-print.js', /@bottom-right \{[^}]*\}/, '', 'E16'),
 ];
 

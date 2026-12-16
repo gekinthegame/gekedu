@@ -131,7 +131,7 @@ function contentChoice(lines, moved) {
 
 /** The card for the days in `data`, the record as the page shows it. */
 export function printCard({ path, data }) {
-  const also = { results: false, notes: false };
+  const also = { results: true, notes: false };   // the parent's choice (docs/LEARNING_RECORD.md section 8)
   const name = h('input', { type: 'text', id: 'packet-name-typed', maxlength: '100', autocomplete: 'off' });
   const content = contentChoice(data.lines, () => view.clear());
   const view = previewer({ path, choice: () => ({ from: data.from, to: data.to, ...content.says(), ...also }), nameOf: () => name.value.trim() });
@@ -141,8 +141,8 @@ export function printCard({ path, data }) {
     h('p', {}, 'A cover, the log of the days shown above, and the samples of work you choose. The answer key is never in it.'),
     content.nodes,
     h('fieldset', {}, h('legend', {}, 'Also show'),
-      h('p', {}, tick({ id: 'packet-results' }, 'What was right and what was not', false, (on) => { view.clear(); also.results = on; })),
-      h('p', {}, tick({ id: 'packet-notes' }, 'My notes', false, (on) => { view.clear(); also.notes = on; }))),
+      h('p', {}, tick({ id: 'packet-results' }, 'What was right and what was not', also.results, (on) => { view.clear(); also.results = on; })),
+      h('p', {}, tick({ id: 'packet-notes' }, 'My notes', also.notes, (on) => { view.clear(); also.notes = on; }))),
     h('p', {}, h('label', { for: 'packet-name-typed' }, 'Name on the cover, if it should be another than the one used here. It stays on this page: it is not sent and not kept.'), name),
     view.nodes);
 }

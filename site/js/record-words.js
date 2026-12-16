@@ -3,7 +3,7 @@
 
 export const SUBJECT = { math: 'Math', ela: 'English Language Arts', science: 'Science', 'social-studies': 'Social Studies', spanish: 'Spanish', 'computer-science': 'Computer Science', none: 'No subject' };
 export const subjectName = (id) => SUBJECT[id] ?? id;
-export const KIND = { reading: 'Reading', writing: 'Writing', 'hands-on': 'Hands-on work', pe: 'PE', outing: 'Outing', other: 'Something else' };
+export const KIND = { reading: 'Reading', writing: 'Writing', paper: 'Worksheet on paper', 'hands-on': 'Hands-on work', lab: 'Lab', art: 'Art', pe: 'PE', outing: 'Outing', other: 'Something else' };
 
 /** A date written as YYYY-MM-DD, in words. */
 export const dayWords = (day) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' });

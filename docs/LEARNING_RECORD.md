@@ -84,8 +84,8 @@ worksheets would first have to handle that or refuse it.
 
 ### 3.3 The parent's own entries
 
-Day, kind, title, and if wanted: subject, minutes, titles of readings, a note. Kinds **(choice)**: reading, writing,
-hands-on work, PE, an outing, something else. The day cannot be in the future. The parent can change an entry or
+Day, kind, title, and if wanted: subject, minutes, titles of readings, a note. Kinds (the parent's choice of 2026-12-16): reading, writing,
+a worksheet on paper, hands-on work, a lab, art, PE, an outing, something else. The day cannot be in the future. The parent can change an entry or
 remove it.
 
 **When it was written is never hidden.** Every entry always shows, on the page and on the print, the day it is about and the day
@@ -111,7 +111,7 @@ zone and the day it was made. The parent may type a fuller name; it stays on thi
   parent added to that worksheet line are printed beside it. The picker says the same before the parent chooses, so another
   sample, or the log alone, can be taken instead. A released lesson's own pages can be printed from the curriculum. When the
   lesson format has a reviewed link from a question to its reading (with A7, section 7), exactly that reading is added.
-- **Results** **(choice)**: a box "Show what was right", off at first. Off: no scores and no marks, in the log
+- **Results**: a box "What was right and what was not", on at first (the parent's choice of 2026-12-16). Off: no scores and no marks, in the log
   and in the samples; an old lesson's line is then written from its stored fields, not from its sentence. On: first
   tries, retries and marks as above, also the wrong ones.
 - **The parent's notes** are left out unless the box "Include my notes" is ticked.
@@ -212,10 +212,10 @@ Recording shown passages by itself (A7 in full); photos, recordings and uploads 
 A6 stays open); other states; scholarship families; certificates (D19, open); sending anything to a district or an
 evaluator; rating the "all grades" habits; deleting a whole family's data.
 
-## 8. For the parent to decide (building can start with the choices above)
+## 8. What the parent decided (room #1080, answered 2026-12-16)
 
-1. Is the list of kinds right for what you do away from the screen?
-2. Should "Show what was right" be off or on at first? Either way it can be changed for each print.
+1. The list of kinds: "Worksheets, art, labs". They are added to the six that were there.
+2. "Show what was right" is **on** at first. It can be changed for each print.
 
 ## 9. Where the review's points are met
 
