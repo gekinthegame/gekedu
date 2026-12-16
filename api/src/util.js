@@ -20,6 +20,8 @@ export function fromB64url(str) {
 }
 
 export const hex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+/** The bytes of an even-length lower-case hex text. */
+export const fromHex = (text) => Uint8Array.from(text.match(/../g) ?? [], (pair) => parseInt(pair, 16));
 export const randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n));
 export const randomToken = (n = 32) => b64url(randomBytes(n));
 

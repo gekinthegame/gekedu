@@ -203,14 +203,13 @@ test('I4: use counts only for the sign-in it names, and only for a parent\'s', (
   assert.equal(db.sqlite.prepare('SELECT COUNT(*) AS n FROM session WHERE family_id = ? AND active_at > ?').get(familyId, START).n, 0);
 }));
 
-test('I5: a child\'s, the operator\'s and a recovery sign-in last as long as before', () => withFamily(async ({ db, clock, parent, passkey, student }) => {
+test('I5: a child\'s and a recovery sign-in last as long as before', () => withFamily(async ({ db, clock, parent, passkey, student }) => {
   await signIn(parent, passkey);
   const { recoveryCode } = (await parent.post('/api/parent/recovery-code/rotate')).json;
   const recovering = new DirectBrowser(db, clock);
   assert.equal((await recovering.post('/api/parent/recover', { recoveryCode })).status, 200);
-  const desk = await operatorHere(db, clock);
   const idle = { config: { ...config, parentIdleMs: 1000 } };   // far shorter than any of theirs
-  for (const browser of [student, recovering, desk]) browser.env = { ...browser.env, ...idle };
+  for (const browser of [student, recovering]) browser.env = { ...browser.env, ...idle };
   const began = clock.t;
   const lasts = async (browser, url, ms) => {
     clock.t = began + ms - 1;
@@ -222,7 +221,6 @@ test('I5: a child\'s, the operator\'s and a recovery sign-in last as long as bef
   assert.equal((await recovering.post('/api/parent/passkeys/begin')).status, 200);
   clock.t += 1;
   assert.equal((await recovering.post('/api/parent/passkeys/begin')).status, 401);
-  await lasts(desk, '/api/operator/overview', 8 * HOUR);
   await lasts(student, '/api/student/me', 12 * HOUR);
 }));
 
@@ -236,7 +234,7 @@ test('I6: a sign-in from before the upgrade keeps its row and ends by the time i
     db.sqlite.prepare("INSERT INTO family (id, created_at, origin) VALUES ('family-before', ?, 'signup')").run(START);
     db.sqlite.prepare("INSERT INTO session (token_hash, public_id, role, family_id, created_at, expires_at) VALUES (?, 'old-session', 'parent', 'family-before', ?, ?)").run(sha256('an-old-token'), START, START + 8 * HOUR);
     const before = { ...db.sqlite.prepare('SELECT * FROM session').get() };
-    assert.deepEqual(migrate(db, dir).applied, ['0011_session_active.sql']);
+    assert.deepEqual(migrate(db, dir).applied, ['0011_session_active.sql', '0012_billing.sql']);
     assert.deepEqual({ ...db.sqlite.prepare('SELECT * FROM session').get() }, { ...before, active_at: null });
     const clock = { t: START + LIMIT - 1 };
     const browser = new DirectBrowser(db, clock);

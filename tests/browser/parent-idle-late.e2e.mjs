@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Browser check: what comes too late around a parent's idle sign-out (docs/PARENT_IDLE_SIGN_OUT.md,
-// checks I24 to I27), in real Chrome, with the real 15 minutes. From Chad's review of 2026-12-15.
+// checks I24 to I28), in real Chrome, with the real 15 minutes. From Chad's review of 2026-12-15.
 // The clocks are moved as in parent-idle.e2e.mjs.
 //
 //   node tests/browser/parent-idle-late.e2e.mjs [--shots <folder>] [--headed]
 import assert from 'node:assert/strict';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { sleep } from '../helpers/server.mjs';
-import { idleFamily, INSTALL, SECOND, MINUTE, SHIFT } from '../helpers/idle-page.mjs';
+import { idleFamily, leavesNothingBehind, INSTALL, SECOND, MINUTE, SHIFT } from '../helpers/idle-page.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
@@ -129,6 +129,10 @@ try {
     await cleared(home);
     assert.equal(await home.text('#idle-ended-title'), 'This page was closed');
     assert.doesNotMatch(await home.eval('document.body.innerText'), /signed out/i);
+  });
+
+  await step('I28 the parent\'s screen is gone the moment it is left, also while the server is slow to say what comes next', async () => {
+    await leavesNothingBehind({ page: home, signIn: signedIn, flag, clockTo, look, ids: { home: '#dashboard-title', rotate: '#rotate-recovery', signOut: '#parent-logout', signIn: '#parent-signin', hash: '#/parent', otherHash: '#/operator' } });
   });
 
   await step('I24 a reply that comes after the time is up draws nothing over the cleared page: the parent\'s page, a new family, a replaced code, a finished recovery', async () => {
