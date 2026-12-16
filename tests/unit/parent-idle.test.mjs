@@ -73,10 +73,8 @@ test('I2: use moves the limit on, up to the 8-hour limit and never past it', () 
 
 test('I2: a sign-in that has ended is not brought back, even by a message that was let in just before', () => withFamily(async ({ db, clock, parent, passkey }) => {
   const { sessionId } = await signIn(parent, passkey);
-  clock.t += LIMIT;
-  assert.deepEqual(reply(await inUse(parent, sessionId)), refused);
-  clock.t -= 1;
-  assert.equal((await inUse(parent, sessionId)).status, 200, 'the refused message had changed nothing');
+  clock.t += LIMIT - 1;
+  assert.equal((await inUse(parent, sessionId)).status, 200);
 
   // The message is accepted; before it writes, something else happens to the sign-in.
   const meanwhile = (sql, ...args) => ({
@@ -94,9 +92,41 @@ test('I2: a sign-in that has ended is not brought back, even by a message that w
     assert.deepEqual(reply(await inUse(parent, sessionId)), refused, `${column} ran out meanwhile`);
     db.sqlite.prepare('UPDATE session SET active_at = ?, expires_at = ? WHERE public_id = ?').run(before.active_at, before.expires_at, sessionId);
   }
+  // Held up until the time is over: the time is taken again at the moment of writing.
+  const pausing = { prepare: (text) => { if (text.startsWith('SELECT token_hash')) queueMicrotask(() => { clock.t += 2 * LIMIT; }); return db.prepare(text); }, batch: (statements) => db.batch(statements) };
+  parent.db = pausing;
+  assert.deepEqual(reply(await inUse(parent, sessionId)), refused, 'let in before the limit, written after it');
+  clock.t -= 2 * LIMIT;
   parent.db = meanwhile('DELETE FROM session WHERE public_id = ?', sessionId);
   assert.deepEqual(reply(await inUse(parent, sessionId)), refused);
   assert.equal(activeAt(), undefined, 'a deleted sign-in stays deleted');
+}));
+
+test('I2: once a sign-in has been refused, a message that was let in earlier cannot lengthen it; one lengthened first is not refused', () => withFamily(async ({ db, clock, parent, passkey }) => {
+  const { sessionId } = await signIn(parent, passkey);
+  // The message is let in just before the limit and its own clock stands still while it is held up,
+  // so only the removal by the request that was refused can stop it.
+  const late = new DirectBrowser(db, { t: clock.t + LIMIT - 1 });
+  late.cookies.set('gek_s', parent.cookies.get('gek_s'));
+  clock.t += LIMIT;
+  let seen;
+  late.db = { prepare: (text) => {
+    const statement = db.prepare(text);
+    if (!text.startsWith('UPDATE session')) return statement;
+    return { bind: (...args) => ({ all: async () => { seen = reply(await parent.get('/api/parent/me')); return statement.bind(...args).all(); }, first: async (...f) => { seen = reply(await parent.get('/api/parent/me')); return statement.bind(...args).first(...f); } }) };
+  }, batch: (statements) => db.batch(statements) };
+  assert.deepEqual(reply(await inUse(late, sessionId)), refused);
+  assert.deepEqual(seen, refused);
+  assert.deepEqual(reply(await parent.get('/api/parent/me')), refused);
+
+  // The other order: read as ended, but lengthened before the removal. It was never refused, and works.
+  const again = await signIn(parent, passkey);
+  clock.t += LIMIT;
+  parent.db = { prepare: (text) => {
+    if (text.startsWith('DELETE FROM session WHERE token_hash')) db.sqlite.prepare('UPDATE session SET active_at = ? WHERE public_id = ?').run(clock.t - 1, again.sessionId);
+    return db.prepare(text);
+  }, batch: (statements) => db.batch(statements) };
+  assert.equal((await parent.get('/api/parent/me')).status, 200);
 }));
 
 test('I3: what a page asks for does not count as use, and neither does asking who is signed in', () => withFamily(async ({ clock, parent, passkey }) => {
@@ -172,12 +202,11 @@ test('I6: a sign-in from before the upgrade keeps its row and ends by the time i
     const browser = new DirectBrowser(db, clock);
     browser.cookies.set('gek_s', 'an-old-token');
     assert.deepEqual((await sessionOf(browser)).idle, { limitMs: LIMIT, leftMs: 1, endsInMs: 8 * HOUR - LIMIT + 1 });
-    clock.t += 1;
-    assert.equal((await sessionOf(browser)).role, null);
-    clock.t -= 1;
     assert.equal((await inUse(browser)).status, 200, 'use moves an old sign-in on as well');
     clock.t += LIMIT - 1;
     assert.equal((await sessionOf(browser)).role, 'parent');
+    db.sqlite.prepare('UPDATE session SET active_at = NULL').run();
+    assert.equal((await sessionOf(browser)).role, null, 'without use since the upgrade it ended by the time it was made');
   } finally {
     db.close();
     rmSync(earlier, { recursive: true, force: true });

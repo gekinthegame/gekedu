@@ -5,6 +5,7 @@ import { h, show, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
 import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
+import { watchParent, stopWatching, onIdleEnd, wasCleared } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, acceptSignIn } from './identity.js';
 
@@ -41,6 +42,18 @@ function signInChangedScreen() {
       h('p', { id: 'signin-changed-text' }, 'Someone signed in or out in another window, so this page was cleared. Nothing was changed by clearing it.'),
       h('button', { id: 'signin-changed-continue', onclick: () => render() }, 'Continue')),
   );
+}
+
+/** The parent did not use this page for too long, or the longest time of a sign-in is over. */
+function idleEndedScreen({ codeWasShown }) {
+  show(
+    h('h1', { id: 'idle-ended-title', tabindex: '-1' }, 'You are signed out'),
+    h('div', { class: 'card' },
+      h('p', { id: 'idle-ended-text' }, 'This page was cleared because it was not used for a while, or because the sign-in had reached its longest time. Anything not yet sent was not kept.'),
+      codeWasShown ? h('p', { id: 'idle-ended-code' }, 'A new recovery code was on the screen. It still works if you wrote it down. If you did not, sign in and choose “Replace recovery code”.') : null,
+      h('button', { id: 'idle-ended-signin', onclick: () => render() }, 'Sign in again')),
+  );
+  document.getElementById('idle-ended-title').focus();
 }
 
 async function picturesScreen(child, { pictures, count }, many) {
@@ -186,7 +199,9 @@ function signUpScreen(session) {
         onclick: (e) => act(e.currentTarget, error, async () => {
           const begin = await api('POST', '/api/signup/begin');
           const credential = await createPasskey(begin.publicKey);
+          const sentAt = Date.now();
           const done = await api('POST', '/api/signup/finish', { challengeId: begin.challengeId, credential });
+          watchParent(done, sentAt);
           recoveryCodeScreen(done.recoveryCode, 'Your family account is ready');
         }),
       }, 'Create my passkey')),
@@ -245,7 +260,9 @@ function recoveryScreen() {
         onclick: (e) => act(e.currentTarget, error, async () => {
           const begin = await api('POST', '/api/parent/passkeys/begin');
           const credential = await createPasskey(begin.publicKey);
+          const sentAt = Date.now();
           const done = await api('POST', '/api/parent/passkeys/finish', { challengeId: begin.challengeId, credential, label: 'Recovery passkey' });
+          watchParent(done, sentAt);
           recoveryCodeScreen(done.recoveryCode, 'You are back in');
         }),
       }, 'Create new passkey'),
@@ -256,8 +273,18 @@ function recoveryScreen() {
 }
 
 async function parentView() {
+  const sentAt = Date.now();
   const session = await api('GET', '/api/session');
-  if (session.role === 'parent') return dashboard({ render, recoveryCodeScreen });
+  if (session.role === 'parent' && wasCleared(session.sessionId)) {
+    // Its screen was cleared here for want of use, so this way in is closed: end it, then ask again.
+    await api('POST', '/api/logout', { session: session.sessionId });
+    return parentView();
+  }
+  if (session.role === 'parent') {
+    watchParent(session, sentAt);
+    return dashboard({ render, recoveryCodeScreen });
+  }
+  stopWatching();
   if (session.role === 'parent-recovery') return recoveryScreen();
   if (location.hash.startsWith('#/signup')) return signUpScreen(session);
   return signInScreen(session);
@@ -269,6 +296,7 @@ async function render(retry = true) {
   // signed in is asked afresh, so a change made in another tab before now is already accounted for.
   supersede();
   acceptSignIn();
+  if (!onParentPage()) stopWatching();
   try {
     if (location.hash.startsWith('#/operator')) await operatorView({ render, recoveryCodeScreen, noPasskeys });
     else if (location.hash.startsWith('#/parent') || location.hash.startsWith('#/signup')) await parentView();
@@ -283,6 +311,7 @@ async function render(retry = true) {
   }
 }
 
+const onParentPage = () => ['#/parent', '#/signup'].some((prefix) => location.hash.startsWith(prefix));
 const onStudentPage = () => !['#/parent', '#/signup', '#/operator'].some((prefix) => location.hash.startsWith(prefix));
 // Another tab signed someone in or out on this computer, or a reply arrived that was meant for a
 // different child: this tab stops showing what it had. It sends nothing and deletes nothing.
@@ -297,11 +326,19 @@ onForeignReply(standAside);
 // page is not touched by this; it has its own rule just above.
 const signInMovedElsewhere = () => {
   if (onStudentPage()) return;
+  stopWatching();
   acceptSignIn();
   supersede();
   forgetShownChild();
   signInChangedScreen();
 };
+// A parent's time without use is up (docs/PARENT_IDLE_SIGN_OUT.md): the page is cleared at once, and
+// whatever it was waiting for is dropped when it arrives.
+onIdleEnd((what) => {
+  supersede();
+  forgetShownChild();
+  if (what.byChoice) render(); else idleEndedScreen(what);
+});
 onSignInChange(signInMovedElsewhere);
 onSignInMoved(signInMovedElsewhere);
 window.addEventListener('hashchange', () => render());

@@ -40,8 +40,10 @@ export const onSignInMoved = (handler) => { signInMoved = handler; };
 /**
  * @param options.as "family.child": the child a request was prepared for, when that is not simply
  *   the child this page is showing (a queued answer keeps the owner it was written under).
+ * @param options.anyScreen the reply is wanted whatever screen is showing when it comes: it is about
+ *   the sign-in, not about a screen.
  */
-export async function api(method, path, body, { as } = {}) {
+export async function api(method, path, body, { as, anyScreen = false } = {}) {
   const headers = body === undefined ? {} : { 'content-type': 'application/json' };
   const actor = as ?? owner();
   const stillWanted = checkpoint();
@@ -74,7 +76,7 @@ export async function api(method, path, body, { as } = {}) {
   try {
     // A reply that arrives after the child, the sign-in, or the screen changed is dropped unread,
     // even when it is correctly addressed to the child who asked (audit finding F1-I1).
-    stillWanted();
+    if (!anyScreen) stillWanted();
     sameSignIn();
   } finally {
     // Whether or not a reply came back, the server may have acted: tell the other tabs again.

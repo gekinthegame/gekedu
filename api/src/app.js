@@ -34,7 +34,7 @@ import { registerChildLessons } from './child-lessons.js';
 import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
-import { idleEnded, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
+import { idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -166,7 +166,7 @@ async function resolveDevice(c) {
   return row ? { id: row.id, familyId: row.family_id, label: row.label } : null;
 }
 
-async function resolveSession(c, cookieName = SESSION_COOKIE) {
+async function resolveSession(c, cookieName = SESSION_COOKIE, again = false) {
   const token = c.cookies[cookieName];
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
@@ -175,7 +175,10 @@ async function resolveSession(c, cookieName = SESSION_COOKIE) {
   );
   if (!row || row.expires_at <= c.now) return null;
   // A parent's sign-in also ends after a time without use. No request gets past this line with one that has.
-  if (row.role === 'parent' && idleEnded(c, row.active_at)) return null;
+  if (row.role === 'parent' && idleEnded(c, row.active_at)) {
+    // Lengthened between the two statements: it has not ended, so look at it again.
+    return again || await removeIdle(c, tokenHash) ? null : resolveSession(c, cookieName, true);
+  }
   // An operator sign-in is only ever read from the operator's cookie, and a family's from its own.
   if (cookieFor(row.role) !== cookieName) return null;
   // A student session is only valid on the approved computer it was created on, for that family.
@@ -922,7 +925,8 @@ function respond(status, body, { cors = {}, setCookies = [], extra = {} } = {}) 
 
 export async function handle(request, env) {
   const { db, config } = env;
-  const now = env.now ? env.now() : Date.now();
+  const clock = env.now ?? Date.now;
+  const now = clock();
   const url = new URL(request.url);
   const origin = request.headers.get('origin');
   const originAllowed = origin !== null && config.siteOrigins.includes(origin);
@@ -931,7 +935,7 @@ export async function handle(request, env) {
     ? { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-expose-headers': AS_HEADER }
     : {};
   const c = {
-    request, env, db, config, now, url, setCookies: [], params: {}, body: {}, session: null, device: null,
+    request, env, db, config, now, clock, url, setCookies: [], params: {}, body: {}, session: null, device: null,
     // Supplied by the host from the connection itself. A request header is never consulted.
     address: typeof env.clientAddress === 'string' && env.clientAddress.length > 0 ? env.clientAddress.slice(0, 100) : 'unknown',
   };

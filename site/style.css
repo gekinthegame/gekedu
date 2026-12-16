@@ -202,6 +202,11 @@ ol.preview-list { padding-left: 1.25rem; }
 ul.lesson-list { list-style: none; padding: 0; margin: 0.5rem 0; }
 ul.lesson-list > li { border-top: 1px solid var(--line); padding: 1rem 0; }
 ul.lesson-list > li:first-child { border-top: 0; }
+/* "Are you still there?", over a parent's screen. */
+.idle-warning { width: min(30rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; margin: auto; padding: 1.25rem; border: 2px solid var(--navy); border-radius: var(--radius); background: var(--card); color: var(--ink); }
+.idle-warning::backdrop { background: oklch(0.2 0.04 265 / 0.6); }
+.idle-warning h2:focus, #idle-ended-title:focus { outline: none; box-shadow: none; }
+
 /* The parent's curriculum view: a lesson's row holds its title line, what it builds on, and a line for each child. */
 ul.curriculum-lessons li { display: block; }
 ul.curriculum-lessons li > .row { flex-wrap: wrap; gap: 0.5rem 1rem; }

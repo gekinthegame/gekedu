@@ -5,7 +5,7 @@
 //   node tools/dev-server.mjs [--site-port 8090] [--api-port 8787] [--data .local-data-v2]
 //
 // Settings may also come from the environment (SITE_PORT, API_PORT, GEK_DATA_DIR, OPERATOR_SETUP_CODE,
-// SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
+// SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, PARENT_IDLE_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
 // Port 0 picks a free port. When ready, prints one line starting with "GEK_READY " and JSON.
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
@@ -140,6 +140,7 @@ try {
     SIGNUP: process.env.SIGNUP ?? 'allowed',
     SCHOOL_TZ: process.env.SCHOOL_TZ,
     PARENT_SESSION_SECONDS: process.env.PARENT_SESSION_SECONDS,
+    PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,
     STUDENT_SESSION_SECONDS: process.env.STUDENT_SESSION_SECONDS,
     RECOVERY_SESSION_SECONDS: process.env.RECOVERY_SESSION_SECONDS,
     // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.

@@ -1,7 +1,7 @@
 # Parent sign-out after a time without use
 
 **Owner's word:** asked for on November 30; "yes start the auto parent sign out" on December 15, 2026.
-**State:** design, revised after Chad's review of the first version (room message #693).
+**State:** design, revised after Chad's review (room messages #693 and #699).
 
 ## 1. What it is for
 
@@ -54,7 +54,10 @@ the upgrade keeps.
 - **In use:** `POST /api/parent/active { session }`. It names the sign-in it means, like sign-out
   does; if another is in force it is refused (`409 different_sign_in`) and moves nothing. The write is
   one statement that requires the sign-in to be a parent's and still alive, by both limits, at that
-  moment: an ended sign-in can never be brought back. Time never moves backwards.
+  moment: an ended sign-in can never be brought back. Time never moves backwards. "That moment" is
+  read from the clock when the statement is made, not when the request came in, since a request can be
+  held up in between. And whoever finds a sign-in ended removes it before saying so: once it has been
+  refused, no message that was let in earlier can lengthen it.
 - **What a page is told:** `GET /api/session` gains `idle: { limitMs, leftMs, endsInMs }` for a parent,
   and `null` for everyone else. `leftMs` is what is left by **both** limits; `endsInMs` is what is left
   of the 8 hours. The three replies that make a parent's sign-in (sign-up, sign-in, finished recovery)
@@ -86,12 +89,20 @@ opened from it, and the screen that shows a new recovery code.
    than another, for example because storage is refused, can clear only its own screen and can never
    sign out a parent who is busy elsewhere; its button then leads straight back in. No reply of ours
    can arrive late and disturb whoever signs in next.
-5. **Sleep and hidden tabs.** Timers stop in sleep and run slowly in hidden tabs, so the time is also
+5. **A cleared screen is a lock.** The server may have lengthened the sign-in while its answer was lost,
+   and would then still take the old cookie for up to 15 minutes. So the page also notes, in browser
+   storage, which sign-in it cleared (`gek_parent_cleared_v1 { session }`). If that sign-in turns out
+   to be alive, on **Sign in again**, a reload or in another tab, the page ends it and asks for the
+   passkey; until the server can be told, nothing of the family is shown. Tabs that share the time
+   clear together, so this ends nobody's work. Where storage is refused there is no such note: then a
+   lost answer leaves a way back in for at most 15 minutes. The sign-out screen does not claim that the
+   server was told.
+6. **Sleep and hidden tabs.** Timers stop in sleep and run slowly in hidden tabs, so the time is also
    checked when the page becomes visible, gets the focus or is restored, and before any press or key is
    acted on. The old screen may be visible for an instant on waking, before the browser lets the page act.
-6. **No connection.** The time the server gave runs out and the screen is cleared, also if the parent
+7. **No connection.** The time the server gave runs out and the screen is cleared, also if the parent
    was using it: without the server the page cannot know that the sign-in still holds.
-7. **The computer's clock is moved back.** The page may then close late, by the limit at most. The
+8. **The computer's clock is moved back.** The page may then close late, by the limit at most. The
    server does not.
 
 **The warning** is an `alertdialog`. It says how long is left when it opens and is not read out every
@@ -125,6 +136,8 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 |---|---|---|
 | I1 | A parent's sign-in works just before 15 minutes without use and is refused at 15 minutes, on **every** parent route, taken from the written route list | unit, clock |
 | I2 | "In use" moves the limit on; it never passes the 8-hour limit; it cannot bring back an ended sign-in, also when two arrive together; the time left is cut by both limits; time does not go backwards | unit, clock |
+| I20 | A message let in before the limit and written after it lengthens nothing; a sign-in once refused is never seen alive again | unit, clock |
+| I21 | The server lengthened the sign-in but its answer was lost: the screen is cleared, and neither the button nor a reload goes back in without the passkey | Chrome |
 | I3 | Parent requests without "in use", and `GET /api/session`, do not move the limit | unit, clock |
 | I4 | "In use" that names another sign-in is refused and moves neither; a child, the operator, a recovery sign-in and a visitor are refused | unit, route list |
 | I5 | A child's, the operator's and a recovery sign-in last exactly as long as before | unit, clock |
