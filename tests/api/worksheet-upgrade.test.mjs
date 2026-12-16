@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { ROOT, runServer, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
-import { directFamily } from '../helpers/lesson-family.mjs';
+import { beforeSessionActive, directFamily } from '../helpers/lesson-family.mjs';
 import { seedLibrary } from '../helpers/direct.mjs';
 import { operatorOf, releasedLesson } from '../helpers/lesson-library.mjs';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
@@ -42,9 +42,10 @@ async function installationBefore0009() {
     migrate(db, earlier);
     db.sqlite.prepare("UPDATE setting SET value = '1' WHERE key = 'signup_open'").run();
     seedLibrary(db);
-    const family = await directFamily(db);
-    await family.play('learn');
-    await releasedLesson(db, await operatorOf(db), 1);
+    await beforeSessionActive(db, async () => {
+      await (await directFamily(db)).play('learn');
+      await releasedLesson(db, await operatorOf(db), 1);
+    });
   } finally {
     db.sqlite.close();
     rmSync(earlier, { recursive: true, force: true });
@@ -72,7 +73,7 @@ test('W8, A12: the upgrade adds the tables for children\'s lessons and their wor
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql']);
+      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql', '0011_session_active.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       for (let i = 0; i < 40 && !server.output().includes('give a lesson'); i += 1) await sleep(50);
       assert.match(server.output(), /A parent can now give a lesson in the new format to a child\. Nothing a family has was changed\./);

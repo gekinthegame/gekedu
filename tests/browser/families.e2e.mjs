@@ -92,6 +92,8 @@ try {
     await tab.next();
     await page.waitForText('#save-status', /^Saved\.$/);
     adaLearn = (await record(ada)).sessions.find((s) => s.stage === 'learn').id;
+    // "Saved." may still be about the first answer: wait for the second itself.
+    for (let i = 0; i < 100 && (await attemptsOf(ada, adaLearn)).length < 2; i += 1) await sleep(50);
     assert.equal((await attemptsOf(ada, adaLearn)).length, 2);
     await reachable(false);
     await tab.next();
