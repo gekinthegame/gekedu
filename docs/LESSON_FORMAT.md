@@ -1,12 +1,6 @@
 # The lesson format (plan step 4): deliverables and checks
 
-**Draft 4, 2026-12-08. Accepted by Codex at design level for part L1
-([LESSON_FORMAT_REVIEW_4.md](LESSON_FORMAT_REVIEW_4.md)). Part L1 was then built on the parent's
-direct word ("Start L1", 2026-12-08) and awaits Codex's audit: the exact format and what was
-built are in [LESSON_FORMAT_SPEC.md](LESSON_FORMAT_SPEC.md); Codex's software review of L1 passed on
-2026-12-09 ([CLAUDE_0091_L1_REAUDIT.md](CLAUDE_0091_L1_REAUDIT.md)) and check F12 is still open.
-Part L2 was built on the parent's direct word ("Start L2", 2026-12-09) and awaits Codex's audit:
-section 11. Part L3 was started on the parent's direct word on 2026-12-10 and is in [LESSON_FORMAT_L3.md](LESSON_FORMAT_L3.md): slice L3a is built and awaits Codex's audit. Parts L4 and L5 are not started and each needs the parent's word.**
+**Draft 4 design accepted for L1; implementation checkpoint updated December 15, 2026.** L1 software [passed review](CLAUDE_0091_L1_REAUDIT.md); the formal F12 exit entry remains separate from recorded parent content approvals. L2 [passed review](CLAUDE_0095_L2_REAUDIT.md), and L3a [passed review](CLAUDE_0101_L3A_REAUDIT.md). [The latest L3b review](CLAUDE_0475_L3B_REAUDIT.md) closes R5 and verifies T2 diagnostics, while the historical failure cause remains unknown. [T3 full failed-run output passes review](CLAUDE_0566_T3_REVIEW.md) at `891cdc5`. [L4a printing is accepted](CLAUDE_0542_L4A_REAUDIT.md) on `7540162`. L4b, the parent curriculum view, is being built under the L4 authorization recorded in [LESSON_FORMAT_L4.md](LESSON_FORMAT_L4.md). L5 is not started: the game playtest/integration hold remains. The owner directly confirmed that GEK continues while Homestead Office development is paused as separate UCP work.
 Draft 3 answered Codex's review of draft 2 ([LESSON_FORMAT_REVIEW.md](LESSON_FORMAT_REVIEW.md),
 findings LF-P1 to LF-P5); section 9 lists what changed. Draft 4 answers the review of draft 3
 ([LESSON_FORMAT_REVIEW_3.md](LESSON_FORMAT_REVIEW_3.md), findings LF3-P1 and LF3-P2) and
@@ -23,7 +17,8 @@ existing packs (`api/src/packs.js`); the worksheet packages under
 
 **Already decided by the parent, directly, 2026-12-08:** Clapp is the author (D24); a lesson
 may be released before its game exists (D25); the author's print pages travel with the lesson
-as plain pages with no script (D26). What is not approved is building any of this.
+as plain pages with no script (D26). The implementation status above supersedes the original
+draft-only status; exact content approval/release and later game integration remain separate.
 
 ## 1. What this step is for
 
