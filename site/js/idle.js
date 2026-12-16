@@ -5,7 +5,7 @@
 // tells the server when a person uses the page, warns before the time is up, and clears itself when
 // it is. It never ends a sign-in by itself: a tab that knows less than another can clear only itself.
 import { api, ApiError } from './api.js';
-import { h, act } from './ui.js';
+import { h, show, act } from './ui.js';
 
 // Each kind of grown-up has notes of its own: one browser can hold a parent's sign-in and the operator's.
 // { session, until }: the confirmed time, shared by this browser's tabs. An opaque id and a time.
@@ -137,6 +137,16 @@ export function stopWatching() {
   letGo?.();
   letGo = null;
   closeWarning();
+}
+
+/**
+ * A grown-up's screen is left: it goes at once, before the server is asked what comes next. That answer
+ * can be slow, and meanwhile nothing would be counting the time of what still stood there (audit
+ * findings OI-1 to OI-3).
+ */
+export function putAway() {
+  stopWatching();
+  show(h('p', { class: 'muted', id: 'one-moment', role: 'status' }, 'One moment…'));
 }
 
 /** Compare the time with the clock and do what is due. Safe to call at any moment. */

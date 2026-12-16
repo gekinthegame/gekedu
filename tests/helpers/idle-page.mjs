@@ -130,3 +130,59 @@ export async function idleFamily({ openPage, cdp }, cleanup) {
 
   return { server, context, home, other, mine, theirs, flag, clockTo, look, at, sent, everythingSent, has, focused, asParent, sessionOf, draw, ended, signedIn };
 }
+
+/**
+ * A grown-up's screen that is left is gone at once, also while the server is slow to say what comes
+ * next (audit findings OI-1 to OI-3): a new code going to another kind of page and after "Sign out now",
+ * and the page itself after Sign out. Going on within the same kind of page keeps the time running.
+ * `ids` names that page's parts; `signIn` leaves a fresh sign-in on the screen.
+ */
+export async function leavesNothingBehind({ page, ids, signIn, flag, clockTo, look }) {
+  const shown = (selector) => page.eval(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
+  const newCode = async () => { await page.waitFor(ids.home); await page.click(ids.rotate); await page.waitFor('#recovery-code'); };
+  /** Do this, with the answer to "who is signed in" held back; then look at the page. */
+  const heldBack = async (leave) => {
+    await flag(page, 'hold', '/api/session$');
+    await leave();
+    for (let i = 0; i < 100 && await page.eval('window.net.waiting.length') === 0; i += 1) await sleep(30);
+    assert.equal(await page.eval('window.net.waiting.length'), 1, 'the page asks who is signed in');
+  };
+  const release = async () => { await flag(page, 'hold', null); await page.eval('window.net.release()'); };
+  const gone = async (how) => assert.deepEqual([await shown(`#recovery-code, #idle-warning, ${ids.home}`), await shown('#one-moment')], [false, true], how);
+
+  await signIn();
+  for (const hash of ['#/', ids.otherHash]) {
+    await newCode();
+    await heldBack(() => page.eval(`location.hash = '${hash}'; true`));
+    await gone(`from a new code to ${hash}`);
+    await release();
+    await page.waitFor('#one-moment', { gone: true });
+    await page.eval(`location.hash = '${ids.hash}'; true`);
+  }
+
+  await newCode();
+  await heldBack(() => page.eval(`location.hash = '${ids.hash}?again'; true`));
+  assert.equal(await shown('#recovery-code'), true, 'the same kind of page: nothing has been left');
+  await clockTo(15 * MINUTE + SECOND);
+  await look(page);
+  await page.waitFor('#idle-ended-title');
+  assert.equal(await shown('#recovery-code'), false);
+  await release();
+
+  await signIn();
+  await newCode();
+  await clockTo(14 * MINUTE + 10 * SECOND);
+  await look(page);
+  await page.waitFor('#idle-warning[open]');
+  await sleep(600);
+  await heldBack(() => hands(page).pressOn('#idle-leave'));
+  await gone('Sign out now, with a new code on the screen');
+  await release();
+  await page.waitFor(ids.signIn);
+
+  await signIn();
+  await heldBack(() => page.click(ids.signOut));
+  await gone('Sign out');
+  await release();
+  await page.waitFor(ids.signIn);
+}

@@ -146,6 +146,10 @@ the cookie. If it arrives late, after the next person has signed in, it removes 
 sign-in it meant is already gone from the server, so the reply need not touch the cookie at all. This is
 corrected in a commit of its own.
 
+**A screen that is left goes at once** (audit findings OI-1 to OI-3). When a grown-up goes to another kind of page
+or signs out, the page first shows only "One moment…" and then asks the server who is signed in. That answer can
+be slow, and until it came the old screen used to stay without anything counting its time.
+
 ## 6. The operator
 
 The operator can turn family sign-up on and release or withdraw lessons, so a page left open matters as
@@ -213,6 +217,7 @@ leaving work for a while is normal. The warning's final look is AG's; it is buil
 | O7 | The warning, Stay signed in and Sign out now work for the operator; use is told as the operator's | Chrome |
 | O8 | At the limit the page is cleared, nothing is sent, the server refuses; after a lost answer the passkey is asked for | Chrome |
 | O9 | An operator's sign-out over only after a fresh sign-in leaves the fresh page | Chrome |
+| I28, O11 | Leaving a grown-up's page for another kind of page, "Sign out now" and Sign out each take the screen away at once, a new code included, also while the server is slow to say what comes next; going on within the same kind of page keeps the time running (OI-1 to OI-3) | Chrome |
 | O10 | A parent and the operator in one browser: one is cleared, the other stays | Chrome |
 | I17 | With each rule above taken out of the code, a test fails | removals tool |
 | I18 | The whole unit and browser suites, scope and publish checks pass; scanner 90 or more for each scope | suites |

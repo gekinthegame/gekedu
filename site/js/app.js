@@ -5,7 +5,7 @@ import { h, show, explain, act } from './ui.js';
 import { studentHome } from './lesson.js';
 import { dashboard, forgetShownChild } from './parent-home.js';
 import { operatorView } from './operator-view.js';
-import { now, watch, stopWatching, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
+import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, forgetPageIdentity, rememberedIdentity, signedOutMark, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
 
@@ -326,7 +326,7 @@ async function render(retry = true) {
   supersede();
   acceptSignIn();
   keptOutOf = null;
-  if (watchedWho() !== grownUpHere()) stopWatching();
+  if (watchedWho() !== null && watchedWho() !== grownUpHere()) putAway();
   try {
     if (location.hash.startsWith('#/operator')) await operatorView({ render, recoveryCodeScreen, newCode, wayIn, noPasskeys });
     else if (location.hash.startsWith('#/parent') || location.hash.startsWith('#/signup')) await parentView();
@@ -372,7 +372,7 @@ onReopened(() => { if (keptOutOf) render(); });
 onIdleEnd((what) => {
   supersede();
   forgetShownChild();
-  if (what.byChoice) render(); else idleEndedScreen(what);
+  if (what.byChoice) { putAway(); render(); } else idleEndedScreen(what);
 });
 onSignInChange(signInMovedElsewhere);
 onSignInMoved(signInMovedElsewhere);

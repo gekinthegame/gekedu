@@ -6,7 +6,7 @@ import { h, show, when, act } from './ui.js';
 import { operatorLibraryCard } from './studio.js';
 import { operatorLessonsCard } from './lessons.js';
 import { createPasskey, usePasskey } from './passkey.js';
-import { now, watch, stopWatching, bringingCode, endSignIn } from './idle.js';
+import { now, watch, stopWatching, putAway, bringingCode, endSignIn } from './idle.js';
 import { operatorBillingCard } from './billing.js';
 
 /** The first visit: the one-time setup code makes the operator's passkey. */
@@ -124,7 +124,7 @@ export async function operatorView(tools) {
   const askedAt = now();
   const session = await api('GET', '/api/session');
   const error = h('p', { class: 'error', id: 'operator-error', role: 'alert' });
-  const signOut = (e) => act(e.currentTarget, error, async () => { await endSignIn('operator', session.operatorSessionId); await render(); });
+  const signOut = (e) => act(e.currentTarget, error, async () => { await endSignIn('operator', session.operatorSessionId); putAway(); await render(); });
   const newPasskey = async (label) => {
     const begin = await api('POST', '/api/operator/passkeys/begin');
     const credential = await createPasskey(begin.publicKey);

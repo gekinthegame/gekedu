@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser check: the operator is warned and signed out after a time without use, by the parent's rule
-// (docs/PARENT_IDLE_SIGN_OUT.md, checks O6 to O10), in real Chrome, with the real 15 minutes. The
+// (docs/PARENT_IDLE_SIGN_OUT.md, checks O6 to O11), in real Chrome, with the real 15 minutes. The
 // clocks are moved as in parent-idle.e2e.mjs. What the operator shares with the parent in site/js/idle.js
 // is checked there; here is what is the operator's own, and the two side by side in one browser.
 //
@@ -10,7 +10,7 @@ import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep, OPERATOR_CODE } from '../helpers/server.mjs';
 import { Browser, signUp } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
-import { hands, INSTALL, SECOND, MINUTE, SHIFT } from '../helpers/idle-page.mjs';
+import { hands, leavesNothingBehind, INSTALL, SECOND, MINUTE, SHIFT } from '../helpers/idle-page.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
@@ -127,6 +127,16 @@ try {
     await desk.click('#idle-ended-signin');
     await desk.waitFor('#operator-signin');
     assert.equal((await session(desk)).operator, null);
+  });
+
+  await step('O11 the operator\'s screen is gone the moment it is left, also while the server is slow to say what comes next', async () => {
+    const fresh = async () => {
+      await desk.fetchStatus(server.apiOrigin, 'POST', '/api/logout', { operator: true });
+      await desk.goto(`${server.siteOrigin}/#/operator`);
+      await desk.reload();
+      await signIn();
+    };
+    await leavesNothingBehind({ page: desk, signIn: fresh, flag, clockTo, look, ids: { home: '#operator-title', rotate: '#operator-rotate', signOut: '#operator-logout', signIn: '#operator-signin', hash: '#/operator', otherHash: '#/parent' } });
   });
 
   await step('O9 a sign-out that is over only after a fresh sign-in does not disturb it', async () => {

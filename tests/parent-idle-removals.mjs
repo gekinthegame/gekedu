@@ -28,7 +28,7 @@ const IDLE = 'api/src/parent-idle.js';
 const PAGE = 'site/js/idle.js';
 const SCREENS = 'site/js/app.js';
 const server = (name, file, from, to, expect) => ({ name, file, from, to, run: SERVER_TESTS, expect });
-const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('O') ? DESK_TESTS : /^I2[4-7]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
+const chrome = (name, file, from, to, words) => ({ name, file, from, to, run: words.startsWith('O') ? DESK_TESTS : /^I2[4-8]/.test(words) ? LAST_TESTS : /^I(10|13|14|21|22|23)/.test(words) ? TAB_TESTS : CHROME_TESTS, expect: new RegExp(`FAIL .*(${words})`) });
 
 const TRIES = 6;
 const PASSKEY_REFUSED = /The passkey request was cancelled or timed out/;
@@ -93,7 +93,7 @@ const REMOVALS = [
   chrome('the cleared page claims a sign-out', SCREENS, "'This page was closed'", "'You are signed out'", 'I27'),
   chrome('a use the server confirms does not lift another tab\'s lock', PAGE, '    reopen(watched);\n', '', 'I22'),
   chrome('a late reply is drawn over the cleared screen', SCREENS, 'onIdleEnd((what) => {\n  supersede();\n', 'onIdleEnd((what) => {\n', 'I13'),
-  chrome('a child\'s page is watched as the parent\'s', SCREENS, '  if (watchedWho() !== grownUpHere()) stopWatching();\n', '', 'I14'),
+  chrome('a child\'s page is watched as the parent\'s', SCREENS, '  if (watchedWho() !== null && watchedWho() !== grownUpHere()) putAway();\n', '', 'I14'),
   chrome('what happens in a print frame is not seen', 'site/js/print-view.js', '      countUseIn(doc);   // what happens inside a frame is not seen outside it\n', '', 'I15'),
   chrome('what is behind the warning can be reached', PAGE, '  warning.showModal();\n}\nfunction closeWarning', '  warning.show();\n}\nfunction closeWarning', 'I8 the warning|I16'),
   chrome('the warning is wider than a small phone', 'site/style.css', 'width: min(30rem, calc(100vw - 2rem)); max-height', 'width: 30rem; max-width: none; max-height', 'I16'),
@@ -104,7 +104,7 @@ const REMOVALS = [
   chrome('the running clock alone is believed', PAGE, 'Math.max(clock - seenClock, running - seenRunning)', 'running - seenRunning', 'I8 the warning'),
   chrome('the setting is not passed to the server', 'tools/dev-server.mjs', '    PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,\n', '', 'on its own timers'),
 
-  // The operator's own part (checks O1 to O10). What both share is taken out above.
+  // The operator's own part (checks O1 to O11). What both share is taken out above.
   { name: 'the operator is left out of the rule', file: IDLE, from: "role === 'parent' || role === 'operator'", to: "role === 'parent'", run: OPERATOR_TESTS, expect: /✖ O1:/ },
   { name: 'an operator\'s sign-in found ended is not removed', file: IDLE, from: "AND role IN ('parent', 'operator') AND COALESCE(active_at, created_at) <= ?", to: "AND role = 'parent' AND COALESCE(active_at, created_at) <= ?", run: OPERATOR_TESTS, expect: /✖ O[12]:/ },
   { name: 'the operator\'s use is not taken', file: IDLE, from: "AND role IN ('parent', 'operator') AND expires_at > ?", to: "AND role = 'parent' AND expires_at > ?", run: OPERATOR_TESTS, expect: /✖ O2:/ },
@@ -117,6 +117,11 @@ const REMOVALS = [
   chrome('the operator\'s use is told as a parent\'s', PAGE, '`/api/${who}/active`', "'/api/parent/active'", 'O7'),
   chrome('the operator\'s cleared page is not a lock', DESK, "const way = await tools.wayIn('operator', session.operatorSessionId);", "const way = 'open';", 'O8'),
   chrome('the operator\'s sign-out does not name its sign-in', DESK, "await endSignIn('operator', session.operatorSessionId);", "await api('POST', '/api/logout', { operator: true });", 'O9'),
+  ...[['I28', 'a parent', 'site/js/parent-home.js', 'await signOut(); putAway();', 'await signOut();'], ['O11', 'the operator', DESK, "await endSignIn('operator', session.operatorSessionId); putAway();", "await endSignIn('operator', session.operatorSessionId);"]].flatMap(([check, who, home, from, to]) => [
+    chrome(`${who} goes to another page and the old screen waits there without a clock`, SCREENS, 'watchedWho() !== grownUpHere()) putAway();', 'watchedWho() !== grownUpHere()) stopWatching();', check),
+    chrome(`${who} presses Sign out now and a new code waits there`, SCREENS, 'if (what.byChoice) { putAway(); render(); }', 'if (what.byChoice) { render(); }', check),
+    chrome(`${who} signs out and the page waits there`, home, from, to, check),
+  ]),
   chrome('a parent and the operator share one note of time', PAGE, "operator: 'gek_operator_cleared_v1'", "operator: 'gek_parent_cleared_v1'", 'O10'),
 ];
 
