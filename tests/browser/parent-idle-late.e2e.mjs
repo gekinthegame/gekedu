@@ -132,8 +132,10 @@ try {
   });
 
   await step('I24 a reply that comes after the time is up draws nothing over the cleared page: the parent\'s page, a new family, a replaced code, a finished recovery', async () => {
-    // Chrome makes a passkey only in the page that has the focus, and others open beside it can take that.
-    for (const { targetId } of [home, other]) await browser.cdp.send('Target.closeTarget', { targetId });
+    // With other pages open beside it, the operator's among them, Chrome refused the second passkey here
+    // every time ("the page does not have focus"; tests/passkey-focus-probe.mjs). So this page is alone.
+    const { targetInfos } = await browser.cdp.send('Target.getTargets');
+    for (const { targetId, type } of targetInfos) if (type === 'page') await browser.cdp.send('Target.closeTarget', { targetId });
     const page = await browser.openPage('late', await context());
     await page.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTALL });
     let late = 0;
