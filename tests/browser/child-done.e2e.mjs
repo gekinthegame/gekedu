@@ -1094,6 +1094,29 @@ try {
     await leaveAgain();
   });
 
+  await step('C18 nothing can be noted, and the next child signed in meanwhile in a window that has not stored it: this child\'s sign-in is over, and the page does not come back', async () => {
+    const work = await unnamedHome();
+    await page.eval(`window.restart((path, count) => path === '${SESSION}' && count === 1 ? 'before' : null); ${refusing('the note', 'the window note')} true`);
+    await page.click('#student-logout');
+    await anAnswerIsHeld();
+    const fresh = await signInElsewhere(1, { store: false });
+    await release();
+    await page.waitFor('#someone-else-title');
+    await sleep(300);
+    assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going|did not work/);
+    assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
+    await page.eval('window.mend(); true');
+    await other.eval('window.store(); true');
+    await sleep(200);
+    await page.click('#someone-else-continue');
+    await page.waitForText('#student-hello', HELLO[1]);
+    assert.equal((await kept()).session, fresh);
+    await leaveAgain();
+    await signIn();
+    await savedOnce(work);
+    await leaveAgain();
+  });
+
   await step('C18 nothing can be noted and only the sign-out is lost: the page comes back and stays, also when it is drawn again', async () => {
     await unnamedHome();
     await refuseNote(`(path, count) => path === '${LOGOUT}' && count === 1 ? 'fail' : null`);
