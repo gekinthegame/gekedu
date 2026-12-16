@@ -87,7 +87,27 @@ try {
     await home.click('.give-to');
     await home.click('#give-lesson-button');
   };
+  /** Keep every question for which `which` is true waiting, from when it reaches Stripe until letGo(). */
+  const held = (which) => {
+    let letGo;
+    let reached;
+    const waiting = new Promise((go) => { letGo = () => { stripe.before = null; go(); }; });
+    const atStripe = new Promise((go) => { reached = go; });
+    stripe.before = async (_method, asked) => { if (which(asked)) { reached(); await waiting; } };
+    return { atStripe, letGo };
+  };
   let subscription;
+
+  await step('a slow Stripe does not keep the rest of the page waiting', async () => {
+    // Nothing is known of this family or of the price yet, so the first answer has to wait for Stripe.
+    const slow = held((asked) => asked.startsWith('/v1/prices/'));
+    await toHome();
+    await slow.atStripe;
+    await home.waitFor('#children-card');
+    assert.equal(await home.eval("document.querySelector('#billing').hidden"), true, 'the part is not shown half done');
+    slow.letGo();
+    await home.waitFor('#billing:not([hidden]) #billing-price');
+  });
 
   await step('without a subscription the parent is told what stops and what stays, and the price as Stripe holds it', async () => {
     await operator.goto(`${server.siteOrigin}/#/operator`);
@@ -104,16 +124,7 @@ try {
     await home.shot('billing-none');
   });
 
-  await step('a slow Stripe does not keep the rest of the page waiting, and what is refused says why', async () => {
-    let letGo;
-    const slow = new Promise((go) => { letGo = go; });
-    stripe.before = async (_method, asked) => { if (asked === '/v1/subscriptions') await slow; };
-    await home.click('#billing-check');
-    await home.hash('#/parent?again');   // the page is drawn again while that request waits
-    await home.waitFor('#children-card');
-    assert.equal(await home.eval("document.querySelector('#billing').hidden || !document.querySelector('#billing-checking')"), true);
-    letGo();
-    stripe.before = null;
+  await step('what is refused says why', async () => {
     await openLesson();
     await home.waitForText('#give-lesson-error', /Your family needs a subscription for this.*Nothing was changed/);
   });
@@ -131,13 +142,10 @@ try {
 
   await step('the address one comes back to proves nothing: Stripe is asked, and says no', async () => {
     const before = askedStripe('/v1/subscriptions');
-    let letGo;
-    const slow = new Promise((go) => { letGo = go; });
-    stripe.before = async (_method, asked) => { if (asked === '/v1/subscriptions') await slow; };
+    const slow = held((asked) => asked === '/v1/subscriptions');
     await comeBack('success_url');
     await home.waitForText('#billing-checking', /^Checking with Stripe…$/);
-    stripe.before = null;
-    letGo();
+    slow.letGo();
     await state(/no subscription/);
     await home.waitForText('#billing-note', /does not show a subscription yet.*just paid/);
     assert.equal(askedStripe('/v1/subscriptions'), before + 1);
