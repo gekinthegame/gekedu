@@ -133,7 +133,7 @@ const REMOVALS = [
     ['another screen drops the answer to the sign-out', ', { anyScreen: true }', '', 'C10'],
     ['another screen during the last answer stops the sign-out', 'try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }', 'await flush();', 'C10'],
     ['a reload undoes "I\'m done"', "  window.addEventListener('pagehide', onLeave);", '', 'C5'],
-    ['the note of a reload that did not happen stays', '  if (signedOutMark()?.session === session) clearSignedOutMark();', '', 'C8'],
+    ['the note of a reload that did not happen stays', '  else if (signedOutMark()?.session === session) clearSignedOutMark();', '', 'C8'],
     ['this computer notes a sign-out over a newer sign-in', '    if (replaced()) return;\n', '', 'C7'],
     ['an old window opens the newer child\'s page', '  if (replaced()) return someoneElseScreen(render);\n', '', 'C7'],
     ['a late sign-out takes the next child\'s page away', "  if (!stillHere() && (identity() === null || identity().session !== session)) return;", '', 'C9'],
