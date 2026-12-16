@@ -98,12 +98,13 @@ zone and the day it was made. The parent may type a fuller name; it stays on thi
 - **Samples.** The parent picks them from the worksheets on the log; none is picked beforehand. A sample has the questions
   touched in the chosen days with their own words, figures and choices, the child's answers with their days
   and order, and for each whether it was marked. If an earlier try is outside the days, it says "an earlier try is not in
-  these days" without the answer. Drafts that were never sent are not included.
+  these days" without the answer. Drafts that were never sent and the lesson's hints are not included.
 - **Readings a question refers to.** A lesson file does not say which poem or story a question is about (in ELA M2-L03,
   question gp4 names "Gus in the Mud", which stands elsewhere, among ten poems and other worked text). The application does not
   guess and does not add the whole teaching part, which could look like what the child read. Every sample therefore has
   this line under its heading: "A question may be about a reading in the lesson. The reading is not printed here." The titles the
-  parent added to that worksheet line are printed beside it. Who wants the text prints the lesson's own pages. When the
+  parent added to that worksheet line are printed beside it. The picker says the same before the parent chooses, so another
+  sample, or the log alone, can be taken instead. Who wants the text prints the lesson's own pages. When the
   lesson format has a reviewed link from a question to its reading (with A7, section 7), exactly that reading is added.
 - **Results** **(choice)**: a box "Show what was right", off at first. Off: no scores and no marks, in the log
   and in the samples; an old lesson's line is then written from its stored fields, not from its sentence. On: first
@@ -171,28 +172,28 @@ The packet is put together in the browser in a frame of the application's own, a
 log's heading again on each page, a sample starts on a new page, the span and page number at the foot. The browser's own
 "Save as PDF" makes the file; the application makes none.
 
-Choosing another child, other days, subjects or samples, leaving the page, and the end of the sign-in each clear the preview,
-the chosen samples and the typed name at once. An answer asked for before that is not used.
+Any change of child, days, subjects, samples, results or notes clears the preview at once. Another child, leaving the page and the
+end of the sign-in also clear the chosen samples and the typed name; other days or subjects clear the samples that no longer fit. An answer asked for before that is not used.
 
 ## 6. Checks
 
 | # | Check |
 |---|---|
-| E1 | Days: first and last count, the ones outside do not; midnight in the school's zone, the 25-hour and the 23-hour day, 29 February, impossible dates, 366 and 367 days, the first span offered in January; another `SCHOOL_TZ` stops the server |
+| E1 | Days: first and last count, the ones outside do not; midnight in the school's zone, the 25-hour and the 23-hour day, 29 February, impossible dates, 366 and 367 days, the first span offered in January; the zone noted first survives a restart; another `SCHOOL_TZ` refuses service before any data is changed, also on a hosted worker, and the old setting restores it |
 | E2 | Worksheet lines: the example of 3.1 exactly; a try sent twice counts once; two days, two versions with the same question ids, and a sibling are kept apart; a day with only retries or writing has no first-try result |
 | E3 | The browser's time: another day is named, an impossible one ignored |
 | E4 | Over 300 lines all arrive; 5,000 and 5,001 lines, 2,000 and 2,001 tries; a refusal says what to do |
 | E5 | Entries: work of Monday entered Wednesday, changed Thursday, then its day changed: day, written and changed are right on page and print, and cannot be sent by the page; nothing in the future |
 | E6 | Two changes at once, change against remove, a lost reply to each of create, change and remove, and a create or change that arrives after the removal: one entry or none, never restored, the second is told |
-| E6a | Create A then edit to B, and create C then edit to B: a late create of A, B or C gets the same refusal in both, writes nothing, and the page shows B once |
+| E6a | Create A then edit to B, and create C then edit to B: a late create of A, B or C gets the same refusal in both, writes nothing, and the page shows B once. The same after a change of the reading titles only, and after a removal. A failure between writing an entry and its titles leaves neither |
 | E7 | After removal the words are gone from the tables, the page, the log and the packet, also if the preview was made before |
 | E8 | Reading titles: two titles on one line with one added twice are each once on page and print, minutes counted once; nothing is filled in; the gap is stated (A7 in part) |
-| E9 | The packet's answer itself, for every kind of question: no key, why, guidance or model answer, no day, subject, sibling or note that was not chosen; results off leaves no score or mark, also for old lessons |
+| E9 | The packet's answer itself, for every kind of question: no key, why, guidance, hint or model answer, no day, subject, sibling or note that was not chosen; results off leaves no score or mark, also for old lessons |
 | E10 | A number marked with an explanation is not called a right explanation; a retry with its first try outside the days says so and does not give it; a sample of ELA M2-L03 gp4 has the line about readings, the titles the parent added, and no text of the teaching part |
 | E11 | Stopped and withdrawn lessons keep lines and samples; a sample of another child, version or family refuses the packet; an empty choice makes a packet with the log only |
 | E12 | An answer, a change and a removal between preview and Print: not printed, made anew, said |
 | E13 | Family A can neither read nor write B's, whatever ids it sends; parent recovery, child, operator and signed-out callers get nothing |
-| E14 | Late answers after another child, days, sample or sign-in: not used; preview, choice and name are gone; the time without use signs the parent out here too |
+| E14 | Late answers after another child, days, sample or sign-in: not used; preview, choice and name are gone. Results or notes switched off while an earlier preview or print is on its way: the late answer is not used. Another choice of samples clears the preview and keeps the new choice; the time without use signs the parent out here too |
 | E15 | Titles, notes, answers and the name are text on page and print, never markup; none is in a log or error; the name is never sent |
 | E16 | Real Chrome: write, change, remove, choose, print; 320 px and doubled text; a saved PDF opened without a server: long headings, page numbers, figures, readable answers |
 | E17 | Works without a subscription; the upgrade keeps existing data, and a failed one changes nothing |
