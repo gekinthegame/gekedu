@@ -91,11 +91,13 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* Forms */
 label { display: block; font-weight: 650; margin: 1rem 0 0.3rem; }
-input[type="text"], input[type="password"] {
-  font: inherit; width: 100%; max-width: 26rem; min-height: 2.875rem; padding: 0.5rem 0.75rem;
+input[type="text"], input[type="password"], input[type="date"], textarea {
+  font: inherit; width: 100%; max-width: 26rem; min-height: 2.875rem; padding: 0.5rem min(0.75rem, 3vw);
   border: 2px solid var(--line-strong); border-radius: var(--radius-small); background: var(--card); color: var(--ink);
 }
-input[type="text"]:hover, input[type="password"]:hover { border-color: var(--brand); }
+input[type="date"] { width: auto; max-width: 100%; }
+textarea { max-width: 38rem; line-height: 1.5; resize: vertical; }
+input[type="text"]:hover, input[type="password"]:hover, input[type="date"]:hover, textarea:hover { border-color: var(--brand); }
 form button, input + button { margin-top: 0.75rem; }
 input[type="checkbox"] { width: 1.4rem; height: 1.4rem; vertical-align: middle; margin-right: 0.5rem; accent-color: var(--brand); }
 
