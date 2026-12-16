@@ -1137,6 +1137,8 @@ try {
     await page.click('#student-logout');
     await page.waitFor('#signed-out-title');
     assert.deepEqual([(await place()).session ?? null, JSON.parse(await mark()).session], [null, work.session]);
+    // The note with the name is about the child kept here without one, so nothing is open and there is nothing to warn of.
+    assert.equal(await page.text('#page-warning'), null);
     await staysClosed([OFFLINE], refused);
     await page.reload();
     await page.waitFor('#who-title');
