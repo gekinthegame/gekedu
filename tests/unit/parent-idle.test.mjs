@@ -234,7 +234,7 @@ test('I6: a sign-in from before the upgrade keeps its row and ends by the time i
     db.sqlite.prepare("INSERT INTO family (id, created_at, origin) VALUES ('family-before', ?, 'signup')").run(START);
     db.sqlite.prepare("INSERT INTO session (token_hash, public_id, role, family_id, created_at, expires_at) VALUES (?, 'old-session', 'parent', 'family-before', ?, ?)").run(sha256('an-old-token'), START, START + 8 * HOUR);
     const before = { ...db.sqlite.prepare('SELECT * FROM session').get() };
-    assert.deepEqual(migrate(db, dir).applied, ['0011_session_active.sql']);
+    assert.deepEqual(migrate(db, dir).applied, ['0011_session_active.sql', '0012_billing.sql']);
     assert.deepEqual({ ...db.sqlite.prepare('SELECT * FROM session').get() }, { ...before, active_at: null });
     const clock = { t: START + LIMIT - 1 };
     const browser = new DirectBrowser(db, clock);

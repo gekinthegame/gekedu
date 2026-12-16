@@ -1,0 +1,39 @@
+  ok   control: the browser tests pass on the unchanged copy
+  FAIL the page waits for Stripe: NOT noticed by FAIL .*(a slow Stripe)
+---- the whole output of that run ----
+Browser: Chrome/159.0.8154.59
+
+  ok   without a subscription the parent is told what stops and what stays, and the price as Stripe holds it
+  ok   a slow Stripe does not keep the rest of the page waiting, and what is refused says why
+  ok   leaving Stripe's page without paying changes nothing, and the same page is opened again
+  ok   the address one comes back to proves nothing: Stripe is asked, and says no
+  ok   paid, with no notice yet: coming back shows it, once, and new lessons go on
+  ok   a failed payment and an ended subscription are said in plain words; the button leads to Stripe's own page
+  ok   when Stripe does not answer, what it told us last stays, with a word about it
+  ok   it has ended: a child is told only to ask, and what was given can still be opened
+  ok   without a price from Stripe nothing can be subscribed to
+  ok   at 320 pixels with doubled text the part fits and its button works from the keyboard
+  ok   the operator gives and takes free access by the reference, and sees counts and no family
+  FAIL with billing off there is no sign of any of it
+       plain: timed out waiting for #app > *:not(p:only-child), #app h1. Page shows: Loading…
+
+
+Subscription browser check FAILED: Error: plain: timed out waiting for #app > *:not(p:only-child), #app h1. Page shows: Loading…
+    at Page.waitFor (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-billing-removals-x6DrBl/tests/helpers/chrome.mjs:94:15)
+    at async Page.goto (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-billing-removals-x6DrBl/tests/helpers/chrome.mjs:113:5)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-billing-removals-x6DrBl/tests/browser/billing.e2e.mjs:272:7
+    at async step (file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-billing-removals-x6DrBl/tests/helpers/chrome.mjs:182:11)
+    at async file:///private/var/folders/63/k9nt_jj504z5kzzqnc2wln000000gn/T/gek-billing-removals-x6DrBl/tests/browser/billing.e2e.mjs:262:3
+
+---- end ----
+  ok   coming back is believed: noticed by FAIL .*(proves nothing|paid, with no notice)
+  ok   every reload counts as coming back: noticed by FAIL .*(leaving Stripe|paid, with no notice)
+  ok   nothing is said of what stops: noticed by FAIL .*(without a subscription)
+  ok   one can subscribe without knowing the price: noticed by FAIL .*(without a price)
+  ok   an unanswered question is not told of: noticed by FAIL .*(does not answer)
+  ok   a child is told about paying: noticed by FAIL .*(a child is told)
+  ok   a family with free access is offered a subscription: noticed by FAIL .*(the operator gives)
+  ok   an unknown reference passes for done: noticed by FAIL .*(the operator gives)
+  ok   the part is shown with billing off: noticed by FAIL .*(with billing off)
+
+1 problem(s).

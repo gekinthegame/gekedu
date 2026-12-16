@@ -6,6 +6,7 @@ import { h, show, when, act } from './ui.js';
 import { lessonsCard, learningCard } from './studio.js';
 import { parentLessonsCard } from './curriculum.js';
 import { createPasskey } from './passkey.js';
+import { billingCard } from './billing.js';
 import { watchedSession, bringingCode } from './idle.js';
 
 /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
@@ -144,6 +145,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
     ),
     error,
 
+    billingCard(),
     lessons,
     newLessons,
     me.children.length > 1 ? h('p', { id: 'child-switch' }, 'Show the learning record of: ', me.children.map((k) => h('button', {
