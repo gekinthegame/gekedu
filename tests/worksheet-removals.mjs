@@ -2,7 +2,7 @@
 // must then fail (docs/LESSON_FORMAT_L3.md, checks W9 and A13). The removals from the child's page are run in real Chrome. First the tests are run on the unchanged
 // copy and must pass. The repository itself is never changed.
 //
-//   node tests/worksheet-removals.mjs
+//   node tests/worksheet-removals.mjs [--only <words in the names, separated by |>]
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -18,6 +18,8 @@ const WORK_TESTS = ['--test', 'tests/unit/worksheet-work.test.mjs'];
 const WORK = 'api/src/worksheet-work.js';
 const WORK_MIGRATION = 'api/migrations/0010_worksheet_work.sql';
 const SCREENS = ['tests/browser/worksheet-two-screens.e2e.mjs'];
+const LEAVE_TESTS = ['tests/browser/worksheet-leave.e2e.mjs'];
+const LEAVE = 'site/js/worksheet-leave.js';
 const SAVE = 'site/js/worksheet-save.js';
 const PAGE = 'site/js/worksheet.js';
 const step = (finding) => new RegExp(`FAIL .*${finding}`);
@@ -28,7 +30,9 @@ const trigger = (name) => new RegExp(`CREATE TRIGGER ${name}\\b[\\s\\S]*?END;\\n
 /** This script's report goes to the terminal, one line at a time. */
 const report = (line) => process.stdout.write(`${line}\n`);
 
-const REMOVALS = [
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt === -1 ? null : new RegExp(process.argv[onlyAt + 1]);
+const ALL = [
   { name: 'a lesson is given whatever identity the request names', file: CHILD, from: "if (library.sha256 !== sha256) throw new HttpError(409, 'changed_since_preview');", to: '', expect: W(1) },
   { name: 'a child of another family is not looked for before giving', file: CHILD, from: "for (const childId of childIds) if (!(await c.q.first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', childId))) throw new HttpError(404, 'not_found');", to: '', expect: W(1) },
   { name: 'a version that is not released counts as usable', file: CHILD, from: "`l.state = 'released'${", to: "`1 = 1${", expect: W(1) },
@@ -74,9 +78,20 @@ const REMOVALS = [
   { name: 'a clearing is not counted as something the child did to the question', file: PAGE, from: 'page.resets.push(() => { turn += 1; fill(emptyDraft(q));', to: 'page.resets.push(() => { fill(emptyDraft(q));', run: SCREENS, expect: step('after the child cleared.*L3b-R5') },
   { name: 'keeping this screen\'s answer is not counted as a choice', file: PAGE, from: 'async () => { turn += 1; choice.hidden = true; await page.saver.keepMine(q.id, draft); }', to: 'async () => { choice.hidden = true; await page.saver.keepMine(q.id, draft); }', run: SCREENS, expect: step('after the child cleared.*L3b-R5') },
   { name: 'a late verdict is shown whatever the boxes hold now', file: PAGE, from: 'if (!now.answer || !sameValue(now.answer, sent.answer)) return;', to: '', run: SCREENS, expect: step('L3b-R4') },
+  // Leaving a worksheet that is not saved (check A16; audit findings SITE-MATH-2 and SITE-MATH-3).
+  { name: 'a second Back leaves unsaved answers', file: LEAVE, from: 'if (saver.unsaved()) openBeside(button);', to: 'if (saver.unsaved() && !button.dataset.told) { button.dataset.told = 1; openBeside(button); }', run: LEAVE_TESTS, expect: step('#worksheet-back: Back never') },
+  { name: 'the message stands at the top whichever Back was pressed', file: LEAVE, from: 'button.parentElement.after(panel);', to: "document.querySelector('#worksheet-back').parentElement.after(panel);", run: LEAVE_TESTS, expect: step('#worksheet-back-end: Back never') },
+  { name: 'the message is not brought into view', file: LEAVE, from: "    panel.scrollIntoView({ block: panel.offsetHeight > window.innerHeight ? 'start' : 'center' });\n", to: '', run: LEAVE_TESTS, expect: step('the message and its buttons can be seen') },
+  { name: 'a new edit leaves the message open', file: PAGE, from: 'page.exit.edited(); ', to: '', run: LEAVE_TESTS, expect: step('a new edit closes') },
+  { name: 'the message does not follow what becomes of the save', file: LEAVE, from: "if (pressed && name !== 'saving') draw();", to: '', run: LEAVE_TESTS, expect: step('"Try saving again" says') },
+  { name: 'the focus does not go on to what comes next', file: LEAVE, from: 'if (pressed) (saver.unsaved() ? note : pressed).focus();', to: '', run: LEAVE_TESTS, expect: step('"Try saving again" says') },
   ...[['worksheet_try_open_only', 6], ['worksheet_try_no_update', 3], ['worksheet_try_no_delete', 3], ['worksheet_draft_forward', 4], ['worksheet_draft_keep', 4]]
     .map(([name, n]) => ({ name: `the database rule ${name}`, file: WORK_MIGRATION, from: trigger(name), to: '', run: WORK_TESTS, expect: A(n) })),
 ];
+
+const REMOVALS = ONLY ? ALL.filter((r) => ONLY.test(r.name)) : ALL;
+const CONTROLS = [['child lesson', TESTS], ['worksheet work', WORK_TESTS], ['two-screens browser', SCREENS], ['leaving browser', LEAVE_TESTS]]
+  .filter(([, args]) => REMOVALS.some((r) => (r.run ?? TESTS) === args));
 
 const dir = mkdtempSync(path.join(tmpdir(), 'gek-worksheet-removals-'));
 let failed = 0;
@@ -87,7 +102,7 @@ try {
     cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });
   }
   const run = (args) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 600000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
-  for (const [label, args] of [['child lesson', TESTS], ['worksheet work', WORK_TESTS], ['two-screens browser', SCREENS]]) {
+  for (const [label, args] of CONTROLS) {
     const control = run(args);
     if (control.code !== 0) { failed += 1; report(`  FAIL control: the ${label} tests pass on the unchanged copy\n---- the whole output of that run ----\n${control.text}\n---- end ----`); } else report(`  ok   control: the ${label} tests pass on the unchanged copy`);
   }
@@ -108,5 +123,5 @@ try {
 } finally {
   rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 }
-report(failed === 0 ? `\nAll ${REMOVALS.length} removals were noticed; 3 controls passed.` : `\n${failed} problem(s).`);
+report(failed === 0 ? `\nAll ${REMOVALS.length} removals${ONLY ? ` chosen, of ${ALL.length},` : ''} were noticed; ${CONTROLS.length} control(s) passed.` : `\n${failed} problem(s).`);
 process.exit(failed === 0 ? 0 : 1);
