@@ -21,7 +21,8 @@ export function leaving(saver, showQuestion, go) {
   let state = 'saved';
   /** The Back button that was pressed, while the message beside it is open. */
   let pressed = null;
-  const note = h('p', { class: 'error', id: 'worksheet-leave-note', tabindex: '-1' });
+  // A plain line: a box of its own inside the panel would leave it no room on a phone with large text.
+  const note = h('p', { id: 'worksheet-leave-note', tabindex: '-1' });
   const retry = h('button', { type: 'button', id: 'worksheet-leave-retry', onclick: (e) => act(e.currentTarget, null, async () => {
     await saver.flush();
     if (pressed) (saver.unsaved() ? note : pressed).focus();

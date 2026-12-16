@@ -156,6 +156,34 @@ try {
     assert.deepEqual([await value(kids, BOX), await value(kids, OTHER_BOX)], ['27', 'three hundred forty-five']);
   });
 
+  await step('an answer changed while "Try saving again" is on its way: when that fails and Back asks again, the button works (WL-R1)', async () => {
+    await reachable(kids, false);
+    await kids.type(OTHER_BOX, 'three hundred forty-six');
+    await unsaved(kids);
+    await kids.click('#worksheet-back-end');
+    await kids.waitForText('#worksheet-leave-note', CANNOT);
+    // The next save waits until the test lets it fail.
+    await kids.eval("window.held = []; window.realFetch = window.fetch; window.fetch = (url, options) => String(url).endsWith('/drafts') ? new Promise((_, fail) => window.held.push(() => fail(new TypeError('no connection')))) : window.realFetch(url, options); true");
+    await kids.click('#worksheet-leave-retry');
+    for (let i = 0; i < 100 && await kids.eval('window.held.length') === 0; i += 1) await sleep(30);
+    assert.equal(await kids.eval('window.held.length'), 1);
+    assert.equal(await kids.eval("document.querySelector('#worksheet-leave-retry').disabled"), true, 'not pressed twice while it is on its way');
+    await kids.type(BOX, '28');
+    assert.equal(await has(kids, '#worksheet-leave'), false);
+    await kids.eval('window.fetch = window.realFetch; window.held[0](); true');
+    await unsaved(kids);
+    await kids.click('#worksheet-back-end');
+    await kids.waitForText('#worksheet-leave-note', CANNOT);
+    assert.deepEqual(await kids.eval("['retry', 'anyway'].map((which) => document.querySelector('#worksheet-leave-' + which).disabled)"), [false, false]);
+    await reachable(kids, true);
+    await kids.click('#worksheet-leave-retry');
+    await kids.waitForText('#worksheet-leave-note', /^Your work is saved now/);
+    await kids.click('#worksheet-back-end');
+    await kids.waitFor('#student-hello');
+    await open(kids);
+    assert.deepEqual([await value(kids, BOX), await value(kids, OTHER_BOX)], ['28', 'three hundred forty-six']);
+  });
+
   await step('"Leave without saving" leaves, and only what was not saved is gone', async () => {
     await reachable(kids, false);
     await kids.type(BOX, '99');
@@ -166,7 +194,7 @@ try {
     await kids.click('#worksheet-leave-anyway');
     await kids.waitFor('#student-hello');
     await open(kids);
-    assert.equal(await value(kids, BOX), '27');
+    assert.equal(await value(kids, BOX), '28');
   });
 
   await step('an answer changed on another screen: the message says so and leads to that question; once settled, Back leaves', async () => {
