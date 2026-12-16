@@ -1096,7 +1096,7 @@ try {
 
   await step('C18 nothing can be noted, and the next child signed in meanwhile in a window that has not stored it: this child\'s sign-in is over, and the page does not come back', async () => {
     const work = await unnamedHome();
-    await page.eval(`window.restart((path, count) => path === '${SESSION}' && count === 1 ? 'before' : null); ${refusing('the note', 'the window note')} true`);
+    await refuseNote(`(path, count) => path === '${SESSION}' && count === 1 ? 'before' : null`);
     await page.click('#student-logout');
     await anAnswerIsHeld();
     const fresh = await signInElsewhere(1, { store: false });
