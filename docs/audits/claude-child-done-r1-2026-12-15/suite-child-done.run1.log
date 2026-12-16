@@ -1,0 +1,29 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   C1 the server has ended the sign-in and is slow to say what comes next: the child's page is gone already
+  ok   C2 the server could not be told and this computer noted it: the child's page is gone while the server is told again
+  ok   C3 neither the server nor this computer could take note: the page stays, and says that signing out did not work
+  ok   C4 the last answer's reply is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the last answer's reply is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the request to sign out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and a lesson button is pressed: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and "I'm done" is pressed again: the child is signed out, the answer is saved once
+  ok   C4 the reply to signing out is slow and Back is pressed: the child is signed out, the answer is saved once
+  ok   C5 a reload while the last answer is being sent does not undo "I'm done", and the answer is kept
+  ok   C6 a sign-out that failed brings the page back with its buttons working
+  ok   C9 the next child signs in in another window and goes on in this one: the late end of "I'm done" leaves that child's page alone
+  ok   C10 the last answer's reply is slow, and this page was made to ask again who is signed in: the child is still signed out
+  ok   C10 the request to sign out is slow, and this page was made to ask again who is signed in: the child is still signed out
+  ok   C7 the next child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (before) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (hold) touches nothing of it
+  ok   C7 the next child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  ok   C7 the same child signs in in another window this one is not told of; signing out (lose) touches nothing of it
+  ok   C8 the address changes to the grown-ups' page meanwhile: the child is signed out and that page opens
+  ok   C8 the address changes meanwhile and the sign-out fails: the page of the new address opens
+
+Child's sign-out browser check passed: 25 steps in Chrome/159.0.8154.59.

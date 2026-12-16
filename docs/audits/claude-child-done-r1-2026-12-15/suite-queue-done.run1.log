@@ -1,0 +1,16 @@
+Browser: Chrome/159.0.8154.59
+
+  ok   QB-R1 (control): with nothing else open the screen after a step says "Saved." and nothing more
+  ok   QB-R1: with a damaged list from an older page the step is finished and saved, and the screen still says this computer cannot check
+  ok   QB-R1: with an answer of the same step that the server refused, the step is finished and saved, and the screen still says one answer was not counted
+  ok   QB-R2: a damaged answer of the step does not hold its "finished" back: with every answer stored the step is finished, and the damage is kept and said
+  ok   QB-R2: beside a damaged answer the server still refuses a "finished" while a question has no answer; once it has one, a second "finished" succeeds
+  ok   QB-R2 (control): beside a damaged answer a "finished" still waits behind an answer of its step that will be sent
+  ok   QB-R2: a "finished" that cannot leave beside a damaged answer is sent after "Try again" fails and the page is loaded again
+  ok   QB-R2: a damaged "finished" does not keep its step closed: the step takes answers again and is finished
+  ok   QB-R3 (control): with two healthy "finished" kept, a retry is not admitted while one of them leaves, and the step is completed
+  ok   QB-R3 (control): with only a damaged "finished" kept, the step takes the retry, it reaches the server, and the step is not completed
+  ok   QB-R3: with a damaged first "finished" and a healthy second one on its way, a retry is not admitted: the step stays closing for the second, which completes it, and no answer is refused
+  ok   QB-R3: when the server refuses that second "finished" because a question has no answer, the step is unfinished and takes answers again
+
+Answer-queue checks, the screen after a step and damage beside a "finished" passed.
