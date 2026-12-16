@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node tools/dev-server.mjs",
     "test": "node --test tests/unit/*.test.mjs tests/api/*.test.mjs",
-    "test:browser": "node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs && node tests/browser/families.e2e.mjs && node tests/browser/late-replies.e2e.mjs && node tests/browser/library.e2e.mjs && node tests/browser/parent-tabs.e2e.mjs && node tests/browser/lessons.e2e.mjs && node tests/browser/lesson-reading.e2e.mjs && node tests/browser/worksheet.e2e.mjs && node tests/browser/worksheet-read-only.e2e.mjs && node tests/browser/worksheet-two-screens.e2e.mjs && node tests/browser/worksheet-leave.e2e.mjs && node tests/browser/lesson-print.e2e.mjs && node tests/browser/curriculum.e2e.mjs && node tests/browser/parent-idle.e2e.mjs && node tests/browser/parent-idle-tabs.e2e.mjs && node tests/browser/parent-idle-late.e2e.mjs && node tests/browser/operator-idle.e2e.mjs && node tests/browser/billing.e2e.mjs",
+    "test:browser": "node tests/browser/auth.e2e.mjs && node tests/browser/lesson.e2e.mjs && node tests/browser/open-check.e2e.mjs && node tests/browser/open-check-states.e2e.mjs && node tests/browser/families.e2e.mjs && node tests/browser/late-replies.e2e.mjs && node tests/browser/library.e2e.mjs && node tests/browser/parent-tabs.e2e.mjs && node tests/browser/lessons.e2e.mjs && node tests/browser/lesson-reading.e2e.mjs && node tests/browser/worksheet.e2e.mjs && node tests/browser/worksheet-read-only.e2e.mjs && node tests/browser/worksheet-two-screens.e2e.mjs && node tests/browser/worksheet-leave.e2e.mjs && node tests/browser/lesson-print.e2e.mjs && node tests/browser/curriculum.e2e.mjs && node tests/browser/parent-idle.e2e.mjs && node tests/browser/parent-idle-tabs.e2e.mjs && node tests/browser/parent-idle-late.e2e.mjs && node tests/browser/operator-idle.e2e.mjs && node tests/browser/billing.e2e.mjs && node tests/browser/record.e2e.mjs",
     "test:queue": "node tests/browser/queue-tabs.e2e.mjs && node tests/browser/queue-finish.e2e.mjs && node tests/browser/queue-replies.e2e.mjs && node tests/browser/queue-old.e2e.mjs && node tests/browser/queue-records.e2e.mjs && node tests/browser/queue-waits.e2e.mjs && node tests/browser/queue-done.e2e.mjs",
     "test:queue-removals": "node tests/queue-removals.mjs",
     "test:questions": "node tests/browser/question-sense.e2e.mjs",
@@ -32,6 +32,7 @@
     "test:curriculum-removals": "node tests/curriculum-removals.mjs",
     "test:parent-idle-removals": "node tests/parent-idle-removals.mjs",
     "test:billing-removals": "node tests/billing-removals.mjs",
+    "test:record-removals": "node tests/record-removals.mjs",
     "test:games-removals": "node tests/games-removals.mjs"
   }
 }

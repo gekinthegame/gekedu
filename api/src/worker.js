@@ -4,13 +4,15 @@
 // app.js uses, and the variables are validated by the same validateConfig().
 import { handle } from './app.js';
 import { validateConfig } from './config.js';
-
-let cached;
+import { noteZone } from './record-days.js';
 
 export default {
   async fetch(request, env) {
-    cached ??= validateConfig(env);
+    // The settings and the database of this request: a running Worker can be given others without being loaded anew.
+    const config = validateConfig(env);
+    // Nothing is answered, and so nothing is written, with another time zone than the one noted there (docs/LEARNING_RECORD.md section 3.1).
+    await noteZone(env.DB, config.schoolTz);
     // The caller's address comes from the platform, never from a header a caller can set.
-    return handle(request, { db: env.DB, config: cached, clientAddress: request.headers.get('cf-connecting-ip') ?? 'unknown', log: (m) => console.error(m) });
+    return handle(request, { db: env.DB, config, clientAddress: request.headers.get('cf-connecting-ip') ?? 'unknown', log: (m) => console.error(m) });
   },
 };
