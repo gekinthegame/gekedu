@@ -104,7 +104,7 @@ try {
     await home.click('#add-entry');
     await home.click('#entry-save');
     await home.waitForText('#entry-error', /Choose what kind/);
-    assert.deepEqual(await home.eval("[...document.querySelectorAll('#entry-kind option')].map((o) => o.textContent)"), ['Choose…', 'Reading', 'Writing', 'Worksheet on paper', 'Hands-on work', 'Lab', 'Art', 'PE', 'Outing', 'Something else']);
+    assert.deepEqual(await home.eval("[...document.querySelectorAll('#entry-kind option')].map((o) => o.textContent)"), ['Choose…', 'Reading', 'Writing', 'Worksheet on paper', 'Hands-on work', 'Lab', 'Making art', 'PE', 'Outing', 'Something else']);
     await choose('#entry-kind', 'outing');
     await home.type('#entry-title', MARKUP);
     await home.type('#entry-readings', 'TEST Book One\nTEST Book Two\ntest book one');
