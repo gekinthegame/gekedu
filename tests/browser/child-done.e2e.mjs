@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser check: after "I'm done" nothing of the child stays on a shared computer's screen, also while
-// the server is slow to say what comes next (docs/PARENT_IDLE_SIGN_OUT.md, checks C1 to C17), in real Chrome.
+// the server is slow to say what comes next (docs/PARENT_IDLE_SIGN_OUT.md, checks C1 to C18), in real Chrome.
 // What happens to answers that wait, and to a computer that is offline, is checked in families.e2e.mjs.
 //
 //   node tests/browser/child-done.e2e.mjs [--headed]
@@ -914,6 +914,135 @@ try {
     await undisturbed();
     assert.equal(await place(), null);
     await tab.send('Page.close').catch(() => {});
+  });
+
+  // Finding CD-4R5: what is kept of the child does not name the sign-in, and the page opened without a server.
+  // "I'm done" there, with the server back, ends that child's sign-in or none.
+  const UNNAMED = [['has no place for the name of the sign-in', ''], ['says that the sign-in has no name', ', session: null']];
+  const SESSION = '/api/session';
+  const unnamedHome = async (more = UNNAMED[1][1]) => {
+    await page.reload();
+    const work = await homeWithWaiting();
+    const { session } = await kept();
+    await page.eval(`(() => { const { family, child } = JSON.parse(localStorage.getItem('gek_identity_v1')); localStorage.setItem('gek_identity_v1', JSON.stringify({ family, child${more} })); return true; })()`);
+    await loadWith(OFFLINE);
+    await page.waitFor('#offline-title');
+    await page.eval('window.restart(() => null); true');
+    return { ...work, session };
+  };
+  const noNote = async () => assert.deepEqual([await place(), await mark()], [null, null]);
+  for (const [what, more] of UNNAMED) {
+    for (const who of ['parent', 'operator']) {
+      await step(`C18 what is kept ${what}, and the ${who} is at work in another window: "I'm done" leaves that page and what was typed alone`, async () => {
+        const work = await unnamedHome(more);
+        const { tab, undisturbed, told } = await grownUp(who);
+        await page.click('#student-logout');
+        await page.waitFor('#who-title');
+        await undisturbed();
+        // The parent's sign-in took the place of the child's in this browser; the operator's stands beside it.
+        assert.deepEqual([await page.eval(`window.asked('${LOGOUT}')`), await told()], who === 'parent' ? [0, []] : [1, [work.session]]);
+        assert.equal(await studentStatus(), who === 'parent' ? 403 : 401);
+        await noNote();
+        await page.reload();
+        await page.waitFor('#who-title');
+        await undisturbed();
+        await tab.send('Page.close').catch(() => {});
+        await signIn();
+        await savedOnce(work);
+        await leaveAgain();
+      });
+    }
+    await step(`C18 what is kept ${what}, and nobody else is there: "I'm done" sends the waiting answer, ends the child's sign-in and announces no other change`, async () => {
+      const work = await unnamedHome(more);
+      const signInValue = () => page.eval("localStorage.getItem('gek_signin_v1')");
+      const before = await signInValue();
+      await page.click('#student-logout');
+      await page.waitFor('#who-title');
+      assert.deepEqual([await studentStatus(), await page.eval(`window.asked('${LOGOUT}')`), await signInValue()], [401, 1, before]);
+      await noNote();
+      await savedOnce(work);
+    });
+  }
+
+  // The last value: has the other window stored the new sign-in before this page goes on?
+  for (const [when, plan, who, child, store] of [
+    ['before the question who is here has left', `path === '${SESSION}' && count === 1 ? 'before'`, ...WHO[0], false],
+    ['before the question who is here has left', `path === '${SESSION}' && count === 1 ? 'before'`, ...WHO[1], true],
+    ...WHO.flatMap((one) => [
+      ['before the answer who is here has come', `path === '${SESSION}' && count === 1 ? 'hold'`, ...one, false],
+      ['while the last answer is on its way', `/${ATTEMPT}/.test(path) ? 'before'`, ...one, false],
+    ]),
+  ]) {
+    await step(`C18 what is kept does not name the sign-in, and ${who} signs in in another window ${when}: that sign-in stays, and "Continue" is asked first`, async () => {
+      const work = await unnamedHome();
+      await doneWith(`(path, count) => ${plan} : null`);
+      const fresh = await signInElsewhere(child, { store });
+      await release();
+      await page.waitFor('#someone-else-title');
+      await sleep(300);
+      assert.doesNotMatch(await words(), /Hello|Adabelle|Benedikt|Keep going/);
+      assert.equal(await studentStatus(), 200, 'the newer sign-in is not ended');
+      await other.eval('window.store(); true');
+      await sleep(200);
+      await page.click('#someone-else-continue');
+      await page.waitForText('#student-hello', HELLO[child]);
+      assert.deepEqual([(await kept()).session, await studentStatus()], [fresh, 200]);
+      if (child) { await leaveAgain(); await signIn(); }
+      await savedOnce(work);
+      await leaveAgain();
+    });
+  }
+
+  await step('C18 what is kept does not name the sign-in, and the server is still gone: the child is signed out here, and the server is told when it is back', async () => {
+    const work = await unnamedHome();
+    await page.eval(`window.restart(${OFFLINE}); true`);
+    await page.click('#student-logout');
+    await page.waitFor('#signed-out-title');
+    await staysClosed([OFFLINE]);
+    await page.eval('window.restart(() => null); true');
+    assert.equal(await studentStatus(), 200, 'the server does not know yet');
+    await page.click('#retry-online');
+    await page.waitFor('#who-title');
+    assert.equal(await studentStatus(), 401);
+    await noNote();
+    await signIn();
+    await savedOnce(work);
+    await leaveAgain();
+  });
+
+  await step('C18 only the question who is here is lost: the page that comes next asks again and ends the child\'s sign-in', async () => {
+    const work = await unnamedHome();
+    await page.eval(`window.restart((path, count) => path === '${SESSION}' && count === 1 ? 'fail' : null); true`);
+    await page.click('#student-logout');
+    await page.waitFor('#who-title');
+    assert.deepEqual([await studentStatus(), await page.eval(`window.asked('${LOGOUT}')`)], [401, 1]);
+    await noNote();
+    await savedOnce(work);
+  });
+
+  await step('C18 the question is lost and nothing can be noted: the page comes back and says so', async () => {
+    await unnamedHome();
+    await refuseNote(OFFLINE);
+    await page.click('#student-logout');
+    await page.waitForText('#home-error', /Signing out did not work/);
+    await page.eval('window.mend(); window.restart(() => null); true');
+    assert.equal(await studentStatus(), 200);
+    await leaveAgain();
+    assert.equal(await studentStatus(), 401);
+    await noNote();
+  });
+
+  await step('C18 the page was told of a change while it asked who is here: the child is still signed out', async () => {
+    await unnamedHome();
+    await doneWith(`(path, count) => path === '${SESSION}' && count === 1 ? 'hold' : null`);
+    await page.eval("window.dispatchEvent(new StorageEvent('storage', { key: 'gek_signed_out_v1' })); true");
+    await page.waitFor('#someone-else-title');
+    await release();
+    for (let i = 0; i < 100 && await studentStatus() !== 401; i += 1) await sleep(30);
+    assert.equal(await studentStatus(), 401);
+    await page.click('#someone-else-continue');
+    await page.waitFor('#who-title');
+    await noNote();
   });
 
   await step('C14 another child signs in in a third window while the answer to a sign-in is awaited: that window asks for "Continue"', async () => {

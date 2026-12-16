@@ -129,7 +129,7 @@ const REMOVALS = [
     ['the child\'s page does not come back after a failed sign-out', '    show(before);', '', 'C3'],
     ['after a failed sign-out the new address is not opened', '    if (location.hash === address) {', '    if (location.hash || true) {', 'C8'],
     ['after a failed sign-out the page of the new address says nothing', '      if (!replaced()) addWarning(warning);', '', 'C8'],
-    ['another screen drops the answer to the sign-out', '{ anyScreen: true, onlyThat: session !== null }', '{ onlyThat: session !== null }', 'C10'],
+    ['another screen drops the answer to the sign-out', '{ anyScreen: true, onlyThat: true }', '{ onlyThat: true }', 'C10'],
     ['another screen during the last answer stops the sign-out', 'try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }', 'await flush();', 'C10'],
     ['the old page comes back over a newer sign-in', '    if (replaced()) return;\n', '', 'C7'],
     ['a late sign-out takes the next child\'s page away', '  if (!stillHere()) return;   // the page', '  // the page', 'C9|C10'],
@@ -152,10 +152,21 @@ const REMOVALS = [
     ['a third window\'s sign-in is not heeded', '      if (kept && kept.session !== done.sessionId) { standAside(); return; }\n', '', 'C14'],
   ].map(([name, from, to, check]) => chrome(name, SCREENS, from, to, check)),
   chrome('the page does not know from the tap on that it must ask', 'site/js/lesson-home.js', '  askBeforeOpening(true);\n', '', 'C7|C9|C14'),
-  chrome('a child\'s sign-out clears the grown-ups\' pages', 'site/js/lesson-home.js', ', onlyThat: session !== null', '', 'C17'),
+  chrome('a child\'s sign-out clears the grown-ups\' pages', 'site/js/lesson-home.js', ', onlyThat: true', '', 'C17'),
   chrome('the pages are told of a child\'s sign-out before it is sent', 'site/js/api.js', 'changesSignIn && !onlyThat ?', 'changesSignIn ?', 'C17'),
   chrome('the pages that show a child\'s sign-in that ended are not told', 'site/js/api.js', 'announceSignInEnded(body.session);', '{ if (!onlyThat) announceSignInEnded(body.session); }', 'C17'),
   chrome('after a failed sign-out "Continue" is asked for the same child', 'site/js/lesson-home.js', '    if (!replaced()) askBeforeOpening(false);\n', '', 'C3|C8'),
+  ...[
+    ['"I\'m done" without a name ends whoever is signed in', "now.role === 'student' ? now.sessionId : null", 'now.sessionId'],
+    ['"I\'m done" without a name names no sign-in to the server', 'if (named !== null) await api(\'POST\', \'/api/logout\', { session: named }, { anyScreen: true, onlyThat: true });', "await api('POST', '/api/logout', named ? { session: named } : {}, { anyScreen: true, onlyThat: named !== null });"],
+    ['"I\'m done" without a name ends nothing', 'try { named = await signInOfThisChild(); } catch (err) { unknown = err; }', ''],
+    ['who is here is asked only after the answers are sent', ['  if (session === null) { try { named = await signInOfThisChild(); } catch (err) { unknown = err; } }\n', "  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }\n"], (first, second) => second + first],
+    ['another child who is signed in by now counts as a failure', "if (err instanceof ApiError && err.code === 'wrong_child') return null;", ''],
+    ['a question who is here that was lost counts as an answer', 'if (unknown) throw unknown;', ''],
+    ['another screen drops the answer who is here', ', undefined, { anyScreen: true }', ''],
+  ].map(([name, from, to]) => (Array.isArray(from)
+    ? chrome(name, 'site/js/lesson-home.js', from.join(''), to(...from), 'C18')
+    : chrome(name, 'site/js/lesson-home.js', from, to, 'C18'))),
   chrome('nothing is said when the lesson could not be put away', 'site/js/ui.js', '  if (isLeftOpen()) app.prepend', '  if (false) app.prepend', 'C13'),
   chrome('a child that cannot be forgotten may keep going', 'site/js/identity.js', 'return id && !isOver(id.session ?? null) ? id : null;', 'return id;', 'C11|C13'),
   ...[

@@ -39,7 +39,7 @@ async function signOut(render, error) {
   // Whoever is signed in after this signed in since, and is never opened here without "Continue" (CD-3).
   askBeforeOpening(true);
   try {
-    await endChildSignIn({ session, replaced, stillHere, isNoted });
+    await endChildSignIn({ session, replaced, isNoted });
   } catch (err) {
     if (!stillHere()) return;
     leaving = null;
@@ -62,12 +62,34 @@ async function signOut(render, error) {
   await render();
 }
 
-/** Send what is waiting and end this one sign-in. Throws if the server did not end it and it could not be noted here. */
-async function endChildSignIn({ session, replaced, stillHere, isNoted }) {
-  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
-  if (replaced() || (session === null && !stillHere())) return;
+/**
+ * The sign-in of the child on this page, when what was kept of it here does not name it (finding CD-4R5).
+ * Null if a grown-up, nobody, or (`wrong_child`) another child is signed in by now: then this child's is over.
+ */
+async function signInOfThisChild() {
   try {
-    await api('POST', '/api/logout', session ? { session } : {}, { anyScreen: true, onlyThat: session !== null });
+    const now = await api('GET', '/api/session', undefined, { anyScreen: true });
+    return now.role === 'student' ? now.sessionId : null;
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'wrong_child') return null;
+    throw err;
+  }
+}
+
+/**
+ * Send what is waiting and end this one sign-in, by its name and never any other. Throws if the server
+ * did not end it and it could not be noted here.
+ */
+async function endChildSignIn({ session, replaced, isNoted }) {
+  let named = session;
+  let unknown = null;
+  // Asked before anything else is waited for: whoever signs in during that wait has another sign-in.
+  if (session === null) { try { named = await signInOfThisChild(); } catch (err) { unknown = err; } }
+  try { await flush(); } catch (err) { if (!isSuperseded(err)) throw err; }
+  if (replaced()) return;
+  try {
+    if (unknown) throw unknown;
+    if (named !== null) await api('POST', '/api/logout', { session: named }, { anyScreen: true, onlyThat: true });
   } catch (err) {
     if (replaced()) return;
     if (!isNoted) throw err;
