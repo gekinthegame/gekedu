@@ -35,6 +35,7 @@ import { registerChildLessons } from './child-lessons.js';
 import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
+import { registerRecord } from './record.js';
 import { endsIdle, idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
 import { registerBilling, billingOverview } from './billing.js';
 import { scoped, shared, crossFamily } from './scope.js';
@@ -913,6 +914,7 @@ registerWorksheetWork({ route, PARENT, STUDENT });
 registerLessonPrint({ route, PARENT, STUDENT, OPERATOR });
 registerCurriculum({ route, PARENT });
 registerParentIdle({ route, PARENT, OPERATOR });
+registerRecord({ route, PARENT });
 registerBilling({ route, PUBLIC, PARENT, OPERATOR });
 registerLearning({ route, PARENT, STUDENT });
 

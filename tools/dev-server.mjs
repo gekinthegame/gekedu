@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle } from '../api/src/app.js';
 import { backfillStartDays } from '../api/src/learning.js';
+import { checkZone, noteZone, ZoneError } from '../api/src/record-days.js';
 import { importLibraryDrafts } from '../api/src/library.js';
 import { importLessonDrafts } from '../api/src/lessons.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
@@ -172,6 +173,12 @@ function databaseIsOursAlone() {
   }
 }
 const migrationDir = path.join(ROOT, 'api', 'migrations');
+// Another time zone than the one noted is refused before anything is backed up or changed.
+try {
+  if (db.sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'record_zone'").get()) await checkZone(db, config.schoolTz);
+} catch (err) {
+  fail(err instanceof ZoneError ? `${err.message} Nothing was changed.` : String(err));
+}
 let migration;
 let backupTaken = null;
 try {
@@ -350,6 +357,7 @@ const serveApi = async (req, res) => {
 
 // Unfinished sessions from before the open-check change get their start day (docs/PHASE_2B.md, slice 0).
 await backfillStartDays(db, config.schoolTz);
+await noteZone(db, config.schoolTz);
 
 // Everything is ready: the two servers start answering.
 siteHandler = serveSite;
@@ -360,6 +368,7 @@ console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operat
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+if (migration.applied.includes('0013_learning_record.sql') && backupTaken) console.log('\n  A parent can now keep and print a learning record. Nothing a family has was changed.');
 if (migration.applied.includes('0011_session_active.sql') && backupTaken) console.log('\n  A parent is now signed out after a time without use. Nothing a family has was changed.');
 if (migration.applied.includes('0010_worksheet_work.sql') && backupTaken) console.log('\n  A child can now answer a worksheet on the screen, and the answers are kept. Nothing a family has was changed.');
 if (migration.applied.includes('0009_child_lessons.sql') && backupTaken) console.log('\n  A parent can now give a lesson in the new format to a child. Nothing a family has was changed.');
