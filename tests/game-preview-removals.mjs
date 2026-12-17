@@ -39,8 +39,10 @@ const REMOVALS = [
   prev('L5B-3 resume extends draft pass past original 30m deadline', 'L5B-2 \\+ L5B-3', '      sitting.theme_id, sitting.theme_version, c.now, oldPass.expires_at,', '      sitting.theme_id, sitting.theme_version, c.now, c.now + DRAFT_PASS_MS,'),
   prev('L5B-3 ended sitting still allows subsequent reads/attempts', 'L5B-2 \\+ L5B-3', "  if (!allowEndedRead && sitting.ended_at !== null) throw new HttpError(409, 'preview_ended');"),
   prev('L5B-5 final continue omits completion receipt write', 'L5B-5:', '    ...(doneAll ? completionStmts(c, db, sitting) : []),'),
-  prev('L5B-6 replayed Q1 continue does not return replayed status', 'L5B-2 \\+ L5B-3 \\+ L5B-6:', "  if (target.idx < sitting.current_index) {\n    if (target.worked_json) return { sitting: sittingView(sitting, items, c.env), replayed: true };\n    throw new HttpError(409, 'not_pending_continue');\n  }"),
+  prev('L5B-6 replayed Q1 continue does not return replayed status', 'L5B-2 \\+ L5B-3 \\+ L5B-6:', "  if (target.idx < sitting.current_index) {\n    if (target.worked_json) return { sitting: sittingView(sitting, items, c.env, pass, c.now), replayed: true };\n    throw new HttpError(409, 'not_pending_continue');\n  }"),
   srv('L5B-8 draft pass serves mismatched ?t= theme query', 'G13:', '      if (pinnedTheme && (parsed.id !== pinnedTheme.id || parsed.version !== pinnedTheme.version)) return undefined;'),
+  prev('L5B-3 startKey reuse allows mismatched stage or mode', 'L5B-2 \\+ L5B-3', "        || existing.stage_name !== targetStage.name || existing.mode !== chosenMode) {", "        || existing.game_version !== game.version) {"),
+  dev('L5B-8 expired or wrong-game draft ticket is still accepted on claim', 'L5B-2 \\+ L5B-3', "  if (entry.expiresAt <= now || entry.sessionTokenHash !== sessionTokenHash || entry.gameId !== gameId\n    || entry.gameVersion !== gameVersion || entry.manifestSha256 !== manifestSha256) return null;", "  if (false) return null;"),
 ];
 
 const only = process.argv.indexOf('--only') === -1 ? '' : process.argv[process.argv.indexOf('--only') + 1];

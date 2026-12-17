@@ -238,15 +238,17 @@ const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.hea
 const pendingDraftPasses = new Map();
 const sweepPendingPasses = (nowMs) => {
   for (const [k, v] of pendingDraftPasses) {
-    if (nowMs - v.createdAt > 60_000) pendingDraftPasses.delete(k);
+    if (v.expiresAt <= nowMs) pendingDraftPasses.delete(k);
   }
 };
-const claimDraftPass = ({ sessionTokenHash, gameId, gameVersion, manifestSha256 }) => {
-  const key = `${sessionTokenHash}:${gameId}:${gameVersion}:${manifestSha256}`;
-  const entry = pendingDraftPasses.get(key);
-  if (!entry) return null;
-  pendingDraftPasses.delete(key);
-  return entry.pass;
+const claimDraftPass = ({ ticket, sessionTokenHash, gameId, gameVersion, manifestSha256, now = Date.now() }) => {
+  sweepPendingPasses(now);
+  if (typeof ticket !== 'string' || !pendingDraftPasses.has(ticket)) return null;
+  const entry = pendingDraftPasses.get(ticket);
+  pendingDraftPasses.delete(ticket);
+  if (entry.expiresAt <= now || entry.sessionTokenHash !== sessionTokenHash || entry.gameId !== gameId
+    || entry.gameVersion !== gameVersion || entry.manifestSha256 !== manifestSha256) return null;
+  return { passHash: entry.passHash };
 };
 const readCookie = (req, name) => {
   const raw = req.headers.cookie ?? '';
@@ -276,7 +278,7 @@ const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
   const bParam = reqUrl.searchParams.get('b');
   if (reqUrl.searchParams.get('draft') === '1') {
     const op = resolveOperatorCookie(req, nowMs);
-    if (!op) return "'none'";
+    if (!op) return { frameSrc: "'none'", draftMeta: null };
     let game = null;
     const sittingId = reqUrl.searchParams.get('sittingId');
     if (sittingId) {
@@ -294,20 +296,25 @@ const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
         game = db.sqlite.prepare("SELECT game_id, version AS game_version, manifest_sha256, manifest FROM library_game WHERE game_id = ? AND version = ? AND state <> 'withdrawn'").get(gId, gVer);
       }
     }
-    if (!game) return "'none'";
+    if (!game) return { frameSrc: "'none'", draftMeta: null };
     const entry = entryForManifest(game.manifest);
     const pass = randomBytes(32).toString('base64url');
+    const passHash = createHash('sha256').update(pass, 'utf8').digest('hex');
+    const ticket = randomBytes(24).toString('base64url');
     sweepPendingPasses(nowMs);
-    pendingDraftPasses.set(`${op.token_hash}:${game.game_id}:${game.game_version}:${game.manifest_sha256}`, { pass, createdAt: nowMs });
-    return `${gameOrigin}/draft/${pass}/${entry}`;
+    pendingDraftPasses.set(ticket, {
+      passHash, sessionTokenHash: op.token_hash, gameId: game.game_id, gameVersion: game.game_version,
+      manifestSha256: game.manifest_sha256, expiresAt: nowMs + 60_000,
+    });
+    return { frameSrc: `${gameOrigin}/draft/${pass}/${entry}`, draftMeta: { ticket, pass } };
   }
   if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
     const [bId, bVer] = bParam.split('.');
     const row = db.sqlite.prepare("SELECT manifest FROM library_game WHERE game_id = ? AND version = ? AND state = 'released'").get(bId, Number(bVer));
     const entry = row ? entryForManifest(row.manifest) : 'index.html';
-    return `${gameOrigin}/b/${bId}/${bVer}/${entry}`;
+    return { frameSrc: `${gameOrigin}/b/${bId}/${bVer}/${entry}`, draftMeta: null };
   }
-  return "'none'";
+  return { frameSrc: "'none'", draftMeta: null };
 };
 
 // site (public, static)
@@ -334,7 +341,7 @@ const serveSite = async (req, res) => {
     if (!verdict.ok) return send(404, 'text/plain', 'not found');
     if (pathname === '/play.html') {
       const reqUrl = new URL(req.url, siteOrigin);
-      const frameSrc = resolvePlayFrameSrc(req, reqUrl, testControl.now());
+      const { frameSrc, draftMeta } = resolvePlayFrameSrc(req, reqUrl, testControl.now());
       res.writeHead(200, {
         'content-type': TYPES['.html'],
         'cache-control': 'no-store',
@@ -342,7 +349,13 @@ const serveSite = async (req, res) => {
         'referrer-policy': 'no-referrer',
         'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,
       });
-      return res.end(req.method === 'HEAD' ? undefined : readFileSync(verdict.full));
+      if (req.method === 'HEAD') return res.end();
+      let html = readFileSync(verdict.full, 'utf8');
+      if (draftMeta) {
+        const metaTags = `<meta name="gek-draft-ticket" content="${draftMeta.ticket}"><meta name="gek-draft-pass" content="${draftMeta.pass}">`;
+        html = html.replace('</head>', () => `${metaTags}</head>`);
+      }
+      return res.end(html);
     }
     return send(200, TYPES[path.extname(verdict.full).toLowerCase()] ?? 'application/octet-stream', readFileSync(verdict.full));
   } catch {

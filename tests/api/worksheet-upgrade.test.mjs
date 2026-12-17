@@ -59,7 +59,7 @@ async function installationBefore0009() {
 
 test('W8, A12: the upgrade adds the tables for children\'s lessons and their work, keeps a checked backup, and changes nothing that was there', async () => {
   const { dataDir, file } = await installationBefore0009();
-  const args = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const args = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const env = { GEK_TEST_CONTROL: path.join(dataDir, 'test-control.json'), GEK_TEST_LESSON_DIR: path.join(dataDir, 'no-lessons'), GEK_TEST_SEED_PACKS: '0', ALLOW_TEST_PACKS: '1' };
   try {
     const tables = tableNames(file);

@@ -26,7 +26,7 @@ try {
   }
 
   // `npm start`, exactly as documented, except for free ports so it cannot collide with a running server.
-  child = spawn('npm', ['start', '--silent', '--', '--site-port', '0', '--api-port', '0'], { cwd: copy, env: { PATH: process.env.PATH, HOME: process.env.HOME }, stdio: ['ignore', 'pipe', 'pipe'] });
+  child = spawn('npm', ['start', '--silent', '--', '--site-port', '0', '--api-port', '0', '--game-port', '0'], { cwd: copy, env: { PATH: process.env.PATH, HOME: process.env.HOME }, stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '';
   child.stdout.on('data', (c) => { output += c; });
   child.stderr.on('data', (c) => { output += c; });

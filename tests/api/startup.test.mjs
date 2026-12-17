@@ -29,7 +29,7 @@ function start(args, env = {}, root = ROOT) {
 
 test('a fresh data directory gets a migrated database, and data survives a restart', async () => {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-restart-'));
-  const args = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const args = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const key = new SoftAuthenticator();
   try {
     const first = await runServer({ args });
@@ -107,7 +107,7 @@ test('repeated wrong operator setup codes lock operator setup', async () => {
 
 test('invalid settings stop the server with a clear message', async () => {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-badcfg-'));
-  const base = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const base = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   try {
     for (const [env, pattern] of [
       [{ SIGNUP: 'maybe' }, /SIGNUP must be "allowed" or "closed"/],
@@ -130,7 +130,7 @@ test('invalid settings stop the server with a clear message', async () => {
 
 test('another time zone than the one the records are kept in is refused before anything changes; the old one starts again (LEARNING_RECORD E1, E17)', async () => {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-zone-'));
-  const base = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const base = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const read = () => {
     const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
     try { return JSON.stringify([db.prepare('SELECT * FROM record_zone').all(), db.prepare('SELECT name FROM schema_migration').all()]); } finally { db.close(); }
@@ -162,7 +162,7 @@ test('another time zone than the one the records are kept in is refused before a
 
 test('a start that fails after the learning record was made has noted its time zone; one that fails while it is made has noted nothing (LEARNING_RECORD E1, E17)', async () => {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-zone-early-'));
-  const base = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const base = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const read = (sql) => {
     const db = new DatabaseSync(path.join(dataDir, 'gek.sqlite'));
     try { return db.prepare(sql).all().map((row) => ({ ...row })); } finally { db.close(); }
@@ -198,7 +198,7 @@ test("the superseded build's data directory is refused and left untouched", asyn
     writeFileSync(path.join(oldDir, 'old-record.txt'), 'keep me');
     symlinkSync(oldDir, path.join(copy, 'link-to-old'));
     for (const target of ['.local-data', '.local-data/sub', '.local-data/a/b', oldDir, 'link-to-old', 'link-to-old/sub']) {
-      const { code, output } = await start(['--site-port', '0', '--api-port', '0', '--data', target], {}, copy);
+      const { code, output } = await start(['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', target], {}, copy);
       assert.equal(code, 2, `${target}\n${output}`);
       assert.match(output, /belongs to the superseded build/, target);
       assert.equal(output.includes('GEK_READY'), false, target);
@@ -206,7 +206,7 @@ test("the superseded build's data directory is refused and left untouched", asyn
     assert.deepEqual(readdirSync(oldDir), ['old-record.txt'], 'nothing was created in the old folder');
     assert.equal(readFileSync(path.join(oldDir, 'old-record.txt'), 'utf8'), 'keep me');
     // The default data directory in that copy is the new one.
-    const ok = await start(['--site-port', '0', '--api-port', '0'], {}, copy);
+    const ok = await start(['--site-port', '0', '--api-port', '0', '--game-port', '0'], {}, copy);
     assert.match(ok.output, /GEK_READY/);
     assert.ok(existsSync(path.join(copy, '.local-data-v2', 'gek.sqlite')));
     assert.deepEqual(readdirSync(oldDir), ['old-record.txt']);

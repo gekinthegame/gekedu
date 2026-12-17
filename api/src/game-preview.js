@@ -35,14 +35,18 @@ function gameSupportsStage(gameRowData, items) {
   return items.every((item) => types.includes(item.itemType) && roles.includes(item.role));
 }
 
-function prepareDealtItems(c, lessonRow, lessonJson, stageName, gameRowData, seed) {
+function resolveTargetStage(c, lessonJson, stage) {
   if (!c.env.lessonDealing || !c.env.lessonMarking) throw new HttpError(409, 'content_unavailable');
-  const { dealSitting, itemsOf, sittingsOf } = c.env.lessonDealing;
-  const stages = sittingsOf(lessonJson).filter((s) => s.kind === 'stage');
+  const stages = c.env.lessonDealing.sittingsOf(lessonJson).filter((s) => s.kind === 'stage');
   if (stages.length === 0) throw new HttpError(409, 'no_game_stage');
-  const targetStage = stageName ? stages.find((s) => s.name === stageName) : stages[0];
+  const targetStage = stage ? stages.find((s) => s.name === stage) : stages[0];
   if (!targetStage) throw new HttpError(400, 'unknown_stage');
+  return targetStage;
+}
 
+function prepareDealtItems(c, lessonRow, lessonJson, targetStage, gameRowData, seed) {
+  if (!c.env.lessonDealing || !c.env.lessonMarking) throw new HttpError(409, 'content_unavailable');
+  const { dealSitting, itemsOf } = c.env.lessonDealing;
   const dealtBySegment = dealSitting(lessonJson, lessonRow.sha256, targetStage, seed);
   const byIdentity = itemsOf(lessonJson);
   const built = [];
@@ -72,7 +76,7 @@ function itemPayload(row, sitting) {
   };
 }
 
-function sittingView(sitting, items, env) {
+function sittingView(sitting, items, env, pass = null, now = null) {
   const active = sitting.finished ? null : items.find((it) => it.idx === sitting.current_index) ?? null;
   const pendingWorked = active && active.pending_continue === 1 && active.worked_json
     ? JSON.parse(active.worked_json)
@@ -101,6 +105,7 @@ function sittingView(sitting, items, env) {
     finished: sitting.finished === 1,
     ended: sitting.ended_at !== null,
     completionRecorded: sitting.completion_recorded === 1,
+    draftPassLeftMs: pass && Number.isFinite(now) ? Math.max(0, pass.expires_at - now) : null,
     savedState: sitting.saved_state ? JSON.parse(sitting.saved_state) : null,
     item: pendingWorked ? null : itemPayload(active, sitting),
     noClock: active ? active.no_clock === 1 : false,
@@ -163,22 +168,28 @@ async function resolveStartTarget(c, db, actorRole) {
   const lessonJson = await lessonFileJson(db, lessonId, lVer, 'lesson.json');
   const pin = await pinOf(db, lesson);
   if (pin && pin.gameId !== gameId) throw new HttpError(409, 'wrong_game_for_lesson');
+  const targetStage = resolveTargetStage(c, lessonJson, typeof stage === 'string' ? stage : null);
   const entry = JSON.parse(game.manifest).entry || 'index.html';
-  return { lesson, lessonJson, game, entry, chosenMode, stageName: typeof stage === 'string' ? stage : null };
+  return { lesson, lessonJson, game, entry, chosenMode, targetStage };
 }
 
-function claimOrMakePass(c, sitting) {
-  return c.env.claimDraftPass?.({
-    sessionTokenHash: c.session.tokenHash,
-    gameId: sitting.game_id,
-    gameVersion: sitting.game_version,
-    manifestSha256: sitting.manifest_sha256,
-  }) ?? randomToken(32);
+async function claimOrMakePass(c, sitting) {
+  const ticket = c.body?.draftTicket ?? null;
+  if (ticket !== null) {
+    if (typeof ticket !== 'string' || !UUID_OR_ID.test(ticket)) throw new HttpError(400, 'invalid_request');
+    const claimed = c.env.claimDraftPass?.({
+      ticket, sessionTokenHash: c.session.tokenHash, gameId: sitting.game_id,
+      gameVersion: sitting.game_version, manifestSha256: sitting.manifest_sha256, now: c.now,
+    });
+    if (!claimed) throw new HttpError(409, 'invalid_draft_ticket');
+    return { passHash: claimed.passHash, draftPass: null };
+  }
+  const draftPass = randomToken(32);
+  return { passHash: await sha256Hex(draftPass), draftPass };
 }
 
 async function resumeOperatorSitting(c, db, sitting, oldPass) {
-  const newPass = claimOrMakePass(c, sitting);
-  const newHash = await sha256Hex(newPass);
+  const { passHash: newHash, draftPass: newPass } = await claimOrMakePass(c, sitting);
   await db.batch([
     db.stmt('UPDATE game_draft_pass SET revoked_at = COALESCE(revoked_at, ?) WHERE pass_hash = ?', c.now, oldPass.pass_hash),
     db.stmt(
@@ -190,7 +201,10 @@ async function resumeOperatorSitting(c, db, sitting, oldPass) {
     db.stmt('UPDATE game_preview_sitting SET pass_hash = ? WHERE id = ?', newHash, sitting.id),
   ]);
   const fresh = await loadSitting({ ...c, params: { id: sitting.id } }, 'operator');
-  return { sitting: sittingView(fresh.sitting, fresh.items, c.env), draftPass: newPass };
+  return {
+    sitting: sittingView(fresh.sitting, fresh.items, c.env, fresh.pass, c.now),
+    ...(newPass ? { draftPass: newPass } : {}),
+  };
 }
 
 async function startPreview(c, actorRole) {
@@ -198,26 +212,31 @@ async function startPreview(c, actorRole) {
   const startKey = c.body.startKey ?? null;
   if (startKey !== null && (typeof startKey !== 'string' || !UUID_OR_ID.test(startKey))) throw new HttpError(400, 'invalid_request');
   const db = shared(c.db);
-  const { lesson, lessonJson, game, entry, chosenMode, stageName } = await resolveStartTarget(c, db, actorRole);
+  const { lesson, lessonJson, game, entry, chosenMode, targetStage } = await resolveStartTarget(c, db, actorRole);
 
   if (startKey) {
     const existing = await db.first(
-      'SELECT * FROM game_preview_sitting WHERE actor_role = ? AND actor_id = ? AND start_key = ? AND ended_at IS NULL',
+      'SELECT * FROM game_preview_sitting WHERE actor_role = ? AND actor_id = ? AND start_key = ?',
       actorRole, actorIdentity(c, actorRole), startKey,
     );
-    if (existing && existing.game_id === game.game_id && existing.game_version === game.version
-      && existing.lesson_id === lesson.lesson_id && existing.lesson_version === lesson.version) {
+    if (existing) {
+      if (existing.game_id !== game.game_id || existing.game_version !== game.version
+        || existing.lesson_id !== lesson.lesson_id || existing.lesson_version !== lesson.version
+        || existing.stage_name !== targetStage.name || existing.mode !== chosenMode) {
+        throw new HttpError(409, 'start_key_conflict');
+      }
+      if (existing.ended_at !== null) throw new HttpError(409, 'preview_ended');
       if (actorRole === 'operator') {
         const loaded = await loadSitting({ ...c, params: { id: existing.id } }, 'operator');
         return resumeOperatorSitting(c, db, loaded.sitting, loaded.pass);
       }
       const items = await db.all('SELECT * FROM game_preview_item WHERE sitting_id = ? ORDER BY idx', existing.id);
-      return { sitting: sittingView(existing, items, c.env) };
+      return { sitting: sittingView(existing, items, c.env, null, c.now) };
     }
   }
 
   const seed = randomToken(16);
-  const dealt = prepareDealtItems(c, lesson, lessonJson, stageName, game, seed);
+  const dealt = prepareDealtItems(c, lesson, lessonJson, targetStage, game, seed);
   const sittingId = randomToken(16);
   const themeId = lessonJson.theme?.themeId ?? null;
   const themeVersion = lessonJson.theme?.version ?? null;
@@ -226,8 +245,9 @@ async function startPreview(c, actorRole) {
   let passHash = null;
 
   if (actorRole === 'operator') {
-    draftPass = claimOrMakePass(c, { game_id: game.game_id, game_version: game.version, manifest_sha256: game.manifest_sha256 });
-    passHash = await sha256Hex(draftPass);
+    ({ passHash, draftPass } = await claimOrMakePass(c, {
+      game_id: game.game_id, game_version: game.version, manifest_sha256: game.manifest_sha256,
+    }));
     stmts.push(
       db.stmt('UPDATE game_draft_pass SET revoked_at = ? WHERE revoked_at IS NULL AND session_token_hash <> ?', c.now, c.session.tokenHash),
       db.stmt(
@@ -259,7 +279,10 @@ async function startPreview(c, actorRole) {
   );
   await db.batch(stmts);
   const loaded = await loadSitting({ ...c, params: { id: sittingId } }, actorRole);
-  return { sitting: sittingView(loaded.sitting, loaded.items, c.env), ...(draftPass ? { draftPass } : {}) };
+  return {
+    sitting: sittingView(loaded.sitting, loaded.items, c.env, loaded.pass, c.now),
+    ...(draftPass ? { draftPass } : {}),
+  };
 }
 
 function completionStmts(c, db, sitting) {
@@ -349,11 +372,11 @@ async function recordAttempt(c, actorRole) {
 async function ackContinue(c, actorRole) {
   const { itemId } = c.body;
   if (typeof itemId !== 'string' || !ID_RE.test(itemId)) throw new HttpError(400, 'invalid_request');
-  const { db, sitting, items } = await loadSitting(c, actorRole);
+  const { db, sitting, items, pass } = await loadSitting(c, actorRole);
   const target = items.find((it) => it.item_id === itemId);
   if (!target) throw new HttpError(404, 'not_found');
   if (target.idx < sitting.current_index) {
-    if (target.worked_json) return { sitting: sittingView(sitting, items, c.env), replayed: true };
+    if (target.worked_json) return { sitting: sittingView(sitting, items, c.env, pass, c.now), replayed: true };
     throw new HttpError(409, 'not_pending_continue');
   }
   if (target.idx !== sitting.current_index || target.pending_continue !== 1) {
@@ -367,7 +390,7 @@ async function ackContinue(c, actorRole) {
     ...(doneAll ? completionStmts(c, db, sitting) : []),
   ]);
   const fresh = await loadSitting(c, actorRole);
-  return { sitting: sittingView(fresh.sitting, fresh.items, c.env) };
+  return { sitting: sittingView(fresh.sitting, fresh.items, c.env, fresh.pass, c.now) };
 }
 
 async function skipTimeout(c, actorRole) {
@@ -412,8 +435,8 @@ export function registerGamePreviews({ route, OPERATOR, PARENT }) {
   const mountRole = (prefix, role, actorRole) => {
     route('POST', prefix, role, (c) => startPreview(c, actorRole));
     route('GET', `${prefix}/:id`, role, async (c) => {
-      const { sitting, items } = await loadSitting(c, actorRole);
-      return { sitting: sittingView(sitting, items, c.env) };
+      const { sitting, items, pass } = await loadSitting(c, actorRole);
+      return { sitting: sittingView(sitting, items, c.env, pass, c.now) };
     });
     route('POST', `${prefix}/:id/attempts`, role, (c) => recordAttempt(c, actorRole));
     route('POST', `${prefix}/:id/continue`, role, (c) => ackContinue(c, actorRole));

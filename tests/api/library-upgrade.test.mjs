@@ -65,7 +65,7 @@ test('the preserved pre-F2 application is exactly the application at the Git tag
 test('L14, L15: an F1 installation with three families is upgraded with every record kept; the backup and the pre-F2 application are a working way back', async () => {
   const oldRoot = mkdtempSync(path.join(tmpdir(), 'gek-pre-f2-app-'));
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-f1-data-'));
-  const args = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const args = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const database = path.join(dataDir, 'gek.sqlite');
   let server;
   const stop = async () => { if (server) { await server.stop(); server = null; } };

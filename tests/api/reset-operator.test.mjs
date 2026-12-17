@@ -40,9 +40,9 @@ const backups = (dataDir) => (existsSync(path.join(dataDir, 'backups')) ? readdi
 
 test('a lost operator is removed with the server stopped, and nothing else changes', async () => {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-opreset-'));
-  let server = await runServer({ args: ['--site-port', '0', '--api-port', '0', '--data', dataDir] });
+  let server = await runServer({ args: ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir] });
   // The same two ports afterwards, so the family's passkey (bound to the site address) still works.
-  const ports = ['--site-port', String(new URL(server.siteOrigin).port), '--api-port', String(new URL(server.apiOrigin).port), '--data', dataDir];
+  const ports = ['--site-port', String(new URL(server.siteOrigin).port), '--api-port', String(new URL(server.apiOrigin).port), '--game-port', String(new URL(server.gameOrigin).port), '--data', dataDir];
   const parentKey = new SoftAuthenticator();
   try {
     const desk = new Browser(server);
@@ -149,7 +149,7 @@ test('the reset refuses the superseded data folder and a folder with no database
 /** A stopped installation with an operator, made by the real server. */
 async function stoppedInstallation() {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-opreset-'));
-  const server = await runServer({ args: ['--site-port', '0', '--api-port', '0', '--data', dataDir] });
+  const server = await runServer({ args: ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir] });
   try { await setupOperator(new Browser(server)); } finally { server.child.kill('SIGTERM'); await server.exited; }
   return dataDir;
 }

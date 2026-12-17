@@ -58,11 +58,22 @@ before(async () => {
   writeFileSync(path.join(kits.root, 'other-theme', 'v1', 'badge.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8"/></svg>');
   const gameDir = mkdtempSync(path.join(tmpdir(), 'gek-gprev-games-'));
   cpSync(STANDIN, path.join(gameDir, 'standin', '1'), { recursive: true });
+  cpSync(STANDIN, path.join(gameDir, 'standin', '2'), { recursive: true });
+  const mV2 = JSON.parse(readFileSync(path.join(gameDir, 'standin', '2', 'manifest.json'), 'utf8'));
+  mV2.version = 2;
+  writeFileSync(path.join(gameDir, 'standin', '2', 'manifest.json'), JSON.stringify(mV2, null, 2));
+  cpSync(STANDIN, path.join(gameDir, 'standin-two', '1'), { recursive: true });
+  const mTwo = JSON.parse(readFileSync(path.join(gameDir, 'standin-two', '1', 'manifest.json'), 'utf8'));
+  mTwo.id = 'standin-two';
+  writeFileSync(path.join(gameDir, 'standin-two', '1', 'manifest.json'), JSON.stringify(mTwo, null, 2));
   const lessonDir = mkdtempSync(path.join(tmpdir(), 'gek-gprev-lessons-'));
   const written = writeLesson((f) => {
     delete f.lesson.themeExempt;
     f.lesson.theme = kits.pin;
-    f.lesson.stages = [{ name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2', 'g-n3', 'g-b1'] } }] }];
+    f.lesson.stages = [
+      { name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2', 'g-n3', 'g-b1'] } }] },
+      { name: 'stage-1', segments: [{ role: 'main', draw: { named: ['g-n2'] } }] },
+    ];
   });
   const written2 = writeLesson((f) => {
     delete f.lesson.themeExempt;
@@ -71,10 +82,20 @@ before(async () => {
     f.key.lessonId = 'grade-2/math/unreleased-lesson';
     f.lesson.stages = [{ name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2'] } }] }];
   });
+  const written3 = writeLesson((f) => {
+    delete f.lesson.themeExempt;
+    f.lesson.theme = kits.pin;
+    f.lesson.version = 2;
+    f.key.version = 2;
+    f.lesson.game = { ...f.lesson.game, bundleId: 'standin-two' };
+    f.lesson.stages = [{ name: 'stage-2', segments: [{ role: 'main', draw: { named: ['g-n2'] } }] }];
+  });
   cpSync(written, path.join(lessonDir, 'a', 'v1'), { recursive: true });
   cpSync(written2, path.join(lessonDir, 'b', 'v1'), { recursive: true });
+  cpSync(written3, path.join(lessonDir, 'c', 'v2'), { recursive: true });
   rmSync(written, { recursive: true, force: true });
   rmSync(written2, { recursive: true, force: true });
+  rmSync(written3, { recursive: true, force: true });
   roots = [kits.root, gameDir, lessonDir];
 
   server = await runServer({
@@ -444,6 +465,8 @@ test('L5B-2 + L5B-3 + L5B-6: active session keepalive, startKey, capped resume, 
   const s1Id = s1.json.sitting.id;
   const pass1 = s1.json.draftPass;
 
+  assert.ok(s1.json.sitting.draftPassLeftMs > 29 * 60 * 1000 && s1.json.sitting.draftPassLeftMs <= 30 * 60 * 1000);
+
   const s1Reload = await operator.post('/api/operator/game-previews', { ...target, startKey: 'tab-reload-key-1' });
   assert.equal(s1Reload.status, 200);
   assert.equal(s1Reload.json.sitting.id, s1Id);
@@ -452,10 +475,23 @@ test('L5B-2 + L5B-3 + L5B-6: active session keepalive, startKey, capped resume, 
   assert.equal((await fetchGame(`/draft/${pass1}/index.html`)).status, 404);
   assert.equal((await fetchGame(`/draft/${pass2}/index.html`)).status, 200);
 
+  // L5B-3: strict startKey rejects mismatched stage, mode, gameVersion, lesson, and game with 409 (never 200/500)
+  for (const mismatch of [
+    { ...target, stage: 'stage-1', startKey: 'tab-reload-key-1' },
+    { ...target, mode: 'fast', startKey: 'tab-reload-key-1' },
+    { ...target, gameVersion: 2, startKey: 'tab-reload-key-1' },
+    { ...target, gameId: 'standin-two', lessonVersion: 2, startKey: 'tab-reload-key-1' },
+  ]) {
+    const mis = await operator.post('/api/operator/game-previews', mismatch);
+    assert.equal(mis.status, 409, JSON.stringify({ mismatch, status: mis.status, json: mis.json, log: server.output().slice(-1500) }));
+    assert.equal(mis.json.error, 'start_key_conflict');
+  }
+
   server.setControl({ clockOffsetMs: 10 * 60 * 1000 });
   assert.equal((await operator.post('/api/operator/active', { session: sess.operatorSessionId })).status, 200);
   const resumed = await operator.post(`/api/operator/game-previews/${s1Id}/resume`, {});
   assert.equal(resumed.status, 200);
+  assert.ok(resumed.json.sitting.draftPassLeftMs <= 20 * 60 * 1000 + 1000);
   const pass3 = resumed.json.draftPass;
   assert.equal((await fetchGame(`/draft/${pass2}/index.html`)).status, 404);
   assert.equal((await fetchGame(`/draft/${pass3}/index.html`)).status, 200);
@@ -467,10 +503,24 @@ test('L5B-2 + L5B-3 + L5B-6: active session keepalive, startKey, capped resume, 
   } finally {
     db.close();
   }
+  server.setControl({ clockOffsetMs: 20 * 60 * 1000 });
+  assert.equal((await operator.post('/api/operator/active', { session: sess.operatorSessionId })).status, 200);
   server.setControl({ clockOffsetMs: 31 * 60 * 1000 });
   assert.equal((await fetchGame(`/draft/${pass3}/index.html`)).status, 404);
+  assert.equal((await operator.post('/api/operator/active', { session: sess.operatorSessionId })).status, 200);
+  const expRead = await operator.get(`/api/operator/game-previews/${s1Id}`);
+  assert.equal(expRead.status, 409);
+  assert.equal(expRead.json.error, 'preview_ended');
   server.setControl({ clockOffsetMs: 0 });
   assert.equal((await operatorLogin(operator, operatorKey)).status, 200);
+
+  // L5B-3: ended startKey fails with 409 preview_ended (operator)
+  const opEnd = await operator.post('/api/operator/game-previews', { ...target, startKey: 'ended-key-op' });
+  assert.equal(opEnd.status, 200);
+  assert.equal((await operator.post(`/api/operator/game-previews/${opEnd.json.sitting.id}/end`, {})).status, 200);
+  const opReuseEnded = await operator.post('/api/operator/game-previews', { ...target, startKey: 'ended-key-op' });
+  assert.equal(opReuseEnded.status, 409);
+  assert.equal(opReuseEnded.json.error, 'preview_ended');
 
   // L5B-6: replaying Q1 continue while Q2 is pendingContinue must not advance Q2
   const sc = (await operator.post('/api/operator/game-previews', target)).json.sitting;
@@ -493,11 +543,52 @@ test('L5B-2 + L5B-3 + L5B-6: active session keepalive, startKey, capped resume, 
   assert.equal(advanceQ2.json.sitting.done, 2);
   assert.equal((await operator.post(`/api/operator/game-previews/${sc.id}/continue`, { itemId: advanceQ2.json.sitting.item.itemId })).status, 409);
 
-  // L5B-3: ended sitting returns 409 preview_ended on subsequent GET/POST
-  const pEnd = (await famA.parent.post('/api/parent/game-previews', target)).json.sitting;
+  // L5B-3: ended sitting & mismatched stage/mode return 409 for parent too (never 200/500)
+  const pEnd = (await famA.parent.post('/api/parent/game-previews', { ...target, startKey: 'ended-key-parent' })).json.sitting;
+  assert.equal((await famA.parent.post('/api/parent/game-previews', { ...target, stage: 'stage-1', startKey: 'ended-key-parent' })).status, 409);
+  assert.equal((await famA.parent.post('/api/parent/game-previews', { ...target, mode: 'fast', startKey: 'ended-key-parent' })).status, 409);
   assert.equal((await famA.parent.post(`/api/parent/game-previews/${pEnd.id}/end`, {})).status, 200);
   assert.equal((await famA.parent.get(`/api/parent/game-previews/${pEnd.id}`)).status, 409);
+  assert.equal((await famA.parent.post('/api/parent/game-previews', { ...target, startKey: 'ended-key-parent' })).status, 409);
   assert.equal((await famA.parent.post(`/api/parent/game-previews/${pEnd.id}/attempts`, { attemptId: 'after-end', itemId: pEnd.item.itemId, value: { number: 42 } })).status, 409);
+
+  // L5B-8: two simultaneous draft documents receive independent single-use passes
+  const opCookie = { cookie: `gek_o=${operator.cookies.get('gek_o')}` };
+  const parseDocDraft = (html, csp) => {
+    const t = /<meta name="gek-draft-ticket" content="([^"]+)">/.exec(html)?.[1];
+    const p = /<meta name="gek-draft-pass" content="([^"]+)">/.exec(html)?.[1];
+    const f = /frame-src ([^;]+)/.exec(csp)?.[1];
+    return { t, p, f };
+  };
+  const d1 = await fetch(`${server.siteOrigin}/play.html?draft=1&b=standin.1`, { headers: opCookie });
+  const d2 = await fetch(`${server.siteOrigin}/play.html?draft=1&b=standin.1`, { headers: opCookie });
+  const m1 = parseDocDraft(await d1.text(), d1.headers.get('content-security-policy') || '');
+  const m2 = parseDocDraft(await d2.text(), d2.headers.get('content-security-policy') || '');
+  assert.ok(m1.t && m2.t && m1.t !== m2.t && m1.p !== m2.p);
+  assert.equal(m1.f, `${server.gameOrigin}/draft/${m1.p}/index.html`);
+  assert.equal(m2.f, `${server.gameOrigin}/draft/${m2.p}/index.html`);
+
+  const r1 = await operator.post('/api/operator/game-previews', { ...target, draftTicket: m1.t });
+  assert.equal(r1.status, 200);
+  const r2 = await operator.post('/api/operator/game-previews', { ...target, draftTicket: m2.t });
+  assert.equal(r2.status, 200);
+  assert.equal((await fetchGame(`/draft/${m1.p}/index.html`)).status, 200);
+  assert.equal((await fetchGame(`/draft/${m2.p}/index.html`)).status, 200);
+
+  // Reused, wrong-game, and expired tickets are refused (409 invalid_draft_ticket)
+  const reuse = await operator.post('/api/operator/game-previews', { ...target, draftTicket: m1.t });
+  assert.equal(reuse.status, 409);
+  assert.equal(reuse.json.error, 'invalid_draft_ticket');
+  const d3 = await fetch(`${server.siteOrigin}/play.html?draft=1&b=standin.1`, { headers: opCookie });
+  const m3 = parseDocDraft(await d3.text(), '');
+  assert.equal((await operator.post('/api/operator/game-previews', { ...target, lessonVersion: 2, gameId: 'standin-two', draftTicket: m3.t })).status, 409);
+  const d4 = await fetch(`${server.siteOrigin}/play.html?draft=1&b=standin.1`, { headers: opCookie });
+  const m4 = parseDocDraft(await d4.text(), '');
+  server.setControl({ clockOffsetMs: 65 * 1000 });
+  const expTicket = await operator.post('/api/operator/game-previews', { ...target, draftTicket: m4.t });
+  assert.equal(expTicket.status, 409);
+  assert.equal(expTicket.json.error, 'invalid_draft_ticket');
+  server.setControl({ clockOffsetMs: 0 });
 });
 
 test('L5B-5: atomic completion failure on final right answer and final continue rolls back cleanly and recovers', async () => {

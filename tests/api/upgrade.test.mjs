@@ -323,7 +323,7 @@ test('F1-I3: when another program has the database open (on any ports), the upgr
 
 test('F1-I3: a second copy on the same data is refused and changes nothing; a lock left by a dead process does not block', async () => {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-lock-'));
-  const args = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const args = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const lock = path.join(dataDir, 'server.lock');
   let first;
   try {
