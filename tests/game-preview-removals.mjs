@@ -21,7 +21,7 @@ const dev = entry('tools/dev-server.mjs');
 
 const REMOVALS = [
   prev('K12 preview does not refuse cleanly when lessonMarking is absent', 'K12:', "async function startPreview(c, actorRole) {\n  if (!c.env.lessonDealing || !c.env.lessonMarking) throw new HttpError(409, 'content_unavailable');", 'async function startPreview(c, actorRole) {'),
-  prev('G2 completing an operator preview does not write library_game_preview', 'G2:', "  if (sitting.actor_role !== 'operator' || sitting.completion_recorded === 1) return false;", '  return false;'),
+  prev('G2 completing an operator preview does not write library_game_preview', 'G2:', "  if (sitting.actor_role !== 'operator' || sitting.completion_recorded === 1) return [];", '  return [];'),
   prev('G7 workedAnswer runs on tries 1 and 2 before item is done', 'G7 \\+ G8', '  const worked = done ? workedAnswer({ itemType: item.item_type, data: question.data, keyEntry, value, correct: marked.correct }) : null;', '  const worked = workedAnswer({ itemType: item.item_type, data: question.data, keyEntry, value, correct: marked.correct });'),
   prev('G8 timeout skip does not persist no_clock on the item', 'G7 \\+ G8', "  await db.run('UPDATE game_preview_item SET no_clock = 1 WHERE sitting_id = ? AND item_id = ?', sitting.id, itemId);"),
   prev('G14 submitting an answer is allowed before continue clears pending_continue', 'G14 \\+ G2:', '  if (!item || item.item_id !== itemId || item.settled === 1 || item.pending_continue === 1) {', '  if (!item || item.item_id !== itemId) {'),
@@ -33,9 +33,14 @@ const REMOVALS = [
   srv('G11 tampered game manifest is served without manifest hash verification', 'G11:', "    if (sha256(Buffer.from(game.manifest, 'utf8')) !== game.manifest_sha256) return null;"),
   srv('G13 game server accepts POST instead of returning 405', 'G13:', "    if (req.method !== 'GET' && req.method !== 'HEAD') return sendPlainRefusal(res, 405);"),
   srv('G13 revoked or expired draft passes still serve game files', 'G13:', "      'SELECT * FROM game_draft_pass WHERE pass_hash = ? AND revoked_at IS NULL AND expires_at > ?',", "      'SELECT * FROM game_draft_pass WHERE pass_hash = ? AND ? IS NOT NULL',"),
-  srv('G13 newer operator sign-in does not revoke an older draft pass', 'G13:', '    if (newer) return null;'),
+  srv('G13 newer operator sign-in does not revoke an older draft pass', 'G13:', '    return newer ? null : pass;', '    return pass;'),
   srv('G13 operator idle timeout does not revoke the draft pass', 'G13:', '    if (endsIdle(sess.role) && idleEnded({ now: currentNow, config }, sess.active_at)) return null;'),
-  dev('G13 /play.html widens frame-src CSP to wildcard', 'G13:', "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,", "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src *; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,") ,
+  dev('G13 /play.html widens frame-src CSP to wildcard', 'G13:', "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,", "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src *; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,"),
+  prev('L5B-3 resume extends draft pass past original 30m deadline', 'L5B-2 \\+ L5B-3', '      sitting.theme_id, sitting.theme_version, c.now, oldPass.expires_at,', '      sitting.theme_id, sitting.theme_version, c.now, c.now + DRAFT_PASS_MS,'),
+  prev('L5B-3 ended sitting still allows subsequent reads/attempts', 'L5B-2 \\+ L5B-3', "  if (!allowEndedRead && sitting.ended_at !== null) throw new HttpError(409, 'preview_ended');"),
+  prev('L5B-5 final continue omits completion receipt write', 'L5B-5:', '    ...(doneAll ? completionStmts(c, db, sitting) : []),'),
+  prev('L5B-6 replayed Q1 continue does not return replayed status', 'L5B-2 \\+ L5B-3 \\+ L5B-6:', "  if (target.idx < sitting.current_index) {\n    if (target.worked_json) return { sitting: sittingView(sitting, items, c.env), replayed: true };\n    throw new HttpError(409, 'not_pending_continue');\n  }"),
+  srv('L5B-8 draft pass serves mismatched ?t= theme query', 'G13:', '      if (pinnedTheme && (parsed.id !== pinnedTheme.id || parsed.version !== pinnedTheme.version)) return undefined;'),
 ];
 
 const only = process.argv.indexOf('--only') === -1 ? '' : process.argv[process.argv.indexOf('--only') + 1];

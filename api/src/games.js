@@ -141,6 +141,17 @@ const numberOf = (value) => {
 const needsWord = (c) => { if (c.body.played !== true) throw new HttpError(400, 'say_you_played_it'); };
 const REFUSED_BY_RULE = /constraint|joined only|finished preview/i;
 
+export function previewReceiptStmt(rawDb, { id, madeBy, gameId, gameVersion, manifestSha256, lessonId, lessonVersion, lessonSha256, now }) {
+  return shared(rawDb).stmt(
+    `INSERT OR IGNORE INTO library_game_preview (id, made_by, game_id, game_version, manifest_sha256, lesson_id, lesson_version, lesson_sha256, completed_at)
+     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+       WHERE EXISTS (SELECT 1 FROM library_game WHERE game_id = ? AND version = ? AND manifest_sha256 = ?)
+         AND EXISTS (SELECT 1 FROM library_lesson WHERE lesson_id = ? AND version = ? AND sha256 = ?)`,
+    id, madeBy, gameId, gameVersion, manifestSha256, lessonId, lessonVersion, lessonSha256, now,
+    gameId, gameVersion, manifestSha256, lessonId, lessonVersion, lessonSha256,
+  );
+}
+
 export async function recordCompletedPreview(rawDb, { madeBy, gameId, gameVersion, manifestSha256, lessonId, lessonVersion, lessonSha256, now }) {
   const db = shared(rawDb);
   const id = randomToken(16);

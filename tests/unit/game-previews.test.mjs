@@ -53,6 +53,9 @@ async function fetchGame(urlPath, { method = 'GET' } = {}) {
 before(async () => {
   const kits = testKits();
   writeFileSync(path.join(kits.root, 'test-theme', 'v1', 'badge.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>');
+  mkdirSync(path.join(kits.root, 'other-theme', 'v1'), { recursive: true });
+  writeFileSync(path.join(kits.root, 'other-theme', 'v1', 'theme.json'), JSON.stringify({ schema: 1, themeId: 'other-theme', version: 1, title: 'OTHER THEME', requiresAccuracyReview: false }));
+  writeFileSync(path.join(kits.root, 'other-theme', 'v1', 'badge.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="8" height="8"/></svg>');
   const gameDir = mkdtempSync(path.join(tmpdir(), 'gek-gprev-games-'));
   cpSync(STANDIN, path.join(gameDir, 'standin', '1'), { recursive: true });
   const lessonDir = mkdtempSync(path.join(tmpdir(), 'gek-gprev-lessons-'));
@@ -142,6 +145,9 @@ test('G7 + G8 + G14 + G2: operator preview hides keys early, persists timeout ca
   assert.equal(start.status, 200);
   const { sitting, draftPass } = start.json;
   assert.ok(PASS_RE.test(draftPass));
+  assert.equal(sitting.entry, 'index.html');
+  assert.deepEqual(sitting.itemTypes, ['number-entry', 'build-number']);
+  assert.deepEqual(sitting.theme, { id: 'test-theme', version: 1, files: ['badge.svg'] });
   assert.equal(sitting.total, 3);
   assert.equal(sitting.item.itemId, sitting.item.itemId);
   assert.equal(sitting.item.prompt.includes('2 more than 40'), true);
@@ -220,7 +226,7 @@ test('G7 + G8 + G14 + G2: operator preview hides keys early, persists timeout ca
   assert.equal(pendingReload.item, null);
   assert.equal(pendingReload.worked.answerText, '43');
 
-  const cont = await operator.post(`/api/operator/game-previews/${sitting.id}/continue`, {});
+  const cont = await operator.post(`/api/operator/game-previews/${sitting.id}/continue`, { itemId: id2 });
   assert.equal(cont.status, 200);
   assert.equal(cont.json.sitting.pendingContinue, false);
   const id3 = cont.json.sitting.item.itemId;
@@ -277,6 +283,8 @@ test('G13: draft pass headers, CSP, theme kit, traversal, revocation, expiry, lo
   assert.equal(bad.status, 404);
   assert.equal(bad.text, '');
   assert.equal(JSON.stringify([...bad.headers]).includes(fakePass), false);
+  assert.equal((await fetchGame('/b/standin/1/index.html?t=other-theme.1')).status, 200);
+  assert.equal((await fetchGame(`/draft/${draftPass}/index.html?t=other-theme.1`)).status, 404);
   assert.equal((await fetchGame(`/draft/${draftPass}/not-in-manifest.js`)).status, 404);
   assert.equal((await fetchGame(`/draft/${draftPass}/../index.html`)).status, 404);
   assert.equal((await fetchGame('/b/standin/99/index.html')).status, 404);
@@ -285,8 +293,14 @@ test('G13: draft pass headers, CSP, theme kit, traversal, revocation, expiry, lo
   // /play.html narrows frame-src per request
   const playB = await fetch(`${server.siteOrigin}/play.html?b=standin.1`);
   assert.ok((playB.headers.get('content-security-policy') || '').includes(`frame-src ${server.gameOrigin}/b/standin/1/index.html`));
-  const playD = await fetch(`${server.siteOrigin}/play.html?draft=1`);
-  assert.ok((playD.headers.get('content-security-policy') || '').includes(`frame-src ${server.gameOrigin}/draft/`));
+  const playAnonDraft = await fetch(`${server.siteOrigin}/play.html?draft=1&b=standin.1`);
+  assert.ok((playAnonDraft.headers.get('content-security-policy') || '').includes("frame-src 'none'"));
+  const playOpDraft = await fetch(`${server.siteOrigin}/play.html?draft=1&b=standin.1`, {
+    headers: { cookie: `gek_o=${operator.cookies.get('gek_o')}` },
+  });
+  const opDraftCsp = playOpDraft.headers.get('content-security-policy') || '';
+  assert.match(opDraftCsp, new RegExp(`frame-src ${server.gameOrigin}/draft/[A-Za-z0-9_-]{32,96}/index\\.html(;|$)`));
+  assert.equal(opDraftCsp.includes(`frame-src ${server.gameOrigin}/draft/;`), false);
   const playNone = await fetch(`${server.siteOrigin}/play.html`);
   assert.ok((playNone.headers.get('content-security-policy') || '').includes("frame-src 'none'"));
 
@@ -413,4 +427,137 @@ test('K12: server boots cleanly without lessonMarking and refuses preview start 
   } finally {
     await noMark.stop();
   }
+});
+
+test('L5B-2 + L5B-3 + L5B-6: active session keepalive, startKey, capped resume, replayable continue, and ended refusal', async () => {
+  const sess = (await operator.get('/api/session')).json;
+  assert.equal((await operator.post('/api/operator/active', { session: sess.operatorSessionId })).status, 200);
+  assert.equal((await operator.post('/api/operator/active', {})).status, 409);
+  const pSess = (await famA.parent.get('/api/session')).json;
+  assert.equal((await famA.parent.post('/api/parent/active', { session: pSess.sessionId })).status, 200);
+  assert.equal((await famA.parent.post('/api/parent/active', {})).status, 409);
+
+  // L5B-3: startKey idempotency + resume does not extend 30m pass lifetime
+  const target = { gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1, stage: 'stage-2', mode: 'calm' };
+  const s1 = await operator.post('/api/operator/game-previews', { ...target, startKey: 'tab-reload-key-1' });
+  assert.equal(s1.status, 200);
+  const s1Id = s1.json.sitting.id;
+  const pass1 = s1.json.draftPass;
+
+  const s1Reload = await operator.post('/api/operator/game-previews', { ...target, startKey: 'tab-reload-key-1' });
+  assert.equal(s1Reload.status, 200);
+  assert.equal(s1Reload.json.sitting.id, s1Id);
+  const pass2 = s1Reload.json.draftPass;
+  assert.notEqual(pass2, pass1);
+  assert.equal((await fetchGame(`/draft/${pass1}/index.html`)).status, 404);
+  assert.equal((await fetchGame(`/draft/${pass2}/index.html`)).status, 200);
+
+  server.setControl({ clockOffsetMs: 10 * 60 * 1000 });
+  assert.equal((await operator.post('/api/operator/active', { session: sess.operatorSessionId })).status, 200);
+  const resumed = await operator.post(`/api/operator/game-previews/${s1Id}/resume`, {});
+  assert.equal(resumed.status, 200);
+  const pass3 = resumed.json.draftPass;
+  assert.equal((await fetchGame(`/draft/${pass2}/index.html`)).status, 404);
+  assert.equal((await fetchGame(`/draft/${pass3}/index.html`)).status, 200);
+
+  const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'), { readOnly: true });
+  try {
+    const passes = db.prepare('SELECT pass_hash, expires_at FROM game_draft_pass ORDER BY rowid DESC LIMIT 3').all();
+    assert.equal(passes[0].expires_at, passes[1].expires_at, 'resume must cap expires_at at original pass deadline');
+  } finally {
+    db.close();
+  }
+  server.setControl({ clockOffsetMs: 31 * 60 * 1000 });
+  assert.equal((await fetchGame(`/draft/${pass3}/index.html`)).status, 404);
+  server.setControl({ clockOffsetMs: 0 });
+  assert.equal((await operatorLogin(operator, operatorKey)).status, 200);
+
+  // L5B-6: replaying Q1 continue while Q2 is pendingContinue must not advance Q2
+  const sc = (await operator.post('/api/operator/game-previews', target)).json.sitting;
+  const q1Id = sc.item.itemId;
+  for (let i = 1; i <= 3; i += 1) await operator.post(`/api/operator/game-previews/${sc.id}/attempts`, { attemptId: `rep-q1-${i}`, itemId: q1Id, value: { number: i } });
+  assert.equal((await operator.post(`/api/operator/game-previews/${sc.id}/continue`, { itemId: q1Id })).status, 200);
+  const q2 = (await operator.get(`/api/operator/game-previews/${sc.id}`)).json.sitting;
+  const q2Id = q2.item.itemId;
+  for (let i = 1; i <= 3; i += 1) await operator.post(`/api/operator/game-previews/${sc.id}/attempts`, { attemptId: `rep-q2-${i}`, itemId: q2Id, value: { number: i } });
+
+  const replayQ1 = await operator.post(`/api/operator/game-previews/${sc.id}/continue`, { itemId: q1Id });
+  assert.equal(replayQ1.status, 200);
+  assert.equal(replayQ1.json.replayed, true);
+  assert.equal(replayQ1.json.sitting.pendingContinue, true);
+  assert.equal(replayQ1.json.sitting.pendingContinueItemId, q2Id);
+  assert.equal(replayQ1.json.sitting.done, 1);
+  assert.equal((await operator.post(`/api/operator/game-previews/${sc.id}/continue`, { itemId: 'other-q3' })).status, 404);
+  const advanceQ2 = await operator.post(`/api/operator/game-previews/${sc.id}/continue`, { itemId: q2Id });
+  assert.equal(advanceQ2.status, 200);
+  assert.equal(advanceQ2.json.sitting.done, 2);
+  assert.equal((await operator.post(`/api/operator/game-previews/${sc.id}/continue`, { itemId: advanceQ2.json.sitting.item.itemId })).status, 409);
+
+  // L5B-3: ended sitting returns 409 preview_ended on subsequent GET/POST
+  const pEnd = (await famA.parent.post('/api/parent/game-previews', target)).json.sitting;
+  assert.equal((await famA.parent.post(`/api/parent/game-previews/${pEnd.id}/end`, {})).status, 200);
+  assert.equal((await famA.parent.get(`/api/parent/game-previews/${pEnd.id}`)).status, 409);
+  assert.equal((await famA.parent.post(`/api/parent/game-previews/${pEnd.id}/attempts`, { attemptId: 'after-end', itemId: pEnd.item.itemId, value: { number: 42 } })).status, 409);
+});
+
+test('L5B-5: atomic completion failure on final right answer and final continue rolls back cleanly and recovers', async () => {
+  const countPreviews = () => {
+    const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'), { readOnly: true });
+    try { return db.prepare('SELECT COUNT(*) AS n FROM library_game_preview').get().n; } finally { db.close(); }
+  };
+  const startAndReachQ3 = async (prefix) => {
+    const s = (await operator.post('/api/operator/game-previews', {
+      gameId: 'standin', gameVersion: 1, lessonId: 'grade-2/math/test-lesson', lessonVersion: 1, stage: 'stage-2', mode: 'calm',
+    })).json.sitting;
+    assert.equal((await operator.post(`/api/operator/game-previews/${s.id}/attempts`, { attemptId: `${prefix}-try-1`, itemId: s.item.itemId, value: { number: 42 } })).status, 200);
+    const s2 = (await operator.get(`/api/operator/game-previews/${s.id}`)).json.sitting;
+    assert.equal((await operator.post(`/api/operator/game-previews/${s.id}/attempts`, { attemptId: `${prefix}-try-2`, itemId: s2.item.itemId, value: { number: 43 } })).status, 200);
+    return (await operator.get(`/api/operator/game-previews/${s.id}`)).json.sitting;
+  };
+
+  // Path A: final right answer fails on completion receipt write
+  const beforeA = countPreviews();
+  const sA = await startAndReachQ3('atomA');
+  server.setControl({ failSql: 'INSERT OR IGNORE INTO library_game_preview', failTimes: 1 });
+  const failRight = await operator.post(`/api/operator/game-previews/${sA.id}/attempts`, {
+    attemptId: 'atomA-try-3', itemId: sA.item.itemId, value: { hundreds: 0, tens: 12, ones: 7 },
+  });
+  assert.equal(failRight.status, 500);
+  const midA = (await operator.get(`/api/operator/game-previews/${sA.id}`)).json.sitting;
+  assert.equal(midA.finished, false);
+  assert.equal(midA.completionRecorded, false);
+  assert.equal(countPreviews(), beforeA);
+
+  const okRight = await operator.post(`/api/operator/game-previews/${sA.id}/attempts`, {
+    attemptId: 'atomA-try-3', itemId: sA.item.itemId, value: { hundreds: 0, tens: 12, ones: 7 },
+  });
+  assert.equal(okRight.status, 200);
+  assert.equal(okRight.json.correct, true);
+  const endA = (await operator.get(`/api/operator/game-previews/${sA.id}`)).json.sitting;
+  assert.equal(endA.finished, true);
+  assert.equal(endA.completionRecorded, true);
+  assert.equal(countPreviews(), beforeA + 1);
+
+  // Path B: final miss Continue fails on completion receipt write
+  const beforeB = countPreviews();
+  const sB = await startAndReachQ3('atomB');
+  for (let i = 1; i <= 3; i += 1) {
+    assert.equal((await operator.post(`/api/operator/game-previews/${sB.id}/attempts`, {
+      attemptId: `atomB-miss-${i}`, itemId: sB.item.itemId, value: { hundreds: 0, tens: 0, ones: i },
+    })).status, 200);
+  }
+  server.setControl({ failSql: 'INSERT OR IGNORE INTO library_game_preview', failTimes: 1 });
+  const failCont = await operator.post(`/api/operator/game-previews/${sB.id}/continue`, { itemId: sB.item.itemId });
+  assert.equal(failCont.status, 500);
+  const midB = (await operator.get(`/api/operator/game-previews/${sB.id}`)).json.sitting;
+  assert.equal(midB.finished, false);
+  assert.equal(midB.pendingContinue, true);
+  assert.equal(midB.completionRecorded, false);
+  assert.equal(countPreviews(), beforeB);
+
+  const okCont = await operator.post(`/api/operator/game-previews/${sB.id}/continue`, { itemId: sB.item.itemId });
+  assert.equal(okCont.status, 200);
+  assert.equal(okCont.json.sitting.finished, true);
+  assert.equal(okCont.json.sitting.completionRecorded, true);
+  assert.equal(countPreviews(), beforeB + 1);
 });

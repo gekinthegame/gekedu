@@ -1,11 +1,11 @@
-// Application game host (docs/LESSON_FORMAT_L5.md sections 4 and 5, GC sections 5 to 8).
-// Reuses site/js/game-protocol.js directly so one contract governs both host and tests.
 import { LIMITS, FROM_HOST, FROM_BUNDLE, HOST_LEGAL, checkMessage, legalNow, answerShape, stateOk } from './game-protocol.js';
 import { onSignInChange, onSignInEnded, signInChangedElsewhere, acceptSignIn } from './identity.js';
-import { API_ORIGIN, GAME_ORIGIN } from '../config.js';
+import {
+  $, req, readRef, writeRef, hideWorkedPanel, showWorkedPanel,
+  setControlsDisabled, frameUrl, themeInfoFor, press,
+} from './play-ui.js';
 
 const params = new URLSearchParams(location.search);
-const $ = (id) => document.getElementById(id);
 const roleParam = params.get('role') === 'operator' ? 'operator' : 'parent';
 const API_PREFIX = roleParam === 'operator' ? '/api/operator/game-previews' : '/api/parent/game-previews';
 const ACTIVE_PATH = roleParam === 'operator' ? '/api/operator/active' : '/api/parent/active';
@@ -17,85 +17,88 @@ const parseTarget = () => {
 const settings = { mode: params.get('mode') === 'calm' ? 'calm' : 'fast', reducedMotion: params.get('reduced') === '1', sound: true };
 let mount = null;
 let startSeq = 0;
+let lastRefKey = null;
 
-class ApiFail extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
-
-async function req(method, path, body) {
-  const init = {
-    method, credentials: 'include', cache: 'no-store',
-    headers: body === undefined ? {} : { 'content-type': 'application/json' },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  };
-  let reply;
-  try { reply = await fetch(`${API_ORIGIN}${path}`, init); } catch { throw new ApiFail(0, 'no_connection'); }
-  const data = await reply.json().catch(() => null);
-  if (reply.ok && data) return data;
-  throw new ApiFail(reply.status, data?.error ?? `http_${reply.status}`);
-}
-const heartbeat = () => req('POST', ACTIVE_PATH, {}).catch(() => {});
+const refKeyFor = (actorKey) => {
+  const target = parseTarget();
+  const base = `${target.gameId}.${target.gameVersion}:${params.get('lessonId') ?? ''}.${params.get('lessonVersion') ?? 1}:${params.get('stage') ?? ''}`;
+  return `gek_play_ref_v1:${roleParam}:${actorKey}:${base}`;
+};
 
 async function readSessionActor() {
   try {
     const s = await req('GET', '/api/session');
     if (roleParam === 'operator') {
-      return s.operator === 'operator' && s.operatorSessionId ? { role: 'operator', sessionId: s.operatorSessionId, key: s.operatorSessionId } : null;
+      return s.operator === 'operator' && s.operatorSessionId
+        ? { role: 'operator', sessionId: s.operatorSessionId, key: s.operatorSessionId, idle: s.operatorIdle ?? null }
+        : null;
     }
-    return s.role === 'parent' && s.sessionId && s.family ? { role: 'parent', sessionId: s.sessionId, key: `${s.family}:${s.sessionId}` } : null;
+    return s.role === 'parent' && s.sessionId && s.family
+      ? { role: 'parent', sessionId: s.sessionId, key: `${s.family}:${s.sessionId}`, idle: s.idle ?? null }
+      : null;
   } catch {
     return undefined;
   }
 }
 
+function scheduleIdleTimer(m, idle) {
+  clearTimeout(m.idleTimer);
+  if (!idle || !Number.isFinite(idle.leftMs)) return;
+  m.idleTimer = setTimeout(async () => {
+    if (m.closed) return;
+    const now = await readSessionActor();
+    if (!m.closed && (!now || now.key !== m.actorKey)) clearForSignOut(m);
+  }, Math.max(250, idle.leftMs + 50));
+}
+
+function heartbeat(m) {
+  if (!m || m.closed || !m.actorSessionId) return;
+  req('POST', ACTIVE_PATH, { session: m.actorSessionId })
+    .then((data) => { if (!m.closed && data?.idle) scheduleIdleTimer(m, data.idle); })
+    .catch((err) => {
+      if (!m.closed && (err.status === 401 || err.status === 409)) clearForSignOut(m);
+    });
+}
+
+function clearForSignOut(m, notice = 'Your sign-in changed or ended. Sign in again to continue.') {
+  startSeq += 1;
+  if (m) endMount(m, 'signed-out', notice, false, { signedOut: true });
+}
+
 async function sameActor(m) {
   if (m.closed) return false;
-  if (signInChangedElsewhere()) { endMount(m, 'signed-out', 'Your sign-in changed or ended. Sign in again to continue.', false); return false; }
+  if (signInChangedElsewhere()) { clearForSignOut(m); return false; }
   const now = await readSessionActor();
   if (m.closed) return false;
   if (now && now.key === m.actorKey) return true;
   if (now === undefined) endMount(m, 'cannot-continue', 'Lost connection. Answers already checked were saved.', true);
-  else endMount(m, 'signed-out', 'Your sign-in changed or ended. Sign in again to continue.', false);
+  else clearForSignOut(m);
   return false;
 }
 
-function hideWorkedPanel() {
-  $('worked-panel').hidden = true;
-  $('worked-continue').hidden = true;
-  $('worked-answer').textContent = '';
-  $('worked-explanation').textContent = '';
-}
+const effectiveSettings = (m) => ({ ...settings, mode: m.noClock ? 'calm' : settings.mode });
+const pushSettings = (m) => {
+  if (m && !m.closed && m.state !== 'connecting' && m.state !== 'starting') send(m, 'settings', effectiveSettings(m));
+};
 
-function showWorkedPanel(worked, blocking) {
-  if (!worked) return;
-  $('worked-heading').textContent = blocking ? 'Answer explanation — press Continue to go on' : 'Answer check';
-  $('worked-answer').textContent = worked.answerText ?? '';
-  $('worked-explanation').textContent = worked.explanation ?? '';
-  $('worked-panel').hidden = false;
-  $('worked-continue').hidden = !blocking;
-  if (blocking) $('worked-continue').focus();
-}
-
-function effectiveSettings(m) {
-  return { ...settings, mode: m.noClock ? 'calm' : settings.mode };
-}
-
-function pushSettings(m) {
-  if (m && !m.closed && m.state !== 'connecting' && m.state !== 'starting') {
-    send(m, 'settings', effectiveSettings(m));
-  }
-}
-
-function endMount(m, reason, message, allowRetry) {
+function endMount(m, reason, message, allowRetry, { signedOut = false } = {}) {
   if (m.closed) return;
   m.closed = true;
   m.state = 'ended';
   clearTimeout(m.readyTimer);
   clearTimeout(m.waitingTimer);
+  clearTimeout(m.idleTimer);
   if (m.port) { try { m.port.onmessage = null; m.port.close(); } catch { /* already closed */ } }
+  m.frame.inert = false;
   m.frame.remove();
+  hideWorkedPanel();
+  $('live').textContent = '';
   $('notice').textContent = message ?? '';
-  $('again').hidden = !allowRetry;
+  $('again').hidden = signedOut || !allowRetry;
   $('resume').hidden = true;
   $('pause').hidden = false;
+  if (signedOut) { $('who').textContent = 'Not signed in'; setControlsDisabled(true); }
+  if (mount === m) mount = null;
 }
 
 function send(m, type, fields = {}) {
@@ -111,9 +114,7 @@ function send(m, type, fields = {}) {
 
 function drop(m) {
   m.drops += 1;
-  if (m.drops >= LIMITS.dropsBeforeEnd) {
-    endMount(m, 'misbehaved', 'The preview stopped because the game sent unexpected messages.', true);
-  }
+  if (m.drops >= LIMITS.dropsBeforeEnd) endMount(m, 'misbehaved', 'The preview stopped because the game sent unexpected messages.', true);
 }
 
 async function deliverStateOrItem(m, stateData) {
@@ -122,6 +123,7 @@ async function deliverStateOrItem(m, stateData) {
     m.noClock = false;
     send(m, 'finished', { summary: { done: stateData.done } });
     if (!m.closed) { m.state = 'finished'; m.current = null; }
+    $('again').hidden = false;
     $('notice').textContent = roleParam === 'operator' && stateData.completionRecorded
       ? 'Preview finished and recorded for release.'
       : 'Preview finished.';
@@ -129,12 +131,13 @@ async function deliverStateOrItem(m, stateData) {
   }
   if (stateData.pendingContinue && stateData.worked) {
     m.pendingContinue = true;
-    showWorkedPanel(stateData.worked, true);
+    m.pendingContinueItemId = stateData.pendingContinueItemId;
+    m.frame.inert = true;
+    showWorkedPanel(stateData.worked, true, m);
     return;
   }
-  const prevNoClock = m.noClock;
-  m.noClock = Boolean(stateData.noClock);
-  if (prevNoClock !== m.noClock) pushSettings(m);
+  const wantNoClock = Boolean(stateData.noClock);
+  if (wantNoClock !== m.noClock || wantNoClock) { m.noClock = wantNoClock; pushSettings(m); }
   hideWorkedPanel();
   const { item } = stateData;
   send(m, 'item', item);
@@ -151,8 +154,11 @@ const handlers = {
     }
     m.state = 'starting';
     let fresh;
-    try { fresh = await req('GET', `${API_PREFIX}/${m.sitting.id}`); } catch {
-      if (!m.closed) endMount(m, 'cannot-start', 'Could not load preview state.', true);
+    try { fresh = await req('GET', `${API_PREFIX}/${m.sitting.id}`); } catch (err) {
+      if (!m.closed) {
+        if (err.status === 401 || err.status === 409) clearForSignOut(m);
+        else endMount(m, 'cannot-start', 'Could not load preview state.', true);
+      }
       return undefined;
     }
     if (!(await sameActor(m))) return undefined;
@@ -160,28 +166,33 @@ const handlers = {
     m.sitting = s;
     m.noClock = Boolean(s.noClock);
     m.pendingContinue = Boolean(s.pendingContinue && s.worked);
-    const theme = s.theme ? { id: s.theme.id, version: s.theme.version, base: `${GAME_ORIGIN}/t/${s.theme.id}/${s.theme.version}/`, files: ['badge.svg'] } : null;
+    m.pendingContinueItemId = s.pendingContinueItemId ?? null;
+    if (m.pendingContinue) m.frame.inert = true;
     send(m, 'init', {
       ...effectiveSettings(m),
       preview: true,
       state: stateOk(s.savedState) ? s.savedState : null,
-      theme,
-      itemTypes: m.itemTypes,
+      theme: themeInfoFor(s),
+      itemTypes: s.itemTypes,
       total: s.total,
       done: s.done,
     });
     if (m.closed) return undefined;
     m.state = 'idle';
-    if (m.pendingContinue) showWorkedPanel(s.worked, true);
+    if (m.pendingContinue) showWorkedPanel(s.worked, true, m);
     return undefined;
   },
 
   async 'need-item'(m) {
     m.state = 'requested';
     if (m.pendingContinue) { m.deferredNeedItem = true; return undefined; }
+    if (m.skipInFlight) { await m.skipInFlight; if (m.closed) return undefined; }
     let fresh;
-    try { fresh = await req('GET', `${API_PREFIX}/${m.sitting.id}`); } catch {
-      if (!m.closed) endMount(m, 'cannot-continue', 'Could not load the next question.', true);
+    try { fresh = await req('GET', `${API_PREFIX}/${m.sitting.id}`); } catch (err) {
+      if (!m.closed) {
+        if (err.status === 401) clearForSignOut(m);
+        else endMount(m, 'cannot-continue', 'Could not load the next question.', true);
+      }
       return undefined;
     }
     if (!(await sameActor(m))) return undefined;
@@ -194,7 +205,7 @@ const handlers = {
     if (!answerShape({ ...m.current, type: m.current.itemType }, msg.value).ok) {
       return send(m, 'rejected', { itemId: m.current.itemId, reason: 'not-valid' });
     }
-    heartbeat();
+    heartbeat(m);
     m.state = 'pending';
     const itemId = m.current.itemId;
     m.pendingId = crypto.randomUUID();
@@ -210,11 +221,8 @@ const handlers = {
       clearTimeout(m.waitingTimer);
       if (m.closed || m.pendingId !== myAttemptId) return undefined;
       m.pendingId = null;
-      if (err.status === 422) {
-        m.state = 'showing';
-        send(m, 'rejected', { itemId, reason: 'not-valid' });
-        return undefined;
-      }
+      if (err.status === 422) { m.state = 'showing'; send(m, 'rejected', { itemId, reason: 'not-valid' }); return undefined; }
+      if (err.status === 401) { clearForSignOut(m); return undefined; }
       endMount(m, 'refused', `Answer could not be checked (${err.code}).`, true);
       return undefined;
     }
@@ -222,35 +230,39 @@ const handlers = {
     if (!(await sameActor(m)) || m.pendingId !== myAttemptId) return undefined;
     m.pendingId = null;
 
-    if (reply.pendingContinue && reply.worked) {
+    const blocked = Boolean(reply.pendingContinue && reply.worked);
+    if (blocked) {
       m.pendingContinue = true;
-      showWorkedPanel(reply.worked, true);
-    } else if (reply.worked) {
-      showWorkedPanel(reply.worked, false);
+      m.pendingContinueItemId = itemId;
+      m.frame.inert = true;
     }
     send(m, 'result', {
-      itemId,
-      correct: reply.correct,
-      done: reply.done,
+      itemId, correct: reply.correct, done: reply.done,
       ...(reply.feedback ? { feedback: reply.feedback } : {}),
       ...(reply.reveal ? { reveal: reply.reveal } : {}),
     });
     if (m.closed) return undefined;
-    if (reply.done) {
-      m.state = 'idle';
-      m.current = null;
-    } else {
-      m.state = 'showing';
-      m.current = { ...m.current, tryNumber: reply.tryNumber + 1 };
-    }
+    if (blocked) showWorkedPanel(reply.worked, true, m);
+    else if (reply.worked) showWorkedPanel(reply.worked, false, m);
+    if (reply.done) { m.state = 'idle'; m.current = null; }
+    else { m.state = 'showing'; m.current = { ...m.current, tryNumber: reply.tryNumber + 1 }; }
     return undefined;
   },
 
-  async skipped(m, msg) {
+  skipped(m, msg) {
     if (!m.current || msg.itemId !== m.current.itemId) return drop(m);
     m.state = 'idle';
     m.current = null;
-    try { await req('POST', `${API_PREFIX}/${m.sitting.id}/skip`, { itemId: msg.itemId }); } catch { /* stay recoverable */ }
+    m.noClock = true;
+    pushSettings(m);
+    m.skipInFlight = req('POST', `${API_PREFIX}/${m.sitting.id}/skip`, { itemId: msg.itemId })
+      .catch((err) => {
+        if (!m.closed) {
+          if (err.status === 401) clearForSignOut(m);
+          else endMount(m, 'cannot-continue', 'Could not save timeout state.', true);
+        }
+      })
+      .finally(() => { m.skipInFlight = null; });
     return undefined;
   },
 
@@ -292,7 +304,7 @@ function receive(m, data) {
   if (m.recent.length > LIMITS.perSecond) return drop(m);
   let checked;
   try { checked = checkMessage(FROM_BUNDLE, data); } catch { checked = { ok: false }; }
-  if (!checked.ok) { return checked.unknown ? undefined : drop(m); }
+  if (!checked.ok) return checked.unknown ? undefined : drop(m);
   const modeForCheck = m.noClock ? 'calm' : settings.mode;
   if (!legalNow(checked.type, { state: m.state, paused: m.paused, kind: 'game', mode: modeForCheck })) return drop(m);
   return handlers[checked.type](m, data);
@@ -313,52 +325,54 @@ function resumeMount(m) {
   send(m, 'resume');
   $('resume').hidden = true;
   $('pause').hidden = false;
-  m.frame.focus();
+  if (!m.pendingContinue) m.frame.focus();
 }
 
 async function continueWorked(m) {
-  if (!m || m.closed || !m.pendingContinue) return;
-  heartbeat();
+  if (!m || m.closed || !m.pendingContinue || !m.pendingContinueItemId || m.continueInFlight) return;
+  m.continueInFlight = true;
+  heartbeat(m);
   let fresh;
-  try { fresh = await req('POST', `${API_PREFIX}/${m.sitting.id}/continue`, {}); } catch {
-    if (!m.closed) endMount(m, 'cannot-continue', 'Could not advance after the worked answer.', true);
+  try {
+    fresh = await req('POST', `${API_PREFIX}/${m.sitting.id}/continue`, { itemId: m.pendingContinueItemId });
+  } catch (err) {
+    if (!m.closed) {
+      if (err.status === 401) clearForSignOut(m);
+      else endMount(m, 'cannot-continue', 'Could not advance after the worked answer.', true);
+    }
     return;
+  } finally {
+    m.continueInFlight = false;
   }
   if (!(await sameActor(m))) return;
   m.pendingContinue = false;
+  m.pendingContinueItemId = null;
+  m.frame.inert = false;
   hideWorkedPanel();
   m.frame.focus();
-  if (m.deferredNeedItem) {
-    m.deferredNeedItem = false;
-    await deliverStateOrItem(m, fresh.sitting);
-  }
+  if (m.deferredNeedItem) { m.deferredNeedItem = false; await deliverStateOrItem(m, fresh.sitting); }
 }
 
 async function leaveMount(m) {
   if (!m || m.closed) return;
-  heartbeat();
+  heartbeat(m);
+  writeRef(m.refKey, null);
   send(m, 'stop');
   try { await req('POST', `${API_PREFIX}/${m.sitting.id}/end`, {}); } catch { /* server revokes on idle/logout too */ }
-  endMount(m, 'left', 'You left the preview. Your progress in this preview is kept until you close or restart.', true);
+  endMount(m, 'left', 'You left the preview.', true);
 }
 
-function frameUrl(sitting, draftPass) {
-  const themeQ = sitting.theme ? `?t=${sitting.theme.id}.${sitting.theme.version}` : '';
-  if (draftPass) return `${GAME_ORIGIN}/draft/${draftPass}/index.html${themeQ}`;
-  return `${GAME_ORIGIN}/b/${sitting.gameId}/${sitting.gameVersion}/index.html${themeQ}`;
-}
-
-function createMount(actor, sitting, draftPass) {
+function createMount(actor, refKey, sitting, draftPass) {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.title = 'Game preview';
   frame.src = frameUrl(sitting, draftPass);
   const m = {
-    actorKey: actor.key, actorSessionId: actor.sessionId, sitting, itemTypes: ['build-number', 'number-entry', 'choose-one'],
+    actorKey: actor.key, actorSessionId: actor.sessionId, refKey, sitting,
     frame, port: null, closed: false, paused: false, state: 'connecting', loads: 0, drops: 0,
-    current: null, pendingId: null, waitingTimer: null, readyTimer: null,
+    current: null, pendingId: null, waitingTimer: null, readyTimer: null, idleTimer: null, skipInFlight: null,
     noClock: Boolean(sitting.noClock), pendingContinue: Boolean(sitting.pendingContinue && sitting.worked),
-    deferredNeedItem: false, recent: [], lastAnnounce: 0,
+    pendingContinueItemId: sitting.pendingContinueItemId ?? null, deferredNeedItem: false, recent: [], lastAnnounce: 0,
   };
   frame.addEventListener('load', () => {
     m.loads += 1;
@@ -374,47 +388,78 @@ function createMount(actor, sitting, draftPass) {
   $('notice').textContent = '';
   $('again').hidden = true;
   hideWorkedPanel();
+  scheduleIdleTimer(m, actor.idle);
   return m;
 }
 
-async function start() {
+async function resolveInitialPreview(actor, refKey, restart) {
+  const explicitId = params.get('sittingId');
+  const saved = restart ? null : readRef(refKey);
+  if (restart) writeRef(refKey, null);
+  const resumeId = explicitId || saved?.sittingId || null;
+  if (resumeId) {
+    try {
+      const path = roleParam === 'operator' ? `${API_PREFIX}/${resumeId}/resume` : `${API_PREFIX}/${resumeId}`;
+      return await req(roleParam === 'operator' ? 'POST' : 'GET', path, roleParam === 'operator' ? {} : undefined);
+    } catch (err) {
+      if (explicitId || (err.status !== 404 && err.status !== 409)) throw err;
+      writeRef(refKey, null);
+    }
+  }
+  const startKey = saved?.startKey || crypto.randomUUID();
+  writeRef(refKey, { startKey });
+  const started = await req('POST', API_PREFIX, {
+    ...parseTarget(), lessonId: params.get('lessonId') ?? '', lessonVersion: Number(params.get('lessonVersion') ?? 1),
+    ...(params.get('stage') ? { stage: params.get('stage') } : {}), mode: settings.mode, startKey,
+  });
+  writeRef(refKey, { sittingId: started.sitting.id, startKey });
+  return started;
+}
+
+async function start({ restart = false } = {}) {
   startSeq += 1;
   const mine = startSeq;
   acceptSignIn();
   if (mount) { endMount(mount, 'restarted', '', false); mount = null; }
+  setControlsDisabled(false);
   $('role-tag').textContent = roleParam === 'operator' ? 'Operator Preview' : 'Parent Preview';
   const actor = await readSessionActor();
   if (mine !== startSeq) return;
   if (actor === undefined) { $('notice').textContent = 'Could not reach the server.'; $('again').hidden = false; return; }
-  if (!actor) { $('who').textContent = 'Not signed in'; $('notice').textContent = `Sign in as ${roleParam} first.`; return; }
+  if (!actor) { $('who').textContent = 'Not signed in'; $('notice').textContent = `Sign in as ${roleParam} first.`; setControlsDisabled(true); return; }
   $('who').textContent = `Signed in (${actor.role})`;
-  const existingId = params.get('sittingId');
+
+  const refKey = refKeyFor(actor.key);
+  lastRefKey = refKey;
   let started;
   try {
-    started = existingId
-      ? await req('GET', `${API_PREFIX}/${existingId}`)
-      : await req('POST', API_PREFIX, { ...parseTarget(), lessonId: params.get('lessonId') ?? '', lessonVersion: Number(params.get('lessonVersion') ?? 1), ...(params.get('stage') ? { stage: params.get('stage') } : {}), mode: settings.mode });
+    started = await resolveInitialPreview(actor, refKey, restart);
   } catch (err) {
-    if (mine === startSeq) { $('notice').textContent = `Could not start preview (${err.code}).`; $('again').hidden = false; }
+    if (mine === startSeq) {
+      if (err.status === 401) { $('who').textContent = 'Not signed in'; $('notice').textContent = 'Your sign-in ended.'; setControlsDisabled(true); }
+      else { $('notice').textContent = `Could not start preview (${err.code}).`; $('again').hidden = false; }
+    }
     return;
   }
   if (mine !== startSeq) return;
-  mount = createMount(actor, started.sitting, started.draftPass ?? null);
+  mount = createMount(actor, refKey, started.sitting, started.draftPass ?? null);
 }
 
-const stopForSignOut = () => { if (mount) endMount(mount, 'signed-out', 'Your sign-in changed or ended. Sign in again to continue.', false); };
+const stopForSignOut = () => clearForSignOut(mount);
 onSignInChange(stopForSignOut);
-onSignInEnded((sid) => { if (mount && mount.actorSessionId === sid) stopForSignOut(); });
+onSignInEnded((sid) => { if (mount && mount.actorSessionId === sid) clearForSignOut(mount); });
 
-const press = (id, on) => $(id).setAttribute('aria-pressed', String(on));
-$('pause').addEventListener('click', () => { heartbeat(); pauseMount(mount); });
-$('resume').addEventListener('click', () => { heartbeat(); resumeMount(mount); });
+$('pause').addEventListener('click', () => { heartbeat(mount); pauseMount(mount); });
+$('resume').addEventListener('click', () => { heartbeat(mount); resumeMount(mount); });
 $('leave').addEventListener('click', () => leaveMount(mount));
 $('worked-continue').addEventListener('click', () => continueWorked(mount));
-$('again').addEventListener('click', () => { heartbeat(); start(); });
-$('sound').addEventListener('click', () => { heartbeat(); settings.sound = !settings.sound; press('sound', settings.sound); pushSettings(mount); });
-$('calm').addEventListener('click', () => { heartbeat(); settings.mode = settings.mode === 'calm' ? 'fast' : 'calm'; press('calm', settings.mode === 'calm'); pushSettings(mount); });
-$('reduced').addEventListener('click', () => { heartbeat(); settings.reducedMotion = !settings.reducedMotion; press('reduced', settings.reducedMotion); pushSettings(mount); });
+$('again').addEventListener('click', () => {
+  if (params.get('draft') === '1') { if (lastRefKey) writeRef(lastRefKey, null); location.reload(); return; }
+  start({ restart: true });
+});
+$('sound').addEventListener('click', () => { heartbeat(mount); settings.sound = !settings.sound; press('sound', settings.sound); pushSettings(mount); });
+$('calm').addEventListener('click', () => { heartbeat(mount); settings.mode = settings.mode === 'calm' ? 'fast' : 'calm'; press('calm', settings.mode === 'calm'); pushSettings(mount); });
+$('reduced').addEventListener('click', () => { heartbeat(mount); settings.reducedMotion = !settings.reducedMotion; press('reduced', settings.reducedMotion); pushSettings(mount); });
 press('calm', settings.mode === 'calm');
 press('reduced', settings.reducedMotion);
 start();

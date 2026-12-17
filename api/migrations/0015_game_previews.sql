@@ -36,8 +36,10 @@ CREATE TABLE game_preview_sitting (
   theme_id            TEXT,
   theme_version       INTEGER,
   stage_name          TEXT    NOT NULL,
+  entry               TEXT    NOT NULL DEFAULT 'index.html',
   mode                TEXT    NOT NULL CHECK (mode IN ('fast', 'calm')),
   seed                TEXT    NOT NULL,
+  start_key           TEXT,
   pass_hash           TEXT REFERENCES game_draft_pass(pass_hash),
   saved_state         TEXT,
   current_index       INTEGER NOT NULL DEFAULT 0 CHECK (current_index >= 0),
@@ -45,9 +47,11 @@ CREATE TABLE game_preview_sitting (
   finished            INTEGER NOT NULL DEFAULT 0 CHECK (finished IN (0, 1)),
   completion_recorded INTEGER NOT NULL DEFAULT 0 CHECK (completion_recorded IN (0, 1)),
   created_at          INTEGER NOT NULL,
-  completed_at        INTEGER
+  completed_at        INTEGER,
+  ended_at            INTEGER
 );
 CREATE INDEX game_preview_sitting_actor ON game_preview_sitting(actor_role, actor_id, created_at);
+CREATE UNIQUE INDEX game_preview_sitting_start_key ON game_preview_sitting(actor_role, actor_id, start_key) WHERE start_key IS NOT NULL;
 
 CREATE TABLE game_preview_item (
   sitting_id       TEXT    NOT NULL REFERENCES game_preview_sitting(id),

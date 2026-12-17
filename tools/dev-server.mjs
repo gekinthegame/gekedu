@@ -20,6 +20,7 @@ import { importLibraryDrafts } from '../api/src/library.js';
 import { importLessonDrafts } from '../api/src/lessons.js';
 import { importGameDrafts } from '../api/src/games.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
+import { endsIdle, idleEnded } from '../api/src/parent-idle.js';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
@@ -28,8 +29,10 @@ import { createAppGameServer } from './lib/game-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
+const BOUND_SERVERS = [];
 
 function fail(message) {
+  for (const s of BOUND_SERVERS) { try { s.close(); } catch { /* closing */ } }
   console.error(`\nCannot start: ${message}\n`);
   process.exit(2);
 }
@@ -119,21 +122,25 @@ const listen = (server, wanted) => new Promise((resolve, reject) => {
   server.once('error', reject);
   server.listen(wanted, HOST, () => resolve(server.address().port));
 });
-const listenOrFail = (server, wanted, name) => listen(server, wanted).catch((err) => fail(
+const listenOrFail = (server, wanted, name) => listen(server, wanted).then((p) => { BOUND_SERVERS.push(server); return p; }).catch((err) => fail(
   err.code === 'EADDRINUSE'
     ? `${name} port ${wanted} is already in use. If this application is already running (an earlier version included), stop it first (Ctrl+C in its terminal). Nothing was changed.`
     : err.message,
 ));
-// The ports are taken now; the servers answer "starting" until everything below is ready.
+// All three ports are reserved now; the servers answer "starting" until everything below is ready.
 const starting = (req, res) => { res.writeHead(503, { 'content-type': 'text/plain', 'retry-after': '1' }); res.end('starting'); };
 let siteHandler = starting;
 let apiHandler = starting;
+let gameHandler = starting;
 const siteServer = http.createServer((req, res) => siteHandler(req, res));
 const apiServer = http.createServer((req, res) => apiHandler(req, res));
+const gameServer = http.createServer((req, res) => gameHandler(req, res));
 const sitePort = await listenOrFail(siteServer, sitePortWanted, 'site');
 const apiPort = await listenOrFail(apiServer, apiPortWanted, 'API');
+const gamePort = await listenOrFail(gameServer, gamePortWanted, 'game');
 const siteOrigin = `http://localhost:${sitePort}`;
 const apiOrigin = `http://localhost:${apiPort}`;
+const gameOrigin = `http://127.0.0.1:${gamePort}`;
 
 // Settings are checked before the database is opened: a wrong setting changes nothing either.
 let config;
@@ -228,6 +235,81 @@ const TYPES = {
 // A request whose Host header is not this server's own name is refused (DNS-rebinding defence).
 const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.headers.host);
 
+const pendingDraftPasses = new Map();
+const sweepPendingPasses = (nowMs) => {
+  for (const [k, v] of pendingDraftPasses) {
+    if (nowMs - v.createdAt > 60_000) pendingDraftPasses.delete(k);
+  }
+};
+const claimDraftPass = ({ sessionTokenHash, gameId, gameVersion, manifestSha256 }) => {
+  const key = `${sessionTokenHash}:${gameId}:${gameVersion}:${manifestSha256}`;
+  const entry = pendingDraftPasses.get(key);
+  if (!entry) return null;
+  pendingDraftPasses.delete(key);
+  return entry.pass;
+};
+const readCookie = (req, name) => {
+  const raw = req.headers.cookie ?? '';
+  for (const part of raw.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq !== -1 && part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
+  }
+  return null;
+};
+const resolveOperatorCookie = (req, nowMs) => {
+  const token = readCookie(req, 'gek_o');
+  if (!token) return null;
+  const tokenHash = createHash('sha256').update(token, 'utf8').digest('hex');
+  const sess = db.sqlite.prepare(
+    "SELECT rowid, token_hash, public_id, role, created_at, expires_at, COALESCE(active_at, created_at) AS active_at FROM session WHERE token_hash = ? AND role = 'operator'",
+  ).get(tokenHash);
+  if (!sess || sess.expires_at <= nowMs || (endsIdle(sess.role) && idleEnded({ now: nowMs, config }, sess.active_at))) return null;
+  const newer = db.sqlite.prepare(
+    "SELECT 1 FROM session WHERE role = 'operator' AND token_hash <> ? AND (created_at > ? OR (created_at = ? AND rowid > ?))",
+  ).get(sess.token_hash, sess.created_at, sess.created_at, sess.rowid);
+  return newer ? null : sess;
+};
+const entryForManifest = (manifestText) => {
+  try { return JSON.parse(manifestText).entry || 'index.html'; } catch { return 'index.html'; }
+};
+const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
+  const bParam = reqUrl.searchParams.get('b');
+  if (reqUrl.searchParams.get('draft') === '1') {
+    const op = resolveOperatorCookie(req, nowMs);
+    if (!op) return "'none'";
+    let game = null;
+    const sittingId = reqUrl.searchParams.get('sittingId');
+    if (sittingId) {
+      game = db.sqlite.prepare(
+        "SELECT s.game_id, s.game_version, s.manifest_sha256, g.manifest FROM game_preview_sitting s JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version AND g.manifest_sha256 = s.manifest_sha256 WHERE s.id = ? AND s.actor_role = 'operator' AND s.actor_id = ? AND s.ended_at IS NULL",
+      ).get(sittingId, op.public_id);
+    } else {
+      let gId = reqUrl.searchParams.get('gameId') ?? '';
+      let gVer = Number(reqUrl.searchParams.get('gameVersion') ?? 1);
+      if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
+        const [idPart, verPart] = bParam.split('.');
+        gId = idPart; gVer = Number(verPart);
+      }
+      if (gId && Number.isInteger(gVer) && gVer >= 1) {
+        game = db.sqlite.prepare("SELECT game_id, version AS game_version, manifest_sha256, manifest FROM library_game WHERE game_id = ? AND version = ? AND state <> 'withdrawn'").get(gId, gVer);
+      }
+    }
+    if (!game) return "'none'";
+    const entry = entryForManifest(game.manifest);
+    const pass = randomBytes(32).toString('base64url');
+    sweepPendingPasses(nowMs);
+    pendingDraftPasses.set(`${op.token_hash}:${game.game_id}:${game.game_version}:${game.manifest_sha256}`, { pass, createdAt: nowMs });
+    return `${gameOrigin}/draft/${pass}/${entry}`;
+  }
+  if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
+    const [bId, bVer] = bParam.split('.');
+    const row = db.sqlite.prepare("SELECT manifest FROM library_game WHERE game_id = ? AND version = ? AND state = 'released'").get(bId, Number(bVer));
+    const entry = row ? entryForManifest(row.manifest) : 'index.html';
+    return `${gameOrigin}/b/${bId}/${bVer}/${entry}`;
+  }
+  return "'none'";
+};
+
 // site (public, static)
 const serveSite = async (req, res) => {
   const send = (status, type, body) => {
@@ -252,14 +334,7 @@ const serveSite = async (req, res) => {
     if (!verdict.ok) return send(404, 'text/plain', 'not found');
     if (pathname === '/play.html') {
       const reqUrl = new URL(req.url, siteOrigin);
-      const bParam = reqUrl.searchParams.get('b');
-      let frameSrc = "'none'";
-      if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
-        const [bId, bVer] = bParam.split('.');
-        frameSrc = `${gameOrigin}/b/${bId}/${bVer}/index.html`;
-      } else if (reqUrl.searchParams.get('draft') === '1') {
-        frameSrc = `${gameOrigin}/draft/`;
-      }
+      const frameSrc = resolvePlayFrameSrc(req, reqUrl, testControl.now());
       res.writeHead(200, {
         'content-type': TYPES['.html'],
         'cache-control': 'no-store',
@@ -387,7 +462,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, stripeFetch, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -409,8 +484,6 @@ const gameApp = createAppGameServer({
   now: testControl.now,
   themesDir: themeKits || path.join(ROOT, 'assets', 'themes'),
 });
-const gamePort = await listenOrFail(gameApp.server, gamePortWanted, 'game');
-const gameOrigin = `http://127.0.0.1:${gamePort}`;
 gameApp.setOrigin(gameOrigin);
 
 // Unfinished sessions from before the open-check change get their start day (docs/PHASE_2B.md, slice 0).
@@ -419,6 +492,7 @@ await backfillStartDays(db, config.schoolTz);
 // Everything is ready: the three servers start answering.
 siteHandler = serveSite;
 apiHandler = serveApi;
+gameHandler = gameApp.handleRequest;
 
 // Nothing about any family is printed here.
 console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, gameOrigin, dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
@@ -434,4 +508,4 @@ if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
 console.log('  Press Ctrl+C to stop.\n');
 
-shutdown = () => { siteServer.close(); apiServer.close(); gameApp.server.close(); db.close(); process.exit(0); };
+shutdown = () => { siteServer.close(); apiServer.close(); gameServer.close(); db.close(); process.exit(0); };

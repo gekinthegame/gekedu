@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, lstatSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ITEM_TYPES, MODES } from '../harness/protocol.mjs';
+import { ITEM_TYPES, MODES } from '../site/js/game-protocol.js';
 
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 

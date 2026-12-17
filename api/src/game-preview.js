@@ -1,13 +1,9 @@
-// Lesson format part L5b (docs/LESSON_FORMAT_L5.md sections 4 and 5): operator and parent
-// game preview sittings, draft preview passes, server-side marking, timeout no-clock rules,
-// and worked-answer persistence. Zero family/child tables are read or written here (G9), and
-// api/src/ never imports tools/lesson (K12: lessonDealing & lessonMarking come via env).
 import { HttpError } from './http.js';
 import { randomToken, sha256Hex } from './util.js';
 import { shared, crossFamily } from './scope.js';
 import { fromBase64, pinOf } from './lessons.js';
 import { gameRow, bindings } from './game-bindings.js';
-import { recordCompletedPreview } from './games.js';
+import { previewReceiptStmt } from './games.js';
 import { workedAnswer } from './game-worked.js';
 import { canonical } from './canonical.js';
 
@@ -22,9 +18,7 @@ function parseVersion(value) {
   return n;
 }
 
-function actorIdentity(c, role) {
-  return role === 'operator' ? c.session.publicId : c.session.familyId;
-}
+const actorIdentity = (c, role) => (role === 'operator' ? c.session.publicId : c.session.familyId);
 
 async function lessonFileJson(db, lessonId, version, filePath) {
   const row = await db.first(
@@ -60,14 +54,8 @@ function prepareDealtItems(c, lessonRow, lessonJson, stageName, gameRowData, see
         throw new HttpError(409, 'unsupported_game_item');
       }
       built.push({
-        idx: built.length,
-        itemId: `p-${built.length + 1}-${randomToken(4)}`,
-        identity,
-        role,
-        itemType: q.type,
-        prompt: q.prompt,
-        data: q.data,
-        hint: q.hint ?? null,
+        idx: built.length, itemId: `p-${built.length + 1}-${randomToken(4)}`,
+        identity, role, itemType: q.type, prompt: q.prompt, data: q.data, hint: q.hint ?? null,
       });
     }
   });
@@ -78,69 +66,77 @@ function prepareDealtItems(c, lessonRow, lessonJson, stageName, gameRowData, see
 function itemPayload(row, sitting) {
   if (!row) return null;
   return {
-    itemId: row.item_id,
-    itemType: row.item_type,
-    prompt: row.prompt,
-    data: JSON.parse(row.data_json),
-    tryNumber: row.tries_used + 1,
-    role: row.role,
-    index: row.idx + 1,
-    of: sitting.item_count,
+    itemId: row.item_id, itemType: row.item_type, prompt: row.prompt,
+    data: JSON.parse(row.data_json), tryNumber: row.tries_used + 1,
+    role: row.role, index: row.idx + 1, of: sitting.item_count,
   };
 }
 
-function sittingView(sitting, items) {
+function sittingView(sitting, items, env) {
   const active = sitting.finished ? null : items.find((it) => it.idx === sitting.current_index) ?? null;
   const pendingWorked = active && active.pending_continue === 1 && active.worked_json
     ? JSON.parse(active.worked_json)
     : null;
+  const theme = sitting.theme_id ? {
+    id: sitting.theme_id,
+    version: sitting.theme_version,
+    files: env?.themeFiles?.(sitting.theme_id, sitting.theme_version) ?? [],
+  } : null;
   return {
     id: sitting.id,
     actorRole: sitting.actor_role,
     gameId: sitting.game_id,
     gameVersion: sitting.game_version,
     manifestSha256: sitting.manifest_sha256,
+    entry: sitting.entry || 'index.html',
     lessonId: sitting.lesson_id,
     lessonVersion: sitting.lesson_version,
     lessonSha256: sitting.lesson_sha256,
-    theme: sitting.theme_id ? { id: sitting.theme_id, version: sitting.theme_version } : null,
+    theme,
     stageName: sitting.stage_name,
+    itemTypes: [...new Set(items.map((it) => it.item_type))],
     mode: sitting.mode,
     done: sitting.current_index,
     total: sitting.item_count,
     finished: sitting.finished === 1,
+    ended: sitting.ended_at !== null,
     completionRecorded: sitting.completion_recorded === 1,
     savedState: sitting.saved_state ? JSON.parse(sitting.saved_state) : null,
     item: pendingWorked ? null : itemPayload(active, sitting),
     noClock: active ? active.no_clock === 1 : false,
     pendingContinue: Boolean(pendingWorked),
+    pendingContinueItemId: pendingWorked ? active.item_id : null,
     worked: pendingWorked,
   };
 }
 
-async function loadSitting(c, actorRole) {
+async function verifyActiveDraftPass(c, db, passHash) {
+  const pass = await db.first('SELECT * FROM game_draft_pass WHERE pass_hash = ?', passHash);
+  if (!pass || pass.revoked_at !== null || pass.expires_at <= c.now || pass.session_token_hash !== c.session.tokenHash) {
+    throw new HttpError(409, 'preview_ended');
+  }
+  const opDb = crossFamily(c.db, 'operator');
+  const sess = await opDb.first('SELECT rowid, created_at FROM session WHERE token_hash = ?', pass.session_token_hash);
+  if (!sess) throw new HttpError(409, 'preview_ended');
+  const newer = await opDb.first(
+    "SELECT 1 FROM session WHERE role = 'operator' AND token_hash <> ? AND (created_at > ? OR (created_at = ? AND rowid > ?))",
+    pass.session_token_hash, sess.created_at, sess.created_at, sess.rowid,
+  );
+  if (newer) throw new HttpError(409, 'preview_ended');
+  return pass;
+}
+
+async function loadSitting(c, actorRole, { allowEndedRead = false } = {}) {
   const db = shared(c.db);
   const sitting = await db.first(
     'SELECT * FROM game_preview_sitting WHERE id = ? AND actor_role = ? AND actor_id = ?',
     c.params.id, actorRole, actorIdentity(c, actorRole),
   );
   if (!sitting) throw new HttpError(404, 'not_found');
-  if (sitting.pass_hash) {
-    const pass = await db.first('SELECT expires_at, revoked_at, session_token_hash FROM game_draft_pass WHERE pass_hash = ?', sitting.pass_hash);
-    if (!pass || pass.revoked_at !== null || pass.expires_at <= c.now || pass.session_token_hash !== c.session.tokenHash) {
-      throw new HttpError(409, 'preview_ended');
-    }
-    const opDb = crossFamily(c.db, 'operator');
-    const sess = await opDb.first('SELECT rowid, created_at FROM session WHERE token_hash = ?', pass.session_token_hash);
-    if (!sess) throw new HttpError(409, 'preview_ended');
-    const newer = await opDb.first(
-      "SELECT 1 FROM session WHERE role = 'operator' AND token_hash <> ? AND (created_at > ? OR (created_at = ? AND rowid > ?))",
-      pass.session_token_hash, sess.created_at, sess.created_at, sess.rowid,
-    );
-    if (newer) throw new HttpError(409, 'preview_ended');
-  }
+  if (!allowEndedRead && sitting.ended_at !== null) throw new HttpError(409, 'preview_ended');
+  const pass = sitting.pass_hash ? await verifyActiveDraftPass(c, db, sitting.pass_hash) : null;
   const items = await db.all('SELECT * FROM game_preview_item WHERE sitting_id = ? ORDER BY idx', sitting.id);
-  return { db, sitting, items };
+  return { db, sitting, items, pass };
 }
 
 async function resolveStartTarget(c, db, actorRole) {
@@ -160,20 +156,66 @@ async function resolveStartTarget(c, db, actorRole) {
   if (actorRole === 'parent') {
     if (game.state !== 'released') throw new HttpError(404, 'not_found');
     const offered = await bindings(db, { lesson, releasedOnly: true });
-    const match = offered.find((b) => b.gameId === gameId && b.version === gVer && b.manifestSha256 === game.manifest_sha256);
-    if (!match) throw new HttpError(409, 'game_not_offered');
+    if (!offered.some((b) => b.gameId === gameId && b.version === gVer && b.manifestSha256 === game.manifest_sha256)) {
+      throw new HttpError(409, 'game_not_offered');
+    }
   }
-
   const lessonJson = await lessonFileJson(db, lessonId, lVer, 'lesson.json');
   const pin = await pinOf(db, lesson);
   if (pin && pin.gameId !== gameId) throw new HttpError(409, 'wrong_game_for_lesson');
-  return { lesson, lessonJson, game, chosenMode, stageName: typeof stage === 'string' ? stage : null };
+  const entry = JSON.parse(game.manifest).entry || 'index.html';
+  return { lesson, lessonJson, game, entry, chosenMode, stageName: typeof stage === 'string' ? stage : null };
+}
+
+function claimOrMakePass(c, sitting) {
+  return c.env.claimDraftPass?.({
+    sessionTokenHash: c.session.tokenHash,
+    gameId: sitting.game_id,
+    gameVersion: sitting.game_version,
+    manifestSha256: sitting.manifest_sha256,
+  }) ?? randomToken(32);
+}
+
+async function resumeOperatorSitting(c, db, sitting, oldPass) {
+  const newPass = claimOrMakePass(c, sitting);
+  const newHash = await sha256Hex(newPass);
+  await db.batch([
+    db.stmt('UPDATE game_draft_pass SET revoked_at = COALESCE(revoked_at, ?) WHERE pass_hash = ?', c.now, oldPass.pass_hash),
+    db.stmt(
+      `INSERT INTO game_draft_pass (pass_hash, owner_public_id, session_token_hash, game_id, game_version, manifest_sha256, theme_id, theme_version, created_at, expires_at, revoked_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
+      newHash, c.session.publicId, c.session.tokenHash, sitting.game_id, sitting.game_version, sitting.manifest_sha256,
+      sitting.theme_id, sitting.theme_version, c.now, oldPass.expires_at,
+    ),
+    db.stmt('UPDATE game_preview_sitting SET pass_hash = ? WHERE id = ?', newHash, sitting.id),
+  ]);
+  const fresh = await loadSitting({ ...c, params: { id: sitting.id } }, 'operator');
+  return { sitting: sittingView(fresh.sitting, fresh.items, c.env), draftPass: newPass };
 }
 
 async function startPreview(c, actorRole) {
   if (!c.env.lessonDealing || !c.env.lessonMarking) throw new HttpError(409, 'content_unavailable');
+  const startKey = c.body.startKey ?? null;
+  if (startKey !== null && (typeof startKey !== 'string' || !UUID_OR_ID.test(startKey))) throw new HttpError(400, 'invalid_request');
   const db = shared(c.db);
-  const { lesson, lessonJson, game, chosenMode, stageName } = await resolveStartTarget(c, db, actorRole);
+  const { lesson, lessonJson, game, entry, chosenMode, stageName } = await resolveStartTarget(c, db, actorRole);
+
+  if (startKey) {
+    const existing = await db.first(
+      'SELECT * FROM game_preview_sitting WHERE actor_role = ? AND actor_id = ? AND start_key = ? AND ended_at IS NULL',
+      actorRole, actorIdentity(c, actorRole), startKey,
+    );
+    if (existing && existing.game_id === game.game_id && existing.game_version === game.version
+      && existing.lesson_id === lesson.lesson_id && existing.lesson_version === lesson.version) {
+      if (actorRole === 'operator') {
+        const loaded = await loadSitting({ ...c, params: { id: existing.id } }, 'operator');
+        return resumeOperatorSitting(c, db, loaded.sitting, loaded.pass);
+      }
+      const items = await db.all('SELECT * FROM game_preview_item WHERE sitting_id = ? ORDER BY idx', existing.id);
+      return { sitting: sittingView(existing, items, c.env) };
+    }
+  }
+
   const seed = randomToken(16);
   const dealt = prepareDealtItems(c, lesson, lessonJson, stageName, game, seed);
   const sittingId = randomToken(16);
@@ -184,7 +226,7 @@ async function startPreview(c, actorRole) {
   let passHash = null;
 
   if (actorRole === 'operator') {
-    draftPass = randomToken(32);
+    draftPass = claimOrMakePass(c, { game_id: game.game_id, game_version: game.version, manifest_sha256: game.manifest_sha256 });
     passHash = await sha256Hex(draftPass);
     stmts.push(
       db.stmt('UPDATE game_draft_pass SET revoked_at = ? WHERE revoked_at IS NULL AND session_token_hash <> ?', c.now, c.session.tokenHash),
@@ -201,12 +243,12 @@ async function startPreview(c, actorRole) {
     db.stmt(
       `INSERT INTO game_preview_sitting
          (id, actor_role, actor_id, game_id, game_version, manifest_sha256, lesson_id, lesson_version, lesson_sha256,
-          theme_id, theme_version, stage_name, mode, seed, pass_hash, saved_state, current_index, item_count,
-          finished, completion_recorded, created_at, completed_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, ?, 0, 0, ?, NULL)`,
+          theme_id, theme_version, stage_name, entry, mode, seed, start_key, pass_hash, saved_state, current_index, item_count,
+          finished, completion_recorded, created_at, completed_at, ended_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, ?, 0, 0, ?, NULL, NULL)`,
       sittingId, actorRole, actorIdentity(c, actorRole), game.game_id, game.version, game.manifest_sha256,
-      lesson.lesson_id, lesson.version, lesson.sha256, themeId, themeVersion, dealt.stageName,
-      chosenMode, seed, passHash, dealt.items.length, c.now,
+      lesson.lesson_id, lesson.version, lesson.sha256, themeId, themeVersion, dealt.stageName, entry,
+      chosenMode, seed, startKey, passHash, dealt.items.length, c.now,
     ),
     ...dealt.items.map((it) => db.stmt(
       `INSERT INTO game_preview_item
@@ -217,26 +259,30 @@ async function startPreview(c, actorRole) {
   );
   await db.batch(stmts);
   const loaded = await loadSitting({ ...c, params: { id: sittingId } }, actorRole);
-  return { sitting: sittingView(loaded.sitting, loaded.items), ...(draftPass ? { draftPass } : {}) };
+  return { sitting: sittingView(loaded.sitting, loaded.items, c.env), ...(draftPass ? { draftPass } : {}) };
 }
 
-async function finishOperatorPreviewIfDone(db, sitting, now) {
-  if (sitting.actor_role !== 'operator' || sitting.completion_recorded === 1) return false;
-  const previewId = await recordCompletedPreview(db._raw, {
-    madeBy: sitting.actor_id,
-    gameId: sitting.game_id,
-    gameVersion: sitting.game_version,
-    manifestSha256: sitting.manifest_sha256,
-    lessonId: sitting.lesson_id,
-    lessonVersion: sitting.lesson_version,
-    lessonSha256: sitting.lesson_sha256,
-    now,
-  });
-  if (previewId) {
-    await db.run('UPDATE game_preview_sitting SET completion_recorded = 1 WHERE id = ?', sitting.id);
-    return true;
-  }
-  return false;
+function completionStmts(c, db, sitting) {
+  if (sitting.actor_role !== 'operator' || sitting.completion_recorded === 1) return [];
+  const receiptId = `gp-${sitting.id}`;
+  return [
+    previewReceiptStmt(c.db, {
+      id: receiptId, madeBy: sitting.actor_id, gameId: sitting.game_id, gameVersion: sitting.game_version,
+      manifestSha256: sitting.manifest_sha256, lessonId: sitting.lesson_id, lessonVersion: sitting.lesson_version,
+      lessonSha256: sitting.lesson_sha256, now: c.now,
+    }),
+    db.stmt(
+      `UPDATE game_preview_sitting
+          SET completion_recorded = CASE WHEN EXISTS (
+            SELECT 1 FROM library_game_preview
+             WHERE id = ? AND game_id = ? AND game_version = ? AND manifest_sha256 = ?
+               AND lesson_id = ? AND lesson_version = ? AND lesson_sha256 = ?
+          ) THEN 1 ELSE 0 END
+        WHERE id = ?`,
+      receiptId, sitting.game_id, sitting.game_version, sitting.manifest_sha256,
+      sitting.lesson_id, sitting.lesson_version, sitting.lesson_sha256, sitting.id,
+    ),
+  ];
 }
 
 async function recordAttempt(c, actorRole) {
@@ -247,10 +293,7 @@ async function recordAttempt(c, actorRole) {
   if (!c.env.lessonMarking) throw new HttpError(409, 'content_unavailable');
   const { db, sitting, items } = await loadSitting(c, actorRole);
   const canonicalValue = canonical(value);
-  const existing = await db.first(
-    'SELECT * FROM game_preview_try WHERE sitting_id = ? AND attempt_id = ?',
-    sitting.id, attemptId,
-  );
+  const existing = await db.first('SELECT * FROM game_preview_try WHERE sitting_id = ? AND attempt_id = ?', sitting.id, attemptId);
   if (existing) {
     if (existing.item_id !== itemId || existing.canonical_value !== canonicalValue) throw new HttpError(409, 'attempt_id_conflict');
     const worked = existing.worked_json ? JSON.parse(existing.worked_json) : null;
@@ -266,7 +309,6 @@ async function recordAttempt(c, actorRole) {
   if (!item || item.item_id !== itemId || item.settled === 1 || item.pending_continue === 1) {
     throw new HttpError(409, 'not_the_current_item');
   }
-
   const keyEntries = (await lessonFileJson(db, sitting.lesson_id, sitting.lesson_version, 'key.json')).entries;
   const keyEntry = keyEntries[item.identity];
   const question = { id: item.item_id, type: item.item_type, data: JSON.parse(item.data_json) };
@@ -296,8 +338,8 @@ async function recordAttempt(c, actorRole) {
       'UPDATE game_preview_sitting SET current_index = ?, finished = ?, completed_at = ? WHERE id = ?',
       advanceIndex, isFinished ? 1 : 0, isFinished ? c.now : null, sitting.id,
     ),
+    ...(isFinished ? completionStmts(c, db, sitting) : []),
   ]);
-  if (isFinished) await finishOperatorPreviewIfDone({ ...db, _raw: c.db }, sitting, c.now);
   return {
     saved: true, attemptId, itemId, tryNumber, correct: marked.correct, done, pendingContinue,
     ...(worked ? { worked, ...(worked.gameMessage ? { reveal: worked.gameMessage } : {}) } : {}),
@@ -305,19 +347,27 @@ async function recordAttempt(c, actorRole) {
 }
 
 async function ackContinue(c, actorRole) {
+  const { itemId } = c.body;
+  if (typeof itemId !== 'string' || !ID_RE.test(itemId)) throw new HttpError(400, 'invalid_request');
   const { db, sitting, items } = await loadSitting(c, actorRole);
-  const item = items.find((it) => it.idx === sitting.current_index);
-  if (item && item.pending_continue === 1) {
-    const nextIdx = sitting.current_index + 1;
-    const doneAll = nextIdx >= sitting.item_count;
-    await db.batch([
-      db.stmt('UPDATE game_preview_item SET pending_continue = 0 WHERE sitting_id = ? AND item_id = ?', sitting.id, item.item_id),
-      db.stmt('UPDATE game_preview_sitting SET current_index = ?, finished = ?, completed_at = ? WHERE id = ?', nextIdx, doneAll ? 1 : 0, doneAll ? c.now : null, sitting.id),
-    ]);
-    if (doneAll) await finishOperatorPreviewIfDone({ ...db, _raw: c.db }, sitting, c.now);
+  const target = items.find((it) => it.item_id === itemId);
+  if (!target) throw new HttpError(404, 'not_found');
+  if (target.idx < sitting.current_index) {
+    if (target.worked_json) return { sitting: sittingView(sitting, items, c.env), replayed: true };
+    throw new HttpError(409, 'not_pending_continue');
   }
+  if (target.idx !== sitting.current_index || target.pending_continue !== 1) {
+    throw new HttpError(409, 'not_pending_continue');
+  }
+  const nextIdx = sitting.current_index + 1;
+  const doneAll = nextIdx >= sitting.item_count;
+  await db.batch([
+    db.stmt('UPDATE game_preview_item SET pending_continue = 0 WHERE sitting_id = ? AND item_id = ?', sitting.id, target.item_id),
+    db.stmt('UPDATE game_preview_sitting SET current_index = ?, finished = ?, completed_at = ? WHERE id = ?', nextIdx, doneAll ? 1 : 0, doneAll ? c.now : null, sitting.id),
+    ...(doneAll ? completionStmts(c, db, sitting) : []),
+  ]);
   const fresh = await loadSitting(c, actorRole);
-  return { sitting: sittingView(fresh.sitting, fresh.items) };
+  return { sitting: sittingView(fresh.sitting, fresh.items, c.env) };
 }
 
 async function skipTimeout(c, actorRole) {
@@ -351,10 +401,10 @@ async function saveDecoration(c, actorRole) {
 }
 
 async function endPreview(c, actorRole) {
-  const { db, sitting } = await loadSitting(c, actorRole);
-  if (sitting.pass_hash) {
-    await db.run('UPDATE game_draft_pass SET revoked_at = COALESCE(revoked_at, ?) WHERE pass_hash = ?', c.now, sitting.pass_hash);
-  }
+  const { db, sitting } = await loadSitting(c, actorRole, { allowEndedRead: true });
+  const stmts = [db.stmt('UPDATE game_preview_sitting SET ended_at = COALESCE(ended_at, ?) WHERE id = ?', c.now, sitting.id)];
+  if (sitting.pass_hash) stmts.push(db.stmt('UPDATE game_draft_pass SET revoked_at = COALESCE(revoked_at, ?) WHERE pass_hash = ?', c.now, sitting.pass_hash));
+  await db.batch(stmts);
   return { ok: true };
 }
 
@@ -363,7 +413,7 @@ export function registerGamePreviews({ route, OPERATOR, PARENT }) {
     route('POST', prefix, role, (c) => startPreview(c, actorRole));
     route('GET', `${prefix}/:id`, role, async (c) => {
       const { sitting, items } = await loadSitting(c, actorRole);
-      return { sitting: sittingView(sitting, items) };
+      return { sitting: sittingView(sitting, items, c.env) };
     });
     route('POST', `${prefix}/:id/attempts`, role, (c) => recordAttempt(c, actorRole));
     route('POST', `${prefix}/:id/continue`, role, (c) => ackContinue(c, actorRole));
@@ -372,7 +422,10 @@ export function registerGamePreviews({ route, OPERATOR, PARENT }) {
     route('POST', `${prefix}/:id/state`, role, (c) => saveDecoration(c, actorRole));
     route('POST', `${prefix}/:id/end`, role, (c) => endPreview(c, actorRole));
   };
-
   mountRole('/api/operator/game-previews', OPERATOR, 'operator');
+  route('POST', '/api/operator/game-previews/:id/resume', OPERATOR, async (c) => {
+    const { db, sitting, pass } = await loadSitting(c, 'operator');
+    return resumeOperatorSitting(c, db, sitting, pass);
+  });
   mountRole('/api/parent/game-previews', PARENT, 'parent');
 }

@@ -135,6 +135,7 @@ const WHO = {
   'POST /api/operator/game-previews/:id/attempts': ['operator'], 'POST /api/operator/game-previews/:id/continue': ['operator'],
   'POST /api/operator/game-previews/:id/skip': ['operator'], 'POST /api/operator/game-previews/:id/hint': ['operator'],
   'POST /api/operator/game-previews/:id/state': ['operator'], 'POST /api/operator/game-previews/:id/end': ['operator'],
+  'POST /api/operator/game-previews/:id/resume': ['operator'],
   'POST /api/parent/game-previews': ['parent'], 'GET /api/parent/game-previews/:id': ['parent'],
   'POST /api/parent/game-previews/:id/attempts': ['parent'], 'POST /api/parent/game-previews/:id/continue': ['parent'],
   'POST /api/parent/game-previews/:id/skip': ['parent'], 'POST /api/parent/game-previews/:id/hint': ['parent'],
