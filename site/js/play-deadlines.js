@@ -1,8 +1,10 @@
 import { req } from './play-ui.js';
 
 export const UNTIL_KEY = { parent: 'gek_parent_until_v1', operator: 'gek_operator_until_v1' };
+export const CLEARED_KEY = { parent: 'gek_parent_cleared_v1', operator: 'gek_operator_cleared_v1' };
 
 const MAX_TIMER_MS = 2_000_000;
+const lockNameFor = (session) => `gek_parent_shown_${session}`;
 
 let monoTime = Date.now();
 let seenClock = monoTime;
@@ -33,6 +35,73 @@ export async function readSessionActor(roleParam, nowFn = monoNow) {
       : null;
   } catch {
     return undefined;
+  }
+}
+
+/** True if this exact sign-in was cleared on this browser after its idle limit. */
+export function wasCleared(roleParam, session) {
+  if (!session) return false;
+  try { return JSON.parse(localStorage.getItem(CLEARED_KEY[roleParam]))?.session === session; } catch { return false; }
+}
+
+/** Records that this sign-in's screen was cleared here so reload cannot reopen an unconfirmed cookie. */
+export function markCleared(roleParam, session) {
+  if (!session) return;
+  try { localStorage.setItem(CLEARED_KEY[roleParam], JSON.stringify({ session })); } catch { /* storage refused */ }
+}
+
+/** Clears the local lock for this exact sign-in after the server confirms active use in this tab. */
+export function reopenCleared(roleParam, session) {
+  try { if (wasCleared(roleParam, session)) localStorage.removeItem(CLEARED_KEY[roleParam]); } catch { /* storage refused */ }
+}
+
+/** Calls `handler` when another tab lifts the cleared-session lock for `roleParam`. */
+export function onReopened(roleParam, handler) {
+  window.addEventListener('storage', (event) => {
+    if (event.key === CLEARED_KEY[roleParam] && event.newValue === null) handler();
+  });
+}
+
+/** Holds a shared Web Lock while a tab shows `session`, returning a release function. */
+export function holdShownLock(session) {
+  if (!session) return null;
+  let letGo = null;
+  const held = new Promise((release) => { letGo = release; });
+  navigator.locks?.request(lockNameFor(session), { mode: 'shared' }, () => held)
+    .catch(() => { /* no locks here: other tabs take this one for closed */ });
+  return () => { letGo?.(); letGo = null; };
+}
+
+/** True if another tab currently holds the shared shown lock for `session`. */
+export async function isShownElsewhere(session) {
+  if (!session) return false;
+  try {
+    return (await navigator.locks.query()).held.some((lock) => lock.name === lockNameFor(session));
+  } catch {
+    return false;
+  }
+}
+
+/** Ends one named sign-in on the server without disturbing a newer sign-in. */
+export function endClearedSession(roleParam, session, requestFn = req) {
+  return requestFn('POST', '/api/logout', roleParam === 'operator' ? { session, operator: true } : { session });
+}
+
+/** Enforces the shared cleared-session lock before admitting a session to preview or re-check. */
+export async function admitSession(roleParam, session, {
+  checkCleared = wasCleared,
+  shownElsewhere = isShownElsewhere,
+  endSession = endClearedSession,
+} = {}) {
+  if (!session || !checkCleared(roleParam, session)) return 'open';
+  const shown = await shownElsewhere(session);
+  if (!checkCleared(roleParam, session)) return 'again';
+  if (shown) return 'passkey';
+  try {
+    await endSession(roleParam, session);
+    return 'again';
+  } catch {
+    return 'blocked';
   }
 }
 
@@ -70,6 +139,8 @@ export function createDeadlineWatchers({
   requestFn = req,
   readStorage = readStoredUntil,
   writeStorage = writeStoredUntil,
+  markClearedFn = markCleared,
+  reopenClearedFn = reopenCleared,
 }) {
   function syncFromTabs(m) {
     if (!m || m.closed || m.idleUntil === null) return false;
@@ -87,7 +158,8 @@ export function createDeadlineWatchers({
     syncFromTabs(m);
     const now = nowFn();
     if (m.idleUntil !== null && now >= m.idleUntil) {
-      onSignOut(m);
+      markClearedFn(roleParam, m.actorSessionId);
+      onSignOut(m, 'This page was closed. Sign in again to continue.');
       return false;
     }
     if (roleParam === 'operator' && m.draftUntil !== null && now >= m.draftUntil) {
@@ -167,6 +239,7 @@ export function createDeadlineWatchers({
     requestFn('POST', activePath, { session: m.actorSessionId })
       .then((data) => {
         if (!enforceDeadlines(m)) return;
+        reopenClearedFn(roleParam, m.actorSessionId);
         if (data?.idle) scheduleIdleTimer(m, data.idle, sentAt);
         if (!m.closed && roleParam === 'operator') checkDraftDeadline(m);
       })

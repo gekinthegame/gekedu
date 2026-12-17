@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createDeadlineWatchers } from '../../site/js/play-deadlines.js';
+import { createDeadlineWatchers, admitSession } from '../../site/js/play-deadlines.js';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const tick = () => new Promise((resolve) => setImmediate(resolve));
@@ -272,7 +272,7 @@ test('L5B-2 (operator): draft deadline expires locally when offline and rejects 
       writeStorage: () => {},
     });
 
-    watchers.scheduleIdleTimer(m, { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, 3000);
+    watchers.scheduleIdleTimer(m, { limitMs: 1000, leftMs: 1000, endsInMs: 5000 }, 3000);
     watchers.scheduleDraftTimer(m, 120, 3000);
     // Out-of-order older draft reply must be ignored.
     watchers.scheduleDraftTimer(m, 9000, 2900);
@@ -291,3 +291,139 @@ test('L5B-2 (operator): draft deadline expires locally when offline and rejects 
     closeMount(m);
   }
 });
+
+for (const roleParam of ['parent', 'operator']) {
+  test(`L5B-2 (${roleParam}): idle expiry marks cleared-session lock before sign-out; draft expiry does not`, () => {
+    let t = 1000;
+    const order = [];
+    const mIdle = makeMount(roleParam, 'sess-idle');
+    const mDraft = makeMount(roleParam, 'sess-draft');
+    try {
+      const watchers = createDeadlineWatchers({
+        roleParam,
+        apiPrefix: `/api/${roleParam}/game-previews`,
+        activePath: `/api/${roleParam}/active`,
+        signInChangedElsewhere: () => false,
+        onSignOut: (target) => { closeMount(target); order.push(['signout', target.actorSessionId]); },
+        onDraftExpired: (target) => { closeMount(target); order.push(['draft', target.actorSessionId]); },
+        onLostConnection: () => {},
+        nowFn: () => t,
+        readActor: async () => null,
+        requestFn: async () => ({}),
+        readStorage: () => null,
+        writeStorage: () => {},
+        markClearedFn: (role, sid) => { order.push(['mark', role, sid]); },
+        reopenClearedFn: () => {},
+      });
+
+      watchers.scheduleIdleTimer(mIdle, { limitMs: 500, leftMs: 100, endsInMs: 5000 }, 1000);
+      t = 1110;
+      assert.equal(watchers.enforceDeadlines(mIdle), false);
+      assert.deepEqual(order, [['mark', roleParam, 'sess-idle'], ['signout', 'sess-idle']]);
+
+      if (roleParam === 'operator') {
+        order.length = 0;
+        watchers.scheduleIdleTimer(mDraft, { limitMs: 5000, leftMs: 5000, endsInMs: 10000 }, 1110);
+        watchers.scheduleDraftTimer(mDraft, 50, 1110);
+        t = 1170;
+        assert.equal(watchers.enforceDeadlines(mDraft), false);
+        assert.deepEqual(order, [['draft', 'sess-draft']]);
+      }
+    } finally {
+      closeMount(mIdle);
+      closeMount(mDraft);
+    }
+  });
+
+  test(`L5B-2 (${roleParam}): admitSession respects cleared lock, active tab Web Lock, reopen race, and offline logout`, async () => {
+    const ended = [];
+    let cleared = null;
+    let shown = false;
+    let liftDuringCheck = false;
+    let offline = false;
+
+    const opts = {
+      checkCleared: (_role, sid) => cleared === sid,
+      shownElsewhere: async () => {
+        if (liftDuringCheck) cleared = null;
+        return shown;
+      },
+      endSession: async (role, sid) => {
+        if (offline) throw new Error('offline');
+        ended.push([role, sid]);
+      },
+    };
+
+    assert.equal(await admitSession(roleParam, 'sess-1', opts), 'open');
+
+    // Cleared for an older session never blocks a newer session.
+    cleared = 'sess-old';
+    assert.equal(await admitSession(roleParam, 'sess-new', opts), 'open');
+
+    // Cleared and shown in another active tab -> passkey without ending server session.
+    cleared = 'sess-1';
+    shown = true;
+    assert.equal(await admitSession(roleParam, 'sess-1', opts), 'passkey');
+    assert.equal(ended.length, 0);
+
+    // Cleared and no other tab holds lock -> ends exact session and retries.
+    shown = false;
+    assert.equal(await admitSession(roleParam, 'sess-1', opts), 'again');
+    assert.deepEqual(ended, [[roleParam, 'sess-1']]);
+
+    // Lock lifted while checking -> returns again without ending session.
+    liftDuringCheck = true;
+    assert.equal(await admitSession(roleParam, 'sess-1', opts), 'again');
+    assert.equal(ended.length, 1);
+
+    // Offline logout failure -> stays blocked.
+    liftDuringCheck = false;
+    cleared = 'sess-1';
+    offline = true;
+    assert.equal(await admitSession(roleParam, 'sess-1', opts), 'blocked');
+  });
+
+  test(`L5B-2 (${roleParam}): active heartbeat reopens cleared lock only while mount is live`, async () => {
+    let t = 1000;
+    let releaseBeat;
+    const reopened = [];
+    const m = makeMount(roleParam, 'sess-live');
+    try {
+      const watchers = createDeadlineWatchers({
+        roleParam,
+        apiPrefix: `/api/${roleParam}/game-previews`,
+        activePath: `/api/${roleParam}/active`,
+        signInChangedElsewhere: () => false,
+        onSignOut: (target) => { closeMount(target); },
+        onDraftExpired: () => {},
+        onLostConnection: () => {},
+        nowFn: () => t,
+        readActor: async () => null,
+        requestFn: () => new Promise((resolve) => { releaseBeat = resolve; }),
+        readStorage: () => null,
+        writeStorage: () => {},
+        markClearedFn: () => {},
+        reopenClearedFn: (role, sid) => { reopened.push([role, sid]); },
+      });
+
+      watchers.scheduleIdleTimer(m, { limitMs: 1000, leftMs: 500, endsInMs: 5000 }, 1000);
+      watchers.heartbeat(m);
+      await tick();
+      releaseBeat({ ok: true, idle: { limitMs: 1000, leftMs: 1000, endsInMs: 5000 } });
+      await tick();
+      assert.deepEqual(reopened, [[roleParam, 'sess-live']]);
+
+      // Late heartbeat reply arriving after mount expired/closed must NOT reopen lock.
+      reopened.length = 0;
+      watchers.heartbeat(m);
+      await tick();
+      t = 2500;
+      assert.equal(watchers.enforceDeadlines(m), false);
+      releaseBeat({ ok: true, idle: { limitMs: 1000, leftMs: 1000, endsInMs: 5000 } });
+      await tick();
+      assert.deepEqual(reopened, []);
+    } finally {
+      closeMount(m);
+    }
+  });
+}

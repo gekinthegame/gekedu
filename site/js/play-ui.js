@@ -119,6 +119,37 @@ export function setPauseUi(paused) {
   $('resume').hidden = !paused;
 }
 
+export function pauseMountUi(m, send) {
+  if (!m || m.closed || m.paused || m.state === 'connecting' || m.state === 'starting') return;
+  if (!m.workedPaused) send(m, 'pause');
+  m.paused = true;
+  m.workedPaused = false;
+  setPauseUi(true);
+  $('resume').focus();
+}
+
+export function resumeMountUi(m, send) {
+  if (!m || m.closed || !m.paused) return;
+  m.paused = false;
+  setPauseUi(false);
+  if (m.pendingContinue) { m.workedPaused = true; reclaimWorkedFocus(m); return; }
+  send(m, 'resume');
+  m.frame.focus();
+}
+
+export function wireMountFrame(m, readyMs, onMessage, onError) {
+  m.frame.addEventListener('load', () => {
+    m.loads += 1;
+    if (m.closed) return;
+    if (m.loads > 1) { onError('reloaded', 'The preview stopped because the frame reloaded.'); return; }
+    const channel = new MessageChannel();
+    m.port = channel.port1;
+    m.port.onmessage = (event) => onMessage(event.data);
+    m.frame.contentWindow.postMessage({ gek: 1, type: 'connect' }, '*', [channel.port2]);
+    m.readyTimer = setTimeout(() => onError('not-ready', 'The game did not answer in time.'), readyMs);
+  });
+}
+
 export function clearSignedOutUi(notice) {
   hideWorkedPanel();
   $('live').textContent = '';
@@ -130,6 +161,13 @@ export function clearSignedOutUi(notice) {
 }
 
 export function resetMountUi(m, message, allowRetry, signedOut) {
+  clearTimeout(m.readyTimer);
+  clearTimeout(m.waitingTimer);
+  clearTimeout(m.idleTimer);
+  clearTimeout(m.idlePreTimer);
+  clearTimeout(m.passTimer);
+  m.releaseLock?.();
+  m.releaseLock = null;
   if (m.port) { try { m.port.onmessage = null; m.port.close(); } catch { /* already closed */ } }
   m.frame.inert = false;
   m.frame.removeAttribute('tabindex');
@@ -144,6 +182,7 @@ export function resetMountUi(m, message, allowRetry, signedOut) {
   $('notice').textContent = message ?? '';
   $('again').hidden = !allowRetry;
   setPauseUi(false);
+  setControlsDisabled(true);
 }
 
 export function frameUrl(sitting, draftPass) {
@@ -191,7 +230,7 @@ export function makeMountState(actor, refKey, sitting, frame) {
 }
 
 export function bindHostControls({
-  untilKey, settings, getMount, enforceDeadlines, checkActorNow, learnFromTabs,
+  untilKey, settings, getMount, enforceDeadlines, checkActorNow, onIdleFocus, learnFromTabs,
   onSignInChange, onSignInEnded, clearForSignOut, heartbeat, pauseMount, resumeMount,
   leaveMount, continueWorked, pushSettings, onAgain,
 }) {
@@ -203,12 +242,13 @@ export function bindHostControls({
   };
   for (const type of ['pointerdown', 'keydown', 'click']) window.addEventListener(type, gateExpiredInput, { capture: true });
 
+  const onReturn = () => { const m = getMount(); if (m) checkActorNow(m); else onIdleFocus?.(); };
   onSignInChange(() => clearForSignOut(getMount()));
   onSignInEnded((sid) => { const m = getMount(); if (m && m.actorSessionId === sid) clearForSignOut(m); });
   window.addEventListener('blur', () => { const m = getMount(); if (m?.pendingContinue && !m.closed && document.activeElement === m.frame) setTimeout(() => reclaimWorkedFocus(m), 0); });
-  window.addEventListener('focus', () => checkActorNow(getMount()));
-  window.addEventListener('pageshow', () => checkActorNow(getMount()));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkActorNow(getMount()); });
+  window.addEventListener('focus', onReturn);
+  window.addEventListener('pageshow', onReturn);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) onReturn(); });
   window.addEventListener('storage', (event) => { const m = getMount(); if (m && !m.closed && event.key === untilKey) learnFromTabs(m); });
 
   $('pause').addEventListener('click', () => { heartbeat(getMount()); pauseMount(getMount()); });

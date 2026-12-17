@@ -45,9 +45,12 @@ const REMOVALS = [
   srv('L5B-8 draft pass serves mismatched ?t= theme query', 'G13:', '      if (pinnedTheme && (parsed.id !== pinnedTheme.id || parsed.version !== pinnedTheme.version)) return undefined;'),
   prev('L5B-3 startKey reuse allows mismatched stage or mode', 'L5B-2 \\+ L5B-3', "        || existing.stage_name !== targetStage.name || existing.mode !== chosenMode) {", "        || existing.game_version !== game.version) {"),
   dev('L5B-8 expired or wrong-game draft ticket is still accepted on claim', 'L5B-2 \\+ L5B-3', "  if (entry.expiresAt <= now || entry.sessionTokenHash !== sessionTokenHash || entry.gameId !== gameId\n    || entry.gameVersion !== gameVersion || entry.manifestSha256 !== manifestSha256) return null;", "  if (false) return null;"),
-  deadlines('L5B-2 local idle deadline check is omitted in enforceDeadlines', 'L5B-2', "    if (m.idleUntil !== null && now >= m.idleUntil) {\n      onSignOut(m);\n      return false;\n    }", '    if (false) { onSignOut(m); return false; }'),
+  deadlines('L5B-2 local idle deadline check is omitted in enforceDeadlines', 'L5B-2', "    if (m.idleUntil !== null && now >= m.idleUntil) {\n      markClearedFn(roleParam, m.actorSessionId);\n      onSignOut(m, 'This page was closed. Sign in again to continue.');\n      return false;\n    }", '    if (false) { onSignOut(m); return false; }'),
   deadlines('L5B-2 local draft deadline check is omitted in enforceDeadlines', 'L5B-2', "    if (roleParam === 'operator' && m.draftUntil !== null && now >= m.draftUntil) {\n      onDraftExpired(m);\n      return false;\n    }", '    if (false) { onDraftExpired(m); return false; }'),
   deadlines('L5B-2 out-of-order older idle reply overwrites newer deadline', 'L5B-2', '    if (at < m.lastIdleSentAt) return;', '    if (false) return;'),
+  deadlines('L5B-2 idle expiry omits cleared-session lock', 'L5B-2', "      markClearedFn(roleParam, m.actorSessionId);\n      onSignOut(m, 'This page was closed. Sign in again to continue.');", "      onSignOut(m, 'This page was closed. Sign in again to continue.');"),
+  deadlines('L5B-2 admitSession bypasses cleared-session check', 'L5B-2', "  if (!session || !checkCleared(roleParam, session)) return 'open';", "  return 'open';"),
+  deadlines('L5B-2 admitSession ends sign-in still shown in another tab', 'L5B-2', "  if (shown) return 'passkey';", "  if (shown && !session) return 'passkey';"),
 ];
 
 const only = process.argv.indexOf('--only') === -1 ? '' : process.argv[process.argv.indexOf('--only') + 1];

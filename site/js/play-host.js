@@ -2,10 +2,14 @@ import { LIMITS, FROM_HOST, FROM_BUNDLE, HOST_LEGAL, checkMessage, legalNow, ans
 import { onSignInChange, onSignInEnded, signInChangedElsewhere, acceptSignIn } from './identity.js';
 import {
   $, req, consumeDraftMeta, parseTarget, writeRef, patchRef, refKeyFor, hideWorkedPanel, showWorkedPanel,
-  reclaimWorkedFocus, setControlsDisabled, setPauseUi, clearSignedOutUi, resetMountUi, buildPreviewFrame,
-  mountInitialUi, showFinishedUi, makeMountState, bindHostControls, themeInfoFor, resolveInitialPreview,
+  setControlsDisabled, pauseMountUi, resumeMountUi, wireMountFrame, clearSignedOutUi,
+  resetMountUi, buildPreviewFrame, mountInitialUi, showFinishedUi, makeMountState, bindHostControls,
+  themeInfoFor, resolveInitialPreview,
 } from './play-ui.js';
-import { UNTIL_KEY, monoNow, readSessionActor, createDeadlineWatchers } from './play-deadlines.js';
+import {
+  UNTIL_KEY, monoNow, readSessionActor, wasCleared, markCleared, onReopened, holdShownLock,
+  admitSession, createDeadlineWatchers,
+} from './play-deadlines.js';
 
 const params = new URLSearchParams(location.search);
 const roleParam = params.get('role') === 'operator' ? 'operator' : 'parent';
@@ -16,6 +20,7 @@ const docDraft = consumeDraftMeta();
 let mount = null;
 let startSeq = 0;
 let lastRefKey = null;
+let keptOutOf = null;
 
 function clearForSignOut(m, notice = 'Your sign-in changed or ended. Sign in again to continue.') {
   startSeq += 1;
@@ -51,11 +56,6 @@ function endMount(m, reason, message, allowRetry, { signedOut = false } = {}) {
   if (m.closed) return;
   m.closed = true;
   m.state = 'ended';
-  clearTimeout(m.readyTimer);
-  clearTimeout(m.waitingTimer);
-  clearTimeout(m.idleTimer);
-  clearTimeout(m.idlePreTimer);
-  clearTimeout(m.passTimer);
   resetMountUi(m, message, allowRetry, signedOut);
   if (mount === m) mount = null;
 }
@@ -244,7 +244,7 @@ const handlers = {
     return undefined;
   },
 
-  'pause-request'(m) { pauseMount(m); },
+  'pause-request'(m) { pauseMountUi(m, send); },
 
   'save-state'(m, msg) {
     if (!stateOk(msg.state)) return drop(m);
@@ -274,24 +274,6 @@ function receive(m, data) {
   const modeForCheck = m.noClock ? 'calm' : settings.mode;
   if (!legalNow(checked.type, { state: m.state, paused: m.paused, kind: 'game', mode: modeForCheck })) return drop(m);
   return handlers[checked.type](m, data);
-}
-
-function pauseMount(m) {
-  if (!m || m.closed || m.paused || m.state === 'connecting' || m.state === 'starting') return;
-  if (!m.workedPaused) send(m, 'pause');
-  m.paused = true;
-  m.workedPaused = false;
-  setPauseUi(true);
-  $('resume').focus();
-}
-
-function resumeMount(m) {
-  if (!m || m.closed || !m.paused) return;
-  m.paused = false;
-  setPauseUi(false);
-  if (m.pendingContinue) { m.workedPaused = true; reclaimWorkedFocus(m); return; }
-  send(m, 'resume');
-  m.frame.focus();
 }
 
 async function continueWorked(m) {
@@ -324,31 +306,33 @@ async function leaveMount(m) {
   writeRef(m.refKey, null);
   send(m, 'stop');
   try { await req('POST', `${API_PREFIX}/${m.sitting.id}/end`, {}); } catch { /* server revokes on idle/logout too */ }
+  if (m.closed) return;
   endMount(m, 'left', 'You left the preview.', true);
+  $('who').textContent = '';
 }
 
 function createMount(actor, refKey, sitting, draftPass, draftSentAt) {
   const frame = buildPreviewFrame(sitting, draftPass);
   const m = makeMountState(actor, refKey, sitting, frame);
-  frame.addEventListener('load', () => {
-    m.loads += 1;
-    if (m.closed) return;
-    if (m.loads > 1) { endMount(m, 'reloaded', 'The preview stopped because the frame reloaded.', true); return; }
-    const channel = new MessageChannel();
-    m.port = channel.port1;
-    m.port.onmessage = (event) => receive(m, event.data);
-    m.frame.contentWindow.postMessage({ gek: 1, type: 'connect' }, '*', [channel.port2]);
-    m.readyTimer = setTimeout(() => endMount(m, 'not-ready', 'The game did not answer in time.', true), LIMITS.readyMs);
-  });
+  m.releaseLock = holdShownLock(actor.sessionId);
+  wireMountFrame(m, LIMITS.readyMs, (data) => receive(m, data), (reason, msg) => endMount(m, reason, msg, true));
   mountInitialUi(frame, actor.role);
   scheduleIdleTimer(m, actor.idle, actor.sentAt);
   scheduleDraftTimer(m, sitting.draftPassLeftMs, draftSentAt);
   return m.closed ? null : m;
 }
 
-async function start({ restart = false } = {}) {
+async function revalidateLabel() {
+  if (mount || !$('who').textContent.startsWith('Signed in')) return;
+  const actor = await readSessionActor(roleParam);
+  if (mount || actor === undefined) return;
+  if (!actor || (await admitSession(roleParam, actor.sessionId)) !== 'open') clearSignedOutUi('Your sign-in ended.');
+}
+
+async function start({ restart = false, depth = 0 } = {}) {
   startSeq += 1;
   const mine = startSeq;
+  keptOutOf = null;
   acceptSignIn();
   if (mount) { endMount(mount, 'restarted', '', false); mount = null; }
   setControlsDisabled(true);
@@ -357,6 +341,20 @@ async function start({ restart = false } = {}) {
   if (mine !== startSeq) return;
   if (actor === undefined) { $('notice').textContent = 'Could not reach the server.'; $('again').hidden = false; return; }
   if (!actor) { clearSignedOutUi(`Sign in as ${roleParam} first.`); return; }
+
+  const way = await admitSession(roleParam, actor.sessionId);
+  if (mine !== startSeq) return;
+  if (way === 'again' && depth < 2) { await start({ restart, depth: depth + 1 }); return; }
+  if (way !== 'open') {
+    if (way === 'passkey') keptOutOf = actor.sessionId;
+    clearSignedOutUi('This page was closed. Sign in again to continue.');
+    return;
+  }
+  if (actor.idle && Number.isFinite(actor.idle.leftMs) && monoNow() >= actor.sentAt + actor.idle.leftMs) {
+    markCleared(roleParam, actor.sessionId);
+    clearSignedOutUi('This page was closed. Sign in again to continue.');
+    return;
+  }
 
   const refKey = refKeyFor(roleParam, actor.key, parseTarget(params), params, settings.mode);
   lastRefKey = refKey;
@@ -373,12 +371,19 @@ async function start({ restart = false } = {}) {
     return;
   }
   if (mine !== startSeq) return;
+  if (wasCleared(roleParam, actor.sessionId)) {
+    if (depth < 2) await start({ restart: false, depth: depth + 1 });
+    else clearSignedOutUi('This page was closed. Sign in again to continue.');
+    return;
+  }
   mount = createMount(actor, refKey, started.sitting, started.draftPass ?? docDraft.pass ?? null, started.sentAt);
 }
 
+onReopened(roleParam, () => { if (keptOutOf && !mount) start(); });
 bindHostControls({
   untilKey: UNTIL_KEY[roleParam], settings, getMount: () => mount, enforceDeadlines, checkActorNow,
-  learnFromTabs, onSignInChange, onSignInEnded, clearForSignOut, heartbeat, pauseMount, resumeMount,
+  onIdleFocus: revalidateLabel, learnFromTabs, onSignInChange, onSignInEnded, clearForSignOut,
+  heartbeat, pauseMount: (m) => pauseMountUi(m, send), resumeMount: (m) => resumeMountUi(m, send),
   leaveMount, continueWorked, pushSettings,
   onAgain: () => {
     if (lastRefKey) writeRef(lastRefKey, null);
