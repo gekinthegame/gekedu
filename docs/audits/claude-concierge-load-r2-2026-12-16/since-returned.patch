@@ -1,0 +1,395 @@
+diff --git a/crates/gui/src/app.js b/crates/gui/src/app.js
+index 9c75065..94d0446 100644
+--- a/crates/gui/src/app.js
++++ b/crates/gui/src/app.js
+@@ -870,19 +870,39 @@ async function renderSessionPrivacy(panel, sessionCid, seq) {
+ // info, so it must never hold the blocking overlay: callers can `await
+ // refreshPrivacy()` but it returns immediately and does the heavy work in the
+ // background (`quietly`). Overlapping requests coalesce into a single re-run so
+-// the 5s poll and rapid selections can't stack expensive scans.
++// rapid selections can't stack expensive scans. The 5s poll is different: it never asks
++// for a re-run, or a scan slower than the poll would be repeated without end.
+ let privacyRunning = false;
+ let privacyRerun = false;
+ function refreshPrivacy() {
+-  if (privacyRunning) { privacyRerun = true; return Promise.resolve(); }
+-  privacyRunning = true;
+-  quietly(async () => {
+-    try {
+-      do { privacyRerun = false; await refreshPrivacyBody(); } while (privacyRerun);
+-    } finally { privacyRunning = false; }
+-  });
++  if (privacyRunning) privacyRerun = true;
++  else quietly(runPrivacy);
+   return Promise.resolve();
+ }
++async function runPrivacy() {
++  privacyRunning = true;
++  try {
++    do { privacyRerun = false; await refreshPrivacyBody(); } while (privacyRerun);
++  } finally { privacyRunning = false; }
++}
++const pollPrivacy = paced(async () => { if (!privacyRunning) await runPrivacy(); });
++const pollStats = paced(loadStats);
++
++// A read for a timer: never two at once, and after a slow one (250 ms or more) a pause of
++// twenty times as long as it took, at most ten minutes. Kept like `StatsCache::reuse_for`.
++function paced(read) {
++  let running = false, after = 0;
++  return async () => {
++    if (running || performance.now() < after) return;
++    running = true;
++    const started = performance.now();
++    try { await read(); } finally {
++      const ended = performance.now(), took = ended - started;
++      after = took < 250 ? 0 : ended + Math.min(took * 20, 600000);
++      running = false;
++    }
++  };
++}
+ async function refreshPrivacyBody() {
+   const target = state.selected || state.root;
+   const seq = privacySeq;
+diff --git a/crates/gui/src/studio.js b/crates/gui/src/studio.js
+index f431950..95f038b 100644
+--- a/crates/gui/src/studio.js
++++ b/crates/gui/src/studio.js
+@@ -2061,7 +2061,8 @@ quietly(loadStats);
+ quietly(pollActivity);
+ quietly(loadSidekickStatus);
+ window.setInterval(() => quietly(async () => {
+-  await Promise.all([loadStats(), pollActivity(), loadSidekickStatus(), loadMe(), loadRequests(), loadContacts()]);
+-  if (!byId("privacy").querySelector("form")) await refreshPrivacy();
++  // Not waited for: a slow scan must not hold up the rest of the poll.
++  if (!byId("privacy").querySelector("form")) quietly(pollPrivacy);
++  await Promise.all([pollStats(), pollActivity(), loadSidekickStatus(), loadMe(), loadRequests(), loadContacts()]);
+   if (state.room) await loadThread();
+ }), 5000);
+diff --git a/crates/gui/src/tests.rs b/crates/gui/src/tests.rs
+index 2862b92..413deb5 100644
+--- a/crates/gui/src/tests.rs
++++ b/crates/gui/src/tests.rs
+@@ -379,7 +379,7 @@ mod tests {
+         assert!(graph.contains(&root.0));
+         assert!(graph.contains("checkpoint_root"));
+         assert!(checkpoints.contains("\"label\":\"head\""));
+-        assert!(stats.contains("\"car_size\":"));
++        assert!(stats.contains("\"reachable\":"));
+         assert!(stats.contains("\"pin_status\":"));
+         // Phase B: stats always reports publishing readiness (opt-in signal).
+         assert!(stats.contains("\"publishing_ready\":"));
+diff --git a/crates/mem/src/dag.rs b/crates/mem/src/dag.rs
+index 6257dc3..3febb08 100644
+--- a/crates/mem/src/dag.rs
++++ b/crates/mem/src/dag.rs
+@@ -88,6 +88,10 @@ pub fn reachable_from<B: Blockstore + ?Sized>(store: &B, root: &Cid) -> anyhow::
+ /// The result is the same as that union, including this: a root whose walk meets
+ /// a missing, untombstoned block adds nothing of its own.
+ ///
++/// So the graph under all roots is read first and kept as numbers. Going back
++/// along its links from the holes finds the roots that fail, and what the others
++/// reach is the union. Reads and steps grow with blocks and links, not with roots.
++///
+ /// `is_pruned` says whether a missing block was pruned on purpose. It is the
+ /// caller's, so a large tombstone ledger can be read once, not once per block.
+ pub fn reachable_union<B: Blockstore + ?Sized>(
+@@ -95,54 +99,70 @@ pub fn reachable_union<B: Blockstore + ?Sized>(
+     roots: impl IntoIterator<Item = Cid>,
+     is_pruned: impl Fn(&Cid) -> bool,
+ ) -> HashSet<Cid> {
+-    let mut found: HashSet<Cid> = HashSet::new();
+-    let mut pruned: HashSet<Cid> = HashSet::new();
+-    // Blocks known to lead to a hole: any later root that reaches one fails too.
+-    let mut broken: HashSet<Cid> = HashSet::new();
+-    for root in roots {
+-        // What this root alone has added, and through which block each was reached.
+-        let mut reached_by: HashMap<Cid, Option<Cid>> = HashMap::new();
+-        let mut stack = vec![(root, None)];
+-        let mut hole = None;
+-        while let Some((cid, parent)) = stack.pop() {
+-            if broken.contains(&cid) {
+-                // Everything on the way here is broken too (nothing, for the root itself).
+-                hole = parent;
+-                break;
+-            }
+-            if pruned.contains(&cid) || !found.insert(cid) {
+-                continue;
++    // `blocks[n]` is block number n, `links[n]` the numbers it links to. A block is
++    // numbered when first met, so the numbers without links yet are those to read.
++    let mut blocks: Vec<Cid> = Vec::new();
++    let mut numbers: HashMap<Cid, usize> = HashMap::new();
++    let mut number = |blocks: &mut Vec<Cid>, cid: Cid| {
++        *numbers.entry(cid).or_insert_with(|| {
++            blocks.push(cid);
++            blocks.len() - 1
++        })
++    };
++    let roots: Vec<usize> = roots
++        .into_iter()
++        .map(|root| number(&mut blocks, root))
++        .collect();
++    let mut links: Vec<Vec<usize>> = Vec::new();
++    let mut unread: HashSet<usize> = HashSet::new();
++    let mut holes: Vec<usize> = Vec::new();
++    while let Some(cid) = blocks.get(links.len()).copied() {
++        let found = block_links(store, &cid).unwrap_or_else(|_| {
++            unread.insert(links.len());
++            if !is_pruned(&cid) {
++                holes.push(links.len());
+             }
+-            reached_by.insert(cid, parent);
+-            match block_links(store, &cid) {
+-                Ok(links) => stack.extend(
+-                    links
+-                        .into_iter()
+-                        .filter(|link| !found.contains(link))
+-                        .map(|link| (link, Some(cid))),
+-                ),
+-                Err(_) if is_pruned(&cid) => {
+-                    found.remove(&cid);
+-                    reached_by.remove(&cid);
+-                    pruned.insert(cid);
+-                }
+-                Err(_) => {
+-                    hole = Some(cid);
+-                    break;
+-                }
++            Vec::new()
++        });
++        links.push(
++            found
++                .into_iter()
++                .map(|link| number(&mut blocks, link))
++                .collect(),
++        );
++    }
++
++    let broken = if holes.is_empty() {
++        vec![false; links.len()]
++    } else {
++        let mut linked_from: Vec<Vec<usize>> = vec![Vec::new(); links.len()];
++        for (from, to) in links.iter().enumerate() {
++            for &to in to {
++                linked_from[to].push(from);
+             }
+         }
+-        if hole.is_some() {
+-            for cid in reached_by.keys() {
+-                found.remove(cid);
+-            }
+-            while let Some(cid) = hole {
+-                broken.insert(cid);
+-                hole = reached_by.get(&cid).copied().flatten();
+-            }
++        reached(holes, &linked_from)
++    };
++    let sound = roots.into_iter().filter(|&root| !broken[root]).collect();
++    let reached = reached(sound, &links);
++    blocks
++        .into_iter()
++        .enumerate()
++        .filter(|(n, _)| reached[*n] && !unread.contains(n))
++        .map(|(_, cid)| cid)
++        .collect()
++}
++
++/// Which numbers can be reached from `from` along `links`, `from` included.
++fn reached(from: Vec<usize>, links: &[Vec<usize>]) -> Vec<bool> {
++    let mut reached = vec![false; links.len()];
++    let mut stack = from;
++    while let Some(n) = stack.pop() {
++        if !std::mem::replace(&mut reached[n], true) {
++            stack.extend(links[n].iter().filter(|&&to| !reached[to]));
+         }
+     }
+-    found
++    reached
+ }
+ 
+ #[cfg(test)]
+@@ -384,9 +404,105 @@ mod tests {
+             let union = reachable_union(&counting, order, |_| false);
+             assert_eq!(union, one_by_one(&bs, &roots));
+             assert_eq!(union, good.iter().copied().collect());
+-            // 37 records and the hole; a few again, never the chain once per root.
+-            assert!(counting.1.get() <= 60, "{} reads", counting.1.get());
++            // 37 records and the hole.
++            assert_eq!(counting.1.get(), 38);
++        }
++    }
++
++    #[test]
++    fn union_reads_a_chain_shared_by_failing_roots_once() {
++        let (_d, bs) = blocks();
++        let phantom = crate::cid::compute(b"unstored block");
++        let shared = chain(&bs, "shared", 25, vec![]);
++        let failing = |i: usize, links: [Cid; 2]| {
++            put(
++                &bs,
++                mem(&format!("failing-{i}")),
++                Source::User,
++                links.into_iter().flat_map(refs).collect(),
++            )
++        };
++        // The chain is met before the hole in one half, after it in the other.
++        let mut roots: Vec<Cid> = (0..50)
++            .map(|i| match i % 2 {
++                0 => failing(i, [phantom, shared[24]]),
++                _ => failing(i, [shared[24], phantom]),
++            })
++            .collect();
++        let counting = Counting(&bs, std::cell::Cell::new(0));
++        let union = reachable_union(&counting, roots.clone(), |_| false);
++        assert_eq!(union, HashSet::new());
++        assert_eq!(counting.1.get(), 50 + 25 + 1);
++
++        // One sound root into the chain: that much of it counts, and no more.
++        roots.push(shared[9]);
++        let counting = Counting(&bs, std::cell::Cell::new(0));
++        let union = reachable_union(&counting, roots, |_| false);
++        assert_eq!(union, shared[..10].iter().copied().collect());
++        assert_eq!(counting.1.get(), 50 + 25 + 1);
++    }
++
++    /// A store in which some missing blocks were pruned on purpose.
++    struct Pruned<'a>(&'a LocalBlocks, HashSet<Cid>);
++    impl Blockstore for Pruned<'_> {
++        fn put(&self, bytes: &[u8]) -> anyhow::Result<Cid> {
++            self.0.put(bytes)
++        }
++        fn get(&self, cid: &Cid) -> anyhow::Result<Vec<u8>> {
++            self.0.get(cid)
++        }
++        fn has(&self, cid: &Cid) -> anyhow::Result<bool> {
++            self.0.has(cid)
+         }
++        fn tombstone(&self, cid: &Cid) -> Option<crate::tombstones::Tombstone> {
++            self.1.contains(cid).then(|| crate::tombstones::Tombstone {
++                pruned_at: 1,
++                reason: "test".into(),
++                superseded_by: None,
++            })
++        }
++    }
++
++    #[test]
++    fn union_equals_one_walk_per_root_in_made_up_graphs() {
++        let mut seed = 7_u64;
++        let mut below = |n: usize| {
++            seed = seed
++                .wrapping_mul(6_364_136_223_846_793_005)
++                .wrapping_add(1_442_695_040_888_963_407);
++            (seed >> 33) as usize % n
++        };
++        let (mut empty, mut partial) = (0, 0);
++        for graph in 0..60 {
++            let (_d, bs) = blocks();
++            let gone = crate::cid::compute(b"pruned block");
++            let mut nodes = vec![crate::cid::compute(b"unstored block"), gone];
++            let store = Pruned(&bs, HashSet::from([gone]));
++            for i in 0..25 {
++                let edges = (0..below(4))
++                    .flat_map(|_| refs(nodes[below(nodes.len())]))
++                    .collect();
++                nodes.push(put(&bs, mem(&format!("{graph}-{i}")), Source::User, edges));
++            }
++            for _ in 0..10 {
++                let roots: Vec<Cid> = (0..=below(12)).map(|_| nodes[below(nodes.len())]).collect();
++                let union = reachable_union(&store, roots.clone(), |cid| *cid == gone);
++                let expected: HashSet<Cid> = roots
++                    .iter()
++                    .filter_map(|root| reachable_from(&store, root).ok())
++                    .flatten()
++                    .collect();
++                assert_eq!(union, expected, "graph {graph}");
++                let failed = roots.iter().any(|r| reachable_from(&store, r).is_err());
++                empty += usize::from(union.is_empty());
++                partial += usize::from(failed && !union.is_empty());
++            }
++        }
++        // The graphs must hold what they are for.
++        assert!(
++            empty > 20 && partial > 100,
++            "{empty} empty, {partial} partial"
++        );
+     }
+ 
+     #[test]
+diff --git a/crates/routes/src/lib.rs b/crates/routes/src/lib.rs
+index 06cd879..b3ccfe0 100644
+--- a/crates/routes/src/lib.rs
++++ b/crates/routes/src/lib.rs
+@@ -384,6 +384,9 @@ pub fn checkpoints_json(mem: &MemCli) -> CoreResult<String> {
+ 
+ // ── /api/stats ───────────────────────────────────────────────────────────────
+ 
++/// Asked for every few seconds, so nothing here may walk the store: the counts come from
++/// the cache of `store_stats`. What an export of a root would hold, and its size, is in
++/// the egress plan (`block_count`, `byte_size`), made when somebody asks for one.
+ pub fn stats_json_for_query(mem: &MemCli, query: &str, store_label: &str) -> CoreResult<String> {
+     let params = parse_query(query);
+     stats_json(mem, &params, store_label)
+@@ -397,11 +400,6 @@ fn stats_json(
+     let stats = mem.store_stats()?;
+     let config = mem.config()?;
+     let target = resolve_target(mem, params).ok();
+-    let (car_blocks, car_size) = target
+-        .as_ref()
+-        .and_then(|root| mem.export_car_manifest(root).ok())
+-        .map(|(cids, bytes)| (cids.len(), bytes))
+-        .unwrap_or((0, 0));
+     let receipts = mem.publish_receipts().unwrap_or_default();
+     let publishing_ready = selected_backend_reachable(&config);
+     let backends: Vec<_> = mem
+@@ -439,8 +437,6 @@ fn stats_json(
+         "reachable": stats.reachable,
+         "orphans": stats.orphans,
+         "tombstones": stats.tombstones,
+-        "car_blocks": car_blocks,
+-        "car_size": car_size,
+         "root": target.map(|cid| cid.0),
+         "backend": config.publishing.backend,
+         "publishing_ready": publishing_ready,
+@@ -1046,6 +1042,33 @@ mod tests {
+         cid
+     }
+ 
++    #[test]
++    fn warm_stats_read_no_block_whatever_the_root() {
++        let (dir, mem) = store();
++        let root = put_named(&mem, "root", "stats are polled");
++        let checkpoint = mem.checkpoint("head", &root, None).expect("checkpoint");
++        mem.bind("latest", &checkpoint).expect("latest");
++        let queries = [
++            String::new(),
++            "name=root".to_string(),
++            format!("cid={}", root.0),
++            "cid=not-in-this-store".to_string(),
++        ];
++        let ask = |query: &String| stats_json_for_query(&mem, query, "store").expect("stats");
++        let before: Vec<String> = queries.iter().map(ask).collect();
++        assert!(before[0].contains(&checkpoint.0) && before[1].contains(&root.0));
++
++        // Spoil every block in place, which a count or a walk could not miss.
++        let blocks = std::fs::read_dir(dir.path().join(".concierge/blocks")).expect("blocks");
++        for block in blocks.flatten() {
++            std::fs::write(block.path(), b"spoiled").expect("spoil");
++        }
++        assert!(mem.export_car_manifest(&checkpoint).is_err());
++        for _ in 0..3 {
++            assert_eq!(queries.iter().map(ask).collect::<Vec<_>>(), before);
++        }
++    }
++
+     #[test]
+     fn shared_phase3_handlers_render_store_data() {
+         let (_dir, mem) = store();
+@@ -1077,7 +1100,7 @@ mod tests {
+ 
+         let stats = stats_json_for_query(&mem, "name=latest", "store").expect("stats");
+         assert!(stats.contains("\"store\":\"store\""));
+-        assert!(stats.contains("\"car_size\":"));
++        assert!(stats.contains("\"pin_status\":"));
+ 
+         let hot_pins = hot_pins_json(&mem).expect("hot pins");
+         assert_eq!(

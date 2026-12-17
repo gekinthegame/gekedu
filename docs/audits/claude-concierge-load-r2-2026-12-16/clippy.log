@@ -1,0 +1,58 @@
+    Checking mem v0.1.0 (/Users/quinonesfam/Desktop/UCP/crates/mem)
+    Checking turbovec v0.9.0 (/Users/quinonesfam/Desktop/UCP/turbovec-main/turbovec)
+    Checking concierge-crypto v0.1.0 (/Users/quinonesfam/Desktop/UCP/crates/crypto)
+    Checking concierge-core v0.1.0 (/Users/quinonesfam/Desktop/UCP/crates/core)
+warning: current MSRV (Minimum Supported Rust Version) is `1.86.0` but this item is stable since `1.89.0`
+   --> crates/mem/src/main.rs:185:14
+    |
+185 |         file.lock()?;
+    |              ^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#incompatible_msrv
+    = note: `#[warn(clippy::incompatible_msrv)]` on by default
+
+warning: `mem` (bin "mem" test) generated 1 warning
+warning: `mem` (bin "mem") generated 1 warning (1 duplicate)
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> crates/core/src/domain.rs:391:5
+    |
+391 |     all_creds.cloudflare = Some(creds.clone());
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `deploy::DeployCredentials { cloudflare: Some(creds.clone()), ..Default::default() }` and removing relevant reassignments
+   --> crates/core/src/domain.rs:390:5
+    |
+390 |     let mut all_creds = crate::deploy::DeployCredentials::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: this function has too many arguments (10/7)
+    --> crates/core/src/domain.rs:1499:1
+     |
+1499 | / fn provider_caps(
+1500 | |     can_register_domain: bool,
+1501 | |     can_list_domains: bool,
+1502 | |     can_read_nameservers: bool,
+...    |
+1509 | |     supports_idempotency_keys: bool,
+1510 | | ) -> DomainProviderCapabilities {
+     | |_______________________________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#too_many_arguments
+     = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> crates/core/src/binding/coordination_binding.rs:602:20
+    |
+602 |         let cases: Vec<(&str, &[String], &str, &str, Option<&str>)> = vec![
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: `concierge-core` (lib) generated 2 warnings
+    Checking concierge-routes v0.1.0 (/Users/quinonesfam/Desktop/UCP/crates/routes)
+warning: `concierge-core` (lib test) generated 3 warnings (2 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.48s
+exit 0

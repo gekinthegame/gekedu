@@ -1,0 +1,13 @@
+## The new graph tests over the function that was returned
+test dag::tests::union_reads_a_chain_shared_by_failing_roots_once ... FAILED
+thread 'dag::tests::union_reads_a_chain_shared_by_failing_roots_once' (37674960) panicked at crates/mem/src/dag.rs:415:9:
+assertion `left == right` failed
+  left: 676
+ right: 76
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 222 filtered out; finished in 7.59s
+error: test failed, to rerun pass `-p mem --lib`
+## The new route test with the walk put back (a failed walk made visible)
+test tests::warm_stats_read_no_block_whatever_the_root ... FAILED
+thread 'tests::warm_stats_read_no_block_whatever_the_root' (37675412) panicked at crates/routes/src/lib.rs:403:101:
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+error: test failed, to rerun pass `-p concierge-routes --lib`

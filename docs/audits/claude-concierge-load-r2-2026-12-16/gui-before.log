@@ -1,0 +1,10 @@
+## The window's tests with app.js, studio.js, tests.rs and the routes as they were before this round
+test tests::browser_shell_contains_phase_d_secret_and_state_safeguards ... FAILED
+test tests::canvas_new_scaffolds_a_website_and_an_app ... FAILED
+test tests::homestead_default_land_pointer_overrides_newest_and_is_settable ... FAILED
+test tests::homestead_lands_lists_only_pinned_projects_under_the_canvas_root ... FAILED
+thread 'tests::browser_shell_contains_phase_d_secret_and_state_safeguards' (37673857) panicked at crates/gui/src/tests.rs:2440:9:
+thread 'tests::canvas_new_scaffolds_a_website_and_an_app' (37673859) panicked at crates/gui/src/tests.rs:1076:9:
+thread 'tests::homestead_default_land_pointer_overrides_newest_and_is_settable' (37673939) panicked at crates/gui/src/tests.rs:3356:9:
+thread 'tests::homestead_lands_lists_only_pinned_projects_under_the_canvas_root' (37673943) panicked at crates/gui/src/tests.rs:3298:9:
+test result: FAILED. 118 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 54.86s

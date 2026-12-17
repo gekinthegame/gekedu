@@ -1,0 +1,37 @@
+diff --git a/crates/gui/src/app.js b/crates/gui/src/app.js
+index 94d0446..0175619 100644
+--- a/crates/gui/src/app.js
++++ b/crates/gui/src/app.js
+@@ -871,7 +871,8 @@ async function renderSessionPrivacy(panel, sessionCid, seq) {
+ // refreshPrivacy()` but it returns immediately and does the heavy work in the
+ // background (`quietly`). Overlapping requests coalesce into a single re-run so
+ // rapid selections can't stack expensive scans. The 5s poll is different: it never asks
+-// for a re-run, or a scan slower than the poll would be repeated without end.
++// for a re-run, or a scan slower than the poll would be repeated without end. A re-run
++// the user asked for is made even when the scan before it failed.
+ let privacyRunning = false;
+ let privacyRerun = false;
+ function refreshPrivacy() {
+@@ -882,7 +883,13 @@ function refreshPrivacy() {
+ async function runPrivacy() {
+   privacyRunning = true;
+   try {
+-    do { privacyRerun = false; await refreshPrivacyBody(); } while (privacyRerun);
++    do {
++      privacyRerun = false;
++      try { await refreshPrivacyBody(); } catch (error) {
++        if (!privacyRerun) throw error;
++        keepQuiet("privacy, before another was chosen", error);
++      }
++    } while (privacyRerun);
+   } finally { privacyRunning = false; }
+ }
+ const pollPrivacy = paced(async () => { if (!privacyRunning) await runPrivacy(); });
+@@ -890,6 +897,7 @@ const pollStats = paced(loadStats);
+ 
+ // A read for a timer: never two at once, and after a slow one (250 ms or more) a pause of
+ // twenty times as long as it took, at most ten minutes. Kept like `StatsCache::reuse_for`.
++// What is shown can be older than the pause: the next read waits for a tick and takes time.
+ function paced(read) {
+   let running = false, after = 0;
+   return async () => {

@@ -1,0 +1,11 @@
+scan 100 ms, before: 360 scans in 30 minutes, busy 2.0 % of the time
+scan 100 ms, after : 360 scans in 30 minutes, busy 2.0 % of the time
+scan 1000 ms, before: 360 scans in 30 minutes, busy 19.9 % of the time
+scan 1000 ms, after : 72 scans in 30 minutes, busy 4.0 % of the time
+scan 5200 ms, before: 346 scans in 30 minutes, busy 99.7 % of the time
+scan 5200 ms, after : 17 scans in 30 minutes, busy 4.9 % of the time
+scan 60000 ms, before: 30 scans in 30 minutes, busy 99.7 % of the time
+scan 60000 ms, after : 3 scans in 30 minutes, busy 10.0 % of the time
+ok  a slow scan is followed by a pause; a fast one is made as often as before
+ok  the same when every scan fails, and it goes on trying
+ok  what the user does is never made to wait for the pause
