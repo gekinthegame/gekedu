@@ -1,19 +1,16 @@
 import { LIMITS, FROM_HOST, FROM_BUNDLE, HOST_LEGAL, checkMessage, legalNow, answerShape, stateOk } from './game-protocol.js';
 import { onSignInChange, onSignInEnded, signInChangedElsewhere, acceptSignIn } from './identity.js';
 import {
-  $, req, consumeDraftMeta, writeRef, patchRef, refKeyFor, readSessionActor, hideWorkedPanel, showWorkedPanel,
-  reclaimWorkedFocus, setControlsDisabled, frameUrl, themeInfoFor, press, createDeadlineWatchers, resolveInitialPreview,
+  $, req, consumeDraftMeta, parseTarget, writeRef, patchRef, refKeyFor, hideWorkedPanel, showWorkedPanel,
+  reclaimWorkedFocus, setControlsDisabled, setPauseUi, clearSignedOutUi, resetMountUi, buildPreviewFrame,
+  mountInitialUi, showFinishedUi, makeMountState, bindHostControls, themeInfoFor, resolveInitialPreview,
 } from './play-ui.js';
+import { UNTIL_KEY, monoNow, readSessionActor, createDeadlineWatchers } from './play-deadlines.js';
 
 const params = new URLSearchParams(location.search);
 const roleParam = params.get('role') === 'operator' ? 'operator' : 'parent';
 const API_PREFIX = roleParam === 'operator' ? '/api/operator/game-previews' : '/api/parent/game-previews';
 const ACTIVE_PATH = roleParam === 'operator' ? '/api/operator/active' : '/api/parent/active';
-const parseTarget = () => {
-  const b = params.get('b');
-  if (b && b.includes('.')) { const [gameId, ver] = b.split('.'); return { gameId, gameVersion: Number(ver) }; }
-  return { gameId: params.get('gameId') ?? '', gameVersion: Number(params.get('gameVersion') ?? 1) };
-};
 const settings = { mode: params.get('mode') === 'calm' ? 'calm' : 'fast', reducedMotion: params.get('reduced') === '1', sound: true };
 const docDraft = consumeDraftMeta();
 let mount = null;
@@ -23,9 +20,10 @@ let lastRefKey = null;
 function clearForSignOut(m, notice = 'Your sign-in changed or ended. Sign in again to continue.') {
   startSeq += 1;
   if (m) endMount(m, 'signed-out', notice, false, { signedOut: true });
+  else clearSignedOutUi(notice);
 }
 
-const { scheduleDraftTimer, scheduleIdleTimer, heartbeat, checkActorNow, sameActor } = createDeadlineWatchers({
+const { scheduleDraftTimer, scheduleIdleTimer, heartbeat, checkActorNow, sameActor, enforceDeadlines, learnFromTabs } = createDeadlineWatchers({
   roleParam,
   apiPrefix: API_PREFIX,
   activePath: ACTIVE_PATH,
@@ -56,23 +54,17 @@ function endMount(m, reason, message, allowRetry, { signedOut = false } = {}) {
   clearTimeout(m.readyTimer);
   clearTimeout(m.waitingTimer);
   clearTimeout(m.idleTimer);
+  clearTimeout(m.idlePreTimer);
   clearTimeout(m.passTimer);
-  if (m.port) { try { m.port.onmessage = null; m.port.close(); } catch { /* already closed */ } }
-  m.frame.inert = false;
-  m.frame.removeAttribute('tabindex');
-  m.frame.remove();
-  hideWorkedPanel();
-  $('live').textContent = '';
-  $('notice').textContent = message ?? '';
-  $('again').hidden = signedOut || !allowRetry;
-  $('resume').hidden = true;
-  $('pause').hidden = false;
-  if (signedOut) {
-    patchRef(m.refKey, { pendingSkip: null });
-    $('who').textContent = 'Not signed in';
-    setControlsDisabled(true);
-  }
+  resetMountUi(m, message, allowRetry, signedOut);
   if (mount === m) mount = null;
+}
+
+function failMountRequest(m, err, reason, message) {
+  if (m.closed) return;
+  if (err.status === 401) clearForSignOut(m);
+  else if (err.status === 409) endMount(m, 'preview-ended', 'This preview ended.', true);
+  else endMount(m, reason, message, true);
 }
 
 function send(m, type, fields = {}) {
@@ -98,10 +90,7 @@ async function deliverStateOrItem(m, stateData) {
     patchRef(m.refKey, { pendingSkip: null });
     send(m, 'finished', { summary: { done: stateData.done } });
     if (!m.closed) { m.state = 'finished'; m.current = null; }
-    $('again').hidden = false;
-    $('notice').textContent = roleParam === 'operator' && stateData.completionRecorded
-      ? 'Preview finished and recorded for release.'
-      : 'Preview finished.';
+    showFinishedUi(roleParam, stateData.completionRecorded);
     return;
   }
   if (stateData.pendingContinue && stateData.worked) {
@@ -128,19 +117,16 @@ const handlers = {
       return endMount(m, 'wrong-bundle', 'The loaded game did not match what was requested.', true);
     }
     m.state = 'starting';
+    const readySentAt = monoNow();
     let fresh;
     try { fresh = await req('GET', `${API_PREFIX}/${m.sitting.id}`); } catch (err) {
-      if (!m.closed) {
-        if (err.status === 401) clearForSignOut(m);
-        else if (err.status === 409) endMount(m, 'preview-ended', 'This preview ended.', true);
-        else endMount(m, 'cannot-start', 'Could not load preview state.', true);
-      }
+      failMountRequest(m, err, 'cannot-start', 'Could not load preview state.');
       return undefined;
     }
     if (!(await sameActor(m))) return undefined;
     const s = fresh.sitting;
     m.sitting = s;
-    scheduleDraftTimer(m, s.draftPassLeftMs);
+    scheduleDraftTimer(m, s.draftPassLeftMs, readySentAt);
     m.noClock = Boolean(s.noClock);
     m.pendingContinue = Boolean(s.pendingContinue && s.worked);
     m.pendingContinueItemId = s.pendingContinueItemId ?? null;
@@ -170,11 +156,7 @@ const handlers = {
     if (m.skipInFlight) { await m.skipInFlight; if (m.closed) return undefined; }
     let fresh;
     try { fresh = await req('GET', `${API_PREFIX}/${m.sitting.id}`); } catch (err) {
-      if (!m.closed) {
-        if (err.status === 401) clearForSignOut(m);
-        else if (err.status === 409) endMount(m, 'preview-ended', 'This preview ended.', true);
-        else endMount(m, 'cannot-continue', 'Could not load the next question.', true);
-      }
+      failMountRequest(m, err, 'cannot-continue', 'Could not load the next question.');
       return undefined;
     }
     if (!(await sameActor(m))) return undefined;
@@ -281,7 +263,7 @@ const handlers = {
 };
 
 function receive(m, data) {
-  if (m.closed) return undefined;
+  if (m.closed || !enforceDeadlines(m)) return undefined;
   const now = performance.now();
   while (m.recent.length > 0 && now - m.recent[0] > 1000) m.recent.shift();
   m.recent.push(now);
@@ -299,16 +281,14 @@ function pauseMount(m) {
   if (!m.workedPaused) send(m, 'pause');
   m.paused = true;
   m.workedPaused = false;
-  $('pause').hidden = true;
-  $('resume').hidden = false;
+  setPauseUi(true);
   $('resume').focus();
 }
 
 function resumeMount(m) {
   if (!m || m.closed || !m.paused) return;
   m.paused = false;
-  $('resume').hidden = true;
-  $('pause').hidden = false;
+  setPauseUi(false);
   if (m.pendingContinue) { m.workedPaused = true; reclaimWorkedFocus(m); return; }
   send(m, 'resume');
   m.frame.focus();
@@ -322,10 +302,7 @@ async function continueWorked(m) {
   try {
     fresh = await req('POST', `${API_PREFIX}/${m.sitting.id}/continue`, { itemId: m.pendingContinueItemId });
   } catch (err) {
-    if (!m.closed) {
-      if (err.status === 401) clearForSignOut(m);
-      else endMount(m, 'cannot-continue', 'Could not advance after the worked answer.', true);
-    }
+    failMountRequest(m, err, 'cannot-continue', 'Could not advance after the worked answer.');
     return;
   } finally {
     m.continueInFlight = false;
@@ -350,19 +327,9 @@ async function leaveMount(m) {
   endMount(m, 'left', 'You left the preview.', true);
 }
 
-function createMount(actor, refKey, sitting, draftPass) {
-  const frame = document.createElement('iframe');
-  frame.setAttribute('sandbox', 'allow-scripts');
-  frame.title = 'Game preview';
-  frame.src = frameUrl(sitting, draftPass);
-  const m = {
-    actorKey: actor.key, actorSessionId: actor.sessionId, refKey, sitting,
-    frame, port: null, closed: false, paused: false, workedPaused: false, state: 'connecting', loads: 0, drops: 0,
-    current: null, pendingId: null, waitingTimer: null, readyTimer: null, idleTimer: null, idleSeq: 0,
-    passTimer: null, passSeq: 0, skipInFlight: null, noClock: Boolean(sitting.noClock),
-    pendingContinue: Boolean(sitting.pendingContinue && sitting.worked),
-    pendingContinueItemId: sitting.pendingContinueItemId ?? null, deferredNeedItem: false, recent: [], lastAnnounce: 0,
-  };
+function createMount(actor, refKey, sitting, draftPass, draftSentAt) {
+  const frame = buildPreviewFrame(sitting, draftPass);
+  const m = makeMountState(actor, refKey, sitting, frame);
   frame.addEventListener('load', () => {
     m.loads += 1;
     if (m.closed) return;
@@ -373,13 +340,10 @@ function createMount(actor, refKey, sitting, draftPass) {
     m.frame.contentWindow.postMessage({ gek: 1, type: 'connect' }, '*', [channel.port2]);
     m.readyTimer = setTimeout(() => endMount(m, 'not-ready', 'The game did not answer in time.', true), LIMITS.readyMs);
   });
-  $('frame-holder').replaceChildren(frame);
-  $('notice').textContent = '';
-  $('again').hidden = true;
-  hideWorkedPanel();
-  scheduleIdleTimer(m, actor.idle);
-  scheduleDraftTimer(m, sitting.draftPassLeftMs);
-  return m;
+  mountInitialUi(frame, actor.role);
+  scheduleIdleTimer(m, actor.idle, actor.sentAt);
+  scheduleDraftTimer(m, sitting.draftPassLeftMs, draftSentAt);
+  return m.closed ? null : m;
 }
 
 async function start({ restart = false } = {}) {
@@ -387,51 +351,39 @@ async function start({ restart = false } = {}) {
   const mine = startSeq;
   acceptSignIn();
   if (mount) { endMount(mount, 'restarted', '', false); mount = null; }
-  setControlsDisabled(false);
+  setControlsDisabled(true);
   $('role-tag').textContent = roleParam === 'operator' ? 'Operator Preview' : 'Parent Preview';
   const actor = await readSessionActor(roleParam);
   if (mine !== startSeq) return;
   if (actor === undefined) { $('notice').textContent = 'Could not reach the server.'; $('again').hidden = false; return; }
-  if (!actor) { $('who').textContent = 'Not signed in'; $('notice').textContent = `Sign in as ${roleParam} first.`; setControlsDisabled(true); return; }
-  $('who').textContent = `Signed in (${actor.role})`;
+  if (!actor) { clearSignedOutUi(`Sign in as ${roleParam} first.`); return; }
 
-  const refKey = refKeyFor(roleParam, actor.key, parseTarget(), params, settings.mode);
+  const refKey = refKeyFor(roleParam, actor.key, parseTarget(params), params, settings.mode);
   lastRefKey = refKey;
   let started;
   try {
     started = await resolveInitialPreview({
-      roleParam, apiPrefix: API_PREFIX, refKey, restart, params, docDraft, parseTarget, mode: settings.mode,
+      roleParam, apiPrefix: API_PREFIX, refKey, restart, params, docDraft, parseTarget: () => parseTarget(params), mode: settings.mode,
     });
   } catch (err) {
     if (mine === startSeq) {
-      if (err.status === 401) { $('who').textContent = 'Not signed in'; $('notice').textContent = 'Your sign-in ended.'; setControlsDisabled(true); }
+      if (err.status === 401) clearSignedOutUi('Your sign-in ended.');
       else { $('notice').textContent = `Could not start preview (${err.code}).`; $('again').hidden = false; }
     }
     return;
   }
   if (mine !== startSeq) return;
-  mount = createMount(actor, refKey, started.sitting, started.draftPass ?? docDraft.pass ?? null);
+  mount = createMount(actor, refKey, started.sitting, started.draftPass ?? docDraft.pass ?? null, started.sentAt);
 }
 
-const stopForSignOut = () => clearForSignOut(mount);
-onSignInChange(stopForSignOut);
-onSignInEnded((sid) => { if (mount && mount.actorSessionId === sid) clearForSignOut(mount); });
-window.addEventListener('blur', () => { if (mount?.pendingContinue && !mount.closed && document.activeElement === mount.frame) setTimeout(() => reclaimWorkedFocus(mount), 0); });
-window.addEventListener('focus', () => checkActorNow(mount));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkActorNow(mount); });
-
-$('pause').addEventListener('click', () => { heartbeat(mount); pauseMount(mount); });
-$('resume').addEventListener('click', () => { heartbeat(mount); resumeMount(mount); });
-$('leave').addEventListener('click', () => leaveMount(mount));
-$('worked-continue').addEventListener('click', () => continueWorked(mount));
-$('again').addEventListener('click', () => {
-  if (lastRefKey) writeRef(lastRefKey, null);
-  if (params.get('draft') === '1') { location.reload(); return; }
-  start({ restart: true });
+bindHostControls({
+  untilKey: UNTIL_KEY[roleParam], settings, getMount: () => mount, enforceDeadlines, checkActorNow,
+  learnFromTabs, onSignInChange, onSignInEnded, clearForSignOut, heartbeat, pauseMount, resumeMount,
+  leaveMount, continueWorked, pushSettings,
+  onAgain: () => {
+    if (lastRefKey) writeRef(lastRefKey, null);
+    if (params.get('draft') === '1') { location.reload(); return; }
+    start({ restart: true });
+  },
 });
-$('sound').addEventListener('click', () => { heartbeat(mount); settings.sound = !settings.sound; press('sound', settings.sound); pushSettings(mount); });
-$('calm').addEventListener('click', () => { heartbeat(mount); settings.mode = settings.mode === 'calm' ? 'fast' : 'calm'; press('calm', settings.mode === 'calm'); pushSettings(mount); });
-$('reduced').addEventListener('click', () => { heartbeat(mount); settings.reducedMotion = !settings.reducedMotion; press('reduced', settings.reducedMotion); pushSettings(mount); });
-press('calm', settings.mode === 'calm');
-press('reduced', settings.reducedMotion);
 start();

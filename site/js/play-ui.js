@@ -1,4 +1,5 @@
 import { API_ORIGIN, GAME_ORIGIN } from '../config.js';
+import { monoNow } from './play-deadlines.js';
 
 export const $ = (id) => document.getElementById(id);
 
@@ -39,6 +40,15 @@ export function consumeDraftMeta() {
   return { ticket: readMeta('gek-draft-ticket'), pass: readMeta('gek-draft-pass') };
 }
 
+export function parseTarget(params) {
+  const b = params.get('b');
+  if (b && b.includes('.')) {
+    const [gameId, ver] = b.split('.');
+    return { gameId, gameVersion: Number(ver) };
+  }
+  return { gameId: params.get('gameId') ?? '', gameVersion: Number(params.get('gameVersion') ?? 1) };
+}
+
 export function readRef(k) {
   try {
     const v = sessionStorage.getItem(k);
@@ -69,22 +79,6 @@ export function patchRef(k, patch) {
 export function refKeyFor(roleParam, actorKey, target, params, mode) {
   const base = `${target.gameId}.${target.gameVersion}:${params.get('lessonId') ?? ''}.${params.get('lessonVersion') ?? 1}:${params.get('stage') ?? ''}:${mode}`;
   return `gek_play_ref_v1:${roleParam}:${actorKey}:${base}`;
-}
-
-export async function readSessionActor(roleParam) {
-  try {
-    const s = await req('GET', '/api/session');
-    if (roleParam === 'operator') {
-      return s.operator === 'operator' && s.operatorSessionId
-        ? { role: 'operator', sessionId: s.operatorSessionId, key: s.operatorSessionId, idle: s.operatorIdle ?? null }
-        : null;
-    }
-    return s.role === 'parent' && s.sessionId && s.family
-      ? { role: 'parent', sessionId: s.sessionId, key: `${s.family}:${s.sessionId}`, idle: s.idle ?? null }
-      : null;
-  } catch {
-    return undefined;
-  }
 }
 
 export function hideWorkedPanel() {
@@ -120,11 +114,113 @@ export function setControlsDisabled(disabled) {
   for (const id of ['pause', 'resume', 'leave', 'sound', 'calm', 'reduced']) $(id).disabled = disabled;
 }
 
+export function setPauseUi(paused) {
+  $('pause').hidden = paused;
+  $('resume').hidden = !paused;
+}
+
+export function clearSignedOutUi(notice) {
+  hideWorkedPanel();
+  $('live').textContent = '';
+  $('who').textContent = 'Not signed in';
+  $('notice').textContent = notice ?? '';
+  $('again').hidden = true;
+  setPauseUi(false);
+  setControlsDisabled(true);
+}
+
+export function resetMountUi(m, message, allowRetry, signedOut) {
+  if (m.port) { try { m.port.onmessage = null; m.port.close(); } catch { /* already closed */ } }
+  m.frame.inert = false;
+  m.frame.removeAttribute('tabindex');
+  m.frame.remove();
+  if (signedOut) {
+    patchRef(m.refKey, { pendingSkip: null });
+    clearSignedOutUi(message);
+    return;
+  }
+  hideWorkedPanel();
+  $('live').textContent = '';
+  $('notice').textContent = message ?? '';
+  $('again').hidden = !allowRetry;
+  setPauseUi(false);
+}
+
 export function frameUrl(sitting, draftPass) {
   const entry = sitting.entry || 'index.html';
   const themeQ = sitting.theme ? `?t=${sitting.theme.id}.${sitting.theme.version}` : '';
   if (draftPass) return `${GAME_ORIGIN}/draft/${draftPass}/${entry}${themeQ}`;
   return `${GAME_ORIGIN}/b/${sitting.gameId}/${sitting.gameVersion}/${entry}${themeQ}`;
+}
+
+export function buildPreviewFrame(sitting, draftPass) {
+  const frame = document.createElement('iframe');
+  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.title = 'Game preview';
+  frame.src = frameUrl(sitting, draftPass);
+  return frame;
+}
+
+export function mountInitialUi(frame, role) {
+  $('frame-holder').replaceChildren(frame);
+  $('notice').textContent = '';
+  $('again').hidden = true;
+  hideWorkedPanel();
+  $('who').textContent = `Signed in (${role})`;
+  setControlsDisabled(false);
+}
+
+export function showFinishedUi(roleParam, completionRecorded) {
+  $('again').hidden = false;
+  $('notice').textContent = roleParam === 'operator' && completionRecorded
+    ? 'Preview finished and recorded for release.'
+    : 'Preview finished.';
+}
+
+export function makeMountState(actor, refKey, sitting, frame) {
+  return {
+    actorKey: actor.key, actorSessionId: actor.sessionId, refKey, sitting,
+    frame, port: null, closed: false, paused: false, workedPaused: false, state: 'connecting', loads: 0, drops: 0,
+    current: null, pendingId: null, waitingTimer: null, readyTimer: null, idleTimer: null, idlePreTimer: null,
+    idleUntil: null, idleEndsAt: null, idleLimitMs: null, lastIdleSentAt: -Infinity,
+    passTimer: null, draftUntil: null, lastDraftSentAt: -Infinity,
+    skipInFlight: null, noClock: Boolean(sitting.noClock),
+    pendingContinue: Boolean(sitting.pendingContinue && sitting.worked),
+    pendingContinueItemId: sitting.pendingContinueItemId ?? null, deferredNeedItem: false, recent: [], lastAnnounce: 0,
+  };
+}
+
+export function bindHostControls({
+  untilKey, settings, getMount, enforceDeadlines, checkActorNow, learnFromTabs,
+  onSignInChange, onSignInEnded, clearForSignOut, heartbeat, pauseMount, resumeMount,
+  leaveMount, continueWorked, pushSettings, onAgain,
+}) {
+  const gateExpiredInput = (event) => {
+    const m = getMount();
+    if (!m || m.closed || enforceDeadlines(m)) return;
+    event.stopImmediatePropagation();
+    if (event.cancelable) event.preventDefault();
+  };
+  for (const type of ['pointerdown', 'keydown', 'click']) window.addEventListener(type, gateExpiredInput, { capture: true });
+
+  onSignInChange(() => clearForSignOut(getMount()));
+  onSignInEnded((sid) => { const m = getMount(); if (m && m.actorSessionId === sid) clearForSignOut(m); });
+  window.addEventListener('blur', () => { const m = getMount(); if (m?.pendingContinue && !m.closed && document.activeElement === m.frame) setTimeout(() => reclaimWorkedFocus(m), 0); });
+  window.addEventListener('focus', () => checkActorNow(getMount()));
+  window.addEventListener('pageshow', () => checkActorNow(getMount()));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkActorNow(getMount()); });
+  window.addEventListener('storage', (event) => { const m = getMount(); if (m && !m.closed && event.key === untilKey) learnFromTabs(m); });
+
+  $('pause').addEventListener('click', () => { heartbeat(getMount()); pauseMount(getMount()); });
+  $('resume').addEventListener('click', () => { heartbeat(getMount()); resumeMount(getMount()); });
+  $('leave').addEventListener('click', () => leaveMount(getMount()));
+  $('worked-continue').addEventListener('click', () => continueWorked(getMount()));
+  $('again').addEventListener('click', onAgain);
+  $('sound').addEventListener('click', () => { heartbeat(getMount()); settings.sound = !settings.sound; press('sound', settings.sound); pushSettings(getMount()); });
+  $('calm').addEventListener('click', () => { heartbeat(getMount()); settings.mode = settings.mode === 'calm' ? 'fast' : 'calm'; press('calm', settings.mode === 'calm'); pushSettings(getMount()); });
+  $('reduced').addEventListener('click', () => { heartbeat(getMount()); settings.reducedMotion = !settings.reducedMotion; press('reduced', settings.reducedMotion); pushSettings(getMount()); });
+  press('calm', settings.mode === 'calm');
+  press('reduced', settings.reducedMotion);
 }
 
 export const themeInfoFor = (s) => (
@@ -133,86 +229,17 @@ export const themeInfoFor = (s) => (
 
 export const press = (id, on) => $(id).setAttribute('aria-pressed', String(on));
 
-export function createDeadlineWatchers({ roleParam, apiPrefix, activePath, signInChangedElsewhere, onSignOut, onDraftExpired, onLostConnection }) {
-  function scheduleDraftTimer(m, leftMs) {
-    clearTimeout(m.passTimer);
-    if (roleParam !== 'operator' || !Number.isFinite(leftMs)) return;
-    const mySeq = (m.passSeq += 1);
-    m.passTimer = setTimeout(() => { if (!m.closed && mySeq === m.passSeq) checkDraftDeadline(m); }, Math.max(250, Math.min(leftMs + 50, 2_000_000)));
-  }
-
-  async function checkDraftDeadline(m) {
-    if (!m || m.closed || roleParam !== 'operator') return;
-    try {
-      const data = await req('GET', `${apiPrefix}/${m.sitting.id}`);
-      if (!m.closed && Number.isFinite(data?.sitting?.draftPassLeftMs)) scheduleDraftTimer(m, data.sitting.draftPassLeftMs);
-    } catch (err) {
-      if (m.closed) return;
-      if (err.status === 409) onDraftExpired(m);
-      else if (err.status === 401) onSignOut(m);
-      else scheduleDraftTimer(m, 5000);
-    }
-  }
-
-  function scheduleIdleTimer(m, idle) {
-    clearTimeout(m.idleTimer);
-    if (!idle || !Number.isFinite(idle.leftMs)) return;
-    const mySeq = (m.idleSeq += 1);
-    m.idleTimer = setTimeout(async () => {
-      if (m.closed || mySeq !== m.idleSeq) return;
-      const now = await readSessionActor(roleParam);
-      if (m.closed || mySeq !== m.idleSeq) return;
-      if (now === undefined) { scheduleIdleTimer(m, { leftMs: 5000 }); return; }
-      if (!now || now.key !== m.actorKey) { onSignOut(m); return; }
-      scheduleIdleTimer(m, now.idle);
-      if (roleParam === 'operator') checkDraftDeadline(m);
-    }, Math.max(250, idle.leftMs + 50));
-  }
-
-  function heartbeat(m) {
-    if (!m || m.closed || !m.actorSessionId) return;
-    req('POST', activePath, { session: m.actorSessionId })
-      .then((data) => {
-        if (m.closed) return;
-        if (data?.idle) scheduleIdleTimer(m, data.idle);
-        if (roleParam === 'operator') checkDraftDeadline(m);
-      })
-      .catch((err) => { if (!m.closed && (err.status === 401 || err.status === 409)) onSignOut(m); });
-  }
-
-  async function checkActorNow(m) {
-    if (!m || m.closed) return;
-    if (signInChangedElsewhere()) { onSignOut(m); return; }
-    const now = await readSessionActor(roleParam);
-    if (m.closed || now === undefined) return;
-    if (!now || now.key !== m.actorKey) { onSignOut(m); return; }
-    scheduleIdleTimer(m, now.idle);
-    if (roleParam === 'operator') await checkDraftDeadline(m);
-  }
-
-  async function sameActor(m) {
-    if (m.closed) return false;
-    if (signInChangedElsewhere()) { onSignOut(m); return false; }
-    const now = await readSessionActor(roleParam);
-    if (m.closed) return false;
-    if (now && now.key === m.actorKey) { scheduleIdleTimer(m, now.idle); return true; }
-    if (now === undefined) onLostConnection(m);
-    else onSignOut(m);
-    return false;
-  }
-
-  return { scheduleDraftTimer, scheduleIdleTimer, heartbeat, checkActorNow, sameActor };
-}
-
-export async function resolveInitialPreview({ roleParam, apiPrefix, refKey, restart, params, docDraft, parseTarget, mode }) {
+export async function resolveInitialPreview({ roleParam, apiPrefix, refKey, restart, params, docDraft, parseTarget: targetFn, mode }) {
   const explicitId = params.get('sittingId');
   let saved = restart ? null : readRef(refKey);
   if (restart) writeRef(refKey, null);
   const draftTicket = roleParam === 'operator' ? docDraft.ticket : null;
   let result = null;
+  let sentAt = monoNow();
   const resumeId = explicitId || saved?.sittingId || null;
   if (resumeId) {
     try {
+      sentAt = monoNow();
       const path = roleParam === 'operator' ? `${apiPrefix}/${resumeId}/resume` : `${apiPrefix}/${resumeId}`;
       result = await req(roleParam === 'operator' ? 'POST' : 'GET', path, roleParam === 'operator' ? (draftTicket ? { draftTicket } : {}) : undefined);
     } catch (err) {
@@ -224,8 +251,9 @@ export async function resolveInitialPreview({ roleParam, apiPrefix, refKey, rest
   if (!result) {
     const startKey = saved?.startKey || crypto.randomUUID();
     writeRef(refKey, { startKey });
+    sentAt = monoNow();
     result = await req('POST', apiPrefix, {
-      ...parseTarget(), lessonId: params.get('lessonId') ?? '', lessonVersion: Number(params.get('lessonVersion') ?? 1),
+      ...targetFn(), lessonId: params.get('lessonId') ?? '', lessonVersion: Number(params.get('lessonVersion') ?? 1),
       ...(params.get('stage') ? { stage: params.get('stage') } : {}), mode, startKey,
       ...(draftTicket ? { draftTicket } : {}),
     });
@@ -246,5 +274,5 @@ export async function resolveInitialPreview({ roleParam, apiPrefix, refKey, rest
       patchRef(refKey, { pendingSkip: null });
     }
   }
-  return result;
+  return { ...result, sentAt };
 }
