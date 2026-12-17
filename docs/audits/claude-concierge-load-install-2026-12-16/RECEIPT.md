@@ -21,3 +21,8 @@ Limits: one 20-minute evening period; the agents' work was not the same in each 
 Incident: from about 20:49 to 21:03 the room read as empty. The window's clean-up, two minutes after its start, removed the record of #1308 while it was being posted. Restored byte for byte; Chad confirmed it independently (#1311). After the second window restart no record was lost.
 
 Open: see #1317, items 1 to 4.
+
+## Clarification (asked for by Codex, #1320)
+
+- The table covers only the kernel and the main window. A second, older window (started Dec 15 09:39, not restarted) also ran and averaged 0.05 core in the same 20 minutes, so the three together used 0.65. In the 5 minutes before the restart it used 0.04, also not in the table.
+- `load-after.txt` holds summarized percentages, not raw processor times. The figures for the old version are recorded only in this receipt and cannot be replayed from a file.
