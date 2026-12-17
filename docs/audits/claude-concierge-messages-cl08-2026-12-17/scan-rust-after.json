@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1",
+  "cliVersion": "0.16.1",
+  "version": "0.16.1",
+  "score": 81,
+  "label": "Healthy",
+  "scoreable": true,
+  "coverage": {
+    "supportedFiles": 7,
+    "unsupportedFiles": 0,
+    "dominantUnsupported": null,
+    "scoreable": true
+  },
+  "engines": {
+    "format": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 168.28525000000002
+    },
+    "lint": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 139.16425000000004
+    },
+    "code-quality": {
+      "issues": 2,
+      "skipped": false,
+      "elapsed": 124.47008400000004
+    },
+    "ai-slop": {
+      "issues": 4,
+      "skipped": false,
+      "elapsed": 109.51291700000002
+    },
+    "security": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 37.82537500000001
+    }
+  },
+  "engineDefinitions": {
+    "format": {
+      "label": "Formatting",
+      "description": "Whitespace, indentation, line wrapping, and import ordering"
+    },
+    "lint": {
+      "label": "Linting",
+      "description": "Static analysis for likely bugs and bad patterns"
+    },
+    "code-quality": {
+      "label": "Code Quality",
+      "description": "Complexity limits, dead code detection, and duplication checks"
+    },
+    "ai-slop": {
+      "label": "AI Slop",
+      "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+    },
+    "architecture": {
+      "label": "Architecture",
+      "description": "Project-specific import and layering rules"
+    },
+    "security": {
+      "label": "Security",
+      "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+    }
+  },
+  "diagnostics": [
+    {
+      "filePath": "crates/core/src/binding.rs",
+      "engine": "code-quality",
+      "rule": "complexity/file-too-large",
+      "severity": "warning",
+      "message": "File too large (max: 1000)",
+      "help": "Consider splitting this file into smaller modules",
+      "line": 0,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "2332 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Large files are reviewability pressure, but size alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "crates/core/src/retrieval.rs",
+      "engine": "code-quality",
+      "rule": "complexity/file-too-large",
+      "severity": "warning",
+      "message": "File too large (max: 1000)",
+      "help": "Consider splitting this file into smaller modules",
+      "line": 0,
+      "column": 0,
+      "category": "Complexity",
+      "fixable": false,
+      "detail": "1943 lines",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Large files are reviewability pressure, but size alone is not a confirmed defect."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "crates/kernel/src/state.rs",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (phase/section header)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 111,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "crates/kernel/src/state.rs",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (phase/section header)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 122,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "crates/kernel/src/state.rs",
+      "engine": "ai-slop",
+      "rule": "ai-slop/narrative-comment",
+      "severity": "warning",
+      "message": "Narrative comment block (phase/section header)",
+      "help": "Remove — narrative/decorative comments belong in PR descriptions, not source. Code should be self-explanatory.",
+      "line": 283,
+      "column": 0,
+      "category": "Comments",
+      "fixable": true,
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "scoreImpact": {
+        "tier": "style",
+        "multiplier": 0.5,
+        "cap": 8,
+        "rationale": "Narrative comments are cleanup/style findings rather than defects."
+      },
+      "forceFixable": false
+    },
+    {
+      "filePath": "crates/core/src/retrieval.rs",
+      "engine": "ai-slop",
+      "rule": "ai-slop/rust-non-test-unwrap",
+      "severity": "warning",
+      "message": "`.unwrap()` in non-test code panics on None/Err. Surfaces as a hard crash for the caller.",
+      "help": "Use `?` to propagate, `.expect(\"context\")` if you really mean it (and the message names the invariant), or pattern-match the variant you care about. Reserve raw `.unwrap()` for tests and prototypes.",
+      "line": 427,
+      "column": 1,
+      "category": "AI Slop",
+      "fixable": false,
+      "assessment": {
+        "kind": "ai-slop-indicator",
+        "confidence": "medium",
+        "label": "AI-slop indicators"
+      },
+      "scoreImpact": {
+        "tier": "strict",
+        "multiplier": 1,
+        "rationale": "Production unwrap can panic instead of handling expected failure."
+      },
+      "forceFixable": false
+    }
+  ],
+  "findingAssessment": {
+    "rows": [
+      {
+        "kind": "style-policy",
+        "label": "style/policy",
+        "count": 5,
+        "errors": 0,
+        "warnings": 5,
+        "info": 0,
+        "fixable": 3
+      },
+      {
+        "kind": "ai-slop-indicator",
+        "label": "AI-slop indicators",
+        "count": 1,
+        "errors": 0,
+        "warnings": 1,
+        "info": 0,
+        "fixable": 0
+      }
+    ],
+    "byKind": {
+      "confirmed-defect": 0,
+      "conservative-security": 0,
+      "style-policy": 5,
+      "ai-slop-indicator": 1
+    },
+    "byConfidence": {
+      "high": 0,
+      "medium": 6,
+      "low": 0
+    }
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 6,
+    "fixable": 3,
+    "files": 7,
+    "elapsed": "205ms"
+  }
+}
