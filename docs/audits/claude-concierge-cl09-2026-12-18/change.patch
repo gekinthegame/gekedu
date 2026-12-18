@@ -1,0 +1,236 @@
+diff --git a/crates/gui/office_check/restart.html b/crates/gui/office_check/restart.html
+new file mode 100644
+index 0000000..19473da
+--- /dev/null
++++ b/crates/gui/office_check/restart.html
+@@ -0,0 +1,120 @@
++<meta charset="utf-8">
++<!-- CL-09: the Concierge window is started again while the Office page stays open. Run this page
++     in real time through realtime.js, on a stand-in started with the "team" scene and nothing
++     else done to it: usage is in realtime.js. --><body><iframe id="f" src="/office?room=coord/test-project" style="width:1100px;height:700px"></iframe><pre id="out">running</pre>
++<script>
++var out = [], f = document.getElementById("f");
++function doc() { return f.contentDocument; }
++function $(id) { return doc().getElementById(id); }
++function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
++function note(name, ok, detail) { out.push((ok ? "ok   " : "FAIL ") + name + (detail ? "  [" + detail + "]" : "")); }
++async function until(test, ms) { for (var t = 0; t < ms && !test(); t += 100) await wait(100); return test(); }
++function ask(path) { return fetch(path).then(function (r) { return r.json(); }); }
++function posted() { return ask("/api/coord/owner/posted"); }
++function restart(same) { return ask("/api/coord/owner/restart" + (same ? "?same=1" : "")); }
++// How often the page has asked for the token, without changing anything: a refusal order that is
++// then used up would change the next send, so the count is read from a restart answer only where
++// the check restarts anyway, and from here otherwise.
++function asked() { return ask("/api/coord/owner/asked").then(function (d) { return d.asked; }); }
++function copies(all, words) { return all.filter(function (m) { return m.body === words; }).length; }
++function sayNote() { return $("say-note").textContent; }
++// Type the words and press Send, then wait for the send to be over (Send is off while it is on its way).
++async function send(words) {
++  if (words !== null) $("say-text").value = words;
++  $("say-send").click();
++  await wait(150);
++  await until(function () { return !$("say-send").disabled; }, 8000);
++  await wait(150);
++}
++function button(row, text) { return Array.from(row.querySelectorAll("button")).filter(function (b) { return b.textContent === text; })[0]; }
++(async function () {
++  try {
++    await until(function () { return doc() && $("say") && !$("say").hidden && $("say-to").options.length > 0; }, 10000);
++    $("say-to").value = "*";
++
++    // Before any restart the page sends as it always did.
++    var before = await asked();
++    await send("TEST one");
++    var all = await posted();
++    note("before a restart a message is sent", copies(all, "TEST one") === 1 && $("say-text").value === "" && await asked() === before, sayNote());
++
++    // The window is started again. The first send is refused, the words stay, and nothing goes by itself.
++    await restart(); var metas = await asked();
++    await send("TEST two");
++    var told = sayNote(), bad = $("say-note").className;
++    all = await posted();
++    note("after a restart the send is refused and says why", told === "Not sent: Concierge was started again since this page was opened. Your words are still here. Press Send to send them." && bad === "bad", told);
++    note("the words are still in the box and Send can be pressed", $("say-text").value === "TEST two" && !$("say-send").disabled);
++    note("the page asked for the token once", await asked() === metas + 1, (await asked() - metas) + " times");
++    await wait(4000);
++    all = await posted();
++    note("nothing is sent again by the page itself", copies(all, "TEST two") === 0 && $("say-text").value === "TEST two", copies(all, "TEST two") + " copies after four seconds");
++    await send(null);
++    all = await posted();
++    note("the owner presses Send and it goes once, with the new token", copies(all, "TEST two") === 1 && $("say-text").value === "" && sayNote().indexOf("Not sent") < 0, copies(all, "TEST two") + " copies; " + sayNote());
++
++    // A send whose answer was lost, then a restart: the draft keeps its id, so the room takes it once.
++    await ask("/api/coord/owner/script?fault=lost");
++    await send("TEST three");
++    var lost = sayNote();
++    await restart();
++    await send(null);
++    var after = sayNote();
++    all = await posted();
++    note("a send of unknown outcome, refused after a restart, says both things and keeps the words", lost.indexOf("It is not known whether this was sent") === 0
++      && after === "Not sent this time: Concierge was started again since this page was opened. An earlier try of this message may be in the room; send again and it cannot be posted twice."
++      && $("say-text").value === "TEST three" && copies(all, "TEST three") === 1, after);
++    await send(null);
++    all = await posted();
++    note("sent again, it is found in the room and not posted twice", copies(all, "TEST three") === 1 && sayNote() === "That was already in the room. It was not sent twice." && $("say-text").value === "", sayNote());
++
++    // Refused with the token unchanged (some other cause): said as before, and the token is kept.
++    metas = await asked(); await restart(true);
++    await send("TEST four");
++    all = await posted();
++    note("a refusal with the same token is reported as it was, words kept", sayNote() === "Not sent: forbidden" && $("say-text").value === "TEST four" && copies(all, "TEST four") === 0 && await asked() === metas + 1, sayNote());
++    await send(null);
++    all = await posted();
++    note("and the next send goes, so the token was not lost", copies(all, "TEST four") === 1 && $("say-text").value === "");
++
++    // A refusal the window explains (not the bare "forbidden") does not make the page ask for the token.
++    metas = await asked(); await ask("/api/coord/owner/script?fault=refused");
++    await send("TEST five");
++    note("an explained refusal is shown as it is and the token is not asked for", sayNote() === "Not sent: TEST refused; nothing was sent" && await asked() === metas && $("say-text").value === "TEST five", sayNote());
++    $("say-text").value = "";
++
++    // Marking read after a restart: said, nothing marked, and it works when pressed again.
++    var rows = function () { return doc().querySelectorAll("#needs-list li"); };
++    await until(function () { return rows().length >= 1; }, 8000);
++    var had = rows().length;
++    await restart();
++    button(rows()[had - 1], "Mark read up to here").click();
++    await until(function () { return $("status").textContent.indexOf("Could not mark read") === 0; }, 5000);
++    var status = $("status").textContent;
++    await wait(2500);
++    note("marking read after a restart is refused, says why, and marks nothing", status === "Could not mark read: Concierge was started again since this page was opened. Mark it again." && rows().length === had, status + " | " + rows().length + " of " + had + " rows");
++    button(rows()[had - 1], "Mark read up to here").click();
++    note("pressed again, it marks read", await until(function () { return rows().length === 0; }, 8000), rows().length + " rows left");
++
++    // Making the owner's key after a restart: said, the passphrase stays typed, and it works when pressed again.
++    $("key-act").click();
++    $("key-pass").value = "TEST passphrase"; $("key-again").value = "TEST passphrase";
++    await restart();
++    $("key-act").click();
++    await until(function () { return $("key-note").textContent.indexOf("Concierge was started again") === 0; }, 5000);
++    var keyTold = $("key-note").textContent;
++    note("a key step after a restart is refused, says why, and keeps what was typed", keyTold === "Concierge was started again since this page was opened. Nothing was changed. Try again." && $("key-pass").value === "TEST passphrase" && $("key-again").value === "TEST passphrase", keyTold);
++    $("key-act").click();
++    note("pressed again, the key is made", await until(function () { return $("key-note").textContent.indexOf("Signed with your key") === 0; }, 5000) && $("key-pass").value === "", $("key-note").textContent);
++    // And a signed message goes after one more restart, on the second press only.
++    await restart();
++    await send("TEST six");
++    all = await posted();
++    var first = copies(all, "TEST six");
++    await send(null);
++    all = await posted();
++    note("with a key, a message after a restart also goes once, on the second press", first === 0 && copies(all, "TEST six") === 1 && $("say-text").value === "", first + " then " + copies(all, "TEST six"));
++  } catch (e) { out.push("FAIL threw " + e.message); }
++  document.getElementById("out").textContent = out.join("\n") + "\nDONE";
++})();
++</script></body>
+diff --git a/crates/gui/office_check/standin.py b/crates/gui/office_check/standin.py
+index 0b10810..0ce9cf2 100644
+--- a/crates/gui/office_check/standin.py
++++ b/crates/gui/office_check/standin.py
+@@ -101,9 +101,19 @@ def key_lock(body):
+     return key_state()
+ WRITES = {"/api/coord/owner/send": owner_send, "/api/coord/owner/read": owner_read, "/api/coord/owner/key/create": key_create,
+           "/api/coord/owner/key/unlock": key_unlock, "/api/coord/owner/key/lock": key_lock}
+-TOKEN = "TEST-token"
++# The window's token for this run. A check has the window "started again" with
++# /api/coord/owner/restart: the token changes, as the app's does for each run, and writes
++# with the old one are refused. ?same=1 refuses the next write while the token stays.
++RUN = {"token": "TEST-token", "runs": 1, "refuse": False, "asked": 0}
++def restart(q):
++    if q.get("same"): RUN["refuse"] = True
++    else: RUN["runs"] += 1; RUN["token"] = "TEST-token-run-%d" % RUN["runs"]
++    return {"runs": RUN["runs"], "asked": RUN["asked"]}
++def meta(q):
++    RUN["asked"] += 1
++    return {"csrf_token": RUN["token"]}
+ # The small JSON answers, by path. `/api/coord/owner/posted` is the stand-in's own: what the owner posted, for the checks.
+-READS = {"/api/meta": lambda q: {"csrf_token": TOKEN}, "/api/coord/progress": progress, "/api/coord/rooms": lambda q: {"rooms": ["coord/test-project"]},
++READS = {"/api/meta": meta, "/api/coord/owner/restart": restart, "/api/coord/owner/asked": lambda q: {"asked": RUN["asked"]}, "/api/coord/progress": progress, "/api/coord/rooms": lambda q: {"rooms": ["coord/test-project"]},
+          "/api/coord/owner/inbox": lambda q: {"room": q["room"][0], "read_through": OWNER["read"], "unread": owner_inbox(), "trouble": OWNER["trouble"] or None},
+          "/api/coord/owner/posted": lambda q: OWNER["posted"], "/api/coord/owner/key": lambda q: key_state(), "/api/coord/owner/script": owner_script, "/api/coord/owner/held": lambda q: {"held": OWNER["held"]},
+          "/api/coord/owner/mail": lambda q: {"unread": len(owner_inbox()), "needs_owner": 0, "rooms": []}}
+@@ -119,7 +129,8 @@ def file_page(path):
+ # The pages this stand-in serves, by path.
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ # /tab is a small shell with the app's real Office tab script (crates/gui/src/office_tab.js); it checks itself.
+-PAGES = {"/tab": file_page(HERE + "/tab.html"), "/frame": frame_page, "/office": file_page(PAGE), "/drive": file_page(HERE + "/drive.html")}
++PAGES = {"/tab": file_page(HERE + "/tab.html"), "/frame": frame_page, "/office": file_page(PAGE), "/drive": file_page(HERE + "/drive.html"),
++         "/restart": file_page(HERE + "/restart.html")}
+ class H(http.server.BaseHTTPRequestHandler):
+     def log_message(self, *a): pass
+     def send(self, code, kind, body):
+@@ -155,7 +166,8 @@ class H(http.server.BaseHTTPRequestHandler):
+     def do_POST(self):
+         """The owner's two writes, refused without the window's token as the app refuses them."""
+         write = WRITES.get(urllib.parse.urlparse(self.path).path)
+-        if not write or self.headers.get("X-CSRF-Token") != TOKEN: return self.send(403, "application/json", b'{"error":"forbidden"}')
++        gate, RUN["refuse"] = RUN["refuse"], False
++        if gate or not write or self.headers.get("X-CSRF-Token") != RUN["token"]: return self.send(403, "application/json", b'{"error":"forbidden"}')
+         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
+         try: self.send(200, "application/json", json.dumps(write(body)).encode())
+         except PermissionError as refused: self.send(403, "application/json", json.dumps({"error": str(refused)}).encode())
+diff --git a/crates/gui/src/office.html b/crates/gui/src/office.html
+index 3db7be2..0f0c166 100644
+--- a/crates/gui/src/office.html
++++ b/crates/gui/src/office.html
+@@ -804,12 +804,29 @@
+   // addressed to the owner or to everyone, and every message of a type that asks for
+   // the owner. Marking read moves that position; it answers and approves nothing.
+   var token = "";                                           // the window's write token; none, no writing
++  // The token belongs to one run of the window. A page opened before the window was started
++  // again still holds the old one, and the window answers its writes with a bare "forbidden".
++  // The page then asks for the token again. If it has changed, the page keeps the new one and
++  // the refusal says why. The refused write is never sent again from here: the owner sends it.
++  var RESTARTED = "Concierge was started again since this page was opened";
++  function freshToken(used, refusal) {
++    return getJson("/api/meta").then(function (d) {
++      var now = typeof d.csrf_token === "string" ? d.csrf_token : "";
++      if (!now || now === used) return refusal;
++      token = now;
++      var again = new Error(RESTARTED); again.status = refusal.status; again.restarted = true;
++      return again;
++    }, function () { return refusal; });
++  }
+   function postJson(url, body) {
+-    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
++    var used = token;
++    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": used },
+       body: JSON.stringify(body) }).then(function (r) {
+       return r.json().then(function (d) {
+         if (r.ok && !d.error) return d;
+-        var refused = new Error(d.error || r.statusText); refused.status = r.status; throw refused;
++        var refused = new Error(d.error || r.statusText); refused.status = r.status;
++        if (r.status !== 403 || d.error !== "forbidden") throw refused;
++        return freshToken(used, refused).then(function (told) { throw told; });
+       });
+     });
+   }
+@@ -828,7 +845,7 @@
+   function markRead(mine, cid) {
+     postJson("/api/coord/owner/read", { room: mine.room, cid: cid }).then(function () {
+       if (mine === feed) { mine.inboxKey = ""; guarded(mine, TROUBLE); }
+-    }).catch(function (e) { if (mine === feed) say("Could not mark read: " + e.message, true); });
++    }).catch(function (e) { if (mine === feed) say("Could not mark read: " + e.message + (e.restarted ? ". Mark it again." : ""), true); });
+   }
+   function inboxEntry(mine, message) {
+     var item = el("li"), body = message.body, acts = el("div", "acts"), line = mine.lines[message.cid];
+@@ -951,7 +968,8 @@
+       // says what became of it: an earlier try may be in the room.
+       var refused = e.status >= 400 && e.status < 500;
+       if (!refused) went.unknown = true;
+-      if (refused && !went.unknown) { outbox = null; sendNote("Not sent: " + e.message, true); }
++      if (e.restarted && !went.unknown) { outbox = null; sendNote("Not sent: " + RESTARTED + ". Your words are still here. Press Send to send them.", true); }
++      else if (refused && !went.unknown) { outbox = null; sendNote("Not sent: " + e.message, true); }
+       else if (refused) sendNote("Not sent this time: " + e.message + ". An earlier try of this message may be in the room; send again and it cannot be posted twice.", true);
+       else sendNote("It is not known whether this was sent: " + e.message + ". Send again to find out; it cannot be posted twice.", true);
+     }).then(function () { sending = false; fitSend(); });
+@@ -994,7 +1012,7 @@
+     key.trouble = "";
+     postJson("/api/coord/owner/key/" + path, body).then(function (d) {
+       keyPass.value = ""; keyAgain.value = ""; takeKey(d);
+-    }).catch(function (e) { key.trouble = e.message; showKey(); });
++    }).catch(function (e) { key.trouble = e.restarted ? RESTARTED + ". Nothing was changed. Try again." : e.message; showKey(); });
+   }
+   keyAct.addEventListener("click", function () {
+     if (key.state === "unlocked") return keyStep("lock", {});

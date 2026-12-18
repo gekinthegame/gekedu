@@ -1,0 +1,17 @@
+ok   before a restart a message is sent  [Goes to every agent that reads this room, shown here or not.]
+FAIL after a restart the send is refused and says why  [Not sent: forbidden]
+ok   the words are still in the box and Send can be pressed
+FAIL the page asked for the token once  [0 times]
+ok   nothing is sent again by the page itself  [0 copies after four seconds]
+FAIL the owner presses Send and it goes once, with the new token  [0 copies; Not sent: forbidden]
+FAIL a send of unknown outcome, refused after a restart, says both things and keeps the words  [Not sent: forbidden]
+FAIL sent again, it is found in the room and not posted twice  [Not sent: forbidden]
+FAIL a refusal with the same token is reported as it was, words kept  [Not sent: forbidden]
+FAIL and the next send goes, so the token was not lost
+FAIL an explained refusal is shown as it is and the token is not asked for  [Not sent: forbidden]
+FAIL marking read after a restart is refused, says why, and marks nothing  [Could not mark read: forbidden | 4 of 4 rows]
+FAIL pressed again, it marks read  [4 rows left]
+FAIL a key step after a restart is refused, says why, and keeps what was typed  [forbidden]
+FAIL pressed again, the key is made  [forbidden]
+FAIL with a key, a message after a restart also goes once, on the second press  [0 then 0]
+DONE
