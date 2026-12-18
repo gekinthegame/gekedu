@@ -42,8 +42,10 @@ CREATE TABLE deletion_auth (
 );
 
 CREATE TABLE deletion_ledger_meta (
-  id          INTEGER PRIMARY KEY CHECK (id = 1),
-  manifest_id TEXT    NOT NULL
+  id              INTEGER PRIMARY KEY CHECK (id = 1),
+  manifest_id     TEXT    NOT NULL,
+  committed_count INTEGER NOT NULL DEFAULT 0 CHECK (committed_count >= 0),
+  last_op_id      TEXT
 );
 
 -- ---- 3. Bound passkey reauthentication challenges for destructive actions (DS-4) -------------------

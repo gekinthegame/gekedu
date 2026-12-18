@@ -174,6 +174,64 @@ try {
     await parent.waitFor('#dashboard-title');
     assert.equal(await parent.eval(`Boolean(document.querySelector('button[data-delete-child="${staleChild.id}"]'))`), false);
 
+    // DS-I5: Committed child delete with corrupted/truncated 200 JSON body triggers fresh roster reconcile, no stale child or retry.
+    await parent.type('#child-name', 'BadJsonChild');
+    await parent.click('#add-child');
+    await sleep(80);
+    const meWithBad = await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/me', { credentials: 'include' }).then((r) => r.json())`);
+    const badJsonChild = meWithBad.children.find((c) => c.displayName === 'BadJsonChild');
+    await parent.waitFor(`button[data-delete-child="${badJsonChild.id}"]`);
+    await withResponsePause(parent, '*delete/finish*', async ({ nextPaused, fulfill }) => {
+      await parent.click(`button[data-delete-child="${badJsonChild.id}"]`);
+      await parent.waitFor('#confirm-child-delete');
+      await parent.click('#confirm-child-delete');
+      const fin = await nextPaused();
+      await fulfill(fin, {
+        responseCode: 200,
+        headers: [
+          { name: 'content-type', value: 'application/json' },
+          { name: 'access-control-allow-origin', value: server.siteOrigin },
+          { name: 'access-control-allow-credentials', value: 'true' },
+        ],
+        body: '{',
+      });
+    }, { method: 'POST' });
+    await parent.waitFor('#dashboard-title');
+    assert.equal(await parent.eval(`Boolean(document.querySelector('button[data-delete-child="${badJsonChild.id}"]'))`), false);
+
+    // DS-I2: Child dialog mounts inside #app (not orphaned in body) and cross-tab sign-in change removes dialog & aborts pending passkey signal.
+    await parent.eval(`(() => {
+      window.__origCredGet = navigator.credentials.get.bind(navigator.credentials);
+      window.__passkeyStarted = false;
+      window.__passkeyAborted = false;
+      navigator.credentials.get = (opts) => new Promise((resolve, reject) => {
+        window.__passkeyStarted = true;
+        opts?.signal?.addEventListener('abort', () => {
+          window.__passkeyAborted = true;
+          reject(new DOMException('aborted', 'AbortError'));
+        });
+      });
+    })()`);
+    await parent.click(`button[data-delete-child="${ada1.id}"]`);
+    await parent.waitFor('#child-delete-dialog');
+    assert.equal(await parent.eval("Boolean(document.getElementById('app').contains(document.getElementById('child-delete-dialog')))"), true);
+    await parent.click('#confirm-child-delete');
+    for (let i = 0; i < 40 && !(await parent.eval('window.__passkeyStarted')); i += 1) await sleep(25);
+    assert.equal(await parent.eval('window.__passkeyStarted'), true);
+    await parent.eval(`(() => {
+      const next = 'other-tab-' + Date.now();
+      localStorage.setItem('gek_signin_v1', next);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'gek_signin_v1', newValue: next }));
+    })()`);
+    await parent.waitFor('#child-delete-dialog', { gone: true });
+    assert.equal(await parent.eval('window.__passkeyAborted'), true);
+    await parent.eval(`(() => {
+      if (window.__origCredGet) navigator.credentials.get = window.__origCredGet;
+      delete window.__origCredGet;
+    })()`);
+    await parent.reload();
+    await parent.waitFor('#dashboard-title');
+
     // Delete ada1 cleanly -> purges local + all 3 IDB stores for ada1, keeps sam & unlabelled legacy key.
     await parent.click(`button[data-delete-child="${ada1.id}"]`);
     await parent.waitFor('#confirm-child-delete');
@@ -345,22 +403,26 @@ try {
     assert.deepEqual(refs, { fam: null, op: 'keep-op', other: 'keep-other' });
     assert.deepEqual(await idbCountAll(parent, `${familyId}.${sam.id}`), { opsN: 0, sessN: 0, oldN: 0 });
 
-    // DS-I5: Create second family in fresh context, drop reply to committed family/delete/finish -> uncertain screen, zero stale dashboard/retry, local storage preserved.
-    const ctx2 = (await cdp.send('Target.createBrowserContext')).browserContextId;
-    const p2 = await openPage('family2', ctx2);
-    await p2.send('Page.bringToFront');
-    await p2.goto(`${server.siteOrigin}/#/signup`);
-    await p2.click('#signup-submit');
-    await p2.waitFor('#recovery-code');
-    await p2.click('#recovery-saved');
-    await p2.click('#recovery-continue');
-    await p2.waitFor('#dashboard-title');
-    const me2 = await p2.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/me', { credentials: 'include' }).then((r) => r.json())`);
-    await p2.eval(`sessionStorage.setItem('gek_play_ref_v1:parent:${me2.family}:g1', 'preserve-uncertain')`);
+    // DS-I5: Create fresh families in separate contexts and test dropped reply + truncated 200 JSON body on committed family/delete/finish.
+    const signUpFreshFamily = async (label, tag) => {
+      const ctx = (await cdp.send('Target.createBrowserContext')).browserContextId;
+      const page = await openPage(label, ctx);
+      await page.send('Page.bringToFront');
+      await page.goto(`${server.siteOrigin}/#/signup`);
+      await page.click('#signup-submit');
+      await page.waitFor('#recovery-code');
+      await page.click('#recovery-saved');
+      await page.click('#recovery-continue');
+      await page.waitFor('#dashboard-title');
+      const me = await page.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/me', { credentials: 'include' }).then((r) => r.json())`);
+      await page.eval(`sessionStorage.setItem('gek_play_ref_v1:parent:${me.family}:g1', ${JSON.stringify(tag)})`);
+      await page.click('#delete-family-btn');
+      await page.waitFor('#family-delete-panel');
+      await page.type('#family-delete-phrase', 'DELETE MY FAMILY');
+      return { page, family: me.family };
+    };
 
-    await p2.click('#delete-family-btn');
-    await p2.waitFor('#family-delete-panel');
-    await p2.type('#family-delete-phrase', 'DELETE MY FAMILY');
+    const { page: p2, family: fam2 } = await signUpFreshFamily('family2', 'preserve-uncertain');
     await withResponsePause(p2, '*family/delete/finish*', async ({ nextPaused, fail }) => {
       await p2.click('#confirm-family-delete');
       const fin = await nextPaused();
@@ -370,7 +432,25 @@ try {
     }, { method: 'POST' });
     await p2.waitFor('#family-delete-uncertain-title');
     assert.equal(await p2.eval("Boolean(document.getElementById('dashboard-title') || document.getElementById('confirm-family-delete'))"), false);
-    assert.equal(await p2.eval(`sessionStorage.getItem('gek_play_ref_v1:parent:${me2.family}:g1')`), 'preserve-uncertain');
+    assert.equal(await p2.eval(`sessionStorage.getItem('gek_play_ref_v1:parent:${fam2}:g1')`), 'preserve-uncertain');
+
+    const { page: p3, family: fam3 } = await signUpFreshFamily('family3', 'preserve-bad-json');
+    await withResponsePause(p3, '*family/delete/finish*', async ({ nextPaused, fulfill }) => {
+      await p3.click('#confirm-family-delete');
+      const fin = await nextPaused();
+      await fulfill(fin, {
+        responseCode: 200,
+        headers: [
+          { name: 'content-type', value: 'application/json' },
+          { name: 'access-control-allow-origin', value: server.siteOrigin },
+          { name: 'access-control-allow-credentials', value: 'true' },
+        ],
+        body: '{',
+      });
+    }, { method: 'POST' });
+    await p3.waitFor('#family-delete-uncertain-title');
+    assert.equal(await p3.eval("Boolean(document.getElementById('dashboard-title') || document.getElementById('confirm-family-delete'))"), false);
+    assert.equal(await p3.eval(`sessionStorage.getItem('gek_play_ref_v1:parent:${fam3}:g1')`), 'preserve-bad-json');
   });
 
   console.log(`\nPASS: all ${steps.length} data-safety Chrome checks succeeded.`);

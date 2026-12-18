@@ -23,9 +23,12 @@ function createFlowGuard(getNode, triggerBtn) {
   activeClose?.();
   const stillScreen = checkpoint();
   const state = { closed: false, submitted: false, abortCtrl: new AbortController() };
+  let observer = null;
   const detach = () => {
     document.removeEventListener('keydown', onEsc);
     window.removeEventListener('hashchange', onHash);
+    observer?.disconnect();
+    observer = null;
   };
   const close = (force = false) => {
     if (state.closed || (!force && state.submitted)) return;
@@ -41,6 +44,14 @@ function createFlowGuard(getNode, triggerBtn) {
   const onHash = () => close(false);
   document.addEventListener('keydown', onEsc);
   window.addEventListener('hashchange', onHash);
+  const appRoot = document.getElementById('app');
+  if (appRoot && typeof MutationObserver === 'function') {
+    observer = new MutationObserver(() => {
+      const node = getNode();
+      if (node && !node.isConnected) forceClose();
+    });
+    observer.observe(appRoot, { childList: true, subtree: true });
+  }
   activeClose = forceClose;
   return {
     get closed() { return state.closed; },
@@ -225,6 +236,10 @@ export function openChildDeletePanel(ctx, child, triggerBtn) {
         throw err;
       }
       if (isSuperseded(res)) return;
+      if (res?.deleted !== true || res.familyId !== me.family || res.childId !== child.id || typeof res.clearedLegacyOwner !== 'boolean') {
+        await handleLostChildReply(guard, ctx);
+        return;
+      }
       const purged = await purgeDeletedChild(res);
       storedWarning = purged.warning;
       guard.forceClose();
@@ -253,7 +268,7 @@ export function openChildDeletePanel(ctx, child, triggerBtn) {
   ui.statusEl,
   panelError,
   h('div', { class: 'row' }, ui.primaryBtn, ui.legacyBtn, ui.cancelBtn));
-  document.body.append(dialogEl);
+  (document.getElementById('app') ?? document.body).append(dialogEl);
   document.getElementById('child-delete-title')?.focus();
 }
 
@@ -294,6 +309,11 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
       } catch (err) {
         if (err instanceof ApiError && err.status === 0) { handleLostFamilyReply(guard, ctx); return; }
         throw err;
+      }
+      if (isSuperseded(res)) return;
+      if (res?.deleted !== true || res.familyId !== me.family) {
+        handleLostFamilyReply(guard, ctx);
+        return;
       }
       stopWatching();
       const purged = await purgeDeletedFamily({ familyId: res.familyId });

@@ -195,6 +195,7 @@ try {
 }
 let migration;
 let backupTaken = null;
+let reconciledLedger = null;
 try {
   // A database that already holds data is backed up, and the backup checked, before any migration
   // changes it (docs/FAMILY_TRACK.md, "Operator and upgrade"). A fresh database has nothing to keep.
@@ -212,7 +213,7 @@ try {
     alongside: { '0013_learning_record.sql': () => db.sqlite.prepare('INSERT INTO record_zone (id, zone) VALUES (1, ?)').run(config.schoolTz) },
   });
   await assertCleanDeletionAuth(db);
-  await reconcileDeletionManifest(dataDir, db);
+  reconciledLedger = await reconcileDeletionManifest(dataDir, db);
 } catch (err) {
   fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
 }
@@ -478,7 +479,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, deletionLedger: createDeletionLedger(dataDir), localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, deletionLedger: createDeletionLedger(dataDir, { expectedManifestId: reconciledLedger?.manifestId ?? null }), localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });

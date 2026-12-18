@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildRichWorld, deleteFamilyWithKey } from '../helpers/data-safety-world.mjs';
 import { FakeStripe } from '../helpers/fake-stripe.mjs';
-import { MANIFEST_FILE, matchesDeletionTombstone } from '../../tools/lib/deletion-manifest.mjs';
+import { MANIFEST_FILE, loadDeletionManifest, matchesDeletionTombstone } from '../../tools/lib/deletion-manifest.mjs';
 
 test('DS-5: blocks active, non-terminal, unknown-has_more, free_access-with-sub, and mid-flight webhook hint races', async () => {
   const stripe = new FakeStripe();
@@ -163,5 +163,64 @@ test('DS-I7: mismatched Stripe checkout, expire, retry, and direct subscription 
     stripe.before = null;
     assert.deepEqual([r3.status, r3.json.error], [503, 'billing_unavailable']);
     assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+
+    // 4. Same subscription ID: list says canceled, direct read says active or unknown (either order) -> 409 billing_active.
+    const cusId = w.db.sqlite.prepare('SELECT customer_id FROM family_billing WHERE family_id = ?').get(w.A.familyId).customer_id;
+    const subId = 'sub_conflict_1';
+    w.db.sqlite.prepare('UPDATE family_billing SET checkout_id = NULL, subscription_id = ? WHERE family_id = ?').run(subId, w.A.familyId);
+    const makeSub = (status) => ({
+      id: subId, object: 'subscription', livemode: false, customer: cusId, status,
+      items: { data: [{ price: { id: 'price_monthly' }, current_period_end: Math.floor(w.clock.t / 1000) + 3600 }] },
+    });
+    for (const [listStatus, directStatus] of [['canceled', 'active'], ['canceled', 'unknown_future_state'], ['active', 'canceled']]) {
+      stripe.before = (m, p) => {
+        if (m === 'GET' && p === '/v1/subscriptions') return new Response(JSON.stringify({ data: [makeSub(listStatus)], has_more: false }), { status: 200 });
+        if (m === 'GET' && p === `/v1/subscriptions/${subId}`) return new Response(JSON.stringify(makeSub(directStatus)), { status: 200 });
+        return undefined;
+      };
+      const conflict = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+      stripe.before = null;
+      assert.deepEqual([conflict.status, conflict.json.error], [409, 'billing_active'], `${listStatus}/${directStatus}`);
+      assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+    }
+
+    // 5. No customer_id stored on family_billing: direct read returns active while customer list returns canceled -> 409 billing_active.
+    w.db.sqlite.prepare('UPDATE family_billing SET customer_id = NULL, checkout_id = NULL, subscription_id = ? WHERE family_id = ?').run(subId, w.A.familyId);
+    stripe.before = (m, p) => {
+      if (m === 'GET' && p === `/v1/subscriptions/${subId}`) return new Response(JSON.stringify(makeSub('active')), { status: 200 });
+      if (m === 'GET' && p === '/v1/subscriptions') return new Response(JSON.stringify({ data: [makeSub('canceled')], has_more: false }), { status: 200 });
+      return undefined;
+    };
+    const noCus = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+    stripe.before = null;
+    assert.deepEqual([noCus.status, noCus.json.error], [409, 'billing_active']);
+    assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+  } finally { w.cleanup(); }
+});
+
+test('DS-I9: advancing clock past billing turn_until during ledger stage rolls back and preserves family', async () => {
+  const stripe = new FakeStripe();
+  const w = await buildRichWorld({ stripe, includeBilling: true });
+  try {
+    const realLedger = w.A.parent.env.deletionLedger;
+    w.A.parent.env.deletionLedger = {
+      ...realLedger,
+      stage: async (params) => {
+        const staged = await realLedger.stage(params);
+        const turnUntil = w.db.sqlite.prepare('SELECT turn_until FROM family_billing WHERE family_id = ?').get(w.A.familyId).turn_until;
+        w.clock.t = turnUntil + 1000;
+        return staged;
+      },
+    };
+    try {
+      const expired = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+      assert.deepEqual([expired.status, expired.json.error], [409, 'billing_state_changed']);
+      assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+      const manifest = loadDeletionManifest(w.dataDir).data;
+      assert.equal(manifest.entries.some((e) => e.state === 'rolled_back'), true);
+      assert.equal(matchesDeletionTombstone(manifest, 'family', w.A.familyId), false);
+    } finally {
+      w.A.parent.env.deletionLedger = realLedger;
+    }
   } finally { w.cleanup(); }
 });

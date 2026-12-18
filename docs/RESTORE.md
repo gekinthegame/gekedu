@@ -67,6 +67,48 @@ approved (recorded in that family's audit log as "lesson carried over"). Lesson 
 still drafts become drafts of the library. Every session, answer, result and log entry is
 unchanged. The backup is `backups/before-0007_library.sqlite`.
 
+## Deletion tombstone manifest and safe restore (read before restoring any backup)
+
+**Stop before restoring any backup.** Deleting a child or a family removes their rows from `gek.sqlite`, including trigger-protected learning records. Putting an older SQLite backup straight back into service — or starting an older pre-0016 application on it — can silently bring back records that were deleted after that backup was taken.
+
+To prevent deleted families or children from silently reappearing, the server maintains an external, serialized, append-only ledger outside the database at `.local-data-v2/deletion-manifest.json` (`chmod 0600`, format `version: 2`). SQLite pairs with it through `deletion_ledger_meta` (`manifest_id`, `committed_count`, and `last_op_id`), updated inside the same deletion transaction.
+
+What is stored in `deletion-manifest.json`:
+
+- a `manifestId` paired with `deletion_ledger_meta` in SQLite;
+- a local random hex `salt` generated once for the installation;
+- serialized 3-phase entries `{ opId, kind, hash, state, at, updatedAt }` where `hash` is irreversible `SHA-256(salt + ':' + kind + ':' + id)`, `kind` is `'family'` or `'child'`, and `state` is `'pending'`, `'committed'`, or `'rolled_back'`.
+
+How deletions are recorded safely (DS-I1):
+
+1. **Before SQLite commits**, the server checks that the manifest matches `deletion_ledger_meta` (`manifest_id`, `committed_count`, and `last_op_id`), appends a `'pending'` entry to `deletion-manifest.json`, `fsync`s the temporary file and the directory (real I/O errors such as `EIO`, `ENOSPC`, `EROFS`, `EACCES`, and `EPERM` fail the operation instead of being ignored), and atomically renames it into place. If the ledger cannot be written or flushed, the server refuses the request (`503`) and leaves SQLite untouched.
+2. Once the SQLite batch commits (atomically checking `manifest_id` and incrementing `committed_count` / updating `last_op_id`), the entry transitions to `'committed'`. If the SQLite batch rolls back in-process, the entry transitions to `'rolled_back'`.
+3. On server startup (`reconcileDeletionManifest`), the server checks the manifest before serving:
+   - Missing, damaged, mismatched (`manifestId`), or stale (lower active count or missing `last_op_id`) manifests fail closed unless both the manifest and `deletion_ledger_meta` are absent on a fresh/pre-0016 database.
+   - Any `'pending'` entry whose row is already absent from SQLite is promoted to `'committed'`.
+   - Any `'committed'` or unresolved `'pending'` entry matching a live `family` or `child` row refuses startup so a restored or ambiguous store is never exposed silently.
+
+Nothing personally identifiable is written there: no child name, no email or recovery hash, and no raw family or child identifier. Reinstalling or wiping `.local-data-v2/` removes the manifest with the rest of the installation.
+
+**Mandatory checklist before restoring any backup (including `before-0006_families.sqlite` and `before-0007_library.sqlite`):**
+
+1. **Keep the latest `deletion-manifest.json` outside any rollback set.** Never overwrite the current `deletion-manifest.json` with an older copy taken alongside a backup. Recovering an older database and an older manifest together also requires a trusted current continuity record (`manifestId`, `committed_count`, and `last_op_id`, or the live current database passed as `currentDb`). If no such trusted current record exists, keep the backup offline.
+2. **Stage the backup offline first.** Never copy an older backup straight over live `gek.sqlite` or start an older application before verifying it in a temporary/staging directory.
+3. **Run the offline check** (`verifyBackupAgainstManifest(manifestData, backupSqlite, options)` in `tools/lib/deletion-manifest.mjs`) against every family and child ID in the staged backup:
+   - For post-0016 backups, pass `{ currentDb }` (or `{ expectedManifestId, minCommittedCount, expectedLastOpId }`) so pairing and freshness are checked against trusted current state.
+   - For **pre-0016 legacy backups** (`before-0006_families.sqlite`, `before-0007_library.sqlite`, which do not have `deletion_ledger_meta`), you must explicitly pass `{ expectedManifestId }` (and trusted continuity options) — the checker refuses unpaired legacy backups (`unpaired_backup`).
+   - `'rolled_back'` attempts are ignored; `'pending'` and `'committed'` tombstones block restore (`tombstone_match`) and must be erased from the staging copy before bringing it live.
+4. **If the manifest is missing, damaged, mismatched, stale, or holds an unresolved `'pending'` entry**, keep the older backup offline rather than exposing previously deleted records.
+
+**Recovering from a `'pending'` entry left after a failed directory flush (`503` / `EIO`):**
+
+1. Stop the server and check disk health and free space before attempting more writes.
+2. Open the live `gek.sqlite` read-only and compare against `.local-data-v2/deletion-manifest.json`:
+   - If the target child/family row is **already gone** from live SQLite, the next clean startup (`reconcileDeletionManifest`) promotes the `'pending'` entry to `'committed'`.
+   - If the target row **still exists** in live SQLite, keep older backups offline until you verify whether the transaction was uncommitted (for example, `deletion_ledger_meta.committed_count` and `last_op_id` did not advance past the previous operation). Only mark the entry `'rolled_back'` if you have verified the live database never committed that `opId`; when continuity is uncertain, keep the backup offline.
+
+Backup retention duration remains the owner's decision; the application never schedules or promises an automatic backup purge date.
+
 ## Restoring the backup by hand
 
 Do this only if you want to go back to the database as it was before a migration. Work done after
@@ -184,35 +226,6 @@ nothing, upgrades, compares every learning record row by row, restores the backu
 preserved application on it (parent still signed in, child resumes, a new answer saved), and
 upgrades again without losing that answer. It also checks that every bundled file is the file at
 the tag. These checks do not operate on `.local-data-v2`.
-
-## Deletion tombstone manifest and safe restore
-
-Deleting a child or a family removes their rows from `gek.sqlite`, including triggers-protected learning records. To prevent a deleted family or child from silently reappearing if an older SQLite backup is later put back, the server maintains an external, serialized, append-only ledger outside the database at `.local-data-v2/deletion-manifest.json` (`chmod 0600`, format `version: 2`, bound to SQLite via `deletion_ledger_meta.manifest_id`).
-
-What is stored in `deletion-manifest.json`:
-
-- a `manifestId` paired with `deletion_ledger_meta` in SQLite;
-- a local random hex `salt` generated once for the installation;
-- serialized 3-phase entries `{ opId, kind, hash, state, at, updatedAt }` where `hash` is irreversible `SHA-256(salt + ':' + kind + ':' + id)`, `kind` is `'family'` or `'child'`, and `state` is `'pending'`, `'committed'`, or `'rolled_back'`.
-
-How deletions are recorded safely (DS-I1):
-
-1. **Before SQLite commits**, the server appends a `'pending'` entry to `deletion-manifest.json`, `fsync`s the temporary file and directory, and atomically renames it into place. If the ledger cannot be written, the server refuses the request (`503`) and leaves SQLite untouched.
-2. Once the SQLite batch commits, the entry transitions to `'committed'`. If the SQLite batch rolls back in-process, the entry transitions to `'rolled_back'`.
-3. On server startup (`reconcileDeletionManifest`), the server checks the manifest before serving:
-   - Missing, damaged, or mismatched (`manifestId`) manifests fail closed unless both the manifest and `deletion_ledger_meta` are absent on a fresh/pre-0016 database.
-   - Any `'pending'` entry whose row is already absent from SQLite is promoted to `'committed'`.
-   - Any `'committed'` or unresolved `'pending'` entry matching a live `family` or `child` row refuses startup so a restored or ambiguous store is never exposed silently.
-
-Nothing personally identifiable is written there: no child name, no email or recovery hash, and no raw family or child identifier. Reinstalling or wiping `.local-data-v2/` removes the manifest with the rest of the installation.
-
-**Mandatory rule when restoring a backup older than any deletion:**
-
-1. Keep the restored SQLite backup **offline** against a staging/temporary directory first — never put an older backup straight back into live service if deletions may have occurred since it was taken.
-2. Check every family and child ID in the staged backup against `.local-data-v2/deletion-manifest.json` (`verifyBackupAgainstManifest` / `matchesDeletionTombstone` in `tools/lib/deletion-manifest.mjs`, and re-apply the corresponding child/family erasure on the staging copy before bringing it live). Note that `'rolled_back'` attempts are cleanly ignored, whereas `'pending'` and `'committed'` tombstones block restore.
-3. If the deletion manifest cannot be verified or reconciled (for example if the manifest file was lost, damaged, mismatched, or holds an unresolved `'pending'` entry), keep the older backup offline rather than exposing previously deleted records.
-
-Backup retention duration remains the owner's decision; the application never schedules or promises an automatic backup purge date.
 
 Not checked: a disk that is full or failing, or a backup moved to another computer. The backup is
 on the same disk as the database, so it protects against a failed upgrade, not against losing the

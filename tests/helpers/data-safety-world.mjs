@@ -175,7 +175,8 @@ export async function buildRichWorld({ stripe = null, includeBilling = false } =
 
   const world = await seedPre0016Families(db, clock, envOpts);
   assert.deepEqual(migrate(db, migDir).applied, ['0016_data_safety.sql']);
-  await reconcileDeletionManifest(dataDir, db);
+  const reconciled = await reconcileDeletionManifest(dataDir, db);
+  envOpts.deletionLedger = createDeletionLedger(dataDir, { expectedManifestId: reconciled.manifestId });
   const parentPreviewId = await seedPost0016Work(db, clock, world, envOpts);
 
   return {
@@ -249,8 +250,10 @@ export async function withResponsePause(page, urlPattern, fn, { method = null } 
   };
   const cont = (p) => page.send('Fetch.continueRequest', { requestId: p.requestId });
   const fail = (p, errorReason = 'ConnectionReset') => page.send('Fetch.failRequest', { requestId: p.requestId, errorReason });
+  const fulfill = (p, { responseCode = 200, headers = [{ name: 'content-type', value: 'application/json' }], body = '' } = {}) =>
+    page.send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode, responseHeaders: headers, body: Buffer.from(body).toString('base64') });
   try {
-    return await fn({ nextPaused, cont, fail });
+    return await fn({ nextPaused, cont, fail, fulfill });
   } finally {
     const idx = page.cdp.listeners.indexOf(handler);
     if (idx !== -1) page.cdp.listeners.splice(idx, 1);

@@ -36,9 +36,15 @@ function requireLedger(c) {
   return ledger;
 }
 
-async function stageLedger(ledger, kind, id, at) {
+async function readLedgerMeta(s) {
+  const meta = await s.first('SELECT manifest_id, committed_count, last_op_id FROM deletion_ledger_meta WHERE id = 1');
+  if (!meta) throw new HttpError(503, 'deletion_ledger_unavailable');
+  return meta;
+}
+
+async function stageLedger(ledger, params) {
   try {
-    return await ledger.stage({ kind, id, at });
+    return await ledger.stage(params);
   } catch {
     throw new HttpError(503, 'deletion_ledger_unavailable');
   }
@@ -139,7 +145,7 @@ async function beginChildDelete(c) {
   };
 }
 
-function buildChildDeleteBatch(c, q, s, { dc, verified, childId, confirmName, legacyAuditIds, throttleKeys, liveNow, idleCutoff }) {
+function buildChildDeleteBatch(c, q, s, { dc, verified, childId, confirmName, legacyAuditIds, throttleKeys, liveNow, idleCutoff, manifestId, opId }) {
   return [
     q.stmt(
       `INSERT INTO deletion_auth (id, kind, family_id, child_id)
@@ -150,16 +156,17 @@ function buildChildDeleteBatch(c, q, s, { dc, verified, childId, confirmName, le
               AND d.child_id = ch.id AND d.used_at = ? AND d.expires_at > ?
             JOIN session s ON s.token_hash = d.bound_session AND s.family_id = ch.family_id AND s.role = 'parent'
               AND s.expires_at > ? AND COALESCE(s.active_at, s.created_at) > ?
+            JOIN deletion_ledger_meta m ON m.id = 1 AND m.manifest_id = ?
            WHERE ch.family_id = @family AND ch.id = ? AND ch.display_name = d.target_name AND d.target_name = ?),
          ?)`,
-      dc.id, dc.used_at, liveNow, liveNow, idleCutoff, childId, confirmName, childId,
+      dc.id, dc.used_at, liveNow, liveNow, idleCutoff, manifestId, childId, confirmName, childId,
     ),
-    q.stmt('UPDATE passkey SET sign_count = ?, last_used_at = ? WHERE id = ? AND family_id = @family', verified.signCount, c.now, verified.passkey.id),
+    q.stmt('UPDATE passkey SET sign_count = ?, last_used_at = ? WHERE id = ? AND family_id = @family', verified.signCount, liveNow, verified.passkey.id),
     q.stmt(
       `UPDATE approval_request SET retired_at = ?, pairs = 0, payload_sha256 = 'retired'
         WHERE family_id = @family AND retired_at IS NULL
           AND EXISTS (SELECT 1 FROM approval_request_pair p WHERE p.family_id = @family AND p.request_id = approval_request.id AND p.child_id = ?)`,
-      c.now, childId,
+      liveNow, childId,
     ),
     q.stmt('DELETE FROM approval_request_pair WHERE family_id = @family AND child_id = ?', childId),
     q.stmt('DELETE FROM session_switch WHERE family_id = @family AND child_id = ?', childId),
@@ -183,7 +190,8 @@ function buildChildDeleteBatch(c, q, s, { dc, verified, childId, confirmName, le
     ...throttleDeleteStmts(s, throttleKeys),
     q.stmt('UPDATE family SET legacy_owner_child_id = NULL, legacy_owner_retired = 1 WHERE id = @family AND legacy_owner_child_id = ?', childId),
     q.stmt('DELETE FROM child WHERE family_id = @family AND id = ?', childId),
-    q.stmt('INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) VALUES (@family, NULL, ?, \'child_deleted\', \'parent\', NULL, NULL)', c.now),
+    q.stmt('INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) VALUES (@family, NULL, ?, \'child_deleted\', \'parent\', NULL, NULL)', liveNow),
+    s.stmt('UPDATE deletion_ledger_meta SET committed_count = committed_count + 1, last_op_id = ? WHERE id = 1 AND manifest_id = ?', opId, manifestId),
     s.stmt('DELETE FROM deletion_auth WHERE id = 1'),
   ];
 }
@@ -213,23 +221,33 @@ async function finishChildDelete(c, verifySignIn) {
   const legacyAuditIds = legacyAuditRows.filter((r) => matchedChildIdForLegacyAudit(r) === childId).map((r) => r.id);
   const devices = await q.all('SELECT id FROM device WHERE family_id = @family');
   const throttleKeys = devices.map((d) => `student:${d.id}:${childId}`);
-  const liveNow = c.clock();
-  const idleCutoff = liveNow - c.config.parentIdleMs;
+  const s = shared(c.db);
+  const meta = await readLedgerMeta(s);
 
-  const pending = await stageLedger(ledger, 'child', childId, liveNow);
+  const pending = await stageLedger(ledger, {
+    kind: 'child',
+    id: childId,
+    at: c.clock(),
+    expectedManifestId: meta.manifest_id,
+    minCommittedCount: meta.committed_count,
+    expectedLastOpId: meta.last_op_id,
+  });
   try {
-    await q.batch(buildChildDeleteBatch(c, q, shared(c.db), {
-      dc, verified, childId, confirmName, legacyAuditIds, throttleKeys, liveNow, idleCutoff,
+    const atWrite = c.clock();
+    const idleCutoff = atWrite - c.config.parentIdleMs;
+    await q.batch(buildChildDeleteBatch(c, q, s, {
+      dc, verified, childId, confirmName, legacyAuditIds, throttleKeys,
+      liveNow: atWrite, idleCutoff, manifestId: meta.manifest_id, opId: pending.opId,
     }));
   } catch (err) {
-    await settleLedger(c, () => ledger.rollback(pending.opId, c.clock()));
+    await settleLedger(c, () => ledger.rollback(pending.opId, c.clock(), { expectedManifestId: meta.manifest_id }));
     if (!/constraint/i.test(String(err?.message))) throw err;
     const stillChild = await q.first('SELECT display_name FROM child WHERE id = ? AND family_id = @family', childId);
     if (!stillChild) throw new HttpError(404, 'not_found');
     if (stillChild.display_name !== dc.target_name) throw new HttpError(409, 'target_changed');
     throw new HttpError(409, 'delete_refused');
   }
-  await settleLedger(c, () => ledger.commit(pending.opId, c.clock()));
+  await settleLedger(c, () => ledger.commit(pending.opId, c.clock(), { expectedManifestId: meta.manifest_id }));
   return { deleted: true, familyId: c.session.familyId, childId, clearedLegacyOwner };
 }
 
@@ -263,7 +281,7 @@ async function beginFamilyDelete(c) {
   };
 }
 
-function buildFamilyDeleteBatch(q, s, { dc, turn, hints, throttleKeys, liveNow, idleCutoff }) {
+function buildFamilyDeleteBatch(q, s, { dc, turn, hints, throttleKeys, liveNow, idleCutoff, manifestId, opId }) {
   return [
     q.stmt(
       `INSERT INTO deletion_auth (id, kind, family_id, child_id)
@@ -275,9 +293,10 @@ function buildFamilyDeleteBatch(q, s, { dc, turn, hints, throttleKeys, liveNow, 
             JOIN session s ON s.token_hash = d.bound_session AND s.family_id = f.id AND s.role = 'parent'
               AND s.expires_at > ? AND COALESCE(s.active_at, s.created_at) > ?
             JOIN family_billing fb ON fb.family_id = f.id AND fb.turn = ? AND fb.turn_until > ? AND fb.hints = ?
+            JOIN deletion_ledger_meta m ON m.id = 1 AND m.manifest_id = ?
            WHERE f.id = @family),
          NULL)`,
-      dc.id, dc.used_at, liveNow, liveNow, idleCutoff, turn, liveNow, hints,
+      dc.id, dc.used_at, liveNow, liveNow, idleCutoff, turn, liveNow, hints, manifestId,
     ),
     q.stmt("DELETE FROM game_preview_hint WHERE sitting_id IN (SELECT id FROM game_preview_sitting WHERE actor_role = 'parent' AND actor_id = @family)"),
     q.stmt("DELETE FROM game_preview_try WHERE sitting_id IN (SELECT id FROM game_preview_sitting WHERE actor_role = 'parent' AND actor_id = @family)"),
@@ -313,6 +332,7 @@ function buildFamilyDeleteBatch(q, s, { dc, turn, hints, throttleKeys, liveNow, 
     q.stmt('DELETE FROM parent WHERE family_id = @family'),
     q.stmt("DELETE FROM setting WHERE key = 'home_family' AND value = @family"),
     q.stmt('DELETE FROM family WHERE id = @family'),
+    s.stmt('UPDATE deletion_ledger_meta SET committed_count = committed_count + 1, last_op_id = ? WHERE id = 1 AND manifest_id = ?', opId, manifestId),
     s.stmt('DELETE FROM deletion_auth WHERE id = 1'),
   ];
 }
@@ -328,8 +348,8 @@ async function finishFamilyDelete(c, verifySignIn) {
   const ledger = requireLedger(c);
   const familyId = c.session.familyId;
   await withVerifiedBillingForDelete(c, q, async ({ turn, hints }) => {
-    const liveNow = c.clock();
-    if (idleEnded({ ...c, now: liveNow }, c.session.activeAt) || c.session.expiresAt <= liveNow) {
+    const beforeStage = c.clock();
+    if (idleEnded({ ...c, now: beforeStage }, c.session.activeAt) || c.session.expiresAt <= beforeStage) {
       throw new HttpError(401, 'not_signed_in');
     }
     const [devices, children] = await Promise.all([
@@ -340,16 +360,29 @@ async function finishFamilyDelete(c, verifySignIn) {
     for (const d of devices) {
       for (const ch of children) throttleKeys.push(`student:${d.id}:${ch.id}`);
     }
-    const idleCutoff = liveNow - c.config.parentIdleMs;
-    const pending = await stageLedger(ledger, 'family', familyId, liveNow);
+    const s = shared(c.db);
+    const meta = await readLedgerMeta(s);
+    const pending = await stageLedger(ledger, {
+      kind: 'family',
+      id: familyId,
+      at: c.clock(),
+      expectedManifestId: meta.manifest_id,
+      minCommittedCount: meta.committed_count,
+      expectedLastOpId: meta.last_op_id,
+    });
     try {
-      await q.batch(buildFamilyDeleteBatch(q, shared(c.db), { dc, turn, hints, throttleKeys, liveNow, idleCutoff }));
+      const atWrite = c.clock();
+      const idleCutoff = atWrite - c.config.parentIdleMs;
+      await q.batch(buildFamilyDeleteBatch(q, s, {
+        dc, turn, hints, throttleKeys,
+        liveNow: atWrite, idleCutoff, manifestId: meta.manifest_id, opId: pending.opId,
+      }));
     } catch (err) {
-      await settleLedger(c, () => ledger.rollback(pending.opId, c.clock()));
+      await settleLedger(c, () => ledger.rollback(pending.opId, c.clock(), { expectedManifestId: meta.manifest_id }));
       if (!/constraint/i.test(String(err?.message))) throw err;
       throw new HttpError(409, 'billing_state_changed');
     }
-    await settleLedger(c, () => ledger.commit(pending.opId, c.clock()));
+    await settleLedger(c, () => ledger.commit(pending.opId, c.clock(), { expectedManifestId: meta.manifest_id }));
   });
   return { deleted: true, familyId };
 }

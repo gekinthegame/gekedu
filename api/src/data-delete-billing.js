@@ -98,9 +98,8 @@ async function fetchAllSubscriptions(c, row, extraCustomer) {
       const more = await subscriptionsOf(c, direct.customer);
       for (const s of more) validateSubscription(s, { expectedCustomer: direct.customer });
       subs.push(...more);
-    } else if (!subs.some((s) => s.id === direct.id)) {
-      subs.push(direct);
     }
+    subs.push(direct);
   }
   return subs;
 }

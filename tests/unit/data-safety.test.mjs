@@ -3,14 +3,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { chmodSync, copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import fs, { chmodSync, copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { buildRichWorld, deleteChildWithKey, deleteFamilyWithKey } from '../helpers/data-safety-world.mjs';
 import { PACK } from '../helpers/lesson-family.mjs';
 import {
-  MANIFEST_FILE, loadDeletionManifest, matchesDeletionTombstone,
+  MANIFEST_FILE, createDeletionLedger, loadDeletionManifest, matchesDeletionTombstone,
   reconcileDeletionManifest, verifyBackupAgainstManifest,
 } from '../../tools/lib/deletion-manifest.mjs';
 import { assertCleanDeletionAuth } from '../../api/src/app.js';
@@ -278,7 +279,9 @@ test('DS-I1: durable pre-commit deletion ledger refuses unwritable I/O, missing/
   try {
     const sam = w.A.children[1];
     const backupFile = path.join(stageDir, 'older-backup.sqlite');
-    w.db.sqlite.exec(`VACUUM INTO '${backupFile.replace(/'/g, "''")}'`);
+    w.db.sqlite.prepare('VACUUM INTO ?').run(backupFile);
+    const preDeleteManifestRaw = readFileSync(path.join(w.dataDir, MANIFEST_FILE), 'utf8');
+    const preDeleteManifest = JSON.parse(preDeleteManifestRaw);
 
     // 1. Force external ledger directory read-only -> child and family deletion fail 503 BEFORE touching SQLite.
     chmodSync(w.dataDir, 0o500);
@@ -301,7 +304,12 @@ test('DS-I1: durable pre-commit deletion ledger refuses unwritable I/O, missing/
     try {
       const scan = verifyBackupAgainstManifest(liveManifest, backupDb);
       assert.equal(scan.ok, false);
+      assert.equal(scan.reason, 'tombstone_match');
       assert.ok(scan.matches.some((m) => m.kind === 'child' && m.id === sam));
+      // Stale same-install manifest checked against live DB is rejected.
+      const staleScan = verifyBackupAgainstManifest(preDeleteManifest, backupDb, { currentDb: w.db });
+      assert.equal(staleScan.ok, false);
+      assert.equal(staleScan.reason, 'stale_manifest');
       await assert.rejects(() => reconcileDeletionManifest(w.dataDir, backupDb), /previously deleted/);
     } finally {
       backupDb.close();
@@ -347,6 +355,125 @@ test('DS-I1: durable pre-commit deletion ledger refuses unwritable I/O, missing/
     } finally {
       rmSync(brokenDir, { recursive: true, force: true });
     }
+
+    // 6. Stale same-install manifest swapped back into live dir fails startup reconcile and runtime delete stage (DS-I1).
+    const committedRaw = readFileSync(rawFile, 'utf8');
+    try {
+      writeFileSync(rawFile, preDeleteManifestRaw);
+      await assert.rejects(() => reconcileDeletionManifest(w.dataDir, w.db), /stale/i);
+      const staleDel = await deleteChildWithKey(w.A.parent, w.A.passkey, w.A.children[0]);
+      assert.deepEqual([staleDel.status, staleDel.json.error], [503, 'deletion_ledger_unavailable']);
+      assert.ok(w.db.sqlite.prepare('SELECT 1 FROM child WHERE id = ?').get(w.A.children[0]));
+    } finally {
+      writeFileSync(rawFile, committedRaw);
+    }
+
+    // 7. Different-installation manifest swapped after startup fails verify, delete stage, and reconcile (DS-I1).
+    const otherInstall = {
+      version: 2, manifestId: 'other-install-after-start', salt: 'a'.repeat(64), entries: [],
+    };
+    const swapVerify = verifyBackupAgainstManifest(otherInstall, w.db.sqlite);
+    assert.equal(swapVerify.ok, false);
+    assert.equal(swapVerify.reason, 'manifest_mismatch');
+    try {
+      writeFileSync(rawFile, `${JSON.stringify(otherInstall, null, 2)}\n`);
+      const wrongDel = await deleteChildWithKey(w.A.parent, w.A.passkey, w.A.children[0]);
+      assert.deepEqual([wrongDel.status, wrongDel.json.error], [503, 'deletion_ledger_unavailable']);
+      assert.ok(w.db.sqlite.prepare('SELECT 1 FROM child WHERE id = ?').get(w.A.children[0]));
+      await assert.rejects(() => reconcileDeletionManifest(w.dataDir, w.db), /does not match this database/);
+    } finally {
+      writeFileSync(rawFile, committedRaw);
+    }
+
+    // 8. Legacy pre-0016 backup without deletion_ledger_meta requires explicit expectedManifestId (DS-I1).
+    const legacyDb = new DatabaseSync(':memory:');
+    try {
+      legacyDb.exec('CREATE TABLE family (id TEXT PRIMARY KEY); CREATE TABLE child (id TEXT PRIMARY KEY);');
+      legacyDb.prepare('INSERT INTO family (id) VALUES (?)').run(w.A.familyId);
+      const unpaired = verifyBackupAgainstManifest(liveManifest, legacyDb);
+      assert.equal(unpaired.ok, false);
+      assert.equal(unpaired.reason, 'unpaired_backup');
+      const paired = verifyBackupAgainstManifest(liveManifest, legacyDb, { expectedManifestId: liveManifest.manifestId });
+      assert.equal(paired.ok, true);
+    } finally {
+      legacyDb.close();
+    }
+
+    // 9. Directory fsync EIO is NOT swallowed: fails 503 and preserves child row (DS-I1).
+    const origFsync = fs.fsyncSync;
+    const dirStat = fs.statSync(w.dataDir);
+    let dirIoFailures = 0;
+    try {
+      fs.fsyncSync = (fd) => {
+        const st = fs.fstatSync(fd);
+        if (st.isDirectory() && st.ino === dirStat.ino && st.dev === dirStat.dev) {
+          dirIoFailures += 1;
+          throw Object.assign(new Error('simulated fsync EIO'), { code: 'EIO' });
+        }
+        return origFsync(fd);
+      };
+      syncBuiltinESMExports();
+      const eioDel = await deleteChildWithKey(w.A.parent, w.A.passkey, w.A.children[0]);
+      assert.ok(dirIoFailures > 0, 'directory fsync was called and failed');
+      assert.deepEqual([eioDel.status, eioDel.json.error], [503, 'deletion_ledger_unavailable']);
+      assert.ok(w.db.sqlite.prepare('SELECT 1 FROM child WHERE id = ?').get(w.A.children[0]));
+    } finally {
+      fs.fsyncSync = origFsync;
+      syncBuiltinESMExports();
+    }
+  } finally {
+    rmSync(stageDir, { recursive: true, force: true });
+    w.cleanup();
+  }
+});
+
+test('DS-I1 stale family manifest and DS-I9 post-stage clock expiry rollback', async () => {
+  const w = await buildRichWorld();
+  const stageDir = mkdtempSync(path.join(tmpdir(), 'gek-ds-i9-'));
+  try {
+    const backupFile = path.join(stageDir, 'before-family.sqlite');
+    w.db.sqlite.prepare('VACUUM INTO ?').run(backupFile);
+    const preFamilyManifest = readFileSync(path.join(w.dataDir, MANIFEST_FILE), 'utf8');
+    const preFamilyParsed = JSON.parse(preFamilyManifest);
+
+    // DS-I9: advancing clock past child challenge expiry during ledger.stage rolls back entry and preserves child.
+    const realLedger = w.A.parent.env.deletionLedger;
+    const ada = w.A.children[0];
+    w.A.parent.env.deletionLedger = {
+      ...realLedger,
+      stage: async (params) => {
+        const staged = await realLedger.stage(params);
+        w.clock.t += 6 * 60 * 1000;
+        return staged;
+      },
+    };
+    try {
+      const expiredRes = await deleteChildWithKey(w.A.parent, w.A.passkey, ada);
+      assert.deepEqual([expiredRes.status, expiredRes.json.error], [409, 'delete_refused']);
+      assert.ok(w.db.sqlite.prepare('SELECT 1 FROM child WHERE id = ?').get(ada));
+      const ledgerAfter = loadDeletionManifest(w.dataDir).data;
+      assert.equal(ledgerAfter.entries.some((e) => e.state === 'rolled_back'), true);
+      assert.equal(matchesDeletionTombstone(ledgerAfter, 'child', ada), false);
+    } finally {
+      w.A.parent.env.deletionLedger = realLedger;
+    }
+
+    // Commit family deletion, then swap back pre-family manifest -> reconcile fails closed (DS-I1).
+    const famRes = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+    assert.equal(famRes.status, 200);
+    const rawFile = path.join(w.dataDir, MANIFEST_FILE);
+    const afterFamilyRaw = readFileSync(rawFile, 'utf8');
+    const backupDb = new DatabaseSync(backupFile);
+    try {
+      assert.equal(verifyBackupAgainstManifest(preFamilyParsed, backupDb, { currentDb: w.db }).ok, false);
+      assert.equal(verifyBackupAgainstManifest(preFamilyParsed, backupDb, { currentDb: w.db }).reason, 'stale_manifest');
+      writeFileSync(rawFile, preFamilyManifest);
+      await assert.rejects(() => reconcileDeletionManifest(w.dataDir, w.db), /stale/i);
+    } finally {
+      writeFileSync(rawFile, afterFamilyRaw);
+      backupDb.close();
+    }
+    assert.ok(createDeletionLedger(w.dataDir));
   } finally {
     rmSync(stageDir, { recursive: true, force: true });
     w.cleanup();
