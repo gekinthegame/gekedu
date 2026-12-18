@@ -103,26 +103,35 @@ export async function api(method, path, body, { as, anyScreen = false, onlyThat 
 }
 
 function dispositionFilename(header, fallback) {
-  const m = /filename="([^"]+)"/.exec(String(header ?? ''));
-  return m?.[1]?.replace(/[/\\]/g, '_') || fallback;
+  if (typeof header !== 'string') return fallback;
+  const match = /filename="([^"]+)"/.exec(header);
+  if (!match || !match[1]) return fallback;
+  const safe = match[1].replace(/[/\\]/g, '_');
+  return safe.length > 0 ? safe : fallback;
 }
 
 /** Fetch an attachment download (export JSON) while enforcing all cross-tab and superseding checks. */
 export async function apiBlob(path, fallbackName = 'gek-family-export.json') {
   const stillWanted = checkpoint();
+  const checkFresh = () => {
+    stillWanted();
+    if (forGrownUp(path) && signInChangedElsewhere()) {
+      signInMoved?.();
+      throw new ApiError(409, 'superseded');
+    }
+  };
   let res = null;
   try {
     res = await fetch(`${API_ORIGIN}${path}`, { method: 'GET', credentials: 'include' });
   } catch { res = null; }
-  stillWanted();
-  if (forGrownUp(path) && signInChangedElsewhere()) {
-    signInMoved?.();
-    throw new ApiError(409, 'superseded');
-  }
+  checkFresh();
   if (!res) throw new ApiError(0, 'offline');
   if (!res.ok) {
     const data = await res.json().catch(() => null);
+    checkFresh();
     throw new ApiError(res.status, data?.error ?? 'error', data);
   }
-  return { blob: await res.blob(), filename: dispositionFilename(res.headers.get('content-disposition'), fallbackName) };
+  const blob = await res.blob();
+  checkFresh();
+  return { blob, filename: dispositionFilename(res.headers.get('content-disposition'), fallbackName) };
 }

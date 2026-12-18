@@ -1,7 +1,7 @@
 // The parent's own screen once signed in: the family's lessons, the curriculum, each child's
 // learning record, and the family's children, computers, passkeys and recovery code.
 // Moved out of app.js unchanged in behaviour; app.js routes here.
-import { api } from './api.js';
+import { api, checkpoint } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { lessonsCard, learningCard } from './studio.js';
 import { parentLessonsCard } from './curriculum.js';
@@ -44,7 +44,8 @@ let shownChild = null;
 export const forgetShownChild = () => { shownChild = null; };
 
 /** One block per child. The first keeps the ids the single-child screens always had. */
-function childBlock({ me, error, refresh }, k, first) {
+function childBlock(ctx, k, first) {
+  const { me, error, refresh } = ctx;
   const pickerHost = h('div', {});
   const id = (name) => (first ? { id: name } : {});
   return h('div', { class: 'child', 'data-child': k.id },
@@ -61,7 +62,7 @@ function childBlock({ me, error, refresh }, k, first) {
     }, k.picturesSet ? 'Change pictures' : 'Choose pictures'),
     h('button', {
       class: 'plain small child-delete', 'data-delete-child': k.id, type: 'button',
-      onclick: (e) => openChildDeletePanel({ me, refresh }, k, e.currentTarget),
+      onclick: (e) => openChildDeletePanel(ctx, k, e.currentTarget),
     }, 'Delete child'),
     pickerHost,
   );
@@ -137,15 +138,16 @@ function passkeysCard({ me, error, refresh }) {
  * @param {(code: string, title: string) => void} recoveryCodeScreen shows a new recovery code once
  */
 export async function dashboard({ render, recoveryCodeScreen }) {
+  const still = checkpoint();
   const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
-  await reconcileRoster({ familyId: me.family, liveChildIds: me.children.map((k) => k.id) });
-  const storageWarning = takeStorageWarning();
+  const reconcileResult = await reconcileRoster({ familyId: me.family, liveChildIds: me.children.map((k) => k.id), still });
+  const storageWarning = takeStorageWarning() ?? reconcileResult.warning;
   const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
   shownChild = child?.id ?? null;
   const [lessons, learning, newLessons] = await Promise.all([lessonsCard(render), child ? learningCard(render, child) : null, parentLessonsCard(render)]);
   const error = h('p', { class: 'error', id: 'parent-error', role: 'alert' });
   const refresh = async () => { await render(); };
-  const ctx = { me, error, refresh, forgetShownChild };
+  const ctx = { me, error, refresh, render, forgetShownChild };
 
   show(
     h('div', { class: 'row spread' },

@@ -85,7 +85,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge'].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge', 'deletion_ledger_meta'].sort());
     assert.equal(earlierRows(file, tables, cols), before, 'every earlier row is as it was');
     const drafts = readDatabase(file, (all) => all('SELECT lesson_id, version, state FROM library_lesson'));
     assert.deepEqual(drafts, [{ lesson_id: LESSON, version: 1, state: 'draft' }], 'the lesson folder arrived as a draft');

@@ -17,7 +17,7 @@ import { TYPES } from '../../tools/lesson/marking.mjs';
 import { dealSitting, itemsOf, sittingsOf } from '../../tools/lesson/draws.mjs';
 import { SETTINGS } from './fake-stripe.mjs';
 import { ROOT } from './server.mjs';
-import { recordDeletionTombstone } from '../../tools/lib/deletion-manifest.mjs';
+import { createDeletionLedger, reconcileDeletionManifest } from '../../tools/lib/deletion-manifest.mjs';
 
 export const sha256Hex = (text) => createHash('sha256').update(text).digest('hex');
 
@@ -26,13 +26,19 @@ const lessonMarking = { TYPES };
 
 /** Delete a child through the full two-step passkey flow; returns HTTP response. */
 export async function deleteChildWithKey(browser, auth, childId, { legacy = false, confirmName } = {}) {
-  const begin = await browser.post(`/api/parent/children/${childId}/delete/begin`, legacy ? { legacy: true } : {});
+  const name = confirmName === undefined
+    ? browser.db?.sqlite?.prepare('SELECT display_name FROM child WHERE id = ?').get(childId)?.display_name
+    : confirmName;
+  const begin = await browser.post(`/api/parent/children/${childId}/delete/begin`, {
+    ...(legacy ? { legacy: true } : {}),
+    ...(name !== null && name !== undefined ? { confirmName: name } : {}),
+  });
   if (begin.status !== 200) return begin;
   const credential = await auth.get(begin.json.publicKey, browser.origin);
   return browser.post(`/api/parent/children/${childId}/delete/finish`, {
     challengeId: begin.json.challengeId,
     credential,
-    ...(confirmName !== undefined ? { confirmName } : {}),
+    ...(name !== null && name !== undefined ? { confirmName: name } : {}),
   });
 }
 
@@ -156,7 +162,7 @@ export async function buildRichWorld({ stripe = null, includeBilling = false } =
   const envOpts = {
     config: { ...baseConfig, billing: billingConfig },
     stripeFetch: stripe?.fetch,
-    recordDeletionTombstone: (entry) => recordDeletionTombstone(dataDir, entry),
+    deletionLedger: createDeletionLedger(dataDir),
   };
 
   try {
@@ -169,10 +175,86 @@ export async function buildRichWorld({ stripe = null, includeBilling = false } =
 
   const world = await seedPre0016Families(db, clock, envOpts);
   assert.deepEqual(migrate(db, migDir).applied, ['0016_data_safety.sql']);
+  await reconcileDeletionManifest(dataDir, db);
   const parentPreviewId = await seedPost0016Work(db, clock, world, envOpts);
 
   return {
     dataDir, db, clock, ...world, envOpts, parentPreviewId,
     cleanup: () => { db.close(); rmSync(dataDir, { recursive: true, force: true }); },
   };
+}
+
+/** Seed all 3 IndexedDB queue stores (ops, sessions, old) for one child owner in Chrome. */
+export const idbPutAll = async (page, ownerKey, opId) => page.eval(`new Promise((resolve, reject) => {
+  const req = indexedDB.open('gek_queue_v2', 1);
+  req.onupgradeneeded = () => {
+    const db = req.result;
+    if (!db.objectStoreNames.contains('ops')) {
+      const ops = db.createObjectStore('ops', { keyPath: 'seq', autoIncrement: true });
+      ops.createIndex('byOp', ['owner', 'opId'], { unique: true });
+      ops.createIndex('byOwner', 'owner');
+    }
+    if (!db.objectStoreNames.contains('sessions')) db.createObjectStore('sessions', { keyPath: ['owner', 'sessionId'] });
+    if (!db.objectStoreNames.contains('old')) {
+      const old = db.createObjectStore('old', { keyPath: ['list', 'owner', 'opId', 'kind', 'sessionId', 'digest'] });
+      old.createIndex('byOwner', 'owner');
+      old.createIndex('byOp', ['owner', 'opId']);
+    }
+  };
+  req.onerror = () => reject(req.error);
+  req.onsuccess = () => {
+    const db = req.result;
+    const tx = db.transaction(['ops', 'sessions', 'old'], 'readwrite');
+    tx.objectStore('ops').add({ owner: ${JSON.stringify(ownerKey)}, opId: ${JSON.stringify(opId)}, kind: 'attempt', sessionId: 's1', body: {}, state: 'waiting' });
+    tx.objectStore('sessions').put({ owner: ${JSON.stringify(ownerKey)}, sessionId: 's1', seen: 1 });
+    tx.objectStore('old').put({ list: 'child', owner: ${JSON.stringify(ownerKey)}, opId: ${JSON.stringify(`old-${opId}`)}, kind: 'attempt', sessionId: 's1', digest: 'd1', state: 'refused', at: 1 });
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => reject(tx.error);
+  };
+})`);
+
+/** Count rows across all 3 IndexedDB queue stores for one child owner in Chrome. */
+export const idbCountAll = (page, ownerKey) => page.eval(`new Promise((resolve, reject) => {
+  const req = indexedDB.open('gek_queue_v2', 1);
+  req.onerror = () => reject(req.error);
+  req.onsuccess = () => {
+    const db = req.result;
+    const tx = db.transaction(['ops', 'sessions', 'old'], 'readonly');
+    let opsN = 0; let sessN = 0; let oldN = 0;
+    tx.objectStore('ops').index('byOwner').getAll(${JSON.stringify(ownerKey)}).onsuccess = (e) => { opsN = e.target.result.length; };
+    tx.objectStore('sessions').getAll().onsuccess = (e) => { sessN = e.target.result.filter((r) => r.owner === ${JSON.stringify(ownerKey)}).length; };
+    tx.objectStore('old').index('byOwner').getAll(${JSON.stringify(ownerKey)}).onsuccess = (e) => { oldN = e.target.result.length; };
+    tx.oncomplete = () => { db.close(); resolve({ opsN, sessN, oldN }); };
+  };
+})`);
+
+/** Intercept HTTP responses matching `urlPattern` (optionally filtered by method) over CDP Fetch. */
+export async function withResponsePause(page, urlPattern, fn, { method = null } = {}) {
+  const paused = [];
+  const waiters = [];
+  const handler = (msg) => {
+    if (msg.sessionId !== page.sessionId || msg.method !== 'Fetch.requestPaused') return;
+    if (method && msg.params.request?.method !== method) {
+      page.send('Fetch.continueRequest', { requestId: msg.params.requestId }).catch(() => {});
+      return;
+    }
+    paused.push(msg.params);
+    while (waiters.length) waiters.shift()();
+  };
+  page.cdp.listeners.push(handler);
+  await page.send('Fetch.enable', { patterns: [{ urlPattern, requestStage: 'Response' }] });
+  const nextPaused = async () => {
+    while (!paused.length) await new Promise((r) => waiters.push(r));
+    return paused.shift();
+  };
+  const cont = (p) => page.send('Fetch.continueRequest', { requestId: p.requestId });
+  const fail = (p, errorReason = 'ConnectionReset') => page.send('Fetch.failRequest', { requestId: p.requestId, errorReason });
+  try {
+    return await fn({ nextPaused, cont, fail });
+  } finally {
+    const idx = page.cdp.listeners.indexOf(handler);
+    if (idx !== -1) page.cdp.listeners.splice(idx, 1);
+    for (const p of paused) await cont(p).catch(() => {});
+    await page.send('Fetch.disable').catch(() => {});
+  }
 }

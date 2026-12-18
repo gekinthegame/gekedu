@@ -41,6 +41,11 @@ CREATE TABLE deletion_auth (
   CHECK ((kind = 'child' AND child_id IS NOT NULL) OR (kind = 'family' AND child_id IS NULL))
 );
 
+CREATE TABLE deletion_ledger_meta (
+  id          INTEGER PRIMARY KEY CHECK (id = 1),
+  manifest_id TEXT    NOT NULL
+);
+
 -- ---- 3. Bound passkey reauthentication challenges for destructive actions (DS-4) -------------------
 CREATE TABLE delete_challenge (
   id            TEXT    PRIMARY KEY,
@@ -57,6 +62,17 @@ CREATE TABLE delete_challenge (
   CHECK ((action = 'child-delete' AND child_id IS NOT NULL) OR (action = 'family-delete' AND child_id IS NULL))
 );
 CREATE INDEX delete_challenge_family ON delete_challenge(family_id, expires_at);
+
+CREATE TRIGGER delete_challenge_target_exists
+BEFORE INSERT ON delete_challenge
+WHEN NEW.action = 'child-delete'
+  AND NOT EXISTS (
+    SELECT 1 FROM child
+     WHERE family_id = NEW.family_id AND id = NEW.child_id AND display_name = NEW.target_name
+  )
+BEGIN
+  SELECT RAISE(ABORT, 'delete challenge target does not exist');
+END;
 
 -- ---- 4. Structured child ownership on audit_event & delayed-write guards (DS-3) --------------------
 ALTER TABLE audit_event ADD COLUMN child_id TEXT;

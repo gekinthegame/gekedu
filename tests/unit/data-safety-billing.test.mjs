@@ -117,3 +117,51 @@ test('DS-2 / DS-5 / DS-6: canceled subscription + open checkout expired allows c
     assert.equal(matchesDeletionTombstone(manifest, 'family', w.A.familyId), true);
   } finally { w.cleanup(); }
 });
+
+test('DS-I7: mismatched Stripe checkout, expire, retry, and direct subscription responses fail closed 503', async () => {
+  const stripe = new FakeStripe();
+  const w = await buildRichWorld({ stripe, includeBilling: true });
+  try {
+    const co = await w.A.parent.post('/api/parent/billing/checkout', {});
+    assert.equal(co.status, 200);
+    const openPage = [...stripe.pages.values()][0];
+
+    // 1. Mismatched expired checkout belonging to another customer/ID on GET while ours is open -> 503.
+    stripe.before = (m, p) => {
+      if (m === 'GET' && p === `/v1/checkout/sessions/${openPage.id}`) {
+        return new Response(JSON.stringify({ id: 'cs_other', object: 'checkout.session', livemode: false, mode: 'subscription', status: 'expired', customer: 'cus_other' }), { status: 200 });
+      }
+      return undefined;
+    };
+    const r1 = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+    stripe.before = null;
+    assert.deepEqual([r1.status, r1.json.error], [503, 'billing_unavailable']);
+    assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+
+    // 2. Wrong mode or wrong customer returned on /expire AND retry GET -> 503.
+    stripe.before = (m, p) => {
+      if (p.startsWith(`/v1/checkout/sessions/${openPage.id}`)) {
+        if (m === 'POST') return new Response(JSON.stringify({ ...openPage, status: 'expired', mode: 'payment' }), { status: 200 });
+        return new Response(JSON.stringify({ ...openPage, status: 'expired', customer: 'cus_wrong' }), { status: 200 });
+      }
+      return undefined;
+    };
+    const r2 = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+    stripe.before = null;
+    assert.deepEqual([r2.status, r2.json.error], [503, 'billing_unavailable']);
+    assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+
+    // 3. Mismatched canceled direct subscription (different customer / ID) -> 503.
+    w.db.sqlite.prepare('UPDATE family_billing SET checkout_id = NULL, subscription_id = ? WHERE family_id = ?').run('sub_direct_expected', w.A.familyId);
+    stripe.before = (m, p) => {
+      if (m === 'GET' && p === '/v1/subscriptions/sub_direct_expected') {
+        return new Response(JSON.stringify({ id: 'sub_other', object: 'subscription', livemode: false, customer: 'cus_wrong', status: 'canceled', items: { data: [] } }), { status: 200 });
+      }
+      return undefined;
+    };
+    const r3 = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
+    stripe.before = null;
+    assert.deepEqual([r3.status, r3.json.error], [503, 'billing_unavailable']);
+    assert.ok(w.db.sqlite.prepare('SELECT 1 FROM family WHERE id = ?').get(w.A.familyId));
+  } finally { w.cleanup(); }
+});

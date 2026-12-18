@@ -25,8 +25,9 @@ export async function createPasskey(options) {
   };
 }
 
-export async function usePasskey(options) {
+export async function usePasskey(options, { signal } = {}) {
   const credential = await navigator.credentials.get({
+    ...(signal ? { signal } : {}),
     publicKey: {
       ...options,
       challenge: toBytes(options.challenge),

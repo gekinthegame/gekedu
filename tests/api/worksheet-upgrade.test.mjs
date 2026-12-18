@@ -88,7 +88,7 @@ test('W8, A12: the upgrade adds the tables for children\'s lessons and their wor
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge'].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge', 'deletion_ledger_meta'].sort());
     assert.equal(earlierRows(file, tables, cols), before, 'every earlier row is as it was');
     for (const table of NEW_TABLES) assert.deepEqual(readDatabase(file, (all) => all(`SELECT * FROM ${table}`)), [], `${table}: nothing was put there by the upgrade`);
     assert.deepEqual(readDatabase(server.backup.file, (all) => all("SELECT name FROM sqlite_master WHERE name IN ('child_library_lesson', 'worksheet_try', 'worksheet_draft')")), [], 'the backup is the database before the change');

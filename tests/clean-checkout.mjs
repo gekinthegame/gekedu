@@ -48,10 +48,10 @@ try {
   for (const asset of ['/style.css', '/js/app.js', '/js/api.js', '/js/passkey.js', '/config.js']) {
     assert.equal((await fetch(`${info.siteOrigin}${asset}`)).status, 200, asset);
   }
-  assert.deepEqual(readdirSync(path.join(copy, '.local-data-v2')).filter((f) => !f.startsWith('gek.sqlite-')).sort(), ['gek.sqlite', 'server-lease.sqlite', 'server-lease.sqlite-journal', 'server.lock'], 'only the database and ownership files: the operator setup code is not written to a file');
+  assert.deepEqual(readdirSync(path.join(copy, '.local-data-v2')).filter((f) => !f.startsWith('gek.sqlite-')).sort(), ['deletion-manifest.json', 'gek.sqlite', 'server-lease.sqlite', 'server-lease.sqlite-journal', 'server.lock'], 'only the database, external ledger, and ownership files: the operator setup code is not written to a file');
   child.kill('SIGTERM');
   await new Promise((r) => child.on('exit', r));
-  assert.deepEqual(readdirSync(path.join(copy, '.local-data-v2')).filter((f) => !f.startsWith('gek.sqlite-')).sort(), ['gek.sqlite', 'server-lease.sqlite'], 'stopping the server removes its PID file and releases the persistent lease');
+  assert.deepEqual(readdirSync(path.join(copy, '.local-data-v2')).filter((f) => !f.startsWith('gek.sqlite-')).sort(), ['deletion-manifest.json', 'gek.sqlite', 'server-lease.sqlite'], 'stopping the server removes its PID file and releases the persistent lease');
   console.log('`npm start` came up with a fresh, migrated database and served the site and API.');
 
   const test = execFileSync('npm', ['test', '--silent'], { cwd: copy, env: { PATH: process.env.PATH, HOME: process.env.HOME }, encoding: 'utf8' });

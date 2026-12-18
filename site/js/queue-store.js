@@ -265,6 +265,18 @@ async function purgeMatching(matchOwner) {
   });
 }
 
+/** List every unique owner key (`family.child`) present across ops, sessions, and old stores for a family. */
+export const ownersForFamily = (familyId) => run('readonly', async (s) => {
+  const prefix = `${familyId}.`;
+  const owners = new Set();
+  for (const store of [s.ops, s.sessions, s.old]) {
+    for (const r of await done(store.getAll())) {
+      if (typeof r?.owner === 'string' && r.owner.startsWith(prefix)) owners.add(r.owner);
+    }
+  }
+  return [...owners];
+});
+
 /** Remove all IndexedDB queue state belonging to one child ("family.child"). */
 export const purgeOwnerQueue = (ownerKey) => purgeMatching((o) => o === ownerKey);
 /** Remove all IndexedDB queue state belonging to any child of one family. */

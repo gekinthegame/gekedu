@@ -128,6 +128,7 @@ export const MESSAGES = {
   billing_unavailable: 'Stripe could not be reached right now to verify your subscription. Nothing was deleted. Please try again later.',
   billing_state_changed: 'Your subscription state changed while deleting. Check Subscription and try again.',
   request_retired: 'That earlier approval included a child who has since been removed and cannot be repeated.',
+  deletion_ledger_unavailable: 'The server could not record this deletion safely right now. Nothing was deleted; try again once server storage is available.',
   delete_refused: 'That could not be deleted right now because your sign-in or family state changed. Please reload and try again.',
 };
 export function explain(err) {

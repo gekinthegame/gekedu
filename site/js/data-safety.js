@@ -1,13 +1,14 @@
-// AG-11 DS-1 / DS-4 / DS-5 / DS-6: Parent data export, child deletion, and family deletion UI.
-import { api, apiBlob, ApiError, isSuperseded } from './api.js';
+// AG-11 DS-1 through DS-6: Parent data export, child deletion, and family deletion UI.
+import { api, apiBlob, ApiError, checkpoint, isSuperseded } from './api.js';
 import { h, show, when, act, explain } from './ui.js';
 import { usePasskey } from './passkey.js';
 import { stopWatching } from './idle.js';
-import { supersede } from './identity.js';
-import { purgeDeletedChild, purgeDeletedFamily } from './storage-purge.js';
+import { supersede, signInChangedElsewhere } from './identity.js';
+import { purgeDeletedChild, purgeDeletedFamily, reconcileRoster } from './storage-purge.js';
 
 const FAMILY_CONFIRM_PHRASE = 'DELETE MY FAMILY';
 let storedWarning = null;
+let activeClose = null;
 
 export function takeStorageWarning() {
   const w = storedWarning;
@@ -18,9 +19,54 @@ export function takeStorageWarning() {
 const day = (ms) => new Date(ms).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 const canUseLegacy = (me) => Boolean(me.devices?.some((d) => d.thisDevice && d.revokedAt === null) && me.passkeys?.some((p) => p.legacy));
 
+function createFlowGuard(getNode, triggerBtn) {
+  activeClose?.();
+  const stillScreen = checkpoint();
+  const state = { closed: false, submitted: false, abortCtrl: new AbortController() };
+  const detach = () => {
+    document.removeEventListener('keydown', onEsc);
+    window.removeEventListener('hashchange', onHash);
+  };
+  const close = (force = false) => {
+    if (state.closed || (!force && state.submitted)) return;
+    state.closed = true;
+    if (activeClose === forceClose) activeClose = null;
+    state.abortCtrl.abort();
+    detach();
+    getNode()?.remove();
+    if (!force) triggerBtn?.focus();
+  };
+  const forceClose = () => close(true);
+  const onEsc = (e) => { if (e.key === 'Escape' && !state.submitted) close(false); };
+  const onHash = () => close(false);
+  document.addEventListener('keydown', onEsc);
+  window.addEventListener('hashchange', onHash);
+  activeClose = forceClose;
+  return {
+    get closed() { return state.closed; },
+    get submitted() { return state.submitted; },
+    abortCtrl: state.abortCtrl,
+    markSubmitted() { state.submitted = true; },
+    clearSubmitted() { state.submitted = false; },
+    close: () => close(false),
+    forceClose,
+    isAlive() {
+      const node = getNode();
+      if (state.closed || !node?.isConnected || signInChangedElsewhere()) return false;
+      try { stillScreen(); return true; } catch { return false; }
+    },
+  };
+}
+
 async function downloadExport(errorEl, statusEl) {
-  if (statusEl) statusEl.textContent = '';
+  const stillWanted = checkpoint();
+  const checkFresh = () => {
+    stillWanted();
+    if (signInChangedElsewhere()) throw new ApiError(409, 'superseded');
+  };
+  if (statusEl?.isConnected) statusEl.textContent = '';
   const { blob, filename } = await apiBlob('/api/parent/export');
+  checkFresh();
   const url = URL.createObjectURL(blob);
   try {
     const a = h('a', { href: url, download: filename, hidden: true });
@@ -30,18 +76,15 @@ async function downloadExport(errorEl, statusEl) {
   } finally {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  if (statusEl) statusEl.textContent = `Downloaded ${filename}.`;
-  if (errorEl) errorEl.textContent = '';
+  if (statusEl?.isConnected) statusEl.textContent = `Downloaded ${filename}.`;
+  if (errorEl?.isConnected) errorEl.textContent = '';
 }
 
 function billingRefusalNode(err) {
   const data = err.data ?? {};
-  const parts = [];
-  if (data.scheduledCancel && data.endsAt) {
-    parts.push(`Your Stripe subscription is scheduled to end on ${day(data.endsAt)}. Deleting your family account becomes available once that subscription has fully ended.`);
-  } else {
-    parts.push(explain(err));
-  }
+  const text = (data.scheduledCancel && data.endsAt)
+    ? `Your Stripe subscription is scheduled to end on ${day(data.endsAt)}. Deleting your family account becomes available once that subscription has fully ended.`
+    : explain(err);
   const jump = h('button', {
     class: 'plain small', id: 'goto-billing-link', type: 'button',
     onclick: () => {
@@ -49,7 +92,7 @@ function billingRefusalNode(err) {
       if (target) { target.scrollIntoView({ behavior: 'smooth' }); target.focus?.(); }
     },
   }, 'Go to Subscription');
-  return h('div', { id: 'family-delete-billing-error', class: 'error', role: 'alert' }, h('p', {}, parts.join(' ')), jump);
+  return h('div', { id: 'family-delete-billing-error', class: 'error', role: 'alert' }, h('p', {}, text), jump);
 }
 
 function familyDeletedScreen(warning) {
@@ -64,127 +107,226 @@ function familyDeletedScreen(warning) {
   document.getElementById('family-deleted-title')?.focus();
 }
 
-export function openChildDeletePanel({ me, refresh }, child, triggerBtn) {
-  document.getElementById('child-delete-dialog')?.remove();
-  const panelError = h('p', { class: 'error', id: 'child-delete-error', role: 'alert' });
-  const exportStatus = h('p', { class: 'ok', id: 'child-delete-export-status', role: 'status' });
-  const close = () => {
-    document.removeEventListener('keydown', onEsc);
-    dialog.remove();
-    triggerBtn?.focus();
-  };
-  const onEsc = (e) => { if (e.key === 'Escape') close(); };
-  const submit = (legacy) => async (e) => act(e.currentTarget, panelError, async () => {
-    const path = `/api/parent/children/${encodeURIComponent(child.id)}/delete`;
-    const begin = await api('POST', `${path}/begin`, legacy ? { legacy: true } : {});
-    const credential = await usePasskey(begin.publicKey);
-    let res;
-    try {
-      res = await api('POST', `${path}/finish`, { challengeId: begin.challengeId, credential, confirmName: child.displayName });
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 0) {
-        panelError.textContent = 'Connection lost before confirmation arrived. Refresh this page to check whether the child was removed before trying again.';
-        return;
-      }
-      throw err;
-    }
-    const purged = await purgeDeletedChild(res);
-    storedWarning = purged.warning;
-    close();
+function familyUncertainScreen(render) {
+  show(
+    h('div', { id: 'family-delete-uncertain-screen' },
+      h('h1', { id: 'family-delete-uncertain-title', tabindex: '-1' }, 'Account deletion status unknown'),
+      h('div', { class: 'card' },
+        h('p', { id: 'family-delete-uncertain-text', role: 'alert' },
+          'Connection was lost before confirmation arrived. Your previous dashboard view has been cleared, and local offline data has been preserved until your account status can be verified.'),
+        h('button', {
+          id: 'family-uncertain-check', type: 'button',
+          onclick: () => { location.hash = '#/parent'; return render(); },
+        }, 'Sign in to check'))),
+  );
+  document.getElementById('family-delete-uncertain-title')?.focus();
+}
+
+function childUncertainScreen(render) {
+  show(
+    h('div', { id: 'child-delete-uncertain-screen' },
+      h('h1', { id: 'delete-uncertain-title', tabindex: '-1' }, 'Could not confirm whether this child was removed'),
+      h('div', { class: 'card' },
+        h('p', { role: 'alert' }, 'Connection was lost before confirmation arrived. Local offline data was kept unchanged until the server roster can be checked.'),
+        h('button', { id: 'child-uncertain-check', type: 'button', onclick: () => render() }, 'Check account status'))),
+  );
+  document.getElementById('delete-uncertain-title')?.focus();
+}
+
+async function handleLostChildReply(guard, { me, refresh, render, forgetShownChild }) {
+  guard.forceClose();
+  supersede();
+  forgetShownChild();
+  const checkStill = checkpoint();
+  show(h('h1', { id: 'delete-verifying-title', tabindex: '-1' }, 'Checking account status…'));
+  try {
+    const fresh = await api('GET', '/api/parent/me', undefined, { anyScreen: true });
+    checkStill();
+    if (fresh?.family !== me.family) { childUncertainScreen(render); return; }
+    const reconciled = await reconcileRoster({ familyId: fresh.family, liveChildIds: fresh.children.map((k) => k.id), still: checkStill });
+    if (reconciled.warning) storedWarning = reconciled.warning;
     await refresh();
+  } catch (err) {
+    if (isSuperseded(err)) return;
+    childUncertainScreen(render);
+  }
+}
+
+function handleLostFamilyReply(guard, { render, forgetShownChild }) {
+  guard.forceClose();
+  stopWatching();
+  supersede();
+  forgetShownChild();
+  familyUncertainScreen(render);
+}
+
+function createDeleteControls({ me, guard, errorEl, exportId, cancelId, primaryId, primaryLabel, legacyId }) {
+  const exportStatus = h('p', { class: 'ok', id: `${exportId}-status`, role: 'status' });
+  const statusEl = h('p', { class: 'muted', id: statusIdOf(primaryId), role: 'status' });
+  const exportBtn = h('button', {
+    class: 'plain', id: exportId, type: 'button',
+    onclick: (e) => act(e.currentTarget, errorEl, () => downloadExport(errorEl, exportStatus)),
+  }, 'Download family data first');
+  const cancelBtn = h('button', { class: 'plain', id: cancelId, type: 'button', onclick: () => guard.close() }, 'Cancel');
+  const primaryBtn = h('button', { id: primaryId, type: 'button' }, primaryLabel);
+  const legacyBtn = canUseLegacy(me)
+    ? h('button', { class: 'plain', id: legacyId, type: 'button' }, 'Use passkey from before the update')
+    : null;
+  const setInFlight = (busy) => {
+    primaryBtn.disabled = busy;
+    if (legacyBtn) legacyBtn.disabled = busy;
+    exportBtn.disabled = busy;
+  };
+  const bindSubmit = (makeHandler) => {
+    primaryBtn.addEventListener('click', makeHandler(false));
+    legacyBtn?.addEventListener('click', makeHandler(true));
+  };
+  return { exportStatus, statusEl, exportBtn, cancelBtn, primaryBtn, legacyBtn, setInFlight, bindSubmit };
+}
+
+function statusIdOf(primaryId) {
+  return primaryId === 'confirm-child-delete' ? 'child-delete-status' : 'family-delete-status';
+}
+
+export function openChildDeletePanel(ctx, child, triggerBtn) {
+  const { me, refresh } = ctx;
+  document.getElementById('child-delete-dialog')?.remove();
+  let dialogEl = null;
+  const guard = createFlowGuard(() => dialogEl, triggerBtn);
+  const panelError = h('p', { class: 'error', id: 'child-delete-error', role: 'alert' });
+  const ui = createDeleteControls({
+    me, guard, errorEl: panelError,
+    exportId: 'child-delete-export', cancelId: 'cancel-child-delete',
+    primaryId: 'confirm-child-delete', primaryLabel: 'Delete child with passkey',
+    legacyId: 'confirm-child-delete-legacy',
   });
 
-  const metaEl = h('p', { id: 'child-delete-meta', class: 'muted' },
-    `Added ${when(child.createdAt)} · … · ID …${child.id.slice(-4)}`);
-  const dialog = h('div', {
+  ui.bindSubmit((legacy) => async () => {
+    panelError.textContent = '';
+    ui.setInFlight(true);
+    try {
+      const path = `/api/parent/children/${encodeURIComponent(child.id)}/delete`;
+      const begin = await api('POST', `${path}/begin`, { confirmName: child.displayName, ...(legacy ? { legacy: true } : {}) });
+      if (!guard.isAlive()) return;
+      if (begin.childId !== child.id || begin.targetName !== child.displayName) {
+        panelError.textContent = explain(new ApiError(409, 'target_changed'));
+        return;
+      }
+      const credential = await usePasskey(begin.publicKey, { signal: guard.abortCtrl.signal });
+      if (!guard.isAlive()) return;
+      guard.markSubmitted();
+      ui.cancelBtn.disabled = true;
+      ui.statusEl.textContent = 'Removing child…';
+      let res;
+      try {
+        res = await api('POST', `${path}/finish`, { challengeId: begin.challengeId, credential, confirmName: child.displayName });
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 0) { await handleLostChildReply(guard, ctx); return; }
+        throw err;
+      }
+      if (isSuperseded(res)) return;
+      const purged = await purgeDeletedChild(res);
+      storedWarning = purged.warning;
+      guard.forceClose();
+      await refresh();
+    } catch (err) {
+      if (guard.closed && err?.name === 'AbortError') return;
+      if (isSuperseded(err) || guard.closed) return;
+      guard.clearSubmitted();
+      ui.cancelBtn.disabled = false;
+      ui.statusEl.textContent = '';
+      panelError.textContent = explain(err);
+    } finally {
+      if (!guard.closed && !guard.submitted) ui.setInFlight(false);
+    }
+  });
+
+  dialogEl = h('div', {
     class: 'card danger', id: 'child-delete-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'child-delete-title',
   },
   h('h3', { id: 'child-delete-title', tabindex: '-1' }, `Delete ${child.displayName}?`),
-  metaEl,
+  h('p', { id: 'child-delete-meta', class: 'muted' }, `Added ${when(child.createdAt)} · … · ID …${child.id.slice(-4)}`),
   h('p', {}, 'This permanently erases this child’s lessons, answers, mastery records, and learning record on the server, and removes their saved copy in this browser once confirmed.'),
   h('p', { class: 'muted' }, 'Other approved browsers will clear saved offline work for this child after they reconnect and verify with the server, or if cleared locally. Any earlier backups and downloaded exports remain untouched.'),
-  h('p', {}, h('button', {
-    class: 'plain', id: 'child-delete-export', type: 'button',
-    onclick: (e) => act(e.currentTarget, panelError, () => downloadExport(panelError, exportStatus)),
-  }, 'Download family data first')),
-  exportStatus,
+  h('p', {}, ui.exportBtn),
+  ui.exportStatus,
+  ui.statusEl,
   panelError,
-  h('div', { class: 'row' },
-    h('button', { id: 'confirm-child-delete', type: 'button', onclick: submit(false) }, 'Delete child with passkey'),
-    canUseLegacy(me) ? h('button', { class: 'plain', id: 'confirm-child-delete-legacy', type: 'button', onclick: submit(true) }, 'Use passkey from before the update') : null,
-    h('button', { class: 'plain', id: 'cancel-child-delete', type: 'button', onclick: close }, 'Cancel')));
-
-  document.addEventListener('keydown', onEsc);
-  const host = triggerBtn?.closest('.child') ?? document.getElementById('children-card');
-  if (host) host.append(dialog);
+  h('div', { class: 'row' }, ui.primaryBtn, ui.legacyBtn, ui.cancelBtn));
+  document.body.append(dialogEl);
   document.getElementById('child-delete-title')?.focus();
-  Promise.all([api('GET', '/api/parent/packs'), api('GET', '/api/parent/child-lessons')]).then(([packsRes, libRes]) => {
-    const oldCount = (packsRes.packs ?? []).filter((p) => p.children?.some((c) => c.id === child.id && c.state !== 'none')).length;
-    const libCount = (libRes.lessons ?? []).filter((l) => l.childId === child.id).length;
-    const n = oldCount + libCount;
-    metaEl.textContent = `Added ${when(child.createdAt)} · ${n} ${n === 1 ? 'lesson' : 'lessons'} · ID …${child.id.slice(-4)}`;
-  }).catch(() => {});
 }
 
 function buildFamilyDeletePanel(ctx, openerBtn) {
   const { me, forgetShownChild } = ctx;
+  let panelEl = null;
+  const guard = createFlowGuard(() => panelEl, openerBtn);
   const errorBox = h('div', { id: 'family-delete-error-box' });
-  const exportStatus = h('p', { class: 'ok', id: 'family-delete-export-status', role: 'status' });
   const phraseInput = h('input', { type: 'text', id: 'family-delete-phrase', autocomplete: 'off', spellcheck: 'false', maxlength: '40' });
-  const close = () => {
-    document.removeEventListener('keydown', onEsc);
-    panel.remove();
-    openerBtn?.focus();
-  };
-  const onEsc = (e) => { if (e.key === 'Escape') close(); };
-  const submit = (legacy) => async (e) => {
+  const ui = createDeleteControls({
+    me, guard, errorEl: errorBox,
+    exportId: 'family-delete-export', cancelId: 'cancel-family-delete',
+    primaryId: 'confirm-family-delete', primaryLabel: 'Delete family account with passkey',
+    legacyId: 'confirm-family-delete-legacy',
+  });
+
+  ui.bindSubmit((legacy) => async () => {
     errorBox.replaceChildren();
     if (phraseInput.value !== FAMILY_CONFIRM_PHRASE) {
       errorBox.append(h('p', { class: 'error', role: 'alert' }, explain(new ApiError(400, 'confirmation_mismatch'))));
       return;
     }
-    const btn = e.currentTarget;
-    btn.disabled = true;
+    ui.setInFlight(true);
     try {
       const begin = await api('POST', '/api/parent/family/delete/begin', legacy ? { legacy: true } : {});
-      const credential = await usePasskey(begin.publicKey);
-      const res = await api('POST', '/api/parent/family/delete/finish', {
-        challengeId: begin.challengeId, credential, confirmText: phraseInput.value,
-      });
+      if (!guard.isAlive()) return;
+      const credential = await usePasskey(begin.publicKey, { signal: guard.abortCtrl.signal });
+      if (!guard.isAlive()) return;
+      guard.markSubmitted();
+      ui.cancelBtn.disabled = true;
+      phraseInput.disabled = true;
+      ui.statusEl.textContent = 'Deleting family account…';
+      let res;
+      try {
+        res = await api('POST', '/api/parent/family/delete/finish', {
+          challengeId: begin.challengeId, credential, confirmText: phraseInput.value,
+        });
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 0) { handleLostFamilyReply(guard, ctx); return; }
+        throw err;
+      }
       stopWatching();
       const purged = await purgeDeletedFamily({ familyId: res.familyId });
       supersede();
       forgetShownChild();
-      document.removeEventListener('keydown', onEsc);
+      guard.forceClose();
       familyDeletedScreen(purged.warning);
     } catch (err) {
-      if (isSuperseded(err)) return;
+      if (guard.closed && err?.name === 'AbortError') return;
+      if (isSuperseded(err) || guard.closed) return;
+      guard.clearSubmitted();
+      ui.cancelBtn.disabled = false;
+      phraseInput.disabled = false;
+      ui.statusEl.textContent = '';
       if (err instanceof ApiError && err.code === 'billing_active') errorBox.append(billingRefusalNode(err));
-      else if (err instanceof ApiError && err.status === 0) errorBox.append(h('p', { class: 'error', role: 'alert' }, 'Connection lost before confirmation arrived. Refresh or sign in again to check whether your account still exists before trying again.'));
       else errorBox.append(h('p', { class: 'error', role: 'alert' }, explain(err)));
     } finally {
-      btn.disabled = false;
+      if (!guard.closed && !guard.submitted) ui.setInFlight(false);
     }
-  };
+  });
 
-  const panel = h('div', { id: 'family-delete-panel', role: 'dialog', 'aria-labelledby': 'family-delete-title' },
+  panelEl = h('div', { id: 'family-delete-panel', role: 'dialog', 'aria-labelledby': 'family-delete-title' },
     h('h3', { id: 'family-delete-title', tabindex: '-1' }, 'Delete entire family account?'),
     h('p', {}, 'This permanently deletes all children, lessons, answers, learning records, computers, passkeys, recovery code, and parent game previews from this server.'),
     h('p', { class: 'muted' }, 'Unavailable or offline browsers keep any local data until cleared locally or verified on reconnect. Prior backups, downloaded exports, and Stripe billing records are not automatically erased.'),
-    h('p', {}, h('button', {
-      class: 'plain', id: 'family-delete-export', type: 'button',
-      onclick: (e) => act(e.currentTarget, errorBox, () => downloadExport(errorBox, exportStatus)),
-    }, 'Download family data first')),
-    exportStatus,
+    h('p', {}, ui.exportBtn),
+    ui.exportStatus,
     h('label', { for: 'family-delete-phrase' }, `Type ${FAMILY_CONFIRM_PHRASE} to confirm`),
     phraseInput,
+    ui.statusEl,
     errorBox,
-    h('div', { class: 'row' },
-      h('button', { id: 'confirm-family-delete', type: 'button', onclick: submit(false) }, 'Delete family account with passkey'),
-      canUseLegacy(me) ? h('button', { class: 'plain', id: 'confirm-family-delete-legacy', type: 'button', onclick: submit(true) }, 'Use passkey from before the update') : null,
-      h('button', { class: 'plain', id: 'cancel-family-delete', type: 'button', onclick: close }, 'Cancel')));
-  document.addEventListener('keydown', onEsc);
-  return panel;
+    h('div', { class: 'row' }, ui.primaryBtn, ui.legacyBtn, ui.cancelBtn));
+  return panelEl;
 }
 
 export function dataSafetyCards(ctx) {

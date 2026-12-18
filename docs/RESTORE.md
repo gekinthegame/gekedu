@@ -187,20 +187,30 @@ the tag. These checks do not operate on `.local-data-v2`.
 
 ## Deletion tombstone manifest and safe restore
 
-Deleting a child or a family removes their rows from `gek.sqlite`, including triggers-protected learning records. To prevent a deleted family or child from silently reappearing if an older SQLite backup is later put back, the server maintains an append-only, non-PII manifest outside the database at `.local-data-v2/deletion-manifest.json` (`chmod 0600`).
+Deleting a child or a family removes their rows from `gek.sqlite`, including triggers-protected learning records. To prevent a deleted family or child from silently reappearing if an older SQLite backup is later put back, the server maintains an external, serialized, append-only ledger outside the database at `.local-data-v2/deletion-manifest.json` (`chmod 0600`, format `version: 2`, bound to SQLite via `deletion_ledger_meta.manifest_id`).
 
 What is stored in `deletion-manifest.json`:
 
+- a `manifestId` paired with `deletion_ledger_meta` in SQLite;
 - a local random hex `salt` generated once for the installation;
-- irreversible `SHA-256(salt + ':' + kind + ':' + id)` digests (`kind` is `'family'` or `'child'`) plus `deletedAt` timestamps.
+- serialized 3-phase entries `{ opId, kind, hash, state, at, updatedAt }` where `hash` is irreversible `SHA-256(salt + ':' + kind + ':' + id)`, `kind` is `'family'` or `'child'`, and `state` is `'pending'`, `'committed'`, or `'rolled_back'`.
+
+How deletions are recorded safely (DS-I1):
+
+1. **Before SQLite commits**, the server appends a `'pending'` entry to `deletion-manifest.json`, `fsync`s the temporary file and directory, and atomically renames it into place. If the ledger cannot be written, the server refuses the request (`503`) and leaves SQLite untouched.
+2. Once the SQLite batch commits, the entry transitions to `'committed'`. If the SQLite batch rolls back in-process, the entry transitions to `'rolled_back'`.
+3. On server startup (`reconcileDeletionManifest`), the server checks the manifest before serving:
+   - Missing, damaged, or mismatched (`manifestId`) manifests fail closed unless both the manifest and `deletion_ledger_meta` are absent on a fresh/pre-0016 database.
+   - Any `'pending'` entry whose row is already absent from SQLite is promoted to `'committed'`.
+   - Any `'committed'` or unresolved `'pending'` entry matching a live `family` or `child` row refuses startup so a restored or ambiguous store is never exposed silently.
 
 Nothing personally identifiable is written there: no child name, no email or recovery hash, and no raw family or child identifier. Reinstalling or wiping `.local-data-v2/` removes the manifest with the rest of the installation.
 
 **Mandatory rule when restoring a backup older than any deletion:**
 
 1. Keep the restored SQLite backup **offline** against a staging/temporary directory first — never put an older backup straight back into live service if deletions may have occurred since it was taken.
-2. Check every family and child ID in the staged backup against `.local-data-v2/deletion-manifest.json` (`matchesDeletionTombstone` in `tools/lib/deletion-manifest.mjs`, or manually re-apply the corresponding child/family erasure on the staging copy before bringing it live).
-3. If the deletion manifest cannot be verified or reconciled (for example if the manifest file was lost or corrupt and deletions may have occurred), keep the older backup offline rather than exposing previously deleted records.
+2. Check every family and child ID in the staged backup against `.local-data-v2/deletion-manifest.json` (`verifyBackupAgainstManifest` / `matchesDeletionTombstone` in `tools/lib/deletion-manifest.mjs`, and re-apply the corresponding child/family erasure on the staging copy before bringing it live). Note that `'rolled_back'` attempts are cleanly ignored, whereas `'pending'` and `'committed'` tombstones block restore.
+3. If the deletion manifest cannot be verified or reconciled (for example if the manifest file was lost, damaged, mismatched, or holds an unresolved `'pending'` entry), keep the older backup offline rather than exposing previously deleted records.
 
 Backup retention duration remains the owner's decision; the application never schedules or promises an automatic backup purge date.
 

@@ -1,62 +1,24 @@
 #!/usr/bin/env node
 // Browser E2E checks for AG-11 (data safety) in real Chrome with virtual WebAuthn passkeys:
-// export download, same-name child disambiguation, confirmed localStorage/IndexedDB cleanup,
-// StorageError warning surfacing, reconnect roster purge vs 403 no-purge, Stripe billing refusal,
-// and complete family deletion preserving operator/other-family preview refs.
+// export download + DS-I4 supersede abort, DS-I2 cancel/escape/nav/in-flight lock (normal & legacy),
+// DS-I3 same-name disambiguation & stale rename refusal, DS-I5 lost child/family finish reply
+// safety, DS-I6 separate-profile IndexedDB-only (ops/sessions/old) purge + warning + 403 no-purge,
+// Stripe billing refusal, and complete family deletion preserving operator/other-family preview refs.
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
 import { runServer, sleep } from '../helpers/server.mjs';
 import { stripeServer } from '../helpers/stripe-server.mjs';
-import { Browser, setupOperator, signUp, PICTURES } from '../helpers/client.mjs';
-import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
+import { Browser, setupOperator, PICTURES } from '../helpers/client.mjs';
+import { idbPutAll, idbCountAll, withResponsePause } from '../helpers/data-safety-world.mjs';
 
 requireChrome();
 const { steps, step } = stepRunner();
 let browser;
 const cleanups = [];
-
-const idbPut = async (page, ownerKey, opId) => page.eval(`new Promise((resolve, reject) => {
-  const req = indexedDB.open('gek_queue_v2', 1);
-  req.onupgradeneeded = () => {
-    const db = req.result;
-    if (!db.objectStoreNames.contains('ops')) {
-      const ops = db.createObjectStore('ops', { keyPath: 'seq', autoIncrement: true });
-      ops.createIndex('byOp', ['owner', 'opId'], { unique: true });
-      ops.createIndex('byOwner', 'owner');
-    }
-    if (!db.objectStoreNames.contains('sessions')) db.createObjectStore('sessions', { keyPath: ['owner', 'sessionId'] });
-    if (!db.objectStoreNames.contains('old')) {
-      const old = db.createObjectStore('old', { keyPath: ['list', 'owner', 'opId', 'kind', 'sessionId', 'digest'] });
-      old.createIndex('byOwner', 'owner');
-      old.createIndex('byOp', ['owner', 'opId']);
-    }
-  };
-  req.onerror = () => reject(req.error);
-  req.onsuccess = () => {
-    const db = req.result;
-    const tx = db.transaction(['ops', 'sessions'], 'readwrite');
-    tx.objectStore('ops').add({ owner: ${JSON.stringify(ownerKey)}, opId: ${JSON.stringify(opId)}, kind: 'attempt', sessionId: 's1', body: {}, state: 'waiting' });
-    tx.objectStore('sessions').put({ owner: ${JSON.stringify(ownerKey)}, sessionId: 's1', seen: 1 });
-    tx.oncomplete = () => { db.close(); resolve(true); };
-    tx.onerror = () => reject(tx.error);
-  };
-})`);
-
-const idbCount = (page, ownerKey) => page.eval(`new Promise((resolve, reject) => {
-  const req = indexedDB.open('gek_queue_v2', 1);
-  req.onerror = () => reject(req.error);
-  req.onsuccess = () => {
-    const db = req.result;
-    const tx = db.transaction(['ops', 'sessions'], 'readonly');
-    let opsN = 0; let sessN = 0;
-    tx.objectStore('ops').index('byOwner').getAll(${JSON.stringify(ownerKey)}).onsuccess = (e) => { opsN = e.target.result.length; };
-    tx.objectStore('sessions').getAll().onsuccess = (e) => { sessN = e.target.result.filter((r) => r.owner === ${JSON.stringify(ownerKey)}).length; };
-    tx.oncomplete = () => { db.close(); resolve({ opsN, sessN }); };
-  };
-})`);
 
 try {
   browser = await launchChrome();
@@ -76,15 +38,31 @@ try {
   const parent = await openPage('parent', parentCtx);
   await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadsDir, browserContextId: parentCtx, eventsEnabled: true });
 
-  await step('Sign up via live Chrome virtual authenticator and add two same-name children', async () => {
+  let recoveryCode = '';
+  await step('Sign up via live Chrome virtual authenticator and add children plus legacy passkey', async () => {
     await parent.goto(`${server.siteOrigin}/#/signup`);
     await parent.click('#signup-submit');
     await parent.waitFor('#recovery-code');
+    recoveryCode = await parent.eval("document.getElementById('recovery-code').textContent");
     await parent.click('#recovery-saved');
     await parent.click('#recovery-continue');
     await parent.waitFor('#dashboard-title');
     await parent.click('#approve-device');
-    await parent.waitForText('#device-status', /approved/i);
+    await parent.waitForText('#device-status', /^This computer is approved/);
+    await parent.send('Page.bringToFront');
+    await parent.newAuthenticator();
+    await parent.click('#add-passkey');
+    await parent.waitFor('#passkey-list li:nth-child(2)');
+    // Mark the earlier passkey legacy=1 so the active authenticator holds the non-legacy passkey and the legacy UI button renders.
+    const db = new DatabaseSync(path.join(server.dataDir, 'gek.sqlite'));
+    try {
+      const pks = db.prepare("SELECT id FROM passkey WHERE owner = 'family' ORDER BY created_at ASC").all();
+      assert.ok(pks.length >= 2);
+      db.prepare('UPDATE passkey SET legacy = 1 WHERE id = ?').run(pks[0].id);
+    } finally { db.close(); }
+    await parent.reload();
+    await parent.waitFor('#dashboard-title');
+
     for (const name of ['Ada', 'Ada', 'Sam']) {
       await parent.type('#child-name', name);
       await parent.click('#add-child');
@@ -101,20 +79,31 @@ try {
     await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/children/${ch.id}', { method: 'PUT', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pictures: ${JSON.stringify(PICTURES)} }) })`);
   }
 
-  await step('Download family JSON export and inspect exported file', async () => {
+  await step('Download family JSON export and abort download on supersede during pending body (DS-I4)', async () => {
     await parent.click('#export-family-btn');
     await parent.waitForText('#export-status', /Downloaded gek-family-export-/);
     for (let i = 0; i < 40 && !readdirSync(downloadsDir).some((f) => f.endsWith('.json')); i += 1) await sleep(50);
-    const jsonFile = readdirSync(downloadsDir).find((f) => f.endsWith('.json'));
-    assert.ok(jsonFile, 'export JSON file written to downloads');
-    const parsed = JSON.parse(readFileSync(path.join(downloadsDir, jsonFile), 'utf8'));
+    const firstFiles = readdirSync(downloadsDir).filter((f) => f.endsWith('.json'));
+    assert.equal(firstFiles.length, 1);
+    const parsed = JSON.parse(readFileSync(path.join(downloadsDir, firstFiles[0]), 'utf8'));
     assert.equal(parsed.schemaVersion, 1);
     assert.equal(parsed.family.id, familyId);
     assert.equal(parsed.children.length, 3);
+
+    await withResponsePause(parent, '*export*', async ({ nextPaused, cont }) => {
+      await parent.click('#export-family-btn');
+      const req = await nextPaused();
+      await parent.eval("location.hash = '#/'; window.dispatchEvent(new Event('hashchange'));");
+      await sleep(80);
+      await cont(req);
+      await sleep(120);
+    }, { method: 'GET' });
+    assert.equal(readdirSync(downloadsDir).filter((f) => f.endsWith('.json')).length, 1, 'superseded export did not trigger download');
+    await parent.goto(`${server.siteOrigin}/#/parent`);
+    await parent.waitFor('#dashboard-title');
   });
 
-  await step('Same-name child delete disambiguates metadata, supports Cancel + Escape, and purges local & IndexedDB state', async () => {
-    // Seed local storage and IndexedDB for ada1 and sibling sam.
+  await step('DS-I2 / DS-I3: Cancel, Escape, navigation invalidation (normal & legacy) + stale rename refusal + purge', async () => {
     const ownAda = `${familyId}.${ada1.id}`;
     const ownSam = `${familyId}.${sam.id}`;
     await parent.eval(`(() => {
@@ -122,28 +111,72 @@ try {
       localStorage.setItem('gek_outbox_v1:${ownAda}', '[]');
       localStorage.setItem('gek_lesson_v1:${ownSam}', '{"s":2}');
       localStorage.setItem('gek_lesson_v1', '{"legacy":true}');
-      localStorage.setItem('gek_outbox_v1', '[]');
     })()`);
-    await idbPut(parent, ownAda, 'op-ada');
-    await idbPut(parent, ownSam, 'op-sam');
+    await idbPutAll(parent, ownAda, 'op-ada');
+    await idbPutAll(parent, ownSam, 'op-sam');
 
+    // Disambiguate same-name metadata.
     await parent.click(`button[data-delete-child="${ada1.id}"]`);
     await parent.waitFor('#child-delete-dialog');
-    const meta1 = await parent.eval("document.getElementById('child-delete-meta').textContent");
-    assert.ok(meta1.includes(ada1.id.slice(-4)));
+    assert.ok((await parent.eval("document.getElementById('child-delete-meta').textContent")).includes(ada1.id.slice(-4)));
     await parent.click('#cancel-child-delete');
     await parent.waitFor('#child-delete-dialog', { gone: true });
 
-    // Open second Ada and confirm distinct ID suffix.
-    await parent.click(`button[data-delete-child="${ada2.id}"]`);
-    await parent.waitFor('#child-delete-dialog');
-    const meta2 = await parent.eval("document.getElementById('child-delete-meta').textContent");
-    assert.ok(meta2.includes(ada2.id.slice(-4)) && !meta2.includes(ada1.id.slice(-4)));
-    await parent.click('#cancel-child-delete');
+    // DS-I2: Pause begin on standard path -> Cancel before begin resolves -> no passkey/finish runs, ada1 survives.
+    await withResponsePause(parent, '*delete/begin*', async ({ nextPaused, cont }) => {
+      await parent.click(`button[data-delete-child="${ada1.id}"]`);
+      await parent.waitFor('#confirm-child-delete');
+      await parent.click('#confirm-child-delete');
+      const p1 = await nextPaused();
+      await parent.click('#cancel-child-delete');
+      await parent.waitFor('#child-delete-dialog', { gone: true });
+      await cont(p1);
+      await sleep(120);
 
-    // Now delete ada1 (signup family -> clearedLegacyOwner=false -> unlabelled legacy keys stay untouched!).
+      // Pause begin on legacy passkey path -> Escape invalidates before passkey runs!
+      await parent.click(`button[data-delete-child="${ada1.id}"]`);
+      await parent.waitFor('#confirm-child-delete-legacy');
+      await parent.click('#confirm-child-delete-legacy');
+      const p2 = await nextPaused();
+      await parent.eval("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))");
+      await parent.waitFor('#child-delete-dialog', { gone: true });
+      await cont(p2);
+      await sleep(120);
+    }, { method: 'POST' });
+    assert.ok(await parent.eval(`Boolean(document.querySelector('button[data-delete-child="${ada1.id}"]'))`));
+
+    // DS-I3: Rename child on server after dashboard loaded -> Delete child refuses target_changed, no deletion!
+    await parent.type('#child-name', 'StaleUI');
+    await parent.click('#add-child');
+    await sleep(80);
+    const meWithTemp = await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/me', { credentials: 'include' }).then((r) => r.json())`);
+    const staleChild = meWithTemp.children.find((c) => c.displayName === 'StaleUI');
+    await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/children/${staleChild.id}', { method: 'PUT', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ displayName: 'FreshServer' }) })`);
+    await parent.click(`button[data-delete-child="${staleChild.id}"]`);
+    await parent.waitFor('#confirm-child-delete');
+    await parent.click('#confirm-child-delete');
+    await parent.waitForText('#child-delete-error', /name changed|start again/i);
+    await parent.click('#cancel-child-delete');
+    await parent.waitFor('#child-delete-dialog', { gone: true });
+
+    // Reload so server name matches UI, then delete FreshServer via dropped finish reply (DS-I5 child path)!
+    await parent.reload();
+    await parent.waitFor(`button[data-delete-child="${staleChild.id}"]`);
+    await withResponsePause(parent, '*delete/finish*', async ({ nextPaused, fail }) => {
+      await parent.click(`button[data-delete-child="${staleChild.id}"]`);
+      await parent.waitFor('#confirm-child-delete');
+      await parent.click('#confirm-child-delete');
+      const fin = await nextPaused();
+      assert.equal(await parent.eval("document.getElementById('cancel-child-delete').disabled"), true);
+      assert.match(await parent.eval("document.getElementById('child-delete-status').textContent"), /Removing child/i);
+      await fail(fin, 'ConnectionReset');
+    }, { method: 'POST' });
+    await parent.waitFor('#dashboard-title');
+    assert.equal(await parent.eval(`Boolean(document.querySelector('button[data-delete-child="${staleChild.id}"]'))`), false);
+
+    // Delete ada1 cleanly -> purges local + all 3 IDB stores for ada1, keeps sam & unlabelled legacy key.
     await parent.click(`button[data-delete-child="${ada1.id}"]`);
-    await parent.waitFor('#child-delete-dialog');
+    await parent.waitFor('#confirm-child-delete');
     await parent.click('#confirm-child-delete');
     await parent.waitFor('#child-delete-dialog', { gone: true });
 
@@ -154,58 +187,123 @@ try {
       unlabelled: localStorage.getItem('gek_lesson_v1'),
     })`);
     assert.deepEqual(leftKeys, { adaL: null, adaO: null, samL: '{"s":2}', unlabelled: '{"legacy":true}' });
-    assert.deepEqual(await idbCount(parent, ownAda), { opsN: 0, sessN: 0 });
-    assert.deepEqual(await idbCount(parent, ownSam), { opsN: 1, sessN: 1 });
+    assert.deepEqual(await idbCountAll(parent, ownAda), { opsN: 0, sessN: 0, oldN: 0 });
+    assert.deepEqual(await idbCountAll(parent, ownSam), { opsN: 1, sessN: 1, oldN: 1 });
   });
 
-  await step('Second approved student browser purges deleted ada2 only after proven 200 OK same-family roster, never on 403', async () => {
-    const devToken = await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/devices/approve', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ label: 'Tablet' }) }).then((r) => r.json())`);
-    assert.ok(devToken.id);
-    // Open second context using the already-approved parent context device cookie by cloning cookies via server Browser login.
-    const br2 = new Browser(server);
-    const key2 = new SoftAuthenticator();
-    await br2.post('/api/logout');
-    const sup = new Browser(server);
-    await signUp(sup, key2, { children: ['Other'] }); // unrelated family B
-
-    // In second tab inside parentCtx (shares approved device cookie), seed ada2 work before deleting ada2.
-    const ownAda2 = `${familyId}.${ada2.id}`;
-    await parent.eval(`localStorage.setItem('gek_lesson_v1:${ownAda2}', '{"offline":1}')`);
-    await idbPut(parent, ownAda2, 'op-ada2');
-
-    // Open student view on another tab; while device is approved for A and ada2 is NOT deleted, work remains.
-    const studentPage = await openPage('student-reconnect', parentCtx);
-    await studentPage.goto(`${server.siteOrigin}/#/`);
+  await step('DS-I6: Genuinely separate approved student profile purges IndexedDB-only (ops/sessions/old) on reload, never on 403', async () => {
+    // Restore legacy=0 on passkey #1? No: passkey #2 IS on parent.authenticatorId (legacy=0), passkey #1 is legacy=1.
+    // Sign-in page #parent-signin will use passkey #2 on parent.authenticatorId!
+    const studentCtx = (await cdp.send('Target.createBrowserContext')).browserContextId;
+    const studentPage = await openPage('student-separate', studentCtx);
+    await studentPage.send('Page.bringToFront');
+    await studentPage.goto(`${server.siteOrigin}/#/parent`);
+    await studentPage.waitFor('#recovery-input');
+    await studentPage.type('#recovery-input', recoveryCode);
+    await studentPage.click('#recovery-submit');
+    await studentPage.waitFor('#recovery-new-passkey');
+    await studentPage.click('#recovery-new-passkey');
+    await studentPage.waitFor('#recovery-code');
+    await studentPage.click('#recovery-saved');
+    await studentPage.click('#recovery-continue');
+    await studentPage.waitFor('#approve-device');
+    await studentPage.click('#approve-device');
+    await studentPage.waitForText('#device-status', /^This computer is approved/);
+    await studentPage.click('#to-student');
     await studentPage.waitFor('#who-list');
-    assert.ok(await studentPage.eval(`localStorage.getItem('gek_lesson_v1:${ownAda2}') !== null`));
 
-    // Delete ada2 cleanly in parent tab; reloading student tab sees 200 OK roster for familyId omitting ada2 -> purges ada2!
+    // Bring parent back to front, reload to re-sign-in after recovery ended earlier parent session!
+    await parent.send('Page.bringToFront');
+    await parent.reload();
+    await parent.waitFor('#parent-signin');
+    await parent.click('#parent-signin');
+    await parent.waitFor('#dashboard-title');
+
+    // Seed IndexedDB-only work in ALL 3 stores (`ops`, `sessions`, `old`) with ZERO localStorage keys for ada2 & sam.
+    const ownAda2 = `${familyId}.${ada2.id}`;
+    const ownSam = `${familyId}.${sam.id}`;
+    await idbPutAll(studentPage, ownAda2, 'op-ada2-only');
+    await idbPutAll(studentPage, ownSam, 'op-sam-only');
+    assert.equal(await studentPage.eval(`localStorage.getItem('gek_lesson_v1:${ownAda2}')`), null);
+
+    // Delete ada2 cleanly in parentCtx.
     await parent.click(`button[data-delete-child="${ada2.id}"]`);
     await parent.waitFor('#confirm-child-delete');
     await parent.click('#confirm-child-delete');
     await parent.waitFor('#child-delete-dialog', { gone: true });
 
+    // Superseded/stale roster MUST NOT purge IndexedDB.
+    await withResponsePause(studentPage, '*student/children*', async ({ nextPaused, cont }) => {
+      const reloading = studentPage.send('Page.reload');
+      const req = await nextPaused();
+      await studentPage.eval("location.hash = '#/parent'; window.dispatchEvent(new Event('hashchange'));");
+      await sleep(60);
+      await cont(req);
+      await reloading;
+      await sleep(80);
+    }, { method: 'GET' });
+    assert.deepEqual(await idbCountAll(studentPage, ownAda2), { opsN: 1, sessN: 1, oldN: 1 });
+
+    // Forced IndexedDB failure during reconcileRoster surfaces #storage-purge-warning on reload.
+    const { identifier } = await studentPage.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `if (sessionStorage.getItem('__fail_idb_once')) {
+        sessionStorage.removeItem('__fail_idb_once');
+        const origOpen = indexedDB.open.bind(indexedDB);
+        let failedOnce = false;
+        indexedDB.open = function(name, ver) {
+          if (!failedOnce) {
+            failedOnce = true;
+            const fakeReq = {};
+            queueMicrotask(() => fakeReq.onerror?.());
+            Object.defineProperty(fakeReq, 'error', { value: new DOMException('blocked', 'SecurityError') });
+            return fakeReq;
+          }
+          return origOpen(name, ver);
+        };
+      }`,
+    });
+    await studentPage.eval("sessionStorage.setItem('__fail_idb_once', '1')");
+    await studentPage.goto(`${server.siteOrigin}/#/`);
+    await studentPage.reload();
+    await studentPage.waitFor('#storage-purge-warning');
+    await studentPage.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+
+    // Normal reload -> 200 OK roster for familyId purges ALL 3 IDB stores for ada2, keeping sam!
     await studentPage.reload();
     await studentPage.waitFor('#picture-title');
-    assert.equal(await studentPage.eval(`localStorage.getItem('gek_lesson_v1:${ownAda2}')`), null);
-    assert.deepEqual(await idbCount(studentPage, ownAda2), { opsN: 0, sessN: 0 });
+    assert.deepEqual(await idbCountAll(studentPage, ownAda2), { opsN: 0, sessN: 0, oldN: 0 });
+    assert.deepEqual(await idbCountAll(studentPage, ownSam), { opsN: 1, sessN: 1, oldN: 1 });
 
-    // Unapproved context (deviceApproved: false / 403 device_not_approved) MUST NEVER purge uncertain local work.
+    // Unapproved context (deviceApproved: false / 403) NEVER purges IndexedDB or localStorage work.
     const unappCtx = (await cdp.send('Target.createBrowserContext')).browserContextId;
     const unapp = await openPage('unapproved', unappCtx);
     await unapp.goto(`${server.siteOrigin}/#/`);
     await unapp.waitFor('#device-not-approved');
-    await unapp.eval(`localStorage.setItem('gek_lesson_v1:${familyId}.${sam.id}', '{"keep":true}')`);
+    await unapp.eval(`localStorage.setItem('gek_lesson_v1:${ownSam}', '{"keep":true}')`);
+    await idbPutAll(unapp, ownSam, 'keep-unapp');
     await unapp.reload();
     await unapp.waitFor('#device-not-approved');
-    assert.equal(await unapp.eval(`localStorage.getItem('gek_lesson_v1:${familyId}.${sam.id}')`), '{"keep":true}');
+    assert.equal(await unapp.eval(`localStorage.getItem('gek_lesson_v1:${ownSam}')`), '{"keep":true}');
+    assert.deepEqual(await idbCountAll(unapp, ownSam), { opsN: 1, sessN: 1, oldN: 1 });
   });
 
-  await step('Family delete blocks with scheduled cancellation date + Billing link, then succeeds when canceled (with StorageError warning)', async () => {
+  await step('DS-I2 / DS-5 / DS-I5: Family cancel during begin, billing block + Billing link, happy wipe + StorageError, and lost finish reply', async () => {
     const bState = await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/billing', { credentials: 'include' }).then((r) => r.json())`);
     assert.ok(bState.reference);
-    await parent.goto(`${server.siteOrigin}/#/parent`);
-    await parent.waitFor('#delete-family-btn');
+    await parent.click('#delete-family-btn');
+    await parent.waitFor('#family-delete-panel');
+    await parent.type('#family-delete-phrase', 'DELETE MY FAMILY');
+
+    // DS-I2: Cancel while family/delete/begin paused -> no passkey prompt, family stays alive.
+    await withResponsePause(parent, '*family/delete/begin*', async ({ nextPaused, cont }) => {
+      await parent.click('#confirm-family-delete');
+      const req = await nextPaused();
+      await parent.click('#cancel-family-delete');
+      await parent.waitFor('#family-delete-panel', { gone: true });
+      await cont(req);
+      await sleep(100);
+    }, { method: 'POST' });
+    assert.ok(await parent.eval("Boolean(document.getElementById('dashboard-title'))"));
 
     const co = await parent.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/billing/checkout', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: '{}' }).then((r) => r.json())`);
     assert.ok(co.url);
@@ -235,7 +333,6 @@ try {
       };
     })()`);
 
-    // Cancel subscription at Stripe, retry delete -> full account wipe + StorageError warning + refs cleaned safely.
     sub.status = 'canceled';
     await parent.click('#confirm-family-delete');
     await parent.waitFor('#family-deleted-title');
@@ -246,7 +343,34 @@ try {
       other: sessionStorage.getItem('gek_play_ref_v1:parent:otherfam:g1'),
     })`);
     assert.deepEqual(refs, { fam: null, op: 'keep-op', other: 'keep-other' });
-    assert.deepEqual(await idbCount(parent, `${familyId}.${sam.id}`), { opsN: 0, sessN: 0 });
+    assert.deepEqual(await idbCountAll(parent, `${familyId}.${sam.id}`), { opsN: 0, sessN: 0, oldN: 0 });
+
+    // DS-I5: Create second family in fresh context, drop reply to committed family/delete/finish -> uncertain screen, zero stale dashboard/retry, local storage preserved.
+    const ctx2 = (await cdp.send('Target.createBrowserContext')).browserContextId;
+    const p2 = await openPage('family2', ctx2);
+    await p2.send('Page.bringToFront');
+    await p2.goto(`${server.siteOrigin}/#/signup`);
+    await p2.click('#signup-submit');
+    await p2.waitFor('#recovery-code');
+    await p2.click('#recovery-saved');
+    await p2.click('#recovery-continue');
+    await p2.waitFor('#dashboard-title');
+    const me2 = await p2.eval(`fetch(${JSON.stringify(server.apiOrigin)} + '/api/parent/me', { credentials: 'include' }).then((r) => r.json())`);
+    await p2.eval(`sessionStorage.setItem('gek_play_ref_v1:parent:${me2.family}:g1', 'preserve-uncertain')`);
+
+    await p2.click('#delete-family-btn');
+    await p2.waitFor('#family-delete-panel');
+    await p2.type('#family-delete-phrase', 'DELETE MY FAMILY');
+    await withResponsePause(p2, '*family/delete/finish*', async ({ nextPaused, fail }) => {
+      await p2.click('#confirm-family-delete');
+      const fin = await nextPaused();
+      assert.equal(await p2.eval("document.getElementById('cancel-family-delete').disabled"), true);
+      assert.match(await p2.eval("document.getElementById('family-delete-status').textContent"), /Deleting family/i);
+      await fail(fin, 'ConnectionReset');
+    }, { method: 'POST' });
+    await p2.waitFor('#family-delete-uncertain-title');
+    assert.equal(await p2.eval("Boolean(document.getElementById('dashboard-title') || document.getElementById('confirm-family-delete'))"), false);
+    assert.equal(await p2.eval(`sessionStorage.getItem('gek_play_ref_v1:parent:${me2.family}:g1')`), 'preserve-uncertain');
   });
 
   console.log(`\nPASS: all ${steps.length} data-safety Chrome checks succeeded.`);

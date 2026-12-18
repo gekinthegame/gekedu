@@ -137,6 +137,27 @@ async function endSignedOut(session) {
   new Set([named, session]).forEach((one) => settleSignOut(one));
 }
 
+function showStudentChoices(list, purgeWarning) {
+  if (!list || list.children.length === 0) {
+    show(h('div', { class: 'student' },
+      h('h1', {}, 'Almost ready!'),
+      h('p', { id: 'device-not-approved' }, 'This computer is not set up yet. Ask your grown-up to help.'),
+      h('p', {}, h('a', { href: '#/parent', id: 'to-parent' }, 'Grown-ups: set up this computer')),
+    ));
+  } else if (list.children.length === 1) {
+    picturesScreen(list.children[0], list, false);
+  } else {
+    show(h('div', { class: 'student' },
+      h('h1', { id: 'who-title' }, 'Who is learning today?'),
+      h('div', { class: 'who', id: 'who-list' }, list.children.map((child) => h('button', {
+        type: 'button', class: 'child-choice', 'data-child': child.id, onclick: () => picturesScreen(child, list, true),
+      }, child.displayName))),
+      grownUps(),
+    ));
+  }
+  if (purgeWarning) document.getElementById('app')?.prepend(h('p', { class: 'error', id: 'storage-purge-warning', role: 'alert' }, purgeWarning));
+}
+
 async function studentView() {
   // Start from what the server says, not from who this page was showing a moment ago.
   forgetPageIdentity();
@@ -190,26 +211,16 @@ async function studentView() {
   }
   closeRemembered();
   let list = null;
+  let purgeWarning = null;
   if (session.deviceApproved) {
+    const rosterStill = checkpoint();
     try { list = await api('GET', '/api/student/children'); } catch (err) { if (!(err instanceof ApiError) || err.code !== 'device_not_approved') throw err; }
+    if (list?.family) {
+      const reconciled = await reconcileRoster({ familyId: list.family, liveChildIds: list.children.map((c) => c.id), still: rosterStill });
+      purgeWarning = reconciled.warning;
+    }
   }
-  if (list?.family) await reconcileRoster({ familyId: list.family, liveChildIds: list.children.map((c) => c.id) });
-  if (!list || list.children.length === 0) {
-    return show(h('div', { class: 'student' },
-      h('h1', {}, 'Almost ready!'),
-      h('p', { id: 'device-not-approved' }, 'This computer is not set up yet. Ask your grown-up to help.'),
-      h('p', {}, h('a', { href: '#/parent', id: 'to-parent' }, 'Grown-ups: set up this computer')),
-    ));
-  }
-  if (list.children.length === 1) return picturesScreen(list.children[0], list, false);
-  // More than one child uses this computer: pick your name first, then your pictures.
-  return show(h('div', { class: 'student' },
-    h('h1', { id: 'who-title' }, 'Who is learning today?'),
-    h('div', { class: 'who', id: 'who-list' }, list.children.map((child) => h('button', {
-      type: 'button', class: 'child-choice', 'data-child': child.id, onclick: () => picturesScreen(child, list, true),
-    }, child.displayName))),
-    grownUps(),
-  ));
+  showStudentChoices(list, purgeWarning);
 }
 
 // parent

@@ -28,22 +28,28 @@ async function legacyPasskeysForDevice(c, q) {
   return (await q.all('SELECT id FROM passkey WHERE family_id = @family AND owner = \'family\' AND legacy = 1 ORDER BY created_at')).map((r) => r.id);
 }
 
-async function beginChallenge(c, q, { action, childId, targetName }) {
-  const useLegacy = c.body?.legacy === true;
-  const legacyIds = await legacyPasskeysForDevice(c, q);
-  if (useLegacy && legacyIds.length === 0) throw new HttpError(409, 'no_legacy_passkey');
-  const id = randomToken(16);
-  const challenge = newChallenge();
-  await q.run(
-    `INSERT INTO delete_challenge (id, action, family_id, child_id, target_name, bound_session, challenge, legacy_ids, created_at, expires_at, used_at)
-     VALUES (?, ?, @family, ?, ?, ?, ?, ?, ?, ?, NULL)`,
-    id, action, childId, targetName, c.session.tokenHash, challenge, useLegacy ? JSON.stringify(legacyIds) : null, c.now, c.now + CHALLENGE_MS,
-  );
-  return {
-    challengeId: id,
-    publicKey: loginOptions({ config: c.config, challenge, credentialIds: useLegacy ? legacyIds : [] }),
-    hasLegacyPasskey: legacyIds.length > 0,
-  };
+function requireLedger(c) {
+  const ledger = c.env?.deletionLedger;
+  if (!ledger || typeof ledger.stage !== 'function' || typeof ledger.commit !== 'function' || typeof ledger.rollback !== 'function') {
+    throw new HttpError(503, 'deletion_ledger_unavailable');
+  }
+  return ledger;
+}
+
+async function stageLedger(ledger, kind, id, at) {
+  try {
+    return await ledger.stage({ kind, id, at });
+  } catch {
+    throw new HttpError(503, 'deletion_ledger_unavailable');
+  }
+}
+
+async function settleLedger(c, fn) {
+  try {
+    await fn();
+  } catch (err) {
+    c.env?.log?.(`deletion ledger update failed: ${err.message}`);
+  }
 }
 
 async function verifyDeleteChallenge(c, q, verifySignIn, { action, childId }) {
@@ -91,14 +97,49 @@ function chunkedAuditDeleteStmts(q, ids) {
 async function beginChildDelete(c) {
   const childId = c.params.id;
   if (!CHILD_ID.test(childId)) throw new HttpError(404, 'not_found');
+  const confirmName = c.body?.confirmName;
+  if (typeof confirmName !== 'string' || confirmName.length === 0) throw new HttpError(400, 'confirmation_mismatch');
+
   const q = scoped(c.db, { familyId: c.session.familyId });
-  const child = await q.first('SELECT id, display_name, created_at FROM child WHERE id = ? AND family_id = @family', childId);
+  const child = await q.first('SELECT id, display_name FROM child WHERE id = ? AND family_id = @family', childId);
   if (!child) throw new HttpError(404, 'not_found');
-  const started = await beginChallenge(c, q, { action: 'child-delete', childId: child.id, targetName: child.display_name });
-  return { ...started, childId: child.id, targetName: child.display_name };
+  if (child.display_name !== confirmName) throw new HttpError(409, 'target_changed');
+
+  const useLegacy = c.body?.legacy === true;
+  const legacyIds = await legacyPasskeysForDevice(c, q);
+  if (useLegacy && legacyIds.length === 0) throw new HttpError(409, 'no_legacy_passkey');
+
+  const id = randomToken(16);
+  const challenge = newChallenge();
+  const liveNow = c.clock();
+  const idleCutoff = liveNow - c.config.parentIdleMs;
+  const res = await q.run(
+    `INSERT INTO delete_challenge
+       (id, action, family_id, child_id, target_name, bound_session, challenge, legacy_ids, created_at, expires_at, used_at)
+     SELECT ?, 'child-delete', ch.family_id, ch.id, ch.display_name, ?, ?, ?, ?, ?, NULL
+       FROM child ch
+       JOIN session s ON s.token_hash = ? AND s.family_id = ch.family_id AND s.role = 'parent'
+         AND s.expires_at > ? AND COALESCE(s.active_at, s.created_at) > ?
+      WHERE ch.family_id = @family AND ch.id = ? AND ch.display_name = ?`,
+    id, c.session.tokenHash, challenge, useLegacy ? JSON.stringify(legacyIds) : null, c.now, c.now + CHALLENGE_MS,
+    c.session.tokenHash, liveNow, idleCutoff, childId, confirmName,
+  );
+  if (res.changes !== 1) {
+    const after = await q.first('SELECT display_name FROM child WHERE id = ? AND family_id = @family', childId);
+    if (!after) throw new HttpError(404, 'not_found');
+    if (after.display_name !== confirmName) throw new HttpError(409, 'target_changed');
+    throw new HttpError(401, 'not_signed_in');
+  }
+  return {
+    challengeId: id,
+    publicKey: loginOptions({ config: c.config, challenge, credentialIds: useLegacy ? legacyIds : [] }),
+    hasLegacyPasskey: legacyIds.length > 0,
+    childId,
+    targetName: confirmName,
+  };
 }
 
-function buildChildDeleteBatch(c, q, s, { dc, verified, childId, legacyAuditIds, throttleKeys, liveNow, idleCutoff }) {
+function buildChildDeleteBatch(c, q, s, { dc, verified, childId, confirmName, legacyAuditIds, throttleKeys, liveNow, idleCutoff }) {
   return [
     q.stmt(
       `INSERT INTO deletion_auth (id, kind, family_id, child_id)
@@ -109,9 +150,9 @@ function buildChildDeleteBatch(c, q, s, { dc, verified, childId, legacyAuditIds,
               AND d.child_id = ch.id AND d.used_at = ? AND d.expires_at > ?
             JOIN session s ON s.token_hash = d.bound_session AND s.family_id = ch.family_id AND s.role = 'parent'
               AND s.expires_at > ? AND COALESCE(s.active_at, s.created_at) > ?
-           WHERE ch.family_id = @family AND ch.id = ? AND ch.display_name = d.target_name),
+           WHERE ch.family_id = @family AND ch.id = ? AND ch.display_name = d.target_name AND d.target_name = ?),
          ?)`,
-      dc.id, dc.used_at, liveNow, liveNow, idleCutoff, childId, childId,
+      dc.id, dc.used_at, liveNow, liveNow, idleCutoff, childId, confirmName, childId,
     ),
     q.stmt('UPDATE passkey SET sign_count = ?, last_used_at = ? WHERE id = ? AND family_id = @family', verified.signCount, c.now, verified.passkey.id),
     q.stmt(
@@ -150,10 +191,18 @@ function buildChildDeleteBatch(c, q, s, { dc, verified, childId, legacyAuditIds,
 async function finishChildDelete(c, verifySignIn) {
   const childId = c.params.id;
   if (!CHILD_ID.test(childId)) throw new HttpError(404, 'not_found');
+  const confirmName = c.body?.confirmName;
+  if (typeof confirmName !== 'string' || confirmName.length === 0) throw new HttpError(400, 'confirmation_mismatch');
+
   const q = scoped(c.db, { familyId: c.session.familyId });
   const existing = await q.first('SELECT id, display_name FROM child WHERE id = ? AND family_id = @family', childId);
   if (!existing) throw new HttpError(404, 'not_found');
+
   const { dc, verified } = await verifyDeleteChallenge(c, q, verifySignIn, { action: 'child-delete', childId });
+  if (confirmName !== dc.target_name) throw new HttpError(400, 'confirmation_mismatch');
+  if (existing.display_name !== dc.target_name) throw new HttpError(409, 'target_changed');
+
+  const ledger = requireLedger(c);
   const familyRow = await q.first('SELECT legacy_owner_child_id, legacy_owner_retired FROM family WHERE id = @family');
   const clearedLegacyOwner = familyRow?.legacy_owner_retired === 0 && familyRow?.legacy_owner_child_id === childId;
   const legacyMarks = LEGACY_AUDIT_EVENTS.map(() => '?').join(', ');
@@ -167,23 +216,51 @@ async function finishChildDelete(c, verifySignIn) {
   const liveNow = c.clock();
   const idleCutoff = liveNow - c.config.parentIdleMs;
 
+  const pending = await stageLedger(ledger, 'child', childId, liveNow);
   try {
-    await q.batch(buildChildDeleteBatch(c, q, shared(c.db), { dc, verified, childId, legacyAuditIds, throttleKeys, liveNow, idleCutoff }));
+    await q.batch(buildChildDeleteBatch(c, q, shared(c.db), {
+      dc, verified, childId, confirmName, legacyAuditIds, throttleKeys, liveNow, idleCutoff,
+    }));
   } catch (err) {
+    await settleLedger(c, () => ledger.rollback(pending.opId, c.clock()));
     if (!/constraint/i.test(String(err?.message))) throw err;
     const stillChild = await q.first('SELECT display_name FROM child WHERE id = ? AND family_id = @family', childId);
     if (!stillChild) throw new HttpError(404, 'not_found');
     if (stillChild.display_name !== dc.target_name) throw new HttpError(409, 'target_changed');
     throw new HttpError(409, 'delete_refused');
   }
-  c.env.recordDeletionTombstone?.({ kind: 'child', id: childId, at: c.now });
+  await settleLedger(c, () => ledger.commit(pending.opId, c.clock()));
   return { deleted: true, familyId: c.session.familyId, childId, clearedLegacyOwner };
 }
 
 async function beginFamilyDelete(c) {
   const q = scoped(c.db, { familyId: c.session.familyId });
-  const started = await beginChallenge(c, q, { action: 'family-delete', childId: null, targetName: FAMILY_CONFIRM_PHRASE });
-  return { ...started, confirmPhrase: FAMILY_CONFIRM_PHRASE };
+  const useLegacy = c.body?.legacy === true;
+  const legacyIds = await legacyPasskeysForDevice(c, q);
+  if (useLegacy && legacyIds.length === 0) throw new HttpError(409, 'no_legacy_passkey');
+
+  const id = randomToken(16);
+  const challenge = newChallenge();
+  const liveNow = c.clock();
+  const idleCutoff = liveNow - c.config.parentIdleMs;
+  const res = await q.run(
+    `INSERT INTO delete_challenge
+       (id, action, family_id, child_id, target_name, bound_session, challenge, legacy_ids, created_at, expires_at, used_at)
+     SELECT ?, 'family-delete', f.id, NULL, ?, ?, ?, ?, ?, ?, NULL
+       FROM family f
+       JOIN session s ON s.token_hash = ? AND s.family_id = f.id AND s.role = 'parent'
+         AND s.expires_at > ? AND COALESCE(s.active_at, s.created_at) > ?
+      WHERE f.id = @family`,
+    id, FAMILY_CONFIRM_PHRASE, c.session.tokenHash, challenge, useLegacy ? JSON.stringify(legacyIds) : null, c.now, c.now + CHALLENGE_MS,
+    c.session.tokenHash, liveNow, idleCutoff,
+  );
+  if (res.changes !== 1) throw new HttpError(401, 'not_signed_in');
+  return {
+    challengeId: id,
+    publicKey: loginOptions({ config: c.config, challenge, credentialIds: useLegacy ? legacyIds : [] }),
+    hasLegacyPasskey: legacyIds.length > 0,
+    confirmPhrase: FAMILY_CONFIRM_PHRASE,
+  };
 }
 
 function buildFamilyDeleteBatch(q, s, { dc, turn, hints, throttleKeys, liveNow, idleCutoff }) {
@@ -248,6 +325,7 @@ async function finishFamilyDelete(c, verifySignIn) {
   const { dc } = await verifyDeleteChallenge(c, q, verifySignIn, { action: 'family-delete', childId: null });
   if (dc.target_name !== FAMILY_CONFIRM_PHRASE) throw new HttpError(400, 'challenge_invalid');
 
+  const ledger = requireLedger(c);
   const familyId = c.session.familyId;
   await withVerifiedBillingForDelete(c, q, async ({ turn, hints }) => {
     const liveNow = c.clock();
@@ -263,14 +341,16 @@ async function finishFamilyDelete(c, verifySignIn) {
       for (const ch of children) throttleKeys.push(`student:${d.id}:${ch.id}`);
     }
     const idleCutoff = liveNow - c.config.parentIdleMs;
+    const pending = await stageLedger(ledger, 'family', familyId, liveNow);
     try {
       await q.batch(buildFamilyDeleteBatch(q, shared(c.db), { dc, turn, hints, throttleKeys, liveNow, idleCutoff }));
     } catch (err) {
+      await settleLedger(c, () => ledger.rollback(pending.opId, c.clock()));
       if (!/constraint/i.test(String(err?.message))) throw err;
       throw new HttpError(409, 'billing_state_changed');
     }
+    await settleLedger(c, () => ledger.commit(pending.opId, c.clock()));
   });
-  c.env.recordDeletionTombstone?.({ kind: 'family', id: familyId, at: c.now });
   return { deleted: true, familyId };
 }
 
