@@ -8,8 +8,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { DirectBrowser, gatedDatabase, waitForGate, memoryDatabase, packFiles } from '../helpers/direct.mjs';
-import { directFamily, ownCopy, stopLesson, PACK } from '../helpers/lesson-family.mjs';
+import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { DirectBrowser, gatedDatabase, waitForGate, memoryDatabase, packFiles, seedLibrary } from '../helpers/direct.mjs';
+import { directFamily, beforeSessionActive, ownCopy, stopLesson, PACK } from '../helpers/lesson-family.mjs';
+import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
+import { migrate } from '../../tools/lib/migrate.mjs';
+import { ROOT } from '../helpers/server.mjs';
 import { parentLogin } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
@@ -112,19 +118,29 @@ test("a sign-in that finishes after its passkey was removed never touches a pass
 }));
 
 test("work kept from before the upgrade goes to the upgraded family's own first child, though another family has an older child", async () => {
-  const db = memoryDatabase();
+  const dir = path.join(ROOT, 'api', 'migrations');
+  const earlier = mkdtempSync(path.join(tmpdir(), 'gek-migrations-0015-'));
+  const db = new LocalD1(':memory:');
   try {
+    for (const name of readdirSync(dir).filter((f) => f < '0016')) cpSync(path.join(dir, name), path.join(earlier, name));
+    migrate(db, earlier);
+    db.sqlite.prepare("UPDATE setting SET value = '1' WHERE key = 'signup_open'").run();
+    seedLibrary(db);
     const clock = { t: Date.parse('2026-12-01T15:00:00Z') };
     // Another family's child exists first (an earlier time on the clock, and an earlier row).
-    const A = await directFamily(db, clock);                        // the bystander family is created before A
+    const A = await beforeSessionActive(db, () => directFamily(db, clock)); // the bystander family is created before A
     const bystanderChild = rows(db, 'SELECT id FROM child WHERE family_id <> ? ORDER BY created_at, rowid LIMIT 1', A.familyId)[0].id;
     assert.equal(rows(db, 'SELECT id FROM child ORDER BY created_at, rowid LIMIT 1')[0].id, bystanderChild, 'the oldest child of all belongs to the other family');
-    // Family A is the one that was here before families existed.
+    // Family A is the one that was here before families existed, then 0016 pins its legacy owner.
     db.sqlite.prepare("UPDATE family SET origin = 'migrated' WHERE id = ?").run(A.familyId);
+    assert.deepEqual(migrate(db, dir).applied, ['0016_data_safety.sql']);
     const me = (await A.student.get('/api/student/me')).json;
     assert.equal(me.child, A.children[0]);
     assert.equal(me.adoptsLegacyWork, true);
-  } finally { db.close(); }
+  } finally {
+    db.close();
+    rmSync(earlier, { recursive: true, force: true });
+  }
 });
 
 test("one family replacing its recovery code, or finishing a recovery, does not cancel another family's passkey registration", () => twoFamilies(async ({ db, A, B }) => {

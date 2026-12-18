@@ -42,9 +42,9 @@ export function chooseWrites(c, { childId, lessonId, version, game }, { changeId
            WHERE child_lesson_game.game_id IS NOT excluded.game_id OR child_lesson_game.game_version IS NOT excluded.game_version`,
       game?.gameId ?? null, game?.version ?? null, game?.manifestSha256 ?? null, c.now, changeId, childId, lessonId, version, ...values),
     c.q.stmt(
-      `INSERT INTO audit_event (family_id, at, event, role, device_id, detail)
-         SELECT @family, ?, 'child_game_chosen', ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_lesson_game WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND lesson_version = ? AND change_id = ?)`,
-      c.now, c.session.role, c.device?.id ?? null, `${lessonId} v${version} for ${childId}: ${said}`, childId, lessonId, version, changeId),
+      `INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail)
+         SELECT @family, ?, ?, 'child_game_chosen', ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_lesson_game WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND lesson_version = ? AND change_id = ?)`,
+      childId, c.now, c.session.role, c.device?.id ?? null, `${lessonId} v${version} for ${childId}: ${said}`, childId, lessonId, version, changeId),
   ];
 }
 

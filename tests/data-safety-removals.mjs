@@ -1,0 +1,79 @@
+// Removal checks for AG-11 (data safety): mutates a scratch copy and verifies each safeguard
+// causes a named test in tests/unit/data-safety*.test.mjs to fail. Never alters the repo.
+//
+//   node tests/data-safety-removals.mjs [--only <regex>]
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs'];
+const MIG = 'api/migrations/0016_data_safety.sql';
+const DEL = 'api/src/data-delete.js';
+const DBIL = 'api/src/data-delete-billing.js';
+
+const check = (name, file, from, to, expect) => ({ name, file, from, to, expect: new RegExp(`✖ .*${expect}`) });
+
+const REMOVALS = [
+  check('legacy pin update guard is missing', MIG, 'CREATE TRIGGER family_legacy_owner_guard', 'CREATE TRIGGER family_legacy_owner_guard_off BEFORE UPDATE ON family WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-1'),
+  check('legacy adoption falls back to first remaining child', 'api/src/app.js', 'family.legacy_owner_retired === 0\n      && family.legacy_owner_child_id !== null && family.legacy_owner_child_id === c.session.childId', 'true', 'DS-1 / DS-3'),
+  check('attempt delete guard ignores child_id', MIG, "(a.kind = 'family' OR (a.kind = 'child' AND a.child_id = OLD.child_id)))\nBEGIN SELECT RAISE(ABORT, 'attempts", "(a.kind = 'family' OR a.kind = 'child'))\nBEGIN SELECT RAISE(ABORT, 'attempts", 'DS-2'),
+  check('pack_version delete guard allows child deletion', MIG, "WHERE a.id = 1 AND a.kind = 'family' AND a.family_id = OLD.family_id)\nBEGIN SELECT RAISE(ABORT, 'a family''s pack", "WHERE a.id = 1 AND a.family_id = OLD.family_id)\nBEGIN SELECT RAISE(ABORT, 'a family''s pack", 'DS-2'),
+  check('game_preview_try delete guard allows child deletion', MIG, "a.kind = 'family' AND s.actor_role = 'parent' AND s.actor_id = a.family_id", "s.actor_role = 'parent' AND s.actor_id = a.family_id", 'DS-2'),
+  check('approval_request retirement trigger missing', MIG, 'CREATE TRIGGER approval_request_retire_only', 'CREATE TRIGGER approval_request_retire_only_off BEFORE UPDATE ON approval_request WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-2'),
+  check('retired approval request can be replayed', 'api/src/learning-parent.js', "if (row.retired_at !== null) throw new HttpError(409, 'request_retired');", '', 'DS-1 / DS-3'),
+  check('delayed child audit insert accepted after child deletion', MIG, 'CREATE TRIGGER audit_event_target_exists', 'CREATE TRIGGER audit_event_target_exists_off BEFORE INSERT ON audit_event WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-3 / DS-4'),
+  check('delayed parent preview insert accepted after family deletion', MIG, 'CREATE TRIGGER game_preview_sitting_parent_family_exists', 'CREATE TRIGGER game_preview_sitting_parent_family_exists_off BEFORE INSERT ON game_preview_sitting WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-3 / DS-4'),
+  check('cross-family passkey accepted on delete', DEL, "if (verified.passkey.family_id !== c.session.familyId) throw new HttpError(401, 'passkey_rejected');", '', 'DS-3 / DS-4'),
+  check('child rename check omitted in batch', DEL, 'WHERE ch.family_id = @family AND ch.id = ? AND ch.display_name = d.target_name', 'WHERE ch.family_id = @family AND ch.id = ?', 'DS-3 / DS-4'),
+  check('non-boolean Stripe has_more accepted', 'api/src/billing-state.js', "typeof said?.has_more !== 'boolean' || ", '', 'DS-5'),
+  check('non-terminal incomplete subscription allowed for delete', DBIL, "new Set(['canceled', 'incomplete_expired'])", "new Set(['canceled', 'incomplete_expired', 'incomplete'])", 'DS-5'),
+  check('free_access bypasses active subscription check', DBIL, 'const hasStripeRefs = Boolean(row.customer_id || row.checkout_id || row.subscription_id);', 'const hasStripeRefs = row.free_access !== 1 && Boolean(row.customer_id || row.checkout_id || row.subscription_id);', 'DS-5'),
+  check('concurrent webhook hints race ignored in family batch', DEL, 'AND fb.turn_until > ? AND fb.hints = ?', 'AND fb.turn_until > ?', 'DS-5'),
+  check('startup deletion_auth check disabled', 'api/src/app.js', "if (row && row.n > 0) throw new Error('deletion_auth is not empty on startup');", '', 'DS-3 / DS-4'),
+];
+
+const report = (line) => process.stdout.write(`${line}\n`);
+const onlyIdx = process.argv.indexOf('--only');
+const only = onlyIdx === -1 ? null : new RegExp(process.argv[onlyIdx + 1]);
+const chosen = REMOVALS.filter((r) => !only || only.test(r.name));
+const dir = mkdtempSync(path.join(tmpdir(), 'gek-ds-removals-'));
+const run = () => {
+  const r = spawnSync(process.execPath, ARGS, { cwd: dir, encoding: 'utf8', timeout: 120000 });
+  return { code: r.status, text: `${r.stdout}\n${r.stderr}` };
+};
+let failed = 0;
+
+try {
+  for (const entry of ['api', 'tools', 'tests', 'harness', 'site', 'publish', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
+  for (const entry of [['content', 'packs'], ['inputs', 'standards']]) {
+    mkdirSync(path.join(dir, entry[0]), { recursive: true });
+    cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });
+  }
+  const ctrl = run();
+  if (ctrl.code !== 0) failed += 1;
+  report(`  ${ctrl.code === 0 ? 'ok  ' : 'FAIL'} control: data-safety suite passes unchanged${ctrl.code === 0 ? '' : `\n${ctrl.text}`}`);
+
+  for (const r of chosen) {
+    const file = path.join(dir, r.file);
+    const original = readFileSync(file, 'utf8');
+    const count = original.split(r.from).length - 1;
+    if (count !== 1) {
+      failed += 1;
+      report(`  FAIL ${r.name}: pattern matched ${count} times in ${r.file}`);
+      continue;
+    }
+    writeFileSync(file, original.replace(r.from, () => r.to));
+    const res = run();
+    writeFileSync(file, original);
+    const ok = res.code !== 0 && r.expect.test(res.text);
+    if (!ok) failed += 1;
+    report(`  ${ok ? 'ok  ' : 'FAIL'} ${r.name}: ${ok ? `noticed by ${r.expect.source}` : `NOT noticed\n${res.text}`}`);
+  }
+} finally {
+  rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+}
+report(failed === 0 ? `\nAll ${chosen.length} removals noticed + control passed.` : `\n${failed} problem(s).`);
+process.exit(failed === 0 ? 0 : 1);

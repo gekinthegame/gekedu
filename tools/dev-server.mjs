@@ -13,7 +13,7 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync, realpathSync, readd
 import { randomBytes, createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handle } from '../api/src/app.js';
+import { handle, assertCleanDeletionAuth } from '../api/src/app.js';
 import { backfillStartDays } from '../api/src/learning.js';
 import { checkZone, ZoneError } from '../api/src/record-days.js';
 import { importLibraryDrafts } from '../api/src/library.js';
@@ -21,6 +21,7 @@ import { importLessonDrafts } from '../api/src/lessons.js';
 import { importGameDrafts } from '../api/src/games.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
 import { endsIdle, idleEnded } from '../api/src/parent-idle.js';
+import { recordDeletionTombstone } from './lib/deletion-manifest.mjs';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
@@ -210,6 +211,7 @@ try {
     // From the moment the learning record exists, its days are those of this zone, whatever happens later in this start.
     alongside: { '0013_learning_record.sql': () => db.sqlite.prepare('INSERT INTO record_zone (id, zone) VALUES (1, ?)').run(config.schoolTz) },
   });
+  await assertCleanDeletionAuth(db);
 } catch (err) {
   fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
 }
@@ -475,7 +477,7 @@ const serveApi = async (req, res) => {
     // address so that it can act as several different callers.
     const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, localHome: true, log: (m) => console.error(m),
+      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, recordDeletionTombstone: (entry) => recordDeletionTombstone(dataDir, entry), localHome: true, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });

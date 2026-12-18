@@ -26,8 +26,9 @@ function readDatabase(file, read) {
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
 }
 const tableNames = (file) => readDatabase(file, (all) => all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map((r) => r.name));
+const colsOf = (file, tables) => readDatabase(file, (all) => Object.fromEntries(tables.map((t) => [t, all(`PRAGMA table_info("${t}")`).map((c) => `"${c.name}"`).join(', ')])));
 /** Every row of every table that existed before the upgrade (sign-in sessions and one-time codes come and go at start-up). */
-const earlierRows = (file, tables) => readDatabase(file, (all) => JSON.stringify(tables.filter((t) => !['session', 'challenge', 'schema_migration', 'operator_setup_code'].includes(t)).map((t) => [t, all(`SELECT * FROM "${t}" ORDER BY rowid`)])));
+const earlierRows = (file, tables, cols) => readDatabase(file, (all) => JSON.stringify(tables.filter((t) => !['session', 'challenge', 'schema_migration', 'operator_setup_code'].includes(t)).map((t) => [t, all(`SELECT ${cols[t]} FROM "${t}" ORDER BY rowid`)])));
 const startAndExit = (args, env = {}) => new Promise((resolve) => {
   const child = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev-server.mjs'), ...args], { cwd: ROOT, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, ...env } });
   let output = '';
@@ -61,8 +62,9 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
   const env = { GEK_TEST_CONTROL: path.join(dataDir, 'test-control.json'), GEK_TEST_LESSON_DIR: lessons, GEK_TEST_SEED_PACKS: '0', ALLOW_TEST_PACKS: '1' };
   try {
     const tables = tableNames(file);
+    const cols = colsOf(file, tables);
     assert.ok(!tables.some((t) => NEW_TABLES.includes(t)));
-    const before = earlierRows(file, tables);
+    const before = earlierRows(file, tables, cols);
 
     // A failed upgrade first: the server stops, says nothing was changed, and the database is as it was.
     const failed = await startAndExit(args, { ...env, GEK_TEST_FAIL_MIGRATION: '0008_lessons.sql' });
@@ -70,11 +72,11 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
     assert.match(failed.output, /migration 0008_lessons\.sql failed/);
     assert.match(failed.output, /Nothing was changed\. A checked backup is at /);
     assert.deepEqual(tableNames(file), tables);
-    assert.equal(earlierRows(file, tables), before);
+    assert.equal(earlierRows(file, tables, cols), before);
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
       for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);
@@ -83,8 +85,8 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES].sort());
-    assert.equal(earlierRows(file, tables), before, 'every earlier row is as it was');
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge'].sort());
+    assert.equal(earlierRows(file, tables, cols), before, 'every earlier row is as it was');
     const drafts = readDatabase(file, (all) => all('SELECT lesson_id, version, state FROM library_lesson'));
     assert.deepEqual(drafts, [{ lesson_id: LESSON, version: 1, state: 'draft' }], 'the lesson folder arrived as a draft');
     assert.deepEqual(readDatabase(server.backup.file, (all) => all("SELECT name FROM sqlite_master WHERE name LIKE 'library_lesson%'")), [], 'the backup is the database before the change');
@@ -98,7 +100,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
       await again.exited;
     }
     assert.deepEqual(readDatabase(file, (all) => all('SELECT event FROM library_lesson_event')), [{ event: 'imported' }]);
-    assert.equal(earlierRows(file, tables), before);
+    assert.equal(earlierRows(file, tables, cols), before);
   } finally {
     rmSync(dataDir, { recursive: true, force: true });
     rmSync(lessons, { recursive: true, force: true });

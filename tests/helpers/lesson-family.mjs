@@ -63,8 +63,25 @@ export function lessonCalls({ parent, student }) {
  * that migration adds: it is there while `fill` runs and gone afterwards.
  */
 export async function beforeSessionActive(db, fill) {
-  db.exec('ALTER TABLE session ADD COLUMN active_at INTEGER');
-  try { return await fill(); } finally { db.exec('ALTER TABLE session DROP COLUMN active_at'); }
+  const hasActiveAt = db.sqlite.prepare("SELECT 1 FROM pragma_table_info('session') WHERE name = 'active_at'").get();
+  if (!hasActiveAt) db.exec('ALTER TABLE session ADD COLUMN active_at INTEGER');
+  db.exec(`
+    ALTER TABLE family ADD COLUMN legacy_owner_child_id TEXT;
+    ALTER TABLE family ADD COLUMN legacy_owner_retired INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE audit_event ADD COLUMN child_id TEXT;
+    ALTER TABLE approval_request ADD COLUMN retired_at INTEGER;
+    CREATE TABLE delete_challenge (id TEXT PRIMARY KEY, action TEXT NOT NULL, family_id TEXT NOT NULL, child_id TEXT, target_name TEXT NOT NULL, bound_session TEXT NOT NULL, challenge TEXT NOT NULL, legacy_ids TEXT, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER);
+  `);
+  try { return await fill(); } finally {
+    db.exec(`
+      DROP TABLE delete_challenge;
+      ALTER TABLE approval_request DROP COLUMN retired_at;
+      ALTER TABLE audit_event DROP COLUMN child_id;
+      ALTER TABLE family DROP COLUMN legacy_owner_retired;
+      ALTER TABLE family DROP COLUMN legacy_owner_child_id;
+    `);
+    if (!hasActiveAt) db.exec('ALTER TABLE session DROP COLUMN active_at');
+  }
 }
 
 /** A bystander family that has approved the lesson and left Learn open with one answer given. */

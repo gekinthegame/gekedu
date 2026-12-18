@@ -1,6 +1,6 @@
 import { HttpError } from './http.js';
 import { randomToken } from './util.js';
-import { shared } from './scope.js';
+import { shared, scoped } from './scope.js';
 import { fromBase64, pinOf } from './lessons.js';
 import { gameRow, bindings } from './game-bindings.js';
 import { previewReceiptStmt } from './games.js';
@@ -147,8 +147,20 @@ async function startPreview(c, actorRole) {
     );
   }
 
-  stmts.push(
-    db.stmt(
+  const sittingStmt = actorRole === 'parent'
+    ? scoped(c.db, { familyId: c.session.familyId }).stmt(
+      `INSERT INTO game_preview_sitting
+         (id, actor_role, actor_id, game_id, game_version, manifest_sha256, lesson_id, lesson_version, lesson_sha256,
+          theme_id, theme_version, stage_name, entry, mode, seed, start_key, pass_hash, saved_state, current_index, item_count,
+          finished, completion_recorded, created_at, completed_at, ended_at)
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, ?, 0, 0, ?, NULL, NULL
+        WHERE EXISTS (SELECT 1 FROM family WHERE id = @family)
+          AND EXISTS (SELECT 1 FROM session WHERE token_hash = ? AND family_id = @family AND role = 'parent')`,
+      sittingId, actorRole, actorIdentity(c, actorRole), game.game_id, game.version, game.manifest_sha256,
+      lesson.lesson_id, lesson.version, lesson.sha256, themeId, themeVersion, dealt.stageName, entry,
+      chosenMode, seed, startKey, passHash, dealt.items.length, c.now, c.session.tokenHash,
+    )
+    : db.stmt(
       `INSERT INTO game_preview_sitting
          (id, actor_role, actor_id, game_id, game_version, manifest_sha256, lesson_id, lesson_version, lesson_sha256,
           theme_id, theme_version, stage_name, entry, mode, seed, start_key, pass_hash, saved_state, current_index, item_count,
@@ -157,15 +169,20 @@ async function startPreview(c, actorRole) {
       sittingId, actorRole, actorIdentity(c, actorRole), game.game_id, game.version, game.manifest_sha256,
       lesson.lesson_id, lesson.version, lesson.sha256, themeId, themeVersion, dealt.stageName, entry,
       chosenMode, seed, startKey, passHash, dealt.items.length, c.now,
-    ),
+    );
+  stmts.push(
+    sittingStmt,
     ...dealt.items.map((it) => db.stmt(
       `INSERT INTO game_preview_item
          (sitting_id, idx, item_id, identity, role, item_type, prompt, data_json, hint, tries_used, no_clock, settled, pending_continue, worked_json)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0, NULL)`,
-      sittingId, it.idx, it.itemId, it.identity, it.role, it.itemType, it.prompt, JSON.stringify(it.data), it.hint,
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0, NULL WHERE EXISTS (SELECT 1 FROM game_preview_sitting WHERE id = ?)`,
+      sittingId, it.idx, it.itemId, it.identity, it.role, it.itemType, it.prompt, JSON.stringify(it.data), it.hint, sittingId,
     )),
   );
-  await db.batch(stmts);
+  const batchRes = await db.batch(stmts);
+  if (batchRes.at(-dealt.items.length - 1).meta.changes !== 1) {
+    throw new HttpError(401, 'not_signed_in');
+  }
   const loaded = await loadSitting({ ...c, params: { id: sittingId } }, actorRole);
   return {
     sitting: sittingView(loaded.sitting, loaded.items, c.env, loaded.pass, c.now),

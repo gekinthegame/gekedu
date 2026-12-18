@@ -121,6 +121,14 @@ export const MESSAGES = {
   sample_too_long: 'The samples hold too many answers for one print. Choose fewer days, subjects or samples. Nothing was left out on its own.',
   sample_not_in_record: 'A sample you chose is not in these days and subjects any more. Show the days again and choose anew.',
   too_many_pairs: 'That is too many at once. Approve fewer lessons or children at a time.',
+  confirmation_mismatch: 'Type “DELETE MY FAMILY” exactly to confirm deleting your family account.',
+  target_changed: 'That child’s name changed while you were confirming. Please start again.',
+  billing_active: 'Your family still has a subscription or unpaid balance at Stripe. End it in Subscription first, then come back once its billing period has ended.',
+  billing_payment_pending: 'A Stripe payment is still finishing. Wait a moment, check Subscription, and try again.',
+  billing_unavailable: 'Stripe could not be reached right now to verify your subscription. Nothing was deleted. Please try again later.',
+  billing_state_changed: 'Your subscription state changed while deleting. Check Subscription and try again.',
+  request_retired: 'That earlier approval included a child who has since been removed and cannot be repeated.',
+  delete_refused: 'That could not be deleted right now because your sign-in or family state changed. Please reload and try again.',
 };
 export function explain(err) {
   if (err instanceof ApiError) return MESSAGES[err.code] ?? 'Something went wrong. Please try again.';

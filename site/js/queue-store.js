@@ -256,3 +256,16 @@ export const hide = (owner, ref) => run('readwrite', async (s) => {
   const op = await done(s.ops.get(ref.seq));
   if (op && op.owner === owner && NOT_COUNTED.has(op.state)) s.ops.delete(op.seq);
 });
+
+async function purgeMatching(matchOwner) {
+  await run('readwrite', async (s) => {
+    for (const r of await done(s.ops.getAll())) if (matchOwner(r.owner)) s.ops.delete(r.seq);
+    for (const r of await done(s.sessions.getAll())) if (matchOwner(r.owner)) s.sessions.delete([r.owner, r.sessionId]);
+    for (const r of await done(s.old.getAll())) if (matchOwner(r.owner)) s.old.delete(keyOf(r));
+  });
+}
+
+/** Remove all IndexedDB queue state belonging to one child ("family.child"). */
+export const purgeOwnerQueue = (ownerKey) => purgeMatching((o) => o === ownerKey);
+/** Remove all IndexedDB queue state belonging to any child of one family. */
+export const purgeFamilyQueue = (familyId) => purgeMatching((o) => typeof o === 'string' && o.startsWith(`${familyId}.`));

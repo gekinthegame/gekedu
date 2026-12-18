@@ -159,6 +159,11 @@ const WHO = {
   'POST /api/parent/children/:id/record/entries': ['parent'],
   'PUT /api/parent/children/:id/record/entries/:entry': ['parent'],
   'DELETE /api/parent/children/:id/record/entries/:entry': ['parent'],
+  'GET /api/parent/export': ['parent'],
+  'POST /api/parent/children/:id/delete/begin': ['parent'],
+  'POST /api/parent/children/:id/delete/finish': ['parent'],
+  'POST /api/parent/family/delete/begin': ['parent'],
+  'POST /api/parent/family/delete/finish': ['parent'],
 };
 
 test('X1: every route the server has is in the written list of who may call it, and the two agree', () => {

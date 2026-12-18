@@ -8,6 +8,7 @@ import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
 import { setIdentity, moment, mustAsk, askBeforeOpening, closeRemembered, forgetPageIdentity, rememberedIdentity, forgetRemembered, settleSignOut, noteFoundName, signedOutSessions, mayBeUnnamed, isOver, signOutsFromNow, clearSignedOutMark, onIdentityChange, supersede, onSignInChange, onSignInEnded, acceptSignIn } from './identity.js';
+import { reconcileRoster } from './storage-purge.js';
 
 // student
 const grownUps = () => h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Grown-ups'));
@@ -192,6 +193,7 @@ async function studentView() {
   if (session.deviceApproved) {
     try { list = await api('GET', '/api/student/children'); } catch (err) { if (!(err instanceof ApiError) || err.code !== 'device_not_approved') throw err; }
   }
+  if (list?.family) await reconcileRoster({ familyId: list.family, liveChildIds: list.children.map((c) => c.id) });
   if (!list || list.children.length === 0) {
     return show(h('div', { class: 'student' },
       h('h1', {}, 'Almost ready!'),

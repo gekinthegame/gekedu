@@ -9,6 +9,8 @@ import { createPasskey } from './passkey.js';
 import { billingCard } from './billing.js';
 import { recordCard } from './record.js';
 import { putAway, watchedSession, bringingCode } from './idle.js';
+import { reconcileRoster } from './storage-purge.js';
+import { dataSafetyCards, openChildDeletePanel, takeStorageWarning } from './data-safety.js';
 
 /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
 const signOut = () => { const session = watchedSession(); return api('POST', '/api/logout', session ? { session } : {}); };
@@ -57,6 +59,10 @@ function childBlock({ me, error, refresh }, k, first) {
         await refresh();
       }))),
     }, k.picturesSet ? 'Change pictures' : 'Choose pictures'),
+    h('button', {
+      class: 'plain small child-delete', 'data-delete-child': k.id, type: 'button',
+      onclick: (e) => openChildDeletePanel({ me, refresh }, k, e.currentTarget),
+    }, 'Delete child'),
     pickerHost,
   );
 }
@@ -132,18 +138,21 @@ function passkeysCard({ me, error, refresh }) {
  */
 export async function dashboard({ render, recoveryCodeScreen }) {
   const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
+  await reconcileRoster({ familyId: me.family, liveChildIds: me.children.map((k) => k.id) });
+  const storageWarning = takeStorageWarning();
   const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
   shownChild = child?.id ?? null;
   const [lessons, learning, newLessons] = await Promise.all([lessonsCard(render), child ? learningCard(render, child) : null, parentLessonsCard(render)]);
   const error = h('p', { class: 'error', id: 'parent-error', role: 'alert' });
   const refresh = async () => { await render(); };
-  const ctx = { me, error, refresh };
+  const ctx = { me, error, refresh, forgetShownChild };
 
   show(
     h('div', { class: 'row spread' },
       h('h1', { id: 'dashboard-title' }, 'Parent'),
       h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await signOut(); putAway(); await refresh(); }) }, 'Sign out'),
     ),
+    storageWarning ? h('p', { class: 'error', id: 'storage-purge-warning', role: 'alert' }, storageWarning) : null,
     error,
 
     billingCard(),
@@ -170,6 +179,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
       h('summary', {}, 'Recent sign-in activity'),
       h('ul', { class: 'list', id: 'audit-list' }, audit.events.slice(0, 25).map((e) => h('li', {}, h('span', {}, e.event.replaceAll('_', ' ')), h('span', { class: 'muted' }, when(e.at))))),
     ),
+    ...dataSafetyCards(ctx),
     // Handing the computer to a child ends the parent's session first. The approved-computer
     // cookie is separate and stays, so a child can still sign in with pictures.
     h('p', { class: 'muted' }, h('button', {
