@@ -1,0 +1,167 @@
+   Compiling concierge-gui v0.1.0 (/Users/quinonesfam/.local/share/ucp-worktrees/cl08/crates/gui)
+    Finished `test` profile [unoptimized] target(s) in 4.25s
+     Running unittests src/lib.rs (target/debug/deps/concierge_gui-4b717f0d8473830c)
+
+running 122 tests
+test geoip::tests::extracts_first_public_ip_and_skips_local ... ok
+test canvas::presence_tests::does_not_mistake_chat_or_junk_for_presence ... ok
+test canvas::presence_tests::parses_a_presence_envelope_the_publisher_produces ... ok
+test office::tests::a_send_that_is_not_the_owners_to_make_is_refused_and_posts_nothing ... ok
+test office::tests::a_room_that_is_not_a_project_room_or_a_bad_position_is_refused ... ok
+test office::tests::an_owner_message_the_window_did_not_send_reads_as_unconfirmed ... ok
+test office::tests::a_room_lists_the_earlier_labels_the_owner_has_said_are_one_agent ... ok
+test office::tests::a_room_says_how_much_each_agent_has_not_marked_read_and_asking_marks_nothing ... ok
+test office::tests::a_room_answers_with_its_messages_in_order_and_after_filters_them ... ok
+test office::tests::only_the_page_may_be_framed_and_only_by_this_app ... ok
+test office::tests::the_office_tab_has_its_own_script ... ok
+test office::tests::message_text_comes_back_as_data_exactly_as_written ... ok
+test office::tests::marking_read_moves_the_owners_position_forward_only ... ok
+test office::tests::the_owners_inbox_is_refused_for_anything_but_a_project_room ... ok
+test office::tests::the_owners_inbox_follows_their_reading_position_and_reading_marks_nothing ... ok
+test office::tests::the_page_and_its_art_are_served_and_the_page_never_builds_html_from_messages ... ok
+test office::tests::the_owner_speaks_to_everyone_or_to_one_agent_and_it_reads_as_sent_by_the_window ... ok
+test office::tests::the_owners_inbox_holds_what_is_for_them_and_what_asks_for_them ... ok
+test office_progress::tests::a_measurement_stored_as_a_node_has_the_same_size_limit_as_a_blob ... ok
+test office_progress::tests::cku_h1_raw_whitespace_units_source_rejected_before_truncation ... ok
+test office_progress::tests::a_project_that_cannot_be_counted_is_left_out_and_said_so ... ok
+test office::tests::the_room_list_holds_only_project_coordination_rooms ... ok
+test office_progress::tests::fractional_units_compute_tenths_and_refuse_mismatches ... ok
+test office_progress::tests::cku_r1_seven_large_prime_denominators_and_40_steps_exact ... ok
+test office_progress::tests::nothing_bound_is_none_and_not_an_error ... ok
+test office_progress::tests::cku_r2_schema_versioning_protects_old_readers_and_refuses_whitespace_source ... ok
+test office_progress::tests::long_text_is_cut_and_extra_projects_are_dropped ... ok
+test office_progress::tests::percent_is_counted_here_from_the_steps_not_taken_from_the_file ... ok
+test office_progress::tests::reading_progress_writes_nothing_and_reads_no_other_name ... ok
+test tests::app_does_not_heartbeat_lifecycle_is_server_owned ... ok
+test tests::a_fence_is_an_egress_badge_not_a_local_view_hider ... ok
+test office_progress::tests::what_is_not_a_measurement_is_unreadable_with_a_reason ... ok
+test tests::browser_shell_contains_phase_d_secret_and_state_safeguards ... FAILED
+test tests::canvas_draft_returns_the_ai_staged_folder_for_prefill ... ok
+test office::tests::a_room_started_again_is_answered_from_its_first_message_whatever_its_length ... ok
+test tests::canvas_open_peek_does_not_claim_the_active_project ... ok
+test tests::canvas_open_refuses_folders_outside_the_canvas_root ... ok
+test tests::canvas_preview_is_opaque_origin_and_frameable ... ok
+test tests::canvas_new_scaffolds_a_website_and_an_app ... FAILED
+test tests::canvas_signaling_and_discovery_registries_are_bounded ... ok
+test tests::canvas_write_and_pwa_refuse_final_symlink_targets ... ok
+test tests::canvas_write_refuses_to_escape_the_folder ... ok
+test tests::canvas_write_rejects_paths_escaping_the_land_folder ... ok
+test tests::canvas_write_saves_into_the_open_folder_and_reads_back ... ok
+test tests::canvas_write_streams_binary_chunks_at_offsets ... ok
+test tests::capture_offsets_persist_across_relaunch ... ok
+test tests::claude_code_attach_requires_csrf_like_every_mutation ... ok
+test tests::claude_code_capture_is_opt_in_and_toggles_on_attach ... ok
+test tests::canvas_pwa_makes_the_project_installable ... ok
+test geoip::tests::bundled_db_resolves_a_known_public_ip ... ok
+test tests::discovery_map_ages_out_stale_discovered_peers_but_keeps_connected ... ok
+test office::tests::a_key_file_changed_under_an_unlocked_window_stops_sending_and_says_so ... ok
+test office::tests::damaged_owner_files_stop_sending_cleanly_and_never_stop_reading ... ok
+test tests::forest_groups_sessions_into_calendar_tiers ... ok
+test tests::get_cannot_reach_a_mutation_route_and_rebinding_host_is_forbidden ... ok
+test tests::compact_runs_gc_and_reports_what_it_reclaimed ... ok
+test office::tests::a_draft_already_in_the_room_is_answered_without_the_key ... ok
+test tests::homestead_default_land_pointer_overrides_newest_and_is_settable ... FAILED
+test tests::homestead_desk_routes_hand_a_resident_a_task ... ok
+test tests::homestead_engine_assets_are_served_locally ... ok
+test tests::homestead_events_drain_queued_resident_commands_from_the_mcp_bridge ... ok
+test tests::homestead_lands_lists_only_pinned_projects_under_the_canvas_root ... FAILED
+test tests::homestead_phase0_events_are_structured_and_incremental ... ok
+test tests::homestead_phase1_ingested_jsonl_events_reach_the_resident_feed ... ok
+test tests::homestead_phase2_resident_status_route_reads_supervised_heartbeats ... ok
+test tests::authorize_publish_requires_acknowledgement_then_password ... ok
+test tests::homestead_phase4_land_manifest_is_built_and_signed ... ok
+test tests::homestead_phase4_private_land_review_requires_signed_manifest_and_ack ... ok
+test tests::homestead_phase4_publish_as_land_reuses_the_gated_publish ... ok
+test tests::authorize_publish_rejects_a_modified_reviewed_plan ... ok
+test tests::homestead_phase6_atlas_maps_lands_anonymous_by_default ... ok
+test tests::homestead_phase7_multiple_residents_render_independently ... ok
+test tests::homestead_renders_the_default_land_in_a_sandboxed_iframe ... ok
+test tests::homestead_resident_emits_a_goto_event_for_the_land ... ok
+test tests::index_is_the_safe_live_explorer_shell ... ok
+test tests::ingest_path_blocks_yara_matches_before_storing_files ... ok
+test tests::locked_room_messages_stay_visible_locally_with_an_egress_badge ... ok
+test tests::loopback_gate_blocks_cross_site_missing_csrf_and_bad_host ... ok
+test tests::loopback_gate_requires_host_matching_origin_json_and_rate_limits ... ok
+test tests::malformed_unicode_query_never_panics ... ok
+test tests::messenger_lists_and_revokes_approved_peers ... ok
+test tests::meta_exposes_a_csrf_token_for_the_page ... ok
+test tests::missing_parameters_and_unknown_paths_have_specific_statuses ... ok
+test tests::mutations_are_disabled_when_no_csrf_token_is_configured ... ok
+test office::tests::with_a_key_the_owner_unlocks_once_and_what_they_send_is_signed ... ok
+test tests::network_map_surfaces_membership_capabilities_and_revocation ... ok
+test tests::network_rotate_requires_the_ciphertext_root_and_password_in_the_body ... ok
+test tests::no_running_gui_means_no_reuse ... ok
+test tests::oversized_headers_receive_431_without_unbounded_reads ... ok
+test tests::pairing_wizard_round_trip_between_two_devices ... ok
+test tests::password_confirmation_and_first_gui_lock_fail_closed ... ok
+test office::tests::a_long_room_is_answered_in_parts_that_join_without_a_gap ... ok
+test tests::domain_plan_endpoint_returns_dnslink_review ... ok
+test tests::convert_private_is_gated_password_protected_and_surfaces_in_privacy ... ok
+test tests::domain_providers_endpoint_returns_catalog ... ok
+test tests::pick_free_port_returns_a_bindable_port ... ok
+test tests::publish_refuses_a_folder_that_is_not_a_website ... ok
+test tests::remote_canvas_and_cards_require_the_approved_transport_peer ... ok
+test tests::semantic_search_requires_a_query ... ok
+test tests::password_is_never_echoed_by_mutation_responses ... ok
+test tests::graph_checkpoint_stats_and_guarded_car_preview_cover_the_plan_views ... ok
+test tests::gui_publishes_clear_and_locked_exact_reviewed_plans ... ok
+test tests::socket_responses_use_correct_reason_phrases_and_bound_headers ... ok
+test tests::homestead_phase3_objects_drive_real_routes ... ok
+test tests::status_reports_current_project_session_count ... ok
+test tests::stale_lockfile_does_not_match_a_dead_server ... ok
+test tests::studio_domain_button_recovers_published_checkpoint_context ... ok
+test tests::peers_route_to_kernel_when_opted_in ... ok
+test tests::names_record_and_meta_endpoints_return_live_data ... ok
+test tests::semantic_search_returns_ranked_hits_for_a_query ... ok
+test tests::semantic_search_routes_to_kernel_when_opted_in ... ok
+test tests::publishing_reads_as_opt_in_when_no_node_is_running ... ok
+test tests::wallet_browser_detection_is_callable_and_any_path_is_real ... ok
+test tests::semantic_search_returns_unavailable_when_kernel_is_disabled ... ok
+test tests::studio_publish_checkpoints_record_list_and_restore ... ok
+test tests::update_rules_source_persists_ipns_name ... ok
+test tests::tombstone_record_returns_a_receipt_instead_of_an_error ... ok
+test tests::thread_endpoint_includes_policy_participants_and_hidden_cids ... ok
+test tests::the_fence_badges_a_subgraph_for_egress_without_hiding_local_view ... ok
+test tests::system_console_activity_feed_records_what_the_concierge_does ... ok
+test tests::phase3_store_read_routes_use_kernel_when_opted_in ... ok
+test tests::homestead_phase5_portal_handshake_routes_gate_private_doors ... ok
+
+failures:
+
+---- tests::browser_shell_contains_phase_d_secret_and_state_safeguards stdout ----
+
+thread 'tests::browser_shell_contains_phase_d_secret_and_state_safeguards' (39928011) panicked at crates/gui/src/tests.rs:2441:9:
+assertion failed: !page.contains(r#"autocomplete = "off""#)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::canvas_new_scaffolds_a_website_and_an_app stdout ----
+
+thread 'tests::canvas_new_scaffolds_a_website_and_an_app' (39928013) panicked at crates/gui/src/tests.rs:1077:9:
+assertion failed: !land_path.join("babylon.js").exists() &&
+    !land_path.join("phaser.min.js").exists()
+
+---- tests::homestead_default_land_pointer_overrides_newest_and_is_settable stdout ----
+
+thread 'tests::homestead_default_land_pointer_overrides_newest_and_is_settable' (39928117) panicked at crates/gui/src/tests.rs:3357:9:
+assertion `left == right` failed
+  left: Null
+ right: "newer"
+
+---- tests::homestead_lands_lists_only_pinned_projects_under_the_canvas_root stdout ----
+
+thread 'tests::homestead_lands_lists_only_pinned_projects_under_the_canvas_root' (39928121) panicked at crates/gui/src/tests.rs:3299:9:
+assertion `left == right` failed: {"lands":[],"default":null}
+  left: 0
+ right: 2
+
+
+failures:
+    tests::browser_shell_contains_phase_d_secret_and_state_safeguards
+    tests::canvas_new_scaffolds_a_website_and_an_app
+    tests::homestead_default_land_pointer_overrides_newest_and_is_settable
+    tests::homestead_lands_lists_only_pinned_projects_under_the_canvas_root
+
+test result: FAILED. 118 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.52s
+
+error: test failed, to rerun pass `-p concierge-gui --lib`
+BUILD EXIT 101

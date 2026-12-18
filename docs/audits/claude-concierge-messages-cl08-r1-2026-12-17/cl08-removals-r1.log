@@ -1,0 +1,61 @@
+NOTICED  room: a remembered message is used though its block is gone
+           test binding::room_walk::tests::a_message_that_was_missing_and_arrives_is_shown ... FAILED
+           test binding::room_walk::tests::a_message_whose_block_is_gone_goes_with_all_that_only_it_led_to ... FAILED
+NOTICED  room: nothing is remembered (every message read anew)
+           test binding::room_walk::tests::a_message_that_was_missing_and_arrives_is_shown ... FAILED
+           test binding::room_walk::tests::only_a_new_message_is_read_and_another_program_s_post_is_seen ... FAILED
+           test binding::room_walk::tests::muting_and_a_bad_signature_hide_a_remembered_message ... FAILED
+           test binding::room_walk::tests::a_link_that_leads_to_another_block_now_is_followed_there ... FAILED
+           test binding::room_walk::tests::a_room_read_again_is_not_read_from_the_disk_again ... FAILED
+           test binding::room_walk::tests::a_message_whose_block_is_gone_goes_with_all_that_only_it_led_to ... FAILED
+NOTICED  room: a message with a bad signature is shown
+           test binding::room_walk::tests::muting_and_a_bad_signature_hide_a_remembered_message ... FAILED
+NOTICED  room: a link is followed to the block id it names, not through the names
+           test binding::room_walk::tests::a_link_that_leads_to_another_block_now_is_followed_there ... FAILED
+           test binding::room_walk::tests::only_a_new_message_is_read_and_another_program_s_post_is_seen ... FAILED
+           test binding::room_walk::tests::muting_and_a_bad_signature_hide_a_remembered_message ... FAILED
+           test binding::room_walk::tests::a_message_that_was_missing_and_arrives_is_shown ... FAILED
+           test binding::room_walk::tests::a_room_started_again_holds_none_of_the_earlier_room_s_messages ... FAILED
+           test binding::room_walk::tests::a_room_read_again_is_not_read_from_the_disk_again ... FAILED
+           test binding::room_walk::tests::a_message_whose_block_is_gone_goes_with_all_that_only_it_led_to ... FAILED
+NOTICED  room: muted authors are shown
+           test binding::room_walk::tests::muting_and_a_bad_signature_hide_a_remembered_message ... FAILED
+NOTICED  room: a room with no newest message keeps the earlier room's messages
+           test binding::room_walk::tests::a_room_started_again_holds_none_of_the_earlier_room_s_messages ... FAILED
+NOTICED  index: an index and a mapping with different counts are loaded together
+           test vector::tests::a_saved_store_loads_and_a_pair_of_two_saves_does_not ... FAILED
+NOTICED  index: a mapping whose ids the index does not hold is loaded
+           test vector::tests::a_mapping_that_hands_out_an_id_already_used_does_not_load ... FAILED
+           test vector::tests::a_pair_of_two_saves_with_the_same_count_does_not_load ... FAILED
+NOTICED  index: the mapping does not name its index file
+           test vector::tests::a_pair_of_two_saves_with_the_same_count_does_not_load ... FAILED
+           test vector::tests::a_save_from_before_the_digest_loads_and_is_named_by_the_next_save ... FAILED
+           test vector::tests::a_saved_store_loads_and_a_pair_of_two_saves_does_not ... FAILED
+           test vector::tests::a_pair_of_two_saves_with_the_same_ids_does_not_load ... FAILED
+NOTICED  index: an index file other than the one the mapping names is loaded
+           test vector::tests::a_pair_of_two_saves_with_the_same_ids_does_not_load ... FAILED
+NOTICED  index: a long build never saves on the way
+           test retrieval::tests::a_catch_up_saves_only_when_a_save_is_due ... FAILED
+           test retrieval::tests::a_long_build_saves_what_it_has_finished_between_batches ... FAILED
+NOTICED  index: a save on the way does not wait for a batch
+           test retrieval::tests::a_long_build_saves_what_it_has_finished_between_batches ... FAILED
+NOTICED  index: the kernel never finds a save due during indexing
+           test state::tests::a_build_under_way_has_saved_the_records_it_finished ... FAILED
+NOTICED  index: the kernel's first build is made in one piece
+           test state::tests::a_build_under_way_has_saved_the_records_it_finished ... FAILED
+NOTICED  index: an entry with no vector stays an entry
+           test retrieval::tests::an_entry_saved_without_its_vector_is_indexed_again ... FAILED
+NOTICED  index: a save that failed is reported as made
+           test state::tests::a_save_that_fails_is_tried_again ... FAILED
+NOTICED  index: a record added by capture is not counted as a change
+           test state::tests::a_save_that_fails_is_tried_again ... FAILED
+           test state::tests::a_changed_index_is_saved_while_running_and_an_unchanged_one_is_not ... FAILED
+NOTICED  index: a record indexed by a search is not counted as a change
+           test state::tests::a_changed_index_is_saved_while_running_and_an_unchanged_one_is_not ... FAILED
+NOTICED  index: an unchanged index is saved again
+           test state::tests::a_changed_index_is_saved_while_running_and_an_unchanged_one_is_not ... FAILED
+NOTICED  index: a save is not remembered as made
+           test state::tests::a_changed_index_is_saved_while_running_and_an_unchanged_one_is_not ... FAILED
+20 of 20 removals noticed
+control: passes
+files put back: yes

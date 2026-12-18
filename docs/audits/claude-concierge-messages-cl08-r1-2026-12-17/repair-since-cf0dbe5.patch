@@ -1,0 +1,791 @@
+diff --git a/crates/core/src/binding/owner_key.rs b/crates/core/src/binding/owner_key.rs
+index 9eac5b0..74a0026 100644
+--- a/crates/core/src/binding/owner_key.rs
++++ b/crates/core/src/binding/owner_key.rs
+@@ -279,7 +279,7 @@ mod tests {
+             reply_to: None,
+             body: "TEST 1".to_string(),
+         };
+-        mem.coord_send(ROOM, &agent).unwrap();
++        let before = mem.coord_send(ROOM, &agent).unwrap();
+         let approval = say(&mem, Some(&signer), "TEST 2 yes, go ahead");
+         let payload = mem.read_message_link(&approval).unwrap().payload;
+         mem.delete_thread(ROOM).unwrap();
+@@ -291,11 +291,13 @@ mod tests {
+         mem.coord_send(ROOM, &other).unwrap();
+         mem.post_message(ROOM, &payload).unwrap();
+         assert_eq!(sent(&mem), vec!["", "unconfirmed"]);
+-        // Messages are named by their content, so a room rebuilt word for word up to
+-        // the approval IS the room the owner approved in, and the approval reads as
+-        // signed there. Nothing new can be put before it.
++        // The approval is signed over the block before it, not over that block's
++        // words: the same words written again at another second are another block.
++        // A room that again ends in that very block IS the room the owner approved
++        // in, and the approval reads as signed there. Nothing new can be put before it.
+         mem.delete_thread(ROOM).unwrap();
+-        mem.coord_send(ROOM, &agent).unwrap();
++        mem.bind(&crate::binding::room_latest_name(ROOM), &before)
++            .unwrap();
+         mem.post_message(ROOM, &payload).unwrap();
+         assert_eq!(sent(&mem), vec!["", "signed"]);
+     }
+diff --git a/crates/core/src/retrieval.rs b/crates/core/src/retrieval.rs
+index 7f5cd96..3eb4e11 100644
+--- a/crates/core/src/retrieval.rs
++++ b/crates/core/src/retrieval.rs
+@@ -514,6 +514,23 @@ pub struct RetrieveResult {
+     pub budget_tokens: usize,
+ }
+ 
++/// When a long piece of indexing saves what it has finished: after at least `batch`
++/// records, if `due` then says so. `due` is asked only between records.
++pub struct Checkpoints<'a> {
++    pub batch: usize,
++    pub due: Box<dyn FnMut() -> bool + 'a>,
++}
++
++impl Checkpoints<'static> {
++    /// No saves on the way: for indexing that is short, or that the caller saves.
++    pub fn never() -> Self {
++        Self {
++            batch: usize::MAX,
++            due: Box::new(|| false),
++        }
++    }
++}
++
+ /// The node-resident Librarian: a capability-scoped index + the retrieve API.
+ pub struct Librarian<E: Embedder> {
+     embedder: E,
+@@ -756,6 +773,19 @@ impl<E: Embedder> Librarian<E> {
+     /// quarantined, scaffolding, and empty CIDs are skipped. Returns how many
+     /// entries were added — O(new), never O(store), and never a `scope_all` walk.
+     pub fn append_records(&mut self, mem: &MemCli, cids: &[Cid]) -> Result<usize> {
++        self.append_records_saving(mem, cids, None, &mut Checkpoints::never())
++    }
++
++    /// [`Self::append_records`], saving the index to the disk between batches of
++    /// records whenever `checkpoints` says a save is due, so that a long catch-up
++    /// which is cut short keeps what it had finished by its last save.
++    fn append_records_saving(
++        &mut self,
++        mem: &MemCli,
++        cids: &[Cid],
++        mut cache: Option<&mut EmbedCache>,
++        checkpoints: &mut Checkpoints<'_>,
++    ) -> Result<usize> {
+         let mut scope: HashSet<String> = self.entries.iter().map(|e| e.cid.clone()).collect();
+         let quarantine = mem.quarantine_registry().unwrap_or_default();
+         let fresh: Vec<Cid> = cids
+@@ -774,6 +804,7 @@ impl<E: Embedder> Librarian<E> {
+         // store (no `embed-cache.json`; the vectors persist via the snapshot's `.tvim`).
+         let records = mem.get_many(&fresh)?;
+         let mut added = 0usize;
++        let mut since_save = 0usize;
+         for cid in &fresh {
+             let Some(Record::Live {
+                 kind, body_json, ..
+@@ -781,12 +812,26 @@ impl<E: Embedder> Librarian<E> {
+             else {
+                 continue;
+             };
+-            if let Some((entry, vector)) =
+-                Self::build_entry(&self.embedder, mem, &cid.0, kind, body_json, &scope, None)
+-            {
++            let built = Self::build_entry(
++                &self.embedder,
++                mem,
++                &cid.0,
++                kind,
++                body_json,
++                &scope,
++                cache.as_deref_mut(),
++            );
++            if let Some((entry, vector)) = built {
+                 self.vectors.add(&entry.cid, &vector)?;
+                 self.entries.push(entry);
+                 added += 1;
++                since_save += 1;
++            }
++            if since_save >= checkpoints.batch && (checkpoints.due)() {
++                // What is saved is what a later start loads and ranks with.
++                self.recompute_signals();
++                self.save_snapshot(mem);
++                since_save = 0;
+             }
+         }
+         if added > 0 {
+@@ -801,6 +846,15 @@ impl<E: Embedder> Librarian<E> {
+     /// not an idle timer. Appends are O(new); the only whole-store cost is the cheap
+     /// single-open `scope_all` walk to discover what's new.
+     pub fn reconcile(&mut self, mem: &MemCli) -> Result<usize> {
++        self.reconcile_saving(mem, &mut Checkpoints::never())
++    }
++
++    /// [`Self::reconcile`], with the index saved between batches when a save is due.
++    pub fn reconcile_saving(
++        &mut self,
++        mem: &MemCli,
++        checkpoints: &mut Checkpoints<'_>,
++    ) -> Result<usize> {
+         let known: HashSet<String> = self.entries.iter().map(|e| e.cid.clone()).collect();
+         let fresh: Vec<Cid> = scope_all(mem)?
+             .into_iter()
+@@ -810,7 +864,25 @@ impl<E: Embedder> Librarian<E> {
+         if fresh.is_empty() {
+             return Ok(0);
+         }
+-        self.append_records(mem, &fresh)
++        self.append_records_saving(mem, &fresh, None, checkpoints)
++    }
++
++    /// Build the whole index as [`Self::index_all_persistent`] does, saving it between
++    /// batches when a save is due. A build that is cut short is taken up at its next
++    /// start from the last save, by `load_snapshot` and `reconcile`.
++    pub fn index_all_persistent_saving(
++        mem: &MemCli,
++        embedder: E,
++        checkpoints: &mut Checkpoints<'_>,
++    ) -> Result<Self> {
++        let scope: Vec<Cid> = scope_all(mem)?.into_iter().map(Cid).collect();
++        let mut cache = mem
++            .store_dir()
++            .ok()
++            .map(|dir| EmbedCache::load(&dir.join("embed-cache.json"), &embedder.id()));
++        let mut me = Self::empty(embedder);
++        me.append_records_saving(mem, &scope, cache.as_mut(), checkpoints)?;
++        Ok(me)
+     }
+ 
+     /// Persist the assembled index to `<store>/index-snapshot.json` so the next
+@@ -1648,6 +1720,140 @@ mod tests {
+ 
+     /// A save that was cut short after the list of entries was renamed and before
+     /// the vectors were: what a save in the earlier order could leave.
++    /// A store of `count` memories to find, and their block ids.
++    fn store_of_memories(count: usize) -> (tempfile::TempDir, MemCli, Vec<Cid>) {
++        let dir = tempfile::tempdir().unwrap();
++        let mem = MemCli::new(dir.path());
++        let cids = (0..count)
++            .map(|n| add_memory(&mem, &format!("item-{n}")))
++            .collect();
++        (dir, mem, cids)
++    }
++
++    fn add_memory(mem: &MemCli, name: &str) -> Cid {
++        let fields = format!(r#"{{"text":"{name} comet memory","kind":"reference"}}"#);
++        let cid = mem
++            .put_node(&Node {
++                kind: "memory".to_string(),
++                fields_json: fields,
++            })
++            .unwrap();
++        mem.bind(name, &cid).unwrap();
++        cid
++    }
++
++    fn finds(lib: &Librarian<LexicalEmbedder>, name: &str, cid: &Cid) -> bool {
++        let found = lib.retrieve(&format!("{name} comet memory"), 4000, &[], Depth::Summary);
++        found.items.iter().any(|item| item.cid == cid.0)
++    }
++
++    /// Found by Codex (CL08-B1). Two saves are cut short, with the ordinary catch-up
++    /// between them; each state of the files is made from files real saves wrote.
++    #[test]
++    fn two_saves_cut_short_do_not_lose_a_record_from_search() {
++        let (_dir, mem, cids) = store_of_memories(1);
++        let store = mem.store_dir().unwrap();
++        let mut lib = Librarian::index_all_persistent(&mem, LexicalEmbedder::default()).unwrap();
++        assert!(lib.save_snapshot(&mem));
++        let older_entries = std::fs::read(store.join(INDEX_SNAPSHOT_FILE)).unwrap();
++        let second = add_memory(&mem, "second");
++        assert_eq!(lib.reconcile(&mem).unwrap(), 1);
++        assert!(lib.save_snapshot(&mem));
++        // The first save cut short: its vectors are in place, its entries are not.
++        std::fs::write(store.join(INDEX_SNAPSHOT_FILE), older_entries).unwrap();
++        let mut caught_up = Librarian::load_snapshot(&mem, &LexicalEmbedder::default())
++            .expect("older entries beside newer, whole vectors still load");
++        assert!(caught_up.contains(&cids[0].0) && !caught_up.contains(&second.0));
++        assert_eq!(caught_up.reconcile(&mem).unwrap(), 1);
++        assert!(finds(&caught_up, "second", &second));
++        // The second save cut short: its index file is in place, its mapping is not.
++        let aside = store.join("vectors-of-the-second-save");
++        caught_up.vectors.save(&aside).unwrap();
++        std::fs::copy(aside.with_extension("tvim"), store.join("vectors.tvim")).unwrap();
++        assert!(
++            Librarian::load_snapshot(&mem, &LexicalEmbedder::default()).is_none(),
++            "an index file beside another save's mapping is not loaded"
++        );
++        // So the kernel builds anew, and both records are found.
++        let rebuilt = Librarian::index_all_persistent(&mem, LexicalEmbedder::default()).unwrap();
++        assert!(finds(&rebuilt, "item-0", &cids[0]) && finds(&rebuilt, "second", &second));
++    }
++
++    /// How many entries the snapshot on the disk holds; none when there is no snapshot.
++    fn entries_on_disk(mem: &MemCli) -> usize {
++        Librarian::load_snapshot(mem, &LexicalEmbedder::default()).map_or(0, |lib| lib.len())
++    }
++
++    #[test]
++    fn a_long_build_saves_what_it_has_finished_between_batches() {
++        let (_dir, mem, cids) = store_of_memories(5);
++        let seen = std::cell::RefCell::new(Vec::new());
++        let mut every_two = Checkpoints {
++            batch: 2,
++            due: Box::new(|| {
++                seen.borrow_mut().push(entries_on_disk(&mem));
++                true
++            }),
++        };
++        let built = Librarian::index_all_persistent_saving(
++            &mem,
++            LexicalEmbedder::default(),
++            &mut every_two,
++        )
++        .unwrap();
++        drop(every_two);
++        // Asked after the second record, with nothing saved yet, and after the fourth,
++        // with the first save on the disk. The fifth is in no save: the build ended.
++        assert_eq!(*seen.borrow(), vec![0, 2]);
++        assert_eq!((built.len(), entries_on_disk(&mem)), (5, 4));
++
++        // The build is cut short here. The next start loads the four and indexes one.
++        let mut next = Librarian::load_snapshot(&mem, &LexicalEmbedder::default()).unwrap();
++        assert_eq!(next.reconcile(&mem).unwrap(), 1);
++        for (n, cid) in cids.iter().enumerate() {
++            assert!(finds(&next, &format!("item-{n}"), cid), "item-{n}");
++        }
++        // Built in batches or at once, the index holds the same records.
++        let at_once = Librarian::index_all_persistent(&mem, LexicalEmbedder::default()).unwrap();
++        let cids_of = |lib: &Librarian<LexicalEmbedder>| -> std::collections::BTreeSet<String> {
++            lib.entries.iter().map(|entry| entry.cid.clone()).collect()
++        };
++        assert_eq!(cids_of(&built), cids_of(&at_once));
++    }
++
++    #[test]
++    fn a_catch_up_saves_only_when_a_save_is_due() {
++        let (_dir, mem, _cids) = store_of_memories(1);
++        let mut lib = Librarian::index_all_persistent(&mem, LexicalEmbedder::default()).unwrap();
++        for n in 0..4 {
++            add_memory(&mem, &format!("later-{n}"));
++        }
++        let mut asked = 0;
++        let mut not_yet = Checkpoints {
++            batch: 1,
++            due: Box::new(|| {
++                asked += 1;
++                false
++            }),
++        };
++        assert_eq!(lib.reconcile_saving(&mem, &mut not_yet).unwrap(), 4);
++        drop(not_yet);
++        assert_eq!(
++            (asked, entries_on_disk(&mem)),
++            (4, 0),
++            "asked each time, never saved"
++        );
++        for n in 0..3 {
++            add_memory(&mem, &format!("last-{n}"));
++        }
++        let mut each = Checkpoints {
++            batch: 1,
++            due: Box::new(|| true),
++        };
++        assert_eq!(lib.reconcile_saving(&mem, &mut each).unwrap(), 3);
++        assert_eq!(entries_on_disk(&mem), 8);
++    }
++
+     #[test]
+     fn an_entry_saved_without_its_vector_is_indexed_again() {
+         let dir = tempfile::tempdir().unwrap();
+diff --git a/crates/core/src/vector.rs b/crates/core/src/vector.rs
+index 18d33cd..a4edb04 100644
+--- a/crates/core/src/vector.rs
++++ b/crates/core/src/vector.rs
+@@ -117,10 +117,10 @@ impl VectorStore {
+     ///
+     /// Each file is written to a `.tmp`, synced to the disk and renamed into place, and
+     /// both temps are written before either rename — so a crash never leaves a
+-    /// half-written file, and the two flip over as close to together as the filesystem
+-    /// allows. A crash between the two renames leaves an index and a mapping of
+-    /// different saves; `load` refuses a pair that does not hold the same number of
+-    /// vectors, and the caller rebuilds from the canonical blocks.
++    /// half-written file. A crash between the two renames leaves an index and a mapping
++    /// of different saves. The mapping therefore names the index it was saved with, by
++    /// the SHA-256 of that file's bytes; `load` refuses any other index beside it, and
++    /// the caller rebuilds from the canonical blocks.
+     pub fn save(&self, base: &Path) -> Result<()> {
+         let tvim = base.with_extension("tvim");
+         let tvim_tmp = base.with_extension("tvim.tmp");
+@@ -132,7 +132,13 @@ impl VectorStore {
+             .map_err(|error| Error::Io(format!("vector index: write: {error}")))?;
+         let pairs: Vec<(u64, &String)> =
+             self.id_to_cid.iter().map(|(id, cid)| (*id, cid)).collect();
+-        let sidecar = serde_json::json!({ "next_id": self.next_id, "ids": pairs });
++        let digest = file_digest(&tvim_tmp)
++            .map_err(|error| Error::Io(format!("vector index: read back: {error}")))?;
++        let sidecar = serde_json::json!({
++            "next_id": self.next_id,
++            "ids": pairs,
++            INDEX_DIGEST: digest,
++        });
+         let bytes = serde_json::to_vec(&sidecar)
+             .map_err(|error| Error::Io(format!("vector index: sidecar: {error}")))?;
+         std::fs::write(&map_tmp, bytes)
+@@ -150,10 +156,19 @@ impl VectorStore {
+ 
+     /// Load a persisted store, or `None` if either file is absent or invalid, or the two
+     /// are not of the same save (the caller then rebuilds from the canonical blocks).
++    ///
++    /// A mapping written before the digest was added names no index. It is taken with
++    /// the index beside it when every count and id agrees, once; the next save names it.
+     pub fn load(base: &Path) -> Option<Self> {
+-        let index = IdMapIndex::load(base.with_extension("tvim")).ok()?;
++        let tvim = base.with_extension("tvim");
+         let bytes = std::fs::read(base.with_extension("tvmap.json")).ok()?;
+         let sidecar: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
++        if let Some(named) = sidecar.get(INDEX_DIGEST) {
++            if named.as_str()? != file_digest(&tvim).ok()? {
++                return None;
++            }
++        }
++        let index = IdMapIndex::load(&tvim).ok()?;
+         let next_id = sidecar.get("next_id").and_then(serde_json::Value::as_u64)?;
+         let pairs = sidecar.get("ids").and_then(serde_json::Value::as_array)?;
+         let mut cid_to_id = HashMap::with_capacity(pairs.len());
+@@ -165,9 +180,13 @@ impl VectorStore {
+             cid_to_id.insert(cid.clone(), id);
+             id_to_cid.insert(id, cid);
+         }
+-        // An index of one save beside a mapping of another: an id the mapping would
+-        // hand out next may already hold a vector in the index.
+-        if index.len() != cid_to_id.len() || cid_to_id.len() != id_to_cid.len() {
++        // Checked whatever the digest says: one vector for each record, each under the
++        // id the mapping gives it, and no id at or past the next one to be handed out.
++        let counts_agree = index.len() == cid_to_id.len() && cid_to_id.len() == id_to_cid.len();
++        let ids_agree = id_to_cid
++            .keys()
++            .all(|id| *id < next_id && index.contains(*id));
++        if !counts_agree || !ids_agree {
+             return None;
+         }
+         Some(Self {
+@@ -179,6 +198,19 @@ impl VectorStore {
+     }
+ }
+ 
++/// The field of the mapping file that names the index file it was saved with.
++const INDEX_DIGEST: &str = "index_sha256";
++
++/// The SHA-256 of a file's bytes, in hex.
++fn file_digest(path: &Path) -> std::io::Result<String> {
++    use sha2::{Digest, Sha256};
++    let bytes = std::fs::read(path)?;
++    Ok(Sha256::digest(&bytes)
++        .iter()
++        .map(|byte| format!("{byte:02x}"))
++        .collect())
++}
++
+ /// Make a file that was just written last through a loss of power, so that the rename
+ /// which follows never puts a name on bytes that are not on the disk yet.
+ pub(crate) fn sync_to_disk(path: &Path) -> std::io::Result<()> {
+@@ -201,19 +233,116 @@ mod tests {
+         let loaded = VectorStore::load(&older).expect("a whole save loads");
+         assert_eq!(loaded.len(), 2, "a vector replaced is still one vector");
+         for left in ["tvim.tmp", "tvmap.json.tmp"] {
+-            assert!(!older.with_extension(left).exists(), "{left} is left behind");
++            assert!(
++                !older.with_extension(left).exists(),
++                "{left} is left behind"
++            );
+         }
+ 
+         store.add("three", &unit(4)).unwrap();
+         store.save(&newer).unwrap();
+         // What a stop between the two renames leaves: the newer index, the older mapping.
+         std::fs::copy(newer.with_extension("tvim"), older.with_extension("tvim")).unwrap();
+-        assert!(VectorStore::load(&older).is_none(), "newer index, older map");
+-        std::fs::copy(newer.with_extension("tvmap.json"), older.with_extension("tvmap.json"))
+-            .unwrap();
++        assert!(
++            VectorStore::load(&older).is_none(),
++            "newer index, older map"
++        );
++        forget_the_digest(&older);
++        assert!(VectorStore::load(&older).is_none(), "by the counts alone");
++        std::fs::copy(
++            newer.with_extension("tvmap.json"),
++            older.with_extension("tvmap.json"),
++        )
++        .unwrap();
+         assert_eq!(VectorStore::load(&older).unwrap().len(), 3, "the same save");
+     }
+ 
++    /// Put the newer save's index beside the older save's mapping: what a stop between
++    /// the two renames leaves.
++    fn newer_index_beside_older_map(older: &Path, newer: &Path) {
++        std::fs::copy(newer.with_extension("tvim"), older.with_extension("tvim")).unwrap();
++    }
++
++    /// Take the name of its index out of a mapping, as one saved before CL-08 is.
++    fn forget_the_digest(base: &Path) {
++        let path = base.with_extension("tvmap.json");
++        let mut map: serde_json::Value =
++            serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
++        assert!(map.as_object_mut().unwrap().remove(INDEX_DIGEST).is_some());
++        std::fs::write(&path, serde_json::to_vec(&map).unwrap()).unwrap();
++    }
++
++    /// Found by Codex (CL08-B1): a vector replaced between two saves keeps the count
++    /// and changes the id it is stored under.
++    #[test]
++    fn a_pair_of_two_saves_with_the_same_count_does_not_load() {
++        let dir = tempfile::tempdir().unwrap();
++        let (older, newer) = (dir.path().join("older"), dir.path().join("newer"));
++        let mut store = VectorStore::new().unwrap();
++        store.add("one", &unit(1)).unwrap();
++        store.add("two", &unit(2)).unwrap();
++        store.save(&older).unwrap();
++        store.add("one", &unit(3)).unwrap();
++        store.save(&newer).unwrap();
++        newer_index_beside_older_map(&older, &newer);
++        assert!(VectorStore::load(&older).is_none(), "with the digest");
++        // The ids alone give this pair away, so a mapping with no digest is refused too.
++        forget_the_digest(&older);
++        assert!(VectorStore::load(&older).is_none(), "without the digest");
++    }
++
++    /// Found by Codex (CL08-B1): the same records added in another order have the same
++    /// count and the same ids, and each id holds the other record's vector.
++    #[test]
++    fn a_pair_of_two_saves_with_the_same_ids_does_not_load() {
++        let dir = tempfile::tempdir().unwrap();
++        let (older, newer) = (dir.path().join("older"), dir.path().join("newer"));
++        let mut first = VectorStore::new().unwrap();
++        first.add("one", &unit(1)).unwrap();
++        first.add("two", &unit(2)).unwrap();
++        first.save(&older).unwrap();
++        let mut second = VectorStore::new().unwrap();
++        second.add("two", &unit(2)).unwrap();
++        second.add("one", &unit(1)).unwrap();
++        second.save(&newer).unwrap();
++        for whole in [&older, &newer] {
++            let loaded = VectorStore::load(whole).expect("a whole save loads");
++            assert_eq!(loaded.search(&unit(1), 1, None)[0].0, "one");
++        }
++        newer_index_beside_older_map(&older, &newer);
++        assert!(VectorStore::load(&older).is_none());
++    }
++
++    #[test]
++    fn a_save_from_before_the_digest_loads_and_is_named_by_the_next_save() {
++        let dir = tempfile::tempdir().unwrap();
++        let base = dir.path().join("vectors");
++        let mut store = VectorStore::new().unwrap();
++        store.add("one", &unit(1)).unwrap();
++        store.save(&base).unwrap();
++        forget_the_digest(&base);
++        let loaded = VectorStore::load(&base).expect("an earlier save loads");
++        assert_eq!(loaded.search(&unit(1), 1, None)[0].0, "one");
++        loaded.save(&base).unwrap();
++        let map = std::fs::read_to_string(base.with_extension("tvmap.json")).unwrap();
++        assert!(map.contains(INDEX_DIGEST));
++    }
++
++    #[test]
++    fn a_mapping_that_hands_out_an_id_already_used_does_not_load() {
++        let dir = tempfile::tempdir().unwrap();
++        let base = dir.path().join("vectors");
++        let mut store = VectorStore::new().unwrap();
++        store.add("one", &unit(1)).unwrap();
++        store.add("two", &unit(2)).unwrap();
++        store.save(&base).unwrap();
++        let path = base.with_extension("tvmap.json");
++        let map = std::fs::read_to_string(&path).unwrap();
++        assert!(map.contains(r#""next_id":2"#), "{map}");
++        std::fs::write(&path, map.replace(r#""next_id":2"#, r#""next_id":1"#)).unwrap();
++        assert!(VectorStore::load(&base).is_none());
++    }
++
+     /// A unit-ish vector at the real embedding dimension (so we exercise turbovec at d=384,
+     /// not a degenerate tiny dim): all zeros except one hot coordinate.
+     fn unit(hot: usize) -> Vec<f32> {
+diff --git a/crates/kernel/src/state.rs b/crates/kernel/src/state.rs
+index 3f70ddb..cad5b4f 100644
+--- a/crates/kernel/src/state.rs
++++ b/crates/kernel/src/state.rs
+@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex};
+ use std::time::{Duration, Instant};
+ 
+ use concierge_core::index::IndexBackend;
++use concierge_core::retrieval::Checkpoints;
+ use concierge_core::{Cid, Depth, Librarian, MemCli, SharedEmbedder};
+ use concierge_kernel::protocol::Response;
+ 
+@@ -19,12 +20,19 @@ use crate::node::KernelNode;
+ /// search (never idle, never on a timer).
+ const INDEX_TTL: Duration = Duration::from_secs(300);
+ 
+-/// How often a changed search index is saved while the kernel runs. A kernel that
+-/// is killed, or a computer that loses power, then has at most this much to index
+-/// again at its next start, and no longer everything since its last orderly stop.
++/// How often a save of a changed search index is tried while the kernel runs: by a
++/// thread of its own when the index is at rest, and by the indexing itself, between
++/// batches, while a long build or catch-up is under way. A kernel that is killed
++/// then indexes again what came after its last save, and no longer everything since
++/// its last orderly stop. This is when a save is tried, not a promise of how little
++/// is lost: a save takes time, can fail, and waits for the batch in hand.
+ /// Each save writes the whole index, so it is not done more often than this.
+ const INDEX_SAVE_EVERY: Duration = Duration::from_secs(15 * 60);
+ 
++/// How many records a long build or catch-up indexes before it asks whether a save
++/// is due.
++const INDEX_BATCH: usize = 64;
++
+ pub const KERNEL_ROUTES: &[&str] = &[
+     "/__kernel/ping",
+     "/__kernel/status",
+@@ -54,6 +62,10 @@ pub struct KernelState {
+     mem: MemCli,
+     index: Mutex<Index>,
+     node: Mutex<Option<KernelNode>>,
++    /// When indexing saves its progress: [`INDEX_SAVE_EVERY`] and [`INDEX_BATCH`],
++    /// other only in tests.
++    save_every: Duration,
++    index_batch: usize,
+ }
+ 
+ #[derive(Default)]
+@@ -72,6 +84,8 @@ impl KernelState {
+             mem: MemCli::new(workdir),
+             index: Mutex::new(Index::default()),
+             node: Mutex::new(None),
++            save_every: INDEX_SAVE_EVERY,
++            index_batch: INDEX_BATCH,
+         }
+     }
+ 
+@@ -84,6 +98,8 @@ impl KernelState {
+             mem: MemCli::new_with_backend(workdir, backend),
+             index: Mutex::new(Index::default()),
+             node: Mutex::new(None),
++            save_every: INDEX_SAVE_EVERY,
++            index_batch: INDEX_BATCH,
+         }
+     }
+ 
+@@ -145,14 +161,32 @@ impl KernelState {
+         let mut guard = self.index.lock().unwrap_or_else(|p| p.into_inner());
+         let embedder = self.embedder_for(&mut guard);
+         if let Some(mut librarian) = Librarian::load_snapshot(&self.mem, &embedder) {
++            let added = librarian.reconcile_saving(&self.mem, &mut self.checkpoints());
+             // An error may have come after some records were added: count it as a change.
+-            guard.unsaved |= librarian.reconcile(&self.mem).map_or(true, |added| added > 0);
++            guard.unsaved |= added.map_or(true, |added| added > 0);
+             guard.librarian = Some(librarian);
+             guard.built_at = Some(Instant::now());
+             guard.complete = true;
+         }
+     }
+ 
++    /// Saves on the way through a long build or catch-up: one is due each time
++    /// `save_every` has passed since the indexing began or last saved.
++    fn checkpoints(&self) -> Checkpoints<'static> {
++        let every = self.save_every;
++        let mut last = Instant::now();
++        Checkpoints {
++            batch: self.index_batch,
++            due: Box::new(move || {
++                let due = last.elapsed() >= every;
++                if due {
++                    last = Instant::now();
++                }
++                due
++            }),
++        }
++    }
++
+     fn embedder_for(&self, guard: &mut Index) -> SharedEmbedder {
+         if guard.embedder.is_none() {
+             guard.embedder = Some(self.mem.librarian_embedder());
+@@ -173,7 +207,7 @@ impl KernelState {
+                     .map(|t| t.elapsed() >= INDEX_TTL)
+                     .unwrap_or(true);
+                 if stale || !guard.complete {
+-                    let added = librarian.reconcile(&self.mem);
++                    let added = librarian.reconcile_saving(&self.mem, &mut self.checkpoints());
+                     guard.unsaved |= added.as_ref().map_or(true, |added| *added > 0);
+                     added?;
+                     guard.built_at = Some(Instant::now());
+@@ -183,9 +217,14 @@ impl KernelState {
+             None => {
+                 let (mut librarian, built) = match Librarian::load_snapshot(&self.mem, &embedder) {
+                     Some(librarian) => (librarian, false),
+-                    None => (Librarian::index_all_persistent(&self.mem, embedder)?, true),
++                    None => {
++                        let saving = &mut self.checkpoints();
++                        let built =
++                            Librarian::index_all_persistent_saving(&self.mem, embedder, saving)?;
++                        (built, true)
++                    }
+                 };
+-                let added = librarian.reconcile(&self.mem);
++                let added = librarian.reconcile_saving(&self.mem, &mut self.checkpoints());
+                 guard.unsaved |= built || added.as_ref().map_or(true, |added| *added > 0);
+                 guard.librarian = Some(librarian);
+                 added?;
+@@ -234,6 +273,8 @@ impl KernelState {
+     /// Returns whether a save was made. One that fails is tried again the next time.
+     ///
+     /// Searches wait while it runs: the index is written as it is at one moment.
++    /// It waits in turn for a build or catch-up that is under way, which saves its
++    /// own progress between batches (see [`Self::checkpoints`]).
+     pub fn save_index_snapshot(&self) -> bool {
+         let mut guard = self.index.lock().unwrap_or_else(|p| p.into_inner());
+         if !guard.unsaved {
+@@ -530,20 +571,32 @@ mod tests {
+         let state = KernelState::new(dir.path().to_path_buf());
+         let mem = state.mem();
+         let snapshot = mem.store_dir().unwrap().join("index-snapshot.json");
+-        assert!(!state.save_index_snapshot(), "no index yet: nothing to save");
++        assert!(
++            !state.save_index_snapshot(),
++            "no index yet: nothing to save"
++        );
+ 
+         let first = add_memory(&mem, "first", "first comet telemetry");
+-        state.append_index_records(std::slice::from_ref(&first)).unwrap();
++        state
++            .append_index_records(std::slice::from_ref(&first))
++            .unwrap();
+         assert!(state.save_index_snapshot(), "a record was added");
+         let saved_at = std::fs::metadata(&snapshot).unwrap().modified().unwrap();
+         assert!(!state.save_index_snapshot(), "nothing changed since");
+-        state.append_index_records(std::slice::from_ref(&first)).unwrap();
++        state
++            .append_index_records(std::slice::from_ref(&first))
++            .unwrap();
+         assert!(!state.save_index_snapshot(), "a record it already holds");
+-        assert_eq!(std::fs::metadata(&snapshot).unwrap().modified().unwrap(), saved_at);
++        assert_eq!(
++            std::fs::metadata(&snapshot).unwrap().modified().unwrap(),
++            saved_at
++        );
+ 
+         // Found by a search and never handed over by capture: also a change.
+         let second = add_memory(&mem, "second", "second comet telemetry");
+-        state.search("comet", 4000, Depth::Summary, 0, None).unwrap();
++        state
++            .search("comet", 4000, Depth::Summary, 0, None)
++            .unwrap();
+         assert!(state.save_index_snapshot(), "the search indexed a record");
+ 
+         // The kernel is killed here: `state` is never asked to stop. A new one
+@@ -553,21 +606,102 @@ mod tests {
+         let loaded = Librarian::load_snapshot(&after.mem(), &embedder).unwrap();
+         assert!(loaded.contains(&first.0) && loaded.contains(&second.0));
+         after.warm_index_from_snapshot();
+-        assert!(!after.save_index_snapshot(), "loaded whole: nothing to save");
++        assert!(
++            !after.save_index_snapshot(),
++            "loaded whole: nothing to save"
++        );
+     }
+ 
+     /// A save that cannot be written is not counted as made.
++    /// An embedder that stops inside its third record until it is let go.
++    struct StopsInTheThird {
++        calls: std::sync::atomic::AtomicUsize,
++        reached: std::sync::mpsc::Sender<()>,
++        go_on: Mutex<std::sync::mpsc::Receiver<()>>,
++    }
++
++    impl concierge_core::retrieval::Embedder for StopsInTheThird {
++        fn dims(&self) -> usize {
++            384
++        }
++        fn id(&self) -> String {
++            "test-stops-in-the-third".to_string()
++        }
++        fn embed(&self, _text: &str) -> Vec<f32> {
++            if self.calls.fetch_add(1, std::sync::atomic::Ordering::SeqCst) == 2 {
++                self.reached.send(()).unwrap();
++                self.go_on.lock().unwrap().recv().unwrap();
++            }
++            let mut vector = vec![0.0; 384];
++            vector[0] = 1.0;
++            vector
++        }
++    }
++
++    /// Found by Codex (CL08-B2): the saver waits for the whole of a build, so the
++    /// build itself must save what it has finished.
++    #[test]
++    fn a_build_under_way_has_saved_the_records_it_finished() {
++        let dir = tempfile::tempdir().unwrap();
++        let mut state = KernelState::new(dir.path().to_path_buf());
++        state.save_every = Duration::ZERO;
++        state.index_batch = 1;
++        let state = Arc::new(state);
++        let mem = state.mem();
++        for n in 0..3 {
++            add_memory(&mem, &format!("item-{n}"), &format!("comet record {n}"));
++        }
++        let (reached, at_the_third) = std::sync::mpsc::channel();
++        let (let_go, go_on) = std::sync::mpsc::channel();
++        state.index.lock().unwrap().embedder = Some(Arc::new(StopsInTheThird {
++            calls: Default::default(),
++            reached,
++            go_on: Mutex::new(go_on),
++        }));
++        let builder = Arc::clone(&state);
++        let building = std::thread::spawn(move || {
++            let mut guard = builder.index.lock().unwrap();
++            builder.prepare_index_for_search(&mut guard).unwrap();
++        });
++        at_the_third.recv_timeout(Duration::from_secs(30)).unwrap();
++
++        // The build holds the index and is inside its third record. Were the kernel
++        // killed now, this is what its next start would find.
++        let store = mem.store_dir().unwrap();
++        let saved: serde_json::Value =
++            serde_json::from_slice(&std::fs::read(store.join("index-snapshot.json")).unwrap())
++                .unwrap();
++        assert_eq!(saved["entries"].as_array().unwrap().len(), 2);
++        assert!(
++            state.index.try_lock().is_err(),
++            "the build is still under way"
++        );
++
++        let_go.send(()).unwrap();
++        building.join().unwrap();
++        assert_eq!(state.status()["indexed"].as_u64(), Some(3));
++        assert!(
++            state.save_index_snapshot(),
++            "the third is saved when the build is done"
++        );
++    }
++
+     #[test]
+     fn a_save_that_fails_is_tried_again() {
+         let dir = tempfile::tempdir().unwrap();
+         let state = KernelState::new(dir.path().to_path_buf());
+         let mem = state.mem();
+         let first = add_memory(&mem, "first", "first comet telemetry");
+-        state.append_index_records(std::slice::from_ref(&first)).unwrap();
++        state
++            .append_index_records(std::slice::from_ref(&first))
++            .unwrap();
+         // A directory where the vectors are to be renamed to: the save cannot finish.
+         let blocked = mem.store_dir().unwrap().join("vectors.tvim");
+         std::fs::create_dir(&blocked).unwrap();
+-        assert!(!state.save_index_snapshot(), "the vectors could not be saved");
++        assert!(
++            !state.save_index_snapshot(),
++            "the vectors could not be saved"
++        );
+         std::fs::remove_dir(&blocked).unwrap();
+         assert!(state.save_index_snapshot(), "tried again, and made");
+     }
