@@ -1,0 +1,25 @@
+   Compiling concierge-mcp v0.1.0 (/Users/quinonesfam/.local/share/ucp-worktrees/cl08/crates/mcp)
+   Compiling concierge-adapter-hermes v0.1.0 (/Users/quinonesfam/.local/share/ucp-worktrees/cl08/crates/adapter-hermes)
+   Compiling concierge-gui v0.1.0 (/Users/quinonesfam/.local/share/ucp-worktrees/cl08/crates/gui)
+   Compiling concierge-plugin v0.1.0 (/Users/quinonesfam/.local/share/ucp-worktrees/cl08/crates/cli)
+    Finished `test` profile [unoptimized] target(s) in 9.76s
+     Running unittests src/main.rs (target/debug/deps/concierge_plugin-1551f8648cdf5a18)
+
+running 14 tests
+test coordination_commands::telegram_commands::tests::only_the_telegram_commands_are_taken_here ... ok
+test coordination_commands::tests::a_bad_label_or_room_is_refused_before_the_store_is_opened ... ok
+test coordination_commands::tests::a_missing_value_an_unknown_option_or_a_repeat_is_refused ... ok
+test tests::cli_exposes_no_password_or_force_bypass ... ok
+test tests::retrieve_query_skips_boolean_and_value_flags ... ok
+test tests::inbound_envelope_must_declare_the_subscribed_room ... ok
+test coordination_commands::telegram_commands::tests::what_is_not_one_update_is_refused_without_repeating_the_key ... ok
+test coordination_commands::tests::a_held_notice_is_repeated_until_the_caller_confirms_it ... ok
+test coordination_commands::tests::a_notice_that_could_not_be_written_is_given_again ... ok
+test coordination_commands::telegram_commands::tests::set_up_is_the_owners_step_at_a_terminal_with_the_rooms_name_typed ... ok
+test coordination_commands::tests::mail_says_how_many_where_and_from_whom_and_never_the_text ... ok
+test coordination_commands::tests::news_is_said_once_and_is_silent_when_there_is_none ... ok
+test coordination_commands::telegram_commands::tests::a_posted_update_is_answered_with_its_message_and_a_repeat_with_the_same_one ... ok
+test coordination_commands::tests::wait_returns_for_new_mail_and_gives_up_at_its_limit ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+

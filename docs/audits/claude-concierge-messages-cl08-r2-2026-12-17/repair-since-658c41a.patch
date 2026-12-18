@@ -1,0 +1,346 @@
+diff --git a/crates/core/src/retrieval.rs b/crates/core/src/retrieval.rs
+index 3eb4e11..11d2fdf 100644
+--- a/crates/core/src/retrieval.rs
++++ b/crates/core/src/retrieval.rs
+@@ -773,13 +773,23 @@ impl<E: Embedder> Librarian<E> {
+     /// quarantined, scaffolding, and empty CIDs are skipped. Returns how many
+     /// entries were added — O(new), never O(store), and never a `scope_all` walk.
+     pub fn append_records(&mut self, mem: &MemCli, cids: &[Cid]) -> Result<usize> {
+-        self.append_records_saving(mem, cids, None, &mut Checkpoints::never())
++        self.append_records_saving(mem, cids, &mut Checkpoints::never())
+     }
+ 
+     /// [`Self::append_records`], saving the index to the disk between batches of
+     /// records whenever `checkpoints` says a save is due, so that a long catch-up
+     /// which is cut short keeps what it had finished by its last save.
+-    fn append_records_saving(
++    pub fn append_records_saving(
++        &mut self,
++        mem: &MemCli,
++        cids: &[Cid],
++        checkpoints: &mut Checkpoints<'_>,
++    ) -> Result<usize> {
++        self.append_in_batches(mem, cids, None, checkpoints)
++    }
++
++    /// The one loop every build, catch-up and capture goes through.
++    fn append_in_batches(
+         &mut self,
+         mem: &MemCli,
+         cids: &[Cid],
+@@ -864,7 +874,7 @@ impl<E: Embedder> Librarian<E> {
+         if fresh.is_empty() {
+             return Ok(0);
+         }
+-        self.append_records_saving(mem, &fresh, None, checkpoints)
++        self.append_records_saving(mem, &fresh, checkpoints)
+     }
+ 
+     /// Build the whole index as [`Self::index_all_persistent`] does, saving it between
+@@ -881,7 +891,7 @@ impl<E: Embedder> Librarian<E> {
+             .ok()
+             .map(|dir| EmbedCache::load(&dir.join("embed-cache.json"), &embedder.id()));
+         let mut me = Self::empty(embedder);
+-        me.append_records_saving(mem, &scope, cache.as_mut(), checkpoints)?;
++        me.append_in_batches(mem, &scope, cache.as_mut(), checkpoints)?;
+         Ok(me)
+     }
+ 
+diff --git a/crates/core/src/vector.rs b/crates/core/src/vector.rs
+index a4edb04..e6df56e 100644
+--- a/crates/core/src/vector.rs
++++ b/crates/core/src/vector.rs
+@@ -157,16 +157,16 @@ impl VectorStore {
+     /// Load a persisted store, or `None` if either file is absent or invalid, or the two
+     /// are not of the same save (the caller then rebuilds from the canonical blocks).
+     ///
+-    /// A mapping written before the digest was added names no index. It is taken with
+-    /// the index beside it when every count and id agrees, once; the next save names it.
++    /// A mapping written before the digest was added names no index, and nothing in it
++    /// can show that the index beside it is the one it was saved with: two saves can
++    /// agree in every count and id and still hold each other's vectors. It is refused
++    /// like any other pair that cannot be shown whole, and the index is built again.
+     pub fn load(base: &Path) -> Option<Self> {
+         let tvim = base.with_extension("tvim");
+         let bytes = std::fs::read(base.with_extension("tvmap.json")).ok()?;
+         let sidecar: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
+-        if let Some(named) = sidecar.get(INDEX_DIGEST) {
+-            if named.as_str()? != file_digest(&tvim).ok()? {
+-                return None;
+-            }
++        if sidecar.get(INDEX_DIGEST)?.as_str()? != file_digest(&tvim).ok()? {
++            return None;
+         }
+         let index = IdMapIndex::load(&tvim).ok()?;
+         let next_id = sidecar.get("next_id").and_then(serde_json::Value::as_u64)?;
+@@ -180,7 +180,7 @@ impl VectorStore {
+             cid_to_id.insert(cid.clone(), id);
+             id_to_cid.insert(id, cid);
+         }
+-        // Checked whatever the digest says: one vector for each record, each under the
++        // Checked as well as the digest: one vector for each record, each under the
+         // id the mapping gives it, and no id at or past the next one to be handed out.
+         let counts_agree = index.len() == cid_to_id.len() && cid_to_id.len() == id_to_cid.len();
+         let ids_agree = id_to_cid
+@@ -313,19 +313,28 @@ mod tests {
+         assert!(VectorStore::load(&older).is_none());
+     }
+ 
++    /// Found by Codex (CL08-B1, second review): a mapping with no digest was taken on
++    /// its counts and ids, which two saves of the same records in another order share.
++    /// It answered a search with the other record, and the next save named that pair.
+     #[test]
+-    fn a_save_from_before_the_digest_loads_and_is_named_by_the_next_save() {
++    fn a_save_from_before_the_digest_does_not_load() {
+         let dir = tempfile::tempdir().unwrap();
+-        let base = dir.path().join("vectors");
+-        let mut store = VectorStore::new().unwrap();
+-        store.add("one", &unit(1)).unwrap();
+-        store.save(&base).unwrap();
+-        forget_the_digest(&base);
+-        let loaded = VectorStore::load(&base).expect("an earlier save loads");
+-        assert_eq!(loaded.search(&unit(1), 1, None)[0].0, "one");
+-        loaded.save(&base).unwrap();
+-        let map = std::fs::read_to_string(base.with_extension("tvmap.json")).unwrap();
+-        assert!(map.contains(INDEX_DIGEST));
++        let (older, newer) = (dir.path().join("older"), dir.path().join("newer"));
++        let mut first = VectorStore::new().unwrap();
++        first.add("one", &unit(1)).unwrap();
++        first.add("two", &unit(2)).unwrap();
++        first.save(&older).unwrap();
++        let mut second = VectorStore::new().unwrap();
++        second.add("two", &unit(2)).unwrap();
++        second.add("one", &unit(1)).unwrap();
++        second.save(&newer).unwrap();
++
++        forget_the_digest(&older);
++        assert!(VectorStore::load(&older).is_none(), "its own index");
++        newer_index_beside_older_map(&older, &newer);
++        assert!(VectorStore::load(&older).is_none(), "another save's index");
++        let map = std::fs::read_to_string(older.with_extension("tvmap.json")).unwrap();
++        assert!(!map.contains(INDEX_DIGEST), "a refusal writes nothing");
+     }
+ 
+     #[test]
+@@ -343,6 +352,23 @@ mod tests {
+         assert!(VectorStore::load(&base).is_none());
+     }
+ 
++    /// The digest names the index file and says nothing of the mapping's own lines.
++    #[test]
++    fn a_mapping_with_a_record_taken_out_does_not_load() {
++        let dir = tempfile::tempdir().unwrap();
++        let base = dir.path().join("vectors");
++        let mut store = VectorStore::new().unwrap();
++        store.add("one", &unit(1)).unwrap();
++        store.add("two", &unit(2)).unwrap();
++        store.save(&base).unwrap();
++        let path = base.with_extension("tvmap.json");
++        let mut map: serde_json::Value =
++            serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
++        map["ids"].as_array_mut().unwrap().pop().unwrap();
++        std::fs::write(&path, serde_json::to_vec(&map).unwrap()).unwrap();
++        assert!(VectorStore::load(&base).is_none());
++    }
++
+     /// A unit-ish vector at the real embedding dimension (so we exercise turbovec at d=384,
+     /// not a degenerate tiny dim): all zeros except one hot coordinate.
+     fn unit(hot: usize) -> Vec<f32> {
+diff --git a/crates/kernel/src/state.rs b/crates/kernel/src/state.rs
+index cad5b4f..50fd6be 100644
+--- a/crates/kernel/src/state.rs
++++ b/crates/kernel/src/state.rs
+@@ -239,7 +239,8 @@ impl KernelState {
+     /// kernel-internal path: capture hands over exact CIDs, so there is no IPC hop
+     /// and no polling loop. If capture runs before the first full search, the index
+     /// starts as append-only and the next search reconciles any pre-existing store
+-    /// records.
++    /// records. Capture can hand over any number of records at once, so this saves
++    /// between batches as a build does.
+     pub(crate) fn append_index_records(&self, cids: &[Cid]) -> concierge_core::Result<usize> {
+         if cids.is_empty() {
+             return Ok(0);
+@@ -257,7 +258,7 @@ impl KernelState {
+             .librarian
+             .as_mut()
+             .expect("index initialized above")
+-            .append_records(&self.mem, cids);
++            .append_records_saving(&self.mem, cids, &mut self.checkpoints());
+         // An error may have come after some records were added: count it as a change.
+         guard.unsaved |= added.as_ref().map_or(true, |added| *added > 0);
+         let added = added?;
+@@ -273,8 +274,8 @@ impl KernelState {
+     /// Returns whether a save was made. One that fails is tried again the next time.
+     ///
+     /// Searches wait while it runs: the index is written as it is at one moment.
+-    /// It waits in turn for a build or catch-up that is under way, which saves its
+-    /// own progress between batches (see [`Self::checkpoints`]).
++    /// It waits in turn for a build, catch-up or capture that is under way, which
++    /// saves its own progress between batches (see [`Self::checkpoints`]).
+     pub fn save_index_snapshot(&self) -> bool {
+         let mut guard = self.index.lock().unwrap_or_else(|p| p.into_inner());
+         if !guard.unsaved {
+@@ -612,7 +613,6 @@ mod tests {
+         );
+     }
+ 
+-    /// A save that cannot be written is not counted as made.
+     /// An embedder that stops inside its third record until it is let go.
+     struct StopsInTheThird {
+         calls: std::sync::atomic::AtomicUsize,
+@@ -638,19 +638,20 @@ mod tests {
+         }
+     }
+ 
+-    /// Found by Codex (CL08-B2): the saver waits for the whole of a build, so the
+-    /// build itself must save what it has finished.
+-    #[test]
+-    fn a_build_under_way_has_saved_the_records_it_finished() {
++    /// Three records in a store, and a kernel that saves after every record and stops
++    /// inside the third. `index` is the indexing to be tried. It is run until it
++    /// stops there; what is on the disk then is what a kernel killed at that moment
++    /// leaves to its next start, and it must be the two records that were finished.
++    fn two_of_three_are_saved_during(index: fn(&KernelState, &[Cid])) {
+         let dir = tempfile::tempdir().unwrap();
+         let mut state = KernelState::new(dir.path().to_path_buf());
+         state.save_every = Duration::ZERO;
+         state.index_batch = 1;
+         let state = Arc::new(state);
+         let mem = state.mem();
+-        for n in 0..3 {
+-            add_memory(&mem, &format!("item-{n}"), &format!("comet record {n}"));
+-        }
++        let records: Vec<Cid> = (0..3)
++            .map(|n| add_memory(&mem, &format!("item-{n}"), &format!("comet record {n}")))
++            .collect();
+         let (reached, at_the_third) = std::sync::mpsc::channel();
+         let (let_go, go_on) = std::sync::mpsc::channel();
+         state.index.lock().unwrap().embedder = Some(Arc::new(StopsInTheThird {
+@@ -658,15 +659,10 @@ mod tests {
+             reached,
+             go_on: Mutex::new(go_on),
+         }));
+-        let builder = Arc::clone(&state);
+-        let building = std::thread::spawn(move || {
+-            let mut guard = builder.index.lock().unwrap();
+-            builder.prepare_index_for_search(&mut guard).unwrap();
+-        });
++        let indexer = Arc::clone(&state);
++        let indexing = std::thread::spawn(move || index(&indexer, &records));
+         at_the_third.recv_timeout(Duration::from_secs(30)).unwrap();
+ 
+-        // The build holds the index and is inside its third record. Were the kernel
+-        // killed now, this is what its next start would find.
+         let store = mem.store_dir().unwrap();
+         let saved: serde_json::Value =
+             serde_json::from_slice(&std::fs::read(store.join("index-snapshot.json")).unwrap())
+@@ -674,18 +670,106 @@ mod tests {
+         assert_eq!(saved["entries"].as_array().unwrap().len(), 2);
+         assert!(
+             state.index.try_lock().is_err(),
+-            "the build is still under way"
++            "the indexing is still under way"
+         );
+ 
+         let_go.send(()).unwrap();
+-        building.join().unwrap();
++        indexing.join().unwrap();
+         assert_eq!(state.status()["indexed"].as_u64(), Some(3));
+         assert!(
+             state.save_index_snapshot(),
+-            "the third is saved when the build is done"
++            "the third is saved when the indexing is done"
++        );
++    }
++
++    /// Found by Codex (CL08-B2): the saver waits for the whole of a build, so the
++    /// build itself must save what it has finished.
++    #[test]
++    fn a_build_under_way_has_saved_the_records_it_finished() {
++        two_of_three_are_saved_during(|state, _| {
++            let mut guard = state.index.lock().unwrap();
++            state.prepare_index_for_search(&mut guard).unwrap();
++        });
++    }
++
++    /// Found by Codex (CL08-B2, second review): capture hands over any number of
++    /// records in one call, and that call held the index without saving.
++    #[test]
++    fn a_capture_under_way_has_saved_the_records_it_finished() {
++        two_of_three_are_saved_during(|state, records| {
++            assert_eq!(state.append_index_records(records).unwrap(), 3);
++        });
++    }
++
++    /// The first record a search for `query` puts forward.
++    fn first_found(state: &KernelState, query: &str) -> String {
++        let result = state.search(query, 4000, Depth::Summary, 0, None).unwrap();
++        result["items"][0]["cid"].as_str().unwrap().to_string()
++    }
++
++    /// Found by Codex (CL08-B1, second review): a saved index from before CL-08 names
++    /// no vector file. Each start took it as it was, and it could answer with the
++    /// wrong record. It is not loaded: the index is built again from the records.
++    #[test]
++    fn a_saved_index_from_before_the_digest_is_built_again_from_the_records() {
++        let dir = tempfile::tempdir().unwrap();
++        let before = KernelState::new(dir.path().to_path_buf());
++        let mem = before.mem();
++        let harbor = add_memory(&mem, "harbor", "harbor pilots tide tables");
++        let orchard = add_memory(&mem, "orchard", "orchard grafting apple rootstock");
++        assert_eq!(first_found(&before, "harbor pilots tide tables"), harbor.0);
++        assert!(before.save_index_snapshot());
++
++        // The mapping as an earlier version saved it, and with the two records' ids
++        // changed over: every count and id agrees, and each id is the other's vector.
++        let path = mem.store_dir().unwrap().join("vectors.tvmap.json");
++        let mut map: serde_json::Value =
++            serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
++        assert!(map
++            .as_object_mut()
++            .unwrap()
++            .remove("index_sha256")
++            .is_some());
++        let (first, second) = (map["ids"][0][1].take(), map["ids"][1][1].take());
++        map["ids"][0][1] = second;
++        map["ids"][1][1] = first;
++        let earlier = serde_json::to_vec(&map).unwrap();
++        std::fs::write(&path, &earlier).unwrap();
++
++        let after = KernelState::new(dir.path().to_path_buf());
++        after.warm_index_from_snapshot();
++        assert!(
++            after.index.lock().unwrap().librarian.is_none(),
++            "the earlier save is not loaded"
+         );
++        assert!(
++            !after.save_index_snapshot(),
++            "and is not written over as it is"
++        );
++        assert_eq!(std::fs::read(&path).unwrap(), earlier);
++
++        assert_eq!(first_found(&after, "harbor pilots tide tables"), harbor.0);
++        assert_eq!(
++            first_found(&after, "orchard grafting apple rootstock"),
++            orchard.0
++        );
++        assert!(
++            after.save_index_snapshot(),
++            "the index built again is saved"
++        );
++        assert!(std::fs::read_to_string(&path)
++            .unwrap()
++            .contains("index_sha256"));
++
++        // The next start loads that save whole and has nothing to add to it.
++        let next = KernelState::new(dir.path().to_path_buf());
++        next.warm_index_from_snapshot();
++        assert_eq!(next.status()["indexed"].as_u64(), Some(2));
++        assert!(!next.save_index_snapshot());
++        assert_eq!(first_found(&next, "harbor pilots tide tables"), harbor.0);
+     }
+ 
++    /// A save that cannot be written is not counted as made.
+     #[test]
+     fn a_save_that_fails_is_tried_again() {
+         let dir = tempfile::tempdir().unwrap();
