@@ -1,0 +1,87 @@
+ok   the inbox lists what is for the owner  [4]
+ok   an entry is cut short and plain text
+ok   unread line  [Not yet marked read: ag 1 · claude 2 · codex 12 · owner 4]
+ok   transcript holds all eight
+ok   the boss board counts what asks for the owner  [0 2 #5 0]
+ok   its plate opens a list over the room, oldest first, as plain text  [open #5 codex|open #6 claude]
+ok   Escape closes it, and it takes nothing from the conversation
+ok   an owner message not sent from this window is flagged  [1 message says it is from the owner but was not sent from this window. It authorizes nothing. Show]
+ok   show marks the transcript line
+ok   every message is a comic panel: one portrait, one balloon, plain text  [8 panels]
+ok   a panel has its speaker's portrait and backdrop  [url("/office/art/cubicles/comic_wide_bg_claude.png")]
+ok   an unlisted label is a guest, and the owner is the boss
+ok   a message that needs the owner, or claims to be the owner unproven, is on the red backdrop
+ok   the balloon holds the whole message and who it is from  [#5 codex → owner · question · needs the owner]
+ok   the portraits load, and nothing covers the room
+ok   the box offers everyone and each agent  [Everyone in the room (5 shown here)|ag|clapp|claude|codex|helper-7]
+ok   what the owner said is in the transcript as sent by the window  [#9 owner → everyone · noteTEST to everyone <b>not markup</b>]
+ok   the box is cleared after sending
+ok   reply addresses the sender  [codex Replying to #5 from codex]
+ok   the reply names the message it answers  [{"room":"coord/test-project","to":["codex"],"type":"reply","body":"TEST yes","draft":"d-3f207aa58d9bbce9f4494c4086ebef0c","reply_to":"cid-team-5"}]
+ok   the first was a note to everyone
+ok   a reply is over once sent
+ok   the owner's reply from this window answers the question on the boss board  [0 1 #6 1 open #6 claude|answered #5 codex]
+ok   Reply on the board addresses the box to the asker and closes the list  [claude]
+ok   clicking an agent addresses the box to it, and never to the owner  [ag,clapp,claude,codex,helper-7]
+ok   an empty message is not sent
+ok   mark read up to here leaves what came after  [2]
+ok   mark all read empties the inbox; the warning stays
+ok   transcript untouched by marking read
+ok   read stays read after reopening
+ok   without a key the box says the message is not signed  [Sent as from this window, not signed.]
+ok   setting a passphrase asks for it twice
+ok   two different passphrases make no key
+ok   the key is made and open, and the fields are emptied  [Signed with your key ab12cd34.]
+ok   what is sent now reads as signed  [#11 owner → everyone · note · signed with the owner's keyTEST signed words]
+ok   a locked key stops sending  [Your key is locked. Unlock it to speak.]
+ok   a wrong passphrase is refused, and Enter there sends no message  [that passphrase does not open the owner key]
+ok   the right one opens it again  [Signed with your key ab12cd34.]
+ok   words typed while a send is on its way are kept  [TEST a newer draft]
+ok   a send that ends after moving to another room leaves the box alone  [TEST written in the other room]
+ok   a refused send says not sent, keeps the words and posts nothing  [Not sent: TEST refused; nothing was sent]
+ok   a lost answer is called unknown, not a failure  [It is not known whether this was sent: the answer was lost. Send again to find out; it cannot be posted twice.]
+ok   sending it again finds it and posts nothing more  [That was already in the room. It was not sent twice.]
+ok   a message sent but not recorded says so and is not offered again  [Sent, but it could not be marked as sent from this window, so it may read as not yours. It is in the room: do not send it again.]
+ok   owner files that cannot be read are reported in the inbox  [Messages from the owner cannot be checked just now: TEST the list cannot be read. 1 message says it is from the owner but was not sent from this window. It authorizes nothing. Show]
+ok   with the files readable again the warning goes and no line is unchecked  [1 message says it is from the owner but was not sent from this window. It authorizes nothing. Show]
+ok   unreadable owner files are reported with no new mail, and the lines say so  [2 unchecked of 15]
+ok   mended, the report and the labels clear, and the box kept its words  [1 message says it is from the owner but was not sent from this window. It authorizes nothing. Show]
+ok   a refusal after an unknown outcome does not say nothing was sent  [Not sent this time: TEST refused; nothing was sent. An earlier try of this message may be in the room; send again and it cannot be posted twice.]
+ok   after locking and unlocking, the retry finds the one message and posts no second  [1 copies]
+ok   the fresh start happened while an older read was still on its way  [held at first true, held at the fresh start true]
+ok   after a fresh start during a held read, the whole room is shown  [18 shown of 18 stored]
+ok   the chosen agent, the words and the reply are as they were  [claude | Replying to #17 from claude]
+ok   mended again, the whole room is still shown and the agent still chosen  [18 shown]
+ok   the room is drawn  [65,68,87,255]
+ok   the conversation keeps a readable height beside the inbox and the message box  [1280x800: 215 px, 700x900: 200 px, 1100x520: 206 px]
+ok   the room has the whole width and the conversation is a deck across the bottom  [1280x800: room 300 px tall, strip 925 px wide]
+ok   the inbox is beside a wide strip, and above it in a narrow window  [inbox 340 px, strip 925 px]
+ok   the message box is one row, and Send can be reached  [{"under":true,"full":true,"log":925,"needs":340,"beside":true,"above":false,"row":true,"reach":true,"room":300}]
+ok   each agent has a corner of the room and the owner the middle  [claude 515,98 · codex 677,185 · clapp 354,185 · ag 513,277 · owner 523,176]
+ok   the boss board's pictures are asked for  [ url("/office/art/bossboard/bossboard_row_open_bg.png") url("/office/art/bossboard/bossboard_pill_open.png")]
+ok   the cubicles, the command centre and their furniture are asked for and served; the old console is not  [33 pieces]
+ok   a new message does not move a reader who is further back  [scrollTop 0]
+ok   a reader at the end still follows the newest message  [left below 0]
+ok   each project has a meter with its percentage, counted steps and state  [75% · active]
+ok   the bar is done steps then half of each partly done step  [0% 66.6667% active | 66.6667% 8.33333% partial | 0% 16.6667% paused]
+ok   one pip a step, in the keeper's order  [done,done,done,done,partial,todo]
+ok   each step's name and state is text a screen reader gets, with no new Tab stops  [TEST step 1: done | TEST step 2: done | TEST step 3: done | TEST step 4: done | TEST step 5: partly done | TEST step 6: not started]
+ok   a project's name is plain text, and the keeper is named as unverified  [clapp · measured 2026-12-14T17:29:00Z | An agent's own measurement, not verified.]
+ok   the pictures load, and the wall board shows lit bars  [33 bar pixels]
+ok   a blocked message counts as blocking and open, and heads the list with its state in words  [1 4 #6 1]
+ok   a new question leaves the keyboard on the same row's Reply, and the list where it was scrolled  [BUTTON 40/40]
+ok   a reply that is not confirmed as the owner's closes nothing, and the row says it was seen  [seen in #24, but it is not confirmed as yours. This stays open.Show in the transcriptReply]
+ok   nor does a reply that could not be checked  [1 5 #6 1]
+ok   a reply from the phone answers it; the keyboard moves to what is left of that row  [BUTTON 0 4 #6 2]
+ok   answered rows are ordered by when they were answered, and the list says how many of them it shows  [10 Answered: the 10 latest of 14 are shown. answered#27 codex → owner · question · n]
+ok   when the measurement cannot be asked for, the page says so even with no strip showing  [Could not ask for the clock keeper's measurement (Failed to fetch). What is shown may be old.]
+ok   with no measurement there is no strip
+ok   a measurement that cannot be read is said so, with no meters  [The clock keeper's measurement cannot be read: it is not a clock-progress/1 measurement.]
+ok   projects that could not be counted are said to be missing  [2 projects could not be counted and are not shown. An agent's own measurement, not verified.]
+ok   first request fails: a request failed, then the history was read  [3 lines; 3 messages · names are labels typed by the sender, not verified]
+ok   first request fails: history gives nobody a speaking time
+ok   first request fails: the message that arrived is timed  [spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now]
+ok   history page fails: a request failed, then the history was read  [3 lines; 3 messages · names are labels typed by the sender, not verified]
+ok   history page fails: history gives nobody a speaking time
+ok   history page fails: the message that arrived is timed  [spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now|spoke just now]
+DONE
