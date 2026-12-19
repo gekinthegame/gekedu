@@ -110,8 +110,10 @@ function billingRefusalNode(err) {
  * Why deleting the family was refused. Where payments are off, nothing asked Stripe: the server could
  * not finish its check of an earlier payment record, so Stripe is not blamed for it.
  */
-export function deleteRefusalText(err, billing) {
-  if (!billing && err instanceof ApiError && err.code === 'billing_unavailable') {
+export function deleteRefusalText(err) {
+  // The server's reason at this moment decides, not what this page knew when it was opened: payments
+  // may have been switched on or off since.
+  if (err instanceof ApiError && err.code === 'billing_unavailable' && err.data?.reason === 'payments_off') {
     return 'This computer cannot finish the account check. Nothing was deleted. Ask the person who manages this computer for help.';
   }
   return explain(err);
@@ -344,7 +346,7 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
       phraseInput.disabled = false;
       ui.statusEl.textContent = '';
       if (err instanceof ApiError && err.code === 'billing_active') errorBox.append(billingRefusalNode(err));
-      else errorBox.append(h('p', { class: 'error', role: 'alert' }, deleteRefusalText(err, ctx.me.billing)));
+      else errorBox.append(h('p', { class: 'error', role: 'alert' }, deleteRefusalText(err)));
     } finally {
       if (!guard.closed && !guard.submitted) ui.setInFlight(false);
     }

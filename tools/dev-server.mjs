@@ -24,7 +24,7 @@ import { validateConfig, ConfigError } from '../api/src/config.js';
 import { endsIdle, idleEnded } from '../api/src/parent-idle.js';
 import { assertSafePreFamilyUpgrade, reconcileDeletionManifest, createDeletionLedger } from './lib/deletion-manifest.mjs';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
-import { migrate } from './lib/migrate.mjs';
+import { migrate, keptText, upgradeFailureText } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
 import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
 import { wifiFromEnvironment, openWifiLink } from './lib/wifi-listener.mjs';
@@ -206,6 +206,7 @@ try {
 let migration;
 let backupTaken = null;
 let reconciledLedger = null;
+const backupText = (kept) => (backupTaken ? `A checked backup${kept.length ? ' from before all of them' : ''} is at ${backupTaken.file}. ` : '');
 try {
   // A database that already holds data is backed up, and the backup checked, before any migration
   // changes it (docs/FAMILY_TRACK.md, "Operator and upgrade"). A fresh database has nothing to keep.
@@ -223,17 +224,24 @@ try {
     // From the moment the learning record exists, its days are those of this zone, whatever happens later in this start.
     alongside: { '0013_learning_record.sql': () => db.sqlite.prepare('INSERT INTO record_zone (id, zone) VALUES (1, ?)').run(config.schoolTz) },
   });
+} catch (err) {
+  fail(`${err.message}\n\n${upgradeFailureText(err)} ${backupText(err.completed ?? [])}See docs/RESTORE.md.`);
+}
+// The deletion record is checked after the upgrade. A refusal here is no failed upgrade step: starting
+// again is refused the same way until the cause is dealt with, and what was changed is said as it is.
+try {
   await assertCleanDeletionAuth(db);
   reconciledLedger = await reconcileDeletionManifest(dataDir, db);
 } catch (err) {
-  // Each upgrade step is kept or undone by itself, so steps that finished before the failure stay.
-  const kept = err.completed ?? migration?.applied ?? [];
-  const what = kept.length === 0
-    ? 'Nothing was changed.'
-    : `The database was changed: ${kept.length === 1 ? 'this upgrade step was finished and kept' : 'these upgrade steps were finished and kept'}: ${kept.join(', ')}. `
-      + (err.stoppedAt ? `The step ${err.stoppedAt} was undone completely. ` : 'What failed came after them. ')
-      + 'Starting again is safe: it does not repeat a finished step and goes on from where this stopped.';
-  fail(`${err.message}\n\n${what} ${backupTaken ? `A checked backup${kept.length ? ' from before all of them' : ''} is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
+  const kept = migration.applied;
+  const parts = [];
+  if (kept.length) parts.push(keptText(kept));
+  if (err.manifestPromoted > 0) {
+    parts.push(`The deletion record file was changed: ${err.manifestPromoted === 1 ? 'one deletion that had been started was' : `${err.manifestPromoted} deletions that had been started were`} marked as finished.`);
+  }
+  if (parts.length === 0) parts.push('Nothing was changed.');
+  parts.push('The check of the deletion record then refused to start the server. Starting again will be refused the same way until this is dealt with.');
+  fail(`${err.message}\n\n${parts.join(' ')} ${backupText(kept)}See docs/RESTORE.md.`);
 }
 
 // The operator is created with a one-time code shown in this terminal. While there is no operator, a

@@ -61,6 +61,21 @@ Starting the server again is safe in both cases. It does not repeat a finished s
 with the one that failed. Before it does, it takes a new backup named after that step. A backup
 that already exists is never replaced, so the first one stays.
 
+The same list of kept steps is given when the failure is not inside a step, for example when the
+file of the next step cannot be read. The message then says `No later step was started`, and that
+starting again stops at the same place until the cause is dealt with.
+
+In the rare case that a failed step could not be undone, the message says `It is not certain what
+the step ... left in the database. Do not start again; put the backup back.` Do that: use the
+backup named in the message and the section on restoring below.
+
+After the upgrade the server checks the deletion record (the file `deletion-manifest.json` in the
+data folder) against the database. If that check refuses, the message is a different one. It names
+any upgrade steps that were kept. If the check marked a started deletion as finished in the record
+file before it refused, it says `The deletion record file was changed`. It ends with
+`Starting again will be refused the same way until this is dealt with`: this is not a failed
+upgrade step, and starting again does not get past it. Follow the section on restoring below.
+
 A fresh, empty database is not backed up: there is nothing in it.
 
 ## What changed in the upgrade to several families (migration 0006)

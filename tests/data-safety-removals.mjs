@@ -17,10 +17,17 @@ const DBIL = 'api/src/data-delete-billing.js';
 const check = (name, file, from, to, expect) => ({ name, file, from, to, expect: new RegExp(`✖ .*${expect}`) });
 
 const REMOVALS = [
-  check('a failed later upgrade step claims nothing was changed', 'tools/dev-server.mjs', 'const kept = err.completed ?? migration?.applied ?? [];', 'const kept = [];', 'I41-1'),
-  check('a failed upgrade step does not report the steps kept before it', 'tools/lib/migrate.mjs', ', { stoppedAt: name, completed: newlyApplied });', ', {});', 'I41-1'),
-  check('a refused family deletion blames Stripe though payments are off', 'site/js/data-safety.js', "if (!billing && err instanceof ApiError && err.code === 'billing_unavailable') {", 'if (billing === null) {', 'I41-2: payments off'),
-  check('payments switched off lets a family with payment records be checked at Stripe', DBIL, "if (!c.config.billing) throw new HttpError(503, 'billing_unavailable');", '', 'I41-2: payments switched off'),
+  check('a failed later upgrade step claims nothing was changed', 'tools/lib/migrate.mjs', "if (kept.length === 0) return 'Nothing was changed.';", "if (kept.length >= 0) return 'Nothing was changed.';", 'I41-1'),
+  check('a failure outside a step does not report the steps kept before it', 'tools/lib/migrate.mjs', 'throw Object.assign(err, { completed: newlyApplied });', 'throw err;', 'I41-1: a second step that cannot even be read'),
+  check('a step SQLite undid by itself loses the report of what was kept', 'tools/lib/migrate.mjs', "try { db.exec('ROLLBACK'); } catch { /* judged by the line below */ }", "db.exec('ROLLBACK');", 'I41-1: a step that SQLite has already undone'),
+  check('a step is called undone without looking', 'tools/lib/migrate.mjs', 'undone: !db.sqlite.isTransaction', 'undone: true', 'I41-1: a step whose transaction is still open'),
+  check('an uncertain step is said to be safe to retry', 'tools/lib/migrate.mjs', 'if (err.stoppedAt && !err.undone) {', 'if (err.stoppedAt && !err.stoppedAt) {', 'I41-1: an uncertain step'),
+  check('a deletion record refusal hides that the record file was changed', 'tools/dev-server.mjs', 'if (err.manifestPromoted > 0) {', 'if (err.manifestPromoted > Infinity) {', 'I41-1: a refusal by the deletion record check'),
+  check('the deletion record check does not say how many entries it marked finished', 'tools/lib/deletion-manifest.mjs', 'Object.assign(new Error(message), { manifestPromoted: promoted })', 'new Error(message)', 'I41-1: a refusal by the deletion record check'),
+  check('a refused family deletion blames Stripe though payments are off', 'site/js/data-safety.js', "err.data?.reason === 'payments_off') {", "err.data?.reason === 'never') {", 'I41-2: payments off'),
+  check('the page judges a refusal by what it knew when it was opened', 'site/js/data-safety.js', "err.code === 'billing_unavailable' && err.data?.reason === 'payments_off'", "err.code === 'billing_unavailable'", 'I41-2: a real outage'),
+  check('payments switched off lets a family with payment records be checked at Stripe', DBIL, "if (!c.config.billing) throw new HttpError(503, 'billing_unavailable', { reason: 'payments_off' });", '', 'I41-2: payments switched off'),
+  check('the payments-off refusal does not carry its reason', DBIL, ", { reason: 'payments_off' });", ');', 'I41-2: payments switched off'),
   check('legacy pin update guard is missing', MIG, 'CREATE TRIGGER family_legacy_owner_guard', 'CREATE TRIGGER family_legacy_owner_guard_off BEFORE UPDATE ON family WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-1'),
   check('legacy adoption falls back to first remaining child', 'api/src/app.js', 'family.legacy_owner_retired === 0\n      && family.legacy_owner_child_id !== null && family.legacy_owner_child_id === c.session.childId', 'true', 'DS-1 / DS-3'),
   check('attempt delete guard ignores child_id', MIG, "(a.kind = 'family' OR (a.kind = 'child' AND a.child_id = OLD.child_id)))\nBEGIN SELECT RAISE(ABORT, 'attempts", "(a.kind = 'family' OR a.kind = 'child'))\nBEGIN SELECT RAISE(ABORT, 'attempts", 'DS-2'),

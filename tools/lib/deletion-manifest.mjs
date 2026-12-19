@@ -422,15 +422,17 @@ export function reconcileDeletionManifest(dataDir, db) {
       }
     }
     if (promoted > 0) writeManifestAtomic(dataDir, file, data);
+    // From here the manifest file may have been rewritten; a refusal below says so (the caller reports what changed).
+    const refuse = (message) => Object.assign(new Error(message), { manifestPromoted: promoted });
     const committedCount = committedEntryCount(data);
     const lastOp = lastCommittedOpId(data);
     if (!metaRow) {
       if (committedCount > 0) {
-        throw new Error('Deletion ledger checkpoint is missing while deletion history exists; verify and prepare the backup offline with prepareRestoredBackup before starting');
+        throw refuse('Deletion ledger checkpoint is missing while deletion history exists; verify and prepare the backup offline with prepareRestoredBackup before starting');
       }
       sqlite.prepare('INSERT OR REPLACE INTO deletion_ledger_meta (id, manifest_id, committed_count, last_op_id) VALUES (1, ?, 0, NULL)').run(data.manifestId);
     } else if (committedCount > metaRow.committed_count || (committedCount > 0 && metaRow.last_op_id !== lastOp)) {
-      throw new Error('Deletion ledger checkpoint in database is behind the deletion manifest; prepare the backup offline with prepareRestoredBackup before starting');
+      throw refuse('Deletion ledger checkpoint in database is behind the deletion manifest; prepare the backup offline with prepareRestoredBackup before starting');
     }
     return { manifestId: data.manifestId, promoted };
   });

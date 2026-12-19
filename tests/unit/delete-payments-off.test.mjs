@@ -20,7 +20,7 @@ test('I41-2: payments switched off after a checkout: deletion is refused without
     assert.ok(!me.json.billing, 'the page is not told that payments are on');
 
     const refused = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
-    assert.deepEqual([refused.status, refused.json.error], [503, 'billing_unavailable']);
+    assert.deepEqual([refused.status, refused.json.error, refused.json.reason], [503, 'billing_unavailable', 'payments_off'], 'the refusal carries its reason');
     assert.equal(stripe.requests.length, asked, 'nothing was asked of Stripe');
     assert.equal(w.db.sqlite.prepare('SELECT COUNT(*) AS n FROM family').get().n, familiesBefore, 'the family is still there');
   } finally {

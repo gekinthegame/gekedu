@@ -115,7 +115,8 @@ export async function withVerifiedBillingForDelete(c, q, onAuthorized) {
     if (!row) throw new HttpError(404, 'not_found');
     const hasStripeRefs = Boolean(row.customer_id || row.checkout_id || row.subscription_id);
     if (hasStripeRefs) {
-      if (!c.config.billing) throw new HttpError(503, 'billing_unavailable');
+      // The reason goes with the refusal: a page opened while payments were still on must not blame Stripe.
+      if (!c.config.billing) throw new HttpError(503, 'billing_unavailable', { reason: 'payments_off' });
       const checkout = row.checkout_id ? await expireOpenCheckout(c, row) : { subscription: null, customer: null };
       let subs;
       try {
