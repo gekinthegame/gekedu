@@ -1,0 +1,1774 @@
+diff --git a/api/src/app.js b/api/src/app.js
+index 0f6732af..c691193c 100644
+--- a/api/src/app.js
++++ b/api/src/app.js
+@@ -15,6 +15,7 @@
+ //   lessonMarking  the lesson checker's marking rules ({ TYPES }); without them a child can read a
+ //                  worksheet and no answer is taken (local server only)
+ //   stripeFetch    optional: takes the place of fetch for requests to Stripe (tests)
++//   homeLink       optional: the home Wi-Fi link, { codes, origin, here } (local server only; api/src/home-link.js)
+ //   localHome      optional: the first family created on this database is recorded as this
+ //                  computer's own family (local server only; no longer decides where lessons go)
+ //
+@@ -41,6 +42,7 @@ import { registerCurriculum } from './curriculum.js';
+ import { registerRecord } from './record.js';
+ import { endsIdle, idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
+ import { registerBilling, billingOverview } from './billing.js';
++import { registerHomeLink, closedOnHomeLink } from './home-link.js';
+ import { scoped, shared, crossFamily } from './scope.js';
+ 
+ const SESSION_COOKIE = 'gek_s';
+@@ -277,11 +279,13 @@ route('GET', '/api/session', PUBLIC, async (c) => {
+     deviceApproved: Boolean(c.device),
+     // A passkey from before the update can be used on this approved computer.
+     legacyPasskey: Boolean(legacy?.n),
+-    signupOpen: await signupOpen(c),
++    signupOpen: !c.env.homeLink?.here && await signupOpen(c),
+     operator: operator?.role ?? null,
+     operatorSessionId: operator?.publicId ?? null,
+     operatorIdle: operator?.role === 'operator' ? idleFor(c, operator) : null,
+     operatorSetUp: Boolean(await crossFamily(c.db, 'operator').first('SELECT 1 AS x FROM operator WHERE id = 1')),
++    // Only where there is a home Wi-Fi link: which side of it this request came in on.
++    ...(c.env.homeLink ? { homeLink: c.env.homeLink.here ? 'link' : 'computer' } : {}),
+   };
+ });
+ 
+@@ -921,6 +925,7 @@ registerCurriculum({ route, PARENT });
+ registerParentIdle({ route, PARENT, OPERATOR });
+ registerRecord({ route, PARENT });
+ registerBilling({ route, PUBLIC, PARENT, OPERATOR });
++registerHomeLink({ route, PUBLIC, PARENT, newChallengeRow, consumeChallenge, newKey, newSession, auditStmt, text });
+ registerLearning({ route, PARENT, STUDENT });
+ 
+ // request handling
+@@ -961,6 +966,8 @@ export async function handle(request, env) {
+   const tag = () => (c.session?.role === 'student' ? { [AS_HEADER]: `${c.session.familyId}.${c.session.childId}` } : {});
+   try {
+     if (!url.pathname.startsWith('/api/')) throw new HttpError(404, 'not_found');
++    // Over the home Wi-Fi link some routes do not exist at all (home-link.js).
++    if (env.homeLink?.here && closedOnHomeLink(url.pathname)) throw new HttpError(404, 'not_found');
+     if (origin !== null && !originAllowed) throw new HttpError(403, 'origin_not_allowed');
+     if (request.method === 'OPTIONS') {
+       return respond(204, null, {
+diff --git a/api/src/home-link.js b/api/src/home-link.js
+new file mode 100644
+index 00000000..9b25da96
+--- /dev/null
++++ b/api/src/home-link.js
+@@ -0,0 +1,161 @@
++// The home Wi-Fi link (docs/HOME_WIFI.md): a second, opt-in way to reach this computer's own server
++// from a phone or tablet on the same home network. Local server only; a hosted deployment never
++// supplies `env.homeLink`, and every route here then answers "not found".
++//
++// A passkey belongs to the name it was made on, so a passkey made on this computer (localhost) does
++// not sign in on the home link. A parent who is signed in on this computer asks for a one-time code,
++// reads it off this screen, and types it on the other device, which then makes its own passkey for
++// the same family. Nothing of the parent's sign-in here, passkeys, or recovery code changes.
++//
++// `env.homeLink` is { codes, origin, here }: the store below, the link's exact origin, and whether
++// this request arrived over the link (true) or on this computer (false).
++import { HttpError } from './http.js';
++import { randomBytes, sha256Hex } from './util.js';
++import { registrationOptions } from './webauthn.js';
++import { newlySignedIn } from './parent-idle.js';
++import { scoped, crossFamily } from './scope.js';
++
++export const HOME_LINK_CODE_MS = 5 * 60 * 1000;
++/** Wrong codes allowed before every waiting code is thrown away. A parent then asks for a new one. */
++export const HOME_LINK_WRONG_CODES = 5;
++// No 0/O, 1/I/L or U: the code is read off one screen and typed on another.
++const ALPHABET = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
++const CODE_LENGTH = 10;
++
++function newCode() {
++  let out = '';
++  // Bytes of 240 and over are skipped so that every letter is equally likely.
++  while (out.length < CODE_LENGTH) {
++    for (const b of randomBytes(CODE_LENGTH * 2)) {
++      if (b < 240 && out.length < CODE_LENGTH) out += ALPHABET[b % ALPHABET.length];
++    }
++  }
++  return `${out.slice(0, 5)}-${out.slice(5)}`;
++}
++const hashOf = (value) => sha256Hex(`home-link:${typeof value === 'string' ? value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40) : ''}`);
++
++/**
++ * Waiting codes, kept in this process only. Only a hash of a code is kept. Stopping the server
++ * forgets them all, which is safe: a parent asks for another.
++ */
++export function createHomeLinkCodes() {
++  const waiting = new Map();
++  let wrong = 0;
++  const live = (hash, now) => {
++    const entry = waiting.get(hash);
++    if (entry && entry.expiresAt <= now) waiting.delete(hash);
++    return waiting.get(hash) ?? null;
++  };
++  return {
++    // A family has at most one waiting code.
++    issue(hash, { familyId, sessionHash, now }) {
++      for (const [key, entry] of waiting) if (entry.familyId === familyId || entry.expiresAt <= now) waiting.delete(key);
++      waiting.set(hash, { familyId, sessionHash, expiresAt: now + HOME_LINK_CODE_MS });
++      return waiting.get(hash).expiresAt;
++    },
++    find: live,
++    /** Use a code up. It is gone whether or not what follows succeeds. */
++    take(hash, now) {
++      const entry = live(hash, now);
++      waiting.delete(hash);
++      return entry;
++    },
++    /** A code nobody was given. After a few, nothing that is waiting can be guessed any more. */
++    wrong() {
++      wrong += 1;
++      if (wrong < HOME_LINK_WRONG_CODES) return;
++      wrong = 0;
++      waiting.clear();
++    },
++    get size() { return waiting.size; },
++  };
++}
++
++/** What the home link never serves, whoever asks: joining, the operator, recovery, paying, and notices from other servers. */
++const CLOSED_PREFIXES = ['/api/operator/', '/api/signup/', '/api/stripe/', '/api/parent/billing/'];
++const CLOSED_PATHS = new Set(['/api/parent/recover', '/api/parent/home-link/code']);
++export const closedOnHomeLink = (pathname) => CLOSED_PATHS.has(pathname) || CLOSED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
++
++/** The parent sign-in that asked for the code must still be alive when the code is used. */
++const askerAlive = (c, entry) => ({
++  sql: "EXISTS (SELECT 1 FROM session WHERE token_hash = ? AND role = 'parent' AND family_id = ? AND expires_at > ? AND COALESCE(active_at, created_at) > ?)",
++  args: [entry.sessionHash, entry.familyId, c.now, c.now - c.config.parentIdleMs],
++});
++
++export function registerHomeLink({ route, PUBLIC, PARENT, newChallengeRow, consumeChallenge, newKey, newSession, auditStmt, text }) {
++  /** The home link, if this server has one. `overIt`: the route exists only for requests that came over the link. */
++  const link = (c, overIt) => {
++    const homeLink = c.env.homeLink;
++    if (!homeLink || (overIt && !homeLink.here)) throw new HttpError(404, 'not_found');
++    return homeLink;
++  };
++  const refuse = (homeLink) => {
++    homeLink.codes.wrong();
++    return new HttpError(400, 'code_invalid');
++  };
++  /** The waiting code named in the request, if its parent is still signed in on this computer. */
++  const waitingFor = async (c, homeLink) => {
++    const hash = await hashOf(c.body.code);
++    const entry = homeLink.codes.find(hash, c.now);
++    if (!entry) throw refuse(homeLink);
++    const alive = askerAlive(c, entry);
++    if (!await crossFamily(c.db, 'resolve-session').first(`SELECT 1 AS ok WHERE ${alive.sql}`, ...alive.args)) {
++      homeLink.codes.take(hash, c.now);
++      throw new HttpError(400, 'code_invalid');
++    }
++    return { hash, entry, alive };
++  };
++
++  // On this computer, signed in as a parent: a code to type on the phone or tablet. It is shown on
++  // this screen only; it is never put in a link, and never written to a log or to the database.
++  route('POST', '/api/parent/home-link/code', PARENT, async (c) => {
++    const homeLink = link(c, false);
++    const code = newCode();
++    const expiresAt = homeLink.codes.issue(await hashOf(code), { familyId: c.session.familyId, sessionHash: c.session.tokenHash, now: c.now });
++    await auditStmt(c, 'home_link_code_made').run();
++    return { code, link: homeLink.origin, expiresAt };
++  });
++
++  // On the home link, signed in as nobody: the code starts a new passkey for that parent's family.
++  route('POST', '/api/home-link/begin', PUBLIC, async (c) => {
++    const homeLink = link(c, true);
++    const { hash, entry } = await waitingFor(c, homeLink);
++    const db = scoped(c.db, { familyId: entry.familyId });
++    const parent = await db.first('SELECT user_handle FROM parent WHERE family_id = @family');
++    const ids = (await db.all('SELECT id FROM passkey WHERE family_id = @family')).map((r) => r.id);
++    const { id, challenge } = await newChallengeRow(c, 'register', { boundSession: `home-link:${hash}`, familyId: entry.familyId });
++    return { challengeId: id, publicKey: registrationOptions({ config: c.config, challenge, userHandle: parent.user_handle, existingIds: ids, name: 'Parent' }) };
++  });
++
++  route('POST', '/api/home-link/finish', PUBLIC, async (c) => {
++    const homeLink = link(c, true);
++    const label = text(c.body.label ?? 'Phone or tablet', 'label', 40);
++    const { hash, entry, alive } = await waitingFor(c, homeLink);
++    const row = await consumeChallenge(c, c.body.challengeId, ['register'], `home-link:${hash}`);
++    if (row.family_id !== entry.familyId) throw new HttpError(400, 'challenge_invalid');
++    const key = await newKey(c, row.challenge, 'passkey_rejected');
++    // The code is used up here, before anything is written, so it can never add a second passkey.
++    if (!homeLink.codes.take(hash, c.now)) throw new HttpError(400, 'code_invalid');
++    const familyId = entry.familyId;
++    const db = scoped(c.db, { familyId });
++    // Everything below is written only if the parent who asked is still signed in at that moment.
++    const session = await newSession(c, 'parent', c.config.parentSessionMs, { familyId, onlyIf: alive });
++    const made = 'EXISTS (SELECT 1 FROM session WHERE token_hash = ? AND family_id = @family)';
++    try {
++      const [created] = await c.db.batch([
++        session.statement,
++        db.stmt(`INSERT INTO passkey (id, owner, family_id, legacy, label, alg, public_jwk, sign_count, created_at) SELECT ?, 'family', @family, 0, ?, ?, ?, ?, ? WHERE ${made}`,
++          key.credentialId, label, key.alg, key.publicJwk, key.signCount, c.now, session.tokenHash),
++        db.stmt(`INSERT INTO audit_event (family_id, at, event, role, device_id, detail) SELECT @family, ?, 'home_link_passkey_added', 'parent', NULL, ? WHERE ${made}`,
++          c.now, label, session.tokenHash),
++      ]);
++      if (created.meta.changes !== 1) throw new HttpError(400, 'code_invalid');
++    } catch (err) {
++      // The credential id is already stored (by this or any other account). Same reply as any refusal.
++      if (/constraint/i.test(String(err?.message))) throw new HttpError(400, 'passkey_rejected');
++      throw err;
++    }
++    c.setCookies.push(session.setCookie);
++    return { ok: true, ...newlySignedIn(c, session) };
++  });
++}
+diff --git a/docs/HOME_WIFI.md b/docs/HOME_WIFI.md
+new file mode 100644
+index 00000000..92b94a63
+--- /dev/null
++++ b/docs/HOME_WIFI.md
+@@ -0,0 +1,111 @@
++# Home Wi-Fi link (CL-10)
++
++Status: source and synthetic tests only. Nothing here has been switched on, and no real network,
++name, certificate or device has been used. Switching it on, making a certificate and setting up a
++phone or tablet each need the owner's word.
++
++## What it is
++
++The local server (`tools/dev-server.mjs`) can open one extra door so that a phone or tablet on the
++home Wi-Fi reaches the same server, the same database and the same family as the computer. It is
++off unless all four settings are given. With none of them the server is exactly as before.
++
++| Setting | Meaning |
++| --- | --- |
++| `GEK_WIFI_HOST` | The one name the link answers to, a plain `.local` name |
++| `GEK_WIFI_ADDRESS` | This computer's own private home-network address (10.x, 172.16-31.x, 192.168.x); the link listens on it and nowhere else |
++| `GEK_WIFI_CERT`, `GEK_WIFI_KEY` | Full paths of the certificate and key for that name; the key readable by its owner only |
++| `GEK_WIFI_PORT` | Optional, 1024 to 65535; 8443 if not given |
++
++Some settings without the others, a public or foreign address, a name that is not `.local`, a
++certificate for another name, out of date, or not matching its key, a key others can read, or
++payments switched on: the server refuses to start, says why, and creates nothing.
++
++## What the link is
++
++- One HTTPS listener (TLS 1.2 or newer) bound to that one address. The two listeners on
++  `localhost` are unchanged and stay on the computer only.
++- The door (`tools/lib/wifi-link.mjs`): a caller whose address is outside the home network of that
++  address gets 403; a request whose `Host` is not exactly `name:port` gets 421. Both before
++  anything else is looked at.
++- One origin, `https://name:port`, serves the pages and the API together. That origin is the
++  link's only allowed origin and its passkey name (RP). A request from any other origin is refused
++  as everywhere else in the API.
++- Test controls and the `x-test-address` header are never read on the link.
++
++## What is not offered over the link
++
++These answer 404 `not_found` over the link, signed in or not (`closedOnHomeLink` in
++`api/src/home-link.js`):
++
++- `/api/signup/…` (new families), `/api/operator/…` (the operator), `/api/parent/recover`
++  (recovery code), `/api/stripe/…` and `/api/parent/billing/…` (payments),
++  `/api/parent/home-link/code` (asking for a code).
++
++`/api/session` says `signupOpen: false` over the link whatever the operator has set.
++
++## Adding a phone or tablet
++
++A passkey made on `localhost` cannot be used under the link's name, and the parent's existing
++sign-in, passkeys and recovery code must not change. So a device is added with a one-time code.
++
++1. On the computer, the signed-in parent chooses "Add a phone or tablet" on the parent's page
++   (`POST /api/parent/home-link/code`, parent only, computer only). The page shows the link's
++   address and a code of ten letters and digits.
++2. On the device, at the link's address, the parent sign-in page has "First time on this phone or
++   tablet?". The parent types the code (`POST /api/home-link/begin`, then the device makes a
++   passkey, then `POST /api/home-link/finish`). Both routes exist over the link only.
++3. The device is signed in as that parent, with its own passkey for the link's name. From then on
++   it signs in with "Sign in with passkey".
++
++Rules of the code:
++
++- It works once. Of two devices finishing with one code, one gets a passkey.
++- It ends after five minutes, also for a device that began in time.
++- It works only while the parent who asked is still signed in on the computer: sign-out or the
++  idle limit ends it, even in the moment the device finishes (the passkey and the device's sign-in
++  are written in one step that requires the asker's sign-in to still be there).
++- Asking again ends the family's earlier code.
++- After five wrong codes every waiting code is thrown away; the parent asks again.
++- It is kept in the server's memory only, as a hash; a restart ends it. It is not in the database,
++  the activity list, the server's output, any address, or the browser's storage. No migration.
++- A refused passkey does not use the code up.
++
++What is recorded: `home_link_code_made` and `home_link_passkey_added` in the family's activity
++list, without the code.
++
++## The pages
++
++- `site/js/home-link.js`: the card on the computer (`#home-link-card`, `#home-link-ask`,
++  `#home-link-address`, `#home-link-code`, `#home-link-hide`), the form over the link
++  (`#home-link-form`, `#home-link-input`, `#home-link-submit`), and the notice shown instead of
++  the operator's page over the link (`#home-link-closed`).
++- `/api/session` carries `homeLink: 'computer' | 'link'` only when there is a link; the pages draw
++  from that. Over the link the parent's page has no payments card and the sign-in page has no
++  recovery form and no "create a family account".
++- The look of these screens is plain; styling is Antigravity's.
++
++## Tests (all synthetic)
++
++- `tools/lib/wifi-listener.mjs` opens the listener; `tools/lib/wifi-link.mjs` holds the settings and the door.
++- `tests/unit/wifi-link.test.mjs` W1-W4: settings and the door.
++- `tests/unit/home-link.test.mjs` H1-H8: the code and the routes, with an in-memory database.
++- `tests/api/wifi-listener.test.mjs` L1-L5: the real server with the link on 127.0.0.1 (a switch
++  that exists only together with the test controls) and a certificate made for the run.
++- `tests/browser/home-link.e2e.mjs`: both screens in Chrome, the "phone" as a separate browser
++  context reaching the test name on 127.0.0.1.
++- `tests/wifi-removals.mjs`: each safeguard taken out in turn; a named test must fail.
++
++## Not checked by any of this
++
++- A real phone or tablet, a real `.local` name on the home network (whether a Pixel and an iPad
++  find it), and a real certificate they trust.
++- Whether each device's browser accepts a passkey for a `.local` name.
++- That a real passkey is only offered for the name it was made on (the test passkey signs for any
++  name; the server's own check of the name is tested).
++- The 403 for a caller outside the home network against a real outside caller (it is tested with
++  made-up addresses).
++- That the tests' own `x-test-address` header is ignored over the link (it is by the code; it exists
++  only together with the test controls, never in ordinary use, and no test observes it).
++- The code leaving the screen by itself when its five minutes end (the server refuses it then; the
++  page's timer is not tested).
+diff --git a/package.json b/package.json
+index 713b8acd..ae658888 100644
+--- a/package.json
++++ b/package.json
+@@ -33,6 +33,8 @@
+     "test:parent-idle-removals": "node tests/parent-idle-removals.mjs",
+     "test:billing-removals": "node tests/billing-removals.mjs",
+     "test:record-removals": "node tests/record-removals.mjs",
+-    "test:games-removals": "node tests/games-removals.mjs"
++    "test:games-removals": "node tests/games-removals.mjs",
++    "test:wifi": "node tests/browser/home-link.e2e.mjs",
++    "test:wifi-removals": "node tests/wifi-removals.mjs"
+   }
+ }
+diff --git a/site/js/app.js b/site/js/app.js
+index 9fd7c1ac..01bf33b1 100644
+--- a/site/js/app.js
++++ b/site/js/app.js
+@@ -4,6 +4,7 @@ import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded, checkpoint
+ import { h, show, someoneElseScreen, explain, act } from './ui.js';
+ import { studentHome, childIsLeaving } from './lesson.js';
+ import { dashboard, forgetShownChild } from './parent-home.js';
++import { addDeviceForm } from './home-link.js';
+ import { operatorView } from './operator-view.js';
+ import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
+ import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
+@@ -280,7 +281,8 @@ function signInScreen(session) {
+         h('span', { class: 'muted' }, ' Try this if the first button finds no passkey.')) : null,
+       error,
+     ),
+-    h('form', {
++    // Over the home Wi-Fi link the recovery code is not taken; a code from the computer adds this device instead.
++    session.homeLink === 'link' ? addDeviceForm(error, render) : h('form', {
+       class: 'card',
+       onsubmit: (e) => {
+         e.preventDefault();
+@@ -351,7 +353,7 @@ async function parentView() {
+     if (way === 'again') return parentView();
+     if (way === 'passkey') return signInScreen(session);
+     if (!watch('parent', session, sentAt)) return null;   // the reply came too late: the screen says so already
+-    return dashboard({ render, recoveryCodeScreen });
++    return dashboard({ render, recoveryCodeScreen, homeLink: session.homeLink });
+   }
+   stopWatching();
+   if (session.role === 'parent-recovery') return recoveryScreen();
+diff --git a/site/js/home-link.js b/site/js/home-link.js
+new file mode 100644
+index 00000000..0db783b1
+--- /dev/null
++++ b/site/js/home-link.js
+@@ -0,0 +1,66 @@
++// The home Wi-Fi link (docs/HOME_WIFI.md). On the computer a signed-in parent asks for a code;
++// on a phone or tablet, over the link, that code makes the device its own passkey. The code is
++// typed by hand: it is never put in an address, kept in the browser, or written to the console.
++import { api } from './api.js';
++import { h, act } from './ui.js';
++import { createPasskey } from './passkey.js';
++
++const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
++
++/** On the computer: the card where a parent gets a code for a phone or tablet. */
++export function homeLinkCard(error) {
++  const shown = h('div', { id: 'home-link-shown' });
++  let timer = null;
++  const hide = () => { clearTimeout(timer); shown.replaceChildren(); };
++  const ask = (e) => act(e.currentTarget, error, async () => {
++    hide();
++    const made = await api('POST', '/api/parent/home-link/code');
++    shown.replaceChildren(
++      h('p', {}, 'On the phone or tablet, joined to your home Wi-Fi, open this address:'),
++      h('p', {}, h('code', { id: 'home-link-address' }, made.link)),
++      h('p', {}, 'Choose “Add this phone or tablet” there and type this code:'),
++      h('p', {}, h('code', { class: 'secret', id: 'home-link-code' }, made.code)),
++      h('p', { class: 'muted', id: 'home-link-until' }, `It works once, until ${clock(made.expiresAt)}, and only while you stay signed in here. Asking for a new code ends this one.`),
++      h('button', { class: 'plain small', id: 'home-link-hide', type: 'button', onclick: hide }, 'Hide the code'),
++    );
++    // The code is taken off the screen when it has ended.
++    timer = setTimeout(hide, Math.max(0, made.expiresAt - Date.now()));
++  });
++  return h('section', { class: 'card', id: 'home-link-card' },
++    h('h2', {}, 'Phone or tablet at home'),
++    h('p', {}, 'A phone or tablet on your home Wi-Fi can sign in to your family with its own passkey. Nothing on this computer changes.'),
++    h('button', { class: 'plain', id: 'home-link-ask', onclick: ask }, 'Add a phone or tablet'),
++    shown,
++  );
++}
++
++/** Over the link: the form where the code from the computer makes this device its passkey. */
++export function addDeviceForm(error, render) {
++  const code = h('input', { type: 'text', id: 'home-link-input', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '16' });
++  const button = h('button', { id: 'home-link-submit', type: 'submit' }, 'Add this phone or tablet');
++  return h('form', {
++    class: 'card', id: 'home-link-form',
++    onsubmit: (e) => {
++      e.preventDefault();
++      act(button, error, async () => {
++        const typed = code.value;
++        const begin = await api('POST', '/api/home-link/begin', { code: typed });
++        const credential = await createPasskey(begin.publicKey);
++        await api('POST', '/api/home-link/finish', { code: typed, challengeId: begin.challengeId, credential, label: 'Phone or tablet' });
++        code.value = '';
++        await render();
++      });
++    },
++  },
++  h('h2', {}, 'First time on this phone or tablet?'),
++  h('p', {}, 'On the family computer, sign in as the parent and choose “Add a phone or tablet”. Type the code it shows here.'),
++  h('label', { for: 'home-link-input' }, 'Code from the computer'), code,
++  h('p', {}, button));
++}
++
++/** Over the link the operator's page is not offered. */
++export const notOverLink = () => [
++  h('h1', {}, 'Not on this address'),
++  h('p', { id: 'home-link-closed' }, 'The operator’s page is used on the family computer itself.'),
++  h('p', { class: 'muted' }, h('a', { href: '#/parent' }, 'Parent sign-in')),
++];
+diff --git a/site/js/operator-view.js b/site/js/operator-view.js
+index a04b2fe2..3e20a0e3 100644
+--- a/site/js/operator-view.js
++++ b/site/js/operator-view.js
+@@ -3,6 +3,7 @@
+ // no family's records. Moved out of app.js unchanged in behaviour; app.js routes here.
+ import { api } from './api.js';
+ import { h, show, when, act } from './ui.js';
++import { notOverLink } from './home-link.js';
+ import { operatorLibraryCard } from './studio.js';
+ import { operatorLessonsCard } from './lessons.js';
+ import { createPasskey, usePasskey } from './passkey.js';
+@@ -141,6 +142,7 @@ export async function operatorView(tools) {
+     return operatorHome(ctx);
+   }
+   stopWatching();
++  if (session.homeLink === 'link') return show(...notOverLink());
+   if (!session.operatorSetUp) return setUpScreen(ctx);
+   if (session.operator === 'operator-recovery') return newPasskeyScreen(ctx);
+   return signInScreen(ctx);
+diff --git a/site/js/parent-home.js b/site/js/parent-home.js
+index 07196882..4a0e12cb 100644
+--- a/site/js/parent-home.js
++++ b/site/js/parent-home.js
+@@ -8,6 +8,7 @@ import { parentLessonsCard } from './curriculum.js';
+ import { createPasskey } from './passkey.js';
+ import { billingCard } from './billing.js';
+ import { recordCard } from './record.js';
++import { homeLinkCard } from './home-link.js';
+ import { putAway, watchedSession, bringingCode } from './idle.js';
+ 
+ /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
+@@ -129,8 +130,9 @@ function passkeysCard({ me, error, refresh }) {
+ /**
+  * @param {() => Promise<void>} render draws the page again from the current state
+  * @param {(code: string, title: string) => void} recoveryCodeScreen shows a new recovery code once
++ * @param {'computer'|'link'|undefined} homeLink which side of the home Wi-Fi link this page is on, if there is one
+  */
+-export async function dashboard({ render, recoveryCodeScreen }) {
++export async function dashboard({ render, recoveryCodeScreen, homeLink }) {
+   const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
+   const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
+   shownChild = child?.id ?? null;
+@@ -146,7 +148,8 @@ export async function dashboard({ render, recoveryCodeScreen }) {
+     ),
+     error,
+ 
+-    billingCard(),
++    // Paying is done on the computer itself, not over the home Wi-Fi link.
++    homeLink === 'link' ? null : billingCard(),
+     lessons,
+     newLessons,
+     me.children.length > 1 ? h('p', { id: 'child-switch' }, 'Show the learning record of: ', me.children.map((k) => h('button', {
+@@ -159,6 +162,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
+     childrenCard(ctx),
+     devicesCard(ctx),
+     passkeysCard(ctx),
++    homeLink === 'computer' ? homeLinkCard(error) : null,
+ 
+     h('section', { class: 'card' },
+       h('h2', {}, 'Recovery code'),
+diff --git a/site/js/ui.js b/site/js/ui.js
+index 6414b46b..eb6d1687 100644
+--- a/site/js/ui.js
++++ b/site/js/ui.js
+@@ -67,6 +67,7 @@ export const MESSAGES = {
+   child_required: 'Choose which child first.',
+   too_many_attempts: 'Too many tries. Please wait a while before trying again.',
+   passkey_rejected: 'That passkey was not accepted.',
++  code_invalid: 'That code is not right, or it has ended. Ask for a new one on the family computer.',
+   challenge_invalid: 'That took too long. Please try again.',
+   recovery_rejected: 'That recovery code is not right.',
+   already_set_up: 'Setup has already been completed.',
+diff --git a/tests/api/families.test.mjs b/tests/api/families.test.mjs
+index 9269667e..c1fc0fec 100644
+--- a/tests/api/families.test.mjs
++++ b/tests/api/families.test.mjs
+@@ -135,6 +135,8 @@ const WHO = {
+   'GET /api/parent/curriculum': ['parent'], 'POST /api/parent/active': ['parent'], 'POST /api/operator/active': ['operator'],
+   'GET /api/parent/billing': ['parent'], 'POST /api/parent/billing/checkout': ['parent'], 'POST /api/parent/billing/portal': ['parent'], 'POST /api/parent/billing/refresh': ['parent'],
+   'PUT /api/operator/free-access': ['operator'], 'POST /api/stripe/webhook': 'anyone',
++  // The home Wi-Fi link (docs/HOME_WIFI.md): the parent's code on this computer; the two steps exist over the link only.
++  'POST /api/parent/home-link/code': ['parent'], 'POST /api/home-link/begin': 'anyone', 'POST /api/home-link/finish': 'anyone',
+   'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version/print': ['parent'],
+   // Part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a lesson to a child; the child opens its worksheet.
+   'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],
+diff --git a/tests/api/wifi-listener.test.mjs b/tests/api/wifi-listener.test.mjs
+new file mode 100644
+index 00000000..c1d9b759
+--- /dev/null
++++ b/tests/api/wifi-listener.test.mjs
+@@ -0,0 +1,122 @@
++// CL-10: the home Wi-Fi link as the real server offers it. The link listens on 127.0.0.1 only
++// (GEK_TEST_WIFI_LOOPBACK), with a certificate made for this test: no real network, name or device.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
++import http from 'node:http';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { runServer } from '../helpers/server.mjs';
++import { Browser, openSignup, signUp } from '../helpers/client.mjs';
++import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
++import { makeCertificate, wifiEnv, wifiRequest, WIFI_HOST } from '../helpers/wifi.mjs';
++
++const dir = mkdtempSync(path.join(tmpdir(), 'gek-wifi-api-'));
++const files = makeCertificate(dir);
++let server;
++test.before(async () => { server = await runServer({ env: wifiEnv(files) }); });
++test.after(async () => { await server?.stop(); rmSync(dir, { recursive: true, force: true }); });
++/** Try to start with these settings. Returns what the refused start said and what it left in its data folder. */
++const exitOf = async (env) => {
++  const data = mkdtempSync(path.join(dir, 'data-'));
++  let started = null;
++  try {
++    started = await runServer({ env, args: ['--site-port', '0', '--api-port', '0', '--data', data] });
++  } catch (err) {
++    return { code: Number(/server exited with code (\d+)/.exec(err.message)?.[1]), output: err.message, left: readdirSync(data) };
++  }
++  await started.stop();
++  throw new Error('the server started');
++};
++
++test('L1: without its settings the server has no home link, exactly as before', async () => {
++  const plain = await runServer();
++  try {
++    assert.equal('wifiOrigin' in plain, false);
++    assert.doesNotMatch(plain.output(), /Wi-Fi/);
++  } finally { await plain.stop(); }
++});
++
++test('L2: with its settings the link serves the site and the API as one origin, by its exact name only', async () => {
++  const port = new URL(server.wifiOrigin).port;
++  assert.equal(server.wifiOrigin, `https://${WIFI_HOST}:${port}`);
++  const page = await wifiRequest(server, files, '/');
++  assert.equal(page.status, 200);
++  assert.match(page.headers['content-type'], /text\/html/);
++  assert.equal((await wifiRequest(server, files, '/config.js')).text, `export const API_ORIGIN = ${JSON.stringify(server.wifiOrigin)};\n`);
++  assert.deepEqual((await wifiRequest(server, files, '/api/health')).json, { ok: true });
++  // The computer's own two addresses are as they were.
++  assert.equal(await (await fetch(`${server.siteOrigin}/config.js`)).text(), `export const API_ORIGIN = ${JSON.stringify(server.apiOrigin)};\n`);
++  assert.equal((await fetch(`${server.apiOrigin}/api/health`)).status, 200);
++
++  for (const host of [`127.0.0.1:${port}`, `localhost:${port}`, WIFI_HOST, `${WIFI_HOST}:8443`, `evil.example:${port}`, `${WIFI_HOST.toUpperCase()}:${port}`]) {
++    for (const pathName of ['/', '/config.js', '/api/health']) {
++      const res = await wifiRequest(server, files, pathName, { host });
++      assert.deepEqual([res.status, res.text], [421, 'wrong host'], `${host} ${pathName}`);
++    }
++  }
++  // Not over plain HTTP.
++  await assert.rejects(new Promise((resolve, reject) => {
++    http.get({ host: '127.0.0.1', port, path: '/api/health', headers: { host: `${WIFI_HOST}:${port}` } }, (res) => { res.resume(); res.on('end', () => (res.statusCode === 200 ? resolve() : reject(new Error(`status ${res.statusCode}`)))); }).on('error', reject);
++  }));
++});
++
++test('L3: over the real link a parent\'s code adds a phone, and joining, the operator and recovery are not there', async () => {
++  const origin = server.wifiOrigin;
++  await openSignup(new Browser(server));
++  const mac = new Browser(server);
++  await signUp(mac, new SoftAuthenticator());
++  const made = await mac.post('/api/parent/home-link/code');
++  assert.equal(made.status, 200, JSON.stringify(made.json));
++  assert.equal(made.json.link, origin);
++  assert.doesNotMatch(server.output(), new RegExp(made.json.code), 'the code is not printed by the server');
++
++  const post = (pathName, body, headers = {}) => wifiRequest(server, files, pathName, { method: 'POST', body, headers: { origin, ...headers } });
++  for (const pathName of ['/api/signup/begin', '/api/operator/login/begin', '/api/operator/setup/begin', '/api/parent/recover', '/api/parent/home-link/code', '/api/stripe/webhook']) {
++    assert.deepEqual([(await post(pathName, {})).status, (await post(pathName, {})).json], [404, { error: 'not_found' }], pathName);
++  }
++  assert.equal((await post('/api/home-link/begin', { code: made.json.code }, { origin: server.siteOrigin })).json.error, 'origin_not_allowed');
++  assert.equal((await mac.post('/api/home-link/begin', { code: made.json.code })).status, 404, 'not on the computer\'s own address');
++
++  const begin = await post('/api/home-link/begin', { code: made.json.code });
++  assert.equal(begin.status, 200, begin.text);
++  assert.equal(begin.json.publicKey.rp.id, WIFI_HOST);
++  const credential = await new SoftAuthenticator().create(begin.json.publicKey, origin);
++  const finish = await post('/api/home-link/finish', { code: made.json.code, challengeId: begin.json.challengeId, credential });
++  assert.equal(finish.status, 200, finish.text);
++  const cookie = finish.headers['set-cookie'].find((line) => line.startsWith('gek_s='));
++  assert.match(cookie, /; Secure/);
++  const me = await wifiRequest(server, files, '/api/parent/me', { headers: { cookie: cookie.split(';')[0] } });
++  assert.equal(me.json.family, mac.familyId);
++  assert.equal((await mac.get('/api/parent/me')).status, 200, 'the parent on the computer is still signed in');
++  assert.equal((await post('/api/home-link/begin', { code: made.json.code })).json.error, 'code_invalid', 'the code worked once');
++});
++
++test('L4: a wrong or partial setting, or payments switched on, stops the start and changes nothing', async () => {
++  const partial = await exitOf({ GEK_WIFI_HOST: WIFI_HOST });
++  assert.equal(partial.code, 2);
++  assert.match(partial.output, /GEK_WIFI_ADDRESS is missing[\s\S]*GEK_WIFI_CERT is missing[\s\S]*GEK_WIFI_KEY is missing[\s\S]*Nothing was changed/);
++  assert.deepEqual(partial.left, [], 'no lock, lease or database was made');
++
++  const real = await exitOf({ ...wifiEnv(files), GEK_WIFI_ADDRESS: '8.8.8.8' });
++  assert.equal(real.code, 2);
++  assert.match(real.output, /must be a private home-network address/);
++  // Loopback is refused unless the tests' own switch is on.
++  const loop = await exitOf({ ...wifiEnv(files), GEK_TEST_WIFI_LOOPBACK: '' });
++  assert.equal(loop.code, 2);
++  assert.match(loop.output, /must be a private home-network address/);
++
++  const paying = await exitOf({ ...wifiEnv(files), BILLING: 'test', STRIPE_SECRET_KEY: 'sk_test_abc', STRIPE_WEBHOOK_SECRET: 'whsec_abc', STRIPE_PRICE: 'price_abc' });
++  assert.equal(paying.code, 2);
++  assert.match(paying.output, /cannot be on while payments are on/);
++  assert.equal(paying.left.includes('gek.sqlite'), false, 'the database was not made');
++});
++
++test('L5: stopping the server closes the link with it', async () => {
++  const s = await runServer({ env: wifiEnv(files) });
++  const dataDir = s.dataDir;
++  assert.equal((await wifiRequest(s, files, '/api/health')).status, 200);
++  await s.stop();
++  await assert.rejects(wifiRequest(s, files, '/api/health'), /ECONNREFUSED/);
++  assert.equal(existsSync(dataDir), false);
++});
+diff --git a/tests/browser/home-link.e2e.mjs b/tests/browser/home-link.e2e.mjs
+new file mode 100644
+index 00000000..9312c38a
+--- /dev/null
++++ b/tests/browser/home-link.e2e.mjs
+@@ -0,0 +1,163 @@
++#!/usr/bin/env node
++// Browser check of the home Wi-Fi link's two screens (docs/HOME_WIFI.md), in real Chrome: the
++// signed-in parent on the computer gets a code, and a second, separate browser adds itself over the
++// link by typing it. The link listens on 127.0.0.1 with a certificate made for this run; no real
++// network, name or device is used.
++//
++//   node tests/browser/home-link.e2e.mjs [--headed]
++import assert from 'node:assert/strict';
++import { mkdtempSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { requireChrome, launchChrome, stepRunner } from '../helpers/chrome.mjs';
++import { runServer, sleep } from '../helpers/server.mjs';
++import { Browser, openSignup, signUp } from '../helpers/client.mjs';
++import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
++import { makeCertificate, wifiEnv, chromeForWifi } from '../helpers/wifi.mjs';
++
++requireChrome();
++const { steps, step } = stepRunner();
++const cleanup = [];
++let failed = false;
++const dir = mkdtempSync(path.join(tmpdir(), 'gek-wifi-e2e-'));
++cleanup.push(() => rmSync(dir, { recursive: true, force: true }));
++
++try {
++  const files = makeCertificate(dir);
++  const browser = await launchChrome({ args: chromeForWifi(files) });
++  cleanup.push(() => browser.close());
++  console.log(`Browser: ${browser.version.product}\n`);
++  const server = await runServer({ env: wifiEnv(files) });
++  cleanup.push(() => server.stop());
++  const link = server.wifiOrigin;
++  await openSignup(new Browser(server));
++  const parent = new Browser(server);
++  await signUp(parent, new SoftAuthenticator());
++
++  const mac = await browser.openPage('family computer');
++  await mac.send('Network.setCookie', { name: 'gek_s', value: parent.cookies.get('gek_s'), url: server.apiOrigin, path: '/', httpOnly: true, sameSite: 'Lax' });
++  // The phone is another browser altogether: it shares no cookie and no passkey with the computer.
++  const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
++  const phone = await browser.openPage('phone', browserContextId);
++  const codes = [];
++  // Everything any page writes to its console in this run.
++  const consoleLines = [];
++  browser.cdp.listeners.push((msg) => { if (msg.method === 'Runtime.consoleAPICalled') consoleLines.push(JSON.stringify(msg.params.args)); });
++  const askCode = async () => {
++    await mac.click('#home-link-ask');
++    await mac.waitFor('#home-link-code');
++    codes.push(await mac.text('#home-link-code'));
++    return codes.at(-1);
++  };
++  const enter = async (code) => { await phone.type('#home-link-input', code); await phone.click('#home-link-submit'); };
++
++  await step('the parent on the computer has a button that shows a code and the link\'s address', async () => {
++    await mac.goto(`${server.siteOrigin}/#/parent`);
++    await mac.waitFor('#home-link-card');
++    assert.equal(await mac.text('#home-link-code'), null, 'no code before it is asked for');
++    const code = await askCode();
++    assert.match(code, /^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
++    assert.equal(await mac.text('#home-link-address'), link);
++    assert.match(await mac.text('#home-link-until'), /works once, until \d/);
++    await mac.click('#home-link-hide');
++    await mac.waitFor('#home-link-code', { gone: true });
++    assert.notEqual(await askCode(), code, 'asking again gives another code');
++  });
++
++  await step('over the link the sign-in page asks for the code and offers no recovery, joining or operator', async () => {
++    await phone.goto(`${link}/#/parent`);
++    await phone.waitFor('#home-link-form');
++    assert.equal(await phone.eval("Boolean(document.querySelector('#recovery-input, #to-signup, #home-link-card'))"), false);
++    await phone.hash('#/operator');
++    await phone.waitFor('#home-link-closed');
++    assert.equal(await phone.eval("Boolean(document.querySelector('#operator-setup, input, button'))"), false);
++    await phone.hash('#/signup');
++    await phone.waitFor('#signup-closed');
++    await phone.hash('#/parent');
++    await phone.waitFor('#home-link-form');
++    // The computer's own sign-in page is as it was.
++    const other = await browser.openPage('another tab', (await browser.cdp.send('Target.createBrowserContext')).browserContextId);
++    await other.goto(`${server.siteOrigin}/#/parent`);
++    await other.waitFor('#recovery-input');
++    assert.equal(await other.eval("Boolean(document.querySelector('#home-link-form'))"), false);
++  });
++
++  await step('a wrong code and the replaced code are refused in plain words, and nothing is made', async () => {
++    for (const wrong of ['AAAAA-AAAAA', codes[0]]) {
++      await enter(wrong);
++      await phone.waitForText('#parent-error', /That code is not right, or it has ended/);
++      await phone.goto(`${link}/#/parent`);
++      await phone.waitFor('#home-link-form');
++    }
++    const { credentials } = await phone.send('WebAuthn.getCredentials', { authenticatorId: phone.authenticatorId });
++    assert.equal(credentials.length, 0);
++  });
++
++  await step('the right code gives the phone its own passkey and the parent\'s page; the computer stays signed in', async () => {
++    await enter(codes[1].toLowerCase());
++    await phone.waitFor('#dashboard-title');
++    const { credentials } = await phone.send('WebAuthn.getCredentials', { authenticatorId: phone.authenticatorId });
++    assert.deepEqual(credentials.map((c) => c.rpId), ['gek-test.local']);
++    assert.equal(await phone.eval("document.querySelectorAll('#passkey-list li').length"), 2);
++    assert.equal(await phone.eval("Boolean(document.querySelector('#home-link-card'))"), false, 'no code is asked for over the link');
++    const asked = (page) => page.eval("performance.getEntriesByType('resource').some((r) => new URL(r.name).pathname.startsWith('/api/parent/billing'))");
++    assert.deepEqual([await asked(phone), await asked(mac)], [false, true], 'paying is asked about on the computer only');
++    await mac.reload();
++    await mac.waitFor('#dashboard-title');
++    assert.equal(await mac.eval("document.querySelectorAll('#passkey-list li').length"), 2);
++    assert.equal(await mac.text('#home-link-code'), null, 'the code is not shown again after a reload');
++  });
++
++  await step('the phone signs out and in again with its passkey', async () => {
++    await phone.click('#parent-logout');
++    await phone.waitFor('#parent-signin');
++    await phone.click('#parent-signin');
++    await phone.waitFor('#dashboard-title');
++  });
++
++  await step('a used code does not work again, and a code stops when the parent signs out on the computer', async () => {
++    await phone.click('#parent-logout');
++    await phone.waitFor('#home-link-form');
++    await enter(codes[1]);
++    await phone.waitForText('#parent-error', /That code is not right, or it has ended/);
++    const waiting = await askCode();
++    await mac.click('#parent-logout');
++    await mac.waitFor('#parent-signin');
++    await phone.goto(`${link}/#/parent`);
++    await enter(waiting);
++    await phone.waitForText('#parent-error', /That code is not right, or it has ended/);
++  });
++
++  await step('no code was put in an address, kept by the browser, or printed', async () => {
++    await sleep(100);
++    for (const page of [mac, phone]) {
++      const kept = await page.eval('JSON.stringify([location.href, document.cookie, { ...localStorage }, { ...sessionStorage }, performance.getEntriesByType("resource").map((r) => r.name)])');
++      for (const code of codes) assert.equal(kept.toUpperCase().includes(code), false, `${page.name} kept a code`);
++      assert.deepEqual(page.problems, [], `${page.name} reported problems`);
++    }
++    for (const code of codes) assert.equal(`${server.output()}\n${consoleLines.join('\n')}`.toUpperCase().includes(code), false, 'the server or a page printed a code');
++  });
++
++  await step('with no home link set up, neither screen is there', async () => {
++    const plain = await runServer();
++    cleanup.push(() => plain.stop());
++    await openSignup(new Browser(plain));
++    const family = new Browser(plain);
++    await signUp(family, new SoftAuthenticator());
++    const tab = await browser.openPage('plain', (await browser.cdp.send('Target.createBrowserContext')).browserContextId);
++    await tab.goto(`${plain.siteOrigin}/#/parent`);
++    await tab.waitFor('#recovery-input');
++    assert.equal(await tab.eval("Boolean(document.querySelector('#home-link-form'))"), false);
++    await tab.send('Network.setCookie', { name: 'gek_s', value: family.cookies.get('gek_s'), url: plain.apiOrigin, path: '/', httpOnly: true, sameSite: 'Lax' });
++    await tab.reload();
++    await tab.waitFor('#dashboard-title');
++    assert.equal(await tab.eval("Boolean(document.querySelector('#home-link-card'))"), false);
++  });
++} catch (err) {
++  failed = true;
++  console.error(`\n${err.stack ?? err}`);
++} finally {
++  for (const undo of cleanup.reverse()) { try { await undo(); } catch { /* the run is over either way */ } }
++}
++console.log(failed ? '\nFAILED' : `\nAll ${steps.length} steps passed.`);
++process.exit(failed ? 1 : 0);
+diff --git a/tests/helpers/chrome.mjs b/tests/helpers/chrome.mjs
+index eeaa2849..a356a840 100644
+--- a/tests/helpers/chrome.mjs
++++ b/tests/helpers/chrome.mjs
+@@ -140,12 +140,12 @@ export class Page {
+   }
+ }
+ 
+-/** Start Chrome with a throwaway profile. Returns { cdp, version, openPage, close }. */
+-export async function launchChrome() {
++/** Start Chrome with a throwaway profile. Returns { cdp, version, openPage, close }. `args`: more switches for this run only. */
++export async function launchChrome({ args = [] } = {}) {
+   const profile = mkdtempSync(path.join(tmpdir(), 'gek-chrome-'));
+   const chrome = spawn(CHROME, [
+     ...(HEADED ? [] : ['--headless=new']), '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--window-size=1100,900', 'about:blank',
++    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--window-size=1100,900', ...args, 'about:blank',
+   ], { stdio: 'ignore' });
+   const close = async () => {
+     chrome.kill('SIGKILL');
+diff --git a/tests/helpers/wifi.mjs b/tests/helpers/wifi.mjs
+new file mode 100644
+index 00000000..863b677f
+--- /dev/null
++++ b/tests/helpers/wifi.mjs
+@@ -0,0 +1,62 @@
++// Helpers for the home Wi-Fi link's tests. Nothing here listens on a real network: the link under
++// test is on 127.0.0.1, and its certificate is made for the test and thrown away with its folder.
++import { spawnSync } from 'node:child_process';
++import { createHash, X509Certificate } from 'node:crypto';
++import { chmodSync, readFileSync } from 'node:fs';
++import https from 'node:https';
++import path from 'node:path';
++
++export const WIFI_HOST = 'gek-test.local';
++
++/** A self-signed certificate and key for `host` in `dir`. Returns their absolute paths. */
++export function makeCertificate(dir, host = WIFI_HOST, { name = 'wifi', days = 2 } = {}) {
++  const cert = path.join(dir, `${name}-cert.pem`);
++  const key = path.join(dir, `${name}-key.pem`);
++  const made = spawnSync('openssl', [
++    'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-days', String(days),
++    '-keyout', key, '-out', cert, '-subj', `/CN=${host}`, '-addext', `subjectAltName=DNS:${host}`,
++  ], { encoding: 'utf8' });
++  if (made.status !== 0) throw new Error(`openssl could not make a test certificate: ${made.stderr}`);
++  chmodSync(key, 0o600);
++  return { cert, key };
++}
++
++/** The settings that switch the link on for a test server, on this computer alone. */
++export const wifiEnv = (files, extra = {}) => ({
++  GEK_TEST_WIFI_LOOPBACK: '1', GEK_WIFI_HOST: WIFI_HOST, GEK_WIFI_ADDRESS: '127.0.0.1', GEK_WIFI_PORT: '0',
++  GEK_WIFI_CERT: files.cert, GEK_WIFI_KEY: files.key, ...extra,
++});
++
++/**
++ * One request to the link of a running test server, as a device that trusts the test certificate
++ * and found the computer by its name. `host` replaces the Host header, to act as a wrong name.
++ */
++export function wifiRequest(server, files, pathName, { method = 'GET', headers = {}, body, host } = {}) {
++  const { port, hostname } = new URL(server.wifiOrigin);
++  return new Promise((resolve, reject) => {
++    const req = https.request({
++      host: '127.0.0.1', port, path: pathName, method, servername: hostname, ca: readFileSync(files.cert),
++      headers: { host: host ?? `${hostname}:${port}`, ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...headers },
++    }, (res) => {
++      const chunks = [];
++      res.on('data', (chunk) => chunks.push(chunk));
++      res.on('end', () => {
++        const text = Buffer.concat(chunks).toString('utf8');
++        let json = null;
++        try { json = JSON.parse(text); } catch { /* not JSON */ }
++        resolve({ status: res.statusCode, headers: res.headers, text, json });
++      });
++    });
++    req.on('error', reject);
++    req.end(body === undefined ? undefined : JSON.stringify(body));
++  });
++}
++
++/**
++ * Switches that let the tests' own Chrome reach the link on this computer: the test name leads to
++ * 127.0.0.1, and this one test certificate (by the fingerprint of its key) counts as trusted.
++ */
++export function chromeForWifi(files, host = WIFI_HOST) {
++  const key = new X509Certificate(readFileSync(files.cert)).publicKey.export({ type: 'spki', format: 'der' });
++  return [`--host-resolver-rules=MAP ${host} 127.0.0.1`, `--ignore-certificate-errors-spki-list=${createHash('sha256').update(key).digest('base64')}`];
++}
+diff --git a/tests/unit/home-link.test.mjs b/tests/unit/home-link.test.mjs
+new file mode 100644
+index 00000000..11e90ef8
+--- /dev/null
++++ b/tests/unit/home-link.test.mjs
+@@ -0,0 +1,284 @@
++// CL-10: adding a phone or tablet over the home Wi-Fi link (api/src/home-link.js). The whole API is
++// called directly with an in-memory database; no listener is opened and no real name is used.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { DirectBrowser, memoryDatabase, gatedDatabase, waitForGate, config as macConfig } from '../helpers/direct.mjs';
++import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
++import { signUp, parentLogin } from '../helpers/client.mjs';
++import { validateConfig } from '../../api/src/config.js';
++import { createHomeLinkCodes, closedOnHomeLink, HOME_LINK_CODE_MS, HOME_LINK_WRONG_CODES } from '../../api/src/home-link.js';
++import { routeTable } from '../../api/src/app.js';
++
++const LINK = 'https://gek-test.local:8443';
++const linkConfig = validateConfig({ SITE_ORIGINS: LINK, SIGNUP: 'closed' });
++
++/** One home with the link on: a parent signed in on the computer, another family beside it. */
++async function home() {
++  const db = memoryDatabase({ library: 'empty' });
++  const clock = { t: Date.now() };
++  const codes = createHomeLinkCodes();
++  const onMac = () => { const b = new DirectBrowser(db, clock); b.env = { homeLink: { codes, origin: LINK, here: false } }; return b; };
++  const onLink = () => {
++    const b = new DirectBrowser(db, clock);
++    b.origin = LINK; b.api = LINK;
++    b.env = { config: linkConfig, homeLink: { codes, origin: LINK, here: true } };
++    return b;
++  };
++  const mac = onMac();
++  const macKey = new SoftAuthenticator();
++  await signUp(mac, macKey);
++  const other = onMac();
++  await signUp(other, new SoftAuthenticator());
++  const rowsOf = (table, family = mac.familyId) => db.sqlite.prepare(`SELECT * FROM ${table} WHERE family_id = ? ORDER BY 1`).all(family).map((r) => ({ ...r }));
++  const askCode = async (browser = mac) => { const res = await browser.post('/api/parent/home-link/code'); assert.equal(res.status, 200, JSON.stringify(res.json)); return res.json.code; };
++  /** The phone's two steps. Returns the last reply and the phone's new passkey. */
++  const enroll = async (phone, code, { key = new SoftAuthenticator(), finishCode = code } = {}) => {
++    const begin = await phone.post('/api/home-link/begin', { code });
++    if (begin.status !== 200) return { reply: begin, key };
++    const credential = await key.create(begin.json.publicKey, LINK);
++    return { reply: await phone.post('/api/home-link/finish', { code: finishCode, challengeId: begin.json.challengeId, credential, label: 'Pixel' }), key, begin };
++  };
++  return { db, clock, codes, onMac, onLink, mac, macKey, other, rowsOf, askCode, enroll };
++}
++const invalid = (res, why) => assert.deepEqual([res.status, res.json], [400, { error: 'code_invalid' }], why);
++
++test('H1: a code from the signed-in parent lets a phone make its own passkey and sign in over the link', async () => {
++  const h = await home();
++  try {
++    const made = await h.mac.post('/api/parent/home-link/code');
++    assert.equal(made.status, 200);
++    assert.match(made.json.code, /^[A-HJKMNP-TV-Z2-9]{5}-[A-HJKMNP-TV-Z2-9]{5}$/);
++    assert.equal(made.json.link, LINK);
++    assert.equal(made.json.expiresAt, h.clock.t + HOME_LINK_CODE_MS);
++    assert.ok(!JSON.stringify(h.db.sqlite.prepare('SELECT * FROM audit_event').all()).includes(made.json.code), 'the code is not written to the database');
++
++    const phone = h.onLink();
++    const { reply, key, begin } = await h.enroll(phone, made.json.code.toLowerCase().replace('-', ' '));
++    assert.equal(begin.json.publicKey.rp.id, 'gek-test.local');
++    assert.equal(reply.status, 200, JSON.stringify(reply.json));
++    assert.match(reply.headers.get('set-cookie'), /gek_s=[^;]+;.*Secure/i);
++    const me = await phone.get('/api/parent/me');
++    assert.equal(me.json.family, h.mac.familyId);
++    assert.equal(me.json.children[0].id, h.mac.childId);
++    assert.equal((await phone.get(`/api/parent/children/${h.other.childId}/record`)).status, 404, 'another family stays out of reach');
++
++    // Signing out and in again on the phone works with the phone's own passkey.
++    assert.equal((await phone.post('/api/logout')).status, 200);
++    assert.equal((await parentLogin(phone, key)).status, 200);
++    // A real passkey is only offered by its device for the name it was made on. The software one used
++    // here signs for any name, so that separation is a check for the real devices, not for this test.
++    const events = h.rowsOf('audit_event').map((e) => e.event);
++    assert.ok(events.includes('home_link_code_made') && events.includes('home_link_passkey_added'));
++  } finally { h.db.close(); }
++});
++
++test('H2: nothing of the parent on the computer changes: sign-in, passkey and recovery code stay', async () => {
++  const h = await home();
++  try {
++    const before = { parent: h.rowsOf('parent'), sessions: h.rowsOf('session').length, keys: h.rowsOf('passkey') };
++    const phone = h.onLink();
++    assert.equal((await h.enroll(phone, await h.askCode())).reply.status, 200);
++    assert.equal((await h.mac.get('/api/parent/me')).status, 200, 'the parent on the computer is still signed in');
++    assert.deepEqual(h.rowsOf('parent'), before.parent, 'the recovery code and the parent are unchanged');
++    assert.equal(h.rowsOf('session').length, before.sessions + 1, 'one sign-in more, none fewer');
++    for (const key of before.keys) assert.deepEqual(h.rowsOf('passkey').find((k) => k.id === key.id), key, 'the passkey made on the computer is unchanged');
++    assert.equal(h.rowsOf('passkey').length, before.keys.length + 1);
++    assert.equal((await parentLogin(h.onMac(), h.macKey)).status, 200, 'the computer\'s passkey still signs in on the computer');
++    assert.equal(h.rowsOf('passkey', h.other.familyId).length, 1, 'the other family has no new passkey');
++  } finally { h.db.close(); }
++});
++
++test('H3: a code works once', async () => {
++  const h = await home();
++  try {
++    const code = await h.askCode();
++    assert.equal((await h.enroll(h.onLink(), code)).reply.status, 200);
++    invalid((await h.enroll(h.onLink(), code)).reply, 'the same code a second time');
++    assert.equal(h.codes.size, 0);
++    assert.equal(h.rowsOf('passkey').length, 2);
++
++    // Two devices begin with one code; only the first to finish gets a passkey.
++    const again = await h.askCode();
++    const [first, second] = [h.onLink(), h.onLink()];
++    const begins = [await first.post('/api/home-link/begin', { code: again }), await second.post('/api/home-link/begin', { code: again })];
++    const keys = [new SoftAuthenticator(), new SoftAuthenticator()];
++    const finish = async (phone, i) => phone.post('/api/home-link/finish', { code: again, challengeId: begins[i].json.challengeId, credential: await keys[i].create(begins[i].json.publicKey, LINK) });
++    const replies = await Promise.all([finish(first, 0), finish(second, 1)]);
++    assert.deepEqual(replies.map((r) => r.status).sort(), [200, 400]);
++    assert.equal(h.rowsOf('passkey').length, 3);
++  } finally { h.db.close(); }
++});
++
++test('H4: a code ends after five minutes, and asking again replaces the one before', async () => {
++  const h = await home();
++  try {
++    const old = await h.askCode();
++    h.clock.t += HOME_LINK_CODE_MS - 1000;
++    assert.equal((await h.onLink().post('/api/home-link/begin', { code: old })).status, 200, 'still good just before the end');
++    h.clock.t += 1000;
++    invalid(await h.onLink().post('/api/home-link/begin', { code: old }), 'at five minutes');
++
++    // A phone that began in time cannot finish late either.
++    const late = await h.askCode();
++    const phone = h.onLink();
++    const begin = await phone.post('/api/home-link/begin', { code: late });
++    const credential = await new SoftAuthenticator().create(begin.json.publicKey, LINK);
++    h.clock.t += HOME_LINK_CODE_MS;
++    assert.equal((await h.mac.post('/api/parent/active', { session: (await h.mac.get('/api/session')).json.sessionId })).status, 200);
++    invalid(await phone.post('/api/home-link/finish', { code: late, challengeId: begin.json.challengeId, credential }), 'finished after the end');
++
++    const first = await h.askCode();
++    const second = await h.askCode();
++    assert.notEqual(first, second);
++    invalid(await h.onLink().post('/api/home-link/begin', { code: first }), 'the replaced code');
++    assert.equal((await h.enroll(h.onLink(), second)).reply.status, 200);
++    assert.equal(h.rowsOf('passkey').length, 2);
++  } finally { h.db.close(); }
++});
++
++test('H5: the code stops working when the parent who asked is no longer signed in on the computer', async () => {
++  const h = await home();
++  try {
++    const signedOut = await h.askCode();
++    assert.equal((await h.mac.post('/api/logout')).status, 200);
++    invalid(await h.onLink().post('/api/home-link/begin', { code: signedOut }), 'after sign-out');
++    assert.equal(h.codes.size, 0);
++
++    // Signed out between the phone's two steps: nothing is written.
++    assert.equal((await parentLogin(h.mac, h.macKey)).status, 200);
++    const code = await h.askCode();
++    const phone = h.onLink();
++    const begin = await phone.post('/api/home-link/begin', { code });
++    const credential = await new SoftAuthenticator().create(begin.json.publicKey, LINK);
++    assert.equal((await h.mac.post('/api/logout')).status, 200);
++    invalid(await phone.post('/api/home-link/finish', { code, challengeId: begin.json.challengeId, credential }), 'signed out in between');
++    assert.equal(h.rowsOf('passkey').length, 1);
++    assert.equal((await phone.get('/api/parent/me')).status, 401);
++
++    // Signed out in the very moment the phone's passkey is being written: still nothing is written.
++    assert.equal((await parentLogin(h.mac, h.macKey)).status, 200);
++    const raced = await h.askCode();
++    const racer = h.onLink();
++    const started = await racer.post('/api/home-link/begin', { code: raced });
++    const racing = await new SoftAuthenticator().create(started.json.publicKey, LINK);
++    const gate = gatedDatabase(h.db, (statements) => statements[0].sql.includes('INSERT INTO session'));
++    racer.db = gate.db;
++    const finishing = racer.post('/api/home-link/finish', { code: raced, challengeId: started.json.challengeId, credential: racing });
++    await waitForGate(gate);
++    assert.equal((await h.mac.post('/api/logout')).status, 200);
++    gate.release();
++    invalid(await finishing, 'signed out while the passkey was being written');
++    assert.equal(h.rowsOf('passkey').length, 1);
++    assert.equal(h.rowsOf('session').length, 0, 'no sign-in was made for the phone');
++    assert.equal((await racer.get('/api/parent/me')).status, 401);
++
++    // Left unused past the idle limit: the same.
++    assert.equal((await parentLogin(h.mac, h.macKey)).status, 200);
++    const idle = await h.askCode();
++    const savedIdle = macConfig.parentIdleMs;
++    assert.ok(savedIdle > HOME_LINK_CODE_MS, 'the default idle limit outlasts a code, so a short one is used here');
++    const short = validateConfig({ SITE_ORIGINS: LINK, SIGNUP: 'closed', PARENT_IDLE_SECONDS: '60' });
++    const impatient = h.onLink();
++    impatient.env = { ...impatient.env, config: short };
++    h.clock.t += 61_000;
++    invalid(await impatient.post('/api/home-link/begin', { code: idle }), 'the asker has been idle too long');
++  } finally { h.db.close(); }
++});
++
++test('H6: wrong codes are refused, and after a few every waiting code is thrown away', async () => {
++  const h = await home();
++  try {
++    const code = await h.askCode();
++    for (const bad of ['AAAAA-AAAAA', '', undefined, 12345, { a: 1 }, `${code}X`, code.slice(0, 9)]) {
++      if (h.codes.size === 0) break;
++      invalid(await h.onLink().post('/api/home-link/begin', { code: bad }), `wrong code ${JSON.stringify(bad)}`);
++    }
++    assert.equal(h.codes.size, 0, `after ${HOME_LINK_WRONG_CODES} wrong codes nothing is waiting`);
++    invalid(await h.onLink().post('/api/home-link/begin', { code }), 'the real code no longer works');
++    assert.equal((await h.enroll(h.onLink(), await h.askCode())).reply.status, 200, 'a new code works');
++
++    // One code's challenge cannot be finished with another family's code.
++    const mine = await h.askCode();
++    const theirs = await h.askCode(h.other);
++    const phone = h.onLink();
++    const begin = await phone.post('/api/home-link/begin', { code: mine });
++    const credential = await new SoftAuthenticator().create(begin.json.publicKey, LINK);
++    assert.equal((await phone.post('/api/home-link/finish', { code: theirs, challengeId: begin.json.challengeId, credential })).status, 400);
++    assert.equal(h.rowsOf('passkey', h.other.familyId).length, 1);
++  } finally { h.db.close(); }
++});
++
++test('H7: a request from any other origin is refused on both sides', async () => {
++  const h = await home();
++  try {
++    const code = await h.askCode();
++    const fromMacPage = h.onLink();
++    fromMacPage.origin = 'http://localhost:8090';
++    assert.deepEqual([(await fromMacPage.post('/api/home-link/begin', { code })).status, (await fromMacPage.post('/api/home-link/begin', { code })).json.error], [403, 'origin_not_allowed']);
++    for (const origin of ['https://gek-test.local', 'https://gek-test.local:8444', 'http://gek-test.local:8443', 'https://evil.example:8443', 'https://192.168.1.20:8443']) {
++      const b = h.onLink();
++      b.origin = origin;
++      assert.equal((await b.post('/api/home-link/begin', { code })).json.error, 'origin_not_allowed', origin);
++    }
++    const noOrigin = h.onLink();
++    noOrigin.origin = null;
++    assert.equal((await noOrigin.post('/api/home-link/begin', { code })).json.error, 'origin_required');
++    const fromLinkPage = h.onMac();
++    fromLinkPage.origin = LINK;
++    fromLinkPage.cookies = new Map(h.mac.cookies);
++    assert.equal((await fromLinkPage.post('/api/parent/home-link/code')).json.error, 'origin_not_allowed');
++    // A passkey made for another origin is not accepted by the link.
++    const phone = h.onLink();
++    const begin = await phone.post('/api/home-link/begin', { code });
++    const credential = await new SoftAuthenticator().create(begin.json.publicKey, 'https://evil.example:8443');
++    assert.equal((await phone.post('/api/home-link/finish', { code, challengeId: begin.json.challengeId, credential })).json.error, 'passkey_rejected');
++    assert.equal(h.rowsOf('passkey').length, 1);
++    assert.equal(h.codes.size, 1, 'a refused passkey does not use the code up');
++  } finally { h.db.close(); }
++});
++
++test('H8: each side has only its own routes, and the link never offers joining, the operator, recovery or payments', async () => {
++  const h = await home();
++  try {
++    const code = await h.askCode();
++    const notFound = (res, what) => assert.deepEqual([res.status, res.json], [404, { error: 'not_found' }], what);
++    // On the computer the link's routes do not exist; over the link a code cannot be asked for.
++    notFound(await h.onMac().post('/api/home-link/begin', { code }), 'begin on the computer');
++    notFound(await h.onMac().post('/api/home-link/finish', { code }), 'finish on the computer');
++    const phone = h.onLink();
++    assert.equal((await h.enroll(phone, code)).reply.status, 200);
++    notFound(await phone.post('/api/parent/home-link/code'), 'a code asked for over the link');
++
++    // The page is told which side it is on, and over the link joining is never said to be open.
++    const says = async (b) => { const s = (await b.get('/api/session')).json; return [s.homeLink, s.signupOpen]; };
++    assert.deepEqual([await says(h.onMac()), await says(h.onLink())], [['computer', true], ['link', false]]);
++    assert.deepEqual(await says(new DirectBrowser(h.db, h.clock)), [undefined, true]);
++    // Not even if the link's own settings were to allow joining.
++    const lax = h.onLink();
++    lax.env = { ...lax.env, config: validateConfig({ SITE_ORIGINS: LINK, SIGNUP: 'allowed' }) };
++    assert.deepEqual(await says(lax), ['link', false]);
++
++    const closed = routeTable().filter((r) => closedOnHomeLink(r.path));
++    for (const prefix of ['/api/signup/', '/api/operator/', '/api/stripe/', '/api/parent/billing/']) assert.ok(closed.some((r) => r.path.startsWith(prefix)), prefix);
++    assert.ok(closed.some((r) => r.path === '/api/parent/recover'));
++    assert.ok(closed.length >= 25);
++    for (const r of closed) {
++      const pathName = r.path.replace(/:[a-z]+/g, 'x1234567');
++      notFound(await phone.request(r.method, pathName, ['GET', 'DELETE'].includes(r.method) ? undefined : {}), `${r.method} ${r.path} over the link`);
++      const bare = h.onLink();
++      bare.origin = null;
++      notFound(await bare.request(r.method, pathName, ['GET', 'DELETE'].includes(r.method) ? undefined : {}), `${r.method} ${r.path} over the link with no origin`);
++    }
++    assert.equal(routeTable().filter((r) => !closedOnHomeLink(r.path) && /signup|operator|recover$|stripe/.test(r.path)).length, 0, 'nothing of that kind is left open');
++
++    // With no home link at all (a hosted deployment, or the link switched off) none of it exists.
++    const off = new DirectBrowser(h.db, h.clock);
++    off.cookies = new Map(h.mac.cookies);
++    notFound(await off.post('/api/parent/home-link/code'), 'a code with the link off');
++    notFound(await off.post('/api/home-link/begin', { code }), 'begin with the link off');
++    const stray = new DirectBrowser(h.db, h.clock);
++    stray.origin = LINK; stray.api = LINK;
++    stray.env = { config: linkConfig };
++    notFound(await stray.post('/api/home-link/begin', { code }), 'the link\'s settings without the link');
++  } finally { h.db.close(); }
++});
+diff --git a/tests/unit/wifi-link.test.mjs b/tests/unit/wifi-link.test.mjs
+new file mode 100644
+index 00000000..e3659bbb
+--- /dev/null
++++ b/tests/unit/wifi-link.test.mjs
+@@ -0,0 +1,100 @@
++// CL-10: the home Wi-Fi link's settings and its door (tools/lib/wifi-link.mjs). No listener is opened.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { ipv4, isPrivate, readWifiSettings, sameNetwork, wifiDoor } from '../../tools/lib/wifi-link.mjs';
++import { makeCertificate } from '../helpers/wifi.mjs';
++
++const dir = mkdtempSync(path.join(tmpdir(), 'gek-wifi-unit-'));
++test.after(() => rmSync(dir, { recursive: true, force: true }));
++const files = makeCertificate(dir, 'family-mac.local');
++const HOME = { en0: [{ family: 'IPv6', address: 'fe80::1', netmask: 'ffff:ffff:ffff:ffff::', internal: false }, { family: 'IPv4', address: '192.168.1.20', netmask: '255.255.255.0', internal: false }], lo0: [{ family: 'IPv4', address: '127.0.0.1', netmask: '255.0.0.0', internal: true }] };
++const good = { GEK_WIFI_HOST: 'family-mac.local', GEK_WIFI_ADDRESS: '192.168.1.20', GEK_WIFI_CERT: files.cert, GEK_WIFI_KEY: files.key };
++const read = (env, options = {}) => readWifiSettings(env, { interfaces: HOME, ...options });
++const refused = (env, pattern, options) => assert.throws(() => read(env, options), pattern);
++
++test('W1: with no setting the link is off, and with every setting right it is on', () => {
++  assert.equal(read({}), null);
++  assert.equal(read({ GEK_WIFI_HOST: '  ', GEK_WIFI_PORT: '' }), null);
++  const on = read(good);
++  assert.deepEqual([on.host, on.address, on.netmask, on.port], ['family-mac.local', '192.168.1.20', '255.255.255.0', 8443]);
++  assert.ok(Object.isFrozen(on));
++  assert.equal(read({ ...good, GEK_WIFI_PORT: '9443' }).port, 9443);
++});
++
++test('W1: some settings without the others are refused, naming every missing one; the link is never half on', () => {
++  for (const name of Object.keys(good)) {
++    const partial = { ...good };
++    delete partial[name];
++    refused(partial, new RegExp(`${name} is missing`));
++  }
++  refused({ GEK_WIFI_PORT: '8443' }, /GEK_WIFI_HOST is missing[\s\S]*GEK_WIFI_ADDRESS is missing[\s\S]*GEK_WIFI_CERT is missing[\s\S]*GEK_WIFI_KEY is missing/);
++});
++
++test('W2: only this computer\'s own private home-network address is accepted', () => {
++  for (const address of ['8.8.8.8', '0.0.0.0', '127.0.0.1', '169.254.3.4', '172.32.0.1', '192.169.1.1', '192.168.1.020', '192.168.1', '::1', 'family-mac.local']) {
++    refused({ ...good, GEK_WIFI_ADDRESS: address }, /must be a private home-network address/);
++  }
++  refused({ ...good, GEK_WIFI_ADDRESS: '192.168.1.21' }, /is not an address of this computer right now/);
++  refused({ ...good, GEK_WIFI_ADDRESS: '10.0.0.5' }, /is not an address of this computer right now/);
++  // Loopback is for the automated tests alone, and only when they say so.
++  assert.equal(read({ ...good, GEK_WIFI_ADDRESS: '127.0.0.1', GEK_WIFI_PORT: '0' }, { loopbackForTests: true }).netmask, '255.0.0.0');
++  refused({ ...good, GEK_WIFI_PORT: '0' }, /GEK_WIFI_PORT must be/);
++});
++
++test('W2: the name must be a plain .local name and the port an ordinary one', () => {
++  for (const host of ['family-mac', 'Family-Mac.local', 'a.b.local', 'gekeducation.ninja', '192.168.1.20', '.local', '-x.local', 'x.local:8443']) {
++    refused({ ...good, GEK_WIFI_HOST: host }, /GEK_WIFI_HOST must be/);
++  }
++  for (const port of ['80', '443', '1023', '65536', '84.43', 'https', '-1']) refused({ ...good, GEK_WIFI_PORT: port }, /GEK_WIFI_PORT must be/);
++});
++
++test('W3: the certificate and key must be real files, private, for this name, a pair, and valid today', () => {
++  refused({ ...good, GEK_WIFI_CERT: 'cert.pem' }, /GEK_WIFI_CERT must be the absolute path/);
++  refused({ ...good, GEK_WIFI_KEY: path.join(dir, 'none.pem') }, /GEK_WIFI_KEY: there is no file/);
++  refused({ ...good, GEK_WIFI_CERT: dir }, /GEK_WIFI_CERT is not a file/);
++  const text = path.join(dir, 'text.pem');
++  writeFileSync(text, 'not a certificate', { mode: 0o600 });
++  refused({ ...good, GEK_WIFI_CERT: text }, /GEK_WIFI_CERT is not a certificate/);
++  refused({ ...good, GEK_WIFI_KEY: text }, /GEK_WIFI_KEY is not a private key/);
++  const other = makeCertificate(dir, 'other-mac.local', { name: 'other' });
++  refused({ ...good, GEK_WIFI_KEY: other.key }, /is not the key of the certificate/);
++  refused({ ...good, GEK_WIFI_CERT: other.cert, GEK_WIFI_KEY: other.key }, /is not for family-mac\.local/);
++  refused(good, /is not valid today/, { now: Date.now() + 30 * 24 * 3600 * 1000 });
++  refused(good, /is not valid today/, { now: Date.now() - 24 * 3600 * 1000 });
++  chmodSync(files.key, 0o644);
++  try {
++    refused(good, /can be read by other accounts/);
++  } finally {
++    chmodSync(files.key, 0o600);
++  }
++  assert.ok(read(good));
++});
++
++test('W4: addresses are read strictly, and "the same network" follows the mask', () => {
++  assert.equal(ipv4('192.168.1.20'), 3232235796);
++  for (const bad of ['192.168.1', '192.168.1.256', '192.168.01.1', ' 192.168.1.1', '::ffff:192.168.1.5', '', null, undefined, 3232235796]) assert.equal(ipv4(bad), null);
++  assert.ok(isPrivate('10.1.2.3') && isPrivate('172.16.0.1') && isPrivate('172.31.255.255') && isPrivate('192.168.0.1'));
++  assert.ok(!isPrivate('172.15.0.1') && !isPrivate('11.0.0.1') && !isPrivate('100.64.0.1'));
++  assert.ok(sameNetwork('192.168.1.77', '192.168.1.20', '255.255.255.0'));
++  assert.ok(sameNetwork('10.9.200.1', '10.9.1.1', '255.255.0.0'));
++  assert.ok(sameNetwork('192.168.1.129', '192.168.1.200', '255.255.255.128'));
++  for (const peer of ['192.168.2.77', '8.8.8.8', '::ffff:192.168.1.77', '::1', undefined, '192.168.1.77 ']) assert.equal(sameNetwork(peer, '192.168.1.20', '255.255.255.0'), false);
++  assert.equal(sameNetwork('192.168.1.5', '192.168.1.200', '255.255.255.128'), false);
++  assert.equal(sameNetwork('8.8.8.8', '192.168.1.20', '0.0.0.0'), false, 'a mask of nothing admits nobody');
++  assert.equal(sameNetwork('192.168.1.77', '192.168.1.20', undefined), false);
++});
++
++test('W4: the door turns away callers from outside the home network and requests for any other name', () => {
++  const door = wifiDoor({ host: 'family-mac.local', address: '192.168.1.20', netmask: '255.255.255.0', port: 8443 });
++  const ask = (remoteAddress, host) => door({ socket: { remoteAddress }, headers: { host } });
++  assert.equal(ask('192.168.1.77', 'family-mac.local:8443'), null);
++  assert.deepEqual(ask('8.8.8.8', 'family-mac.local:8443'), { status: 403, text: 'not on the home network' });
++  assert.deepEqual(ask('192.168.2.77', 'family-mac.local:8443'), { status: 403, text: 'not on the home network' });
++  assert.deepEqual(ask(undefined, 'family-mac.local:8443'), { status: 403, text: 'not on the home network' });
++  for (const host of ['192.168.1.20:8443', 'family-mac.local', 'family-mac.local:8444', 'evil.example:8443', 'FAMILY-MAC.local:8443', 'localhost:8443', undefined]) {
++    assert.deepEqual(ask('192.168.1.77', host), { status: 421, text: 'wrong host' }, String(host));
++  }
++});
+diff --git a/tests/wifi-removals.mjs b/tests/wifi-removals.mjs
+new file mode 100644
+index 00000000..cd813489
+--- /dev/null
++++ b/tests/wifi-removals.mjs
+@@ -0,0 +1,115 @@
++// Each safeguard of the home Wi-Fi link is taken out of a scratch copy in turn; a named test must
++// then fail (docs/HOME_WIFI.md). First the tests run on the unchanged copy and must pass. The
++// repository itself is never changed, and no test listens on a real network.
++//
++//   node tests/wifi-removals.mjs [--only <words in the names, separated by |>] [--no-browser]
++import path from 'node:path';
++import { tmpdir } from 'node:os';
++import { spawnSync } from 'node:child_process';
++import { fileURLToPath } from 'node:url';
++import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++
++const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const SERVER_TESTS = { label: 'server', args: ['--test', '--test-timeout=30000', 'tests/unit/wifi-link.test.mjs', 'tests/unit/home-link.test.mjs', 'tests/api/wifi-listener.test.mjs'] };
++const CHROME = { label: 'browser', args: ['tests/browser/home-link.e2e.mjs'] };
++const PAGE = 'site/js/home-link.js';
++const API = 'api/src/home-link.js';
++const DOOR = 'tools/lib/wifi-link.mjs';
++const SERVER = 'tools/dev-server.mjs';
++const LISTENER = 'tools/lib/wifi-listener.mjs';
++const check = (name, file, from, to, test) => ({ name, file, from, to, by: SERVER_TESTS, expect: new RegExp(`✖ .*${test}`) });
++const chrome = (name, file, from, to, words) => ({ name, file, from, to, by: CHROME, expect: new RegExp(`FAIL .*(${words})`) });
++
++const REMOVALS = [
++  check('a code can be used twice', API, "    if (!homeLink.codes.take(hash, c.now)) throw new HttpError(400, 'code_invalid');\n", '', 'H3'),
++  check('a code never ends', API, '    if (entry && entry.expiresAt <= now) waiting.delete(hash);\n', '', 'H4'),
++  check('an earlier code of the family stays good', API, 'entry.familyId === familyId || entry.expiresAt <= now', 'entry.expiresAt <= now', 'H4'),
++  check('a code starts though its parent signed out', API, "if (!await crossFamily(c.db, 'resolve-session').first(`SELECT 1 AS ok WHERE ${alive.sql}`, ...alive.args)) {", 'if (false) {', 'H5'),
++  check('a code finishes though its parent signed out', API, '{ familyId, onlyIf: alive }', '{ familyId }', 'H5'),
++  check('wrong codes can be tried without end', API, '      waiting.clear();\n', '', 'H6'),
++  check('the link\'s routes answer on the computer', API, '(overIt && !homeLink.here)', 'false', 'H8'),
++  check('a server with no link is not told apart', API, '!homeLink || (overIt', '(overIt', 'H8'),
++  check('a code can be asked for over the link', API, "'/api/parent/recover', '/api/parent/home-link/code'", "'/api/parent/recover'", 'H8'),
++  check('recovery is offered over the link', API, "'/api/parent/recover', '/api/parent/home-link/code'", "'/api/parent/home-link/code'", 'H8'),
++  check('joining is offered over the link', API, "'/api/signup/', ", '', 'H8'),
++  check('the operator is offered over the link', API, "'/api/operator/', ", '', 'H8'),
++  check('notices from Stripe are taken over the link', API, "'/api/stripe/', ", '', 'H8'),
++  check('paying is offered over the link', API, ", '/api/parent/billing/'", '', 'H8'),
++  check('the closed routes are not closed', 'api/src/app.js', "    if (env.homeLink?.here && closedOnHomeLink(url.pathname)) throw new HttpError(404, 'not_found');\n", '', 'H8'),
++  check('some settings without the others are taken', DOOR, "const problems = NAMES.filter((name) => value[name] === '').map(", 'const problems = [].map(', 'W1'),
++  check('a public address is taken', DOOR, 'if (!loopback && !isPrivate(address)) {', 'if (false) {', 'W2'),
++  check('an address of another computer is taken', DOOR, "      if (!own) problems.push(`GEK_WIFI_ADDRESS ${address} is not an address of this computer right now`);\n      else netmask = own.netmask;", "      netmask = own?.netmask ?? '255.255.255.0';", 'W2'),
++  check('loopback is taken outside the tests', DOOR, "const loopback = loopbackForTests && address === '127.0.0.1';", "const loopback = address === '127.0.0.1';", 'W2'),
++  check('any name is taken', DOOR, "if (host !== '' && !HOST_NAME.test(host)) problems.push(", 'if (false) problems.push(', 'W2'),
++  check('any port is taken', DOOR, '(port < 1024 && !(loopbackForTests && port === 0))', 'false', 'W2'),
++  check('a key others can read is taken', DOOR, '(statSync(value.GEK_WIFI_KEY).mode & 0o077) !== 0', 'false', 'W3'),
++  check('a key of another certificate is taken', DOOR, 'if (!cert.checkPrivateKey(key)) problems.push(', 'if (false) problems.push(', 'W3'),
++  check('a certificate for another name is taken', DOOR, "if (cert.checkHost(host, { subject: 'never', wildcards: false }) !== host) problems.push(", 'if (false) problems.push(', 'W3'),
++  check('a certificate out of date is taken', DOOR, 'if (Date.parse(cert.validFrom) > now || Date.parse(cert.validTo) <= now) problems.push(', 'if (false) problems.push(', 'W3'),
++  check('a mask of nothing admits everyone', DOOR, ' || m === 0) return false;', ') return false;', 'W4'),
++  check('the door lets in callers from outside the home network', DOOR, "    if (!sameNetwork(req.socket.remoteAddress, address, netmask)) return { status: 403, text: 'not on the home network' };\n", '', 'W4'),
++  check('the door lets in a request for another name', DOOR, "    if (req.headers.host !== wanted) return { status: 421, text: 'wrong host' };\n", '', '(W4|L2)'),
++  check('the server does not use the door', LISTENER, '    const refused = door(req);\n', '    const refused = null;\n', 'L2'),
++  check('the page over the link is sent to the computer\'s own API', SERVER, 'origin: link.origin, api: link.origin }),', 'origin: link.origin, api: apiOrigin }),', 'L2'),
++  check('the link is treated as the computer itself', LISTENER, 'overLink: { codes, origin, here: true },', 'overLink: { codes, origin, here: false },', 'L3'),
++  check('loopback can be switched on outside the tests', LISTENER, "Boolean(env.GEK_TEST_CONTROL) && env.GEK_TEST_WIFI_LOOPBACK === '1'", 'true', 'L4'),
++  check('over the link joining is said to be open', 'api/src/app.js', 'signupOpen: !c.env.homeLink?.here && await signupOpen(c),', 'signupOpen: await signupOpen(c),', 'H8'),
++  check('the page is not told which side it is on', 'api/src/app.js', "{ homeLink: c.env.homeLink.here ? 'link' : 'computer' }", "{ homeLink: 'computer' }", 'H8'),
++  chrome('the computer has no button for a code', 'site/js/parent-home.js', "homeLink === 'computer' ? homeLinkCard(error) : null", 'null', 'has a button'),
++  chrome('the button is there with no link set up', 'site/js/parent-home.js', "homeLink === 'computer' ? homeLinkCard(error) : null", 'homeLinkCard(error)', 'its own passkey|neither screen'),
++  chrome('the code cannot be hidden', PAGE, "onclick: hide }, 'Hide the code')", "onclick: () => {} }, 'Hide the code')", 'has a button'),
++  chrome('the link\'s sign-in page still asks for the recovery code', 'site/js/app.js', "session.homeLink === 'link' ? addDeviceForm(error, render) : h('form', {", "h('form', {", 'asks for the code'),
++  chrome('the code screen is on the computer\'s own page too', 'site/js/app.js', "session.homeLink === 'link' ? addDeviceForm(error, render) : h('form', {", "session.homeLink ? addDeviceForm(error, render) : h('form', {", 'asks for the code'),
++  chrome('the operator\'s page is offered over the link', 'site/js/operator-view.js', "  if (session.homeLink === 'link') return show(...notOverLink());\n", '', 'asks for the code'),
++  chrome('a refused code is not explained', 'site/js/ui.js', "  code_invalid: 'That code is not right, or it has ended. Ask for a new one on the family computer.',\n", '', 'refused in plain words'),
++  chrome('the phone is not shown the parent\'s page afterwards', PAGE, "        code.value = '';\n        await render();\n", "        code.value = '';\n", 'its own passkey'),
++  chrome('paying is asked about over the link', 'site/js/parent-home.js', "homeLink === 'link' ? null : billingCard()", 'billingCard()', 'its own passkey'),
++  chrome('the code is put in the address', PAGE, "        const typed = code.value;\n", "        const typed = code.value;\n        history.replaceState(null, '', `?code=${typed}${location.hash}`);\n", 'no code was put'),
++  chrome('the code is written to the console', PAGE, "    const made = await api('POST', '/api/parent/home-link/code');\n", "    const made = await api('POST', '/api/parent/home-link/code');\n    console.error(made.code);\n", 'no code was put'),
++  chrome('the code is kept by the browser', PAGE, "    const made = await api('POST', '/api/parent/home-link/code');\n", "    const made = await api('POST', '/api/parent/home-link/code');\n    sessionStorage.setItem('code', made.code);\n", 'no code was put'),
++  check('the link starts with payments on', SERVER, "  if (link && config.billing) throw new ConfigError(['the home Wi-Fi link cannot be on while payments are on (BILLING)']);\n", '', 'L4'),
++];
++
++const report = (line) => process.stdout.write(`${line}\n`);
++const onlyAt = process.argv.indexOf('--only');
++const only = onlyAt === -1 ? null : new RegExp(process.argv[onlyAt + 1]);
++const kinds = process.argv.includes('--no-browser') ? [SERVER_TESTS] : [SERVER_TESTS, CHROME];
++const chosen = REMOVALS.filter((r) => kinds.includes(r.by) && (!only || only.test(r.name)));
++const dir = mkdtempSync(path.join(tmpdir(), 'gek-wifi-removals-'));
++const run = ({ args }) => { const r = spawnSync(process.execPath, args, { cwd: dir, encoding: 'utf8', timeout: 300000 }); return { code: r.status, text: `${r.stdout}\n${r.stderr}` }; };
++const whole = (text) => `---- the whole output of that run ----\n${text}\n---- end ----`;
++let failed = 0;
++
++function without(r) {
++  const file = path.join(dir, r.file);
++  const original = readFileSync(file, 'utf8');
++  const found = original.split(r.from).length - 1;
++  if (found !== 1) return [false, `the text to remove was found ${found} times, not once`];
++  writeFileSync(file, original.replace(r.from, () => r.to));
++  const { code, text } = run(r.by);
++  writeFileSync(file, original);
++  if (code !== 0 && r.expect.test(text)) return [true, `noticed by ${r.expect.source}`];
++  return [false, `NOT noticed by ${r.expect.source}\n${whole(text)}`];
++}
++
++try {
++  for (const entry of ['api', 'tools', 'tests', 'harness', 'site', 'publish', 'package.json']) cpSync(path.join(ROOT, entry), path.join(dir, entry), { recursive: true });
++  for (const entry of [['content', 'packs'], ['inputs', 'standards']]) {
++    mkdirSync(path.join(dir, entry[0]), { recursive: true });
++    cpSync(path.join(ROOT, ...entry), path.join(dir, ...entry), { recursive: true });
++  }
++  for (const kind of kinds) {
++    const control = run(kind);
++    if (control.code !== 0) failed += 1;
++    report(`  ${control.code === 0 ? 'ok  ' : 'FAIL'} control: the ${kind.label} tests pass on the unchanged copy${control.code === 0 ? '' : `\n${whole(control.text)}`}`);
++  }
++  for (const r of chosen) {
++    const [noticed, words] = without(r);
++    if (!noticed) failed += 1;
++    report(`  ${noticed ? 'ok  ' : 'FAIL'} ${r.name}: ${words}`);
++  }
++} finally {
++  rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
++}
++report(failed === 0 ? `\nAll ${chosen.length} removals chosen, of ${REMOVALS.length}, were noticed; ${kinds.length} control(s) passed.` : `\n${failed} problem(s).`);
++process.exit(failed === 0 ? 0 : 1);
+diff --git a/tools/dev-server.mjs b/tools/dev-server.mjs
+index 8576f340..6c87fd89 100644
+--- a/tools/dev-server.mjs
++++ b/tools/dev-server.mjs
+@@ -6,6 +6,7 @@
+ //
+ // Settings may also come from the environment (SITE_PORT, API_PORT, GEK_DATA_DIR, OPERATOR_SETUP_CODE,
+ // SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, PARENT_IDLE_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
++// The home Wi-Fi link is off unless GEK_WIFI_HOST, GEK_WIFI_ADDRESS, GEK_WIFI_CERT and GEK_WIFI_KEY are given (docs/HOME_WIFI.md).
+ // Port 0 picks a free port. When ready, prints one line starting with "GEK_READY " and JSON.
+ import http from 'node:http';
+ import { DatabaseSync } from 'node:sqlite';
+@@ -24,6 +25,7 @@ import { LocalD1 } from './lib/sqlite-d1.mjs';
+ import { migrate } from './lib/migrate.mjs';
+ import { backupBefore, pendingMigrations } from './lib/backup.mjs';
+ import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
++import { wifiFromEnvironment, openWifiLink } from './lib/wifi-listener.mjs';
+ 
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+ const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
+@@ -50,6 +52,9 @@ function port(value, name) {
+ const sitePortWanted = port(option('site-port', 'SITE_PORT', '8090'), 'site port');
+ const apiPortWanted = port(option('api-port', 'API_PORT', '8787'), 'API port');
+ const dataDir = path.resolve(ROOT, option('data', 'GEK_DATA_DIR', '.local-data-v2'));
++// The home Wi-Fi link: checked before anything is opened. A wrong setting changes nothing.
++let wifi = null;
++try { wifi = wifiFromEnvironment(process.env); } catch (err) { fail(`${err.message}\n\nNothing was changed.`); }
+ 
+ // The superseded build's data must never be opened or migrated by this application.
+ const oldData = path.join(ROOT, '.local-data');
+@@ -113,11 +118,11 @@ try {
+ }
+ takeLock();
+ 
+-const listen = (server, wanted) => new Promise((resolve, reject) => {
++const listen = (server, wanted, host) => new Promise((resolve, reject) => {
+   server.once('error', reject);
+-  server.listen(wanted, HOST, () => resolve(server.address().port));
++  server.listen(wanted, host, () => resolve(server.address().port));
+ });
+-const listenOrFail = (server, wanted, name) => listen(server, wanted).catch((err) => fail(
++const listenOrFail = (server, wanted, name, host = HOST) => listen(server, wanted, host).catch((err) => fail(
+   err.code === 'EADDRINUSE'
+     ? `${name} port ${wanted} is already in use. If this application is already running (an earlier version included), stop it first (Ctrl+C in its terminal). Nothing was changed.`
+     : err.message,
+@@ -132,14 +137,14 @@ const sitePort = await listenOrFail(siteServer, sitePortWanted, 'site');
+ const apiPort = await listenOrFail(apiServer, apiPortWanted, 'API');
+ const siteOrigin = `http://localhost:${sitePort}`;
+ const apiOrigin = `http://localhost:${apiPort}`;
++// The home Wi-Fi link, if it is on: one more listener in this same process, on the home network's address only.
++const link = wifi && await openWifiLink(wifi, listenOrFail);
+ 
+ // Settings are checked before the database is opened: a wrong setting changes nothing either.
+ let config;
++let wifiConfig = null;
+ try {
+-  config = validateConfig({
+-    SITE_ORIGINS: siteOrigin,
+-    // This computer's own server allows sign-up; the operator's switch still has to be turned on.
+-    SIGNUP: process.env.SIGNUP ?? 'allowed',
++  const settings = {
+     SCHOOL_TZ: process.env.SCHOOL_TZ,
+     PARENT_SESSION_SECONDS: process.env.PARENT_SESSION_SECONDS,
+     PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,
+@@ -151,7 +156,12 @@ try {
+     STRIPE_PRICE: process.env.STRIPE_PRICE,
+     // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.
+     ALLOW_TEST_PACKS: process.argv.includes('--no-test-packs') ? '0' : (process.env.ALLOW_TEST_PACKS ?? '1'),
+-  });
++  };
++  // This computer's own server allows sign-up; the operator's switch still has to be turned on.
++  config = validateConfig({ ...settings, SITE_ORIGINS: siteOrigin, SIGNUP: process.env.SIGNUP ?? 'allowed' });
++  // The home link has settings of its own. Payments and the home link are not offered together.
++  if (link && config.billing) throw new ConfigError(['the home Wi-Fi link cannot be on while payments are on (BILLING)']);
++  if (link) wifiConfig = validateConfig(link.settings(settings));
+ } catch (err) {
+   fail(err instanceof ConfigError ? err.message : String(err));
+ }
+@@ -227,18 +237,18 @@ const TYPES = {
+ const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.headers.host);
+ 
+ // site (public, static)
+-const serveSite = async (req, res) => {
++const siteFor = ({ allowed, origin, api }) => async (req, res) => {
+   const send = (status, type, body) => {
+     res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+     res.end(req.method === 'HEAD' ? undefined : body);
+   };
+-  if (!hostOk(req, siteServer.address().port)) return send(421, 'text/plain', 'wrong host');
++  if (!allowed(req)) return send(421, 'text/plain', 'wrong host');
+   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'text/plain', 'method not allowed');
+   let pathname;
+-  try { pathname = decodeURIComponent(new URL(req.url, siteOrigin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
++  try { pathname = decodeURIComponent(new URL(req.url, origin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
+   if (pathname === '/') pathname = '/index.html';
+   // The one difference from the published files: the API address is this computer's, not the hosted one.
+-  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(apiOrigin)};\n`);
++  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(api)};\n`);
+   // Serve a file only if it passes the publish check's hard rules right now: no symbolic links or
+   // hidden folders anywhere in the path, allowed type and size, no secret (including this
+   // computer's setup code) in its text. Checked on every request, so a file that becomes unsafe
+@@ -344,9 +354,9 @@ const standInPort = controlFile && process.env.GEK_TEST_STRIPE ? port(process.en
+ const stripeFetch = standInPort === null ? undefined : (url, request) => fetch(Object.assign(new URL(url), { protocol: 'http:', host: `${HOST}:${standInPort}` }), request);
+ 
+ // API (private)
+-const serveApi = async (req, res) => {
++const apiFor = ({ allowed, origin, settings, testAddress, homeLink, localHome }) => async (req, res) => {
+   try {
+-    if (!hostOk(req, apiServer.address().port)) { res.writeHead(421).end('wrong host'); return; }
++    if (!allowed(req)) { res.writeHead(421).end('wrong host'); return; }
+     const chunks = [];
+     let size = 0;
+     for await (const chunk of req) {
+@@ -357,13 +367,13 @@ const serveApi = async (req, res) => {
+     const headers = new Headers();
+     for (const [name, value] of Object.entries(req.headers)) headers.set(name, Array.isArray(value) ? value.join(', ') : value);
+     const hasBody = !['GET', 'HEAD'].includes(req.method);
+-    const request = new Request(new URL(req.url, apiOrigin), { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
++    const request = new Request(new URL(req.url, origin), { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
+     // Who is calling, for the sign-up and recovery limits: the address of the connection itself.
+     // Headers such as X-Forwarded-For are never read. Under test control only, a test may name an
+     // address so that it can act as several different callers.
+-    const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
++    const clientAddress = (testAddress && controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
+     const response = await handle(request, {
+-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome: true, log: (m) => console.error(m),
++      db, config: settings, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome, homeLink, log: (m) => console.error(m),
+     });
+     const out = {};
+     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
+@@ -382,12 +392,18 @@ const serveApi = async (req, res) => {
+ await backfillStartDays(db, config.schoolTz);
+ 
+ // Everything is ready: the two servers start answering.
+-siteHandler = serveSite;
+-apiHandler = serveApi;
++siteHandler = siteFor({ allowed: (req) => hostOk(req, sitePort), origin: siteOrigin, api: apiOrigin });
++apiHandler = apiFor({ allowed: (req) => hostOk(req, apiPort), origin: apiOrigin, settings: config, testAddress: true, localHome: true, homeLink: link?.onComputer });
++// Over the link the door has already been passed, and the page is told that site and API are one origin.
++link?.serve(
++  siteFor({ allowed: () => true, origin: link.origin, api: link.origin }),
++  apiFor({ allowed: () => true, origin: link.origin, settings: wifiConfig, testAddress: false, localHome: false, homeLink: link.overLink }),
++);
+ 
+ // Nothing about any family is printed here.
+-console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
++console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, ...(link ? { wifiOrigin: link.origin } : {}), dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
+ console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
++if (link) console.log(`  Home Wi-Fi link (this home network only): ${link.origin}`);
+ if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
+ if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
+ if (migration.applied.includes('0013_learning_record.sql') && backupTaken) console.log('\n  A parent can now keep and print a learning record. Nothing a family has was changed.');
+@@ -399,4 +415,4 @@ if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('
+ if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
+ console.log('  Press Ctrl+C to stop.\n');
+ 
+-shutdown = () => { siteServer.close(); apiServer.close(); db.close(); process.exit(0); };
++shutdown = () => { siteServer.close(); apiServer.close(); link?.server.close(); db.close(); process.exit(0); };
+diff --git a/tools/lib/wifi-link.mjs b/tools/lib/wifi-link.mjs
+new file mode 100644
+index 00000000..a92968b6
+--- /dev/null
++++ b/tools/lib/wifi-link.mjs
+@@ -0,0 +1,120 @@
++// The home Wi-Fi link's settings and its door (docs/HOME_WIFI.md). Off unless all of its settings are
++// given. Nothing here opens a listener; tools/dev-server.mjs does, with what this file returns.
++//
++//   GEK_WIFI_HOST     this computer's name on the home network, e.g. family-mac.local
++//   GEK_WIFI_ADDRESS  this computer's private IPv4 address on the home network, e.g. 192.168.1.20
++//   GEK_WIFI_CERT     absolute path of the certificate for that name (PEM)
++//   GEK_WIFI_KEY      absolute path of its private key (PEM), readable by this account only
++//   GEK_WIFI_PORT     optional, 8443 unless given
++import { createPrivateKey, X509Certificate } from 'node:crypto';
++import { readFileSync, statSync } from 'node:fs';
++import { networkInterfaces } from 'node:os';
++import path from 'node:path';
++
++const NAMES = ['GEK_WIFI_HOST', 'GEK_WIFI_ADDRESS', 'GEK_WIFI_CERT', 'GEK_WIFI_KEY'];
++const HOST_NAME = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.local$/;
++
++/** The four numbers of an IPv4 address written the plain way, as one number; null for anything else. */
++export function ipv4(text) {
++  const parts = typeof text === 'string' ? text.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/) : null;
++  if (!parts) return null;
++  const numbers = parts.slice(1).map(Number);
++  if (numbers.some((n, i) => n > 255 || String(n) !== parts[i + 1])) return null;
++  return numbers.reduce((sum, n) => sum * 256 + n, 0);
++}
++
++const within = (address, base, bits) => Math.floor(address / 2 ** (32 - bits)) === Math.floor(ipv4(base) / 2 ** (32 - bits));
++/** 10.x.x.x, 172.16-31.x.x or 192.168.x.x: an address that only exists inside a home or office network. */
++export const isPrivate = (text) => {
++  const address = ipv4(text);
++  return address !== null && (within(address, '10.0.0.0', 8) || within(address, '172.16.0.0', 12) || within(address, '192.168.0.0', 16));
++};
++
++/** True if `peer` is an IPv4 address on the same network as `address`, by that network's mask. */
++export function sameNetwork(peer, address, netmask) {
++  const [p, a, m] = [ipv4(peer), ipv4(address), ipv4(netmask)];
++  if (p === null || a === null || m === null || m === 0) return false;
++  // Whole numbers up to 2^32: the bitwise operators would make them negative, so the comparison is by octet.
++  const octet = (n, i) => Math.floor(n / 256 ** (3 - i)) % 256;
++  return [0, 1, 2, 3].every((i) => (octet(p, i) & octet(m, i)) === (octet(a, i) & octet(m, i)));
++}
++
++function fileProblem(value, name, what) {
++  if (!path.isAbsolute(value)) return `${name} must be the absolute path of ${what}`;
++  let stat;
++  try { stat = statSync(value); } catch { return `${name}: there is no file at that path`; }
++  return stat.isFile() ? null : `${name} is not a file`;
++}
++
++function certificateProblems({ certFile, keyFile, host, now }) {
++  let cert;
++  let key;
++  try { cert = new X509Certificate(readFileSync(certFile)); } catch { return ['GEK_WIFI_CERT is not a certificate (PEM)']; }
++  try { key = createPrivateKey(readFileSync(keyFile)); } catch { return ['GEK_WIFI_KEY is not a private key (PEM)']; }
++  const problems = [];
++  if (!cert.checkPrivateKey(key)) problems.push('GEK_WIFI_KEY is not the key of the certificate in GEK_WIFI_CERT');
++  // The name must be among the certificate's own alternative names; a subject name alone is not read.
++  if (cert.checkHost(host, { subject: 'never', wildcards: false }) !== host) problems.push(`the certificate in GEK_WIFI_CERT is not for ${host}`);
++  if (Date.parse(cert.validFrom) > now || Date.parse(cert.validTo) <= now) problems.push('the certificate in GEK_WIFI_CERT is not valid today');
++  return problems;
++}
++
++/**
++ * The home Wi-Fi link's settings, checked: null when none is given (the link is off), an object when
++ * all are right. Anything else throws one Error that lists every problem; nothing is ever half on.
++ *
++ * `loopbackForTests` lets the automated tests use 127.0.0.1 and port 0, so that no test ever listens
++ * on a real network. It is never set by `npm start`.
++ */
++export function readWifiSettings(env, { interfaces = networkInterfaces(), now = Date.now(), loopbackForTests = false } = {}) {
++  const given = [...NAMES, 'GEK_WIFI_PORT'].filter((name) => String(env[name] ?? '').trim() !== '');
++  if (given.length === 0) return null;
++  const value = Object.fromEntries([...NAMES, 'GEK_WIFI_PORT'].map((name) => [name, String(env[name] ?? '').trim()]));
++  const problems = NAMES.filter((name) => value[name] === '').map((name) => `${name} is missing (the home Wi-Fi link needs all of ${NAMES.join(', ')})`);
++
++  const host = value.GEK_WIFI_HOST;
++  if (host !== '' && !HOST_NAME.test(host)) problems.push('GEK_WIFI_HOST must be this computer\'s name on the home network, in small letters, ending in .local (for example family-mac.local)');
++
++  const address = value.GEK_WIFI_ADDRESS;
++  let netmask = null;
++  if (address !== '') {
++    const loopback = loopbackForTests && address === '127.0.0.1';
++    if (!loopback && !isPrivate(address)) {
++      problems.push('GEK_WIFI_ADDRESS must be a private home-network address (10.x.x.x, 172.16-31.x.x or 192.168.x.x)');
++    } else {
++      const own = Object.values(interfaces).flat().find((i) => i && i.family === 'IPv4' && i.address === address && (loopback || !i.internal));
++      if (!own) problems.push(`GEK_WIFI_ADDRESS ${address} is not an address of this computer right now`);
++      else netmask = own.netmask;
++    }
++  }
++
++  const port = value.GEK_WIFI_PORT === '' ? 8443 : Number(value.GEK_WIFI_PORT);
++  if (!Number.isInteger(port) || port > 65535 || (port < 1024 && !(loopbackForTests && port === 0))) {
++    problems.push('GEK_WIFI_PORT must be a port number from 1024 to 65535');
++  }
++
++  const files = [['GEK_WIFI_CERT', 'the certificate file'], ['GEK_WIFI_KEY', 'the private key file']]
++    .filter(([name]) => value[name] !== '').map(([name, what]) => fileProblem(value[name], name, what)).filter(Boolean);
++  problems.push(...files);
++  if (files.length === 0 && value.GEK_WIFI_CERT !== '' && value.GEK_WIFI_KEY !== '') {
++    if ((statSync(value.GEK_WIFI_KEY).mode & 0o077) !== 0) problems.push('GEK_WIFI_KEY can be read by other accounts on this computer; make it readable by you only (chmod 600)');
++    if (host !== '' && HOST_NAME.test(host)) problems.push(...certificateProblems({ certFile: value.GEK_WIFI_CERT, keyFile: value.GEK_WIFI_KEY, host, now }));
++  }
++
++  if (problems.length) throw new Error(`The home Wi-Fi link is not set up correctly:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
++  return Object.freeze({ host, address, netmask, port, cert: readFileSync(value.GEK_WIFI_CERT), key: readFileSync(value.GEK_WIFI_KEY) });
++}
++
++/**
++ * The door of the home link. Returns null for a request that may come in, or { status, text } for
++ * one that is turned away: a caller from outside the home network, or one that did not ask for this
++ * computer by its exact name and port.
++ */
++export function wifiDoor({ host, address, netmask, port }) {
++  const wanted = `${host}:${port}`;
++  return (req) => {
++    if (!sameNetwork(req.socket.remoteAddress, address, netmask)) return { status: 403, text: 'not on the home network' };
++    if (req.headers.host !== wanted) return { status: 421, text: 'wrong host' };
++    return null;
++  };
++}
+diff --git a/tools/lib/wifi-listener.mjs b/tools/lib/wifi-listener.mjs
+new file mode 100644
+index 00000000..75ba2e47
+--- /dev/null
++++ b/tools/lib/wifi-listener.mjs
+@@ -0,0 +1,43 @@
++// The home Wi-Fi link's listener, opened by tools/dev-server.mjs when the link's settings are given
++// (docs/HOME_WIFI.md). One HTTPS listener on the home network's address only, in the server's own
++// process, behind the door of wifi-link.mjs from the first moment it listens.
++import https from 'node:https';
++import { createHomeLinkCodes } from '../../api/src/home-link.js';
++import { readWifiSettings, wifiDoor } from './wifi-link.mjs';
++
++/**
++ * The link's settings, or null when none is given; throws when they are wrong or incomplete.
++ * Tests only, never `npm start`: GEK_TEST_WIFI_LOOPBACK lets the link listen on this computer alone.
++ */
++export const wifiFromEnvironment = (env) => readWifiSettings(env, { loopbackForTests: Boolean(env.GEK_TEST_CONTROL) && env.GEK_TEST_WIFI_LOOPBACK === '1' });
++
++const plain = (res, status, text) => { res.writeHead(status, { 'content-type': 'text/plain', 'cache-control': 'no-store' }); res.end(text); };
++
++/**
++ * Open the link's listener. Until `serve` is called it answers 503.
++ * @param {(server: object, port: number, name: string, host: string) => Promise<number>} listen
++ */
++export async function openWifiLink(wifi, listen) {
++  let handler = (req, res) => plain(res, 503, 'starting');
++  let door = () => ({ status: 503, text: 'starting' });
++  const server = https.createServer({ cert: wifi.cert, key: wifi.key, minVersion: 'TLSv1.2' }, (req, res) => {
++    const refused = door(req);
++    return refused ? plain(res, refused.status, refused.text) : handler(req, res);
++  });
++  const port = await listen(server, wifi.port, 'home Wi-Fi', wifi.address);
++  const origin = `https://${wifi.host}:${port}`;
++  door = wifiDoor({ ...wifi, port });
++  // Codes for adding a phone or tablet are kept in this process only (api/src/home-link.js).
++  const codes = createHomeLinkCodes();
++  return {
++    server,
++    origin,
++    /** The link's own settings: its one exact origin, passkeys for its own name, no joining, no payments. */
++    settings: (shared) => ({ ...shared, BILLING: 'off', SITE_ORIGINS: origin, SIGNUP: 'closed' }),
++    /** What the API is told on each side (`env.homeLink`). */
++    onComputer: { codes, origin, here: false },
++    overLink: { codes, origin, here: true },
++    /** Site and API are one origin over the link. */
++    serve(site, api) { handler = (req, res) => (req.url.startsWith('/api/') ? api : site)(req, res); },
++  };
++}

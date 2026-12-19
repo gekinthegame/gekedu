@@ -1,0 +1,51 @@
+  ok   control: the server tests pass on the unchanged copy
+  ok   control: the browser tests pass on the unchanged copy
+  ok   a code can be used twice: noticed by ✖ .*H3
+  ok   a code never ends: noticed by ✖ .*H4
+  ok   an earlier code of the family stays good: noticed by ✖ .*H4
+  ok   a code starts though its parent signed out: noticed by ✖ .*H5
+  ok   a code finishes though its parent signed out: noticed by ✖ .*H5
+  ok   wrong codes can be tried without end: noticed by ✖ .*H6
+  ok   the link's routes answer on the computer: noticed by ✖ .*H8
+  ok   a server with no link is not told apart: noticed by ✖ .*H8
+  ok   a code can be asked for over the link: noticed by ✖ .*H8
+  ok   recovery is offered over the link: noticed by ✖ .*H8
+  ok   joining is offered over the link: noticed by ✖ .*H8
+  ok   the operator is offered over the link: noticed by ✖ .*H8
+  ok   notices from Stripe are taken over the link: noticed by ✖ .*H8
+  ok   paying is offered over the link: noticed by ✖ .*H8
+  ok   the closed routes are not closed: noticed by ✖ .*H8
+  ok   some settings without the others are taken: noticed by ✖ .*W1
+  ok   a public address is taken: noticed by ✖ .*W2
+  ok   an address of another computer is taken: noticed by ✖ .*W2
+  ok   loopback is taken outside the tests: noticed by ✖ .*W2
+  ok   any name is taken: noticed by ✖ .*W2
+  ok   any port is taken: noticed by ✖ .*W2
+  ok   a key others can read is taken: noticed by ✖ .*W3
+  ok   a key of another certificate is taken: noticed by ✖ .*W3
+  ok   a certificate for another name is taken: noticed by ✖ .*W3
+  ok   a certificate out of date is taken: noticed by ✖ .*W3
+  ok   a mask of nothing admits everyone: noticed by ✖ .*W4
+  ok   the door lets in callers from outside the home network: noticed by ✖ .*W4
+  ok   the door lets in a request for another name: noticed by ✖ .*(W4|L2)
+  ok   the server does not use the door: noticed by ✖ .*L2
+  ok   the page over the link is sent to the computer's own API: noticed by ✖ .*L2
+  ok   the link is treated as the computer itself: noticed by ✖ .*L3
+  ok   loopback can be switched on outside the tests: noticed by ✖ .*L4
+  ok   over the link joining is said to be open: noticed by ✖ .*H8
+  ok   the page is not told which side it is on: noticed by ✖ .*H8
+  ok   the computer has no button for a code: noticed by FAIL .*(has a button)
+  ok   the button is there with no link set up: noticed by FAIL .*(its own passkey|neither screen)
+  ok   the code cannot be hidden: noticed by FAIL .*(has a button)
+  ok   the link's sign-in page still asks for the recovery code: noticed by FAIL .*(asks for the code)
+  ok   the code screen is on the computer's own page too: noticed by FAIL .*(asks for the code)
+  ok   the operator's page is offered over the link: noticed by FAIL .*(asks for the code)
+  ok   a refused code is not explained: noticed by FAIL .*(refused in plain words)
+  ok   the phone is not shown the parent's page afterwards: noticed by FAIL .*(its own passkey)
+  ok   paying is asked about over the link: noticed by FAIL .*(its own passkey)
+  ok   the code is put in the address: noticed by FAIL .*(no code was put)
+  ok   the code is written to the console: noticed by FAIL .*(no code was put)
+  ok   the code is kept by the browser: noticed by FAIL .*(no code was put)
+  ok   the link starts with payments on: noticed by ✖ .*L4
+
+All 47 removals chosen, of 47, were noticed; 2 control(s) passed.
