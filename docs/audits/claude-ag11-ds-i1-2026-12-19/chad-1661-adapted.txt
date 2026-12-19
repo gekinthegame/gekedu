@@ -1,0 +1,48 @@
+{
+  "node": "v26.15.1",
+  "helper": "bf8625d706715b8fc0fe68d4d2b41410d0a62c2f852a34f449e50faa78fdce44",
+  "cases": [
+    {
+      "missing": [],
+      "sameFile": "trusted_source_required",
+      "transaction": "open_transaction",
+      "inside": 0,
+      "independent": 0,
+      "rolledBack": 0
+    },
+    {
+      "missing": [
+        "location"
+      ],
+      "sameFile": "sqlite_restore_capabilities_required",
+      "transaction": "sqlite_restore_capabilities_required",
+      "inside": 0,
+      "independent": 0,
+      "rolledBack": 0
+    },
+    {
+      "missing": [
+        "isTransaction"
+      ],
+      "sameFile": "sqlite_restore_capabilities_required",
+      "transaction": "sqlite_restore_capabilities_required",
+      "inside": 0,
+      "independent": 0,
+      "rolledBack": 0
+    },
+    {
+      "missing": [
+        "location",
+        "isTransaction"
+      ],
+      "sameFile": "sqlite_restore_capabilities_required",
+      "transaction": "sqlite_restore_capabilities_required",
+      "inside": 0,
+      "independent": 0,
+      "rolledBack": 0
+    }
+  ],
+  "expected": 1,
+  "control": "reported success",
+  "removed": true
+}

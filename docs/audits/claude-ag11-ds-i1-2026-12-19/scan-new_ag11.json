@@ -1,0 +1,110 @@
+{
+  "scanned": {
+    "api/src/data-delete-billing.js": "5b32b4bdb975da2d2acde856667c6786c61da3a09a124b7d8adc3082b7853d3f",
+    "api/src/data-delete.js": "2a7ea4c763c506f6014df2ca7df1b140c682384e0b221d3aad4bd405f953ac93",
+    "api/src/data-export.js": "965f86dfcd188df1028b202a9671fa7a66d2b2f8b03a302714bb7c18831e3cde",
+    "site/js/data-safety.js": "8d891472d680c0730207c4799e870305c05952d398d35043b0d9e9175ea61b06",
+    "site/js/storage-purge.js": "91ea607f71ecd407e4ac5b686a2a45d19fd9d47a432ac72dee3786ae73880027",
+    "tools/lib/deletion-ledger-file.mjs": "99b1bb1938f574076763ad870fb4b330edd260cb341db7eb130eb03b2950b4cb",
+    "tools/lib/deletion-manifest.mjs": "bf8625d706715b8fc0fe68d4d2b41410d0a62c2f852a34f449e50faa78fdce44"
+  },
+  "cliSha": "ae441de105726bef8c191f0418d7683ff3787b22981435f103d775c85566225d",
+  "command": [
+    "node",
+    "/Users/quinonesfam/.npm/_npx/74a4a2793e1dc310/node_modules/aislop/dist/cli.js",
+    "scan",
+    "--json",
+    "/private/tmp/claude-501/s/162701613135/scratchpad/chadrun/chad-1666-scan-watq3_ci"
+  ],
+  "code": 0,
+  "stderr": "",
+  "result": {
+    "schemaVersion": "1",
+    "cliVersion": "0.16.1",
+    "version": "0.16.1",
+    "score": 100,
+    "label": "Healthy",
+    "scoreable": true,
+    "coverage": {
+      "supportedFiles": 7,
+      "unsupportedFiles": 0,
+      "dominantUnsupported": null,
+      "scoreable": true
+    },
+    "engines": {
+      "format": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 105.48908300000002
+      },
+      "lint": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 105.79124999999999
+      },
+      "code-quality": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 87.25308300000003
+      },
+      "ai-slop": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 71.272625
+      },
+      "security": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 5.014666000000034
+      }
+    },
+    "engineDefinitions": {
+      "format": {
+        "label": "Formatting",
+        "description": "Whitespace, indentation, line wrapping, and import ordering"
+      },
+      "lint": {
+        "label": "Linting",
+        "description": "Static analysis for likely bugs and bad patterns"
+      },
+      "code-quality": {
+        "label": "Code Quality",
+        "description": "Complexity limits, dead code detection, and duplication checks"
+      },
+      "ai-slop": {
+        "label": "AI Slop",
+        "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+      },
+      "architecture": {
+        "label": "Architecture",
+        "description": "Project-specific import and layering rules"
+      },
+      "security": {
+        "label": "Security",
+        "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+      }
+    },
+    "findingAssessment": {
+      "rows": [],
+      "byKind": {
+        "confirmed-defect": 0,
+        "conservative-security": 0,
+        "style-policy": 0,
+        "ai-slop-indicator": 0
+      },
+      "byConfidence": {
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "fixable": 0,
+      "files": 7,
+      "elapsed": "106ms"
+    }
+  },
+  "findings": []
+}

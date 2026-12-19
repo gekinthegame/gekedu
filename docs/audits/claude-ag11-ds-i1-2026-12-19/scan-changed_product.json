@@ -1,0 +1,147 @@
+{
+  "scanned": {
+    "api/src/app.js": "349f0b8bd7566916c5ffefe5253dbd89a7ed8410760f614ec7951e74da929bd5",
+    "api/src/billing-state.js": "a955d1a878d313eae91f6ed58cdb87ae241f50f87fe7daa0c1ce3d1b06b86fc2",
+    "api/src/child-games.js": "47bb14818cba92fd98e19201eb462d0764d57238b05a82d1a8809355f625dc63",
+    "api/src/child-lessons.js": "064ca55f2a9f805d15366565043e6fbfa56c107c5b5d8d73800070f6145503ab",
+    "api/src/data-delete-billing.js": "5b32b4bdb975da2d2acde856667c6786c61da3a09a124b7d8adc3082b7853d3f",
+    "api/src/data-delete.js": "2a7ea4c763c506f6014df2ca7df1b140c682384e0b221d3aad4bd405f953ac93",
+    "api/src/data-export.js": "965f86dfcd188df1028b202a9671fa7a66d2b2f8b03a302714bb7c18831e3cde",
+    "api/src/game-preview.js": "41881846314c2dbe2d6492a08f3f66391df7640dc5a863ab9a2ec522c3f370a2",
+    "api/src/learning-parent.js": "788698f9cc65b60bf61a70130fd58b60fa6797a45ee552a0239e8b14eec9717c",
+    "api/src/scope.js": "a4128b3fed5a9b131434fe935b8e84f3e3014f9b6fb303814e267bfec047174b",
+    "site/js/api.js": "9b8ae73fdbf47daa4fb186c556eceef0010a86528e43d296052de2db9655435e",
+    "site/js/app.js": "04898d9701757f2c722e4067975fea722f38f1d7aa9914625f5ad6bf29705953",
+    "site/js/data-safety.js": "8d891472d680c0730207c4799e870305c05952d398d35043b0d9e9175ea61b06",
+    "site/js/parent-home.js": "b5e22d83581d912d5839d19c8ff145d9412f4d13b8f39d0bad9303bec3b128d4",
+    "site/js/passkey.js": "23208d469e139ba1c6407d020512c370dbbc5f44da1d8fcb40c0635363defdd2",
+    "site/js/queue-store.js": "69538e09d86f7580989f72797c0a9c2058318868b7535e821fa9f499eda9ea3f",
+    "site/js/storage-purge.js": "91ea607f71ecd407e4ac5b686a2a45d19fd9d47a432ac72dee3786ae73880027",
+    "site/js/ui.js": "fe94f8d3c0a140bb2aaab476ad69dd4cc8c200eedf7862bbbd131d1a35e068c6",
+    "tools/dev-server.mjs": "6724965284781f0418240e0dc37418bf5bac4af88b4561ea8fbd7a9277b9eeee",
+    "tools/lib/deletion-ledger-file.mjs": "99b1bb1938f574076763ad870fb4b330edd260cb341db7eb130eb03b2950b4cb",
+    "tools/lib/deletion-manifest.mjs": "bf8625d706715b8fc0fe68d4d2b41410d0a62c2f852a34f449e50faa78fdce44"
+  },
+  "cliSha": "ae441de105726bef8c191f0418d7683ff3787b22981435f103d775c85566225d",
+  "command": [
+    "node",
+    "/Users/quinonesfam/.npm/_npx/74a4a2793e1dc310/node_modules/aislop/dist/cli.js",
+    "scan",
+    "--json",
+    "/private/tmp/claude-501/s/162701613135/scratchpad/chadrun/chad-1666-scan-n30wxjnt"
+  ],
+  "code": 0,
+  "stderr": "",
+  "result": {
+    "schemaVersion": "1",
+    "cliVersion": "0.16.1",
+    "version": "0.16.1",
+    "score": 97,
+    "label": "Healthy",
+    "scoreable": true,
+    "coverage": {
+      "supportedFiles": 21,
+      "unsupportedFiles": 0,
+      "dominantUnsupported": null,
+      "scoreable": true
+    },
+    "engines": {
+      "format": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 235.378459
+      },
+      "lint": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 235.50391600000003
+      },
+      "code-quality": {
+        "issues": 2,
+        "skipped": false,
+        "elapsed": 216.05229100000003
+      },
+      "ai-slop": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 176.07287499999995
+      },
+      "security": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 13.842375000000004
+      }
+    },
+    "engineDefinitions": {
+      "format": {
+        "label": "Formatting",
+        "description": "Whitespace, indentation, line wrapping, and import ordering"
+      },
+      "lint": {
+        "label": "Linting",
+        "description": "Static analysis for likely bugs and bad patterns"
+      },
+      "code-quality": {
+        "label": "Code Quality",
+        "description": "Complexity limits, dead code detection, and duplication checks"
+      },
+      "ai-slop": {
+        "label": "AI Slop",
+        "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+      },
+      "architecture": {
+        "label": "Architecture",
+        "description": "Project-specific import and layering rules"
+      },
+      "security": {
+        "label": "Security",
+        "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+      }
+    },
+    "findingAssessment": {
+      "rows": [
+        {
+          "kind": "style-policy",
+          "label": "style/policy",
+          "count": 2,
+          "errors": 0,
+          "warnings": 2,
+          "info": 0,
+          "fixable": 0
+        }
+      ],
+      "byKind": {
+        "confirmed-defect": 0,
+        "conservative-security": 0,
+        "style-policy": 2,
+        "ai-slop-indicator": 0
+      },
+      "byConfidence": {
+        "high": 0,
+        "medium": 2,
+        "low": 0
+      }
+    },
+    "summary": {
+      "errors": 0,
+      "warnings": 2,
+      "fixable": 0,
+      "files": 21,
+      "elapsed": "238ms"
+    }
+  },
+  "findings": [
+    [
+      "api/src/app.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ],
+    [
+      "tools/dev-server.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ]
+  ]
+}

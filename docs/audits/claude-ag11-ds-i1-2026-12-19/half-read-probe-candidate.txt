@@ -1,0 +1,16 @@
+file:///Users/quinonesfam/.local/share/gekeducation-worktrees/claude-ag11-ds-i1/tools/lib/deletion-manifest.mjs:97
+  if (error) throw new Error(`${error}: ${CAPTURE_REFUSALS[error]}`);
+                   ^
+
+Error: trusted_source_stale_view: this connection still holds an older view of the database; finish its open statements and capture again after writes stop
+    at readTrustedCheckpoint (file:///Users/quinonesfam/.local/share/gekeducation-worktrees/claude-ag11-ds-i1/tools/lib/deletion-manifest.mjs:97:20)
+    at file:///Users/quinonesfam/.local/share/gekeducation-worktrees/claude-ag11-ds-i1/zz-probe.mjs:16:61
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.15.1

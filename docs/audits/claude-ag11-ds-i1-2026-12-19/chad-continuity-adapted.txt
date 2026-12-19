@@ -1,0 +1,50 @@
+{
+  commit: '25f9f8a7a4df3970c73bd8ef4fc3d596ddb5aaf5',
+  beforePreparation: 'Deletion ledger checkpoint in database is behind the deletion manifest; prepare the backup offline with prepareRestoredBackup before starting',
+  missing: { ok: false, reason: 'trusted_continuity_required', matched: 0 },
+  partial: { ok: false, reason: 'trusted_continuity_required', matched: 0 },
+  missingLast: { ok: false, reason: 'trusted_continuity_required', matched: 0 },
+  pending: { ok: false, reason: 'resolve_before_staging', matched: 0 },
+  chain: [
+    {
+      count: 2,
+      lastMatches: true,
+      allDeletedAbsent: true,
+      backups: [Array],
+      staleRestart: 'Deletion tombstone manifest is stale (missing committed deletions); keep older backups offline',
+      repeatedCount: 2
+    },
+    {
+      count: 2,
+      lastMatches: true,
+      allDeletedAbsent: true,
+      backups: [Array],
+      staleRestart: 'Deletion tombstone manifest is stale (missing committed deletions); keep older backups offline',
+      repeatedCount: 2
+    }
+  ],
+  sources: {
+    sameInode: true,
+    selfVerify: { ok: false, reason: 'trusted_source_required', matched: 0 },
+    selfHandle: { ok: false, reason: 'trusted_source_required', matched: 0 },
+    selfPath: { ok: false, reason: 'trusted_source_required', matched: 0 },
+    secondHandle: { ok: false, reason: 'trusted_source_required', matched: 0 },
+    explicitCurrent: { ok: false, reason: 'stale_manifest', matched: 0 },
+    distinctFiles: true,
+    mismatchedSources: { ok: false, reason: 'conflicting_sources', matched: 0 },
+    mismatchedCheckpointCount: 0,
+    independentCount: 2,
+    matchingSources: { ok: true, reason: undefined, matched: 0 },
+    hasRemovedChild: true,
+    staleReconciliation: 'accepted'
+  },
+  openTransaction: {
+    returnedOK: false,
+    reason: 'open_transaction',
+    inside: 0,
+    reader: 0,
+    afterRollback: 0,
+    startup: 'Deletion ledger checkpoint in database is behind the deletion manifest; prepare the backup offline with prepareRestoredBackup before starting'
+  },
+  removed: true
+}

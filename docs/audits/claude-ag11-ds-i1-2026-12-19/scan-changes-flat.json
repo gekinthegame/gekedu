@@ -1,0 +1,217 @@
+{
+  "scanned": {
+    "api/src/app.js": "349f0b8bd7566916c5ffefe5253dbd89a7ed8410760f614ec7951e74da929bd5",
+    "api/src/billing-state.js": "a955d1a878d313eae91f6ed58cdb87ae241f50f87fe7daa0c1ce3d1b06b86fc2",
+    "api/src/child-games.js": "47bb14818cba92fd98e19201eb462d0764d57238b05a82d1a8809355f625dc63",
+    "api/src/child-lessons.js": "064ca55f2a9f805d15366565043e6fbfa56c107c5b5d8d73800070f6145503ab",
+    "api/src/data-delete-billing.js": "5b32b4bdb975da2d2acde856667c6786c61da3a09a124b7d8adc3082b7853d3f",
+    "api/src/data-delete.js": "2a7ea4c763c506f6014df2ca7df1b140c682384e0b221d3aad4bd405f953ac93",
+    "api/src/data-export.js": "965f86dfcd188df1028b202a9671fa7a66d2b2f8b03a302714bb7c18831e3cde",
+    "api/src/game-preview.js": "41881846314c2dbe2d6492a08f3f66391df7640dc5a863ab9a2ec522c3f370a2",
+    "api/src/learning-parent.js": "788698f9cc65b60bf61a70130fd58b60fa6797a45ee552a0239e8b14eec9717c",
+    "api/src/scope.js": "a4128b3fed5a9b131434fe935b8e84f3e3014f9b6fb303814e267bfec047174b",
+    "site/js/api.js": "9b8ae73fdbf47daa4fb186c556eceef0010a86528e43d296052de2db9655435e",
+    "site/js/app.js": "04898d9701757f2c722e4067975fea722f38f1d7aa9914625f5ad6bf29705953",
+    "site/js/data-safety.js": "8d891472d680c0730207c4799e870305c05952d398d35043b0d9e9175ea61b06",
+    "site/js/parent-home.js": "b5e22d83581d912d5839d19c8ff145d9412f4d13b8f39d0bad9303bec3b128d4",
+    "site/js/passkey.js": "23208d469e139ba1c6407d020512c370dbbc5f44da1d8fcb40c0635363defdd2",
+    "site/js/queue-store.js": "69538e09d86f7580989f72797c0a9c2058318868b7535e821fa9f499eda9ea3f",
+    "site/js/storage-purge.js": "91ea607f71ecd407e4ac5b686a2a45d19fd9d47a432ac72dee3786ae73880027",
+    "site/js/ui.js": "fe94f8d3c0a140bb2aaab476ad69dd4cc8c200eedf7862bbbd131d1a35e068c6",
+    "tools/dev-server.mjs": "6724965284781f0418240e0dc37418bf5bac4af88b4561ea8fbd7a9277b9eeee",
+    "tools/lib/deletion-ledger-file.mjs": "99b1bb1938f574076763ad870fb4b330edd260cb341db7eb130eb03b2950b4cb",
+    "tools/lib/deletion-manifest.mjs": "bf8625d706715b8fc0fe68d4d2b41410d0a62c2f852a34f449e50faa78fdce44",
+    "tests/api/families.test.mjs": "44dead60a3e963c6beb45c8ef43ef12156b091cb6f89dd8d10bc3096e1902298",
+    "tests/api/lessons-upgrade.test.mjs": "f47bdb98d32c98e5dd680b909f763229786f29d3a39c4c593e9d6b221e32214a",
+    "tests/api/library-upgrade.test.mjs": "f3c0d46e5782c829daacf6af07cef4bbd143b6d5915807f88672bd250add0401",
+    "tests/api/rollback.test.mjs": "28811890264fe62a435d56b4995206f8e28ed6303f5b345c16cf26193c9fe5d5",
+    "tests/api/startup.test.mjs": "2a97340ad32642278ea5f2f7beac4acd74c0034b7324128120203ab904dbca75",
+    "tests/api/upgrade.test.mjs": "9b17be5b7f9ef3849a3ac2179b5360c1695d0bbabaf957a6471560881a689c18",
+    "tests/api/worksheet-upgrade.test.mjs": "a1a4d636f7e753f68980d21818eab6908399c2b4dfe9ea1fe2e8d3bf232523b2",
+    "tests/browser/data-safety.e2e.mjs": "7035a54c4c5fd21bec432f49ed600718843709ba5bfaa8effa53bd47fda428c5",
+    "tests/clean-checkout.mjs": "bba8e7cef96783c1c1aa13ff7d4a3018423cf44cb225d22ca40572ca7b802da3",
+    "tests/data-safety-removals.mjs": "913b4b8c634f8160410e5cf859e0cfc0f5feb57732666a24539867bdfdef4b15",
+    "tests/helpers/data-safety-world.mjs": "f35adc98d59f5f4d8b0000085d452ccf93ff7029c4c19b6576e0c9e2bae8facc",
+    "tests/helpers/fake-stripe.mjs": "93052a672861538c90a1b10e16a53d8e7f64edbc385b0a83a8949af81bbba6d6",
+    "tests/helpers/lesson-family.mjs": "1209b6a238485c93ca2f46002a9a2b5971d5d9ea049b40a27bd2177b3742f889",
+    "tests/unit/billing.test.mjs": "1f44b043597936de2442f87be6ae790f296d57e1b0bea0fe72be02dcf9e6e47d",
+    "tests/unit/data-safety-billing.test.mjs": "6042d68032bd7bbbd19e2420b893e1c4b2251efbe01b3e4013e5205b88ac2e8c",
+    "tests/unit/data-safety-restore.test.mjs": "7349e51f00becc20cfb1278b8e9040d5002a42f4267c5f369c2f435b05da3478",
+    "tests/unit/data-safety.test.mjs": "ae03aaf318f1db07e278e982bd87084d76ce2044bf0830f145006ebe35be65ea",
+    "tests/unit/other-family-versions.test.mjs": "9a3f192be68ac3ee230bed7b0aff743c5e3115248690fefccfdc02e7732df0db",
+    "tests/unit/parent-idle.test.mjs": "a20caad8730136265de50089dd9f2ca842d956d3b1e30615c624025c6e2a6a80"
+  },
+  "cliSha": "ae441de105726bef8c191f0418d7683ff3787b22981435f103d775c85566225d",
+  "command": [
+    "node",
+    "/Users/quinonesfam/.npm/_npx/74a4a2793e1dc310/node_modules/aislop/dist/cli.js",
+    "scan",
+    "--json",
+    "/private/tmp/claude-501/s/162701613135/scratchpad/chadrun/chad-1666-scan-4e4r8y1p"
+  ],
+  "code": 0,
+  "stderr": "",
+  "result": {
+    "schemaVersion": "1",
+    "cliVersion": "0.16.1",
+    "version": "0.16.1",
+    "score": 93,
+    "label": "Healthy",
+    "scoreable": true,
+    "coverage": {
+      "supportedFiles": 40,
+      "unsupportedFiles": 0,
+      "dominantUnsupported": null,
+      "scoreable": true
+    },
+    "engines": {
+      "format": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 362.68933400000003
+      },
+      "lint": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 362.32925
+      },
+      "code-quality": {
+        "issues": 7,
+        "skipped": false,
+        "elapsed": 343.289667
+      },
+      "ai-slop": {
+        "issues": 2,
+        "skipped": false,
+        "elapsed": 280.15720799999997
+      },
+      "security": {
+        "issues": 0,
+        "skipped": false,
+        "elapsed": 25.973791000000006
+      }
+    },
+    "engineDefinitions": {
+      "format": {
+        "label": "Formatting",
+        "description": "Whitespace, indentation, line wrapping, and import ordering"
+      },
+      "lint": {
+        "label": "Linting",
+        "description": "Static analysis for likely bugs and bad patterns"
+      },
+      "code-quality": {
+        "label": "Code Quality",
+        "description": "Complexity limits, dead code detection, and duplication checks"
+      },
+      "ai-slop": {
+        "label": "AI Slop",
+        "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+      },
+      "architecture": {
+        "label": "Architecture",
+        "description": "Project-specific import and layering rules"
+      },
+      "security": {
+        "label": "Security",
+        "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+      }
+    },
+    "findingAssessment": {
+      "rows": [
+        {
+          "kind": "style-policy",
+          "label": "style/policy",
+          "count": 7,
+          "errors": 0,
+          "warnings": 7,
+          "info": 0,
+          "fixable": 0
+        },
+        {
+          "kind": "ai-slop-indicator",
+          "label": "AI-slop indicators",
+          "count": 2,
+          "errors": 0,
+          "warnings": 2,
+          "info": 0,
+          "fixable": 0
+        }
+      ],
+      "byKind": {
+        "confirmed-defect": 0,
+        "conservative-security": 0,
+        "style-policy": 7,
+        "ai-slop-indicator": 2
+      },
+      "byConfidence": {
+        "high": 0,
+        "medium": 9,
+        "low": 0
+      }
+    },
+    "summary": {
+      "errors": 0,
+      "warnings": 9,
+      "fixable": 0,
+      "files": 40,
+      "elapsed": "367ms"
+    }
+  },
+  "findings": [
+    [
+      "source0000.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ],
+    [
+      "source0018.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ],
+    [
+      "source0021.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ],
+    [
+      "source0023.js",
+      71,
+      "warning",
+      "complexity/function-too-long"
+    ],
+    [
+      "source0028.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ],
+    [
+      "source0037.js",
+      0,
+      "warning",
+      "complexity/file-too-large"
+    ],
+    [
+      "source0028.js",
+      440,
+      "warning",
+      "code-quality/duplicate-block"
+    ],
+    [
+      "source0034.js",
+      35,
+      "warning",
+      "ai-slop/hardcoded-id"
+    ],
+    [
+      "source0035.js",
+      155,
+      "warning",
+      "ai-slop/hardcoded-id"
+    ]
+  ]
+}

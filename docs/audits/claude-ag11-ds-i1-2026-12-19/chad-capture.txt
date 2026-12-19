@@ -1,0 +1,49 @@
+{
+  commit: '25f9f8a7a4df3970c73bd8ef4fc3d596ddb5aaf5',
+  before: 0,
+  committed: 1,
+  inTransaction: true,
+  direct: 'trusted_source_in_transaction',
+  verifyDirect: 'trusted_source_in_transaction',
+  hardLink: 'trusted_source_required',
+  captureRefused: 'trusted_source_in_transaction: end the active transaction before capturing a trusted checkpoint',
+  after: 1,
+  freshVsOld: 'stale_manifest',
+  freshVsCurrent: 'tombstone_match',
+  promotion: [
+    {
+      mode: 'path',
+      result: 'accepted',
+      reopened: 1,
+      walBytes: 0,
+      copiedCount: 1,
+      startup: 'accepted'
+    },
+    {
+      mode: 'writer-last',
+      result: 'accepted',
+      reopened: 1,
+      walBytes: 0,
+      copiedCount: 1,
+      startup: 'accepted'
+    },
+    {
+      mode: 'reader-last',
+      result: 'accepted',
+      reopened: 1,
+      walBytes: 0,
+      copiedCount: 1,
+      startup: 'accepted'
+    },
+    {
+      mode: 'flushed-reader-last',
+      result: 'accepted',
+      reopened: 1,
+      flush: [Object: null prototype],
+      walBytes: 0,
+      copiedCount: 1,
+      startup: 'accepted'
+    }
+  ],
+  removed: true
+}
