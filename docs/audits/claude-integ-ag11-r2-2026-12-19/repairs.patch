@@ -1,0 +1,571 @@
+diff --git a/docs/RESTORE.md b/docs/RESTORE.md
+index 86954851..7e439128 100644
+--- a/docs/RESTORE.md
++++ b/docs/RESTORE.md
+@@ -45,10 +45,21 @@ When `npm start` finds a database that needs a migration, it first makes a backu
+ 
+ If the backup cannot be made or checked, the migration does not run and the server does not start.
+ 
+-The migration then runs as one piece. If any part of it fails, all of it is undone, the server
+-prints `Cannot start: migration ... failed` with the path of the backup, and exits. The database
+-is as it was. Starting the server again tries again, and keeps the first backup; it is not
+-replaced.
++Each migration then runs as one piece. If any part of it fails, all of that migration is undone,
++the server prints `Cannot start: migration ... failed` with the path of the backup, and exits.
++
++When only one migration was waiting, the database is as it was and the message says
++`Nothing was changed.`
++
++When several were waiting (an upgrade across more than one version), the ones that finished before
++the failure are kept; only the one that failed is undone. The message then names the steps that
++were finished and kept and the step that was undone, and says `The database was changed`. The
++backup named in the message was taken before the first of them, so it holds the database as it was
++before any of this upgrade.
++
++Starting the server again is safe in both cases. It does not repeat a finished step; it goes on
++with the one that failed. Before it does, it takes a new backup named after that step. A backup
++that already exists is never replaced, so the first one stays.
+ 
+ A fresh, empty database is not backed up: there is nothing in it.
+ 
+diff --git a/site/js/data-safety.js b/site/js/data-safety.js
+index d6b95b44..01d6bc36 100644
+--- a/site/js/data-safety.js
++++ b/site/js/data-safety.js
+@@ -106,6 +106,17 @@ function billingRefusalNode(err) {
+   return h('div', { id: 'family-delete-billing-error', class: 'error', role: 'alert' }, h('p', {}, text), jump);
+ }
+ 
++/**
++ * Why deleting the family was refused. Where payments are off, nothing asked Stripe: the server could
++ * not finish its check of an earlier payment record, so Stripe is not blamed for it.
++ */
++export function deleteRefusalText(err, billing) {
++  if (!billing && err instanceof ApiError && err.code === 'billing_unavailable') {
++    return 'This computer cannot finish the account check. Nothing was deleted. Ask the person who manages this computer for help.';
++  }
++  return explain(err);
++}
++
+ /** Stripe's records are named only where payments are on (`me.billing`). */
+ const andStripe = (billing) => (billing ? ', and Stripe billing records' : '');
+ const keptElsewhere = (billing) => (billing ? 'Prior backups, downloaded exports' : 'Prior backups and downloaded exports');
+@@ -333,7 +344,7 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
+       phraseInput.disabled = false;
+       ui.statusEl.textContent = '';
+       if (err instanceof ApiError && err.code === 'billing_active') errorBox.append(billingRefusalNode(err));
+-      else errorBox.append(h('p', { class: 'error', role: 'alert' }, explain(err)));
++      else errorBox.append(h('p', { class: 'error', role: 'alert' }, deleteRefusalText(err, ctx.me.billing)));
+     } finally {
+       if (!guard.closed && !guard.submitted) ui.setInFlight(false);
+     }
+diff --git a/tests/api/partial-upgrade.test.mjs b/tests/api/partial-upgrade.test.mjs
+new file mode 100644
+index 00000000..510ddaef
+--- /dev/null
++++ b/tests/api/partial-upgrade.test.mjs
+@@ -0,0 +1,79 @@
++// An upgrade across more than one version that fails partway (integration review I41-1). Each
++// migration is kept or undone by itself, so the message has to say which steps stayed.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { spawn } from 'node:child_process';
++import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
++import { DatabaseSync } from 'node:sqlite';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { ROOT, runServer, OPERATOR_CODE } from '../helpers/server.mjs';
++import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
++import { migrate } from '../../tools/lib/migrate.mjs';
++
++const PREVIEWS = '0015_game_previews.sql';
++const SAFETY = '0016_data_safety.sql';
++
++/** The newest migration a database file has. */
++function newestStep(file) {
++  const db = new DatabaseSync(file, { readOnly: true });
++  try { return db.prepare('SELECT name FROM schema_migration ORDER BY name DESC LIMIT 1').get().name; } finally { db.close(); }
++}
++
++/** Starts the real local server and waits for it to exit (it is stopped if it gets as far as ready). */
++const startAndExit = (args, failing) => new Promise((resolve) => {
++  const child = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev-server.mjs'), ...args], { cwd: ROOT, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, GEK_TEST_FAIL_MIGRATION: failing } });
++  let output = '';
++  child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
++  child.stderr.on('data', (c) => { output += c; });
++  child.on('exit', (code) => resolve({ code, output }));
++});
++
++/** A data folder whose database stands at migration 0014. */
++function installationAt0014() {
++  const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-at-0014-'));
++  const earlier = mkdtempSync(path.join(tmpdir(), 'gek-migrations-0014-'));
++  for (const name of readdirSync(path.join(ROOT, 'api', 'migrations')).filter((f) => f < '0015')) cpSync(path.join(ROOT, 'api', 'migrations', name), path.join(earlier, name));
++  const db = new LocalD1(path.join(dataDir, 'gek.sqlite'));
++  // The learning record's zone is stored together with its migration, as the server does it.
++  const alongside = { '0013_learning_record.sql': () => db.sqlite.prepare("INSERT INTO record_zone (id, zone) VALUES (1, 'America/New_York')").run() };
++  try { migrate(db, earlier, { alongside }); } finally { db.sqlite.close(); rmSync(earlier, { recursive: true, force: true }); }
++  return dataDir;
++}
++
++test('I41-1: a two-step upgrade that fails says truthfully what was kept, and starting again finishes it', async () => {
++  const dataDir = installationAt0014();
++  const file = path.join(dataDir, 'gek.sqlite');
++  const firstBackup = path.join(dataDir, 'backups', 'before-0015_game_previews.sqlite');
++  const args = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
++  try {
++    // The first waiting step fails: nothing stays, and the message says so.
++    const none = await startAndExit(args, PREVIEWS);
++    assert.notEqual(none.code, 0);
++    assert.match(none.output, /migration 0015_game_previews\.sql failed/);
++    assert.match(none.output, /Nothing was changed\. A checked backup is at .*before-0015_game_previews\.sqlite/);
++    assert.equal(newestStep(file), '0014_games.sql');
++
++    // The second waiting step fails: the first one stays, and the message names both.
++    const partly = await startAndExit(args, SAFETY);
++    assert.notEqual(partly.code, 0);
++    assert.match(partly.output, /migration 0016_data_safety\.sql failed/);
++    assert.doesNotMatch(partly.output, /Nothing was changed/);
++    assert.match(partly.output, /The database was changed: this upgrade step was finished and kept: 0015_game_previews\.sql\. The step 0016_data_safety\.sql was undone completely\. Starting again is safe/);
++    assert.match(partly.output, /A checked backup from before all of them is at .*before-0015_game_previews\.sqlite/);
++    assert.equal(newestStep(file), PREVIEWS);
++    assert.equal(newestStep(firstBackup), '0014_games.sql', 'the backup holds the database from before the whole upgrade');
++
++    // Starting again goes on with the failed step only, backs up first, and leaves the first backup alone.
++    const server = await runServer({ args });
++    try {
++      assert.deepEqual(server.migrationsApplied, [SAFETY]);
++      assert.match(server.backup.file, /before-0016_data_safety\.sqlite$/);
++    } finally { await server.stop(); }
++    assert.equal(newestStep(file), SAFETY);
++    assert.equal(newestStep(firstBackup), '0014_games.sql');
++    assert.ok(existsSync(path.join(dataDir, 'backups', 'before-0016_data_safety.sqlite')));
++  } finally {
++    rmSync(dataDir, { recursive: true, force: true });
++  }
++});
+diff --git a/tests/api/reset-operator.test.mjs b/tests/api/reset-operator.test.mjs
+index 0326ac09..c4a5fa5d 100644
+--- a/tests/api/reset-operator.test.mjs
++++ b/tests/api/reset-operator.test.mjs
+@@ -145,7 +145,7 @@ test('the reset refuses the superseded data folder and a folder with no database
+   } finally { rmSync(empty, { recursive: true, force: true }); }
+ });
+ 
+-// ---- audit finding OR-I1 and the isolated refusals ---------------------------------------------
++// Audit finding OR-I1 and the isolated refusals.
+ /** A stopped installation with an operator, made by the real server. */
+ async function stoppedInstallation() {
+   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-opreset-'));
+diff --git a/tests/browser/data-safety.e2e.mjs b/tests/browser/data-safety.e2e.mjs
+index 7eccc8dd..b3da3b95 100644
+--- a/tests/browser/data-safety.e2e.mjs
++++ b/tests/browser/data-safety.e2e.mjs
+@@ -15,6 +15,17 @@ import { stripeServer } from '../helpers/stripe-server.mjs';
+ import { Browser, setupOperator, PICTURES } from '../helpers/client.mjs';
+ import { idbPutAll, idbCountAll, withResponsePause } from '../helpers/data-safety-world.mjs';
+ 
++/** A reply that says it is JSON, allowed for the page, and breaks off after its first character. */
++const cutOffJson = (siteOrigin) => ({
++  responseCode: 200,
++  headers: [
++    { name: 'content-type', value: 'application/json' },
++    { name: 'access-control-allow-origin', value: siteOrigin },
++    { name: 'access-control-allow-credentials', value: 'true' },
++  ],
++  body: '{',
++});
++
+ requireChrome();
+ const { steps, step } = stepRunner();
+ let browser;
+@@ -186,15 +197,7 @@ try {
+       await parent.waitFor('#confirm-child-delete');
+       await parent.click('#confirm-child-delete');
+       const fin = await nextPaused();
+-      await fulfill(fin, {
+-        responseCode: 200,
+-        headers: [
+-          { name: 'content-type', value: 'application/json' },
+-          { name: 'access-control-allow-origin', value: server.siteOrigin },
+-          { name: 'access-control-allow-credentials', value: 'true' },
+-        ],
+-        body: '{',
+-      });
++      await fulfill(fin, cutOffJson(server.siteOrigin));
+     }, { method: 'POST' });
+     await parent.waitFor('#dashboard-title');
+     assert.equal(await parent.eval(`Boolean(document.querySelector('button[data-delete-child="${badJsonChild.id}"]'))`), false);
+@@ -438,15 +441,7 @@ try {
+     await withResponsePause(p3, '*family/delete/finish*', async ({ nextPaused, fulfill }) => {
+       await p3.click('#confirm-family-delete');
+       const fin = await nextPaused();
+-      await fulfill(fin, {
+-        responseCode: 200,
+-        headers: [
+-          { name: 'content-type', value: 'application/json' },
+-          { name: 'access-control-allow-origin', value: server.siteOrigin },
+-          { name: 'access-control-allow-credentials', value: 'true' },
+-        ],
+-        body: '{',
+-      });
++      await fulfill(fin, cutOffJson(server.siteOrigin));
+     }, { method: 'POST' });
+     await p3.waitFor('#family-delete-uncertain-title');
+     assert.equal(await p3.eval("Boolean(document.getElementById('dashboard-title') || document.getElementById('confirm-family-delete'))"), false);
+diff --git a/tests/data-safety-removals.mjs b/tests/data-safety-removals.mjs
+index b0e2db4d..ad60f16e 100644
+--- a/tests/data-safety-removals.mjs
++++ b/tests/data-safety-removals.mjs
+@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
+ import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ 
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+-const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs', 'tests/unit/data-safety-restore.test.mjs'];
++const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs', 'tests/unit/data-safety-restore.test.mjs', 'tests/unit/delete-refusal-text.test.mjs', 'tests/unit/delete-payments-off.test.mjs', 'tests/api/partial-upgrade.test.mjs'];
+ const MIG = 'api/migrations/0016_data_safety.sql';
+ const DEL = 'api/src/data-delete.js';
+ const DBIL = 'api/src/data-delete-billing.js';
+@@ -17,6 +17,10 @@ const DBIL = 'api/src/data-delete-billing.js';
+ const check = (name, file, from, to, expect) => ({ name, file, from, to, expect: new RegExp(`✖ .*${expect}`) });
+ 
+ const REMOVALS = [
++  check('a failed later upgrade step claims nothing was changed', 'tools/dev-server.mjs', 'const kept = err.completed ?? migration?.applied ?? [];', 'const kept = [];', 'I41-1'),
++  check('a failed upgrade step does not report the steps kept before it', 'tools/lib/migrate.mjs', ', { stoppedAt: name, completed: newlyApplied });', ', {});', 'I41-1'),
++  check('a refused family deletion blames Stripe though payments are off', 'site/js/data-safety.js', "if (!billing && err instanceof ApiError && err.code === 'billing_unavailable') {", 'if (billing === null) {', 'I41-2: payments off'),
++  check('payments switched off lets a family with payment records be checked at Stripe', DBIL, "if (!c.config.billing) throw new HttpError(503, 'billing_unavailable');", '', 'I41-2: payments switched off'),
+   check('legacy pin update guard is missing', MIG, 'CREATE TRIGGER family_legacy_owner_guard', 'CREATE TRIGGER family_legacy_owner_guard_off BEFORE UPDATE ON family WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-1'),
+   check('legacy adoption falls back to first remaining child', 'api/src/app.js', 'family.legacy_owner_retired === 0\n      && family.legacy_owner_child_id !== null && family.legacy_owner_child_id === c.session.childId', 'true', 'DS-1 / DS-3'),
+   check('attempt delete guard ignores child_id', MIG, "(a.kind = 'family' OR (a.kind = 'child' AND a.child_id = OLD.child_id)))\nBEGIN SELECT RAISE(ABORT, 'attempts", "(a.kind = 'family' OR a.kind = 'child'))\nBEGIN SELECT RAISE(ABORT, 'attempts", 'DS-2'),
+diff --git a/tests/unit/delete-payments-off.test.mjs b/tests/unit/delete-payments-off.test.mjs
+new file mode 100644
+index 00000000..5501053a
+--- /dev/null
++++ b/tests/unit/delete-payments-off.test.mjs
+@@ -0,0 +1,29 @@
++// Integration review I41-2: a family that once opened a checkout, on a server where payments were
++// switched off afterwards. Deleting stays refused, nothing is asked of Stripe, and the parent is not
++// told that payments exist.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { buildRichWorld, deleteFamilyWithKey } from '../helpers/data-safety-world.mjs';
++import { FakeStripe } from '../helpers/fake-stripe.mjs';
++
++test('I41-2: payments switched off after a checkout: deletion is refused without a call to Stripe', async () => {
++  const stripe = new FakeStripe();
++  const w = await buildRichWorld({ stripe, includeBilling: true });
++  try {
++    assert.equal((await w.A.parent.post('/api/parent/billing/checkout', {})).status, 200);
++    const familiesBefore = w.db.sqlite.prepare('SELECT COUNT(*) AS n FROM family').get().n;
++
++    w.A.parent.env.config = { ...w.A.parent.env.config, billing: null };
++    const asked = stripe.requests.length;
++    const me = await w.A.parent.get('/api/parent/me');
++    assert.equal(me.status, 200);
++    assert.ok(!me.json.billing, 'the page is not told that payments are on');
++
++    const refused = await deleteFamilyWithKey(w.A.parent, w.A.passkey);
++    assert.deepEqual([refused.status, refused.json.error], [503, 'billing_unavailable']);
++    assert.equal(stripe.requests.length, asked, 'nothing was asked of Stripe');
++    assert.equal(w.db.sqlite.prepare('SELECT COUNT(*) AS n FROM family').get().n, familiesBefore, 'the family is still there');
++  } finally {
++    w.cleanup();
++  }
++});
+diff --git a/tests/unit/delete-refusal-text.test.mjs b/tests/unit/delete-refusal-text.test.mjs
+new file mode 100644
+index 00000000..ada7398f
+--- /dev/null
++++ b/tests/unit/delete-refusal-text.test.mjs
+@@ -0,0 +1,27 @@
++// Integration review I41-2: with payments off, a refused family deletion does not blame Stripe.
++// The page module is loaded with the least a browser gives it, as no page is drawn here.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++
++globalThis.document ??= { getElementById: () => null, addEventListener() {} };
++globalThis.window ??= { addEventListener() {} };
++const { deleteRefusalText } = await import('../../site/js/data-safety.js');
++const { ApiError } = await import('../../site/js/api.js');
++
++const unavailable = new ApiError(503, 'billing_unavailable', {});
++
++test('I41-2: payments off, the check of an earlier payment record cannot finish: a plain local message', () => {
++  const text = deleteRefusalText(unavailable, false);
++  assert.equal(text, 'This computer cannot finish the account check. Nothing was deleted. Ask the person who manages this computer for help.');
++  assert.doesNotMatch(text, /Stripe|subscription/i);
++});
++
++test('I41-2: payments on, a real outage still names Stripe and says nothing was deleted', () => {
++  assert.match(deleteRefusalText(unavailable, true), /Stripe could not be reached right now.*Nothing was deleted/);
++});
++
++test('I41-2: other refusals read the same with payments on or off', () => {
++  const wrong = new ApiError(400, 'confirmation_mismatch', {});
++  assert.equal(deleteRefusalText(wrong, false), deleteRefusalText(wrong, true));
++  assert.match(deleteRefusalText(wrong, false), /DELETE MY FAMILY/);
++});
+diff --git a/tests/unit/game-previews.test.mjs b/tests/unit/game-previews.test.mjs
+index bf457181..6075db05 100644
+--- a/tests/unit/game-previews.test.mjs
++++ b/tests/unit/game-previews.test.mjs
+@@ -4,11 +4,10 @@ import { test, before, after } from 'node:test';
+ import assert from 'node:assert/strict';
+ import path from 'node:path';
+ import { tmpdir } from 'node:os';
+-import { createHash } from 'node:crypto';
+ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { DatabaseSync } from 'node:sqlite';
+ import { runServer } from '../helpers/server.mjs';
+-import { Browser, setupOperator, operatorLogin, studentLogin } from '../helpers/client.mjs';
++import { Browser, setupOperator, operatorLogin } from '../helpers/client.mjs';
+ import { httpFamily } from '../helpers/lesson-family.mjs';
+ import { STANDIN, writeLesson } from '../helpers/lesson-fixture.mjs';
+ import { testKits } from '../helpers/lesson-library.mjs';
+@@ -18,7 +17,6 @@ import { fromBase64, toBase64 } from '../../api/src/lessons.js';
+ 
+ const L = encodeURIComponent('grade-2/math/test-lesson');
+ const PASS_RE = /[A-Za-z0-9_-]{32,96}/;
+-const sha256Hex = (buf) => createHash('sha256').update(buf).digest('hex');
+ 
+ let roots = [];
+ let server;
+diff --git a/tests/unit/play-deadlines.test.mjs b/tests/unit/play-deadlines.test.mjs
+index 5dee63e4..54a039d0 100644
+--- a/tests/unit/play-deadlines.test.mjs
++++ b/tests/unit/play-deadlines.test.mjs
+@@ -2,6 +2,27 @@ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { createDeadlineWatchers, admitSession } from '../../site/js/play-deadlines.js';
+ 
++/** What the server says of an operator who is signed in and far from idle. */
++const signedInOperator = (m, sentAt) => ({
++  role: 'operator', sessionId: m.actorSessionId, key: m.actorKey,
++  idle: { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, sentAt,
++});
++
++/** Deadline watchers for one role, with quiet defaults; each test passes only what it watches or changes. */
++const watchersFor = (roleParam, options) => createDeadlineWatchers({
++  roleParam,
++  apiPrefix: `/api/${roleParam}/game-previews`,
++  activePath: `/api/${roleParam}/active`,
++  signInChangedElsewhere: () => false,
++  onDraftExpired: () => {},
++  onLostConnection: () => {},
++  readActor: async () => null,
++  requestFn: async () => ({}),
++  readStorage: () => null,
++  writeStorage: () => {},
++  ...options,
++});
++
+ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+ const tick = () => new Promise((resolve) => setImmediate(resolve));
+ 
+@@ -36,19 +57,13 @@ for (const roleParam of ['parent', 'operator']) {
+     const events = [];
+     const m = makeMount(roleParam);
+     try {
+-      const watchers = createDeadlineWatchers({
+-        roleParam,
+-        apiPrefix: `/api/${roleParam}/game-previews`,
+-        activePath: `/api/${roleParam}/active`,
+-        signInChangedElsewhere: () => false,
++      const watchers = watchersFor(roleParam, {
+         onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
+         onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
+         onLostConnection: (target) => { closeMount(target); events.push(['lost', t]); },
+         nowFn: () => t,
+         readActor: async () => undefined,
+         requestFn: async () => { throw Object.assign(new Error('offline'), { status: 0 }); },
+-        readStorage: () => null,
+-        writeStorage: () => {},
+       });
+ 
+       watchers.scheduleIdleTimer(m, { limitMs: 400, leftMs: 120, endsInMs: 5000 }, 1000);
+@@ -68,11 +83,7 @@ for (const roleParam of ['parent', 'operator']) {
+     const events = [];
+     const m = makeMount(roleParam);
+     try {
+-      const watchers = createDeadlineWatchers({
+-        roleParam,
+-        apiPrefix: `/api/${roleParam}/game-previews`,
+-        activePath: `/api/${roleParam}/active`,
+-        signInChangedElsewhere: () => false,
++      const watchers = watchersFor(roleParam, {
+         onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
+         onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
+         onLostConnection: (target) => { closeMount(target); events.push(['lost', t]); },
+@@ -82,8 +93,6 @@ for (const roleParam of ['parent', 'operator']) {
+           return new Promise((resolve) => { releaseActor = resolve; });
+         },
+         requestFn: async () => ({ sitting: { draftPassLeftMs: 60000 } }),
+-        readStorage: () => null,
+-        writeStorage: () => {},
+       });
+ 
+       watchers.scheduleIdleTimer(m, { limitMs: 500, leftMs: 100, endsInMs: 5000 }, 2000);
+@@ -116,14 +125,9 @@ for (const roleParam of ['parent', 'operator']) {
+     const events = [];
+     const m = makeMount(roleParam, 'sess-live');
+     try {
+-      const watchers = createDeadlineWatchers({
+-        roleParam,
+-        apiPrefix: `/api/${roleParam}/game-previews`,
+-        activePath: `/api/${roleParam}/active`,
+-        signInChangedElsewhere: () => false,
++      const watchers = watchersFor(roleParam, {
+         onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
+         onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
+-        onLostConnection: () => {},
+         nowFn: () => t,
+         readActor: async () => {
+           probeCalls += 1;
+@@ -177,19 +181,9 @@ test('L5B-2: counts remaining time from sentAt and rejects out-of-order older re
+   const events = [];
+   const m = makeMount('parent');
+   try {
+-    const watchers = createDeadlineWatchers({
+-      roleParam: 'parent',
+-      apiPrefix: '/api/parent/game-previews',
+-      activePath: '/api/parent/active',
+-      signInChangedElsewhere: () => false,
++    const watchers = watchersFor('parent', {
+       onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
+-      onDraftExpired: () => {},
+-      onLostConnection: () => {},
+       nowFn: () => t,
+-      readActor: async () => null,
+-      requestFn: async () => ({}),
+-      readStorage: () => null,
+-      writeStorage: () => {},
+     });
+ 
+     watchers.scheduleIdleTimer(m, { limitMs: 1000, leftMs: 500, endsInMs: 5000 }, 5100);
+@@ -212,22 +206,12 @@ test('L5B-2 (operator): draft deadline expires locally while GET stalls and drop
+   const events = [];
+   const m = makeMount('operator');
+   try {
+-    const watchers = createDeadlineWatchers({
+-      roleParam: 'operator',
+-      apiPrefix: '/api/operator/game-previews',
+-      activePath: '/api/operator/active',
+-      signInChangedElsewhere: () => false,
++    const watchers = watchersFor('operator', {
+       onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
+       onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
+-      onLostConnection: () => {},
+       nowFn: () => t,
+-      readActor: async () => ({
+-        role: 'operator', sessionId: m.actorSessionId, key: m.actorKey,
+-        idle: { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, sentAt: t,
+-      }),
++      readActor: async () => signedInOperator(m, t),
+       requestFn: () => new Promise((resolve) => { releaseGet = resolve; }),
+-      readStorage: () => null,
+-      writeStorage: () => {},
+     });
+ 
+     watchers.scheduleIdleTimer(m, { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, 1000);
+@@ -254,22 +238,12 @@ test('L5B-2 (operator): draft deadline expires locally when offline and rejects
+   const events = [];
+   const m = makeMount('operator');
+   try {
+-    const watchers = createDeadlineWatchers({
+-      roleParam: 'operator',
+-      apiPrefix: '/api/operator/game-previews',
+-      activePath: '/api/operator/active',
+-      signInChangedElsewhere: () => false,
++    const watchers = watchersFor('operator', {
+       onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
+       onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
+-      onLostConnection: () => {},
+       nowFn: () => t,
+-      readActor: async () => ({
+-        role: 'operator', sessionId: m.actorSessionId, key: m.actorKey,
+-        idle: { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, sentAt: t,
+-      }),
++      readActor: async () => signedInOperator(m, t),
+       requestFn: async () => { throw Object.assign(new Error('offline'), { status: 0 }); },
+-      readStorage: () => null,
+-      writeStorage: () => {},
+     });
+ 
+     watchers.scheduleIdleTimer(m, { limitMs: 1000, leftMs: 1000, endsInMs: 5000 }, 3000);
+@@ -299,19 +273,10 @@ for (const roleParam of ['parent', 'operator']) {
+     const mIdle = makeMount(roleParam, 'sess-idle');
+     const mDraft = makeMount(roleParam, 'sess-draft');
+     try {
+-      const watchers = createDeadlineWatchers({
+-        roleParam,
+-        apiPrefix: `/api/${roleParam}/game-previews`,
+-        activePath: `/api/${roleParam}/active`,
+-        signInChangedElsewhere: () => false,
++      const watchers = watchersFor(roleParam, {
+         onSignOut: (target) => { closeMount(target); order.push(['signout', target.actorSessionId]); },
+         onDraftExpired: (target) => { closeMount(target); order.push(['draft', target.actorSessionId]); },
+-        onLostConnection: () => {},
+         nowFn: () => t,
+-        readActor: async () => null,
+-        requestFn: async () => ({}),
+-        readStorage: () => null,
+-        writeStorage: () => {},
+         markClearedFn: (role, sid) => { order.push(['mark', role, sid]); },
+         reopenClearedFn: () => {},
+       });
+@@ -389,19 +354,10 @@ for (const roleParam of ['parent', 'operator']) {
+     const reopened = [];
+     const m = makeMount(roleParam, 'sess-live');
+     try {
+-      const watchers = createDeadlineWatchers({
+-        roleParam,
+-        apiPrefix: `/api/${roleParam}/game-previews`,
+-        activePath: `/api/${roleParam}/active`,
+-        signInChangedElsewhere: () => false,
++      const watchers = watchersFor(roleParam, {
+         onSignOut: (target) => { closeMount(target); },
+-        onDraftExpired: () => {},
+-        onLostConnection: () => {},
+         nowFn: () => t,
+-        readActor: async () => null,
+         requestFn: () => new Promise((resolve) => { releaseBeat = resolve; }),
+-        readStorage: () => null,
+-        writeStorage: () => {},
+         markClearedFn: () => {},
+         reopenClearedFn: (role, sid) => { reopened.push([role, sid]); },
+       });
+diff --git a/tools/dev-server.mjs b/tools/dev-server.mjs
+index 5c445bdb..004695eb 100644
+--- a/tools/dev-server.mjs
++++ b/tools/dev-server.mjs
+@@ -226,7 +226,14 @@ try {
+   await assertCleanDeletionAuth(db);
+   reconciledLedger = await reconcileDeletionManifest(dataDir, db);
+ } catch (err) {
+-  fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
++  // Each upgrade step is kept or undone by itself, so steps that finished before the failure stay.
++  const kept = err.completed ?? migration?.applied ?? [];
++  const what = kept.length === 0
++    ? 'Nothing was changed.'
++    : `The database was changed: ${kept.length === 1 ? 'this upgrade step was finished and kept' : 'these upgrade steps were finished and kept'}: ${kept.join(', ')}. `
++      + (err.stoppedAt ? `The step ${err.stoppedAt} was undone completely. ` : 'What failed came after them. ')
++      + 'Starting again is safe: it does not repeat a finished step and goes on from where this stopped.';
++  fail(`${err.message}\n\n${what} ${backupTaken ? `A checked backup${kept.length ? ' from before all of them' : ''} is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
+ }
+ 
+ // The operator is created with a one-time code shown in this terminal. While there is no operator, a
+diff --git a/tools/lib/migrate.mjs b/tools/lib/migrate.mjs
+index 703dd2e7..f6975b3e 100644
+--- a/tools/lib/migrate.mjs
++++ b/tools/lib/migrate.mjs
+@@ -31,7 +31,9 @@ export function migrate(db, dir, { failAfter = null, alongside = {} } = {}) {
+       db.exec('COMMIT');
+     } catch (err) {
+       db.exec('ROLLBACK');
+-      throw new Error(`migration ${name} failed: ${err.message}`);
++      // Each migration is its own transaction, so the ones before this one in the same run are kept.
++      // The caller needs both lists to say truthfully what was changed.
++      throw Object.assign(new Error(`migration ${name} failed: ${err.message}`), { stoppedAt: name, completed: newlyApplied });
+     }
+     newlyApplied.push(name);
+   }
