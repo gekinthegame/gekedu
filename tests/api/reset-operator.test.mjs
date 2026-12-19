@@ -145,7 +145,7 @@ test('the reset refuses the superseded data folder and a folder with no database
   } finally { rmSync(empty, { recursive: true, force: true }); }
 });
 
-// ---- audit finding OR-I1 and the isolated refusals ---------------------------------------------
+// Audit finding OR-I1 and the isolated refusals.
 /** A stopped installation with an operator, made by the real server. */
 async function stoppedInstallation() {
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-opreset-'));

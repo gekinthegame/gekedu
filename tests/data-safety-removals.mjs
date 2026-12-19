@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs', 'tests/unit/data-safety-restore.test.mjs'];
+const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs', 'tests/unit/data-safety-restore.test.mjs', 'tests/unit/delete-refusal-text.test.mjs', 'tests/unit/delete-payments-off.test.mjs', 'tests/api/partial-upgrade.test.mjs'];
 const MIG = 'api/migrations/0016_data_safety.sql';
 const DEL = 'api/src/data-delete.js';
 const DBIL = 'api/src/data-delete-billing.js';
@@ -17,6 +17,10 @@ const DBIL = 'api/src/data-delete-billing.js';
 const check = (name, file, from, to, expect) => ({ name, file, from, to, expect: new RegExp(`✖ .*${expect}`) });
 
 const REMOVALS = [
+  check('a failed later upgrade step claims nothing was changed', 'tools/dev-server.mjs', 'const kept = err.completed ?? migration?.applied ?? [];', 'const kept = [];', 'I41-1'),
+  check('a failed upgrade step does not report the steps kept before it', 'tools/lib/migrate.mjs', ', { stoppedAt: name, completed: newlyApplied });', ', {});', 'I41-1'),
+  check('a refused family deletion blames Stripe though payments are off', 'site/js/data-safety.js', "if (!billing && err instanceof ApiError && err.code === 'billing_unavailable') {", 'if (billing === null) {', 'I41-2: payments off'),
+  check('payments switched off lets a family with payment records be checked at Stripe', DBIL, "if (!c.config.billing) throw new HttpError(503, 'billing_unavailable');", '', 'I41-2: payments switched off'),
   check('legacy pin update guard is missing', MIG, 'CREATE TRIGGER family_legacy_owner_guard', 'CREATE TRIGGER family_legacy_owner_guard_off BEFORE UPDATE ON family WHEN 0=1 BEGIN SELECT 1; END; --', 'DS-1'),
   check('legacy adoption falls back to first remaining child', 'api/src/app.js', 'family.legacy_owner_retired === 0\n      && family.legacy_owner_child_id !== null && family.legacy_owner_child_id === c.session.childId', 'true', 'DS-1 / DS-3'),
   check('attempt delete guard ignores child_id', MIG, "(a.kind = 'family' OR (a.kind = 'child' AND a.child_id = OLD.child_id)))\nBEGIN SELECT RAISE(ABORT, 'attempts", "(a.kind = 'family' OR a.kind = 'child'))\nBEGIN SELECT RAISE(ABORT, 'attempts", 'DS-2'),

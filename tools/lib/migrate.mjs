@@ -31,7 +31,9 @@ export function migrate(db, dir, { failAfter = null, alongside = {} } = {}) {
       db.exec('COMMIT');
     } catch (err) {
       db.exec('ROLLBACK');
-      throw new Error(`migration ${name} failed: ${err.message}`);
+      // Each migration is its own transaction, so the ones before this one in the same run are kept.
+      // The caller needs both lists to say truthfully what was changed.
+      throw Object.assign(new Error(`migration ${name} failed: ${err.message}`), { stoppedAt: name, completed: newlyApplied });
     }
     newlyApplied.push(name);
   }

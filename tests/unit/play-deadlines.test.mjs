@@ -2,6 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDeadlineWatchers, admitSession } from '../../site/js/play-deadlines.js';
 
+/** What the server says of an operator who is signed in and far from idle. */
+const signedInOperator = (m, sentAt) => ({
+  role: 'operator', sessionId: m.actorSessionId, key: m.actorKey,
+  idle: { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, sentAt,
+});
+
+/** Deadline watchers for one role, with quiet defaults; each test passes only what it watches or changes. */
+const watchersFor = (roleParam, options) => createDeadlineWatchers({
+  roleParam,
+  apiPrefix: `/api/${roleParam}/game-previews`,
+  activePath: `/api/${roleParam}/active`,
+  signInChangedElsewhere: () => false,
+  onDraftExpired: () => {},
+  onLostConnection: () => {},
+  readActor: async () => null,
+  requestFn: async () => ({}),
+  readStorage: () => null,
+  writeStorage: () => {},
+  ...options,
+});
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
@@ -36,19 +57,13 @@ for (const roleParam of ['parent', 'operator']) {
     const events = [];
     const m = makeMount(roleParam);
     try {
-      const watchers = createDeadlineWatchers({
-        roleParam,
-        apiPrefix: `/api/${roleParam}/game-previews`,
-        activePath: `/api/${roleParam}/active`,
-        signInChangedElsewhere: () => false,
+      const watchers = watchersFor(roleParam, {
         onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
         onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
         onLostConnection: (target) => { closeMount(target); events.push(['lost', t]); },
         nowFn: () => t,
         readActor: async () => undefined,
         requestFn: async () => { throw Object.assign(new Error('offline'), { status: 0 }); },
-        readStorage: () => null,
-        writeStorage: () => {},
       });
 
       watchers.scheduleIdleTimer(m, { limitMs: 400, leftMs: 120, endsInMs: 5000 }, 1000);
@@ -68,11 +83,7 @@ for (const roleParam of ['parent', 'operator']) {
     const events = [];
     const m = makeMount(roleParam);
     try {
-      const watchers = createDeadlineWatchers({
-        roleParam,
-        apiPrefix: `/api/${roleParam}/game-previews`,
-        activePath: `/api/${roleParam}/active`,
-        signInChangedElsewhere: () => false,
+      const watchers = watchersFor(roleParam, {
         onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
         onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
         onLostConnection: (target) => { closeMount(target); events.push(['lost', t]); },
@@ -82,8 +93,6 @@ for (const roleParam of ['parent', 'operator']) {
           return new Promise((resolve) => { releaseActor = resolve; });
         },
         requestFn: async () => ({ sitting: { draftPassLeftMs: 60000 } }),
-        readStorage: () => null,
-        writeStorage: () => {},
       });
 
       watchers.scheduleIdleTimer(m, { limitMs: 500, leftMs: 100, endsInMs: 5000 }, 2000);
@@ -116,14 +125,9 @@ for (const roleParam of ['parent', 'operator']) {
     const events = [];
     const m = makeMount(roleParam, 'sess-live');
     try {
-      const watchers = createDeadlineWatchers({
-        roleParam,
-        apiPrefix: `/api/${roleParam}/game-previews`,
-        activePath: `/api/${roleParam}/active`,
-        signInChangedElsewhere: () => false,
+      const watchers = watchersFor(roleParam, {
         onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
         onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
-        onLostConnection: () => {},
         nowFn: () => t,
         readActor: async () => {
           probeCalls += 1;
@@ -177,19 +181,9 @@ test('L5B-2: counts remaining time from sentAt and rejects out-of-order older re
   const events = [];
   const m = makeMount('parent');
   try {
-    const watchers = createDeadlineWatchers({
-      roleParam: 'parent',
-      apiPrefix: '/api/parent/game-previews',
-      activePath: '/api/parent/active',
-      signInChangedElsewhere: () => false,
+    const watchers = watchersFor('parent', {
       onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
-      onDraftExpired: () => {},
-      onLostConnection: () => {},
       nowFn: () => t,
-      readActor: async () => null,
-      requestFn: async () => ({}),
-      readStorage: () => null,
-      writeStorage: () => {},
     });
 
     watchers.scheduleIdleTimer(m, { limitMs: 1000, leftMs: 500, endsInMs: 5000 }, 5100);
@@ -212,22 +206,12 @@ test('L5B-2 (operator): draft deadline expires locally while GET stalls and drop
   const events = [];
   const m = makeMount('operator');
   try {
-    const watchers = createDeadlineWatchers({
-      roleParam: 'operator',
-      apiPrefix: '/api/operator/game-previews',
-      activePath: '/api/operator/active',
-      signInChangedElsewhere: () => false,
+    const watchers = watchersFor('operator', {
       onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
       onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
-      onLostConnection: () => {},
       nowFn: () => t,
-      readActor: async () => ({
-        role: 'operator', sessionId: m.actorSessionId, key: m.actorKey,
-        idle: { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, sentAt: t,
-      }),
+      readActor: async () => signedInOperator(m, t),
       requestFn: () => new Promise((resolve) => { releaseGet = resolve; }),
-      readStorage: () => null,
-      writeStorage: () => {},
     });
 
     watchers.scheduleIdleTimer(m, { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, 1000);
@@ -254,22 +238,12 @@ test('L5B-2 (operator): draft deadline expires locally when offline and rejects 
   const events = [];
   const m = makeMount('operator');
   try {
-    const watchers = createDeadlineWatchers({
-      roleParam: 'operator',
-      apiPrefix: '/api/operator/game-previews',
-      activePath: '/api/operator/active',
-      signInChangedElsewhere: () => false,
+    const watchers = watchersFor('operator', {
       onSignOut: (target) => { closeMount(target); events.push(['signout', t]); },
       onDraftExpired: (target) => { closeMount(target); events.push(['draft', t]); },
-      onLostConnection: () => {},
       nowFn: () => t,
-      readActor: async () => ({
-        role: 'operator', sessionId: m.actorSessionId, key: m.actorKey,
-        idle: { limitMs: 10000, leftMs: 10000, endsInMs: 50000 }, sentAt: t,
-      }),
+      readActor: async () => signedInOperator(m, t),
       requestFn: async () => { throw Object.assign(new Error('offline'), { status: 0 }); },
-      readStorage: () => null,
-      writeStorage: () => {},
     });
 
     watchers.scheduleIdleTimer(m, { limitMs: 1000, leftMs: 1000, endsInMs: 5000 }, 3000);
@@ -299,19 +273,10 @@ for (const roleParam of ['parent', 'operator']) {
     const mIdle = makeMount(roleParam, 'sess-idle');
     const mDraft = makeMount(roleParam, 'sess-draft');
     try {
-      const watchers = createDeadlineWatchers({
-        roleParam,
-        apiPrefix: `/api/${roleParam}/game-previews`,
-        activePath: `/api/${roleParam}/active`,
-        signInChangedElsewhere: () => false,
+      const watchers = watchersFor(roleParam, {
         onSignOut: (target) => { closeMount(target); order.push(['signout', target.actorSessionId]); },
         onDraftExpired: (target) => { closeMount(target); order.push(['draft', target.actorSessionId]); },
-        onLostConnection: () => {},
         nowFn: () => t,
-        readActor: async () => null,
-        requestFn: async () => ({}),
-        readStorage: () => null,
-        writeStorage: () => {},
         markClearedFn: (role, sid) => { order.push(['mark', role, sid]); },
         reopenClearedFn: () => {},
       });
@@ -389,19 +354,10 @@ for (const roleParam of ['parent', 'operator']) {
     const reopened = [];
     const m = makeMount(roleParam, 'sess-live');
     try {
-      const watchers = createDeadlineWatchers({
-        roleParam,
-        apiPrefix: `/api/${roleParam}/game-previews`,
-        activePath: `/api/${roleParam}/active`,
-        signInChangedElsewhere: () => false,
+      const watchers = watchersFor(roleParam, {
         onSignOut: (target) => { closeMount(target); },
-        onDraftExpired: () => {},
-        onLostConnection: () => {},
         nowFn: () => t,
-        readActor: async () => null,
         requestFn: () => new Promise((resolve) => { releaseBeat = resolve; }),
-        readStorage: () => null,
-        writeStorage: () => {},
         markClearedFn: () => {},
         reopenClearedFn: (role, sid) => { reopened.push([role, sid]); },
       });

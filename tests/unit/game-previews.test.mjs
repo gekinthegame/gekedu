@@ -4,11 +4,10 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { runServer } from '../helpers/server.mjs';
-import { Browser, setupOperator, operatorLogin, studentLogin } from '../helpers/client.mjs';
+import { Browser, setupOperator, operatorLogin } from '../helpers/client.mjs';
 import { httpFamily } from '../helpers/lesson-family.mjs';
 import { STANDIN, writeLesson } from '../helpers/lesson-fixture.mjs';
 import { testKits } from '../helpers/lesson-library.mjs';
@@ -18,7 +17,6 @@ import { fromBase64, toBase64 } from '../../api/src/lessons.js';
 
 const L = encodeURIComponent('grade-2/math/test-lesson');
 const PASS_RE = /[A-Za-z0-9_-]{32,96}/;
-const sha256Hex = (buf) => createHash('sha256').update(buf).digest('hex');
 
 let roots = [];
 let server;

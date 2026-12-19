@@ -226,7 +226,14 @@ try {
   await assertCleanDeletionAuth(db);
   reconciledLedger = await reconcileDeletionManifest(dataDir, db);
 } catch (err) {
-  fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
+  // Each upgrade step is kept or undone by itself, so steps that finished before the failure stay.
+  const kept = err.completed ?? migration?.applied ?? [];
+  const what = kept.length === 0
+    ? 'Nothing was changed.'
+    : `The database was changed: ${kept.length === 1 ? 'this upgrade step was finished and kept' : 'these upgrade steps were finished and kept'}: ${kept.join(', ')}. `
+      + (err.stoppedAt ? `The step ${err.stoppedAt} was undone completely. ` : 'What failed came after them. ')
+      + 'Starting again is safe: it does not repeat a finished step and goes on from where this stopped.';
+  fail(`${err.message}\n\n${what} ${backupTaken ? `A checked backup${kept.length ? ' from before all of them' : ''} is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
 }
 
 // The operator is created with a one-time code shown in this terminal. While there is no operator, a

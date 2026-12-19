@@ -45,10 +45,21 @@ When `npm start` finds a database that needs a migration, it first makes a backu
 
 If the backup cannot be made or checked, the migration does not run and the server does not start.
 
-The migration then runs as one piece. If any part of it fails, all of it is undone, the server
-prints `Cannot start: migration ... failed` with the path of the backup, and exits. The database
-is as it was. Starting the server again tries again, and keeps the first backup; it is not
-replaced.
+Each migration then runs as one piece. If any part of it fails, all of that migration is undone,
+the server prints `Cannot start: migration ... failed` with the path of the backup, and exits.
+
+When only one migration was waiting, the database is as it was and the message says
+`Nothing was changed.`
+
+When several were waiting (an upgrade across more than one version), the ones that finished before
+the failure are kept; only the one that failed is undone. The message then names the steps that
+were finished and kept and the step that was undone, and says `The database was changed`. The
+backup named in the message was taken before the first of them, so it holds the database as it was
+before any of this upgrade.
+
+Starting the server again is safe in both cases. It does not repeat a finished step; it goes on
+with the one that failed. Before it does, it takes a new backup named after that step. A backup
+that already exists is never replaced, so the first one stays.
 
 A fresh, empty database is not backed up: there is nothing in it.
 

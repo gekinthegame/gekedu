@@ -15,6 +15,17 @@ import { stripeServer } from '../helpers/stripe-server.mjs';
 import { Browser, setupOperator, PICTURES } from '../helpers/client.mjs';
 import { idbPutAll, idbCountAll, withResponsePause } from '../helpers/data-safety-world.mjs';
 
+/** A reply that says it is JSON, allowed for the page, and breaks off after its first character. */
+const cutOffJson = (siteOrigin) => ({
+  responseCode: 200,
+  headers: [
+    { name: 'content-type', value: 'application/json' },
+    { name: 'access-control-allow-origin', value: siteOrigin },
+    { name: 'access-control-allow-credentials', value: 'true' },
+  ],
+  body: '{',
+});
+
 requireChrome();
 const { steps, step } = stepRunner();
 let browser;
@@ -186,15 +197,7 @@ try {
       await parent.waitFor('#confirm-child-delete');
       await parent.click('#confirm-child-delete');
       const fin = await nextPaused();
-      await fulfill(fin, {
-        responseCode: 200,
-        headers: [
-          { name: 'content-type', value: 'application/json' },
-          { name: 'access-control-allow-origin', value: server.siteOrigin },
-          { name: 'access-control-allow-credentials', value: 'true' },
-        ],
-        body: '{',
-      });
+      await fulfill(fin, cutOffJson(server.siteOrigin));
     }, { method: 'POST' });
     await parent.waitFor('#dashboard-title');
     assert.equal(await parent.eval(`Boolean(document.querySelector('button[data-delete-child="${badJsonChild.id}"]'))`), false);
@@ -438,15 +441,7 @@ try {
     await withResponsePause(p3, '*family/delete/finish*', async ({ nextPaused, fulfill }) => {
       await p3.click('#confirm-family-delete');
       const fin = await nextPaused();
-      await fulfill(fin, {
-        responseCode: 200,
-        headers: [
-          { name: 'content-type', value: 'application/json' },
-          { name: 'access-control-allow-origin', value: server.siteOrigin },
-          { name: 'access-control-allow-credentials', value: 'true' },
-        ],
-        body: '{',
-      });
+      await fulfill(fin, cutOffJson(server.siteOrigin));
     }, { method: 'POST' });
     await p3.waitFor('#family-delete-uncertain-title');
     assert.equal(await p3.eval("Boolean(document.getElementById('dashboard-title') || document.getElementById('confirm-family-delete'))"), false);
