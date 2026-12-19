@@ -113,27 +113,31 @@ Backup retention duration remains the owner's decision; the application never sc
 
 ## Restoring the backup by hand
 
-Do this only if you want to go back to the database as it was before a migration. Work done after
-the migration is not in the backup and will be gone.
+Do this only after the staging copy has passed the mandatory checklist above (including
+`prepareRestoredBackup`). Work done after the backup was taken is not in it and will be gone.
 
 1. **Stop the server** (Ctrl+C in its terminal). Nothing else may have the database open.
 2. In `.local-data-v2/`, keep a copy of the current files somewhere else if you might want them:
    `gek.sqlite`, and `gek.sqlite-wal` and `gek.sqlite-shm` if they are there.
-3. Copy `backups/before-<migration name>.sqlite` over `gek.sqlite`.
-4. **Delete `gek.sqlite-wal` and `gek.sqlite-shm`.** They belonged to the database you just
+3. Keep the latest `.local-data-v2/deletion-manifest.json` and your independent checkpoint outside
+   this rollback set. **Do not** overwrite `deletion-manifest.json` with an older copy.
+4. Copy the **verified, prepared staging copy** (`staged/gek.sqlite` produced by
+   `prepareRestoredBackup`) over `gek.sqlite`.
+5. **Delete `gek.sqlite-wal` and `gek.sqlite-shm`.** They belonged to the database you just
    replaced. Leaving them would mix old and new.
-5. Start the application that matches the backup, as shown below: the preserved pre-F1
-   application for `before-0006_families.sqlite`, the preserved pre-F2 application for
-   `before-0007_library.sqlite`. It understands the restored database and does **not** run the
-   later migrations. Starting the current application instead would run the upgrade again.
+6. Start the current application (`npm start`). It verifies the transferred checkpoint in
+   `deletion_ledger_meta` against `deletion-manifest.json` before serving.
 
-In commands, from the project folder:
+In commands, from the project folder (after `prepareRestoredBackup` succeeds on `staged/gek.sqlite`):
 
 ```sh
-cd .local-data-v2
-cp backups/before-0006_families.sqlite gek.sqlite
-rm -f gek.sqlite-wal gek.sqlite-shm
+cp staged/gek.sqlite .local-data-v2/gek.sqlite
+rm -f .local-data-v2/gek.sqlite-wal .local-data-v2/gek.sqlite-shm
+npm start
 ```
+
+The historical pre-F1 (`before-0006_families.sqlite`) and pre-F2 (`before-0007_library.sqlite`)
+rollback sections below apply **only** when zero deletions have occurred since that backup.
 
 ## What has and has not been checked
 
@@ -156,7 +160,7 @@ its hash in the accepted slice 0 audit. `recovery/pre-f1/manifest.json` identifi
 and its contents. It contains code and the lesson draft only; no family data or credentials.
 The bundle is part of the checkout and is excluded from publication by the site-only allowlist.
 
-With all servers stopped and the pre-0006 backup restored as above, run from the project folder:
+Historical rollback only (**zero** deletions since the backup was taken): with all servers stopped and the pre-0006 backup verified as un-impacted by any deletion history, copy `backups/before-0006_families.sqlite` over `gek.sqlite`, remove `gek.sqlite-wal` and `gek.sqlite-shm`, then run from the project folder:
 
 ```sh
 shasum -a 256 -c recovery/pre-f1/SHA256SUMS
@@ -200,7 +204,7 @@ The application exactly as it stood before the lesson library is kept twice: as 
 the folder without its history. `recovery/pre-f2/manifest.json` records the commit and every
 file's hash. It contains code and the lesson file only; no family data or credentials.
 
-With all servers stopped and `before-0007_library.sqlite` restored as above:
+Historical rollback only (**zero** deletions since the backup was taken): with all servers stopped and `before-0007_library.sqlite` verified with trusted continuity as having no deleted records, copy it over `gek.sqlite`, remove `gek.sqlite-wal` and `gek.sqlite-shm`, then run:
 
 ```sh
 shasum -a 256 -c recovery/pre-f2/SHA256SUMS

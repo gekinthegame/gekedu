@@ -1,6 +1,6 @@
 /** Durable non-PII deletion tombstone ledger outside SQLite (docs/RESTORE.md, AG-11 DS-1 / DS-6). */
 import { createHash, randomBytes } from 'node:crypto';
-import { closeSync, existsSync, fsyncSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, fsyncSync, openSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
@@ -133,13 +133,31 @@ export function readTrustedCheckpoint(db) {
   };
 }
 
+function sameDatabaseFile(a, b) {
+  if (a === b) return true;
+  if (typeof a?.location !== 'function' || typeof b?.location !== 'function') return false;
+  const locA = a.location();
+  const locB = b.location();
+  if (!locA || !locB) return false;
+  const stA = statSync(locA, { bigint: true });
+  const stB = statSync(locB, { bigint: true });
+  return stA.dev === stB.dev && stA.ino === stB.ino;
+}
+
 function resolveTrustedMeta(options, excludeSqlite = null) {
   if (options.currentDb) {
     const src = options.currentDb?.sqlite ?? options.currentDb;
-    if (excludeSqlite && src === excludeSqlite) return { error: 'trusted_source_required' };
+    if (src.isTransaction) return { error: 'trusted_source_in_transaction' };
+    if (excludeSqlite && sameDatabaseFile(src, excludeSqlite)) return { error: 'trusted_source_required' };
     const meta = readLedgerMetaRow(src);
     if (!meta) return { error: 'trusted_continuity_required' };
-    if (options.expectedManifestId && options.expectedManifestId !== meta.manifest_id) return { error: 'manifest_mismatch' };
+    if ('expectedManifestId' in options && options.expectedManifestId !== undefined && options.expectedManifestId !== meta.manifest_id) {
+      return { error: 'manifest_mismatch' };
+    }
+    if (('minCommittedCount' in options && options.minCommittedCount !== undefined && options.minCommittedCount !== meta.committed_count)
+      || ('expectedLastOpId' in options && options.expectedLastOpId !== undefined && options.expectedLastOpId !== meta.last_op_id)) {
+      return { error: 'conflicting_sources' };
+    }
     return { meta };
   }
   const hasId = typeof options.expectedManifestId === 'string' && options.expectedManifestId.length > 0;
@@ -253,8 +271,11 @@ export function verifyBackupAgainstManifest(manifestData, sqlite, options = {}) 
   const families = sqlite.prepare('SELECT id FROM family').all().map((r) => ({ kind: 'family', id: r.id }));
   const children = sqlite.prepare('SELECT id FROM child').all().map((r) => ({ kind: 'child', id: r.id }));
   const matches = [...families, ...children].filter((row) => matchesDeletionTombstone(manifestData, row.kind, row.id));
-  const trusted = resolveTrustedMeta(options);
+  const trusted = resolveTrustedMeta(options, sqlite);
   if (trusted.error) {
+    if (['trusted_source_required', 'trusted_source_in_transaction', 'conflicting_sources', 'manifest_mismatch'].includes(trusted.error)) {
+      return { ok: false, reason: trusted.error, matches: [] };
+    }
     if (matches.length > 0) return { ok: false, reason: 'tombstone_match', matches };
     return { ok: false, reason: !backupMeta && !options.expectedManifestId ? 'unpaired_backup' : trusted.error, matches: [] };
   }
@@ -281,6 +302,7 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
   let closed = false;
   try {
     validateManifestData(manifestData, MANIFEST_FILE);
+    if (staged.isTransaction) return { ok: false, reason: 'open_transaction', matches: [] };
     const trusted = resolveTrustedMeta(options, staged);
     if (trusted.error) return { ok: false, reason: trusted.error, matches: [] };
     const continuityProblem = checkManifestMatchesTrusted(manifestData, trusted.meta);
@@ -308,6 +330,9 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
       staged.close();
       closed = true;
       const reopened = new DatabaseSync(stagedTarget, { readOnly: true });
+      try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
+    } else if (typeof staged.location === 'function' && staged.location()) {
+      const reopened = new DatabaseSync(staged.location(), { readOnly: true });
       try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
     } else {
       assertPersistedCheckpoint(staged, trusted.meta);

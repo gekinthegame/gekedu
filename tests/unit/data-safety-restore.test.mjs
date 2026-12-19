@@ -105,6 +105,51 @@ test('DS-I1: repeated restore preserves trusted checkpoint and blocks stale seco
     stableLegacy.prepare('INSERT INTO family (id) VALUES (?)').run(w.A.familyId);
     assert.equal(verifyBackupAgainstManifest(latestManifest, stableLegacy, trusted).ok, true);
     assert.equal(prepareRestoredBackup(latestManifest, stableLegacy, trusted).reason, 'pre_0016_backup_requires_offline_upgrade');
+
+    // Independent source enforcement: same file via path or second handle is refused for both verify and prepare (DS-I1).
+    const selfHandle = new DatabaseSync(withChildPath);
+    const secondHandle = new DatabaseSync(withChildPath);
+    const separatePriorPath = path.join(stageDir, 'separate-prior.sqlite');
+    copyFileSync(beforeUnpreparedPath, separatePriorPath);
+    const separatePriorDb = new DatabaseSync(separatePriorPath, { readOnly: true });
+    opened.push(selfHandle, secondHandle, separatePriorDb);
+
+    assert.equal(verifyBackupAgainstManifest(staleManifest, selfHandle, { currentDb: selfHandle }).reason, 'trusted_source_required');
+    assert.equal(verifyBackupAgainstManifest(staleManifest, secondHandle, { currentDb: selfHandle }).reason, 'trusted_source_required');
+    assert.equal(prepareRestoredBackup(staleManifest, selfHandle, { currentDb: selfHandle }).reason, 'trusted_source_required');
+    assert.equal(prepareRestoredBackup(staleManifest, withChildPath, { currentDb: selfHandle }).reason, 'trusted_source_required');
+    assert.equal(prepareRestoredBackup(staleManifest, secondHandle, { currentDb: selfHandle }).reason, 'trusted_source_required');
+
+    // Conflicting sources (stale currentDb at count 0 + checkpoint at count 1) are refused; matching sources pass.
+    assert.equal(prepareRestoredBackup(staleManifest, withChildPath, { ...trusted, currentDb: separatePriorDb }).reason, 'conflicting_sources');
+    assert.equal(prepareRestoredBackup(staleManifest, withChildPath, { ...trusted, expectedLastOpId: 'wrong-op', currentDb: w.db }).reason, 'conflicting_sources');
+    const cleanMatchPath = path.join(stageDir, 'clean-match.sqlite');
+    copyFileSync(beforeUnpreparedPath, cleanMatchPath);
+    assert.equal(prepareRestoredBackup(latestManifest, cleanMatchPath, { ...trusted, currentDb: w.db }).ok, true);
+
+    // Open transaction on staged handle or source DB is refused (no false success before durable commit).
+    const txnPath = path.join(stageDir, 'open-txn.sqlite');
+    copyFileSync(beforeUnpreparedPath, txnPath);
+    const txnDb = new DatabaseSync(txnPath);
+    const readerDb = new DatabaseSync(txnPath, { readOnly: true });
+    opened.push(txnDb, readerDb);
+    txnDb.exec('BEGIN');
+    assert.equal(prepareRestoredBackup(latestManifest, txnDb, { currentDb: w.db }).reason, 'open_transaction');
+    assert.equal(metaOf(readerDb).committed_count, 0);
+    txnDb.exec('ROLLBACK');
+    assert.equal(metaOf(readerDb).committed_count, 0);
+
+    const srcTxnDb = new DatabaseSync(cleanMatchPath);
+    opened.push(srcTxnDb);
+    srcTxnDb.exec('BEGIN');
+    assert.equal(prepareRestoredBackup(latestManifest, txnDb, { currentDb: srcTxnDb }).reason, 'trusted_source_in_transaction');
+    srcTxnDb.exec('ROLLBACK');
+
+    // Disk-backed handle prepare succeeds and is visible to an independent read-only reader.
+    const handlePrep = prepareRestoredBackup(latestManifest, txnDb, { currentDb: w.db });
+    assert.equal(handlePrep.ok, true);
+    assert.equal(metaOf(readerDb).committed_count, 1);
+    assert.equal(metaOf(readerDb).last_op_id, trusted.expectedLastOpId);
   } finally {
     for (const db of opened) db.close();
     rmSync(stageDir, { recursive: true, force: true });
