@@ -150,6 +150,31 @@ test('DS-I1: repeated restore preserves trusted checkpoint and blocks stale seco
     assert.equal(handlePrep.ok, true);
     assert.equal(metaOf(readerDb).committed_count, 1);
     assert.equal(metaOf(readerDb).last_op_id, trusted.expectedLastOpId);
+
+    // Missing Node SQLite restore capabilities (location / isTransaction) refuse explicitly without writing (DS-I1).
+    const capPath = path.join(stageDir, 'cap-check.sqlite');
+    copyFileSync(beforeUnpreparedPath, capPath);
+    const capDb = new DatabaseSync(capPath);
+    const capReader = new DatabaseSync(capPath, { readOnly: true });
+    opened.push(capDb, capReader);
+    const wrapCaps = (db, missing) => {
+      const obj = { prepare: db.prepare.bind(db), exec: db.exec.bind(db) };
+      if (!missing.includes('location')) obj.location = db.location.bind(db);
+      if (!missing.includes('isTransaction')) Object.defineProperty(obj, 'isTransaction', { get: () => db.isTransaction });
+      return obj;
+    };
+    for (const missing of [['location'], ['isTransaction'], ['location', 'isTransaction']]) {
+      assert.equal(verifyBackupAgainstManifest(staleManifest, wrapCaps(selfHandle, missing), { currentDb: wrapCaps(secondHandle, missing) }).reason, 'sqlite_restore_capabilities_required');
+      assert.equal(prepareRestoredBackup(staleManifest, wrapCaps(selfHandle, missing), { currentDb: wrapCaps(secondHandle, missing) }).reason, 'sqlite_restore_capabilities_required');
+      capDb.exec('BEGIN');
+      try {
+        assert.equal(prepareRestoredBackup(latestManifest, wrapCaps(capDb, missing), { currentDb: wrapCaps(w.db.sqlite, missing) }).reason, 'sqlite_restore_capabilities_required');
+        assert.equal(metaOf(capDb).committed_count, 0);
+        assert.equal(metaOf(capReader).committed_count, 0);
+      } finally {
+        capDb.exec('ROLLBACK');
+      }
+    }
   } finally {
     for (const db of opened) db.close();
     rmSync(stageDir, { recursive: true, force: true });

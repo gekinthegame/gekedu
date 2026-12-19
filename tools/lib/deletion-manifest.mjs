@@ -133,6 +133,10 @@ export function readTrustedCheckpoint(db) {
   };
 }
 
+function hasSqliteRestoreCapabilities(db) {
+  return typeof db?.location === 'function' && typeof db?.isTransaction === 'boolean';
+}
+
 function sameDatabaseFile(a, b) {
   if (a === b) return true;
   if (typeof a?.location !== 'function' || typeof b?.location !== 'function') return false;
@@ -147,6 +151,9 @@ function sameDatabaseFile(a, b) {
 function resolveTrustedMeta(options, excludeSqlite = null) {
   if (options.currentDb) {
     const src = options.currentDb?.sqlite ?? options.currentDb;
+    if (!hasSqliteRestoreCapabilities(src) || (excludeSqlite && !hasSqliteRestoreCapabilities(excludeSqlite))) {
+      return { error: 'sqlite_restore_capabilities_required' };
+    }
     if (src.isTransaction) return { error: 'trusted_source_in_transaction' };
     if (excludeSqlite && sameDatabaseFile(src, excludeSqlite)) return { error: 'trusted_source_required' };
     const meta = readLedgerMetaRow(src);
@@ -273,7 +280,7 @@ export function verifyBackupAgainstManifest(manifestData, sqlite, options = {}) 
   const matches = [...families, ...children].filter((row) => matchesDeletionTombstone(manifestData, row.kind, row.id));
   const trusted = resolveTrustedMeta(options, sqlite);
   if (trusted.error) {
-    if (['trusted_source_required', 'trusted_source_in_transaction', 'conflicting_sources', 'manifest_mismatch'].includes(trusted.error)) {
+    if (['trusted_source_required', 'trusted_source_in_transaction', 'conflicting_sources', 'manifest_mismatch', 'sqlite_restore_capabilities_required'].includes(trusted.error)) {
       return { ok: false, reason: trusted.error, matches: [] };
     }
     if (matches.length > 0) return { ok: false, reason: 'tombstone_match', matches };
@@ -302,6 +309,7 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
   let closed = false;
   try {
     validateManifestData(manifestData, MANIFEST_FILE);
+    if (!hasSqliteRestoreCapabilities(staged)) return { ok: false, reason: 'sqlite_restore_capabilities_required', matches: [] };
     if (staged.isTransaction) return { ok: false, reason: 'open_transaction', matches: [] };
     const trusted = resolveTrustedMeta(options, staged);
     if (trusted.error) return { ok: false, reason: trusted.error, matches: [] };
@@ -315,6 +323,8 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
     if (!hasTable(staged, 'deletion_ledger_meta')) {
       return { ok: false, reason: 'pre_0016_backup_requires_offline_upgrade', matches: [] };
     }
+    const stagedPath = isPath ? stagedTarget : staged.location();
+    if (!stagedPath) return { ok: false, reason: 'file_backed_staging_required', matches: [] };
     const existing = readLedgerMetaRow(staged);
     if (existing) {
       const res = staged.prepare(
@@ -329,14 +339,9 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
     if (isPath) {
       staged.close();
       closed = true;
-      const reopened = new DatabaseSync(stagedTarget, { readOnly: true });
-      try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
-    } else if (typeof staged.location === 'function' && staged.location()) {
-      const reopened = new DatabaseSync(staged.location(), { readOnly: true });
-      try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
-    } else {
-      assertPersistedCheckpoint(staged, trusted.meta);
     }
+    const reopened = new DatabaseSync(stagedPath, { readOnly: true });
+    try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
     return {
       ok: true,
       matches: [],

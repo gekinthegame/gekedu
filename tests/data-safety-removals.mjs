@@ -40,6 +40,7 @@ const REMOVALS = [
   check('disk file-identity check omitted in sameDatabaseFile', 'tools/lib/deletion-manifest.mjs', '  return stA.dev === stB.dev && stA.ino === stB.ino;', '  return false;', 'DS-I1'),
   check('conflicting trusted sources allowed in resolveTrustedMeta', 'tools/lib/deletion-manifest.mjs', "      return { error: 'conflicting_sources' };", '', 'DS-I1'),
   check('open staging transaction allowed in prepareRestoredBackup', 'tools/lib/deletion-manifest.mjs', "    if (staged.isTransaction) return { ok: false, reason: 'open_transaction', matches: [] };", '', 'DS-I1'),
+  check('missing sqlite restore capabilities allowed', 'tools/lib/deletion-manifest.mjs', "  return typeof db?.location === 'function' && typeof db?.isTransaction === 'boolean';", '  return true;', 'DS-I1'),
   check('non-boolean Stripe has_more accepted', 'api/src/billing-state.js', "typeof said?.has_more !== 'boolean' || ", '', 'DS-5'),
   check('checkout customer mismatch check missing', DBIL, "if (expectedCustomer ? page.customer !== expectedCustomer : (typeof page.customer !== 'string' || page.customer.length === 0))", 'if (false)', 'DS-I7'),
   check('conflicting direct subscription read discarded', DBIL, '    }\n    subs.push(direct);', '    } else if (!subs.some((s) => s.id === direct.id)) {\n      subs.push(direct);\n    }', 'DS-I7'),
