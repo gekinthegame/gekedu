@@ -57,7 +57,7 @@ const REMOVALS = [
   check('the door lets in callers from outside the home network', DOOR, "    if (!sameNetwork(req.socket.remoteAddress, address, netmask)) return { status: 403, text: 'not on the home network' };\n", '', 'W4'),
   check('the door lets in a request for another name', DOOR, "    if (req.headers.host !== wanted) return { status: 421, text: 'wrong host' };\n", '', '(W4|L2)'),
   check('the server does not use the door', LISTENER, '    const refused = door(req);\n', '    const refused = null;\n', 'L2'),
-  check('the page over the link is sent to the computer\'s own API', SERVER, 'origin: link.origin, api: link.origin }),', 'origin: link.origin, api: apiOrigin }),', 'L2'),
+  check('the page over the link is sent to the computer\'s own API', SERVER, 'origin: link.origin, api: link.origin, game: null }),', 'origin: link.origin, api: apiOrigin, game: null }),', 'L2'),
   check('the link is treated as the computer itself', LISTENER, 'overLink: { codes, origin, here: true },', 'overLink: { codes, origin, here: false },', 'L3'),
   check('loopback can be switched on outside the tests', LISTENER, "Boolean(env.GEK_TEST_CONTROL) && env.GEK_TEST_WIFI_LOOPBACK === '1'", 'true', 'L4'),
   check('over the link joining is said to be open', 'api/src/app.js', 'signupOpen: !c.env.homeLink?.here && await signupOpen(c),', 'signupOpen: await signupOpen(c),', 'H8'),

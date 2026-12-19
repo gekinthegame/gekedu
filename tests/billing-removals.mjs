@@ -20,6 +20,10 @@ const server = (name, file, from, to, test) => ({ name, file, from, to, by: SERV
 const chrome = (name, file, from, to, words) => ({ name, file, from, to, by: CHROME, expect: new RegExp(`FAIL .*(${words})`) });
 
 const REMOVALS = [
+  server('the parent\'s page is told of payments that are off', 'api/src/app.js', '...(c.config.billing ? { billing: true } : {}),', '...{ billing: true },', 'P1'),
+  server('the parent\'s page is not told that payments are on', 'api/src/app.js', '...(c.config.billing ? { billing: true } : {}),', '', 'subscribes, sees what was paid for'),
+  chrome('the download card names billing though payments are off', 'site/js/data-safety.js', "    h('p', {}, ctx.me.billing\n      ? 'Download", "    h('p', {}, true\n      ? 'Download", 'no sign of any of it'),
+  chrome('the download card never names the billing summary', 'site/js/data-safety.js', "    h('p', {}, ctx.me.billing\n      ? 'Download", "    h('p', {}, false\n      ? 'Download", 'slow Stripe'),
   server('a live key is taken', 'api/src/config.js', '/^(sk|rk)_test_[A-Za-z0-9]+$/', '/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', 'P2'),
   server('a wrong signature is taken', WIRE, 'equalBytes(fromHex(value), expected)', 'value.length > 0', 'P3'),
   server('an old notice is taken', WIRE, 'Math.abs(now / 1000 - Number(at)) > NOTICE_MAX_AGE_SECONDS', 'false', 'P3'),

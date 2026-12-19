@@ -72,7 +72,7 @@ const REMOVALS = [
   lessons('a lesson is released without its binding', /\.\.\.\(pin \? \[bindingWrite\([^\n]*\n/, '\n', 3),
   child('a game that is not one is taken as none', "if (!game) throw new HttpError(400, 'invalid_request', { field: 'game' });", '', 4),
   child('the same choice is written again', '\n           WHERE child_lesson_game.game_id IS NOT excluded.game_id OR child_lesson_game.game_version IS NOT excluded.game_version`', '`', 4),
-  child('a choice is not recorded', "SELECT @family, ?, 'child_game_chosen', ?, ?, ? WHERE EXISTS", "SELECT @family, ?, 'child_game_chosen', ?, ?, ? WHERE 1 = 0 AND EXISTS", 4),
+  child('a choice is not recorded', "SELECT @family, ?, ?, 'child_game_chosen', ?, ?, ? WHERE EXISTS", "SELECT @family, ?, ?, 'child_game_chosen', ?, ?, ? WHERE 1 = 0 AND EXISTS", 4),
   child('a withdrawn game looks like any other', "available: r.state === 'released'", 'available: true', 4),
   child('a child who was not given the lesson gets a game', "if (!known) throw new HttpError(404, 'not_found');", "if (!known) return { ok: true };", 12),
   child('a lesson without a game takes one', "if (known.has_game !== 1) throw new HttpError(409, 'game_not_offered');", '', 4),

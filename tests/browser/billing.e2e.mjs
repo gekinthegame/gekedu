@@ -107,6 +107,8 @@ try {
     assert.equal(await home.eval("document.querySelector('#billing').hidden"), true, 'the part is not shown half done');
     slow.letGo();
     await home.waitFor('#billing:not([hidden]) #billing-price');
+    // Where payments are on, the family's download is said to hold its billing summary.
+    assert.match(await home.text('#data-export-card'), /and billing summary\./);
   });
 
   await step('without a subscription the parent is told what stops and what stays, and the price as Stripe holds it', async () => {

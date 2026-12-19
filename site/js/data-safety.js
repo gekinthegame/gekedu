@@ -106,13 +106,17 @@ function billingRefusalNode(err) {
   return h('div', { id: 'family-delete-billing-error', class: 'error', role: 'alert' }, h('p', {}, text), jump);
 }
 
-function familyDeletedScreen(warning) {
+/** Stripe's records are named only where payments are on (`me.billing`). */
+const andStripe = (billing) => (billing ? ', and Stripe billing records' : '');
+const keptElsewhere = (billing) => (billing ? 'Prior backups, downloaded exports' : 'Prior backups and downloaded exports');
+
+function familyDeletedScreen(warning, billing) {
   show(
     h('h1', { id: 'family-deleted-title', tabindex: '-1' }, 'Family account deleted'),
     warning ? h('p', { class: 'error', id: 'storage-purge-warning', role: 'alert' }, warning) : null,
     h('div', { class: 'card' },
       h('p', { id: 'family-deleted-text' }, 'Your family, children, lessons, answers, learning records, computers, and passkeys have been deleted from this server.'),
-      h('p', { class: 'muted' }, 'Offline browsers keep any cached data until they reconnect and verify with the server or their storage is cleared. Any prior backups, downloaded exports, and Stripe billing records remain subject to their own retention policies.'),
+      h('p', { class: 'muted' }, `Offline browsers keep any cached data until they reconnect and verify with the server or their storage is cleared. Any ${keptElsewhere(billing).toLowerCase()}${andStripe(billing)} remain subject to their own retention policies.`),
       h('p', {}, h('a', { href: '#/', id: 'family-deleted-home' }, 'Return to home'))),
   );
   document.getElementById('family-deleted-title')?.focus();
@@ -320,7 +324,7 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
       supersede();
       forgetShownChild();
       guard.forceClose();
-      familyDeletedScreen(purged.warning);
+      familyDeletedScreen(purged.warning, ctx.me.billing);
     } catch (err) {
       if (guard.closed && err?.name === 'AbortError') return;
       if (isSuperseded(err) || guard.closed) return;
@@ -338,7 +342,7 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
   panelEl = h('div', { id: 'family-delete-panel', role: 'dialog', 'aria-labelledby': 'family-delete-title' },
     h('h3', { id: 'family-delete-title', tabindex: '-1' }, 'Delete entire family account?'),
     h('p', {}, 'This permanently deletes all children, lessons, answers, learning records, computers, passkeys, recovery code, and parent game previews from this server.'),
-    h('p', { class: 'muted' }, 'Unavailable or offline browsers keep any local data until cleared locally or verified on reconnect. Prior backups, downloaded exports, and Stripe billing records are not automatically erased.'),
+    h('p', { class: 'muted' }, `Unavailable or offline browsers keep any local data until cleared locally or verified on reconnect. ${keptElsewhere(ctx.me.billing)}${andStripe(ctx.me.billing)} are not automatically erased.`),
     h('p', {}, ui.exportBtn),
     ui.exportStatus,
     h('label', { for: 'family-delete-phrase' }, `Type ${FAMILY_CONFIRM_PHRASE} to confirm`),
@@ -354,7 +358,9 @@ export function dataSafetyCards(ctx) {
   const exportStatus = h('p', { class: 'ok', id: 'export-status', role: 'status' });
   const exportCard = h('section', { class: 'card', id: 'data-export-card' },
     h('h2', {}, 'Download family data'),
-    h('p', {}, 'Download a JSON copy of your family’s children, lessons, answers, learning records, approved computer names, and billing summary.'),
+    h('p', {}, ctx.me.billing
+      ? 'Download a JSON copy of your family’s children, lessons, answers, learning records, approved computer names, and billing summary.'
+      : 'Download a JSON copy of your family’s children, lessons, answers, learning records, and approved computer names.'),
     h('p', { class: 'muted' }, 'Temporary parent game previews, sign-in secrets, internal audit logs, and removed entry markers are not included.'),
     h('button', {
       class: 'plain', id: 'export-family-btn', type: 'button',

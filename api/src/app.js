@@ -582,6 +582,8 @@ route('GET', '/api/parent/me', PARENT, async (c) => {
   const children = await db.all('SELECT id, display_name, pictures_set_at, created_at FROM child WHERE family_id = @family ORDER BY created_at, rowid');
   return {
     family: c.session.familyId,
+    // Only where payments are on is the page told so; elsewhere it shows no sign of them.
+    ...(c.config.billing ? { billing: true } : {}),
     passkeys: await db.all('SELECT id, label, legacy, created_at AS createdAt, last_used_at AS lastUsedAt FROM passkey WHERE family_id = @family ORDER BY created_at'),
     devices: (await db.all('SELECT id, label, approved_at AS approvedAt, revoked_at AS revokedAt, last_seen_at AS lastSeenAt FROM device WHERE family_id = @family ORDER BY approved_at'))
       .map((d) => ({ ...d, thisDevice: d.id === c.device?.id })),

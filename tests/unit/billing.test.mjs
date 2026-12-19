@@ -22,6 +22,7 @@ test('P1: with billing off nothing is different: the routes do not exist, nothin
   assert.equal(env.config.billing, null);
   const parent = await family();
   assert.deepEqual(reply(await parent.get('/api/parent/billing')), [404, 'not_found']);
+  assert.equal('billing' in (await parent.get('/api/parent/me')).json, false, 'the parent\'s page is not told of payments');
   for (const way of [CHECKOUT, REFRESH, '/api/parent/billing/portal']) assert.deepEqual(reply(await parent.post(way, {})), [404, 'not_found']);
   assert.deepEqual(await deliver(await stripe.notice('invoice.paid', { customer: 'cus_1' }, START)), [404, 'not_found']);
   const desk = Object.assign(await operatorOf(db), { env });
@@ -41,6 +42,7 @@ test('a parent subscribes, sees what was paid for, ends it and begins again', ()
   const parent = await family();
   const first = await look(parent);
   assert.deepEqual([first.access, first.freeAccess, first.status, first.canSubscribe, first.canManage], [false, false, null, true, false]);
+  assert.equal((await parent.get('/api/parent/me')).json.billing, true, 'the parent\'s page is told that payments are on');
   assert.deepEqual(first.price, { amount: 2500, currency: 'usd' });
   assert.deepEqual(reply(await parent.post('/api/parent/billing/portal', {})), [409, 'no_subscription']);
   const subscription = await paid(parent);
