@@ -1,0 +1,14 @@
+Browser: Chrome/159.0.8154.110
+
+  ok   a computer with two children asks who is learning, and shows only this family
+  ok   Adabelle answers two screens online, then one with the server unreachable: it waits under her own name
+  ok   signing out with the server unreachable keeps Adabelle out: reload, back, and reconnect all show the sign-in, never her lesson
+  ok   Benedikt signs in on the same computer: he sees none of Adabelle's work and cannot send it
+  ok   Adabelle signs in again and her waiting answer is saved, with the id it was given at the time
+  ok   a sign-in that ends while work is waiting keeps it; it is sent after signing in again
+  ok   a window still showing Adabelle, after Benedikt signed in from another window, writes nothing for Benedikt, even before it notices
+  ok   a late sign-out meant for Adabelle's earlier sign-in does not sign Benedikt out
+  ok   work kept in the browser before the upgrade is taken up by the child it belonged to, and by nobody else
+  ok   no script errors or security-policy violations were reported by the browser
+
+Families browser check passed: 10 steps in Chrome/159.0.8154.110.

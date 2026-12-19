@@ -1,0 +1,32 @@
+  ok   control: game-previews checks pass on unchanged copy
+  ok   K12 preview does not refuse cleanly when lessonMarking is absent: noticed by ✖ [^\n]*K12:
+  ok   G2 completing an operator preview does not write library_game_preview: noticed by ✖ [^\n]*G2:
+  ok   G7 workedAnswer runs on tries 1 and 2 before item is done: noticed by ✖ [^\n]*G7 \+ G8
+  ok   G8 timeout skip does not persist no_clock on the item: noticed by ✖ [^\n]*G7 \+ G8
+  ok   G14 submitting an answer is allowed before continue clears pending_continue: noticed by ✖ [^\n]*G14 \+ G2:
+  ok   G14 worked gameMessage allows strings longer than 200 chars: noticed by ✖ [^\n]*G14: workedAnswer
+  ok   G12 parent is allowed to preview an unreleased lesson: noticed by ✖ [^\n]*G12 \+ G9:
+  ok   G12 parent is allowed to preview another actor sitting id: noticed by ✖ [^\n]*G12 \+ G9:
+  ok   G12 operator preview routes accept parent role: noticed by ✖ [^\n]*G12 \+ G9:
+  ok   G11 tampered game file bytes are served without hash verification: noticed by ✖ [^\n]*G11:
+  ok   G11 tampered game manifest is served without manifest hash verification: noticed by ✖ [^\n]*G11:
+  ok   G13 game server accepts POST instead of returning 405: noticed by ✖ [^\n]*G13:
+  ok   G13 revoked or expired draft passes still serve game files: noticed by ✖ [^\n]*G13:
+  ok   G13 newer operator sign-in does not revoke an older draft pass: noticed by ✖ [^\n]*G13:
+  ok   G13 operator idle timeout does not revoke the draft pass: noticed by ✖ [^\n]*G13:
+  ok   G13 /play.html widens frame-src CSP to wildcard: noticed by ✖ [^\n]*G13:
+  ok   L5B-3 resume extends draft pass past original 30m deadline: noticed by ✖ [^\n]*L5B-2 \+ L5B-3
+  ok   L5B-3 ended sitting still allows subsequent reads/attempts: noticed by ✖ [^\n]*L5B-2 \+ L5B-3
+  ok   L5B-5 final continue omits completion receipt write: noticed by ✖ [^\n]*L5B-5:
+  ok   L5B-6 replayed Q1 continue does not return replayed status: noticed by ✖ [^\n]*L5B-2 \+ L5B-3 \+ L5B-6:
+  ok   L5B-8 draft pass serves mismatched ?t= theme query: noticed by ✖ [^\n]*G13:
+  ok   L5B-3 startKey reuse allows mismatched stage or mode: noticed by ✖ [^\n]*L5B-2 \+ L5B-3
+  ok   L5B-8 expired or wrong-game draft ticket is still accepted on claim: noticed by ✖ [^\n]*L5B-2 \+ L5B-3
+  ok   L5B-2 local idle deadline check is omitted in enforceDeadlines: noticed by ✖ [^\n]*L5B-2
+  ok   L5B-2 local draft deadline check is omitted in enforceDeadlines: noticed by ✖ [^\n]*L5B-2
+  ok   L5B-2 out-of-order older idle reply overwrites newer deadline: noticed by ✖ [^\n]*L5B-2
+  ok   L5B-2 idle expiry omits cleared-session lock: noticed by ✖ [^\n]*L5B-2
+  ok   L5B-2 admitSession bypasses cleared-session check: noticed by ✖ [^\n]*L5B-2
+  ok   L5B-2 admitSession ends sign-in still shown in another tab: noticed by ✖ [^\n]*L5B-2
+
+All 29 L5b removals were noticed; control passed.

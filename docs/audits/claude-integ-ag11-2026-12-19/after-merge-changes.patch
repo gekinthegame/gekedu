@@ -1,0 +1,171 @@
+diff --git a/api/src/app.js b/api/src/app.js
+index 0bdae2f3..e27854d4 100644
+--- a/api/src/app.js
++++ b/api/src/app.js
+@@ -582,6 +582,8 @@ route('GET', '/api/parent/me', PARENT, async (c) => {
+   const children = await db.all('SELECT id, display_name, pictures_set_at, created_at FROM child WHERE family_id = @family ORDER BY created_at, rowid');
+   return {
+     family: c.session.familyId,
++    // Only where payments are on is the page told so; elsewhere it shows no sign of them.
++    ...(c.config.billing ? { billing: true } : {}),
+     passkeys: await db.all('SELECT id, label, legacy, created_at AS createdAt, last_used_at AS lastUsedAt FROM passkey WHERE family_id = @family ORDER BY created_at'),
+     devices: (await db.all('SELECT id, label, approved_at AS approvedAt, revoked_at AS revokedAt, last_seen_at AS lastSeenAt FROM device WHERE family_id = @family ORDER BY approved_at'))
+       .map((d) => ({ ...d, thisDevice: d.id === c.device?.id })),
+diff --git a/site/js/data-safety.js b/site/js/data-safety.js
+index 1fe21865..d6b95b44 100644
+--- a/site/js/data-safety.js
++++ b/site/js/data-safety.js
+@@ -106,13 +106,17 @@ function billingRefusalNode(err) {
+   return h('div', { id: 'family-delete-billing-error', class: 'error', role: 'alert' }, h('p', {}, text), jump);
+ }
+ 
+-function familyDeletedScreen(warning) {
++/** Stripe's records are named only where payments are on (`me.billing`). */
++const andStripe = (billing) => (billing ? ', and Stripe billing records' : '');
++const keptElsewhere = (billing) => (billing ? 'Prior backups, downloaded exports' : 'Prior backups and downloaded exports');
++
++function familyDeletedScreen(warning, billing) {
+   show(
+     h('h1', { id: 'family-deleted-title', tabindex: '-1' }, 'Family account deleted'),
+     warning ? h('p', { class: 'error', id: 'storage-purge-warning', role: 'alert' }, warning) : null,
+     h('div', { class: 'card' },
+       h('p', { id: 'family-deleted-text' }, 'Your family, children, lessons, answers, learning records, computers, and passkeys have been deleted from this server.'),
+-      h('p', { class: 'muted' }, 'Offline browsers keep any cached data until they reconnect and verify with the server or their storage is cleared. Any prior backups, downloaded exports, and Stripe billing records remain subject to their own retention policies.'),
++      h('p', { class: 'muted' }, `Offline browsers keep any cached data until they reconnect and verify with the server or their storage is cleared. Any ${keptElsewhere(billing).toLowerCase()}${andStripe(billing)} remain subject to their own retention policies.`),
+       h('p', {}, h('a', { href: '#/', id: 'family-deleted-home' }, 'Return to home'))),
+   );
+   document.getElementById('family-deleted-title')?.focus();
+@@ -320,7 +324,7 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
+       supersede();
+       forgetShownChild();
+       guard.forceClose();
+-      familyDeletedScreen(purged.warning);
++      familyDeletedScreen(purged.warning, ctx.me.billing);
+     } catch (err) {
+       if (guard.closed && err?.name === 'AbortError') return;
+       if (isSuperseded(err) || guard.closed) return;
+@@ -338,7 +342,7 @@ function buildFamilyDeletePanel(ctx, openerBtn) {
+   panelEl = h('div', { id: 'family-delete-panel', role: 'dialog', 'aria-labelledby': 'family-delete-title' },
+     h('h3', { id: 'family-delete-title', tabindex: '-1' }, 'Delete entire family account?'),
+     h('p', {}, 'This permanently deletes all children, lessons, answers, learning records, computers, passkeys, recovery code, and parent game previews from this server.'),
+-    h('p', { class: 'muted' }, 'Unavailable or offline browsers keep any local data until cleared locally or verified on reconnect. Prior backups, downloaded exports, and Stripe billing records are not automatically erased.'),
++    h('p', { class: 'muted' }, `Unavailable or offline browsers keep any local data until cleared locally or verified on reconnect. ${keptElsewhere(ctx.me.billing)}${andStripe(ctx.me.billing)} are not automatically erased.`),
+     h('p', {}, ui.exportBtn),
+     ui.exportStatus,
+     h('label', { for: 'family-delete-phrase' }, `Type ${FAMILY_CONFIRM_PHRASE} to confirm`),
+@@ -354,7 +358,9 @@ export function dataSafetyCards(ctx) {
+   const exportStatus = h('p', { class: 'ok', id: 'export-status', role: 'status' });
+   const exportCard = h('section', { class: 'card', id: 'data-export-card' },
+     h('h2', {}, 'Download family data'),
+-    h('p', {}, 'Download a JSON copy of your family’s children, lessons, answers, learning records, approved computer names, and billing summary.'),
++    h('p', {}, ctx.me.billing
++      ? 'Download a JSON copy of your family’s children, lessons, answers, learning records, approved computer names, and billing summary.'
++      : 'Download a JSON copy of your family’s children, lessons, answers, learning records, and approved computer names.'),
+     h('p', { class: 'muted' }, 'Temporary parent game previews, sign-in secrets, internal audit logs, and removed entry markers are not included.'),
+     h('button', {
+       class: 'plain', id: 'export-family-btn', type: 'button',
+diff --git a/tests/billing-removals.mjs b/tests/billing-removals.mjs
+index 2d374ac0..9b2f3ecc 100644
+--- a/tests/billing-removals.mjs
++++ b/tests/billing-removals.mjs
+@@ -20,6 +20,10 @@ const server = (name, file, from, to, test) => ({ name, file, from, to, by: SERV
+ const chrome = (name, file, from, to, words) => ({ name, file, from, to, by: CHROME, expect: new RegExp(`FAIL .*(${words})`) });
+ 
+ const REMOVALS = [
++  server('the parent\'s page is told of payments that are off', 'api/src/app.js', '...(c.config.billing ? { billing: true } : {}),', '...{ billing: true },', 'P1'),
++  server('the parent\'s page is not told that payments are on', 'api/src/app.js', '...(c.config.billing ? { billing: true } : {}),', '', 'subscribes, sees what was paid for'),
++  chrome('the download card names billing though payments are off', 'site/js/data-safety.js', "    h('p', {}, ctx.me.billing\n      ? 'Download", "    h('p', {}, true\n      ? 'Download", 'no sign of any of it'),
++  chrome('the download card never names the billing summary', 'site/js/data-safety.js', "    h('p', {}, ctx.me.billing\n      ? 'Download", "    h('p', {}, false\n      ? 'Download", 'slow Stripe'),
+   server('a live key is taken', 'api/src/config.js', '/^(sk|rk)_test_[A-Za-z0-9]+$/', '/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', 'P2'),
+   server('a wrong signature is taken', WIRE, 'equalBytes(fromHex(value), expected)', 'value.length > 0', 'P3'),
+   server('an old notice is taken', WIRE, 'Math.abs(now / 1000 - Number(at)) > NOTICE_MAX_AGE_SECONDS', 'false', 'P3'),
+@@ -35,7 +39,7 @@ const REMOVALS = [
+   server('any price counts', STATE, 's.items.data[0].price?.id === c.config.billing.price', 's.items.data[0].price?.id !== null', 'only a subscription'),
+   server('a subscription to several things counts', STATE, 's.items.data.length === 1 &&', 's.items.data.length >= 1 &&', 'only a subscription'),
+   server('only the first page of subscriptions is read', STATE, 'if (said.has_more !== true) return found;', 'return found;', 'only a subscription'),
+-  server('too many to read counts as all', STATE, '    if (!after) throw unusable();\n  }\n  throw unusable();', '    if (!after) throw unusable();\n  }\n  return found;', 'only a subscription'),
++  server('too many to read counts as all', STATE, '    seenIds.add(after);\n  }\n  throw unusable();', '    seenIds.add(after);\n  }\n  return found;', 'only a subscription'),
+   server('a live subscription or another customer\'s is believed', STATE, 's?.customer !== customer || s.livemode !== false || ', '', 'only a subscription'),
+   server('an unpaid subscription gives access', STATE, "new Set(['active', 'trialing', 'past_due'])", "new Set(['active', 'trialing', 'past_due', 'unpaid'])", 'P6'),
+   server('an unpaid or paused one does not stop a second', STATE, "new Set([...GIVES_ACCESS, 'unpaid', 'paused'])", 'new Set([...GIVES_ACCESS])', 'P8'),
+@@ -59,7 +63,7 @@ const REMOVALS = [
+   server('families from before have no free access', 'api/migrations/0012_billing.sql', /INSERT INTO family_billing[^;]*;/, '', 'P11'),
+   server('what Stripe says of a customer is logged', WIRE, 'said?.error?.code ??', 'said?.error?.message ??', 'P12'),
+ 
+-  chrome('the page waits for Stripe', 'site/js/parent-home.js', '    billingCard(),\n', "    await (async () => { const card = billingCard(); while (card.hidden) await new Promise((go) => { setTimeout(go, 20); }); return card; })(),\n", 'a slow Stripe'),
++  chrome('the page waits for Stripe', 'site/js/parent-home.js', "    homeLink === 'link' ? null : billingCard(),\n", "    await (async () => { const card = billingCard(); while (card.hidden) await new Promise((go) => { setTimeout(go, 20); }); return card; })(),\n", 'a slow Stripe'),
+   chrome('coming back is believed', PAGE, "ask(cameBack === 'back', ", 'ask(false, ', 'proves nothing|paid, with no notice'),
+   chrome('every reload counts as coming back', PAGE, "      if (cameBack) history.replaceState(history.state, '', '#/parent');\n", '', 'leaving Stripe|paid, with no notice'),
+   chrome('nothing is said of what stops', PAGE, '...(b.access ? [] :', '...(b.access !== null ? [] :', 'without a subscription'),
+diff --git a/tests/browser/billing.e2e.mjs b/tests/browser/billing.e2e.mjs
+index 64246623..6b043865 100644
+--- a/tests/browser/billing.e2e.mjs
++++ b/tests/browser/billing.e2e.mjs
+@@ -107,6 +107,8 @@ try {
+     assert.equal(await home.eval("document.querySelector('#billing').hidden"), true, 'the part is not shown half done');
+     slow.letGo();
+     await home.waitFor('#billing:not([hidden]) #billing-price');
++    // Where payments are on, the family's download is said to hold its billing summary.
++    assert.match(await home.text('#data-export-card'), /and billing summary\./);
+   });
+ 
+   await step('without a subscription the parent is told what stops and what stays, and the price as Stripe holds it', async () => {
+diff --git a/tests/game-preview-removals.mjs b/tests/game-preview-removals.mjs
+index bf043ed9..6ad2b2f2 100644
+--- a/tests/game-preview-removals.mjs
++++ b/tests/game-preview-removals.mjs
+@@ -37,7 +37,7 @@ const REMOVALS = [
+   srv('G13 revoked or expired draft passes still serve game files', 'G13:', "      'SELECT * FROM game_draft_pass WHERE pass_hash = ? AND revoked_at IS NULL AND expires_at > ?',", "      'SELECT * FROM game_draft_pass WHERE pass_hash = ? AND ? IS NOT NULL',"),
+   srv('G13 newer operator sign-in does not revoke an older draft pass', 'G13:', '    return newer ? null : pass;', '    return pass;'),
+   srv('G13 operator idle timeout does not revoke the draft pass', 'G13:', '    if (endsIdle(sess.role) && idleEnded({ now: currentNow, config }, sess.active_at)) return null;'),
+-  dev('G13 /play.html widens frame-src CSP to wildcard', 'G13:', "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,", "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${apiOrigin}; frame-src *; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,"),
++  dev('G13 /play.html widens frame-src CSP to wildcard', 'G13:', "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${api}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,", "        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${api}; frame-src *; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,"),
+   pass('L5B-3 resume extends draft pass past original 30m deadline', 'L5B-2 \\+ L5B-3', '      sitting.theme_id, sitting.theme_version, c.now, oldPass.expires_at,', '      sitting.theme_id, sitting.theme_version, c.now, c.now + DRAFT_PASS_MS,'),
+   pass('L5B-3 ended sitting still allows subsequent reads/attempts', 'L5B-2 \\+ L5B-3', "  if (!allowEndedRead && sitting.ended_at !== null) throw new HttpError(409, 'preview_ended');"),
+   prev('L5B-5 final continue omits completion receipt write', 'L5B-5:', '    ...(doneAll ? completionStmts(c, db, sitting) : []),'),
+diff --git a/tests/games-removals.mjs b/tests/games-removals.mjs
+index f591926e..1d1136f5 100644
+--- a/tests/games-removals.mjs
++++ b/tests/games-removals.mjs
+@@ -72,7 +72,7 @@ const REMOVALS = [
+   lessons('a lesson is released without its binding', /\.\.\.\(pin \? \[bindingWrite\([^\n]*\n/, '\n', 3),
+   child('a game that is not one is taken as none', "if (!game) throw new HttpError(400, 'invalid_request', { field: 'game' });", '', 4),
+   child('the same choice is written again', '\n           WHERE child_lesson_game.game_id IS NOT excluded.game_id OR child_lesson_game.game_version IS NOT excluded.game_version`', '`', 4),
+-  child('a choice is not recorded', "SELECT @family, ?, 'child_game_chosen', ?, ?, ? WHERE EXISTS", "SELECT @family, ?, 'child_game_chosen', ?, ?, ? WHERE 1 = 0 AND EXISTS", 4),
++  child('a choice is not recorded', "SELECT @family, ?, ?, 'child_game_chosen', ?, ?, ? WHERE EXISTS", "SELECT @family, ?, ?, 'child_game_chosen', ?, ?, ? WHERE 1 = 0 AND EXISTS", 4),
+   child('a withdrawn game looks like any other', "available: r.state === 'released'", 'available: true', 4),
+   child('a child who was not given the lesson gets a game', "if (!known) throw new HttpError(404, 'not_found');", "if (!known) return { ok: true };", 12),
+   child('a lesson without a game takes one', "if (known.has_game !== 1) throw new HttpError(409, 'game_not_offered');", '', 4),
+diff --git a/tests/unit/billing.test.mjs b/tests/unit/billing.test.mjs
+index b357f3d0..a7367640 100644
+--- a/tests/unit/billing.test.mjs
++++ b/tests/unit/billing.test.mjs
+@@ -22,6 +22,7 @@ test('P1: with billing off nothing is different: the routes do not exist, nothin
+   assert.equal(env.config.billing, null);
+   const parent = await family();
+   assert.deepEqual(reply(await parent.get('/api/parent/billing')), [404, 'not_found']);
++  assert.equal('billing' in (await parent.get('/api/parent/me')).json, false, 'the parent\'s page is not told of payments');
+   for (const way of [CHECKOUT, REFRESH, '/api/parent/billing/portal']) assert.deepEqual(reply(await parent.post(way, {})), [404, 'not_found']);
+   assert.deepEqual(await deliver(await stripe.notice('invoice.paid', { customer: 'cus_1' }, START)), [404, 'not_found']);
+   const desk = Object.assign(await operatorOf(db), { env });
+@@ -41,6 +42,7 @@ test('a parent subscribes, sees what was paid for, ends it and begins again', ()
+   const parent = await family();
+   const first = await look(parent);
+   assert.deepEqual([first.access, first.freeAccess, first.status, first.canSubscribe, first.canManage], [false, false, null, true, false]);
++  assert.equal((await parent.get('/api/parent/me')).json.billing, true, 'the parent\'s page is told that payments are on');
+   assert.deepEqual(first.price, { amount: 2500, currency: 'usd' });
+   assert.deepEqual(reply(await parent.post('/api/parent/billing/portal', {})), [409, 'no_subscription']);
+   const subscription = await paid(parent);
+diff --git a/tests/wifi-removals.mjs b/tests/wifi-removals.mjs
+index 0ed0a25b..6a8d2914 100644
+--- a/tests/wifi-removals.mjs
++++ b/tests/wifi-removals.mjs
+@@ -57,7 +57,7 @@ const REMOVALS = [
+   check('the door lets in callers from outside the home network', DOOR, "    if (!sameNetwork(req.socket.remoteAddress, address, netmask)) return { status: 403, text: 'not on the home network' };\n", '', 'W4'),
+   check('the door lets in a request for another name', DOOR, "    if (req.headers.host !== wanted) return { status: 421, text: 'wrong host' };\n", '', '(W4|L2)'),
+   check('the server does not use the door', LISTENER, '    const refused = door(req);\n', '    const refused = null;\n', 'L2'),
+-  check('the page over the link is sent to the computer\'s own API', SERVER, 'origin: link.origin, api: link.origin }),', 'origin: link.origin, api: apiOrigin }),', 'L2'),
++  check('the page over the link is sent to the computer\'s own API', SERVER, 'origin: link.origin, api: link.origin, game: null }),', 'origin: link.origin, api: apiOrigin, game: null }),', 'L2'),
+   check('the link is treated as the computer itself', LISTENER, 'overLink: { codes, origin, here: true },', 'overLink: { codes, origin, here: false },', 'L3'),
+   check('loopback can be switched on outside the tests', LISTENER, "Boolean(env.GEK_TEST_CONTROL) && env.GEK_TEST_WIFI_LOOPBACK === '1'", 'true', 'L4'),
+   check('over the link joining is said to be open', 'api/src/app.js', 'signupOpen: !c.env.homeLink?.here && await signupOpen(c),', 'signupOpen: await signupOpen(c),', 'H8'),
