@@ -219,10 +219,10 @@ index 00000000..9b25da96
 +}
 diff --git a/docs/HOME_WIFI.md b/docs/HOME_WIFI.md
 new file mode 100644
-index 00000000..92b94a63
+index 00000000..17e084f4
 --- /dev/null
 +++ b/docs/HOME_WIFI.md
-@@ -0,0 +1,111 @@
+@@ -0,0 +1,113 @@
 +# Home Wi-Fi link (CL-10)
 +
 +Status: source and synthetic tests only. Nothing here has been switched on, and no real network,
@@ -308,6 +308,8 @@ index 00000000..92b94a63
 +- `/api/session` carries `homeLink: 'computer' | 'link'` only when there is a link; the pages draw
 +  from that. Over the link the parent's page has no payments card and the sign-in page has no
 +  recovery form and no "create a family account".
++- Adding a device is a sign-in like any other: `/api/home-link/finish` is in `SIGN_IN_CHANGES`
++  (`site/js/api.js`), so other tabs of that browser are told before and after and clear themselves.
 +- The look of these screens is plain; styling is Antigravity's.
 +
 +## Tests (all synthetic)
@@ -348,6 +350,19 @@ index 713b8acd..ae658888 100644
 +    "test:wifi-removals": "node tests/wifi-removals.mjs"
    }
  }
+diff --git a/site/js/api.js b/site/js/api.js
+index 8e7ba939..f39fb2dc 100644
+--- a/site/js/api.js
++++ b/site/js/api.js
+@@ -29,7 +29,7 @@ export const onForeignReply = (handler) => { foreignReply = handler; };
+ // each of these is announced to the other tabs, before it is sent and again when it is over.
+ const SIGN_IN_CHANGES = new Set([
+   '/api/logout', '/api/student/login',
+-  '/api/signup/finish', '/api/parent/login/finish', '/api/parent/recover', '/api/parent/passkeys/finish',
++  '/api/signup/finish', '/api/parent/login/finish', '/api/parent/recover', '/api/parent/passkeys/finish', '/api/home-link/finish',
+   '/api/operator/setup/finish', '/api/operator/login/finish', '/api/operator/recover', '/api/operator/passkeys/finish',
+ ]);
+ const forGrownUp = (path) => path.startsWith('/api/parent/') || path.startsWith('/api/operator/');
 diff --git a/site/js/app.js b/site/js/app.js
 index 9fd7c1ac..01bf33b1 100644
 --- a/site/js/app.js
@@ -667,10 +682,10 @@ index 00000000..c1d9b759
 +});
 diff --git a/tests/browser/home-link.e2e.mjs b/tests/browser/home-link.e2e.mjs
 new file mode 100644
-index 00000000..9312c38a
+index 00000000..da2554e3
 --- /dev/null
 +++ b/tests/browser/home-link.e2e.mjs
-@@ -0,0 +1,163 @@
+@@ -0,0 +1,188 @@
 +#!/usr/bin/env node
 +// Browser check of the home Wi-Fi link's two screens (docs/HOME_WIFI.md), in real Chrome: the
 +// signed-in parent on the computer gets a code, and a second, separate browser adds itself over the
@@ -712,6 +727,7 @@ index 00000000..9312c38a
 +  // The phone is another browser altogether: it shares no cookie and no passkey with the computer.
 +  const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
 +  const phone = await browser.openPage('phone', browserContextId);
++  const second = await browser.openPage('phone, second tab', browserContextId);
 +  const codes = [];
 +  // Everything any page writes to its console in this run.
 +  const consoleLines = [];
@@ -767,6 +783,11 @@ index 00000000..9312c38a
 +  });
 +
 +  await step('the right code gives the phone its own passkey and the parent\'s page; the computer stays signed in', async () => {
++    // A second tab on the phone, to see what it is told while the first one is added.
++    await second.goto(`${link}/#/parent`);
++    await second.waitFor('#home-link-form');
++    await second.eval("window.told = 0; window.addEventListener('storage', (e) => { if (e.key === 'gek_signin_v1') window.told += 1; })");
++    await phone.send('Page.bringToFront');   // a passkey is only made by the tab in front
 +    await enter(codes[1].toLowerCase());
 +    await phone.waitFor('#dashboard-title');
 +    const { credentials } = await phone.send('WebAuthn.getCredentials', { authenticatorId: phone.authenticatorId });
@@ -779,6 +800,25 @@ index 00000000..9312c38a
 +    await mac.waitFor('#dashboard-title');
 +    assert.equal(await mac.eval("document.querySelectorAll('#passkey-list li').length"), 2);
 +    assert.equal(await mac.text('#home-link-code'), null, 'the code is not shown again after a reload');
++  });
++
++  await step('another tab on the phone is told of the new sign-in as of any other, and is cleared', async () => {
++    await second.waitFor('#signin-changed-title');
++    assert.equal(await second.eval('window.told'), 2, 'told before the request and again when it is over');
++    assert.equal(await second.eval("Boolean(document.querySelector('#home-link-form'))"), false);
++    await second.click('#signin-changed-continue');
++    await second.waitFor('#dashboard-title');
++    assert.equal(await phone.eval("Boolean(document.querySelector('#signin-changed-title'))"), false, 'the tab that was added is not cleared by its own sign-in');
++    // An ordinary sign-out and sign-in tell it in the same way.
++    await second.eval('window.told = 0');
++    await phone.click('#parent-logout');
++    await phone.waitFor('#parent-signin');
++    await second.waitFor('#signin-changed-title');
++    assert.equal(await second.eval('window.told'), 2);
++    await second.eval('window.told = 0');
++    await phone.click('#parent-signin');
++    await phone.waitFor('#dashboard-title');
++    assert.equal(await second.eval('window.told'), 2);
 +  });
 +
 +  await step('the phone signs out and in again with its passkey', async () => {
@@ -803,7 +843,7 @@ index 00000000..9312c38a
 +
 +  await step('no code was put in an address, kept by the browser, or printed', async () => {
 +    await sleep(100);
-+    for (const page of [mac, phone]) {
++    for (const page of [mac, phone, second]) {
 +      const kept = await page.eval('JSON.stringify([location.href, document.cookie, { ...localStorage }, { ...sessionStorage }, performance.getEntriesByType("resource").map((r) => r.name)])');
 +      for (const code of codes) assert.equal(kept.toUpperCase().includes(code), false, `${page.name} kept a code`);
 +      assert.deepEqual(page.problems, [], `${page.name} reported problems`);
@@ -1320,10 +1360,10 @@ index 00000000..e3659bbb
 +});
 diff --git a/tests/wifi-removals.mjs b/tests/wifi-removals.mjs
 new file mode 100644
-index 00000000..cd813489
+index 00000000..20a2398d
 --- /dev/null
 +++ b/tests/wifi-removals.mjs
-@@ -0,0 +1,115 @@
+@@ -0,0 +1,116 @@
 +// Each safeguard of the home Wi-Fi link is taken out of a scratch copy in turn; a named test must
 +// then fail (docs/HOME_WIFI.md). First the tests run on the unchanged copy and must pass. The
 +// repository itself is never changed, and no test listens on a real network.
@@ -1389,6 +1429,7 @@ index 00000000..cd813489
 +  chrome('the operator\'s page is offered over the link', 'site/js/operator-view.js', "  if (session.homeLink === 'link') return show(...notOverLink());\n", '', 'asks for the code'),
 +  chrome('a refused code is not explained', 'site/js/ui.js', "  code_invalid: 'That code is not right, or it has ended. Ask for a new one on the family computer.',\n", '', 'refused in plain words'),
 +  chrome('the phone is not shown the parent\'s page afterwards', PAGE, "        code.value = '';\n        await render();\n", "        code.value = '';\n", 'its own passkey'),
++  chrome('other tabs are not told when a phone is added', 'site/js/api.js', " '/api/home-link/finish',\n", '\n', 'another tab on the phone'),
 +  chrome('paying is asked about over the link', 'site/js/parent-home.js', "homeLink === 'link' ? null : billingCard()", 'billingCard()', 'its own passkey'),
 +  chrome('the code is put in the address', PAGE, "        const typed = code.value;\n", "        const typed = code.value;\n        history.replaceState(null, '', `?code=${typed}${location.hash}`);\n", 'no code was put'),
 +  chrome('the code is written to the console', PAGE, "    const made = await api('POST', '/api/parent/home-link/code');\n", "    const made = await api('POST', '/api/parent/home-link/code');\n    console.error(made.code);\n", 'no code was put'),

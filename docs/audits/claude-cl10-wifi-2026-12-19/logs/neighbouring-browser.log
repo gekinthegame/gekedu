@@ -1,0 +1,96 @@
+Browser: Chrome/159.0.8154.110
+Site: http://localhost:64940  API: http://localhost:64941
+
+  ok   a new computer shows the student "not set up yet", not a sign-in
+  ok   before the operator exists, nobody can create a family account
+  ok   operator setup refuses a wrong code, then accepts the one-time code and shows a recovery code once
+  ok   sign-up is off until the operator turns it on; the operator sees a count and nothing else
+  ok   a parent creates a family account with a passkey and sees a recovery code once
+  ok   the parent approves this computer and chooses the pictures
+  ok   sign-in cookies are HttpOnly and SameSite=Lax; the page stores nothing private
+  ok   handing the computer to the student ends the parent session (audit finding F1)
+  ok   the student signs in with pictures; wrong pictures are refused
+  ok   the signed-in student cannot read or change parent records from the page
+  ok   a different browser profile cannot sign the student in, even with the right pictures
+  ok   a page on another origin cannot use the API with the family cookies
+  ok   the student signs out and the parent signs in with the passkey
+  ok   recovery: with the passkey lost, the recovery code allows only creating a new passkey
+  ok   removing this computer blocks student sign-in from it
+  ok   no script errors or security-policy violations were reported by the browser
+
+Browser check passed: 16 steps in Chrome/159.0.8154.110.
+Browser: Chrome/159.0.8154.110
+
+  ok   set-up: the operator opens sign-up; parent A has two children and one released lesson to approve
+  ok   the lesson lists is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   the lesson lists is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   the lesson lists is on its way; in another tab a child signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   an approval (from the library) is on its way; in another tab the parent signs out; this tab is told: the page is cleared and the late reply draws nothing
+  ok   an approval (from the family's list) is on its way; in another tab another parent signs in; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a Stop is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   a Stop is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a Bring back is on its way; in another tab the parent signs out; this tab is told: the page is cleared and the late reply draws nothing
+  ok   a Bring back is on its way; in another tab another parent signs in; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a tab's own sign-out and sign-in are not mistaken for somebody else's, and a child's page is left alone
+  ok   no script errors or security-policy violations were reported by the browser
+
+Parent tabs browser check passed: 12 steps in Chrome/159.0.8154.110.
+Browser: Chrome/159.0.8154.110
+
+  ok   a slow Stripe does not keep the rest of the page waiting
+  ok   without a subscription the parent is told what stops and what stays, and the price as Stripe holds it
+  ok   what is refused says why
+  ok   leaving Stripe's page without paying changes nothing, and the same page is opened again
+  ok   the address one comes back to proves nothing: Stripe is asked, and says no
+  ok   paid, with no notice yet: coming back shows it, once, and new lessons go on
+  ok   a failed payment and an ended subscription are said in plain words; the button leads to Stripe's own page
+  ok   a later end is told without a promise about payments
+  ok   a page that Back brought back just as it was left is drawn again with what is true now
+  ok   when Stripe does not answer, what it told us last stays, with a word about it
+  ok   it has ended: a child is told only to ask, and what was given can still be opened
+  ok   a failed payment that nobody could ask about for too long: the page does not say that all still works
+  ok   without a price from Stripe nothing can be subscribed to
+  ok   at 320 pixels with doubled text the part fits and its button works from the keyboard
+  ok   the operator gives and takes free access by the reference, and sees counts and no family
+  ok   with billing off there is no sign of any of it
+
+Subscription browser check passed: 16 steps in Chrome/159.0.8154.110.
+Browser: Chrome/159.0.8154.110
+
+  ok   O6 the operator's new recovery code comes too late to be shown: it is spoken of, and the button leads to the operator's sign-in
+  ok   O7 the warning comes in the last minute; Stay signed in asks the server and keeps the page; use is told
+  ok   O8 at the limit the page is cleared, nothing is sent and the server refuses the sign-in; one whose answer was lost is not opened again without the passkey
+  ok   O11 the operator's screen is gone the moment it is left, also while the server is slow to say what comes next
+  ok   O9 a sign-out that is over only after a fresh sign-in does not disturb it
+  ok   O10 a parent and the operator in one browser: each has a time of its own, and one's use or end does not touch the other
+
+Operator idle sign-out: browser check passed: 6 steps in Chrome/159.0.8154.110.
+Browser: Chrome/159.0.8154.110
+
+  ok   I8 the warning comes in the last minute; only its own buttons answer it; Stay signed in keeps the screen and what was typed
+  ok   I8 Sign out now signs out; when the 8 hours are what runs out, no Stay is offered
+  ok   I9 at the limit the screen is cleared and says why, the page sends nothing, and the server refuses the old sign-in
+  ok   I9 the time is counted from when a request was sent, however late its reply
+  ok   use is told at once and then once a minute; moving the mouse, a held key and a script's press are not use
+  ok   I11 after sleep the first press finds the parent signed out and does not act; use from before the sleep is not sent
+  ok   I12 without a connection Stay signed in says that it failed and the box stays; at the limit the screen is cleared
+  ok   I15 turning the wheel over a print page counts as use
+  ok   I16 at 320 pixels with doubled text the warning fits, both buttons are reached by keyboard, and nothing behind is
+  ok   a new recovery code on the screen is cleared too, and the parent is told what to do
+  ok   on its own timers, from sign-up on, with the shortest time that can be set: the warning comes and can be answered; then the screen is cleared with nobody touching it, though the computer's clock is set back
+
+Parent idle sign-out browser check passed: 11 steps in Chrome/159.0.8154.110.
+Browser: Chrome/159.0.8154.110
+
+  ok   a computer with two children asks who is learning, and shows only this family
+  ok   Adabelle answers two screens online, then one with the server unreachable: it waits under her own name
+  ok   signing out with the server unreachable keeps Adabelle out: reload, back, and reconnect all show the sign-in, never her lesson
+  ok   Benedikt signs in on the same computer: he sees none of Adabelle's work and cannot send it
+  ok   Adabelle signs in again and her waiting answer is saved, with the id it was given at the time
+  ok   a sign-in that ends while work is waiting keeps it; it is sent after signing in again
+  ok   a window still showing Adabelle, after Benedikt signed in from another window, writes nothing for Benedikt, even before it notices
+  ok   a late sign-out meant for Adabelle's earlier sign-in does not sign Benedikt out
+  ok   work kept in the browser before the upgrade is taken up by the child it belonged to, and by nobody else
+  ok   no script errors or security-policy violations were reported by the browser
+
+Families browser check passed: 10 steps in Chrome/159.0.8154.110.

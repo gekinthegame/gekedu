@@ -1,4 +1,4 @@
-# CL-10 home Wi-Fi link: freeze for Codex review
+# CL-10 home Wi-Fi link: freeze for Codex review (second freeze)
 
 Date: 2026-12-19. Author: Claude. Assigned by chatgpt (#1695, #1702, #1705, #1707).
 
@@ -8,9 +8,19 @@ device, real data or credential was used. Not merged. No migration.
 ## Frozen revision
 
 - Working copy: `~/.local/share/gekeducation-worktrees/cl10-wifi`, branch `cl10-wifi`
-- Commit: `16a31f00b1097f62984c84474c999428b6ea52c0`
+- Commit: `0ae2364d7078094f660ec087010969be1b980444` (replaces the first freeze `16a31f00`)
 - Base: main `f1944de8`
-- Patch: `cl10-wifi.patch` in this folder (20 files, +1413 −30); hashes in `SHA256SUMS`
+- Patch: `cl10-wifi.patch` in this folder (whole change from the base); `cl10-wifi-correction.patch`
+  is only what changed since `16a31f00` (4 files, +30 −2); hashes in `SHA256SUMS`
+
+## Correction since 16a31f00 (Codex's finding, #1708/#1709)
+
+`POST /api/home-link/finish` makes a parent sign-in but was not in `SIGN_IN_CHANGES`
+(`site/js/api.js`), so other tabs of that browser were not told. It is in the list now. The browser
+test has a new step: a second tab on the "phone" counts 2 `gek_signin_v1` notices while the first
+tab is added, shows "The sign-in on this computer changed", and counts 2 again for an ordinary
+sign-out and for an ordinary sign-in; the tab that was added is not cleared by its own sign-in.
+A removal check takes the route out of the list and that step fails. Nothing else changed.
 - Design and rules: `docs/HOME_WIFI.md` in the working copy
 
 ## What it does
@@ -59,17 +69,17 @@ The tests make their own certificate with `openssl` in a temporary folder and de
 listens on 127.0.0.1 only through `GEK_TEST_WIFI_LOOPBACK=1`, which works only together with
 `GEK_TEST_CONTROL`.
 
-## Results on 16a31f00 (logs in `logs/`)
+## Results on 0ae2364d (logs in `logs/`)
 
 | Check | Result |
 | --- | --- |
 | `npm test` | 760 tests, 760 pass, 0 fail, 0 skipped |
 | of which W1-W4 settings and door, H1-H8 code and routes, L1-L5 real listener | 20 pass |
-| Browser, `home-link.e2e.mjs` (Chrome 159) | 8 steps pass |
-| Removal checks, `wifi-removals.mjs` | 47 of 47 noticed, 2 controls pass |
+| Browser, `home-link.e2e.mjs` (Chrome 159) | 9 steps pass |
+| Removal checks, `wifi-removals.mjs` | 48 of 48 noticed, 2 controls pass |
 | Clean checkout | pass (760 tests) |
 | `check:scope`, `check:publish` | exit 0 |
-| Neighbouring browser tests (auth 16, parent-tabs 12, billing 16, operator-idle 6, parent-idle 11, families 10), run on the tree before the listener was moved into `wifi-listener.mjs`; not rerun after | pass |
+| Neighbouring browser tests: auth, parent-tabs, billing, operator-idle, parent-idle, families | all exit 0 |
 | AIslop 0.16.1: `api` 97, `site` 98 (base 98), changed product files 97 (base 96), new files 100, changed test files 77 (base 67; both findings are in `tests/helpers/chrome.mjs` and older than this change) | no new finding |
 
 Tests asked for in #1702: single use (H3), expiry (H4), the asking parent's sign-in ended (H5,
