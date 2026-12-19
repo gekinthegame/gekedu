@@ -39,7 +39,7 @@ const REMOVALS = [
   server('any price counts', STATE, 's.items.data[0].price?.id === c.config.billing.price', 's.items.data[0].price?.id !== null', 'only a subscription'),
   server('a subscription to several things counts', STATE, 's.items.data.length === 1 &&', 's.items.data.length >= 1 &&', 'only a subscription'),
   server('only the first page of subscriptions is read', STATE, 'if (said.has_more !== true) return found;', 'return found;', 'only a subscription'),
-  server('too many to read counts as all', STATE, '    if (!after) throw unusable();\n  }\n  throw unusable();', '    if (!after) throw unusable();\n  }\n  return found;', 'only a subscription'),
+  server('too many to read counts as all', STATE, '    seenIds.add(after);\n  }\n  throw unusable();', '    seenIds.add(after);\n  }\n  return found;', 'only a subscription'),
   server('a live subscription or another customer\'s is believed', STATE, 's?.customer !== customer || s.livemode !== false || ', '', 'only a subscription'),
   server('an unpaid subscription gives access', STATE, "new Set(['active', 'trialing', 'past_due'])", "new Set(['active', 'trialing', 'past_due', 'unpaid'])", 'P6'),
   server('an unpaid or paused one does not stop a second', STATE, "new Set([...GIVES_ACCESS, 'unpaid', 'paused'])", 'new Set([...GIVES_ACCESS])', 'P8'),
@@ -63,7 +63,7 @@ const REMOVALS = [
   server('families from before have no free access', 'api/migrations/0012_billing.sql', /INSERT INTO family_billing[^;]*;/, '', 'P11'),
   server('what Stripe says of a customer is logged', WIRE, 'said?.error?.code ??', 'said?.error?.message ??', 'P12'),
 
-  chrome('the page waits for Stripe', 'site/js/parent-home.js', '    billingCard(),\n', "    await (async () => { const card = billingCard(); while (card.hidden) await new Promise((go) => { setTimeout(go, 20); }); return card; })(),\n", 'a slow Stripe'),
+  chrome('the page waits for Stripe', 'site/js/parent-home.js', "    homeLink === 'link' ? null : billingCard(),\n", "    await (async () => { const card = billingCard(); while (card.hidden) await new Promise((go) => { setTimeout(go, 20); }); return card; })(),\n", 'a slow Stripe'),
   chrome('coming back is believed', PAGE, "ask(cameBack === 'back', ", 'ask(false, ', 'proves nothing|paid, with no notice'),
   chrome('every reload counts as coming back', PAGE, "      if (cameBack) history.replaceState(history.state, '', '#/parent');\n", '', 'leaving Stripe|paid, with no notice'),
   chrome('nothing is said of what stops', PAGE, '...(b.access ? [] :', '...(b.access !== null ? [] :', 'without a subscription'),
