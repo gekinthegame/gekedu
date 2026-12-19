@@ -1,6 +1,7 @@
 /** Durable non-PII deletion tombstone ledger outside SQLite (docs/RESTORE.md, AG-11 DS-1 / DS-6). */
 import { createHash, randomBytes } from 'node:crypto';
 import { closeSync, existsSync, fsyncSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
 export const MANIFEST_FILE = 'deletion-manifest.json';
@@ -72,12 +73,31 @@ function writeManifestAtomic(dataDir, file, data) {
   }
 }
 
+function hasTable(sqlite, name) {
+  return Boolean(sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name));
+}
+
 function activeEntryCount(data) {
   let count = 0;
   for (const entry of data.entries) {
     if (entry.state === 'committed' || entry.state === 'pending') count += 1;
   }
   return count;
+}
+
+function committedEntryCount(data) {
+  let count = 0;
+  for (const entry of data.entries) {
+    if (entry.state === 'committed') count += 1;
+  }
+  return count;
+}
+
+function lastCommittedOpId(data) {
+  for (let i = data.entries.length - 1; i >= 0; i -= 1) {
+    if (data.entries[i].state === 'committed') return data.entries[i].opId;
+  }
+  return null;
 }
 
 function checkLedgerMeta(data, meta) {
@@ -98,9 +118,54 @@ function assertLedgerMatchesMeta(data, meta) {
 }
 
 function readLedgerMetaRow(sqlite) {
-  const hasTable = sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'deletion_ledger_meta'").get();
-  if (!hasTable) return null;
+  if (!hasTable(sqlite, 'deletion_ledger_meta')) return null;
   return sqlite.prepare('SELECT manifest_id, committed_count, last_op_id FROM deletion_ledger_meta WHERE id = 1').get() ?? null;
+}
+
+/** Read the trusted continuity checkpoint from a current post-0016 database. */
+export function readTrustedCheckpoint(db) {
+  const row = readLedgerMetaRow(db?.sqlite ?? db);
+  if (!row) throw new Error('Trusted deletion ledger checkpoint is missing from the source database');
+  return {
+    expectedManifestId: row.manifest_id,
+    minCommittedCount: row.committed_count,
+    expectedLastOpId: row.last_op_id,
+  };
+}
+
+function resolveTrustedMeta(options, excludeSqlite = null) {
+  if (options.currentDb) {
+    const src = options.currentDb?.sqlite ?? options.currentDb;
+    if (excludeSqlite && src === excludeSqlite) return { error: 'trusted_source_required' };
+    const meta = readLedgerMetaRow(src);
+    if (!meta) return { error: 'trusted_continuity_required' };
+    if (options.expectedManifestId && options.expectedManifestId !== meta.manifest_id) return { error: 'manifest_mismatch' };
+    return { meta };
+  }
+  const hasId = typeof options.expectedManifestId === 'string' && options.expectedManifestId.length > 0;
+  const hasCount = Number.isInteger(options.minCommittedCount) && options.minCommittedCount >= 0;
+  const hasLastOp = options.minCommittedCount === 0
+    ? options.expectedLastOpId === null
+    : (typeof options.expectedLastOpId === 'string' && options.expectedLastOpId.length > 0);
+  if (hasId && hasCount && hasLastOp) {
+    return {
+      meta: {
+        manifest_id: options.expectedManifestId,
+        committed_count: options.minCommittedCount,
+        last_op_id: options.expectedLastOpId,
+      },
+    };
+  }
+  return { error: 'trusted_continuity_required' };
+}
+
+function checkManifestMatchesTrusted(manifestData, trustedMeta) {
+  const problem = checkLedgerMeta(manifestData, trustedMeta);
+  if (problem) return problem;
+  if (manifestData.entries.some((e) => e.state === 'pending') || committedEntryCount(manifestData) !== trustedMeta.committed_count) {
+    return 'resolve_before_staging';
+  }
+  return null;
 }
 
 /** Read and validate an existing manifest (or initialize when `allowCreate: true` and missing). */
@@ -171,36 +236,104 @@ export function matchesDeletionTombstone(manifestData, kind, id) {
   return manifestData.entries.some((e) => e.kind === kind && e.hash === hash && (e.state === 'committed' || e.state === 'pending'));
 }
 
-/** Check a staged SQLite handle against `manifestData` before placing any backup live. */
+/** Check a staged SQLite handle against `manifestData` and a trusted current checkpoint before restoring. */
 export function verifyBackupAgainstManifest(manifestData, sqlite, options = {}) {
   validateManifestData(manifestData, MANIFEST_FILE);
+  if (!hasTable(sqlite, 'family') || !hasTable(sqlite, 'child')) {
+    return { ok: false, reason: 'legacy_unmappable_schema', matches: [] };
+  }
   const backupMeta = readLedgerMetaRow(sqlite);
   if (backupMeta) {
     const problem = checkLedgerMeta(manifestData, backupMeta);
     if (problem) return { ok: false, reason: problem, matches: [] };
-  } else if (options.expectedManifestId !== manifestData.manifestId) {
-    return { ok: false, reason: 'unpaired_backup', matches: [] };
   }
   if (options.expectedManifestId && manifestData.manifestId !== options.expectedManifestId) {
     return { ok: false, reason: 'manifest_mismatch', matches: [] };
   }
-  if (options.currentDb) {
-    const currentMeta = readLedgerMetaRow(options.currentDb?.sqlite ?? options.currentDb);
-    const problem = checkLedgerMeta(manifestData, currentMeta);
-    if (problem) return { ok: false, reason: problem, matches: [] };
-  }
-  if (options.minCommittedCount !== undefined || options.expectedLastOpId !== undefined) {
-    const problem = checkLedgerMeta(manifestData, {
-      manifest_id: manifestData.manifestId,
-      committed_count: options.minCommittedCount ?? 0,
-      last_op_id: options.expectedLastOpId ?? null,
-    });
-    if (problem) return { ok: false, reason: problem, matches: [] };
-  }
   const families = sqlite.prepare('SELECT id FROM family').all().map((r) => ({ kind: 'family', id: r.id }));
   const children = sqlite.prepare('SELECT id FROM child').all().map((r) => ({ kind: 'child', id: r.id }));
   const matches = [...families, ...children].filter((row) => matchesDeletionTombstone(manifestData, row.kind, row.id));
+  const trusted = resolveTrustedMeta(options);
+  if (trusted.error) {
+    if (matches.length > 0) return { ok: false, reason: 'tombstone_match', matches };
+    return { ok: false, reason: !backupMeta && !options.expectedManifestId ? 'unpaired_backup' : trusted.error, matches: [] };
+  }
+  const continuityProblem = checkManifestMatchesTrusted(manifestData, trusted.meta);
+  if (continuityProblem) return { ok: false, reason: continuityProblem, matches: [] };
   return { ok: matches.length === 0, ...(matches.length > 0 ? { reason: 'tombstone_match' } : {}), matches };
+}
+
+function assertPersistedCheckpoint(sqlite, meta) {
+  const saved = readLedgerMetaRow(sqlite);
+  if (!saved || saved.manifest_id !== meta.manifest_id
+    || saved.committed_count !== meta.committed_count || saved.last_op_id !== meta.last_op_id) {
+    throw new Error('Restored backup checkpoint verification failed; keep copy offline');
+  }
+}
+
+/**
+ * Prepare a staged offline backup copy for restore by verifying it against a trusted current
+ * checkpoint, transferring that checkpoint into `deletion_ledger_meta`, and reopening to verify.
+ */
+export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) {
+  const isPath = typeof stagedTarget === 'string';
+  const staged = isPath ? new DatabaseSync(stagedTarget) : (stagedTarget?.sqlite ?? stagedTarget);
+  let closed = false;
+  try {
+    validateManifestData(manifestData, MANIFEST_FILE);
+    const trusted = resolveTrustedMeta(options, staged);
+    if (trusted.error) return { ok: false, reason: trusted.error, matches: [] };
+    const continuityProblem = checkManifestMatchesTrusted(manifestData, trusted.meta);
+    if (continuityProblem) return { ok: false, reason: continuityProblem, matches: [] };
+    if (!hasTable(staged, 'family') || !hasTable(staged, 'child')) {
+      return { ok: false, reason: 'legacy_unmappable_schema', matches: [] };
+    }
+    const checked = verifyBackupAgainstManifest(manifestData, staged, options);
+    if (!checked.ok) return checked;
+    if (!hasTable(staged, 'deletion_ledger_meta')) {
+      return { ok: false, reason: 'pre_0016_backup_requires_offline_upgrade', matches: [] };
+    }
+    const existing = readLedgerMetaRow(staged);
+    if (existing) {
+      const res = staged.prepare(
+        'UPDATE deletion_ledger_meta SET committed_count = ?, last_op_id = ? WHERE id = 1 AND manifest_id = ?',
+      ).run(trusted.meta.committed_count, trusted.meta.last_op_id, trusted.meta.manifest_id);
+      if (res.changes !== 1) throw new Error('Could not update restored backup checkpoint; keep copy offline');
+    } else {
+      staged.prepare(
+        'INSERT INTO deletion_ledger_meta (id, manifest_id, committed_count, last_op_id) VALUES (1, ?, ?, ?)',
+      ).run(trusted.meta.manifest_id, trusted.meta.committed_count, trusted.meta.last_op_id);
+    }
+    if (isPath) {
+      staged.close();
+      closed = true;
+      const reopened = new DatabaseSync(stagedTarget, { readOnly: true });
+      try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
+    } else {
+      assertPersistedCheckpoint(staged, trusted.meta);
+    }
+    return {
+      ok: true,
+      matches: [],
+      checkpoint: {
+        expectedManifestId: trusted.meta.manifest_id,
+        minCommittedCount: trusted.meta.committed_count,
+        expectedLastOpId: trusted.meta.last_op_id,
+      },
+    };
+  } finally {
+    if (isPath && !closed) staged.close();
+  }
+}
+
+/** Refuse migrating a pre-0006 database alongside an existing deletion history (0006 assigns fresh IDs). */
+export function assertSafePreFamilyUpgrade(dataDir) {
+  const file = path.join(dataDir, MANIFEST_FILE);
+  if (!existsSync(file)) return;
+  const { data } = loadDeletionManifest(dataDir, { allowCreate: false });
+  if (activeEntryCount(data) > 0) {
+    throw new Error('legacy_review_required: cannot migrate a pre-0006 database alongside an existing deletion history because migration 0006 assigns new family and child IDs; keep this backup offline');
+  }
 }
 
 function liveHashSets(sqlite, salt) {
@@ -248,8 +381,15 @@ export function reconcileDeletionManifest(dataDir, db) {
       }
     }
     if (promoted > 0) writeManifestAtomic(dataDir, file, data);
-    if (!dbManifestId) {
+    const committedCount = committedEntryCount(data);
+    const lastOp = lastCommittedOpId(data);
+    if (!metaRow) {
+      if (committedCount > 0) {
+        throw new Error('Deletion ledger checkpoint is missing while deletion history exists; verify and prepare the backup offline with prepareRestoredBackup before starting');
+      }
       sqlite.prepare('INSERT OR REPLACE INTO deletion_ledger_meta (id, manifest_id, committed_count, last_op_id) VALUES (1, ?, 0, NULL)').run(data.manifestId);
+    } else if (committedCount > metaRow.committed_count || (committedCount > 0 && metaRow.last_op_id !== lastOp)) {
+      throw new Error('Deletion ledger checkpoint in database is behind the deletion manifest; prepare the backup offline with prepareRestoredBackup before starting');
     }
     return { manifestId: data.manifestId, promoted };
   });

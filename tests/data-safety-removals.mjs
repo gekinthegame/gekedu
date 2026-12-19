@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs'];
+const ARGS = ['--test', '--test-timeout=20000', 'tests/unit/data-safety.test.mjs', 'tests/unit/data-safety-billing.test.mjs', 'tests/unit/data-safety-restore.test.mjs'];
 const MIG = 'api/migrations/0016_data_safety.sql';
 const DEL = 'api/src/data-delete.js';
 const DBIL = 'api/src/data-delete-billing.js';
@@ -33,6 +33,10 @@ const REMOVALS = [
   check('pre-commit deletion ledger missing', DEL, 'const pending = await stageLedger(ledger, {\n    kind: \'child\',', 'const pending = { opId: "bypass" }; const _unusedStage = ({', 'DS-I1'),
   check('stale ledger meta check disabled', 'tools/lib/deletion-manifest.mjs', "  if (activeEntryCount(data) < (meta.committed_count ?? 0)) return 'stale_manifest';\n  if (meta.last_op_id && !data.entries.some((e) => e.opId === meta.last_op_id && (e.state === 'committed' || e.state === 'pending'))) {\n    return 'stale_manifest';\n  }", '', 'DS-I1'),
   check('directory fsync EIO swallowed', 'tools/lib/deletion-manifest.mjs', 'if (!UNSUPPORTED_DIR_FSYNC.has(err?.code)) throw err;', '', 'DS-I1'),
+  check('missing trusted continuity allowed in verify', 'tools/lib/deletion-manifest.mjs', 'return { ok: false, reason: !backupMeta && !options.expectedManifestId ? \'unpaired_backup\' : trusted.error, matches: [] };', 'return { ok: matches.length === 0, matches };', 'DS-I1'),
+  check('checkpoint transfer omitted in prepareRestoredBackup', 'tools/lib/deletion-manifest.mjs', '      const res = staged.prepare(\n        \'UPDATE deletion_ledger_meta SET committed_count = ?, last_op_id = ? WHERE id = 1 AND manifest_id = ?\',\n      ).run(trusted.meta.committed_count, trusted.meta.last_op_id, trusted.meta.manifest_id);\n      if (res.changes !== 1) throw new Error(\'Could not update restored backup checkpoint; keep copy offline\');', '', 'DS-I1'),
+  check('pre-0006 schema refusal omitted in verify', 'tools/lib/deletion-manifest.mjs', '  if (!hasTable(sqlite, \'family\') || !hasTable(sqlite, \'child\')) {\n    return { ok: false, reason: \'legacy_unmappable_schema\', matches: [] };\n  }\n  const backupMeta = readLedgerMetaRow(sqlite);', '  const backupMeta = readLedgerMetaRow(sqlite);', 'DS-I1'),
+  check('pre-0006 upgrade guard omitted in dev-server', 'tools/dev-server.mjs', "  if (hasData && pending.includes('0006_families.sql')) assertSafePreFamilyUpgrade(dataDir);", '', 'DS-I1'),
   check('non-boolean Stripe has_more accepted', 'api/src/billing-state.js', "typeof said?.has_more !== 'boolean' || ", '', 'DS-5'),
   check('checkout customer mismatch check missing', DBIL, "if (expectedCustomer ? page.customer !== expectedCustomer : (typeof page.customer !== 'string' || page.customer.length === 0))", 'if (false)', 'DS-I7'),
   check('conflicting direct subscription read discarded', DBIL, '    }\n    subs.push(direct);', '    } else if (!subs.some((s) => s.id === direct.id)) {\n      subs.push(direct);\n    }', 'DS-I7'),

@@ -21,7 +21,7 @@ import { importLessonDrafts } from '../api/src/lessons.js';
 import { importGameDrafts } from '../api/src/games.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
 import { endsIdle, idleEnded } from '../api/src/parent-idle.js';
-import { reconcileDeletionManifest, createDeletionLedger } from './lib/deletion-manifest.mjs';
+import { assertSafePreFamilyUpgrade, reconcileDeletionManifest, createDeletionLedger } from './lib/deletion-manifest.mjs';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
@@ -204,6 +204,7 @@ try {
   if (hasData && !databaseIsOursAlone()) {
     throw new Error('the database is open in another program, and it has to be changed for this version. Stop every other copy of this application (Ctrl+C in its terminal) and anything else that has the database open, then start again.');
   }
+  if (hasData && pending.includes('0006_families.sql')) assertSafePreFamilyUpgrade(dataDir);
   if (hasData) backupTaken = await backupBefore(db, dataDir, pending[0]);
   // GEK_TEST_FAIL_MIGRATION (tests only) makes the named migration fail partway, to prove the
   // database is left as it was.

@@ -12,7 +12,7 @@ import { buildRichWorld, deleteChildWithKey, deleteFamilyWithKey } from '../help
 import { PACK } from '../helpers/lesson-family.mjs';
 import {
   MANIFEST_FILE, createDeletionLedger, loadDeletionManifest, matchesDeletionTombstone,
-  reconcileDeletionManifest, verifyBackupAgainstManifest,
+  readTrustedCheckpoint, reconcileDeletionManifest, verifyBackupAgainstManifest,
 } from '../../tools/lib/deletion-manifest.mjs';
 import { assertCleanDeletionAuth } from '../../api/src/app.js';
 
@@ -393,7 +393,10 @@ test('DS-I1: durable pre-commit deletion ledger refuses unwritable I/O, missing/
       const unpaired = verifyBackupAgainstManifest(liveManifest, legacyDb);
       assert.equal(unpaired.ok, false);
       assert.equal(unpaired.reason, 'unpaired_backup');
-      const paired = verifyBackupAgainstManifest(liveManifest, legacyDb, { expectedManifestId: liveManifest.manifestId });
+      const pairedNoContinuity = verifyBackupAgainstManifest(liveManifest, legacyDb, { expectedManifestId: liveManifest.manifestId });
+      assert.equal(pairedNoContinuity.ok, false);
+      assert.equal(pairedNoContinuity.reason, 'trusted_continuity_required');
+      const paired = verifyBackupAgainstManifest(liveManifest, legacyDb, readTrustedCheckpoint(w.db));
       assert.equal(paired.ok, true);
     } finally {
       legacyDb.close();
