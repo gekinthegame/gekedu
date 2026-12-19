@@ -1,7 +1,8 @@
 // AG-11 DS-I1 restore continuity & pre-0006 unmappable backup regressions.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -14,6 +15,7 @@ import {
   readTrustedCheckpoint, reconcileDeletionManifest, verifyBackupAgainstManifest,
 } from '../../tools/lib/deletion-manifest.mjs';
 
+const sha256File = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const metaOf = (db) => ({ ...db.prepare('SELECT manifest_id, committed_count, last_op_id FROM deletion_ledger_meta WHERE id = 1').get() });
 
 test('DS-I1: repeated restore preserves trusted checkpoint and blocks stale second restore', async () => {
@@ -227,5 +229,188 @@ test('DS-I1: pre-0006 unmappable backup is refused offline and blocked before mi
     await staged?.stop();
     old.remove();
     rmSync(stage, { recursive: true, force: true });
+  }
+});
+
+test('DS-I1a: readTrustedCheckpoint refuses active read transactions and missing capabilities', async () => {
+  const w = await buildRichWorld();
+  const stageDir = mkdtempSync(path.join(tmpdir(), 'gek-ds-i1a-'));
+  const opened = [];
+  const wrapCaps = (db, missing) => {
+    const obj = { prepare: db.prepare.bind(db), exec: db.exec.bind(db) };
+    if (!missing.includes('location')) obj.location = db.location.bind(db);
+    if (!missing.includes('isTransaction')) Object.defineProperty(obj, 'isTransaction', { get: () => db.isTransaction });
+    return obj;
+  };
+  try {
+    const added = await w.A.parent.post('/api/parent/children', { displayName: 'River' });
+    assert.equal(added.status, 200);
+    const priorPath = path.join(stageDir, 'prior.sqlite');
+    w.db.sqlite.prepare('VACUUM INTO ?').run(priorPath);
+    const archivedManifest = loadDeletionManifest(w.dataDir).data;
+
+    const reader = new DatabaseSync(w.db.sqlite.location(), { readOnly: true });
+    opened.push(reader);
+    reader.exec('BEGIN');
+    assert.equal(reader.prepare('SELECT committed_count AS n FROM deletion_ledger_meta WHERE id = 1').get().n, 0);
+
+    assert.equal((await deleteChildWithKey(w.A.parent, w.A.passkey, added.json.id, { confirmName: 'River' })).status, 200);
+    const live = readTrustedCheckpoint(w.db);
+    assert.equal(live.minCommittedCount, 1);
+
+    assert.throws(() => readTrustedCheckpoint(reader), /trusted_source_in_transaction/);
+    const priorCheck = new DatabaseSync(priorPath, { readOnly: true });
+    opened.push(priorCheck);
+    assert.equal(verifyBackupAgainstManifest(archivedManifest, priorCheck, { currentDb: reader }).reason, 'trusted_source_in_transaction');
+    assert.equal(prepareRestoredBackup(archivedManifest, priorPath, { currentDb: reader }).reason, 'trusted_source_in_transaction');
+
+    for (const missing of [['location'], ['isTransaction'], ['location', 'isTransaction']]) {
+      assert.throws(() => readTrustedCheckpoint(wrapCaps(reader, missing)), /sqlite_restore_capabilities_required/);
+    }
+
+    reader.exec('ROLLBACK');
+    assert.deepEqual(readTrustedCheckpoint(reader), live);
+
+    // A half-read statement keeps an older view while isTransaction stays false: refused, never exported.
+    const second = await w.A.parent.post('/api/parent/children', { displayName: 'Brook' });
+    assert.equal(second.status, 200);
+    const rows = reader.prepare('SELECT id FROM child').iterate();
+    assert.equal(rows.next().done, false);
+    assert.equal((await deleteChildWithKey(w.A.parent, w.A.passkey, second.json.id, { confirmName: 'Brook' })).status, 200);
+    const later = readTrustedCheckpoint(w.db);
+    assert.equal(later.minCommittedCount, 2);
+    assert.equal(reader.isTransaction, false);
+    assert.equal(reader.prepare('SELECT committed_count AS n FROM deletion_ledger_meta WHERE id = 1').get().n, 1);
+    assert.throws(() => readTrustedCheckpoint(reader), /trusted_source_stale_view/);
+    const priorDb = new DatabaseSync(priorPath, { readOnly: true });
+    opened.push(priorDb);
+    assert.equal(verifyBackupAgainstManifest(archivedManifest, priorDb, { currentDb: reader }).reason, 'trusted_source_stale_view');
+    assert.equal(prepareRestoredBackup(archivedManifest, priorPath, { currentDb: reader }).reason, 'trusted_source_stale_view');
+    rows.return();
+    assert.deepEqual(readTrustedCheckpoint(reader), later);
+
+    // A source that is not a file cannot be read afresh, so it is refused.
+    const memory = new DatabaseSync(':memory:');
+    opened.push(memory);
+    memory.exec("CREATE TABLE deletion_ledger_meta (id INTEGER PRIMARY KEY, manifest_id TEXT, committed_count INTEGER, last_op_id TEXT)");
+    assert.throws(() => readTrustedCheckpoint(memory), /file_backed_source_required/);
+    assert.equal(prepareRestoredBackup(archivedManifest, priorPath, { currentDb: memory }).reason, 'file_backed_source_required');
+  } finally {
+    for (const db of opened) db.close();
+    rmSync(stageDir, { recursive: true, force: true });
+    w.cleanup();
+  }
+});
+
+test('DS-I1b: prepareRestoredBackup produces a self-contained single file and refuses busy WAL checkpoints', async () => {
+  const w = await buildRichWorld();
+  const stageDir = mkdtempSync(path.join(tmpdir(), 'gek-ds-i1b-'));
+  const opened = [];
+  try {
+    const cleanPath = path.join(stageDir, 'clean.sqlite');
+    w.db.sqlite.prepare('VACUUM INTO ?').run(cleanPath);
+    const added = await w.A.parent.post('/api/parent/children', { displayName: 'River' });
+    assert.equal(added.status, 200);
+    assert.equal((await deleteChildWithKey(w.A.parent, w.A.passkey, added.json.id, { confirmName: 'River' })).status, 200);
+    const latestManifest = loadDeletionManifest(w.dataDir).data;
+    const live = readTrustedCheckpoint(w.db);
+    assert.equal(live.minCommittedCount, 1);
+
+    for (const mode of ['path', 'writer-last', 'reader-last']) {
+      const stagedPath = path.join(stageDir, `${mode}.sqlite`);
+      copyFileSync(cleanPath, stagedPath);
+      const staged = new DatabaseSync(stagedPath);
+      assert.equal(staged.prepare('PRAGMA journal_mode = WAL').get().journal_mode, 'wal');
+      if (mode === 'path') staged.close();
+
+      const res = prepareRestoredBackup(latestManifest, mode === 'path' ? stagedPath : staged, live);
+      assert.equal(res.ok, true, `${mode}: ${JSON.stringify(res)}`);
+      assert.equal(realpathSync(res.promotionPath), realpathSync(stagedPath));
+      assert.equal(res.promotionSha256, sha256File(stagedPath), `${mode}: the hash names the file that was verified`);
+
+      const observer = new DatabaseSync(stagedPath, { readOnly: true });
+      assert.equal(readTrustedCheckpoint(observer).minCommittedCount, 1);
+      if (mode === 'writer-last') observer.close();
+      if (mode !== 'path') staged.close();
+      if (mode === 'reader-last') observer.close();
+
+      const walBytes = existsSync(`${stagedPath}-wal`) ? statSync(`${stagedPath}-wal`).size : 0;
+      assert.equal(walBytes, 0, `${mode} left ${walBytes} WAL bytes`);
+
+      const promotedPath = path.join(stageDir, `${mode}-promoted.sqlite`);
+      copyFileSync(stagedPath, promotedPath);
+      const promoted = new DatabaseSync(promotedPath);
+      try {
+        assert.equal(readTrustedCheckpoint(promoted).minCommittedCount, 1);
+        await reconcileDeletionManifest(w.dataDir, promoted);
+      } finally {
+        promoted.close();
+      }
+    }
+
+    // Busy WAL checkpoint (reader holding pre-update snapshot) must refuse and never delete -wal.
+    const busyPath = path.join(stageDir, 'busy.sqlite');
+    copyFileSync(cleanPath, busyPath);
+    const busyWriter = new DatabaseSync(busyPath);
+    assert.equal(busyWriter.prepare('PRAGMA journal_mode = WAL').get().journal_mode, 'wal');
+    const busyReader = new DatabaseSync(busyPath, { readOnly: true });
+    opened.push(busyWriter, busyReader);
+    busyReader.exec('BEGIN');
+    assert.equal(busyReader.prepare('SELECT committed_count AS n FROM deletion_ledger_meta WHERE id = 1').get().n, 0);
+    const busyRes = prepareRestoredBackup(latestManifest, busyWriter, live);
+    assert.equal(busyRes.ok, false);
+    assert.equal(busyRes.reason, 'wal_checkpoint_incomplete');
+    assert.ok(existsSync(`${busyPath}-wal`) && statSync(`${busyPath}-wal`).size > 0, '-wal must not be discarded');
+    busyReader.exec('ROLLBACK');
+
+    // Explicit outputPath writes a self-contained single file and refuses overwriting an existing file.
+    const outSrcPath = path.join(stageDir, 'out-src.sqlite');
+    const outDestPath = path.join(stageDir, 'out-promotion.sqlite');
+    copyFileSync(cleanPath, outSrcPath);
+    const outRes = prepareRestoredBackup(latestManifest, outSrcPath, { ...live, outputPath: outDestPath });
+    assert.equal(outRes.ok, true);
+    assert.equal(realpathSync(outRes.promotionPath), realpathSync(outDestPath));
+    assert.equal(outRes.promotionSha256, sha256File(outDestPath));
+    assert.equal(existsSync(`${outDestPath}-wal`), false);
+    assert.equal(existsSync(`${outDestPath}-shm`), false);
+    assert.equal(prepareRestoredBackup(latestManifest, outSrcPath, { ...live, outputPath: outDestPath }).reason, 'output_path_exists');
+    const outDb = new DatabaseSync(outDestPath);
+    opened.push(outDb);
+    assert.equal(readTrustedCheckpoint(outDb).minCommittedCount, 1);
+    await reconcileDeletionManifest(w.dataDir, outDb);
+
+    // Isolated single-file copy verification must refuse when the file at promotionPath lacks the checkpoint.
+    const realPath = path.join(stageDir, 'real.sqlite');
+    const stalePath = path.join(stageDir, 'stale-target.sqlite');
+    copyFileSync(cleanPath, realPath);
+    copyFileSync(cleanPath, stalePath);
+    const realDb = new DatabaseSync(realPath);
+    opened.push(realDb);
+    const spoofed = {
+      prepare: realDb.prepare.bind(realDb),
+      exec: realDb.exec.bind(realDb),
+      location: () => stalePath,
+      get isTransaction() { return realDb.isTransaction; },
+    };
+    assert.throws(() => prepareRestoredBackup(latestManifest, spoofed, live), /checkpoint verification failed/i);
+
+    // An output file that fails the isolated check is removed, so it cannot be promoted by mistake.
+    const lostSrcPath = path.join(stageDir, 'lost-src.sqlite');
+    const lostDestPath = path.join(stageDir, 'lost-promotion.sqlite');
+    copyFileSync(cleanPath, lostSrcPath);
+    const lostDb = new DatabaseSync(lostSrcPath);
+    opened.push(lostDb);
+    const losing = {
+      prepare: (sql) => (sql === 'VACUUM INTO ?' ? { run: (dest) => copyFileSync(cleanPath, dest) } : lostDb.prepare(sql)),
+      exec: lostDb.exec.bind(lostDb),
+      location: () => lostSrcPath,
+      get isTransaction() { return lostDb.isTransaction; },
+    };
+    assert.throws(() => prepareRestoredBackup(latestManifest, losing, { ...live, outputPath: lostDestPath }), /checkpoint verification failed/i);
+    assert.equal(existsSync(lostDestPath), false, 'a failed output must not be left behind');
+  } finally {
+    for (const db of opened) db.close();
+    rmSync(stageDir, { recursive: true, force: true });
+    w.cleanup();
   }
 });

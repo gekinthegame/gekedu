@@ -1,6 +1,7 @@
 /** Durable non-PII deletion tombstone ledger outside SQLite (docs/RESTORE.md, AG-11 DS-1 / DS-6). */
 import { createHash, randomBytes } from 'node:crypto';
-import { closeSync, existsSync, fsyncSync, openSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, existsSync, fsyncSync, mkdtempSync, openSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
@@ -122,19 +123,47 @@ function readLedgerMetaRow(sqlite) {
   return sqlite.prepare('SELECT manifest_id, committed_count, last_op_id FROM deletion_ledger_meta WHERE id = 1').get() ?? null;
 }
 
-/** Read the trusted continuity checkpoint from a current post-0016 database. */
-export function readTrustedCheckpoint(db) {
-  const row = readLedgerMetaRow(db?.sqlite ?? db);
-  if (!row) throw new Error('Trusted deletion ledger checkpoint is missing from the source database');
-  return {
-    expectedManifestId: row.manifest_id,
-    minCommittedCount: row.committed_count,
-    expectedLastOpId: row.last_op_id,
-  };
-}
-
 function hasSqliteRestoreCapabilities(db) {
   return typeof db?.location === 'function' && typeof db?.isTransaction === 'boolean';
+}
+
+const sameMeta = (a, b) => a?.manifest_id === b?.manifest_id
+  && a?.committed_count === b?.committed_count && a?.last_op_id === b?.last_op_id;
+
+/**
+ * Read the checkpoint a trusted source holds on disk now. `isTransaction` misses the old view a
+ * half-read statement keeps, so the row is read through a new connection and must agree with the
+ * source's own view.
+ */
+function captureTrustedMeta(src) {
+  if (!hasSqliteRestoreCapabilities(src)) return { error: 'sqlite_restore_capabilities_required' };
+  if (src.isTransaction) return { error: 'trusted_source_in_transaction' };
+  const file = src.location();
+  if (!file) return { error: 'file_backed_source_required' };
+  const fresh = new DatabaseSync(file, { readOnly: true });
+  let meta;
+  try { meta = readLedgerMetaRow(fresh); } finally { fresh.close(); }
+  if (!sameMeta(meta, readLedgerMetaRow(src))) return { error: 'trusted_source_stale_view' };
+  return { meta };
+}
+
+const CAPTURE_REFUSALS = {
+  sqlite_restore_capabilities_required: 'Node 22.16+ or 24+ is required to verify transaction state before capturing a trusted checkpoint',
+  trusted_source_in_transaction: 'end the active transaction before capturing a trusted checkpoint',
+  file_backed_source_required: 'a trusted checkpoint can only be captured from a database file',
+  trusted_source_stale_view: 'this connection still holds an older view of the database; finish its open statements and capture again after writes stop',
+};
+
+/** Read the trusted continuity checkpoint from a current post-0016 database outside any transaction. */
+export function readTrustedCheckpoint(db) {
+  const { error, meta } = captureTrustedMeta(db?.sqlite ?? db);
+  if (error) throw new Error(`${error}: ${CAPTURE_REFUSALS[error]}`);
+  if (!meta) throw new Error('Trusted deletion ledger checkpoint is missing from the source database');
+  return {
+    expectedManifestId: meta.manifest_id,
+    minCommittedCount: meta.committed_count,
+    expectedLastOpId: meta.last_op_id,
+  };
 }
 
 function sameDatabaseFile(a, b) {
@@ -156,7 +185,9 @@ function resolveTrustedMeta(options, excludeSqlite = null) {
     }
     if (src.isTransaction) return { error: 'trusted_source_in_transaction' };
     if (excludeSqlite && sameDatabaseFile(src, excludeSqlite)) return { error: 'trusted_source_required' };
-    const meta = readLedgerMetaRow(src);
+    const captured = captureTrustedMeta(src);
+    if (captured.error) return captured;
+    const { meta } = captured;
     if (!meta) return { error: 'trusted_continuity_required' };
     if ('expectedManifestId' in options && options.expectedManifestId !== undefined && options.expectedManifestId !== meta.manifest_id) {
       return { error: 'manifest_mismatch' };
@@ -183,6 +214,11 @@ function resolveTrustedMeta(options, excludeSqlite = null) {
   }
   return { error: 'trusted_continuity_required' };
 }
+
+const SOURCE_REFUSALS = new Set([
+  'trusted_source_required', 'trusted_source_in_transaction', 'trusted_source_stale_view', 'file_backed_source_required',
+  'conflicting_sources', 'manifest_mismatch', 'sqlite_restore_capabilities_required',
+]);
 
 function checkManifestMatchesTrusted(manifestData, trustedMeta) {
   const problem = checkLedgerMeta(manifestData, trustedMeta);
@@ -280,7 +316,7 @@ export function verifyBackupAgainstManifest(manifestData, sqlite, options = {}) 
   const matches = [...families, ...children].filter((row) => matchesDeletionTombstone(manifestData, row.kind, row.id));
   const trusted = resolveTrustedMeta(options, sqlite);
   if (trusted.error) {
-    if (['trusted_source_required', 'trusted_source_in_transaction', 'conflicting_sources', 'manifest_mismatch', 'sqlite_restore_capabilities_required'].includes(trusted.error)) {
+    if (SOURCE_REFUSALS.has(trusted.error)) {
       return { ok: false, reason: trusted.error, matches: [] };
     }
     if (matches.length > 0) return { ok: false, reason: 'tombstone_match', matches };
@@ -299,9 +335,44 @@ function assertPersistedCheckpoint(sqlite, meta) {
   }
 }
 
+function flushWalForPromotion(staged, stagedPath) {
+  const mode = String(staged.prepare('PRAGMA journal_mode').get()?.journal_mode ?? '').toLowerCase();
+  if (mode !== 'wal') return true;
+  const cp = staged.prepare('PRAGMA wal_checkpoint(TRUNCATE)').get();
+  if (!cp || cp.busy !== 0 || cp.log < 0 || cp.checkpointed < 0 || cp.checkpointed !== cp.log) return false;
+  const walPath = `${stagedPath}-wal`;
+  return !(existsSync(walPath) && statSync(walPath).size > 0);
+}
+
+function verifyIsolatedPromotionCopy(manifestData, promotionPath, trustedMeta) {
+  const verifyDir = mkdtempSync(path.join(tmpdir(), 'gek-restore-verify-'));
+  const isolatedPath = path.join(verifyDir, 'promotion.sqlite');
+  try {
+    copyFileSync(promotionPath, isolatedPath);
+    const isolated = new DatabaseSync(isolatedPath, { readOnly: true });
+    try {
+      const integrity = isolated.prepare('PRAGMA integrity_check').all().map((r) => Object.values(r)[0]).join(', ');
+      if (integrity !== 'ok') throw new Error(`Restored backup integrity check failed: ${integrity}`);
+      assertPersistedCheckpoint(isolated, trustedMeta);
+      const recheck = verifyBackupAgainstManifest(manifestData, isolated, {
+        expectedManifestId: trustedMeta.manifest_id,
+        minCommittedCount: trustedMeta.committed_count,
+        expectedLastOpId: trustedMeta.last_op_id,
+      });
+      if (!recheck.ok) throw new Error(`Restored backup isolated copy verification failed: ${recheck.reason}`);
+    } finally {
+      isolated.close();
+    }
+    return createHash('sha256').update(readFileSync(isolatedPath)).digest('hex');
+  } finally {
+    rmSync(verifyDir, { recursive: true, force: true });
+  }
+}
+
 /**
  * Prepare a staged offline backup copy for restore by verifying it against a trusted current
- * checkpoint, transferring that checkpoint into `deletion_ledger_meta`, and reopening to verify.
+ * checkpoint, transferring that checkpoint into `deletion_ledger_meta`, producing a self-contained
+ * promotion file, and verifying an isolated copy of that exact file.
  */
 export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) {
   const isPath = typeof stagedTarget === 'string';
@@ -325,6 +396,13 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
     }
     const stagedPath = isPath ? stagedTarget : staged.location();
     if (!stagedPath) return { ok: false, reason: 'file_backed_staging_required', matches: [] };
+    const hasOutput = options.outputPath !== undefined;
+    if (hasOutput) {
+      if (typeof options.outputPath !== 'string' || options.outputPath.length === 0) {
+        return { ok: false, reason: 'invalid_output_path', matches: [] };
+      }
+      if (existsSync(options.outputPath)) return { ok: false, reason: 'output_path_exists', matches: [] };
+    }
     const existing = readLedgerMetaRow(staged);
     if (existing) {
       const res = staged.prepare(
@@ -336,15 +414,29 @@ export function prepareRestoredBackup(manifestData, stagedTarget, options = {}) 
         'INSERT INTO deletion_ledger_meta (id, manifest_id, committed_count, last_op_id) VALUES (1, ?, ?, ?)',
       ).run(trusted.meta.manifest_id, trusted.meta.committed_count, trusted.meta.last_op_id);
     }
+    let promotionPath = stagedPath;
+    if (hasOutput) {
+      staged.prepare('VACUUM INTO ?').run(options.outputPath);
+      promotionPath = options.outputPath;
+    } else if (!flushWalForPromotion(staged, stagedPath)) {
+      return { ok: false, reason: 'wal_checkpoint_incomplete', matches: [] };
+    }
     if (isPath) {
       staged.close();
       closed = true;
     }
-    const reopened = new DatabaseSync(stagedPath, { readOnly: true });
-    try { assertPersistedCheckpoint(reopened, trusted.meta); } finally { reopened.close(); }
+    let promotionSha256;
+    try {
+      promotionSha256 = verifyIsolatedPromotionCopy(manifestData, promotionPath, trusted.meta);
+    } catch (err) {
+      if (hasOutput) rmSync(options.outputPath, { force: true });
+      throw err;
+    }
     return {
       ok: true,
       matches: [],
+      promotionPath,
+      promotionSha256,
       checkpoint: {
         expectedManifestId: trusted.meta.manifest_id,
         minCommittedCount: trusted.meta.committed_count,

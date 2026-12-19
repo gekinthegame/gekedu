@@ -92,12 +92,12 @@ Nothing personally identifiable is written there: no child name, no email or rec
 
 **Mandatory checklist before restoring any backup (including `before-0006_families.sqlite` and `before-0007_library.sqlite`):**
 
-1. **Keep the latest `deletion-manifest.json` and a trusted checkpoint outside any rollback set.** Never overwrite the current `deletion-manifest.json` with an older copy taken alongside a backup. Recovering an older database (with the latest manifest or an older one) requires a trusted current continuity source (`currentDb`, or the complete `{ expectedManifestId, minCommittedCount, expectedLastOpId }` captured via `readTrustedCheckpoint(currentDb)`). If no trusted current continuity record exists, keep the backup offline.
+1. **Keep the latest `deletion-manifest.json` and a trusted checkpoint outside any rollback set.** Never overwrite the current `deletion-manifest.json` with an older copy taken alongside a backup. After writes stop, capture a fresh checkpoint **outside any transaction** via `readTrustedCheckpoint(currentDb)` and save it outside the rollback set. The capture reads the checkpoint through a new connection to the database file and refuses whenever the handle it was given cannot be shown to see the same thing: an active transaction (`trusted_source_in_transaction`), a handle whose half-read statement still holds an older view (`trusted_source_stale_view`), a database that is not a file (`file_backed_source_required`), or a runtime missing `location()`/`isTransaction` (`sqlite_restore_capabilities_required`). A `currentDb` passed to `verifyBackupAgainstManifest` or `prepareRestoredBackup` is held to the same rules. A checkpoint captured before the last deletion is stale: capture again. Recovering an older database (with the latest manifest or an older one) requires a trusted current continuity source (`currentDb`, or the complete `{ expectedManifestId, minCommittedCount, expectedLastOpId }`). If no trusted current continuity record exists, keep the backup offline.
 2. **Stage the backup offline first.** Never copy an older backup straight over live `gek.sqlite` or start an older application before verifying it in a temporary/staging directory.
 3. **Prepare the staging copy offline before promotion** (`prepareRestoredBackup(manifestData, stagedPathOrDb, { currentDb | ...checkpoint })` in `tools/lib/deletion-manifest.mjs`):
    - **Runtime requirement:** Offline restore preparation (`prepareRestoredBackup`) and `currentDb`-backed verification require **Node 22.16+ / 24+** (`DatabaseSync.location()` and `DatabaseSync.isTransaction`). On older runtimes without those capabilities (such as Node 22.13), restore refuses explicitly with `sqlite_restore_capabilities_required` instead of skipping same-file or open-transaction checks. Project-wide runtime support remains unchanged.
    - `verifyBackupAgainstManifest` refuses missing trusted continuity (`trusted_continuity_required`), unresolved `'pending'` entries or mismatched committed counts (`resolve_before_staging`; committed history is never inferred from `'pending'` entries), mismatched/stale manifests (`manifest_mismatch` / `stale_manifest`), and tombstone matches (`tombstone_match`).
-   - For **post-`0016` backups**, `prepareRestoredBackup` checks the staging copy, transfers the verified `(manifest_id, committed_count, last_op_id)` checkpoint into `deletion_ledger_meta`, closes and reopens the file read-only to confirm the persisted checkpoint, and only then permits promotion. This ensures a subsequent restore cannot lose the earlier deletion count and accept a stale matched ledger.
+   - For **post-`0016` backups**, `prepareRestoredBackup` checks the staging copy, transfers the verified `(manifest_id, committed_count, last_op_id)` checkpoint into `deletion_ledger_meta`, produces a self-contained single promotion file (either at `outputPath` via `VACUUM INTO`, refusing an existing destination with `output_path_exists`, or in-place via a verified `PRAGMA wal_checkpoint(TRUNCATE)` that refuses busy/incomplete results or remaining `-wal` bytes with `wal_checkpoint_incomplete` without ever discarding `-wal`), copies only that exact single file to an isolated temporary directory, verifies `PRAGMA integrity_check`, the persisted checkpoint, and the manifest on the isolated copy, and returns `promotionPath` with `promotionSha256`, the SHA-256 of the copy that was verified. An `outputPath` file that fails this check is removed. This ensures a subsequent restore cannot lose the earlier deletion count and that promoting the single file never leaves verified state behind in a `-wal` companion file.
    - For **post-`0006` / pre-`0016` backups** (such as `before-0007_library.sqlite`, which already have stable `family` and `child` IDs but lack `deletion_ledger_meta`), verify offline with trusted continuity first, upgrade the staging copy offline to `0016`, and then run `prepareRestoredBackup` (`pre_0016_backup_requires_offline_upgrade` is returned if run before upgrading).
    - For **pre-`0006` backups** (such as `before-0006_families.sqlite`, which lack `family` and `child` tables), migration `0006` assigns fresh random family and child IDs — so **upgrading an unverifiable pre-`0006` backup cannot make it safe**. `verifyBackupAgainstManifest` and `prepareRestoredBackup` refuse them explicitly as `legacy_unmappable_schema`, and server startup (`assertSafePreFamilyUpgrade`) stops migration `0006` before any IDs change whenever deletion history exists (`legacy_review_required`). Keep pre-`0006` copies offline unless an independent identity mapping can be proved.
    - `'rolled_back'` attempts are ignored; `'pending'` and `'committed'` tombstones block restore.
@@ -122,17 +122,22 @@ Do this only after the staging copy has passed the mandatory checklist above (in
    `gek.sqlite`, and `gek.sqlite-wal` and `gek.sqlite-shm` if they are there.
 3. Keep the latest `.local-data-v2/deletion-manifest.json` and your independent checkpoint outside
    this rollback set. **Do not** overwrite `deletion-manifest.json` with an older copy.
-4. Copy the **verified, prepared staging copy** (`staged/gek.sqlite` produced by
-   `prepareRestoredBackup`) over `gek.sqlite`.
+4. Copy the **self-contained, verified promotion file** (`promotionPath` returned by
+   `prepareRestoredBackup`, e.g., `staged/promotion.sqlite` when using `outputPath`, or the
+   checkpointed `staged/gek.sqlite`) over `gek.sqlite`. Before copying, confirm that its SHA-256
+   equals the `promotionSha256` that `prepareRestoredBackup` returned. If it differs, the file
+   changed after it was verified: do not promote it; prepare again.
 5. **Delete `gek.sqlite-wal` and `gek.sqlite-shm`.** They belonged to the database you just
-   replaced. Leaving them would mix old and new.
+   replaced. Leaving them would mix old and new. (Never delete a staging `-wal` file to force a
+   busy checkpoint to succeed.)
 6. Start the current application (`npm start`). It verifies the transferred checkpoint in
    `deletion_ledger_meta` against `deletion-manifest.json` before serving.
 
-In commands, from the project folder (after `prepareRestoredBackup` succeeds on `staged/gek.sqlite`):
+In commands, from the project folder (after `prepareRestoredBackup` succeeds and returns `promotionPath`):
 
 ```sh
-cp staged/gek.sqlite .local-data-v2/gek.sqlite
+shasum -a 256 staged/promotion.sqlite   # must equal promotionSha256
+cp staged/promotion.sqlite .local-data-v2/gek.sqlite
 rm -f .local-data-v2/gek.sqlite-wal .local-data-v2/gek.sqlite-shm
 npm start
 ```
