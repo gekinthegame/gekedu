@@ -15,6 +15,7 @@
 //   lessonMarking  the lesson checker's marking rules ({ TYPES }); without them a child can read a
 //                  worksheet and no answer is taken (local server only)
 //   stripeFetch    optional: takes the place of fetch for requests to Stripe (tests)
+//   homeLink       optional: the home Wi-Fi link, { codes, origin, here } (local server only; api/src/home-link.js)
 //   localHome      optional: the first family created on this database is recorded as this
 //                  computer's own family (local server only; no longer decides where lessons go)
 //
@@ -41,6 +42,7 @@ import { registerCurriculum } from './curriculum.js';
 import { registerRecord } from './record.js';
 import { endsIdle, idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
 import { registerBilling, billingOverview } from './billing.js';
+import { registerHomeLink, closedOnHomeLink } from './home-link.js';
 import { scoped, shared, crossFamily } from './scope.js';
 
 const SESSION_COOKIE = 'gek_s';
@@ -277,11 +279,13 @@ route('GET', '/api/session', PUBLIC, async (c) => {
     deviceApproved: Boolean(c.device),
     // A passkey from before the update can be used on this approved computer.
     legacyPasskey: Boolean(legacy?.n),
-    signupOpen: await signupOpen(c),
+    signupOpen: !c.env.homeLink?.here && await signupOpen(c),
     operator: operator?.role ?? null,
     operatorSessionId: operator?.publicId ?? null,
     operatorIdle: operator?.role === 'operator' ? idleFor(c, operator) : null,
     operatorSetUp: Boolean(await crossFamily(c.db, 'operator').first('SELECT 1 AS x FROM operator WHERE id = 1')),
+    // Only where there is a home Wi-Fi link: which side of it this request came in on.
+    ...(c.env.homeLink ? { homeLink: c.env.homeLink.here ? 'link' : 'computer' } : {}),
   };
 });
 
@@ -921,6 +925,7 @@ registerCurriculum({ route, PARENT });
 registerParentIdle({ route, PARENT, OPERATOR });
 registerRecord({ route, PARENT });
 registerBilling({ route, PUBLIC, PARENT, OPERATOR });
+registerHomeLink({ route, PUBLIC, PARENT, newChallengeRow, consumeChallenge, newKey, newSession, auditStmt, text });
 registerLearning({ route, PARENT, STUDENT });
 
 // request handling
@@ -961,6 +966,8 @@ export async function handle(request, env) {
   const tag = () => (c.session?.role === 'student' ? { [AS_HEADER]: `${c.session.familyId}.${c.session.childId}` } : {});
   try {
     if (!url.pathname.startsWith('/api/')) throw new HttpError(404, 'not_found');
+    // Over the home Wi-Fi link some routes do not exist at all (home-link.js).
+    if (env.homeLink?.here && closedOnHomeLink(url.pathname)) throw new HttpError(404, 'not_found');
     if (origin !== null && !originAllowed) throw new HttpError(403, 'origin_not_allowed');
     if (request.method === 'OPTIONS') {
       return respond(204, null, {

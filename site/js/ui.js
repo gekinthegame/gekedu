@@ -67,6 +67,7 @@ export const MESSAGES = {
   child_required: 'Choose which child first.',
   too_many_attempts: 'Too many tries. Please wait a while before trying again.',
   passkey_rejected: 'That passkey was not accepted.',
+  code_invalid: 'That code is not right, or it has ended. Ask for a new one on the family computer.',
   challenge_invalid: 'That took too long. Please try again.',
   recovery_rejected: 'That recovery code is not right.',
   already_set_up: 'Setup has already been completed.',

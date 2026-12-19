@@ -6,6 +6,7 @@
 //
 // Settings may also come from the environment (SITE_PORT, API_PORT, GEK_DATA_DIR, OPERATOR_SETUP_CODE,
 // SIGNUP, SCHOOL_TZ, PARENT_SESSION_SECONDS, PARENT_IDLE_SECONDS, STUDENT_SESSION_SECONDS, RECOVERY_SESSION_SECONDS).
+// The home Wi-Fi link is off unless GEK_WIFI_HOST, GEK_WIFI_ADDRESS, GEK_WIFI_CERT and GEK_WIFI_KEY are given (docs/HOME_WIFI.md).
 // Port 0 picks a free port. When ready, prints one line starting with "GEK_READY " and JSON.
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
@@ -24,6 +25,7 @@ import { LocalD1 } from './lib/sqlite-d1.mjs';
 import { migrate } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
 import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
+import { wifiFromEnvironment, openWifiLink } from './lib/wifi-listener.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
@@ -50,6 +52,9 @@ function port(value, name) {
 const sitePortWanted = port(option('site-port', 'SITE_PORT', '8090'), 'site port');
 const apiPortWanted = port(option('api-port', 'API_PORT', '8787'), 'API port');
 const dataDir = path.resolve(ROOT, option('data', 'GEK_DATA_DIR', '.local-data-v2'));
+// The home Wi-Fi link: checked before anything is opened. A wrong setting changes nothing.
+let wifi = null;
+try { wifi = wifiFromEnvironment(process.env); } catch (err) { fail(`${err.message}\n\nNothing was changed.`); }
 
 // The superseded build's data must never be opened or migrated by this application.
 const oldData = path.join(ROOT, '.local-data');
@@ -113,11 +118,11 @@ try {
 }
 takeLock();
 
-const listen = (server, wanted) => new Promise((resolve, reject) => {
+const listen = (server, wanted, host) => new Promise((resolve, reject) => {
   server.once('error', reject);
-  server.listen(wanted, HOST, () => resolve(server.address().port));
+  server.listen(wanted, host, () => resolve(server.address().port));
 });
-const listenOrFail = (server, wanted, name) => listen(server, wanted).catch((err) => fail(
+const listenOrFail = (server, wanted, name, host = HOST) => listen(server, wanted, host).catch((err) => fail(
   err.code === 'EADDRINUSE'
     ? `${name} port ${wanted} is already in use. If this application is already running (an earlier version included), stop it first (Ctrl+C in its terminal). Nothing was changed.`
     : err.message,
@@ -132,14 +137,14 @@ const sitePort = await listenOrFail(siteServer, sitePortWanted, 'site');
 const apiPort = await listenOrFail(apiServer, apiPortWanted, 'API');
 const siteOrigin = `http://localhost:${sitePort}`;
 const apiOrigin = `http://localhost:${apiPort}`;
+// The home Wi-Fi link, if it is on: one more listener in this same process, on the home network's address only.
+const link = wifi && await openWifiLink(wifi, listenOrFail);
 
 // Settings are checked before the database is opened: a wrong setting changes nothing either.
 let config;
+let wifiConfig = null;
 try {
-  config = validateConfig({
-    SITE_ORIGINS: siteOrigin,
-    // This computer's own server allows sign-up; the operator's switch still has to be turned on.
-    SIGNUP: process.env.SIGNUP ?? 'allowed',
+  const settings = {
     SCHOOL_TZ: process.env.SCHOOL_TZ,
     PARENT_SESSION_SECONDS: process.env.PARENT_SESSION_SECONDS,
     PARENT_IDLE_SECONDS: process.env.PARENT_IDLE_SECONDS,
@@ -151,7 +156,12 @@ try {
     STRIPE_PRICE: process.env.STRIPE_PRICE,
     // Phase 2a's lesson has no theme yet, so the local server allows test packs unless told not to.
     ALLOW_TEST_PACKS: process.argv.includes('--no-test-packs') ? '0' : (process.env.ALLOW_TEST_PACKS ?? '1'),
-  });
+  };
+  // This computer's own server allows sign-up; the operator's switch still has to be turned on.
+  config = validateConfig({ ...settings, SITE_ORIGINS: siteOrigin, SIGNUP: process.env.SIGNUP ?? 'allowed' });
+  // The home link has settings of its own. Payments and the home link are not offered together.
+  if (link && config.billing) throw new ConfigError(['the home Wi-Fi link cannot be on while payments are on (BILLING)']);
+  if (link) wifiConfig = validateConfig(link.settings(settings));
 } catch (err) {
   fail(err instanceof ConfigError ? err.message : String(err));
 }
@@ -227,18 +237,18 @@ const TYPES = {
 const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.headers.host);
 
 // site (public, static)
-const serveSite = async (req, res) => {
+const siteFor = ({ allowed, origin, api }) => async (req, res) => {
   const send = (status, type, body) => {
     res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
     res.end(req.method === 'HEAD' ? undefined : body);
   };
-  if (!hostOk(req, siteServer.address().port)) return send(421, 'text/plain', 'wrong host');
+  if (!allowed(req)) return send(421, 'text/plain', 'wrong host');
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'text/plain', 'method not allowed');
   let pathname;
-  try { pathname = decodeURIComponent(new URL(req.url, siteOrigin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
+  try { pathname = decodeURIComponent(new URL(req.url, origin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
   if (pathname === '/') pathname = '/index.html';
   // The one difference from the published files: the API address is this computer's, not the hosted one.
-  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(apiOrigin)};\n`);
+  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(api)};\n`);
   // Serve a file only if it passes the publish check's hard rules right now: no symbolic links or
   // hidden folders anywhere in the path, allowed type and size, no secret (including this
   // computer's setup code) in its text. Checked on every request, so a file that becomes unsafe
@@ -344,9 +354,9 @@ const standInPort = controlFile && process.env.GEK_TEST_STRIPE ? port(process.en
 const stripeFetch = standInPort === null ? undefined : (url, request) => fetch(Object.assign(new URL(url), { protocol: 'http:', host: `${HOST}:${standInPort}` }), request);
 
 // API (private)
-const serveApi = async (req, res) => {
+const apiFor = ({ allowed, origin, settings, testAddress, homeLink, localHome }) => async (req, res) => {
   try {
-    if (!hostOk(req, apiServer.address().port)) { res.writeHead(421).end('wrong host'); return; }
+    if (!allowed(req)) { res.writeHead(421).end('wrong host'); return; }
     const chunks = [];
     let size = 0;
     for await (const chunk of req) {
@@ -357,13 +367,13 @@ const serveApi = async (req, res) => {
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers)) headers.set(name, Array.isArray(value) ? value.join(', ') : value);
     const hasBody = !['GET', 'HEAD'].includes(req.method);
-    const request = new Request(new URL(req.url, apiOrigin), { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
+    const request = new Request(new URL(req.url, origin), { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
     // Who is calling, for the sign-up and recovery limits: the address of the connection itself.
     // Headers such as X-Forwarded-For are never read. Under test control only, a test may name an
     // address so that it can act as several different callers.
-    const clientAddress = (controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
+    const clientAddress = (testAddress && controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome: true, log: (m) => console.error(m),
+      db, config: settings, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome, homeLink, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -382,12 +392,18 @@ const serveApi = async (req, res) => {
 await backfillStartDays(db, config.schoolTz);
 
 // Everything is ready: the two servers start answering.
-siteHandler = serveSite;
-apiHandler = serveApi;
+siteHandler = siteFor({ allowed: (req) => hostOk(req, sitePort), origin: siteOrigin, api: apiOrigin });
+apiHandler = apiFor({ allowed: (req) => hostOk(req, apiPort), origin: apiOrigin, settings: config, testAddress: true, localHome: true, homeLink: link?.onComputer });
+// Over the link the door has already been passed, and the page is told that site and API are one origin.
+link?.serve(
+  siteFor({ allowed: () => true, origin: link.origin, api: link.origin }),
+  apiFor({ allowed: () => true, origin: link.origin, settings: wifiConfig, testAddress: false, localHome: false, homeLink: link.overLink }),
+);
 
 // Nothing about any family is printed here.
-console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
+console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, ...(link ? { wifiOrigin: link.origin } : {}), dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
 console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
+if (link) console.log(`  Home Wi-Fi link (this home network only): ${link.origin}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
 if (migration.applied.includes('0013_learning_record.sql') && backupTaken) console.log('\n  A parent can now keep and print a learning record. Nothing a family has was changed.');
@@ -399,4 +415,4 @@ if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
 console.log('  Press Ctrl+C to stop.\n');
 
-shutdown = () => { siteServer.close(); apiServer.close(); db.close(); process.exit(0); };
+shutdown = () => { siteServer.close(); apiServer.close(); link?.server.close(); db.close(); process.exit(0); };

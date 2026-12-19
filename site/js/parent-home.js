@@ -8,6 +8,7 @@ import { parentLessonsCard } from './curriculum.js';
 import { createPasskey } from './passkey.js';
 import { billingCard } from './billing.js';
 import { recordCard } from './record.js';
+import { homeLinkCard } from './home-link.js';
 import { putAway, watchedSession, bringingCode } from './idle.js';
 
 /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
@@ -129,8 +130,9 @@ function passkeysCard({ me, error, refresh }) {
 /**
  * @param {() => Promise<void>} render draws the page again from the current state
  * @param {(code: string, title: string) => void} recoveryCodeScreen shows a new recovery code once
+ * @param {'computer'|'link'|undefined} homeLink which side of the home Wi-Fi link this page is on, if there is one
  */
-export async function dashboard({ render, recoveryCodeScreen }) {
+export async function dashboard({ render, recoveryCodeScreen, homeLink }) {
   const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
   const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
   shownChild = child?.id ?? null;
@@ -146,7 +148,8 @@ export async function dashboard({ render, recoveryCodeScreen }) {
     ),
     error,
 
-    billingCard(),
+    // Paying is done on the computer itself, not over the home Wi-Fi link.
+    homeLink === 'link' ? null : billingCard(),
     lessons,
     newLessons,
     me.children.length > 1 ? h('p', { id: 'child-switch' }, 'Show the learning record of: ', me.children.map((k) => h('button', {
@@ -159,6 +162,7 @@ export async function dashboard({ render, recoveryCodeScreen }) {
     childrenCard(ctx),
     devicesCard(ctx),
     passkeysCard(ctx),
+    homeLink === 'computer' ? homeLinkCard(error) : null,
 
     h('section', { class: 'card' },
       h('h2', {}, 'Recovery code'),
