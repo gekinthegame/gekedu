@@ -63,6 +63,7 @@ const REMOVALS = [
   chrome('the operator\'s page is offered over the link', 'site/js/operator-view.js', "  if (session.homeLink === 'link') return show(...notOverLink());\n", '', 'asks for the code'),
   chrome('a refused code is not explained', 'site/js/ui.js', "  code_invalid: 'That code is not right, or it has ended. Ask for a new one on the family computer.',\n", '', 'refused in plain words'),
   chrome('the phone is not shown the parent\'s page afterwards', PAGE, "        code.value = '';\n        await render();\n", "        code.value = '';\n", 'its own passkey'),
+  chrome('other tabs are not told when a phone is added', 'site/js/api.js', " '/api/home-link/finish',\n", '\n', 'another tab on the phone'),
   chrome('paying is asked about over the link', 'site/js/parent-home.js', "homeLink === 'link' ? null : billingCard()", 'billingCard()', 'its own passkey'),
   chrome('the code is put in the address', PAGE, "        const typed = code.value;\n", "        const typed = code.value;\n        history.replaceState(null, '', `?code=${typed}${location.hash}`);\n", 'no code was put'),
   chrome('the code is written to the console', PAGE, "    const made = await api('POST', '/api/parent/home-link/code');\n", "    const made = await api('POST', '/api/parent/home-link/code');\n    console.error(made.code);\n", 'no code was put'),

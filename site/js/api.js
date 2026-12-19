@@ -29,7 +29,7 @@ export const onForeignReply = (handler) => { foreignReply = handler; };
 // each of these is announced to the other tabs, before it is sent and again when it is over.
 const SIGN_IN_CHANGES = new Set([
   '/api/logout', '/api/student/login',
-  '/api/signup/finish', '/api/parent/login/finish', '/api/parent/recover', '/api/parent/passkeys/finish',
+  '/api/signup/finish', '/api/parent/login/finish', '/api/parent/recover', '/api/parent/passkeys/finish', '/api/home-link/finish',
   '/api/operator/setup/finish', '/api/operator/login/finish', '/api/operator/recover', '/api/operator/passkeys/finish',
 ]);
 const forGrownUp = (path) => path.startsWith('/api/parent/') || path.startsWith('/api/operator/');

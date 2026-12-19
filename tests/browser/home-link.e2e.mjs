@@ -39,6 +39,7 @@ try {
   // The phone is another browser altogether: it shares no cookie and no passkey with the computer.
   const { browserContextId } = await browser.cdp.send('Target.createBrowserContext');
   const phone = await browser.openPage('phone', browserContextId);
+  const second = await browser.openPage('phone, second tab', browserContextId);
   const codes = [];
   // Everything any page writes to its console in this run.
   const consoleLines = [];
@@ -94,6 +95,11 @@ try {
   });
 
   await step('the right code gives the phone its own passkey and the parent\'s page; the computer stays signed in', async () => {
+    // A second tab on the phone, to see what it is told while the first one is added.
+    await second.goto(`${link}/#/parent`);
+    await second.waitFor('#home-link-form');
+    await second.eval("window.told = 0; window.addEventListener('storage', (e) => { if (e.key === 'gek_signin_v1') window.told += 1; })");
+    await phone.send('Page.bringToFront');   // a passkey is only made by the tab in front
     await enter(codes[1].toLowerCase());
     await phone.waitFor('#dashboard-title');
     const { credentials } = await phone.send('WebAuthn.getCredentials', { authenticatorId: phone.authenticatorId });
@@ -106,6 +112,25 @@ try {
     await mac.waitFor('#dashboard-title');
     assert.equal(await mac.eval("document.querySelectorAll('#passkey-list li').length"), 2);
     assert.equal(await mac.text('#home-link-code'), null, 'the code is not shown again after a reload');
+  });
+
+  await step('another tab on the phone is told of the new sign-in as of any other, and is cleared', async () => {
+    await second.waitFor('#signin-changed-title');
+    assert.equal(await second.eval('window.told'), 2, 'told before the request and again when it is over');
+    assert.equal(await second.eval("Boolean(document.querySelector('#home-link-form'))"), false);
+    await second.click('#signin-changed-continue');
+    await second.waitFor('#dashboard-title');
+    assert.equal(await phone.eval("Boolean(document.querySelector('#signin-changed-title'))"), false, 'the tab that was added is not cleared by its own sign-in');
+    // An ordinary sign-out and sign-in tell it in the same way.
+    await second.eval('window.told = 0');
+    await phone.click('#parent-logout');
+    await phone.waitFor('#parent-signin');
+    await second.waitFor('#signin-changed-title');
+    assert.equal(await second.eval('window.told'), 2);
+    await second.eval('window.told = 0');
+    await phone.click('#parent-signin');
+    await phone.waitFor('#dashboard-title');
+    assert.equal(await second.eval('window.told'), 2);
   });
 
   await step('the phone signs out and in again with its passkey', async () => {
@@ -130,7 +155,7 @@ try {
 
   await step('no code was put in an address, kept by the browser, or printed', async () => {
     await sleep(100);
-    for (const page of [mac, phone]) {
+    for (const page of [mac, phone, second]) {
       const kept = await page.eval('JSON.stringify([location.href, document.cookie, { ...localStorage }, { ...sessionStorage }, performance.getEntriesByType("resource").map((r) => r.name)])');
       for (const code of codes) assert.equal(kept.toUpperCase().includes(code), false, `${page.name} kept a code`);
       assert.deepEqual(page.problems, [], `${page.name} reported problems`);

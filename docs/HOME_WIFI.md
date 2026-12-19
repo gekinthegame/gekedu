@@ -83,6 +83,8 @@ list, without the code.
 - `/api/session` carries `homeLink: 'computer' | 'link'` only when there is a link; the pages draw
   from that. Over the link the parent's page has no payments card and the sign-in page has no
   recovery form and no "create a family account".
+- Adding a device is a sign-in like any other: `/api/home-link/finish` is in `SIGN_IN_CHANGES`
+  (`site/js/api.js`), so other tabs of that browser are told before and after and clear themselves.
 - The look of these screens is plain; styling is Antigravity's.
 
 ## Tests (all synthetic)
