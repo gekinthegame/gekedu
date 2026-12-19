@@ -76,9 +76,9 @@ async function libraryPack(c) {
 // An audit entry that is written only if THIS request made the change it describes: the change
 // stamped the child's row with `changeId` in the same atomic write.
 const auditIfChanged = (c, event, detail, childId, packId, version, changeId) => stmt(c.q,
-  `INSERT INTO audit_event (family_id, at, event, role, device_id, detail)
-     SELECT @family, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_lesson WHERE family_id = @family AND child_id = ? AND pack_id = ? AND version = ? AND change_id = ?)`,
-  c.now, event, c.session.role, c.device?.id ?? null, detail, childId, packId, version, changeId,
+  `INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail)
+     SELECT @family, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_lesson WHERE family_id = @family AND child_id = ? AND pack_id = ? AND version = ? AND change_id = ?)`,
+  childId, c.now, event, c.session.role, c.device?.id ?? null, detail, childId, packId, version, changeId,
 );
 
 // Approve lessons for children. Body: { requestId, items: [{ packId, version, sha256, childIds: [...] }] }
@@ -129,8 +129,9 @@ async function approvalRequest(c) {
 // This exact request was already applied. Describe that; never apply it again, so an old
 // request cannot undo a Stop made after it.
 async function recordedApproval(c, requestId, payload) {
-  const row = await first(c.q, 'SELECT payload_sha256, pairs FROM approval_request WHERE family_id = @family AND id = ?', requestId);
+  const row = await first(c.q, 'SELECT payload_sha256, pairs, retired_at FROM approval_request WHERE family_id = @family AND id = ?', requestId);
   if (!row) return null;
+  if (row.retired_at !== null) throw new HttpError(409, 'request_retired');
   if (row.payload_sha256 !== payload) throw new HttpError(409, 'request_id_conflict');
   return { ok: true, approved: row.pairs, repeated: true };
 }

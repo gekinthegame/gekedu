@@ -30,6 +30,7 @@ export const onForeignReply = (handler) => { foreignReply = handler; };
 const SIGN_IN_CHANGES = new Set([
   '/api/logout', '/api/student/login',
   '/api/signup/finish', '/api/parent/login/finish', '/api/parent/recover', '/api/parent/passkeys/finish', '/api/home-link/finish',
+  '/api/parent/family/delete/finish',
   '/api/operator/setup/finish', '/api/operator/login/finish', '/api/operator/recover', '/api/operator/passkeys/finish',
 ]);
 const forGrownUp = (path) => path.startsWith('/api/parent/') || path.startsWith('/api/operator/');
@@ -99,4 +100,38 @@ export async function api(method, path, body, { as, anyScreen = false, onlyThat 
   }
   if (!res.ok) throw new ApiError(res.status, data?.error ?? 'error', data);
   return data;
+}
+
+function dispositionFilename(header, fallback) {
+  if (typeof header !== 'string') return fallback;
+  const match = /filename="([^"]+)"/.exec(header);
+  if (!match || !match[1]) return fallback;
+  const safe = match[1].replace(/[/\\]/g, '_');
+  return safe.length > 0 ? safe : fallback;
+}
+
+/** Fetch an attachment download (export JSON) while enforcing all cross-tab and superseding checks. */
+export async function apiBlob(path, fallbackName = 'gek-family-export.json') {
+  const stillWanted = checkpoint();
+  const checkFresh = () => {
+    stillWanted();
+    if (forGrownUp(path) && signInChangedElsewhere()) {
+      signInMoved?.();
+      throw new ApiError(409, 'superseded');
+    }
+  };
+  let res = null;
+  try {
+    res = await fetch(`${API_ORIGIN}${path}`, { method: 'GET', credentials: 'include' });
+  } catch { res = null; }
+  checkFresh();
+  if (!res) throw new ApiError(0, 'offline');
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    checkFresh();
+    throw new ApiError(res.status, data?.error ?? 'error', data);
+  }
+  const blob = await res.blob();
+  checkFresh();
+  return { blob, filename: dispositionFilename(res.headers.get('content-disposition'), fallbackName) };
 }

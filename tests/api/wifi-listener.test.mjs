@@ -43,10 +43,16 @@ test('L2: with its settings the link serves the site and the API as one origin, 
   const page = await wifiRequest(server, files, '/');
   assert.equal(page.status, 200);
   assert.match(page.headers['content-type'], /text\/html/);
-  assert.equal((await wifiRequest(server, files, '/config.js')).text, `export const API_ORIGIN = ${JSON.stringify(server.wifiOrigin)};\n`);
+  // The game server is on the computer alone: the link's pages are given no game address, and its play page may frame nothing.
+  assert.equal((await wifiRequest(server, files, '/config.js')).text, `export const API_ORIGIN = ${JSON.stringify(server.wifiOrigin)};\nexport const GAME_ORIGIN = null;\n`);
+  const play = await wifiRequest(server, files, '/play.html?b=any-game.1');
+  assert.equal(play.status, 200);
+  assert.match(play.headers['content-security-policy'], /frame-src 'none';/);
+  assert.match(play.headers['content-security-policy'], new RegExp(`connect-src 'self' ${server.wifiOrigin};`));
   assert.deepEqual((await wifiRequest(server, files, '/api/health')).json, { ok: true });
   // The computer's own two addresses are as they were.
-  assert.equal(await (await fetch(`${server.siteOrigin}/config.js`)).text(), `export const API_ORIGIN = ${JSON.stringify(server.apiOrigin)};\n`);
+  assert.equal(await (await fetch(`${server.siteOrigin}/config.js`)).text(), `export const API_ORIGIN = ${JSON.stringify(server.apiOrigin)};\nexport const GAME_ORIGIN = ${JSON.stringify(server.gameOrigin)};\n`);
+  assert.match((await fetch(`${server.siteOrigin}/play.html?b=any-game.1`)).headers.get('content-security-policy'), new RegExp(`connect-src 'self' ${server.apiOrigin}; frame-src ${server.gameOrigin}/b/any-game/1/`));
   assert.equal((await fetch(`${server.apiOrigin}/api/health`)).status, 200);
 
   for (const host of [`127.0.0.1:${port}`, `localhost:${port}`, WIFI_HOST, `${WIFI_HOST}:8443`, `evil.example:${port}`, `${WIFI_HOST.toUpperCase()}:${port}`]) {
@@ -72,9 +78,10 @@ test('L3: over the real link a parent\'s code adds a phone, and joining, the ope
   assert.doesNotMatch(server.output(), new RegExp(made.json.code), 'the code is not printed by the server');
 
   const post = (pathName, body, headers = {}) => wifiRequest(server, files, pathName, { method: 'POST', body, headers: { origin, ...headers } });
-  for (const pathName of ['/api/signup/begin', '/api/operator/login/begin', '/api/operator/setup/begin', '/api/parent/recover', '/api/parent/home-link/code', '/api/stripe/webhook']) {
+  for (const pathName of ['/api/signup/begin', '/api/operator/login/begin', '/api/operator/setup/begin', '/api/parent/recover', '/api/parent/home-link/code', '/api/stripe/webhook', '/api/parent/family/delete/begin', '/api/parent/children/x1234567/delete/begin', '/api/parent/game-previews']) {
     assert.deepEqual([(await post(pathName, {})).status, (await post(pathName, {})).json], [404, { error: 'not_found' }], pathName);
   }
+  assert.deepEqual([(await wifiRequest(server, files, '/api/parent/export')).status, (await mac.get('/api/parent/export')).status], [404, 200], 'the family\'s data is downloaded on the computer only');
   assert.equal((await post('/api/home-link/begin', { code: made.json.code }, { origin: server.siteOrigin })).json.error, 'origin_not_allowed');
   assert.equal((await mac.post('/api/home-link/begin', { code: made.json.code })).status, 404, 'not on the computer\'s own address');
 

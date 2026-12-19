@@ -108,6 +108,8 @@ try {
     assert.equal(await phone.eval("Boolean(document.querySelector('#home-link-card'))"), false, 'no code is asked for over the link');
     const asked = (page) => page.eval("performance.getEntriesByType('resource').some((r) => new URL(r.name).pathname.startsWith('/api/parent/billing'))");
     assert.deepEqual([await asked(phone), await asked(mac)], [false, true], 'paying is asked about on the computer only');
+    const offers = (page) => page.eval("['#data-export-card', '#delete-family-card', '.child-delete'].map((s) => Boolean(document.querySelector(s)))");
+    assert.deepEqual([await offers(phone), await offers(mac)], [[false, false, false], [true, true, true]], 'downloading and deleting are offered on the computer only');
     await mac.reload();
     await mac.waitFor('#dashboard-title');
     assert.equal(await mac.eval("document.querySelectorAll('#passkey-list li').length"), 2);

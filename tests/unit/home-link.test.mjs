@@ -261,6 +261,13 @@ test('H8: each side has only its own routes, and the link never offers joining, 
     const closed = routeTable().filter((r) => closedOnHomeLink(r.path));
     for (const prefix of ['/api/signup/', '/api/operator/', '/api/stripe/', '/api/parent/billing/']) assert.ok(closed.some((r) => r.path.startsWith(prefix)), prefix);
     assert.ok(closed.some((r) => r.path === '/api/parent/recover'));
+    // Downloading or deleting a family's or a child's data, and game previews, are for the computer itself.
+    const open = routeTable().filter((r) => !closedOnHomeLink(r.path)).map((r) => r.path);
+    for (const pathName of ['/api/parent/export', '/api/parent/family/delete/begin', '/api/parent/family/delete/finish', '/api/parent/children/:id/delete/begin', '/api/parent/children/:id/delete/finish', '/api/parent/game-previews', '/api/parent/game-previews/:id/attempts']) {
+      assert.ok(closed.some((r) => r.path === pathName), pathName);
+    }
+    assert.equal(open.filter((p) => /export|delete\/|game-previews/.test(p)).length, 0, 'none of those is left open');
+    assert.ok(open.includes('/api/parent/children/:id'), 'a child can still be changed over the link');
     assert.ok(closed.length >= 25);
     for (const r of closed) {
       const pathName = r.path.replace(/:[a-z]+/g, 'x1234567');

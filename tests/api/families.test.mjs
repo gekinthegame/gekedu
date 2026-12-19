@@ -131,6 +131,15 @@ const WHO = {
   'GET /api/operator/lessons/:lesson/:version/games': ['operator'], 'POST /api/operator/lessons/:lesson/:version/games': ['operator'],
   'GET /api/operator/games': ['operator'], 'GET /api/operator/games/:game/:version': ['operator'],
   'POST /api/operator/games/:game/:version/release': ['operator'], 'POST /api/operator/games/:game/:version/withdraw': ['operator'],
+  'POST /api/operator/game-previews': ['operator'], 'GET /api/operator/game-previews/:id': ['operator'],
+  'POST /api/operator/game-previews/:id/attempts': ['operator'], 'POST /api/operator/game-previews/:id/continue': ['operator'],
+  'POST /api/operator/game-previews/:id/skip': ['operator'], 'POST /api/operator/game-previews/:id/hint': ['operator'],
+  'POST /api/operator/game-previews/:id/state': ['operator'], 'POST /api/operator/game-previews/:id/end': ['operator'],
+  'POST /api/operator/game-previews/:id/resume': ['operator'],
+  'POST /api/parent/game-previews': ['parent'], 'GET /api/parent/game-previews/:id': ['parent'],
+  'POST /api/parent/game-previews/:id/attempts': ['parent'], 'POST /api/parent/game-previews/:id/continue': ['parent'],
+  'POST /api/parent/game-previews/:id/skip': ['parent'], 'POST /api/parent/game-previews/:id/hint': ['parent'],
+  'POST /api/parent/game-previews/:id/state': ['parent'], 'POST /api/parent/game-previews/:id/end': ['parent'],
   'POST /api/operator/lessons/:lesson/:version/release': ['operator'], 'POST /api/operator/lessons/:lesson/:version/withdraw': ['operator'],
   'GET /api/parent/curriculum': ['parent'], 'POST /api/parent/active': ['parent'], 'POST /api/operator/active': ['operator'],
   'GET /api/parent/billing': ['parent'], 'POST /api/parent/billing/checkout': ['parent'], 'POST /api/parent/billing/portal': ['parent'], 'POST /api/parent/billing/refresh': ['parent'],
@@ -152,6 +161,11 @@ const WHO = {
   'POST /api/parent/children/:id/record/entries': ['parent'],
   'PUT /api/parent/children/:id/record/entries/:entry': ['parent'],
   'DELETE /api/parent/children/:id/record/entries/:entry': ['parent'],
+  'GET /api/parent/export': ['parent'],
+  'POST /api/parent/children/:id/delete/begin': ['parent'],
+  'POST /api/parent/children/:id/delete/finish': ['parent'],
+  'POST /api/parent/family/delete/begin': ['parent'],
+  'POST /api/parent/family/delete/finish': ['parent'],
 };
 
 test('X1: every route the server has is in the written list of who may call it, and the two agree', () => {

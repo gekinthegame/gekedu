@@ -57,16 +57,18 @@ const inMs = (seconds) => (Number.isFinite(seconds) ? seconds * 1000 : null);
 const unusable = () => new StripeError(false, 'an answer that cannot be read');
 
 /** Every subscription of this customer, whatever its state. Too many to read is no answer, not a partial one. */
-async function subscriptionsOf(c, customer) {
+export async function subscriptionsOf(c, customer) {
   const found = [];
+  const seenIds = new Set();
   let after;
   for (let page = 0; page < MOST_PAGES; page += 1) {
     const said = await askStripe(c, 'GET', '/v1/subscriptions', { fields: { customer, status: 'all', limit: PAGE_OF_SUBSCRIPTIONS, starting_after: after } });
-    if (!Array.isArray(said?.data) || said.data.some((s) => s?.customer !== customer || s.livemode !== false || typeof s.id !== 'string' || typeof s.status !== 'string' || !Array.isArray(s.items?.data))) throw unusable();
+    if (!Array.isArray(said?.data) || typeof said?.has_more !== 'boolean' || said.data.some((s) => s?.customer !== customer || s.livemode !== false || typeof s.id !== 'string' || typeof s.status !== 'string' || !Array.isArray(s.items?.data))) throw unusable();
     found.push(...said.data);
     if (said.has_more !== true) return found;
     after = said.data.at(-1)?.id;
-    if (!after) throw unusable();
+    if (!after || seenIds.has(after)) throw unusable();
+    seenIds.add(after);
   }
   throw unusable();
 }

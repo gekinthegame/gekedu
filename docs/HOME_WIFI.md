@@ -41,6 +41,14 @@ These answer 404 `not_found` over the link, signed in or not (`closedOnHomeLink`
 - `/api/signup/…` (new families), `/api/operator/…` (the operator), `/api/parent/recover`
   (recovery code), `/api/stripe/…` and `/api/parent/billing/…` (payments),
   `/api/parent/home-link/code` (asking for a code).
+- `/api/parent/export` (downloading the family's data), `/api/parent/family/delete/…` and
+  `/api/parent/children/:id/delete/…` (deleting a family or a child): these stay on the computer
+  itself. The parent's page over the link shows no download card, no delete card and no
+  "Delete child" button.
+- `/api/parent/game-previews…` (game previews). The game server listens on this computer alone
+  (`127.0.0.1`), so over the link the pages are given no game address (`GAME_ORIGIN` is `null`)
+  and `play.html` is served with `frame-src 'none'`. Games over the link would need a design of
+  their own.
 
 `/api/session` says `signupOpen: false` over the link whatever the operator has set.
 

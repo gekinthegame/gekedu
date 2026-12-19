@@ -65,7 +65,7 @@ test('the preserved pre-F2 application is exactly the application at the Git tag
 test('L14, L15: an F1 installation with three families is upgraded with every record kept; the backup and the pre-F2 application are a working way back', async () => {
   const oldRoot = mkdtempSync(path.join(tmpdir(), 'gek-pre-f2-app-'));
   const dataDir = mkdtempSync(path.join(tmpdir(), 'gek-f1-data-'));
-  const args = ['--site-port', '0', '--api-port', '0', '--data', dataDir];
+  const args = ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir];
   const database = path.join(dataDir, 'gek.sqlite');
   let server;
   const stop = async () => { if (server) { await server.stop(); server = null; } };
@@ -142,7 +142,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
 
     // L14: the upgrade (lesson files are not released for anyone: this is what `npm start` does).
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
-    assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql']);
+    assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql']);
     assert.equal(server.backup.kept, true, 'the backup taken before the failed try is kept, since the data has not changed');
     assert.equal(learningRows(database), before.learning, 'every learning record is identical, row by row');
     const after = readDatabase(database, (all) => ({
@@ -213,7 +213,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     // upgrade takes and checks a fresh backup of the changed data (docs/RESTORE.md).
     renameSync(backup, `${backup}.original`);
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
-    assert.deepEqual([server.migrationsApplied, server.backup.kept], [['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql'], false]);
+    assert.deepEqual([server.migrationsApplied, server.backup.kept], [['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql'], false]);
     const again = (await moved(server, one).get(`/api/parent/learning/sessions/${guided.json.session.id}?child=${one.children[0]}`)).json.attempts;
     assert.equal(again.filter((a) => a.attemptId === savedAfterRollback).length, 1, 'work saved after going back survives the next upgrade');
   } finally {

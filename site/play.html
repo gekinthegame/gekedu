@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>GEK Game Preview</title>
+  <link rel="stylesheet" href="/play.css">
+</head>
+<body>
+  <header class="play-bar">
+    <strong id="role-tag">Game Preview</strong>
+    <span id="who"></span>
+    <button id="pause" type="button">Pause</button>
+    <button id="resume" type="button" hidden>Continue</button>
+    <button id="leave" type="button">Leave</button>
+    <button id="sound" type="button" aria-pressed="true">Sound</button>
+    <button id="calm" type="button" aria-pressed="false">Calm mode</button>
+    <button id="reduced" type="button" aria-pressed="false">Less motion</button>
+  </header>
+  <p id="notice" role="status"></p>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <section id="worked-panel" class="worked-panel" role="region" aria-label="Worked answer" aria-live="polite" hidden>
+    <h2 id="worked-heading">Worked answer</h2>
+    <p id="worked-answer" class="worked-answer"></p>
+    <p id="worked-explanation" class="worked-explanation"></p>
+    <button id="worked-continue" type="button" hidden>Continue</button>
+  </section>
+  <p id="actions"><button id="again" type="button" hidden>Play preview again</button></p>
+  <div id="frame-holder"></div>
+  <script type="module" src="/js/play-host.js"></script>
+</body>
+</html>

@@ -27,9 +27,9 @@ export const versionOf = (c) => {
 
 /** The record entry for a change, written only if this request's change id is on the row. */
 const recordIfChanged = (c, event, row, changeId) => c.q.stmt(
-  `INSERT INTO audit_event (family_id, at, event, role, device_id, detail)
-     SELECT @family, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_library_lesson WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ? AND change_id = ?)`,
-  c.now, event, c.session.role, c.device?.id ?? null, `${row.lessonId} v${row.version} ${row.sha256.slice(0, 12)} for ${row.childId}`, row.childId, row.lessonId, row.version, changeId,
+  `INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail)
+     SELECT @family, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM child_library_lesson WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ? AND change_id = ?)`,
+  row.childId, c.now, event, c.session.role, c.device?.id ?? null, `${row.lessonId} v${row.version} ${row.sha256.slice(0, 12)} for ${row.childId}`, row.childId, row.lessonId, row.version, changeId,
 );
 
 // Each child's lessons in the new format. A withdrawn version is shown as such, so the parent sees why a child lost it.
