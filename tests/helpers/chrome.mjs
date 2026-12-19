@@ -140,12 +140,12 @@ export class Page {
   }
 }
 
-/** Start Chrome with a throwaway profile. Returns { cdp, version, openPage, close }. */
-export async function launchChrome() {
+/** Start Chrome with a throwaway profile. Returns { cdp, version, openPage, close }. `args`: more switches for this run only. */
+export async function launchChrome({ args = [] } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), 'gek-chrome-'));
   const chrome = spawn(CHROME, [
     ...(HEADED ? [] : ['--headless=new']), '--remote-debugging-port=0', `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--window-size=1100,900', 'about:blank',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--window-size=1100,900', ...args, 'about:blank',
   ], { stdio: 'ignore' });
   const close = async () => {
     chrome.kill('SIGKILL');

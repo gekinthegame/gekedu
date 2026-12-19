@@ -4,6 +4,7 @@ import { api, ApiError, onForeignReply, onSignInMoved, isSuperseded, checkpoint 
 import { h, show, someoneElseScreen, explain, act } from './ui.js';
 import { studentHome, childIsLeaving } from './lesson.js';
 import { dashboard, forgetShownChild } from './parent-home.js';
+import { addDeviceForm } from './home-link.js';
 import { operatorView } from './operator-view.js';
 import { now, watch, stopWatching, putAway, onIdleEnd, wasCleared, isShownElsewhere, onReopened, watchedSession, watchedWho, endSignIn } from './idle.js';
 import { createPasskey, usePasskey, passkeysSupported } from './passkey.js';
@@ -280,7 +281,8 @@ function signInScreen(session) {
         h('span', { class: 'muted' }, ' Try this if the first button finds no passkey.')) : null,
       error,
     ),
-    h('form', {
+    // Over the home Wi-Fi link the recovery code is not taken; a code from the computer adds this device instead.
+    session.homeLink === 'link' ? addDeviceForm(error, render) : h('form', {
       class: 'card',
       onsubmit: (e) => {
         e.preventDefault();
@@ -351,7 +353,7 @@ async function parentView() {
     if (way === 'again') return parentView();
     if (way === 'passkey') return signInScreen(session);
     if (!watch('parent', session, sentAt)) return null;   // the reply came too late: the screen says so already
-    return dashboard({ render, recoveryCodeScreen });
+    return dashboard({ render, recoveryCodeScreen, homeLink: session.homeLink });
   }
   stopWatching();
   if (session.role === 'parent-recovery') return recoveryScreen();

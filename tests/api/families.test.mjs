@@ -135,6 +135,8 @@ const WHO = {
   'GET /api/parent/curriculum': ['parent'], 'POST /api/parent/active': ['parent'], 'POST /api/operator/active': ['operator'],
   'GET /api/parent/billing': ['parent'], 'POST /api/parent/billing/checkout': ['parent'], 'POST /api/parent/billing/portal': ['parent'], 'POST /api/parent/billing/refresh': ['parent'],
   'PUT /api/operator/free-access': ['operator'], 'POST /api/stripe/webhook': 'anyone',
+  // The home Wi-Fi link (docs/HOME_WIFI.md): the parent's code on this computer; the two steps exist over the link only.
+  'POST /api/parent/home-link/code': ['parent'], 'POST /api/home-link/begin': 'anyone', 'POST /api/home-link/finish': 'anyone',
   'GET /api/parent/lesson-library': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version': ['parent'], 'GET /api/parent/lesson-library/:lesson/:version/print': ['parent'],
   // Part L3a (docs/LESSON_FORMAT_L3.md): a parent gives a lesson to a child; the child opens its worksheet.
   'GET /api/parent/child-lessons': ['parent'], 'POST /api/parent/child-lessons/give': ['parent'],

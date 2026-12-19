@@ -3,6 +3,7 @@
 // no family's records. Moved out of app.js unchanged in behaviour; app.js routes here.
 import { api } from './api.js';
 import { h, show, when, act } from './ui.js';
+import { notOverLink } from './home-link.js';
 import { operatorLibraryCard } from './studio.js';
 import { operatorLessonsCard } from './lessons.js';
 import { createPasskey, usePasskey } from './passkey.js';
@@ -141,6 +142,7 @@ export async function operatorView(tools) {
     return operatorHome(ctx);
   }
   stopWatching();
+  if (session.homeLink === 'link') return show(...notOverLink());
   if (!session.operatorSetUp) return setUpScreen(ctx);
   if (session.operator === 'operator-recovery') return newPasskeyScreen(ctx);
   return signInScreen(ctx);
