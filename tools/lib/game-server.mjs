@@ -86,6 +86,23 @@ export function loadThemeAssets(themesDir) {
       const verDir = path.join(idDir, ver);
       const vm = /^v?([0-9]+)$/.exec(ver);
       if (!lstatSync(verDir).isDirectory() || !vm) continue;
+      let assetHashes = null;
+      const manifestPath = path.join(verDir, 'theme.json');
+      if (existsSync(manifestPath) && lstatSync(manifestPath).isFile()) {
+        try {
+          const parsed = JSON.parse(readFileSync(manifestPath, 'utf8'));
+          if (parsed && typeof parsed === 'object' && parsed.assets && typeof parsed.assets === 'object') {
+            assetHashes = new Map();
+            for (const entry of Object.values(parsed.assets)) {
+              if (entry && typeof entry.path === 'string' && typeof entry.sha256 === 'string') {
+                assetHashes.set(entry.path, entry.sha256);
+              }
+            }
+          }
+        } catch {
+          continue;
+        }
+      }
       const files = new Map();
       const walk = (dir, prefix = '') => {
         for (const name of readdirSync(dir).sort()) {
@@ -95,7 +112,12 @@ export function loadThemeAssets(themesDir) {
           if (stat.isSymbolicLink()) continue;
           if (stat.isDirectory()) walk(full, rel);
           else if (stat.isFile() && Object.hasOwn(BUNDLE_TYPES, path.extname(name))) {
-            files.set(rel, { bytes: readFileSync(full), type: BUNDLE_TYPES[path.extname(name)] });
+            const bytes = readFileSync(full);
+            const expectedSha = rel === 'theme.json'
+              ? sha256(bytes)
+              : (assetHashes ? assetHashes.get(rel) ?? null : sha256(bytes));
+            if (!expectedSha || sha256(bytes) !== expectedSha) continue;
+            files.set(rel, { full, expectedSha, type: BUNDLE_TYPES[path.extname(name)] });
           }
         }
       };
@@ -104,6 +126,18 @@ export function loadThemeAssets(themesDir) {
     }
   }
   return themes;
+}
+
+function readVerifiedThemeFile(asset) {
+  if (!asset) return null;
+  try {
+    if (!existsSync(asset.full) || !lstatSync(asset.full).isFile()) return null;
+    const bytes = readFileSync(asset.full);
+    if (sha256(bytes) !== asset.expectedSha) return null;
+    return { bytes, type: asset.type };
+  } catch {
+    return null;
+  }
 }
 
 function createStoredLoader(db) {
@@ -153,11 +187,52 @@ function createDraftValidator(db, config, now) {
   };
 }
 
-/** Create the 127.0.0.1 game server handler for released bundles, released theme kits, and draft passes. */
+function createResumeValidator(db, now) {
+  return (passToken) => {
+    if (!PASS_RE.test(passToken)) return null;
+    const currentNow = now();
+    return db.sqlite.prepare(
+      `SELECT p.game_id, p.game_version, p.manifest_sha256, p.theme_id, p.theme_version
+         FROM child_game_resume_pass p
+         JOIN child_game_sitting sit
+           ON sit.id = p.sitting_id
+          AND sit.family_id = p.family_id
+          AND sit.child_id = p.child_id
+          AND sit.game_id = p.game_id
+          AND sit.game_version = p.game_version
+          AND sit.manifest_sha256 = p.manifest_sha256
+          AND sit.theme_id IS p.theme_id
+          AND sit.theme_version IS p.theme_version
+          AND sit.finished = 0
+          AND sit.ended_at IS NULL
+         JOIN session s
+           ON s.token_hash = p.session_token_hash
+          AND s.role = 'student'
+          AND s.expires_at > ?
+          AND s.family_id = p.family_id
+          AND s.child_id = p.child_id
+         JOIN device d
+           ON d.id = s.device_id
+          AND d.family_id = s.family_id
+          AND d.revoked_at IS NULL
+         JOIN library_game g
+           ON g.game_id = p.game_id
+          AND g.version = p.game_version
+          AND g.manifest_sha256 = p.manifest_sha256
+          AND g.state IN ('released', 'withdrawn')
+        WHERE p.pass_hash = ?
+          AND p.revoked_at IS NULL
+          AND p.expires_at > ?`,
+    ).get(currentNow, sha256Hex(passToken), currentNow) ?? null;
+  };
+}
+
+/** Create the 127.0.0.1 game server handler for released bundles, released theme kits, draft passes, and withdrawn-game resume passes. */
 export function createAppGameServer({ db, config, siteOrigin, now = Date.now, themesDir }) {
   const themeAssets = loadThemeAssets(themesDir);
   const loadStoredGameFile = createStoredLoader(db);
   const validDraftPass = createDraftValidator(db, config, now);
+  const validResumePass = createResumeValidator(db, now);
   let origin = '';
 
   const themeUrlFor = (query, isEntry, pinnedTheme = null) => {
@@ -182,7 +257,9 @@ export function createAppGameServer({ db, config, siteOrigin, now = Date.now, th
     const themeMatch = /^\/t\/([a-z0-9-]{1,40})\/([0-9]{1,6})\/(.+)$/.exec(pathname);
     if (themeMatch) {
       if (query !== null) return sendPlainRefusal(res, 404);
-      const asset = themeAssets.get(`${themeMatch[1]}.${themeMatch[2]}`)?.get(themeMatch[3]);
+      const map = themeAssets.get(`${themeMatch[1]}.${themeMatch[2]}`);
+      if (!map || (map.has('theme.json') && !readVerifiedThemeFile(map.get('theme.json')))) return sendPlainRefusal(res, 404);
+      const asset = readVerifiedThemeFile(map.get(themeMatch[3]));
       return asset ? sendBundleFile(res, req.method, asset) : sendPlainRefusal(res, 404);
     }
 
@@ -204,6 +281,17 @@ export function createAppGameServer({ db, config, siteOrigin, now = Date.now, th
       const themeUrl = file ? themeUrlFor(query, file.entry, pinned) : undefined;
       if (!file || themeUrl === undefined) return sendPlainRefusal(res, 404);
       const csp = file.entry ? bundleCsp({ baseUrl: `${origin}/draft/${draftMatch[1]}/`, themeUrl, policy: file.policy, framedBy: [siteOrigin] }) : null;
+      return sendBundleFile(res, req.method, { bytes: file.bytes, type: file.type, csp });
+    }
+
+    const resumeMatch = /^\/resume\/([A-Za-z0-9_-]{32,96})\/(.+)$/.exec(pathname);
+    if (resumeMatch) {
+      const pass = validResumePass(resumeMatch[1]);
+      const file = pass ? loadStoredGameFile(pass.game_id, pass.game_version, resumeMatch[2], pass.manifest_sha256) : null;
+      const pinned = pass?.theme_id && pass?.theme_version ? { id: pass.theme_id, version: pass.theme_version } : { id: null, version: null };
+      const themeUrl = file ? themeUrlFor(query, file.entry, pinned) : undefined;
+      if (!file || themeUrl === undefined) return sendPlainRefusal(res, 404);
+      const csp = file.entry ? bundleCsp({ baseUrl: `${origin}/resume/${resumeMatch[1]}/`, themeUrl, policy: file.policy, framedBy: [siteOrigin] }) : null;
       return sendBundleFile(res, req.method, { bytes: file.bytes, type: file.type, csp });
     }
 

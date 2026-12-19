@@ -11,9 +11,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const plain = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /**
- * Exactly the two things a page ever queues, and nothing else:
- *   an answer:  { opId, kind: 'attempt', sessionId, body: { attemptId (= opId), itemId, answer, clientAt? } }
- *   a finish:   { opId, kind: 'complete', sessionId, body: {} }
+ * The three things a page ever queues, and nothing else:
+ *   an answer:      { opId, kind: 'attempt', sessionId, body: { attemptId (= opId), itemId, answer, clientAt? } }
+ *   a game answer:  { opId, kind: 'game-attempt', sessionId, body: { attemptId (= opId), itemId, value } }
+ *   a finish:       { opId, kind: 'complete', sessionId, body: {} }
  * Anything else is damage. An entry with a missing or unknown kind is never sent as a finish, and
  * an answer with no body is never dropped as if it had been sent.
  */
@@ -21,10 +22,29 @@ export function wellFormed(op) {
   if (!plain(op) || typeof op.opId !== 'string' || !UUID.test(op.opId)) return false;
   if (typeof op.sessionId !== 'string' || !UUID.test(op.sessionId) || !plain(op.body)) return false;
   if (op.kind === 'complete') return Object.keys(op.body).length === 0;
+  if (op.kind === 'game-attempt') {
+    const { attemptId, itemId, value } = op.body;
+    return attemptId === op.opId && typeof itemId === 'string' && itemId.length > 0 && itemId.length <= 64 && plain(value);
+  }
   if (op.kind !== 'attempt') return false;
   const { attemptId, itemId, answer, clientAt } = op.body;
   return attemptId === op.opId && typeof itemId === 'string' && itemId.length > 0 && itemId.length <= 60
     && plain(answer) && (clientAt === undefined || clientAt === null || Number.isSafeInteger(clientAt));
+}
+
+/** Strict bound receipt check before settling or deleting a queued game-attempt (L5C-D3). */
+export function validGameAttemptReceipt(reply, op, who) {
+  if (!plain(reply) || !plain(op) || typeof who !== 'string' || who.length === 0) return false;
+  if (reply.saved !== true || reply.owner !== who || reply.sittingId !== op.sessionId) return false;
+  if (reply.attemptId !== op.opId || reply.itemId !== op.body?.itemId) return false;
+  if (!Number.isInteger(reply.tryNumber) || reply.tryNumber < 1 || reply.tryNumber > 3) return false;
+  if (typeof reply.correct !== 'boolean' || typeof reply.done !== 'boolean' || typeof reply.pendingContinue !== 'boolean') return false;
+  if (reply.done !== (reply.correct || reply.tryNumber === 3)) return false;
+  if (reply.pendingContinue !== (!reply.correct && reply.done)) return false;
+  if (!reply.done) return reply.worked === undefined && reply.reveal === undefined;
+  if (!plain(reply.worked) || typeof reply.worked.answerText !== 'string') return false;
+  if (reply.reveal !== undefined && reply.reveal !== reply.worked.gameMessage) return false;
+  return true;
 }
 
 /** JSON with every object's keys in sorted order, so equal content always gives equal text. */
@@ -55,8 +75,10 @@ const TRY_LATER = new Set([408, 429]);
 export function outcomeOf(error, kind) {
   const { status, code } = error;
   const attempts = Number.isSafeInteger(error.data?.attempts) ? error.data.attempts : null;
-  if (status === 0 || status >= 500 || TRY_LATER.has(status)) return { state: 'offline' };
+  if (status === 0) return { state: 'offline' };
   if (status === 401 || status === 403 || code === 'wrong_child') return { state: 'signed-out' };
+  if (kind === 'game-attempt' && (status >= 500 || TRY_LATER.has(status))) return { state: 'unavailable' };
+  if (status >= 500 || TRY_LATER.has(status)) return { state: 'offline' };
   if (status === 409 && code === 'content_unavailable') return { state: 'unavailable' };
   if (status === 409 && code === 'session_changed' && kind === 'complete') return { state: 'changed', attempts };
   return { state: 'refused', code, attempts };

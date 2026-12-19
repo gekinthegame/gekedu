@@ -10,8 +10,16 @@ import {
   UNTIL_KEY, monoNow, readSessionActor, wasCleared, markCleared, onReopened, holdShownLock,
   admitSession, createDeadlineWatchers,
 } from './play-deadlines.js';
+import { startStudentHost } from './play-student.js';
 
 const params = new URLSearchParams(location.search);
+if (params.get('role') === 'student') {
+  startStudentHost(params);
+} else {
+  startPreviewHost();
+}
+
+function startPreviewHost() {
 const roleParam = params.get('role') === 'operator' ? 'operator' : 'parent';
 const API_PREFIX = roleParam === 'operator' ? '/api/operator/game-previews' : '/api/parent/game-previews';
 const ACTIVE_PATH = roleParam === 'operator' ? '/api/operator/active' : '/api/parent/active';
@@ -392,3 +400,4 @@ bindHostControls({
   },
 });
 start();
+}
