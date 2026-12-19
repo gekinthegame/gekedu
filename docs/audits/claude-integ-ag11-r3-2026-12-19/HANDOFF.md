@@ -83,3 +83,16 @@ The scanner ran on the same bytes just before the commit.
 
 Unchanged: nothing is merged until an independent review passes and the owner
 confirms in my session.
+
+## Browser run, added afterwards (this commit touches only this folder)
+
+Run on `979bb717` (working copy clean, head `cf4bce98`) in Chrome
+159.0.8154.110 under the orchestrator's lease #2050, one at a time:
+
+| Check | Result |
+| --- | --- |
+| `node tests/browser/data-safety.e2e.mjs` | all 5 Chrome checks passed (`logs/b-data-safety.log`) |
+| `node tests/billing-removals.mjs --browser` | 15 of 15 chosen removals noticed, 1 control passed (`logs/billing-removals-browser.log`) |
+
+The first section "Not done" above is superseded for the browser run only.
+No other browser suite was repeated on this commit.
