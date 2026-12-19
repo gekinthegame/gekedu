@@ -1,0 +1,55 @@
+  ok   control: data-safety suite passes unchanged
+  ok   a failed later upgrade step claims nothing was changed: noticed by ✖ .*I41-1
+  ok   a failure outside a step does not report the steps kept before it: noticed by ✖ .*I41-1: a second step that cannot even be read
+  ok   a step SQLite undid by itself loses the report of what was kept: noticed by ✖ .*I41-1: a step that SQLite has already undone
+  ok   a step is called undone without looking: noticed by ✖ .*I41-1: a step whose transaction is still open
+  ok   an uncertain step is said to be safe to retry: noticed by ✖ .*I41-1: an uncertain step
+  ok   a deletion record refusal hides that the record file was changed: noticed by ✖ .*I41-1: a refusal by the deletion record check
+  ok   the deletion record check does not say how many entries it marked finished: noticed by ✖ .*I41-1: a refusal by the deletion record check
+  ok   a refused family deletion blames Stripe though payments are off: noticed by ✖ .*I41-2: payments off
+  ok   the page judges a refusal by what it knew when it was opened: noticed by ✖ .*I41-2: a real outage
+  ok   payments switched off lets a family with payment records be checked at Stripe: noticed by ✖ .*I41-2: payments switched off
+  ok   the payments-off refusal does not carry its reason: noticed by ✖ .*I41-2: payments switched off
+  ok   legacy pin update guard is missing: noticed by ✖ .*DS-1
+  ok   legacy adoption falls back to first remaining child: noticed by ✖ .*DS-1 \/ DS-3
+  ok   attempt delete guard ignores child_id: noticed by ✖ .*DS-2
+  ok   pack_version delete guard allows child deletion: noticed by ✖ .*DS-2
+  ok   game_preview_try delete guard allows child deletion: noticed by ✖ .*DS-2
+  ok   approval_request retirement trigger missing: noticed by ✖ .*DS-2
+  ok   retired approval request can be replayed: noticed by ✖ .*DS-1 \/ DS-3
+  ok   delayed child audit insert accepted after child deletion: noticed by ✖ .*DS-3 \/ DS-4
+  ok   delayed parent preview insert accepted after family deletion: noticed by ✖ .*DS-3 \/ DS-4
+  ok   cross-family passkey accepted on delete: noticed by ✖ .*DS-3 \/ DS-4
+  ok   child rename check omitted in batch: noticed by ✖ .*DS-3 \/ DS-4
+  ok   missing confirmName check in finish: noticed by ✖ .*DS-3 \/ DS-4
+  ok   late-begin delete_challenge trigger missing: noticed by ✖ .*DS-3 \/ DS-4
+  ok   pre-commit deletion ledger missing: noticed by ✖ .*DS-I1
+  ok   stale ledger meta check disabled: noticed by ✖ .*DS-I1
+  ok   directory fsync EIO swallowed: noticed by ✖ .*DS-I1
+  ok   missing trusted continuity allowed in verify: noticed by ✖ .*DS-I1
+  ok   checkpoint transfer omitted in prepareRestoredBackup: noticed by ✖ .*DS-I1
+  ok   pre-0006 schema refusal omitted in verify: noticed by ✖ .*DS-I1
+  ok   pre-0006 upgrade guard omitted in dev-server: noticed by ✖ .*DS-I1
+  ok   disk file-identity check omitted in sameDatabaseFile: noticed by ✖ .*DS-I1
+  ok   conflicting trusted sources allowed in resolveTrustedMeta: noticed by ✖ .*DS-I1
+  ok   open staging transaction allowed in prepareRestoredBackup: noticed by ✖ .*DS-I1
+  ok   missing sqlite restore capabilities allowed: noticed by ✖ .*DS-I1
+  ok   checkpoint capture allows active read transaction: noticed by ✖ .*DS-I1a
+  ok   checkpoint capture ignores missing sqlite capabilities: noticed by ✖ .*DS-I1a
+  ok   checkpoint capture trusts the old view of a half-read statement: noticed by ✖ .*DS-I1a
+  ok   checkpoint capture accepts a source that is not a file: noticed by ✖ .*DS-I1a
+  ok   WAL checkpoint incomplete/busy check omitted in prepareRestoredBackup: noticed by ✖ .*DS-I1b
+  ok   isolated single-file copy verification omitted in prepareRestoredBackup: noticed by ✖ .*DS-I1b
+  ok   failed output file left behind in prepareRestoredBackup: noticed by ✖ .*DS-I1b
+  ok   promotion hash taken from the staging file, not the verified copy: noticed by ✖ .*DS-I1b
+  ok   non-boolean Stripe has_more accepted: noticed by ✖ .*DS-5
+  ok   checkout customer mismatch check missing: noticed by ✖ .*DS-I7
+  ok   conflicting direct subscription read discarded: noticed by ✖ .*DS-I7
+  ok   post-stage clock refresh missing on child delete: noticed by ✖ .*DS-I9
+  ok   post-stage clock refresh missing on family delete: noticed by ✖ .*DS-I9
+  ok   non-terminal incomplete subscription allowed for delete: noticed by ✖ .*DS-5
+  ok   free_access bypasses active subscription check: noticed by ✖ .*DS-5
+  ok   concurrent webhook hints race ignored in family batch: noticed by ✖ .*DS-5
+  ok   startup deletion_auth check disabled: noticed by ✖ .*DS-3 \/ DS-4
+
+All 52 removals noticed + control passed.
