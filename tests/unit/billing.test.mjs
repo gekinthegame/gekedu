@@ -22,6 +22,7 @@ test('P1: with billing off nothing is different: the routes do not exist, nothin
   assert.equal(env.config.billing, null);
   const parent = await family();
   assert.deepEqual(reply(await parent.get('/api/parent/billing')), [404, 'not_found']);
+  assert.equal('billing' in (await parent.get('/api/parent/me')).json, false, 'the parent\'s page is not told of payments');
   for (const way of [CHECKOUT, REFRESH, '/api/parent/billing/portal']) assert.deepEqual(reply(await parent.post(way, {})), [404, 'not_found']);
   assert.deepEqual(await deliver(await stripe.notice('invoice.paid', { customer: 'cus_1' }, START)), [404, 'not_found']);
   const desk = Object.assign(await operatorOf(db), { env });
@@ -41,6 +42,7 @@ test('a parent subscribes, sees what was paid for, ends it and begins again', ()
   const parent = await family();
   const first = await look(parent);
   assert.deepEqual([first.access, first.freeAccess, first.status, first.canSubscribe, first.canManage], [false, false, null, true, false]);
+  assert.equal((await parent.get('/api/parent/me')).json.billing, true, 'the parent\'s page is told that payments are on');
   assert.deepEqual(first.price, { amount: 2500, currency: 'usd' });
   assert.deepEqual(reply(await parent.post('/api/parent/billing/portal', {})), [409, 'no_subscription']);
   const subscription = await paid(parent);
@@ -272,7 +274,7 @@ test('P11: every family that is there before the upgrade has free access after i
     for (const name of readdirSync(dir).filter((f) => f < '0012')) cpSync(path.join(dir, name), path.join(earlier, name));
     migrate(db, earlier);
     for (const [id, origin] of [['family-one', 'migrated'], ['family-two', 'signup']]) db.sqlite.prepare('INSERT INTO family (id, created_at, origin) VALUES (?, 1, ?)').run(id, origin);
-    assert.deepEqual(migrate(db, dir).applied, ['0012_billing.sql', '0013_learning_record.sql', '0014_games.sql']);
+    assert.deepEqual(migrate(db, dir).applied, ['0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql']);
     const made = rows(db, 'SELECT family_id, billing_ref, free_access, status FROM family_billing ORDER BY family_id');
     assert.deepEqual(made.map((r) => [r.family_id, r.free_access, r.status]), [['family-one', 1, null], ['family-two', 1, null]]);
     for (const r of made) assert.match(r.billing_ref, /^[0-9a-f]{24}$/);

@@ -88,7 +88,7 @@ export async function preUpgradeFamily({ studentName = 'Synthetic Child' } = {})
   const fingerprint = contentFingerprint(db.sqlite);
   db.close();
   return {
-    dataDir, args: ['--site-port', '0', '--api-port', '0', '--data', dataDir], fingerprint,
+    dataDir, args: ['--site-port', '0', '--api-port', '0', '--game-port', '0', '--data', dataDir], fingerprint,
     studentName, recoveryCode, userHandle, deviceCookie, passkeys: { discoverable, named },
     work: { learnId, learnAttempts, guidedId, guidedAttempts, guidedCount: guidedItems.length },
     remove: () => rmSync(dataDir, { recursive: true, force: true }),

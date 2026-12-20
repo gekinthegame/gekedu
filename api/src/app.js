@@ -33,6 +33,7 @@ import { registerLearning } from './learning.js';
 import { registerLibrary } from './library.js';
 import { registerLessons } from './lessons.js';
 import { registerGames } from './games.js';
+import { registerGamePreviews } from './game-preview.js';
 import { registerLessonLibrary } from './lesson-library.js';
 import { registerChildLessons } from './child-lessons.js';
 import { registerChildGames } from './child-games.js';
@@ -40,6 +41,8 @@ import { registerWorksheetWork } from './worksheet-work.js';
 import { registerLessonPrint } from './lesson-print.js';
 import { registerCurriculum } from './curriculum.js';
 import { registerRecord } from './record.js';
+import { registerDataExport } from './data-export.js';
+import { registerDataDelete } from './data-delete.js';
 import { endsIdle, idleEnded, removeIdle, idleFor, newlySignedIn, registerParentIdle } from './parent-idle.js';
 import { registerBilling, billingOverview } from './billing.js';
 import { registerHomeLink, closedOnHomeLink } from './home-link.js';
@@ -76,11 +79,11 @@ export const SIGNUP_LIMITS = Object.freeze({
 
 // small helpers
 const familyOf = (c) => scoped(c.db, { familyId: c.session.familyId });
-const auditStmt = (c, event, detail = null, { role = c.session?.role ?? null, familyId = c.session?.familyId ?? null } = {}) => (
+const auditStmt = (c, event, detail = null, { role = c.session?.role ?? null, familyId = c.session?.familyId ?? null, childId = null } = {}) => (
   familyId
-    ? scoped(c.db, { familyId }).stmt('INSERT INTO audit_event (family_id, at, event, role, device_id, detail) VALUES (@family, ?, ?, ?, ?, ?)', c.now, event, role, c.device?.id ?? null, detail)
+    ? scoped(c.db, { familyId }).stmt('INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) VALUES (@family, ?, ?, ?, ?, ?, ?)', childId, c.now, event, role, c.device?.id ?? null, detail)
     // An event that belongs to no family (operator work, a refused sign-in from nobody in particular).
-    : crossFamily(c.db, 'operator').stmt('INSERT INTO audit_event (family_id, at, event, role, device_id, detail) VALUES (NULL, ?, ?, ?, NULL, ?)', c.now, event, role, detail)
+    : crossFamily(c.db, 'operator').stmt('INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) VALUES (NULL, NULL, ?, ?, ?, NULL, ?)', c.now, event, role, detail)
 );
 const audit = (c, event, detail, who) => auditStmt(c, event, detail, who).run();
 
@@ -117,16 +120,23 @@ const signupOpen = async (c) => c.config.signup === 'allowed' && (await setting(
  * With `maxLockMs`, each lock is twice as long as the one before, up to that limit; the count of
  * earlier locks is kept under `${key}#locks` and forgotten after a day without one.
  */
-async function takeAttempt(c, key, { max, lockMs, maxLockMs = null }) {
+async function takeAttempt(c, key, { max, lockMs, maxLockMs = null }, { scopedDb = null, onlyIfSql = null, onlyIfArgs = [] } = {}) {
   const db = shared(c.db);
-  const row = await db.first(
-    `INSERT INTO throttle (key, failures, locked_until, updated_at) VALUES (?, 1, 0, ?)
-     ON CONFLICT(key) DO UPDATE SET failures = failures + 1, updated_at = excluded.updated_at
-       WHERE throttle.locked_until <= excluded.updated_at
-     RETURNING failures`,
-    key, c.now,
-  );
+  const writer = scopedDb ?? db;
+  const insertSql = onlyIfSql
+    ? `INSERT INTO throttle (key, failures, locked_until, updated_at) SELECT ?, 1, 0, ? FROM (SELECT 1) WHERE ${onlyIfSql}
+       ON CONFLICT(key) DO UPDATE SET failures = failures + 1, updated_at = excluded.updated_at
+         WHERE throttle.locked_until <= excluded.updated_at
+       RETURNING failures`
+    : `INSERT INTO throttle (key, failures, locked_until, updated_at) VALUES (?, 1, 0, ?)
+       ON CONFLICT(key) DO UPDATE SET failures = failures + 1, updated_at = excluded.updated_at
+         WHERE throttle.locked_until <= excluded.updated_at
+       RETURNING failures`;
+  const row = await writer.first(insertSql, key, c.now, ...onlyIfArgs);
   if (!row || row.failures > max) {
+    if (!row && scopedDb && onlyIfSql && !(await scopedDb.first(`SELECT 1 AS ok WHERE ${onlyIfSql}`, ...onlyIfArgs))) {
+      throw new HttpError(401, 'wrong_pictures', { locked: false });
+    }
     const lock = await db.first('SELECT locked_until FROM throttle WHERE key = ?', key);
     const until = lock && lock.locked_until > c.now ? lock.locked_until : c.now + lockMs;
     throw new HttpError(429, 'too_many_attempts', { retryAfterSeconds: Math.ceil((until - c.now) / 1000) });
@@ -226,6 +236,7 @@ const housekeeping = async (c) => {
   const db = crossFamily(c.db, 'housekeeping');
   // Sign-up challenges are kept for an hour so starts can be counted; everything else goes when it expires.
   await db.run("DELETE FROM challenge WHERE (purpose <> 'signup' AND expires_at <= ?) OR created_at <= ?", c.now, c.now - HOUR);
+  await db.run('DELETE FROM delete_challenge WHERE expires_at <= ? OR (used_at IS NOT NULL AND used_at <= ?)', c.now, c.now - HOUR);
   await db.run("DELETE FROM session WHERE expires_at <= ? OR (role IN ('parent', 'operator') AND COALESCE(active_at, created_at) <= ?)", c.now, c.now - c.config.parentIdleMs);
   await db.run('DELETE FROM signup_log WHERE at <= ?', c.now - 24 * HOUR);
 };
@@ -358,7 +369,7 @@ route('POST', '/api/signup/finish', PUBLIC, async (c) => {
     // family was created. A failure anywhere leaves no family, parent, or passkey behind.
     results = await c.db.batch([
       db.stmt(
-        `INSERT INTO family (id, created_at, origin) SELECT ?, ?, 'signup'
+        `INSERT INTO family (id, created_at, origin, legacy_owner_child_id, legacy_owner_retired) SELECT ?, ?, 'signup', NULL, 1
          WHERE EXISTS (SELECT 1 FROM challenge WHERE id = ? AND purpose = 'signup' AND used_at IS NULL AND expires_at > ?)
            AND ${SIGNUP_OPEN_SQL} AND ? = 1
            AND (SELECT COUNT(*) FROM signup_log WHERE address_hash = ? AND at > ?) < ?
@@ -568,9 +579,11 @@ const childLock = async (c, childId) => {
 route('GET', '/api/parent/me', PARENT, async (c) => {
   const db = familyOf(c);
   const parent = await db.first('SELECT recovery_created_at FROM parent WHERE family_id = @family');
-  const children = await db.all('SELECT id, display_name, pictures_set_at FROM child WHERE family_id = @family ORDER BY created_at, rowid');
+  const children = await db.all('SELECT id, display_name, pictures_set_at, created_at FROM child WHERE family_id = @family ORDER BY created_at, rowid');
   return {
     family: c.session.familyId,
+    // Only where payments are on is the page told so; elsewhere it shows no sign of them.
+    ...(c.config.billing ? { billing: true } : {}),
     passkeys: await db.all('SELECT id, label, legacy, created_at AS createdAt, last_used_at AS lastUsedAt FROM passkey WHERE family_id = @family ORDER BY created_at'),
     devices: (await db.all('SELECT id, label, approved_at AS approvedAt, revoked_at AS revokedAt, last_seen_at AS lastSeenAt FROM device WHERE family_id = @family ORDER BY approved_at'))
       .map((d) => ({ ...d, thisDevice: d.id === c.device?.id })),
@@ -578,6 +591,7 @@ route('GET', '/api/parent/me', PARENT, async (c) => {
     deviceOfAnotherFamily: Boolean(c.device && c.device.familyId !== c.session.familyId),
     children: await Promise.all(children.map(async (k) => ({
       id: k.id, displayName: k.display_name, picturesSet: k.pictures_set_at !== null, lockedUntil: await childLock(c, k.id),
+      createdAt: k.created_at,
     }))),
     pictures: PICTURES,
     pictureCount: PICTURE_COUNT,
@@ -650,7 +664,7 @@ route('POST', '/api/parent/children', PARENT, async (c) => {
   const [made] = await c.db.batch([
     // The limit is part of the insert, so two requests cannot both add the last child allowed.
     familyOf(c).stmt('INSERT INTO child (id, family_id, display_name, created_at) SELECT ?, @family, ?, ? WHERE (SELECT COUNT(*) FROM child WHERE family_id = @family) < ?', id, displayName, c.now, MAX_CHILDREN),
-    auditStmt(c, 'child_added'),
+    familyOf(c).stmt("INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) SELECT @family, ?, ?, 'child_added', ?, ?, NULL WHERE EXISTS (SELECT 1 FROM child WHERE id = ? AND family_id = @family)", id, c.now, c.session.role, c.device?.id ?? null, id),
   ]);
   if (made.meta.changes !== 1) throw new HttpError(409, 'too_many_children');
   return { id };
@@ -673,7 +687,7 @@ route('PUT', '/api/parent/children/:id', PARENT, async (c) => {
     statements.push(
       db.stmt('UPDATE child SET picture_hash = ?, picture_salt = ?, pictures_set_at = ? WHERE id = ? AND family_id = @family', hash, salt, c.now, childId),
       db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND child_id = ?", childId),
-      auditStmt(c, 'student_pictures_changed'),
+      auditStmt(c, 'student_pictures_changed', null, { childId }),
     );
     clearLock = true;
   }
@@ -686,7 +700,7 @@ route('PUT', '/api/parent/children/:id', PARENT, async (c) => {
 route('POST', '/api/parent/children/:id/unlock', PARENT, async (c) => {
   if (!(await familyOf(c).first('SELECT 1 AS x FROM child WHERE id = ? AND family_id = @family', c.params.id))) throw new HttpError(404, 'not_found');
   await shared(c.db).run('DELETE FROM throttle WHERE key LIKE ?', `student:%:${c.params.id}`);
-  await audit(c, 'student_unlocked');
+  await familyOf(c).run("INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) SELECT @family, ?, ?, 'student_unlocked', ?, ?, NULL WHERE EXISTS (SELECT 1 FROM child WHERE id = ? AND family_id = @family)", c.params.id, c.now, c.session.role, c.device?.id ?? null, c.params.id);
   return { ok: true };
 });
 
@@ -697,6 +711,7 @@ route('GET', '/api/student/children', PUBLIC, async (c) => {
   if (!c.device) throw new HttpError(403, 'device_not_approved');
   const rows = await scoped(c.db, { familyId: c.device.familyId }).all('SELECT id, display_name, pictures_set_at FROM child WHERE family_id = @family ORDER BY created_at, rowid');
   return {
+    family: c.device.familyId,
     children: rows.map((k) => ({ id: k.id, displayName: k.display_name, picturesSet: k.pictures_set_at !== null })),
     pictures: PICTURES,
     count: PICTURE_COUNT,
@@ -716,20 +731,32 @@ route('POST', '/api/student/login', PUBLIC, async (c) => {
   if (!child) throw new HttpError(401, 'wrong_pictures', { locked: false });
   if (!child.picture_hash) throw new HttpError(409, 'pictures_not_set');
   const key = `student:${c.device.id}:${child.id}`;
-  const locked = await takeAttempt(c, key, THROTTLE.student);
+  const locked = await takeAttempt(c, key, THROTTLE.student, {
+    scopedDb: db,
+    onlyIfSql: 'EXISTS (SELECT 1 FROM child WHERE family_id = @family AND id = ?)',
+    onlyIfArgs: [child.id],
+  });
   if (!(await equalSecret(await pbkdf2Hex(sequence, child.picture_salt), child.picture_hash))) {
-    await audit(c, 'student_login_rejected', locked ? 'locked' : null, { role: null, familyId });
+    await db.run(
+      "INSERT INTO audit_event (family_id, child_id, at, event, role, device_id, detail) SELECT @family, ?, ?, 'student_login_rejected', NULL, ?, ? WHERE EXISTS (SELECT 1 FROM child WHERE family_id = @family AND id = ?)",
+      child.id, c.now, c.device?.id ?? null, locked ? 'locked' : null, child.id,
+    );
     throw new HttpError(401, 'wrong_pictures', { locked });
   }
   const session = await newSession(c, 'student', c.config.studentSessionMs, { familyId, childId: child.id, deviceId: c.device.id });
-  await c.db.batch([
-    // One child at a time per computer: an earlier student sign-in from here ends now, so it
-    // cannot be picked up again later (docs/FAMILY_TRACK.md, "Browser storage").
-    db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND device_id = ?", c.device.id),
-    session.statement,
-    db.stmt('UPDATE device SET last_seen_at = ? WHERE id = ? AND family_id = @family', c.now, c.device.id),
-    auditStmt(c, 'student_login', null, { role: 'student', familyId }),
-  ]);
+  try {
+    await c.db.batch([
+      // One child at a time per computer: an earlier student sign-in from here ends now, so it
+      // cannot be picked up again later (docs/FAMILY_TRACK.md, "Browser storage").
+      db.stmt("DELETE FROM session WHERE family_id = @family AND role = 'student' AND device_id = ?", c.device.id),
+      session.statement,
+      db.stmt('UPDATE device SET last_seen_at = ? WHERE id = ? AND family_id = @family', c.now, c.device.id),
+      auditStmt(c, 'student_login', null, { role: 'student', familyId, childId: child.id }),
+    ]);
+  } catch (err) {
+    if (/constraint|does not exist/i.test(String(err?.message))) throw new HttpError(401, 'wrong_pictures', { locked: false });
+    throw err;
+  }
   await shared(c.db).run('DELETE FROM throttle WHERE key = ?', key);
   c.setCookies.push(session.setCookie);
   return { ok: true, family: familyId, child: child.id, sessionId: session.publicId };
@@ -738,12 +765,13 @@ route('POST', '/api/student/login', PUBLIC, async (c) => {
 route('GET', '/api/student/me', STUDENT, async (c) => {
   const child = await scoped(c.db, { familyId: c.session.familyId }).first('SELECT display_name, created_at FROM child WHERE id = ? AND family_id = @family', c.session.childId);
   const family = await scoped(c.db, { familyId: c.session.familyId }).first(
-    "SELECT origin, (SELECT id FROM child WHERE family_id = @family ORDER BY created_at, rowid LIMIT 1) AS first_child FROM family WHERE id = @family",
+    'SELECT origin, legacy_owner_child_id, legacy_owner_retired FROM family WHERE id = @family',
   );
   return {
     displayName: child.display_name, family: c.session.familyId, child: c.session.childId, sessionId: c.session.publicId,
-    // Work kept in this browser from before families existed belongs to this child and nobody else.
-    adoptsLegacyWork: family.origin === 'migrated' && family.first_child === c.session.childId,
+    // Work kept in this browser from before families existed belongs strictly to the pinned child.
+    adoptsLegacyWork: family.origin === 'migrated' && family.legacy_owner_retired === 0
+      && family.legacy_owner_child_id !== null && family.legacy_owner_child_id === c.session.childId,
   };
 });
 
@@ -916,6 +944,7 @@ route('POST', '/api/operator/recovery-code/rotate', OPERATOR, async (c) => {
 registerLibrary({ route, OPERATOR });
 registerLessons({ route, OPERATOR });
 registerGames({ route, OPERATOR });
+registerGamePreviews({ route, OPERATOR, PARENT });
 registerLessonLibrary({ route, PARENT });
 registerChildLessons({ route, PARENT, STUDENT });
 registerChildGames({ route, PARENT });
@@ -927,6 +956,13 @@ registerRecord({ route, PARENT });
 registerBilling({ route, PUBLIC, PARENT, OPERATOR });
 registerHomeLink({ route, PUBLIC, PARENT, newChallengeRow, consumeChallenge, newKey, newSession, auditStmt, text });
 registerLearning({ route, PARENT, STUDENT });
+registerDataExport({ route, PARENT });
+registerDataDelete({ route, PARENT, verifySignIn });
+
+export async function assertCleanDeletionAuth(db) {
+  const row = await shared(db).first('SELECT COUNT(*) AS n FROM deletion_auth');
+  if (row && row.n > 0) throw new Error('deletion_auth is not empty on startup');
+}
 
 // request handling
 const SAFE_METHODS = new Set(['GET', 'HEAD']);
@@ -954,7 +990,7 @@ export async function handle(request, env) {
   const originAllowed = origin !== null && config.siteOrigins.includes(origin);
   // Only an exact allowed origin is ever granted credentialed cross-origin access.
   const cors = originAllowed
-    ? { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-expose-headers': AS_HEADER }
+    ? { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-expose-headers': `${AS_HEADER}, content-disposition` }
     : {};
   const c = {
     request, env, db, config, now, clock, url, setCookies: [], params: {}, body: {}, session: null, device: null,
@@ -1008,6 +1044,12 @@ export async function handle(request, env) {
     }
     if (!SAFE_METHODS.has(request.method)) c.body = await readJson(request);
     const body = await matched.handler(c);
+    if (body?.__raw) {
+      return new Response(body.body, {
+        status: body.status ?? 200,
+        headers: new Headers({ 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', vary: 'Origin', ...cors, ...body.headers, ...tag() }),
+      });
+    }
     return respond(200, body, { cors, setCookies: c.setCookies, extra: tag() });
   } catch (err) {
     if (err instanceof HttpError) return respond(err.status, { error: err.code, ...err.extra }, { cors, extra: tag() });

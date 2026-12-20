@@ -1,0 +1,16 @@
+Browser: Chrome/159.0.8154.110
+
+  ok   set-up: the operator opens sign-up; parent A has two children and one released lesson to approve
+  ok   the lesson lists is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   the lesson lists is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   the lesson lists is on its way; in another tab a child signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   an approval (from the library) is on its way; in another tab the parent signs out; this tab is told: the page is cleared and the late reply draws nothing
+  ok   an approval (from the family's list) is on its way; in another tab another parent signs in; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a Stop is on its way; in another tab another parent signs in; this tab is told: the page is cleared and the late reply draws nothing
+  ok   a Stop is on its way; in another tab the parent signs out; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a Bring back is on its way; in another tab the parent signs out; this tab is told: the page is cleared and the late reply draws nothing
+  ok   a Bring back is on its way; in another tab another parent signs in; this tab is not told: the page is cleared and the late reply draws nothing
+  ok   a tab's own sign-out and sign-in are not mistaken for somebody else's, and a child's page is left alone
+  ok   no script errors or security-policy violations were reported by the browser
+
+Parent tabs browser check passed: 12 steps in Chrome/159.0.8154.110.

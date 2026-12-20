@@ -14,23 +14,28 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync, realpathSync, readd
 import { randomBytes, createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handle } from '../api/src/app.js';
+import { handle, assertCleanDeletionAuth } from '../api/src/app.js';
 import { backfillStartDays } from '../api/src/learning.js';
 import { checkZone, ZoneError } from '../api/src/record-days.js';
 import { importLibraryDrafts } from '../api/src/library.js';
 import { importLessonDrafts } from '../api/src/lessons.js';
 import { importGameDrafts } from '../api/src/games.js';
 import { validateConfig, ConfigError } from '../api/src/config.js';
+import { endsIdle, idleEnded } from '../api/src/parent-idle.js';
+import { assertSafePreFamilyUpgrade, reconcileDeletionManifest, createDeletionLedger } from './lib/deletion-manifest.mjs';
 import { LocalD1 } from './lib/sqlite-d1.mjs';
-import { migrate } from './lib/migrate.mjs';
+import { migrate, keptText, upgradeFailureText } from './lib/migrate.mjs';
 import { backupBefore, pendingMigrations } from './lib/backup.mjs';
 import { loadAllowlist, checkPublishableFile } from './check-publishable.mjs';
 import { wifiFromEnvironment, openWifiLink } from './lib/wifi-listener.mjs';
+import { createAppGameServer } from './lib/game-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = '127.0.0.1'; // loopback only: nothing on the network can reach this server
+const BOUND_SERVERS = [];
 
 function fail(message) {
+  for (const s of BOUND_SERVERS) { try { s.close(); } catch { /* closing */ } }
   console.error(`\nCannot start: ${message}\n`);
   process.exit(2);
 }
@@ -51,6 +56,7 @@ function port(value, name) {
 
 const sitePortWanted = port(option('site-port', 'SITE_PORT', '8090'), 'site port');
 const apiPortWanted = port(option('api-port', 'API_PORT', '8787'), 'API port');
+const gamePortWanted = port(option('game-port', 'GAME_PORT', process.env.GEK_TEST_CONTROL ? '0' : '8191'), 'game port');
 const dataDir = path.resolve(ROOT, option('data', 'GEK_DATA_DIR', '.local-data-v2'));
 // The home Wi-Fi link: checked before anything is opened. A wrong setting changes nothing.
 let wifi = null;
@@ -122,21 +128,25 @@ const listen = (server, wanted, host) => new Promise((resolve, reject) => {
   server.once('error', reject);
   server.listen(wanted, host, () => resolve(server.address().port));
 });
-const listenOrFail = (server, wanted, name, host = HOST) => listen(server, wanted, host).catch((err) => fail(
+const listenOrFail = (server, wanted, name, host = HOST) => listen(server, wanted, host).then((p) => { BOUND_SERVERS.push(server); return p; }).catch((err) => fail(
   err.code === 'EADDRINUSE'
     ? `${name} port ${wanted} is already in use. If this application is already running (an earlier version included), stop it first (Ctrl+C in its terminal). Nothing was changed.`
     : err.message,
 ));
-// The ports are taken now; the servers answer "starting" until everything below is ready.
+// All three ports are reserved now; the servers answer "starting" until everything below is ready.
 const starting = (req, res) => { res.writeHead(503, { 'content-type': 'text/plain', 'retry-after': '1' }); res.end('starting'); };
 let siteHandler = starting;
 let apiHandler = starting;
+let gameHandler = starting;
 const siteServer = http.createServer((req, res) => siteHandler(req, res));
 const apiServer = http.createServer((req, res) => apiHandler(req, res));
+const gameServer = http.createServer((req, res) => gameHandler(req, res));
 const sitePort = await listenOrFail(siteServer, sitePortWanted, 'site');
 const apiPort = await listenOrFail(apiServer, apiPortWanted, 'API');
+const gamePort = await listenOrFail(gameServer, gamePortWanted, 'game');
 const siteOrigin = `http://localhost:${sitePort}`;
 const apiOrigin = `http://localhost:${apiPort}`;
+const gameOrigin = `http://127.0.0.1:${gamePort}`;
 // The home Wi-Fi link, if it is on: one more listener in this same process, on the home network's address only.
 const link = wifi && await openWifiLink(wifi, listenOrFail);
 
@@ -195,6 +205,8 @@ try {
 }
 let migration;
 let backupTaken = null;
+let reconciledLedger = null;
+const backupText = (kept) => (backupTaken ? `A checked backup${kept.length ? ' from before all of them' : ''} is at ${backupTaken.file}. ` : '');
 try {
   // A database that already holds data is backed up, and the backup checked, before any migration
   // changes it (docs/FAMILY_TRACK.md, "Operator and upgrade"). A fresh database has nothing to keep.
@@ -203,6 +215,7 @@ try {
   if (hasData && !databaseIsOursAlone()) {
     throw new Error('the database is open in another program, and it has to be changed for this version. Stop every other copy of this application (Ctrl+C in its terminal) and anything else that has the database open, then start again.');
   }
+  if (hasData && pending.includes('0006_families.sql')) assertSafePreFamilyUpgrade(dataDir);
   if (hasData) backupTaken = await backupBefore(db, dataDir, pending[0]);
   // GEK_TEST_FAIL_MIGRATION (tests only) makes the named migration fail partway, to prove the
   // database is left as it was.
@@ -212,7 +225,23 @@ try {
     alongside: { '0013_learning_record.sql': () => db.sqlite.prepare('INSERT INTO record_zone (id, zone) VALUES (1, ?)').run(config.schoolTz) },
   });
 } catch (err) {
-  fail(`${err.message}\n\nNothing was changed. ${backupTaken ? `A checked backup is at ${backupTaken.file}. ` : ''}See docs/RESTORE.md.`);
+  fail(`${err.message}\n\n${upgradeFailureText(err)} ${backupText(err.completed ?? [])}See docs/RESTORE.md.`);
+}
+// The deletion record is checked after the upgrade. A refusal here is no failed upgrade step: starting
+// again is refused the same way until the cause is dealt with, and what was changed is said as it is.
+try {
+  await assertCleanDeletionAuth(db);
+  reconciledLedger = await reconcileDeletionManifest(dataDir, db);
+} catch (err) {
+  const kept = migration.applied;
+  const parts = [];
+  if (kept.length) parts.push(keptText(kept));
+  if (err.manifestPromoted > 0) {
+    parts.push(`The deletion record file was changed: ${err.manifestPromoted === 1 ? 'one deletion that had been started was' : `${err.manifestPromoted} deletions that had been started were`} marked as finished.`);
+  }
+  if (parts.length === 0) parts.push('Nothing was changed.');
+  parts.push('The check of the deletion record then refused to start the server. Starting again will be refused the same way until this is dealt with.');
+  fail(`${err.message}\n\n${parts.join(' ')} ${backupText(kept)}See docs/RESTORE.md.`);
 }
 
 // The operator is created with a one-time code shown in this terminal. While there is no operator, a
@@ -236,8 +265,90 @@ const TYPES = {
 // A request whose Host header is not this server's own name is refused (DNS-rebinding defence).
 const hostOk = (req, p) => [`localhost:${p}`, `127.0.0.1:${p}`].includes(req.headers.host);
 
+const pendingDraftPasses = new Map();
+const sweepPendingPasses = (nowMs) => {
+  for (const [k, v] of pendingDraftPasses) {
+    if (v.expiresAt <= nowMs) pendingDraftPasses.delete(k);
+  }
+};
+const claimDraftPass = ({ ticket, sessionTokenHash, gameId, gameVersion, manifestSha256, now = Date.now() }) => {
+  sweepPendingPasses(now);
+  if (typeof ticket !== 'string' || !pendingDraftPasses.has(ticket)) return null;
+  const entry = pendingDraftPasses.get(ticket);
+  pendingDraftPasses.delete(ticket);
+  if (entry.expiresAt <= now || entry.sessionTokenHash !== sessionTokenHash || entry.gameId !== gameId
+    || entry.gameVersion !== gameVersion || entry.manifestSha256 !== manifestSha256) return null;
+  return { passHash: entry.passHash };
+};
+const readCookie = (req, name) => {
+  const raw = req.headers.cookie ?? '';
+  for (const part of raw.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq !== -1 && part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
+  }
+  return null;
+};
+const resolveOperatorCookie = (req, nowMs) => {
+  const token = readCookie(req, 'gek_o');
+  if (!token) return null;
+  const tokenHash = createHash('sha256').update(token, 'utf8').digest('hex');
+  const sess = db.sqlite.prepare(
+    "SELECT rowid, token_hash, public_id, role, created_at, expires_at, COALESCE(active_at, created_at) AS active_at FROM session WHERE token_hash = ? AND role = 'operator'",
+  ).get(tokenHash);
+  if (!sess || sess.expires_at <= nowMs || (endsIdle(sess.role) && idleEnded({ now: nowMs, config }, sess.active_at))) return null;
+  const newer = db.sqlite.prepare(
+    "SELECT 1 FROM session WHERE role = 'operator' AND token_hash <> ? AND (created_at > ? OR (created_at = ? AND rowid > ?))",
+  ).get(sess.token_hash, sess.created_at, sess.created_at, sess.rowid);
+  return newer ? null : sess;
+};
+const entryForManifest = (manifestText) => {
+  try { return JSON.parse(manifestText).entry || 'index.html'; } catch { return 'index.html'; }
+};
+const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
+  const bParam = reqUrl.searchParams.get('b');
+  if (reqUrl.searchParams.get('draft') === '1') {
+    const op = resolveOperatorCookie(req, nowMs);
+    if (!op) return { frameSrc: "'none'", draftMeta: null };
+    let game = null;
+    const sittingId = reqUrl.searchParams.get('sittingId');
+    if (sittingId) {
+      game = db.sqlite.prepare(
+        "SELECT s.game_id, s.game_version, s.manifest_sha256, g.manifest FROM game_preview_sitting s JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version AND g.manifest_sha256 = s.manifest_sha256 WHERE s.id = ? AND s.actor_role = 'operator' AND s.actor_id = ? AND s.ended_at IS NULL",
+      ).get(sittingId, op.public_id);
+    } else {
+      let gId = reqUrl.searchParams.get('gameId') ?? '';
+      let gVer = Number(reqUrl.searchParams.get('gameVersion') ?? 1);
+      if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
+        const [idPart, verPart] = bParam.split('.');
+        gId = idPart; gVer = Number(verPart);
+      }
+      if (gId && Number.isInteger(gVer) && gVer >= 1) {
+        game = db.sqlite.prepare("SELECT game_id, version AS game_version, manifest_sha256, manifest FROM library_game WHERE game_id = ? AND version = ? AND state <> 'withdrawn'").get(gId, gVer);
+      }
+    }
+    if (!game) return { frameSrc: "'none'", draftMeta: null };
+    const entry = entryForManifest(game.manifest);
+    const pass = randomBytes(32).toString('base64url');
+    const passHash = createHash('sha256').update(pass, 'utf8').digest('hex');
+    const ticket = randomBytes(24).toString('base64url');
+    sweepPendingPasses(nowMs);
+    pendingDraftPasses.set(ticket, {
+      passHash, sessionTokenHash: op.token_hash, gameId: game.game_id, gameVersion: game.game_version,
+      manifestSha256: game.manifest_sha256, expiresAt: nowMs + 60_000,
+    });
+    return { frameSrc: `${gameOrigin}/draft/${pass}/${entry}`, draftMeta: { ticket, pass } };
+  }
+  if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
+    const [bId, bVer] = bParam.split('.');
+    const row = db.sqlite.prepare("SELECT manifest FROM library_game WHERE game_id = ? AND version = ? AND state = 'released'").get(bId, Number(bVer));
+    const entry = row ? entryForManifest(row.manifest) : 'index.html';
+    return { frameSrc: `${gameOrigin}/b/${bId}/${bVer}/${entry}`, draftMeta: null };
+  }
+  return { frameSrc: "'none'", draftMeta: null };
+};
+
 // site (public, static)
-const siteFor = ({ allowed, origin, api }) => async (req, res) => {
+const siteFor = ({ allowed, origin, api, game }) => async (req, res) => {
   const send = (status, type, body) => {
     res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
     res.end(req.method === 'HEAD' ? undefined : body);
@@ -247,8 +358,9 @@ const siteFor = ({ allowed, origin, api }) => async (req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, origin).pathname); } catch { return send(400, 'text/plain', 'bad request'); }
   if (pathname === '/') pathname = '/index.html';
-  // The one difference from the published files: the API address is this computer's, not the hosted one.
-  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(api)};\n`);
+  // The one difference from the published files: the API and game server addresses are this computer's, not the hosted ones.
+  // Over the home Wi-Fi link there is no game address: the game server is on this computer alone.
+  if (pathname === '/config.js') return send(200, TYPES['.js'], `export const API_ORIGIN = ${JSON.stringify(api)};\nexport const GAME_ORIGIN = ${JSON.stringify(game)};\n`);
   // Serve a file only if it passes the publish check's hard rules right now: no symbolic links or
   // hidden folders anywhere in the path, allowed type and size, no secret (including this
   // computer's setup code) in its text. Checked on every request, so a file that becomes unsafe
@@ -258,6 +370,24 @@ const siteFor = ({ allowed, origin, api }) => async (req, res) => {
   try {
     const verdict = checkPublishableFile(ROOT, pathname, allowlist, { secrets: operatorSetupCode ? [operatorSetupCode] : [] });
     if (!verdict.ok) return send(404, 'text/plain', 'not found');
+    if (pathname === '/play.html') {
+      const reqUrl = new URL(req.url, origin);
+      const { frameSrc, draftMeta } = game ? resolvePlayFrameSrc(req, reqUrl, testControl.now()) : { frameSrc: "'none'", draftMeta: null };
+      res.writeHead(200, {
+        'content-type': TYPES['.html'],
+        'cache-control': 'no-store',
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'no-referrer',
+        'content-security-policy': `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ${api}; frame-src ${frameSrc}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'`,
+      });
+      if (req.method === 'HEAD') return res.end();
+      let html = readFileSync(verdict.full, 'utf8');
+      if (draftMeta) {
+        const metaTags = `<meta name="gek-draft-ticket" content="${draftMeta.ticket}"><meta name="gek-draft-pass" content="${draftMeta.pass}">`;
+        html = html.replace('</head>', () => `${metaTags}</head>`);
+      }
+      return res.end(html);
+    }
     return send(200, TYPES[path.extname(verdict.full).toLowerCase()] ?? 'application/octet-stream', readFileSync(verdict.full));
   } catch {
     return send(404, 'text/plain', 'not found');
@@ -313,10 +443,13 @@ for (const problem of gameImportProblems) console.error(`Game folder not importe
 // The marking rules for a child's worksheet answers are the lesson checker's own. They too are an
 // addition: without them the server starts, children can read their worksheets, and no answer is taken.
 let lessonMarking = null;
+let lessonDealing = null;
 try {
   // (Tests only, never `npm start`: GEK_TEST_NO_MARKING starts the server as if the rules could not be loaded.)
   if (process.env.GEK_TEST_CONTROL && process.env.GEK_TEST_NO_MARKING) throw new Error('left out for a test');
   lessonMarking = { TYPES: (await import('./lesson/marking.mjs')).TYPES };
+  const draws = await import('./lesson/draws.mjs');
+  lessonDealing = { dealSitting: draws.dealSitting, itemsOf: draws.itemsOf, sittingsOf: draws.sittingsOf };
 } catch (err) {
   console.error(`The marking rules could not be loaded, so children can read worksheets but not answer on them: ${err.message}`);
 }
@@ -373,7 +506,7 @@ const apiFor = ({ allowed, origin, settings, testAddress, homeLink, localHome })
     // address so that it can act as several different callers.
     const clientAddress = (testAddress && controlFile && req.headers['x-test-address']) || req.socket.remoteAddress || 'unknown';
     const response = await handle(request, {
-      db, config: settings, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, stripeFetch, localHome, homeLink, log: (m) => console.error(m),
+      db, config: settings, clientAddress, now: testControl.now, packImportProblems, lessonImportProblems, lessonChecker, gameImportProblems, gameChecker, lessonMarking, lessonDealing, claimDraftPass, themeFiles: (id, ver) => gameApp.themeFiles(id, ver), stripeFetch, deletionLedger: createDeletionLedger(dataDir, { expectedManifestId: reconciledLedger?.manifestId ?? null }), localHome, homeLink, log: (m) => console.error(m),
     });
     const out = {};
     response.headers.forEach((value, name) => { if (name !== 'set-cookie') out[name] = value; });
@@ -388,21 +521,32 @@ const apiFor = ({ allowed, origin, settings, testAddress, homeLink, localHome })
   }
 };
 
+const gameApp = createAppGameServer({
+  db,
+  config,
+  siteOrigin,
+  now: testControl.now,
+  themesDir: themeKits || path.join(ROOT, 'assets', 'themes'),
+});
+gameApp.setOrigin(gameOrigin);
+
 // Unfinished sessions from before the open-check change get their start day (docs/PHASE_2B.md, slice 0).
 await backfillStartDays(db, config.schoolTz);
 
-// Everything is ready: the two servers start answering.
-siteHandler = siteFor({ allowed: (req) => hostOk(req, sitePort), origin: siteOrigin, api: apiOrigin });
+// Everything is ready: the three servers start answering.
+siteHandler = siteFor({ allowed: (req) => hostOk(req, sitePort), origin: siteOrigin, api: apiOrigin, game: gameOrigin });
 apiHandler = apiFor({ allowed: (req) => hostOk(req, apiPort), origin: apiOrigin, settings: config, testAddress: true, localHome: true, homeLink: link?.onComputer });
+gameHandler = gameApp.handleRequest;
 // Over the link the door has already been passed, and the page is told that site and API are one origin.
+// The game server stays on this computer alone, so over the link no game is offered.
 link?.serve(
-  siteFor({ allowed: () => true, origin: link.origin, api: link.origin }),
+  siteFor({ allowed: () => true, origin: link.origin, api: link.origin, game: null }),
   apiFor({ allowed: () => true, origin: link.origin, settings: wifiConfig, testAddress: false, localHome: false, homeLink: link.overLink }),
 );
 
 // Nothing about any family is printed here.
-console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, ...(link ? { wifiOrigin: link.origin } : {}), dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
-console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Data: ${dataDir}`);
+console.log(`GEK_READY ${JSON.stringify({ siteOrigin, apiOrigin, gameOrigin, ...(link ? { wifiOrigin: link.origin } : {}), dataDir, operatorSetUp: operatorExists, migrationsApplied: migration.applied, backup: backupTaken ? { file: backupTaken.file, kept: backupTaken.kept } : null })}`);
+console.log(`\nGEK Education (local development)\n  Site: ${siteOrigin}\n  API:  ${apiOrigin}\n  Game: ${gameOrigin}\n  Data: ${dataDir}`);
 if (link) console.log(`  Home Wi-Fi link (this home network only): ${link.origin}`);
 if (backupTaken) console.log(`  Backup taken before the upgrade: ${backupTaken.file}`);
 if (migration.applied.includes('0006_families.sql') && backupTaken) console.log('\n  This installation was upgraded to support several families. Everyone signs in again once.');
@@ -415,4 +559,4 @@ if (migration.applied.includes('0007_library.sql') && backupTaken) console.log('
 if (!operatorExists) console.log(`\n  Operator setup: open ${siteOrigin}/#/operator and enter this one-time code (valid for 15 minutes):\n\n      ${operatorSetupCode}\n`);
 console.log('  Press Ctrl+C to stop.\n');
 
-shutdown = () => { siteServer.close(); apiServer.close(); link?.server.close(); db.close(); process.exit(0); };
+shutdown = () => { siteServer.close(); apiServer.close(); gameServer.close(); link?.server.close(); db.close(); process.exit(0); };

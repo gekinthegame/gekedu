@@ -15,7 +15,8 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkBundle, TYPES, sha256 } from '../tools/check-bundle.mjs';
-import { answerShape } from './protocol.mjs';
+import { answerShape } from '../site/js/game-protocol.js';
+import { bundleCsp, cleanPathname, parseThemeQuery, sendBundleFile, sendPlainRefusal, splitRequestUrl } from '../tools/lib/game-server.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const listen = (server, port) => new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve(server.address().port)); });
@@ -51,50 +52,36 @@ export function loadRegistry(registryDir, themesDir) {
   return { files, bundles, themes };
 }
 
-const DENY_FEATURES = 'accelerometer=(), camera=(), display-capture=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()';
-
 export function createBundleServer({ registry, origin, framedBy, weak = new Set() }) {
   const log = [];   // what arrived: path only, never the text after "?"
   const server = http.createServer((req, res) => {
-    const raw = req.url;
-    const at = raw.indexOf('?');
-    const pathname = at === -1 ? raw : raw.slice(0, at);
-    const query = at === -1 ? null : raw.slice(at + 1);
+    const { pathname, query } = splitRequestUrl(req.url);
     const seen = { method: req.method, path: pathname, hadQuery: query !== null, cookie: req.headers.cookie !== undefined, dest: req.headers['sec-fetch-dest'] ?? null, served: false };
     log.push(seen);
-    const refuse = (status) => { res.writeHead(status, { 'content-type': 'text/plain', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store' }); res.end(); };
-    if (req.method !== 'GET' && req.method !== 'HEAD') return refuse(405);
-    if (/[%\\]|\/\/|\.\./.test(pathname)) return refuse(404);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return sendPlainRefusal(res, 405);
+    if (!cleanPathname(pathname)) return sendPlainRefusal(res, 404);
     const file = registry.files.get(pathname);
-    if (!file) return refuse(404);
-    let theme = null;
+    if (!file) return sendPlainRefusal(res, 404);
+    let themeUrl = null;
     if (query !== null) {
-      // The one thing an address may add, and only on an entry page: a released theme kit.
-      const m = /^t=([a-z0-9-]{1,40})\.([0-9]{1,6})$/.exec(query);
-      if (!file.entry || !m || !registry.themes.has(`${m[1]}.${m[2]}`)) return refuse(404);
-      theme = `${origin}/t/${m[1]}/${m[2]}/`;     // built from the server's own list, never copied from the address
+      if (!file.entry) return sendPlainRefusal(res, 404);
+      const parsed = parseThemeQuery(query, (k) => registry.themes.has(k));
+      if (!parsed) return sendPlainRefusal(res, 404);
+      themeUrl = `${origin}/t/${parsed.id}/${parsed.version}/`;
     }
-    const headers = {
-      'content-type': file.type, 'content-length': file.bytes.length,
-      'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'permissions-policy': DENY_FEATURES,
-      'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin', 'cache-control': 'no-store',
-    };
+    let csp = null;
     if (file.entry && !weak.has('no-bundle-policy')) {
       const [id, version] = file.bundle.split('.');
-      const own = `${origin}/b/${id}/${version}/`;
-      const extra = (directive) => registry.bundles.get(file.bundle).policy.filter((p) => p.directive === directive).map((p) => ` ${p.source}`).join('');
-      const both = theme ? `${own} ${theme}` : own;
-      headers['content-security-policy'] = [
-        "default-src 'none'", `script-src ${own}`, `style-src ${own}`,
-        `img-src ${both}${extra('img-src')}`, `font-src ${both}${extra('font-src')}`, `media-src ${both}${extra('media-src')}`, `connect-src ${both}${extra('connect-src')}`,
-        "frame-src 'none'", "child-src 'none'", "worker-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
-        ...(weak.has('no-frame-ancestors') ? [] : [`frame-ancestors ${framedBy.join(' ')}`]),
-        'sandbox allow-scripts',
-      ].join('; ');
+      csp = bundleCsp({
+        baseUrl: `${origin}/b/${id}/${version}/`,
+        themeUrl,
+        policy: registry.bundles.get(file.bundle).policy,
+        framedBy,
+        includeFrameAncestors: !weak.has('no-frame-ancestors'),
+      });
     }
     seen.served = true;
-    res.writeHead(200, headers);
-    return res.end(req.method === 'HEAD' ? undefined : file.bytes);
+    return sendBundleFile(res, req.method, { bytes: file.bytes, type: file.type, csp });
   });
   return { server, log };
 }
@@ -253,7 +240,7 @@ export function createSim() {
 // The host server.
 const HOST_FILES = {
   '/host.js': ['host/host.js', 'text/javascript'], '/queue.js': ['host/queue.js', 'text/javascript'],
-  '/host.css': ['host/host.css', 'text/css'], '/protocol.mjs': ['protocol.mjs', 'text/javascript'],
+  '/host.css': ['host/host.css', 'text/css'], '/protocol.mjs': ['../site/js/game-protocol.js', 'text/javascript'],
 };
 
 function createHostServer({ registryOf, sim, origins, weak = new Set(), demo = null, switches = false }) {

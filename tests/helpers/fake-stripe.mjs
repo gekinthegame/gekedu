@@ -53,9 +53,22 @@ export class FakeStripe {
       const until = from + Math.min(Number(fields.limit ?? 10), this.pageSize);
       return [200, { data: structuredClone(all.slice(from, until)), has_more: until < all.length }];
     }
+    const subAsked = /^\/v1\/subscriptions\/(\w+)$/.exec(path);
+    if (method === 'GET' && subAsked) {
+      const sub = this.subscriptions.find((s) => s.id === subAsked[1]);
+      return sub ? [200, structuredClone(sub)] : missing;
+    }
     const asked = /^\/v1\/checkout\/sessions\/(\w+)$/.exec(path);
     if (method === 'GET' && asked) { const page = this.pages.get(asked[1]); return page ? [200, { ...page, url: page.status === 'open' ? page.url : null }] : missing; }
     if (method !== 'POST') return missing;
+    const expire = /^\/v1\/checkout\/sessions\/(\w+)\/expire$/.exec(path);
+    if (expire) {
+      const page = this.pages.get(expire[1]);
+      if (!page) return missing;
+      if (page.status !== 'open') return [400, { error: { type: 'invalid_request_error', code: 'checkout_session_not_open' } }];
+      page.status = 'expired';
+      return [200, { ...page, url: null }];
+    }
     this.n += 1;
     if (path === '/v1/customers') {
       const customer = { id: `cus_${this.n}`, metadata: { billing_ref: fields['metadata[billing_ref]'] } };
@@ -63,7 +76,12 @@ export class FakeStripe {
       return [200, customer];
     }
     if (path === '/v1/checkout/sessions') {
-      const page = { id: `cs_test_${this.n}`, status: 'open', customer: fields.customer, url: `${this.pageAddress}cs_test_${this.n}` };
+      const page = {
+        id: `cs_test_${this.n}`, object: 'checkout.session', livemode: false,
+        mode: fields.mode ?? 'subscription', status: 'open',
+        customer: fields.customer, client_reference_id: fields.client_reference_id ?? null,
+        url: `${this.pageAddress}cs_test_${this.n}`,
+      };
       this.pages.set(page.id, page);
       return [200, page];
     }

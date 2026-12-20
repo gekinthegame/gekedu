@@ -71,10 +71,15 @@ export function createHomeLinkCodes() {
   };
 }
 
-/** What the home link never serves, whoever asks: joining, the operator, recovery, paying, and notices from other servers. */
-const CLOSED_PREFIXES = ['/api/operator/', '/api/signup/', '/api/stripe/', '/api/parent/billing/'];
-const CLOSED_PATHS = new Set(['/api/parent/recover', '/api/parent/home-link/code']);
-export const closedOnHomeLink = (pathname) => CLOSED_PATHS.has(pathname) || CLOSED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+/**
+ * What the home link never serves, whoever asks: joining, the operator, recovery, paying, notices
+ * from other servers, downloading or deleting a family's or a child's data, and game previews
+ * (the game server is on the computer alone).
+ */
+const CLOSED_PREFIXES = ['/api/operator/', '/api/signup/', '/api/stripe/', '/api/parent/billing/', '/api/parent/family/delete/', '/api/parent/game-previews'];
+const CLOSED_PATHS = new Set(['/api/parent/recover', '/api/parent/home-link/code', '/api/parent/export']);
+const CHILD_DELETE = /^\/api\/parent\/children\/[^/]+\/delete\//;
+export const closedOnHomeLink = (pathname) => CLOSED_PATHS.has(pathname) || CHILD_DELETE.test(pathname) || CLOSED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
 /** The parent sign-in that asked for the code must still be alive when the code is used. */
 const askerAlive = (c, entry) => ({

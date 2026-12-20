@@ -16,7 +16,7 @@
 // other file touches the database directly.
 
 /** Tables whose rows belong to one family. */
-export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 'session', 'audit_event', 'pack_version', 'approval_request', 'approval_request_pair', 'family_billing'];
+export const FAMILY_TABLES = ['family', 'parent', 'passkey', 'child', 'device', 'session', 'audit_event', 'pack_version', 'approval_request', 'approval_request_pair', 'family_billing', 'delete_challenge'];
 /** Tables whose rows belong to one child of one family. */
 export const LEARNING_TABLES = [
   'learning_session', 'attempt', 'mastery_day', 'mastery', 'review_schedule', 'activity_log', 'session_switch', 'session_switch_refused',

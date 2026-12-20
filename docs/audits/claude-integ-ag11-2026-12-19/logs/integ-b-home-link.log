@@ -1,0 +1,13 @@
+Browser: Chrome/159.0.8154.110
+
+  ok   the parent on the computer has a button that shows a code and the link's address
+  ok   over the link the sign-in page asks for the code and offers no recovery, joining or operator
+  ok   a wrong code and the replaced code are refused in plain words, and nothing is made
+  ok   the right code gives the phone its own passkey and the parent's page; the computer stays signed in
+  ok   another tab on the phone is told of the new sign-in as of any other, and is cleared
+  ok   the phone signs out and in again with its passkey
+  ok   a used code does not work again, and a code stops when the parent signs out on the computer
+  ok   no code was put in an address, kept by the browser, or printed
+  ok   with no home link set up, neither screen is there
+
+All 9 steps passed.

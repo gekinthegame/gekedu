@@ -1,7 +1,7 @@
 // The parent's own screen once signed in: the family's lessons, the curriculum, each child's
 // learning record, and the family's children, computers, passkeys and recovery code.
 // Moved out of app.js unchanged in behaviour; app.js routes here.
-import { api } from './api.js';
+import { api, checkpoint } from './api.js';
 import { h, show, when, act } from './ui.js';
 import { lessonsCard, learningCard } from './studio.js';
 import { parentLessonsCard } from './curriculum.js';
@@ -10,6 +10,8 @@ import { billingCard } from './billing.js';
 import { recordCard } from './record.js';
 import { homeLinkCard } from './home-link.js';
 import { putAway, watchedSession, bringingCode } from './idle.js';
+import { reconcileRoster } from './storage-purge.js';
+import { dataSafetyCards, openChildDeletePanel, takeStorageWarning } from './data-safety.js';
 
 /** Ends the sign-in this page shows, and no other, however late the server gets to it. */
 const signOut = () => { const session = watchedSession(); return api('POST', '/api/logout', session ? { session } : {}); };
@@ -43,7 +45,8 @@ let shownChild = null;
 export const forgetShownChild = () => { shownChild = null; };
 
 /** One block per child. The first keeps the ids the single-child screens always had. */
-function childBlock({ me, error, refresh }, k, first) {
+function childBlock(ctx, k, first) {
+  const { me, error, refresh } = ctx;
   const pickerHost = h('div', {});
   const id = (name) => (first ? { id: name } : {});
   return h('div', { class: 'child', 'data-child': k.id },
@@ -58,6 +61,11 @@ function childBlock({ me, error, refresh }, k, first) {
         await refresh();
       }))),
     }, k.picturesSet ? 'Change pictures' : 'Choose pictures'),
+    // Deleting is done on the computer itself, not over the home Wi-Fi link.
+    ctx.homeLink === 'link' ? null : h('button', {
+      class: 'plain small child-delete', 'data-delete-child': k.id, type: 'button',
+      onclick: (e) => openChildDeletePanel(ctx, k, e.currentTarget),
+    }, 'Delete child'),
     pickerHost,
   );
 }
@@ -133,19 +141,23 @@ function passkeysCard({ me, error, refresh }) {
  * @param {'computer'|'link'|undefined} homeLink which side of the home Wi-Fi link this page is on, if there is one
  */
 export async function dashboard({ render, recoveryCodeScreen, homeLink }) {
+  const still = checkpoint();
   const [me, audit] = await Promise.all([api('GET', '/api/parent/me'), api('GET', '/api/parent/audit')]);
+  const reconcileResult = await reconcileRoster({ familyId: me.family, liveChildIds: me.children.map((k) => k.id), still });
+  const storageWarning = takeStorageWarning() ?? reconcileResult.warning;
   const child = me.children.find((k) => k.id === shownChild) ?? me.children[0] ?? null;
   shownChild = child?.id ?? null;
   const [lessons, learning, newLessons] = await Promise.all([lessonsCard(render), child ? learningCard(render, child) : null, parentLessonsCard(render)]);
   const error = h('p', { class: 'error', id: 'parent-error', role: 'alert' });
   const refresh = async () => { await render(); };
-  const ctx = { me, error, refresh };
+  const ctx = { me, error, refresh, render, forgetShownChild, homeLink };
 
   show(
     h('div', { class: 'row spread' },
       h('h1', { id: 'dashboard-title' }, 'Parent'),
       h('button', { class: 'plain', id: 'parent-logout', onclick: (e) => act(e.currentTarget, error, async () => { await signOut(); putAway(); await refresh(); }) }, 'Sign out'),
     ),
+    storageWarning ? h('p', { class: 'error', id: 'storage-purge-warning', role: 'alert' }, storageWarning) : null,
     error,
 
     // Paying is done on the computer itself, not over the home Wi-Fi link.
@@ -174,6 +186,8 @@ export async function dashboard({ render, recoveryCodeScreen, homeLink }) {
       h('summary', {}, 'Recent sign-in activity'),
       h('ul', { class: 'list', id: 'audit-list' }, audit.events.slice(0, 25).map((e) => h('li', {}, h('span', {}, e.event.replaceAll('_', ' ')), h('span', { class: 'muted' }, when(e.at))))),
     ),
+    // Downloading and deleting the family's data are done on the computer itself, not over the home Wi-Fi link.
+    ...(homeLink === 'link' ? [] : dataSafetyCards(ctx)),
     // Handing the computer to a child ends the parent's session first. The approved-computer
     // cookie is separate and stays, so a child can still sign in with pictures.
     h('p', { class: 'muted' }, h('button', {
