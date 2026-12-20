@@ -1,5 +1,5 @@
 // Removal checks for AG-12 (L5c): mutates a scratch copy and verifies each safeguard causes a
-// named test in tests/unit/child-game-sittings.test.mjs to fail. Never alters the repo.
+// named test in child-game-sittings unit & race suites to fail. Never alters the repo.
 //
 //   node tests/child-game-sittings-removals.mjs [--only <part>]
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SUITE = ['--test', '--test-timeout=30000', 'tests/unit/child-game-sittings.test.mjs'];
+const SUITE = ['--test', '--test-timeout=30000', 'tests/unit/child-game-sittings.test.mjs', 'tests/unit/child-game-sittings-races.test.mjs'];
 const tag = (label) => new RegExp(`✖ [^\\n]*${label}`);
 const entry = (file) => (name, label, from, to = '') => ({ name, file, expect: tag(label), from, to });
 
@@ -24,25 +24,34 @@ const work = entry('api/src/worksheet-work.js');
 const REMOVALS = [
   mig('start-key trigger skips mode check', 'L5C-D4: SQLite triggers', '     AND s.mode = NEW.mode', ''),
   mig('sitting frozen trigger omitted', 'L5C-D4: SQLite triggers', '  OR NEW.game_version IS NOT OLD.game_version', ''),
-  mig('sitting un-finish allowed', 'L5C-D4: SQLite triggers', '  OR (OLD.finished = 1 AND NEW.finished <> 1)', ''),
-  mig('attempt atomic trigger omitted', 'L5C-D4: SQLite triggers', '     AND s.finished = 0', ''),
-  mig('start-key delete guard omitted', 'L5C-D4: SQLite triggers', 'CREATE TRIGGER child_game_start_key_no_delete\nBEFORE DELETE ON child_game_start_key\nBEGIN SELECT RAISE(ABORT, \'child game start keys are append-only\'); END;', ''),
+  mig('sitting un-finish allowed', 'L5C-D4: SQLite triggers', '  OR (OLD.finished = 1 AND (NEW.finished <> 1 OR NEW.current_index <> OLD.current_index))', ''),
+  mig('L5C-I2 sitting rewind trigger omitted', 'L5C-D4: SQLite triggers', '  OR NEW.current_index < OLD.current_index', ''),
+  mig('attempt atomic trigger omitted', 'L5C-D4: SQLite triggers', "BEGIN SELECT RAISE(ABORT, 'invalid child game attempt state'); END;", 'BEGIN SELECT 1; END;'),
+  mig('start-key delete guard omitted', 'L5C-D4: SQLite triggers', "CREATE TRIGGER child_game_start_key_no_delete\nBEFORE DELETE ON child_game_start_key\nBEGIN SELECT RAISE(ABORT, 'child game start keys are append-only'); END;", ''),
+  mig('L5C-I5 settled item freeze trigger omitted', 'L5C-D4: SQLite triggers', "BEGIN SELECT RAISE(ABORT, 'settled child game items cannot be modified'); END;", 'BEGIN SELECT 1; END;'),
+  mig('L5C-I5 hint current-open trigger omitted', 'L5C-D4: SQLite triggers', "BEGIN SELECT RAISE(ABORT, 'child game hint requires an open current unsettled item'); END;", 'BEGIN SELECT 1; END;'),
   api('G4 check stage not excluded in startSitting', 'G3 \\+ G4 \\+ discovery', "  const practiceStages = c.env.lessonDealing.sittingsOf(lessonJson).filter((s) => s.kind === 'stage');", '  const practiceStages = c.env.lessonDealing.sittingsOf(lessonJson);'),
   api('G7 workedAnswer leaked before item is done', 'G6 \\+ G7 \\+ G8', '  const worked = done ? boundWorked(workedAnswer({ itemType: item.item_type, data: question.data, keyEntry, value, correct: marked.correct })) : null;', '  const worked = boundWorked(workedAnswer({ itemType: item.item_type, data: question.data, keyEntry, value, correct: marked.correct }));'),
-  api('G8 skip does not persist no_clock', 'G6 \\+ G7 \\+ G8', "    `UPDATE child_game_item SET no_clock = 1", "    `UPDATE child_game_item SET no_clock = 0"),
+  api('G8 skip does not persist no_clock', 'G6 \\+ G7 \\+ G8', '    `UPDATE child_game_item SET no_clock = 1', '    `UPDATE child_game_item SET no_clock = 0'),
   api('G14 pendingContinue skipped on 3rd miss', 'G6 \\+ G7 \\+ G8', '  const pendingContinue = !marked.correct && done;', '  const pendingContinue = false;'),
-  api('lookup-first attempt replay moved after finished check', 'G6 \\+ G7 \\+ G8', "  const replayed = await lookupAttemptReceipt(c, loaded.sitting.id, attemptId, itemId, canonicalValue);\n  if (replayed) return replayed;", ''),
-  api('start_key conflict check allows mismatched mode', 'L5C-D4: start_key', "      || mapped.stage_name !== target.stage || mapped.mode !== target.mode) {", '      || mapped.stage_name !== target.stage) {'),
-  api('finish does not revoke resume pass', 'G11 \\+ G15', "  if (isFinished) {\n    stmts.push(c.q.stmt(\n      `UPDATE child_game_resume_pass SET revoked_at = COALESCE(revoked_at, ?)\n        WHERE family_id = @family AND child_id = @child AND sitting_id = ?`,\n      c.now, loaded.sitting.id,\n    ));\n  }", ''),
-  lessons('discovery exposes check stages', 'G3 \\+ G4 \\+ discovery', "      const stages = available ? practiceStagesOf(await rawLessonJson(c, r.lesson_id, r.version), c.env.lessonDealing) : [];", "      const stages = available ? c.env.lessonDealing.sittingsOf(await rawLessonJson(c, r.lesson_id, r.version)).map((s) => s.name) : [];"),
+  api('lookup-first attempt replay moved after finished check', 'G6 \\+ G7 \\+ G8', '  const replayed = await lookupAttemptReceipt(c, loaded.sitting.id, attemptId, itemId, canonicalValue);\n  if (replayed) return replayed;', ''),
+  api('start_key conflict check allows mismatched mode', 'L5C-D4: start_key', '      || mapped.stage_name !== target.stage || mapped.mode !== target.mode) {', '      || mapped.stage_name !== target.stage) {'),
+  api('finish does not revoke resume pass', 'G11 \\+ G15', '  if (isFinished) {\n    stmts.push(c.q.stmt(\n      `UPDATE child_game_resume_pass SET revoked_at = COALESCE(revoked_at, ?)\n        WHERE family_id = @family AND child_id = @child AND sitting_id = ?`,\n      c.now, loaded.sitting.id,\n    ));\n  }', ''),
+  api('L5C-I2 conditional continue guard removed', 'L5C-I2:', '          AND finished = 0 AND ended_at IS NULL AND current_index = ?', ''),
+  api('L5C-I3 attempt trigger abort removed from isConflict', 'L5C-I3:', '|invalid child game attempt state', ''),
+  api('L5C-I5 skip checks changes bypassed', 'L5C-I5:', '  if (meta.changes !== 1) {', '  if (false) {'),
+  api('L5C-I5 hint open check bypassed', 'L5C-I5:', '  if (meta.changes === 1) return { text: item.hint ?? null };', '  return { text: item.hint ?? null };'),
+  lessons('discovery exposes check stages', 'G3 \\+ G4 \\+ discovery', '      const stages = available ? practiceStagesOf(await rawLessonJson(c, r.lesson_id, r.version), c.env.lessonDealing) : [];', '      const stages = available ? c.env.lessonDealing.sittingsOf(await rawLessonJson(c, r.lesson_id, r.version)).map((s) => s.name) : [];'),
   srv('G11 live theme file SHA-256 check omitted', 'G11 \\+ G15', '    if (sha256(bytes) !== asset.expectedSha) return null;', ''),
   srv('G15 resume pass ignores revoked_at', 'G11 \\+ G15', '          AND p.revoked_at IS NULL', ''),
   srv('G15 resume pass allows POST', 'G11 \\+ G15', "    if (req.method !== 'GET' && req.method !== 'HEAD') return sendPlainRefusal(res, 405);", ''),
   dev('G15 play.html widens frame-src CSP', 'G11 \\+ G15', 'frame-src ${frameSrc};', 'frame-src *;'),
   queue('L5C-D3 done invariant omitted', 'L5C-D3: queue\\.js', '  if (reply.done !== (reply.correct || reply.tryNumber === 3)) return false;', ''),
   queue('L5C-D3 pendingContinue invariant omitted', 'L5C-D3: queue\\.js', '  if (reply.pendingContinue !== (!reply.correct && reply.done)) return false;', ''),
+  queue('L5C-I4 empty worked answerText allowed', 'L5C-I4:', "  if (typeof worked.answerText !== 'string' || worked.answerText.trim().length === 0) return false;", ''),
+  queue('L5C-I4 reveal agreement omitted', 'L5C-I4:', '  if (typeof msg === \'string\' && msg.length > 0 && msg.length <= MAX_GAME_MESSAGE_CHARS) return reveal === msg;', '  if (typeof msg === \'string\' && msg.length > 0 && msg.length <= MAX_GAME_MESSAGE_CHARS) return true;'),
   queue('L5C-D3 game-attempt 5xx not isolated per sitting', 'L5C-D3: queue\\.js', "  if (kind === 'game-attempt' && (status >= 500 || TRY_LATER.has(status))) return { state: 'unavailable' };", ''),
-  work('Parent /work fault isolation removed', 'Parent /work fault isolation', "  try {\n    gameSittings = await childGameHistory(c.q.withChild(childId), row, key, c.env.lessonMarking);\n  } catch (err) {\n    c.env.log?.(`could not read game sittings for ${row.lesson_id} v${row.version}: ${err?.message ?? err}`);\n    gameSittingsUnavailable = true;\n  }", '  gameSittings = await childGameHistory(c.q.withChild(childId), row, key, c.env.lessonMarking);'),
+  work('Parent /work fault isolation removed', 'Parent /work fault isolation', '  try {\n    gameSittings = await childGameHistory(c.q.withChild(childId), row, key, c.env.lessonMarking);\n  } catch (err) {\n    c.env.log?.(`could not read game sittings for ${row.lesson_id} v${row.version}: ${err?.message ?? err}`);\n    gameSittingsUnavailable = true;\n  }', '  gameSittings = await childGameHistory(c.q.withChild(childId), row, key, c.env.lessonMarking);'),
 ];
 
 const only = process.argv.indexOf('--only') === -1 ? '' : process.argv[process.argv.indexOf('--only') + 1];

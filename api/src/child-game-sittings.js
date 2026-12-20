@@ -1,131 +1,21 @@
 // Lesson format part L5c (AG-12): child game sittings, lookup-first idempotent starts and tries,
-// server marking, item-bound continue/skip/hint, and parent game history.
+// server marking, item-bound continue/skip/hint, and route registration.
 // Pure API module: never imports tools/lesson/* (check K12). All queries use scoped() with @family/@child.
 import { randomUUID } from 'node:crypto';
 import { HttpError } from './http.js';
 import { randomToken } from './util.js';
 import { scoped } from './scope.js';
 import { canonical } from './canonical.js';
-import { fromBase64 } from './lessons.js';
 import { workedAnswer } from './game-worked.js';
+import {
+  UUID_RE, ID_RE, MAX_STATE_BYTES, parseVersion, isPlainObject, parseJsonSafe,
+  boundWorked, lessonFileJson, loadChildSitting, replayStartReply, dealItemsForStage, receiptFromTry,
+} from './child-game-views.js';
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const ID_RE = /^[A-Za-z0-9._:-]{1,64}$/;
-const MAX_STATE_BYTES = 4096;
-const MAX_EXPLANATION_CHARS = 600;
-const SUPPORTED_TYPES = new Set(['build-number', 'number-entry', 'choose-one']);
+export { practiceStagesOf, childGameHistory } from './child-game-views.js';
 
-const ownerOf = (c) => `${c.session.familyId}.${c.session.childId}`;
-const parseVersion = (value) => {
-  const n = Number(value);
-  if (!Number.isInteger(n) || n < 1 || n > 999999) throw new HttpError(404, 'not_found');
-  return n;
-};
-const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const isConflict = (err) => /constraint|abort|unique/i.test(String(err?.message));
-
-const parseJsonSafe = (raw, fallback = null) => (typeof raw === 'string' ? JSON.parse(raw) : fallback);
-
-function boundWorked(worked) {
-  if (!worked) return null;
-  const explanation = typeof worked.explanation === 'string' && worked.explanation.length > MAX_EXPLANATION_CHARS
-    ? worked.explanation.slice(0, MAX_EXPLANATION_CHARS)
-    : (worked.explanation ?? '');
-  return { ...worked, explanation };
-}
-
-function itemForGame(item) {
-  return {
-    itemId: item.item_id,
-    role: item.role,
-    itemType: item.item_type,
-    prompt: item.prompt,
-    data: parseJsonSafe(item.data_json, {}),
-    tryNumber: item.tries_used + 1,
-  };
-}
-
-function themePayload(sitting, env) {
-  if (!sitting.theme_id || !sitting.theme_version) return null;
-  const files = typeof env?.themeFiles === 'function' ? env.themeFiles(sitting.theme_id, sitting.theme_version) : [];
-  return { id: sitting.theme_id, version: sitting.theme_version, files };
-}
-
-/** Public child-safe view of a game sitting. Never exposes keys or explanations before completion/3rd miss. */
-function childSittingView(sitting, items, attemptCount, env, gameState) {
-  const current = sitting.finished === 0 ? items.find((it) => it.idx === sitting.current_index) ?? null : null;
-  const pendingContinue = Boolean(current && current.pending_continue === 1 && current.worked_json);
-  const worked = pendingContinue ? boundWorked(parseJsonSafe(current.worked_json)) : null;
-  const itemTypes = [...new Set(items.map((it) => it.item_type))];
-  return {
-    id: sitting.id,
-    lessonId: sitting.lesson_id,
-    lessonVersion: sitting.lesson_version,
-    stageName: sitting.stage_name,
-    gameId: sitting.game_id,
-    gameVersion: sitting.game_version,
-    entry: sitting.entry || 'index.html',
-    mode: sitting.mode,
-    itemTypes,
-    theme: themePayload(sitting, env),
-    withdrawn: gameState === 'withdrawn',
-    savedState: parseJsonSafe(sitting.saved_state, null),
-    total: sitting.item_count,
-    done: sitting.finished === 1 ? sitting.item_count : sitting.current_index,
-    attempts: attemptCount,
-    finished: sitting.finished === 1,
-    ended: sitting.ended_at !== null,
-    noClock: Boolean(current?.no_clock),
-    pendingContinue,
-    pendingContinueItemId: pendingContinue ? current.item_id : null,
-    worked,
-    item: current && !pendingContinue && current.settled === 0 ? itemForGame(current) : null,
-  };
-}
-
-async function lessonFileJson(q, lessonId, version, filePath) {
-  const row = await q.first(
-    'SELECT content FROM library_lesson_file WHERE lesson_id = ? AND version = ? AND path = ?',
-    lessonId, version, filePath,
-  );
-  if (!row) throw new HttpError(409, 'content_unavailable');
-  return JSON.parse(new TextDecoder().decode(fromBase64(row.content)));
-}
-
-/** Practice stage names for a lesson JSON, strictly excluding mastery checks (G4). */
-export function practiceStagesOf(lessonJson, lessonDealing) {
-  if (!lessonDealing || !lessonJson) return [];
-  return lessonDealing.sittingsOf(lessonJson).filter((s) => s.kind === 'stage').map((s) => s.name);
-}
-
-async function loadChildSitting(q, sittingId) {
-  if (typeof sittingId !== 'string' || !UUID_RE.test(sittingId)) throw new HttpError(404, 'not_found');
-  const sitting = await q.first(
-    `SELECT s.*, g.state AS game_state
-       FROM child_game_sitting s
-       JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version
-      WHERE s.family_id = @family AND s.child_id = @child AND s.id = ?`,
-    sittingId,
-  );
-  if (!sitting) throw new HttpError(404, 'not_found');
-  const items = await q.all(
-    'SELECT * FROM child_game_item WHERE family_id = @family AND child_id = @child AND sitting_id = ? ORDER BY idx',
-    sitting.id,
-  );
-  const countRow = await q.first(
-    'SELECT COUNT(*) AS n FROM child_game_try WHERE family_id = @family AND child_id = @child AND sitting_id = ?',
-    sitting.id,
-  );
-  return { sitting, items, attempts: countRow?.n ?? 0, gameState: sitting.game_state };
-}
-
-function replayStartReply(c, loaded, extra = {}) {
-  return {
-    owner: ownerOf(c),
-    sitting: childSittingView(loaded.sitting, loaded.items, loaded.attempts, c.env, loaded.gameState),
-    ...extra,
-  };
-}
+const KNOWN_CONFLICT_RE = /constraint|abort|unique|invalid child game attempt state|start key must match|a child game sitting requires|cannot change ownership, pin|child game hint requires|settled child game items/i;
+const isConflict = (err) => KNOWN_CONFLICT_RE.test(String(err?.message));
 
 async function readMappedStart(q, startKey) {
   return q.first(
@@ -153,35 +43,6 @@ async function joinOpenSitting(c, open, target) {
   return replayStartReply(c, await loadChildSitting(c.q, open.id), { joined: true });
 }
 
-function dealItemsForStage(c, lessonRow, lessonJson, targetStage, gameRow, seed) {
-  const { dealSitting, itemsOf } = c.env.lessonDealing;
-  const dealtBySegment = dealSitting(lessonJson, lessonRow.sha256, targetStage, seed);
-  const byIdentity = itemsOf(lessonJson);
-  const allowedTypes = parseJsonSafe(gameRow.item_types, []);
-  const allowedRoles = parseJsonSafe(gameRow.roles, []);
-  const built = [];
-  dealtBySegment.forEach((identities, segIdx) => {
-    const role = targetStage.roles[segIdx] || 'main';
-    for (const identity of identities) {
-      const q = byIdentity.get(identity);
-      if (!q || !SUPPORTED_TYPES.has(q.type)) throw new HttpError(409, 'unsupported_game_item');
-      if (!allowedTypes.includes(q.type) || !allowedRoles.includes(role)) throw new HttpError(409, 'game_lacks_parts');
-      built.push({
-        idx: built.length,
-        itemId: `g-${built.length + 1}-${randomToken(4)}`,
-        identity,
-        role,
-        itemType: q.type,
-        prompt: q.prompt,
-        data: q.data,
-        hint: q.hint ?? null,
-      });
-    }
-  });
-  if (built.length === 0) throw new HttpError(409, 'no_game_stage');
-  return built;
-}
-
 async function resolveStartKeyOrJoin(c, target) {
   const mapped = await readMappedStart(c.q, target.startKey);
   if (mapped) {
@@ -196,29 +57,7 @@ async function resolveStartKeyOrJoin(c, target) {
   return null;
 }
 
-async function startSitting(c) {
-  const lessonId = c.params.lesson;
-  const version = parseVersion(c.params.version);
-  const { startKey, stage } = c.body;
-  const mode = c.body.mode === undefined ? 'fast' : c.body.mode;
-  if (typeof startKey !== 'string' || !UUID_RE.test(startKey)
-    || typeof stage !== 'string' || !ID_RE.test(stage)
-    || (mode !== 'fast' && mode !== 'calm')) {
-    throw new HttpError(400, 'invalid_request');
-  }
-  const target = { lessonId, version, stage, mode, startKey };
-
-  // Lookup-first replay before checking approval, withdrawal, game availability, or open sittings (L5C-D4).
-  try {
-    const existing = await resolveStartKeyOrJoin(c, target);
-    if (existing) return existing;
-  } catch (err) {
-    if (err instanceof HttpError || !isConflict(err)) throw err;
-    const retried = await resolveStartKeyOrJoin(c, target);
-    if (retried) return retried;
-    throw new HttpError(409, 'sitting_already_open');
-  }
-
+async function loadApprovedGameAndStage(c, lessonId, version, stage) {
   if (!c.env.lessonDealing || !c.env.lessonMarking) throw new HttpError(409, 'content_unavailable');
   const usable = c.config.allowTestPacks ? '' : 'AND l.test_lesson = 0';
   const lesson = await c.q.first(
@@ -245,40 +84,71 @@ async function startSitting(c) {
   if (practiceStages.length === 0) throw new HttpError(409, 'no_game_stage');
   const targetStage = practiceStages.find((s) => s.name === stage);
   if (!targetStage) throw new HttpError(400, 'unknown_stage');
+  return { lesson, game, lessonJson, targetStage };
+}
 
-  const seed = randomToken(16);
-  const dealt = dealItemsForStage(c, lesson, lessonJson, targetStage, game, seed);
+function buildStartStatements(c, { sittingId, lesson, game, lessonJson, targetStage, mode, seed, dealt, startKey }) {
   const manifest = parseJsonSafe(game.manifest, {});
   const entry = typeof manifest?.entry === 'string' && manifest.entry.length > 0 ? manifest.entry : 'index.html';
   const themeId = lessonJson.theme?.themeId ?? null;
   const themeVersion = lessonJson.theme?.version ?? null;
+  return [
+    c.q.stmt(
+      `INSERT INTO child_game_sitting
+         (id, family_id, child_id, lesson_id, lesson_version, lesson_sha256, game_id, game_version,
+          manifest_sha256, theme_id, theme_version, stage_name, entry, mode, seed, saved_state,
+          current_index, item_count, finished, created_at, completed_at, ended_at)
+       VALUES (?, @family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, ?, 0, ?, NULL, NULL)`,
+      sittingId, lesson.lesson_id, lesson.version, lesson.sha256, game.game_id, game.game_version,
+      game.manifest_sha256, themeId, themeVersion, targetStage.name, entry, mode, seed, dealt.length, c.now,
+    ),
+    ...dealt.map((it) => c.q.stmt(
+      `INSERT INTO child_game_item
+         (family_id, child_id, sitting_id, idx, item_id, identity, role, item_type, prompt, data_json,
+          hint, tries_used, no_clock, settled, pending_continue, worked_json)
+       VALUES (@family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0, NULL)`,
+      sittingId, it.idx, it.itemId, it.identity, it.role, it.itemType, it.prompt, JSON.stringify(it.data), it.hint,
+    )),
+    c.q.stmt(
+      `INSERT INTO child_game_start_key
+         (family_id, child_id, start_key, lesson_id, lesson_version, stage_name, mode, sitting_id, created_at)
+       VALUES (@family, @child, ?, ?, ?, ?, ?, ?, ?)`,
+      startKey, lesson.lesson_id, lesson.version, targetStage.name, mode, sittingId, c.now,
+    ),
+  ];
+}
+
+async function startSitting(c) {
+  const lessonId = c.params.lesson;
+  const version = parseVersion(c.params.version);
+  const { startKey, stage } = c.body;
+  const mode = c.body.mode === undefined ? 'fast' : c.body.mode;
+  if (typeof startKey !== 'string' || !UUID_RE.test(startKey)
+    || typeof stage !== 'string' || !ID_RE.test(stage)
+    || (mode !== 'fast' && mode !== 'calm')) {
+    throw new HttpError(400, 'invalid_request');
+  }
+  const target = { lessonId, version, stage, mode, startKey };
+
+  // Lookup-first replay before checking approval, withdrawal, game availability, or open sittings (L5C-D4).
+  try {
+    const existing = await resolveStartKeyOrJoin(c, target);
+    if (existing) return existing;
+  } catch (err) {
+    if (err instanceof HttpError || !isConflict(err)) throw err;
+    const retried = await resolveStartKeyOrJoin(c, target);
+    if (retried) return retried;
+    throw new HttpError(409, 'sitting_already_open');
+  }
+
+  const { lesson, game, lessonJson, targetStage } = await loadApprovedGameAndStage(c, lessonId, version, stage);
+  const seed = randomToken(16);
+  const dealt = dealItemsForStage(c, lesson, lessonJson, targetStage, game, seed);
   const sittingId = randomUUID();
+  const stmts = buildStartStatements(c, { sittingId, lesson, game, lessonJson, targetStage, mode, seed, dealt, startKey });
 
   try {
-    await c.q.batch([
-      c.q.stmt(
-        `INSERT INTO child_game_sitting
-           (id, family_id, child_id, lesson_id, lesson_version, lesson_sha256, game_id, game_version,
-            manifest_sha256, theme_id, theme_version, stage_name, entry, mode, seed, saved_state,
-            current_index, item_count, finished, created_at, completed_at, ended_at)
-         VALUES (?, @family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 0, ?, 0, ?, NULL, NULL)`,
-        sittingId, lesson.lesson_id, lesson.version, lesson.sha256, game.game_id, game.game_version,
-        game.manifest_sha256, themeId, themeVersion, targetStage.name, entry, mode, seed, dealt.length, c.now,
-      ),
-      ...dealt.map((it) => c.q.stmt(
-        `INSERT INTO child_game_item
-           (family_id, child_id, sitting_id, idx, item_id, identity, role, item_type, prompt, data_json,
-            hint, tries_used, no_clock, settled, pending_continue, worked_json)
-         VALUES (@family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0, NULL)`,
-        sittingId, it.idx, it.itemId, it.identity, it.role, it.itemType, it.prompt, JSON.stringify(it.data), it.hint,
-      )),
-      c.q.stmt(
-        `INSERT INTO child_game_start_key
-           (family_id, child_id, start_key, lesson_id, lesson_version, stage_name, mode, sitting_id, created_at)
-         VALUES (@family, @child, ?, ?, ?, ?, ?, ?, ?)`,
-        startKey, lesson.lesson_id, lesson.version, targetStage.name, mode, sittingId, c.now,
-      ),
-    ]);
+    await c.q.batch(stmts);
   } catch (err) {
     if (!isConflict(err)) throw err;
     const retried = await resolveStartKeyOrJoin(c, target);
@@ -290,25 +160,6 @@ async function startSitting(c) {
 
 async function getSitting(c) {
   return replayStartReply(c, await loadChildSitting(c.q, c.params.id));
-}
-
-function receiptFromTry(c, row, { replayed = false } = {}) {
-  const done = row.done === 1;
-  const correct = row.correct === 1;
-  const worked = done ? boundWorked(parseJsonSafe(row.worked_json)) : null;
-  return {
-    saved: true,
-    ...(replayed ? { replayed: true } : {}),
-    owner: ownerOf(c),
-    sittingId: row.sitting_id,
-    attemptId: row.attempt_id,
-    itemId: row.item_id,
-    tryNumber: row.try_number,
-    correct,
-    done,
-    pendingContinue: !correct && done,
-    ...(done && worked ? { worked, ...(worked.gameMessage ? { reveal: worked.gameMessage } : {}) } : {}),
-  };
 }
 
 async function lookupAttemptReceipt(c, sittingId, attemptId, itemId, canonicalValue) {
@@ -323,8 +174,54 @@ async function lookupAttemptReceipt(c, sittingId, attemptId, itemId, canonicalVa
   return receiptFromTry(c, existing, { replayed: true });
 }
 
+function buildAttemptWrite(c, { loaded, itemId, attemptId, value, canonicalValue, marked, tryNumber, done, pendingContinue, assisted, workedJson }) {
+  const nextIndex = marked.correct ? loaded.sitting.current_index + 1 : loaded.sitting.current_index;
+  const isFinished = marked.correct && nextIndex >= loaded.sitting.item_count;
+  const stmts = [
+    c.q.stmt(
+      `INSERT INTO child_game_try
+         (id, family_id, child_id, sitting_id, item_id, attempt_id, try_number, value_json,
+          canonical_value, correct, done, scored, assisted, worked_json, created_at)
+       VALUES (?, @family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      randomUUID(), loaded.sitting.id, itemId, attemptId, tryNumber, JSON.stringify(value),
+      canonicalValue, marked.correct ? 1 : 0, done ? 1 : 0, tryNumber === 1 ? 1 : 0, assisted, workedJson, c.now,
+    ),
+    c.q.stmt(
+      `UPDATE child_game_item
+          SET tries_used = ?, settled = ?, pending_continue = ?, worked_json = ?
+        WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ? AND settled = 0`,
+      tryNumber, done ? 1 : 0, pendingContinue ? 1 : 0, workedJson, loaded.sitting.id, itemId,
+    ),
+    c.q.stmt(
+      `UPDATE child_game_sitting
+          SET current_index = ?, finished = ?, completed_at = ?
+        WHERE family_id = @family AND child_id = @child AND id = ?
+          AND current_index = ? AND finished = 0 AND ended_at IS NULL`,
+      nextIndex, isFinished ? 1 : 0, isFinished ? c.now : null, loaded.sitting.id, loaded.sitting.current_index,
+    ),
+  ];
+  if (isFinished) {
+    stmts.push(c.q.stmt(
+      `UPDATE child_game_resume_pass SET revoked_at = COALESCE(revoked_at, ?)
+        WHERE family_id = @family AND child_id = @child AND sitting_id = ?`,
+      c.now, loaded.sitting.id,
+    ));
+  }
+  return stmts;
+}
+
+async function resolveAttemptConflict(c, loaded, attemptId, itemId, canonicalValue) {
+  const raced = await lookupAttemptReceipt(c, loaded.sitting.id, attemptId, itemId, canonicalValue);
+  if (raced) return raced;
+  const after = await loadChildSitting(c.q, loaded.sitting.id);
+  if (after.sitting.finished === 1 || after.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
+  const nowItem = after.items.find((it) => it.idx === after.sitting.current_index);
+  if (nowItem?.pending_continue === 1) throw new HttpError(409, 'pending_continue');
+  if (!nowItem || nowItem.item_id !== itemId || nowItem.settled === 1) throw new HttpError(409, 'wrong_item');
+  throw new HttpError(409, 'try_conflict');
+}
+
 async function recordAttempt(c) {
-  const sittingId = c.params.id;
   const { attemptId, itemId, value } = c.body;
   if (typeof attemptId !== 'string' || !UUID_RE.test(attemptId)
     || typeof itemId !== 'string' || !ID_RE.test(itemId)
@@ -332,9 +229,7 @@ async function recordAttempt(c) {
     throw new HttpError(400, 'invalid_request');
   }
   const canonicalValue = canonical(value);
-
-  // Lookup-first replay BEFORE checking finished or current item (L5C-D4).
-  const loaded = await loadChildSitting(c.q, sittingId);
+  const loaded = await loadChildSitting(c.q, c.params.id);
   const replayed = await lookupAttemptReceipt(c, loaded.sitting.id, attemptId, itemId, canonicalValue);
   if (replayed) return replayed;
 
@@ -347,77 +242,35 @@ async function recordAttempt(c) {
 
   const keyEntries = (await lessonFileJson(c.q, loaded.sitting.lesson_id, loaded.sitting.lesson_version, 'key.json')).entries;
   const keyEntry = keyEntries?.[item.identity];
-  if (!keyEntry) throw new HttpError(409, 'content_unavailable');
-  const question = { id: item.item_id, type: item.item_type, data: parseJsonSafe(item.data_json, {}) };
   const marker = c.env.lessonMarking.TYPES[item.item_type];
-  if (!marker) throw new HttpError(409, 'content_unavailable');
+  if (!keyEntry || !marker) throw new HttpError(409, 'content_unavailable');
+  const question = { id: item.item_id, type: item.item_type, data: parseJsonSafe(item.data_json, {}) };
   const marked = marker.mark(question, keyEntry, value);
   if (!marked.ok) throw new HttpError(422, 'invalid_answer');
 
   const tryNumber = item.tries_used + 1;
   const done = marked.correct || tryNumber >= 3;
   const pendingContinue = !marked.correct && done;
-  const scored = tryNumber === 1 ? 1 : 0;
   const hintRow = await c.q.first(
     'SELECT 1 AS x FROM child_game_hint WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ?',
     loaded.sitting.id, itemId,
   );
-  const assisted = hintRow ? 1 : 0;
   const worked = done ? boundWorked(workedAnswer({ itemType: item.item_type, data: question.data, keyEntry, value, correct: marked.correct })) : null;
   const workedJson = worked ? JSON.stringify(worked) : null;
-  const nextIndex = marked.correct ? loaded.sitting.current_index + 1 : loaded.sitting.current_index;
-  const isFinished = marked.correct && nextIndex >= loaded.sitting.item_count;
-
-  const stmts = [
-    c.q.stmt(
-      `INSERT INTO child_game_try
-         (id, family_id, child_id, sitting_id, item_id, attempt_id, try_number, value_json,
-          canonical_value, correct, done, scored, assisted, worked_json, created_at)
-       VALUES (?, @family, @child, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      randomUUID(), loaded.sitting.id, itemId, attemptId, tryNumber, JSON.stringify(value),
-      canonicalValue, marked.correct ? 1 : 0, done ? 1 : 0, scored, assisted, workedJson, c.now,
-    ),
-    c.q.stmt(
-      `UPDATE child_game_item
-          SET tries_used = ?, settled = ?, pending_continue = ?, worked_json = ?
-        WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ?`,
-      tryNumber, done ? 1 : 0, pendingContinue ? 1 : 0, workedJson, loaded.sitting.id, itemId,
-    ),
-    c.q.stmt(
-      `UPDATE child_game_sitting
-          SET current_index = ?, finished = ?, completed_at = ?
-        WHERE family_id = @family AND child_id = @child AND id = ?`,
-      nextIndex, isFinished ? 1 : 0, isFinished ? c.now : null, loaded.sitting.id,
-    ),
-  ];
-  if (isFinished) {
-    stmts.push(c.q.stmt(
-      `UPDATE child_game_resume_pass SET revoked_at = COALESCE(revoked_at, ?)
-        WHERE family_id = @family AND child_id = @child AND sitting_id = ?`,
-      c.now, loaded.sitting.id,
-    ));
-  }
+  const stmts = buildAttemptWrite(c, {
+    loaded, itemId, attemptId, value, canonicalValue, marked, tryNumber, done, pendingContinue,
+    assisted: hintRow ? 1 : 0, workedJson,
+  });
 
   try {
     await c.q.batch(stmts);
   } catch (err) {
     if (!isConflict(err)) throw err;
-    const raced = await lookupAttemptReceipt(c, loaded.sitting.id, attemptId, itemId, canonicalValue);
-    if (raced) return raced;
-    const after = await loadChildSitting(c.q, loaded.sitting.id);
-    if (after.sitting.finished === 1 || after.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
-    const nowItem = after.items.find((it) => it.idx === after.sitting.current_index);
-    throw new HttpError(409, nowItem?.pending_continue === 1 ? 'pending_continue' : 'wrong_item');
+    return resolveAttemptConflict(c, loaded, attemptId, itemId, canonicalValue);
   }
-
   return receiptFromTry(c, {
-    sitting_id: loaded.sitting.id,
-    attempt_id: attemptId,
-    item_id: itemId,
-    try_number: tryNumber,
-    correct: marked.correct ? 1 : 0,
-    done: done ? 1 : 0,
-    worked_json: workedJson,
+    sitting_id: loaded.sitting.id, attempt_id: attemptId, item_id: itemId, try_number: tryNumber,
+    correct: marked.correct ? 1 : 0, done: done ? 1 : 0, worked_json: workedJson,
   });
 }
 
@@ -431,32 +284,59 @@ async function ackContinue(c) {
     if (target.worked_json) return replayStartReply(c, loaded, { replayed: true });
     throw new HttpError(409, 'not_pending_continue');
   }
+  if (loaded.sitting.finished === 1 || loaded.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
   if (target.idx !== loaded.sitting.current_index || target.pending_continue !== 1) {
     throw new HttpError(409, 'not_pending_continue');
   }
-  const nextIdx = loaded.sitting.current_index + 1;
+  const curIdx = loaded.sitting.current_index;
+  const nextIdx = curIdx + 1;
   const doneAll = nextIdx >= loaded.sitting.item_count;
   const stmts = [
     c.q.stmt(
-      `UPDATE child_game_item SET pending_continue = 0
-        WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ?`,
-      loaded.sitting.id, target.item_id,
+      `UPDATE child_game_sitting SET current_index = ?, finished = ?, completed_at = ?
+        WHERE family_id = @family AND child_id = @child AND id = ?
+          AND finished = 0 AND ended_at IS NULL AND current_index = ?
+          AND EXISTS (
+            SELECT 1 FROM child_game_item i
+             WHERE i.family_id = @family AND i.child_id = @child AND i.sitting_id = child_game_sitting.id
+               AND i.idx = ? AND i.item_id = ? AND i.pending_continue = 1
+          )`,
+      nextIdx, doneAll ? 1 : 0, doneAll ? c.now : null, loaded.sitting.id, curIdx, curIdx, target.item_id,
     ),
     c.q.stmt(
-      `UPDATE child_game_sitting SET current_index = ?, finished = ?, completed_at = ?
-        WHERE family_id = @family AND child_id = @child AND id = ?`,
-      nextIdx, doneAll ? 1 : 0, doneAll ? c.now : null, loaded.sitting.id,
+      `UPDATE child_game_item SET pending_continue = 0
+        WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ? AND idx = ? AND pending_continue = 1
+          AND EXISTS (
+            SELECT 1 FROM child_game_sitting s
+             WHERE s.family_id = @family AND s.child_id = @child AND s.id = child_game_item.sitting_id
+               AND s.current_index = ?
+          )`,
+      loaded.sitting.id, target.item_id, curIdx, nextIdx,
     ),
   ];
   if (doneAll) {
     stmts.push(c.q.stmt(
       `UPDATE child_game_resume_pass SET revoked_at = COALESCE(revoked_at, ?)
-        WHERE family_id = @family AND child_id = @child AND sitting_id = ?`,
+        WHERE family_id = @family AND child_id = @child AND sitting_id = ?
+          AND EXISTS (
+            SELECT 1 FROM child_game_sitting s
+             WHERE s.family_id = @family AND s.child_id = @child AND s.id = child_game_resume_pass.sitting_id
+               AND s.finished = 1
+          )`,
       c.now, loaded.sitting.id,
     ));
   }
-  await c.q.batch(stmts);
-  return replayStartReply(c, await loadChildSitting(c.q, loaded.sitting.id));
+  const results = await c.q.batch(stmts);
+  if (results[0]?.meta?.changes === 1) {
+    return replayStartReply(c, await loadChildSitting(c.q, loaded.sitting.id));
+  }
+  const after = await loadChildSitting(c.q, loaded.sitting.id);
+  const afterTarget = after.items.find((it) => it.item_id === itemId);
+  if (afterTarget?.worked_json && (afterTarget.idx < after.sitting.current_index || after.sitting.finished === 1)) {
+    return replayStartReply(c, after, { replayed: true });
+  }
+  if (after.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
+  throw new HttpError(409, 'not_pending_continue');
 }
 
 async function skipTimeout(c) {
@@ -465,12 +345,25 @@ async function skipTimeout(c) {
   const loaded = await loadChildSitting(c.q, c.params.id);
   if (loaded.sitting.finished === 1 || loaded.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
   const item = loaded.items.find((it) => it.idx === loaded.sitting.current_index);
-  if (!item || item.item_id !== itemId || item.settled === 1) throw new HttpError(409, 'not_the_current_item');
-  await c.q.run(
+  if (!item || item.item_id !== itemId || item.settled === 1 || item.pending_continue === 1) {
+    throw new HttpError(409, 'not_the_current_item');
+  }
+  const meta = await c.q.run(
     `UPDATE child_game_item SET no_clock = 1
-      WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ?`,
+      WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ?
+        AND settled = 0 AND pending_continue = 0
+        AND EXISTS (
+          SELECT 1 FROM child_game_sitting s
+           WHERE s.family_id = @family AND s.child_id = @child AND s.id = child_game_item.sitting_id
+             AND s.finished = 0 AND s.ended_at IS NULL AND s.current_index = child_game_item.idx
+        )`,
     loaded.sitting.id, itemId,
   );
+  if (meta.changes !== 1) {
+    const after = await loadChildSitting(c.q, loaded.sitting.id);
+    if (after.sitting.finished === 1 || after.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
+    throw new HttpError(409, 'not_the_current_item');
+  }
   return { ok: true, itemId, noClock: true };
 }
 
@@ -480,13 +373,37 @@ async function giveHint(c) {
   const loaded = await loadChildSitting(c.q, c.params.id);
   if (loaded.sitting.finished === 1 || loaded.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
   const item = loaded.items.find((it) => it.idx === loaded.sitting.current_index);
-  if (!item || item.item_id !== itemId || item.settled === 1) throw new HttpError(409, 'not_the_current_item');
-  await c.q.run(
+  if (!item || item.item_id !== itemId || item.settled === 1 || item.pending_continue === 1) {
+    throw new HttpError(409, 'not_the_current_item');
+  }
+  const meta = await c.q.run(
     `INSERT OR IGNORE INTO child_game_hint (family_id, child_id, sitting_id, item_id, created_at)
-     VALUES (@family, @child, ?, ?, ?)`,
-    loaded.sitting.id, itemId, c.now,
+     SELECT @family, @child, i.sitting_id, i.item_id, ?
+       FROM child_game_item i
+       JOIN child_game_sitting s
+         ON s.family_id = i.family_id AND s.child_id = i.child_id AND s.id = i.sitting_id
+      WHERE i.family_id = @family AND i.child_id = @child
+        AND i.sitting_id = ? AND i.item_id = ?
+        AND i.settled = 0 AND i.pending_continue = 0
+        AND s.finished = 0 AND s.ended_at IS NULL AND s.current_index = i.idx`,
+    c.now, loaded.sitting.id, itemId,
   );
-  return { text: item.hint ?? null };
+  if (meta.changes === 1) return { text: item.hint ?? null };
+  const stillOpen = await c.q.first(
+    `SELECT i.hint
+       FROM child_game_item i
+       JOIN child_game_sitting s
+         ON s.family_id = i.family_id AND s.child_id = i.child_id AND s.id = i.sitting_id
+      WHERE i.family_id = @family AND i.child_id = @child
+        AND i.sitting_id = ? AND i.item_id = ?
+        AND i.settled = 0 AND i.pending_continue = 0
+        AND s.finished = 0 AND s.ended_at IS NULL AND s.current_index = i.idx`,
+    loaded.sitting.id, itemId,
+  );
+  if (stillOpen) return { text: stillOpen.hint ?? null };
+  const after = await loadChildSitting(c.q, loaded.sitting.id);
+  if (after.sitting.finished === 1 || after.sitting.ended_at !== null) throw new HttpError(409, 'sitting_finished');
+  throw new HttpError(409, 'not_the_current_item');
 }
 
 async function saveDecoration(c) {
@@ -500,79 +417,6 @@ async function saveDecoration(c) {
     raw, loaded.sitting.id,
   );
   return { ok: true };
-}
-
-/** Parent-only read of all game sittings for one child on one lesson version (including stopped/withdrawn). */
-export async function childGameHistory(qChild, lessonRow, keyEntries, lessonMarking) {
-  const sittings = await qChild.all(
-    `SELECT s.*, g.title AS game_title, g.state AS game_state
-       FROM child_game_sitting s
-       JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version
-      WHERE s.family_id = @family AND s.child_id = @child AND s.lesson_id = ? AND s.lesson_version = ?
-      ORDER BY s.created_at, s.id`,
-    lessonRow.lesson_id, lessonRow.version,
-  );
-  if (sittings.length === 0) return [];
-  const out = [];
-  for (const s of sittings) {
-    const items = await qChild.all(
-      'SELECT * FROM child_game_item WHERE family_id = @family AND child_id = @child AND sitting_id = ? ORDER BY idx',
-      s.id,
-    );
-    const tries = await qChild.all(
-      'SELECT * FROM child_game_try WHERE family_id = @family AND child_id = @child AND sitting_id = ? ORDER BY item_id, try_number',
-      s.id,
-    );
-    const hints = new Set(
-      (await qChild.all(
-        'SELECT item_id FROM child_game_hint WHERE family_id = @family AND child_id = @child AND sitting_id = ?',
-        s.id,
-      )).map((h) => h.item_id),
-    );
-    out.push({
-      id: s.id,
-      stageName: s.stage_name,
-      mode: s.mode,
-      gameId: s.game_id,
-      gameVersion: s.game_version,
-      gameTitle: s.game_title,
-      gameWithdrawn: s.game_state === 'withdrawn',
-      finished: s.finished === 1,
-      createdAt: s.created_at,
-      completedAt: s.completed_at,
-      items: items.map((it) => {
-        const data = parseJsonSafe(it.data_json, {});
-        const keyEntry = keyEntries?.[it.identity] ?? null;
-        const itemTries = tries.filter((t) => t.item_id === it.item_id).map((t) => ({
-          tryNumber: t.try_number,
-          value: parseJsonSafe(t.value_json, {}),
-          correct: t.correct === 1,
-          done: t.done === 1,
-          scored: t.scored === 1,
-          assisted: t.assisted === 1,
-          worked: parseJsonSafe(t.worked_json, null),
-          at: t.created_at,
-        }));
-        const answerInfo = keyEntry && lessonMarking?.TYPES?.[it.item_type]
-          ? workedAnswer({ itemType: it.item_type, data, keyEntry, value: {}, correct: false })
-          : null;
-        return {
-          idx: it.idx,
-          itemId: it.item_id,
-          identity: it.identity,
-          itemType: it.item_type,
-          prompt: it.prompt,
-          data,
-          answerText: answerInfo?.answerText ?? '',
-          explanation: typeof keyEntry?.explanation === 'string' ? keyEntry.explanation : '',
-          hintUsed: hints.has(it.item_id),
-          noClock: it.no_clock === 1,
-          tries: itemTries,
-        };
-      }),
-    });
-  }
-  return out;
 }
 
 export function registerChildGameSittings({ route: plainRoute, STUDENT }) {

@@ -170,7 +170,10 @@ WHEN NEW.id IS NOT OLD.id
   OR NEW.seed IS NOT OLD.seed
   OR NEW.item_count IS NOT OLD.item_count
   OR NEW.created_at IS NOT OLD.created_at
-  OR (OLD.finished = 1 AND NEW.finished <> 1)
+  OR NEW.current_index < OLD.current_index
+  OR NEW.current_index > NEW.item_count
+  OR (OLD.finished = 1 AND (NEW.finished <> 1 OR NEW.current_index <> OLD.current_index))
+  OR (OLD.ended_at IS NOT NULL AND NEW.current_index <> OLD.current_index)
 BEGIN SELECT RAISE(ABORT, 'a child game sitting cannot change ownership, pin, or undo completion'); END;
 
 CREATE TRIGGER child_game_sitting_keep
@@ -203,6 +206,41 @@ BEGIN SELECT RAISE(ABORT, 'child game start keys are append-only'); END;
 CREATE TRIGGER child_game_item_no_delete
 BEFORE DELETE ON child_game_item
 BEGIN SELECT RAISE(ABORT, 'child game items are append-only'); END;
+
+CREATE TRIGGER child_game_item_settled_frozen
+BEFORE UPDATE ON child_game_item
+WHEN OLD.settled = 1 AND (
+  NEW.family_id IS NOT OLD.family_id
+  OR NEW.child_id IS NOT OLD.child_id
+  OR NEW.sitting_id IS NOT OLD.sitting_id
+  OR NEW.idx IS NOT OLD.idx
+  OR NEW.item_id IS NOT OLD.item_id
+  OR NEW.tries_used IS NOT OLD.tries_used
+  OR NEW.no_clock IS NOT OLD.no_clock
+  OR NEW.settled <> 1
+  OR NEW.worked_json IS NOT OLD.worked_json
+  OR NOT (OLD.pending_continue = 1 AND NEW.pending_continue = 0)
+)
+BEGIN SELECT RAISE(ABORT, 'settled child game items cannot be modified'); END;
+
+CREATE TRIGGER child_game_hint_current_open
+BEFORE INSERT ON child_game_hint
+WHEN NOT EXISTS (
+  SELECT 1
+    FROM child_game_sitting s
+    JOIN child_game_item i
+      ON i.family_id = s.family_id AND i.child_id = s.child_id AND i.sitting_id = s.id
+   WHERE s.family_id = NEW.family_id
+     AND s.child_id = NEW.child_id
+     AND s.id = NEW.sitting_id
+     AND s.finished = 0
+     AND s.ended_at IS NULL
+     AND i.item_id = NEW.item_id
+     AND i.idx = s.current_index
+     AND i.settled = 0
+     AND i.pending_continue = 0
+)
+BEGIN SELECT RAISE(ABORT, 'child game hint requires an open current unsettled item'); END;
 
 CREATE TRIGGER child_game_hint_no_update
 BEFORE UPDATE ON child_game_hint

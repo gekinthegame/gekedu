@@ -75,6 +75,48 @@ export function sendBundleFile(res, method, { bytes, type, csp = null }) {
   res.end(method === 'HEAD' ? undefined : bytes);
 }
 
+function readThemeAssetHashes(verDir) {
+  const manifestPath = path.join(verDir, 'theme.json');
+  if (!existsSync(manifestPath) || !lstatSync(manifestPath).isFile()) return null;
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  } catch {
+    return 'invalid';
+  }
+  if (!parsed || typeof parsed !== 'object' || !parsed.assets || typeof parsed.assets !== 'object') return null;
+  const assetHashes = new Map();
+  for (const entry of Object.values(parsed.assets)) {
+    if (entry && typeof entry.path === 'string' && typeof entry.sha256 === 'string') {
+      assetHashes.set(entry.path, entry.sha256);
+    }
+  }
+  return assetHashes;
+}
+
+function collectThemeFiles(verDir, assetHashes) {
+  const files = new Map();
+  const walk = (dir, prefix = '') => {
+    for (const name of readdirSync(dir).sort()) {
+      const rel = prefix ? `${prefix}/${name}` : name;
+      const full = path.join(dir, name);
+      const stat = lstatSync(full);
+      if (stat.isSymbolicLink()) continue;
+      if (stat.isDirectory()) { walk(full, rel); continue; }
+      if (!stat.isFile() || !Object.hasOwn(BUNDLE_TYPES, path.extname(name))) continue;
+      const bytes = readFileSync(full);
+      const actualSha = sha256(bytes);
+      const expectedSha = rel === 'theme.json'
+        ? actualSha
+        : (assetHashes ? assetHashes.get(rel) ?? null : actualSha);
+      if (!expectedSha || actualSha !== expectedSha) continue;
+      files.set(rel, { full, expectedSha, type: BUNDLE_TYPES[path.extname(name)] });
+    }
+  };
+  walk(verDir);
+  return files;
+}
+
 /** Load released theme files from assets/themes/<id>/<version>/. Never serves unpublished directories. */
 export function loadThemeAssets(themesDir) {
   const themes = new Map();
@@ -86,43 +128,9 @@ export function loadThemeAssets(themesDir) {
       const verDir = path.join(idDir, ver);
       const vm = /^v?([0-9]+)$/.exec(ver);
       if (!lstatSync(verDir).isDirectory() || !vm) continue;
-      let assetHashes = null;
-      const manifestPath = path.join(verDir, 'theme.json');
-      if (existsSync(manifestPath) && lstatSync(manifestPath).isFile()) {
-        try {
-          const parsed = JSON.parse(readFileSync(manifestPath, 'utf8'));
-          if (parsed && typeof parsed === 'object' && parsed.assets && typeof parsed.assets === 'object') {
-            assetHashes = new Map();
-            for (const entry of Object.values(parsed.assets)) {
-              if (entry && typeof entry.path === 'string' && typeof entry.sha256 === 'string') {
-                assetHashes.set(entry.path, entry.sha256);
-              }
-            }
-          }
-        } catch {
-          continue;
-        }
-      }
-      const files = new Map();
-      const walk = (dir, prefix = '') => {
-        for (const name of readdirSync(dir).sort()) {
-          const rel = prefix ? `${prefix}/${name}` : name;
-          const full = path.join(dir, name);
-          const stat = lstatSync(full);
-          if (stat.isSymbolicLink()) continue;
-          if (stat.isDirectory()) walk(full, rel);
-          else if (stat.isFile() && Object.hasOwn(BUNDLE_TYPES, path.extname(name))) {
-            const bytes = readFileSync(full);
-            const expectedSha = rel === 'theme.json'
-              ? sha256(bytes)
-              : (assetHashes ? assetHashes.get(rel) ?? null : sha256(bytes));
-            if (!expectedSha || sha256(bytes) !== expectedSha) continue;
-            files.set(rel, { full, expectedSha, type: BUNDLE_TYPES[path.extname(name)] });
-          }
-        }
-      };
-      walk(verDir);
-      themes.set(`${id}.${Number(vm[1])}`, files);
+      const assetHashes = readThemeAssetHashes(verDir);
+      if (assetHashes === 'invalid') continue;
+      themes.set(`${id}.${Number(vm[1])}`, collectThemeFiles(verDir, assetHashes));
     }
   }
   return themes;
