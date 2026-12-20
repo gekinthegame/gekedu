@@ -1,6 +1,6 @@
 // Checks one lesson version's folder against the lesson format (docs/LESSON_FORMAT_SPEC.md).
 // Read-only. The rules run in tiers; a later tier runs only when every earlier tier found nothing.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFolder, fileProblem, identityOf, MAX_FILES } from './folder.mjs';
@@ -21,9 +21,39 @@ export const CHECKER = 'gek-lesson-check/3';
 export const PRINT_RULES_SHA256 = '86c1270c0c500bd07443028ce5e251c48c77e37ed33ef5f3ab28c2bf24de2a37';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** The standards a lesson may name, by key (inputs/standards/standards.json). */
-export function loadStandards(file = path.join(ROOT, 'inputs', 'standards', 'standards.json')) {
-  return new Map(JSON.parse(readFileSync(file, 'utf8')).map((s) => [s.key, s]));
+/**
+ * The standards files, in the order they are read: the retained Grade 2 list (standards.json) first,
+ * then each `<subject>-standards.json` in the folders grade-k and grade-1 to grade-5 beside it, by folder
+ * name and then file name. A folder or file with any other name, such as a backup, is not read.
+ */
+export function standardsFiles(dir = path.join(ROOT, 'inputs', 'standards')) {
+  const files = [path.join(dir, 'standards.json')];
+  const grades = readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && /^grade-(k|[1-5])$/.test(e.name)).map((e) => e.name).sort();
+  for (const grade of grades) {
+    const subjects = readdirSync(path.join(dir, grade), { withFileTypes: true }).filter((e) => e.isFile() && /^[a-z]+(-[a-z]+)*-standards\.json$/.test(e.name));
+    for (const name of subjects.map((e) => e.name).sort()) files.push(path.join(dir, grade, name));
+  }
+  return files;
+}
+
+/** One standards row as text that is the same whatever order its fields were written in. */
+export const rowText = (row) => JSON.stringify(Object.fromEntries(Object.entries(row).sort(([a], [b]) => (a < b ? -1 : 1))));
+
+/**
+ * The standards a lesson may name, by key. With no file named, every file of standardsFiles() is read.
+ * A key shared by two files, such as a K-12 proficiency code, must be the same row in both: the row read
+ * first is kept, and a different definition of the same key stops the load, naming both files.
+ */
+export function loadStandards(file) {
+  const all = new Map();
+  const from = new Map();
+  for (const one of file ? [file] : standardsFiles()) {
+    for (const s of JSON.parse(readFileSync(one, 'utf8'))) {
+      if (!all.has(s.key)) { all.set(s.key, s); from.set(s.key, one); }
+      else if (rowText(all.get(s.key)) !== rowText(s)) throw new Error(`the standard ${s.key} is defined differently in ${from.get(s.key)} and ${one}`);
+    }
+  }
+  return all;
 }
 
 function folderFiles(ctx, bad) {
