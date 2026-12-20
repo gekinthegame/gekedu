@@ -165,21 +165,53 @@ test('L5C-I3: concurrent identical retry replays winner, reused ID returns 409, 
   assert.equal(comp.late.json.error, 'pending_continue');
   assert.equal((await fx.studentA1.post(`/api/student/game-sittings/${sid}/continue`, { itemId: questionId })).json.sitting.finished, true);
 
-  const errStart = (await fx.studentA1.post(`/api/student/worksheets/${LESSON_ENC}/1/game-sittings`, { stage: 'stage-1', mode: 'fast', startKey: randomUUID() })).json.sitting;
-  const dbErr = new LocalD1(path.join(fx.server.dataDir, 'gek.sqlite'));
-  dbErr.batch = async () => { throw new Error('simulated disk I/O error'); };
-  try {
-    const res = await callWithDb(dbErr, 'POST', `/api/student/game-sittings/${errStart.id}/attempts`, { attemptId: randomUUID(), itemId: errStart.item.itemId, value: { number: 11 } });
-    assert.equal(res.status, 500);
-  } finally { dbErr.close(); }
-  await fx.studentA1.post(`/api/student/game-sittings/${errStart.id}/attempts`, { attemptId: randomUUID(), itemId: errStart.item.itemId, value: { number: 42 } });
+  // Competing try while item stays open (try 1 vs try 1) produces durable try_conflict (409).
+  const openStart = (await fx.studentA1.post(`/api/student/worksheets/${LESSON_ENC}/1/game-sittings`, { stage: 'stage-1', mode: 'fast', startKey: randomUUID() })).json.sitting;
+  const openComp = await withPausedBatch('POST', `/api/student/game-sittings/${openStart.id}/attempts`,
+    { attemptId: randomUUID(), itemId: openStart.item.itemId, value: { number: 11 } },
+    () => fx.studentA1.post(`/api/student/game-sittings/${openStart.id}/attempts`, { attemptId: randomUUID(), itemId: openStart.item.itemId, value: { number: 12 } }));
+  assert.equal(openComp.late.status, 409);
+  assert.equal(openComp.late.json.error, 'try_conflict');
+  await fx.studentA1.post(`/api/student/game-sittings/${openStart.id}/attempts`, { attemptId: randomUUID(), itemId: openStart.item.itemId, value: { number: 42 } });
+
+  // Storage aborts / unrelated constraints / synthetic abort text with NO competing write stay 500,
+  // and retrying under the exact same attemptId after fault removal succeeds cleanly as try 1.
+  const storageErrors = [
+    'simulated disk I/O error',
+    'SQLITE_ABORT, query aborted',
+    'operation aborted by storage service',
+    'FOREIGN KEY constraint failed',
+    'invalid child game attempt state',
+  ];
+  for (const msg of storageErrors) {
+    const errStart = (await fx.studentA1.post(`/api/student/worksheets/${LESSON_ENC}/1/game-sittings`, { stage: 'stage-1', mode: 'fast', startKey: randomUUID() })).json.sitting;
+    const sameAttemptId = randomUUID();
+    const dbErr = new LocalD1(path.join(fx.server.dataDir, 'gek.sqlite'));
+    dbErr.batch = async () => { throw new Error(msg); };
+    try {
+      const res = await callWithDb(dbErr, 'POST', `/api/student/game-sittings/${errStart.id}/attempts`, {
+        attemptId: sameAttemptId, itemId: errStart.item.itemId, value: { number: 42 },
+      });
+      assert.equal(res.status, 500, `expected 500 for "${msg}", got ${res.status}`);
+    } finally { dbErr.close(); }
+    const retry = await fx.studentA1.post(`/api/student/game-sittings/${errStart.id}/attempts`, {
+      attemptId: sameAttemptId, itemId: errStart.item.itemId, value: { number: 42 },
+    });
+    assert.equal(retry.status, 200, `retry after "${msg}" must succeed`);
+    assert.equal(retry.json.tryNumber, 1, `retry after "${msg}" must be try 1`);
+    assert.equal(retry.json.correct, true);
+  }
 });
 
-test('L5C-I4: validGameAttemptReceipt enforces all 24 combinations and complete worked variants/limits', () => {
-  const op = { opId: randomUUID(), kind: 'game-attempt', sessionId: randomUUID(), body: { attemptId: '', itemId: 'g-1-x', value: { number: 42 } } };
-  op.body.attemptId = op.opId;
+test('L5C-I4: validGameAttemptReceipt enforces all 24 combinations, value variants, and worked consistency', () => {
+  const mkOp = (value) => {
+    const opId = randomUUID();
+    return { opId, kind: 'game-attempt', sessionId: randomUUID(), body: { attemptId: opId, itemId: 'g-1-x', value } };
+  };
   const who = 'fam1.child1';
-  const base = { saved: true, owner: who, sittingId: op.sessionId, attemptId: op.opId, itemId: op.body.itemId };
+  const baseFor = (op) => ({ saved: true, owner: who, sittingId: op.sessionId, attemptId: op.opId, itemId: op.body.itemId });
+  const numOp = mkOp({ number: 42 });
+  const base = baseFor(numOp);
   const rightWorked = { kind: 'right-number', sum: '42', answerText: '42', explanation: 'Because 40 + 2 = 42.', gameMessage: '42' };
   const wrongWorked = { kind: 'reveal-number', sum: '42', answerText: '42', explanation: 'Because 40 + 2 = 42.', gameMessage: '42' };
 
@@ -190,33 +222,56 @@ test('L5C-I4: validGameAttemptReceipt enforces all 24 combinations and complete 
           const worked = done ? (correct ? rightWorked : wrongWorked) : undefined;
           const reveal = done ? '42' : undefined;
           const expectOk = done === (correct || tryNumber === 3) && pendingContinue === (!correct && done);
-          assert.equal(validGameAttemptReceipt({ ...base, tryNumber, correct, done, pendingContinue, worked, reveal }, op, who), expectOk);
+          assert.equal(validGameAttemptReceipt({ ...base, tryNumber, correct, done, pendingContinue, worked, reveal }, numOp, who), expectOk);
         }
       }
     }
   }
-  for (const kind of ['child-build', 'right-number', 'right-choice']) {
-    assert.equal(validGameAttemptReceipt({ ...base, tryNumber: 1, correct: true, done: true, pendingContinue: false, worked: { kind, sum: '42', answerText: '42', explanation: '', gameMessage: '42' }, reveal: '42' }, op, who), true);
-  }
-  for (const kind of ['one-way', 'reveal-number', 'reveal-choice']) {
-    assert.equal(validGameAttemptReceipt({ ...base, tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind, sum: '42', answerText: '42', explanation: '', gameMessage: null } }, op, who), true);
-  }
-  const badCases = [
-    { worked: { answerText: '' } },
-    { worked: { ...wrongWorked, answerText: '' }, reveal: '42' },
-    { worked: { ...wrongWorked, answerText: '   ' }, reveal: '42' },
-    { worked: { ...wrongWorked, kind: 'right-number' }, reveal: '42' },
-    { worked: { ...wrongWorked, sum: '' }, reveal: '42' },
-    { worked: { ...wrongWorked, explanation: 123 }, reveal: '42' },
-    { worked: { ...wrongWorked, explanation: 'x'.repeat(601) }, reveal: '42' },
-    { worked: { ...wrongWorked, gameMessage: 'x'.repeat(201) }, reveal: 'x'.repeat(201) },
-    { worked: { ...wrongWorked, gameMessage: 42 }, reveal: 42 },
-    { worked: { ...wrongWorked, gameMessage: '42' }, reveal: undefined },
-    { worked: { ...wrongWorked, gameMessage: null }, reveal: '42' },
-    { worked: { ...wrongWorked, gameMessage: undefined }, reveal: undefined },
+
+  // Real per-type worked variants matching api/src/game-worked.js (short + long null-message cases).
+  const buildOp = mkOp({ hundreds: 1, tens: 2, ones: 7 });
+  const zeroBuildOp = mkOp({ hundreds: 0, tens: 0, ones: 0 });
+  const choiceOp = mkOp({ option: 'o2' });
+  const longChoice = 'A'.repeat(205);
+  const longOneWaySum = '1'.repeat(195);
+  const validPerType = [
+    [buildOp, { tryNumber: 1, correct: true, done: true, pendingContinue: false, worked: { kind: 'child-build', sum: '100 + 20 + 7 = 127', answerText: '100 + 20 + 7 = 127', explanation: '', gameMessage: '100 + 20 + 7 = 127' }, reveal: '100 + 20 + 7 = 127' }],
+    [zeroBuildOp, { tryNumber: 1, correct: true, done: true, pendingContinue: false, worked: { kind: 'child-build', sum: '0 = 0', answerText: '0 = 0', explanation: '', gameMessage: '0 = 0' }, reveal: '0 = 0' }],
+    [buildOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind: 'one-way', sum: '100 + 20 + 7 = 127', answerText: 'One way: 100 + 20 + 7 = 127', explanation: '', gameMessage: 'One way: 100 + 20 + 7 = 127' }, reveal: 'One way: 100 + 20 + 7 = 127' }],
+    [buildOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind: 'one-way', sum: longOneWaySum, answerText: `One way: ${longOneWaySum}`, explanation: '', gameMessage: null } }],
+    [choiceOp, { tryNumber: 1, correct: true, done: true, pendingContinue: false, worked: { kind: 'right-choice', sum: 'Metal melts ice faster.', answerText: 'Metal melts ice faster.', explanation: '', gameMessage: 'Metal melts ice faster.' }, reveal: 'Metal melts ice faster.' }],
+    [choiceOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind: 'reveal-choice', sum: longChoice, answerText: longChoice, explanation: '', gameMessage: null } }],
+    [mkOp({ number: 13 }), { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: wrongWorked, reveal: '42' }],
   ];
-  for (const bad of badCases) {
-    assert.equal(validGameAttemptReceipt({ ...base, tryNumber: 3, correct: false, done: true, pendingContinue: true, ...bad }, op, who), false);
+  for (const [opCase, receipt] of validPerType) {
+    assert.equal(validGameAttemptReceipt({ ...baseFor(opCase), ...receipt }, opCase, who), true);
+  }
+
+  const badCases = [
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { answerText: '' } }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, answerText: '' }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, answerText: '   ' }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, answerText: '4' }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, sum: '4' }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, kind: 'right-number' }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, kind: 'reveal-choice' }, reveal: '42' }],
+    [numOp, { tryNumber: 1, correct: true, done: true, pendingContinue: false, worked: { ...rightWorked, sum: '99', answerText: '99', gameMessage: '99' }, reveal: '99' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, sum: '' }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, explanation: 123 }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, explanation: 'x'.repeat(601) }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, sum: 'x'.repeat(201), answerText: 'x'.repeat(201), gameMessage: 'x'.repeat(201) }, reveal: 'x'.repeat(201) }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, gameMessage: 42 }, reveal: 42 }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, gameMessage: '42' }, reveal: undefined }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, gameMessage: null }, reveal: undefined }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, gameMessage: null }, reveal: '42' }],
+    [numOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { ...wrongWorked, gameMessage: undefined }, reveal: undefined }],
+    [buildOp, { tryNumber: 1, correct: true, done: true, pendingContinue: false, worked: { kind: 'child-build', sum: '100 + 27 = 127', answerText: '100 + 27 = 127', explanation: '', gameMessage: '100 + 27 = 127' }, reveal: '100 + 27 = 127' }],
+    [buildOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind: 'one-way', sum: '100 + 20 + 7 = 127', answerText: '100 + 20 + 7 = 127', explanation: '', gameMessage: '100 + 20 + 7 = 127' }, reveal: '100 + 20 + 7 = 127' }],
+    [choiceOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind: 'reveal-choice', sum: longChoice, answerText: longChoice, explanation: '', gameMessage: null }, reveal: longChoice }],
+    [choiceOp, { tryNumber: 3, correct: false, done: true, pendingContinue: true, worked: { kind: 'reveal-number', sum: '42', answerText: '42', explanation: '', gameMessage: '42' }, reveal: '42' }],
+  ];
+  for (const [opCase, bad] of badCases) {
+    assert.equal(validGameAttemptReceipt({ ...baseFor(opCase), ...bad }, opCase, who), false);
   }
 });
 

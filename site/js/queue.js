@@ -32,25 +32,49 @@ export function wellFormed(op) {
     && plain(answer) && (clientAt === undefined || clientAt === null || Number.isSafeInteger(clientAt));
 }
 
-const RIGHT_WORKED_KINDS = new Set(['child-build', 'right-number', 'right-choice']);
-const WRONG_WORKED_KINDS = new Set(['one-way', 'reveal-number', 'reveal-choice']);
 const MAX_EXPLANATION_CHARS = 600;
 const MAX_GAME_MESSAGE_CHARS = 200;
 
-function validWorkedAnswer(worked, correct, reveal) {
-  if (!plain(worked)) return false;
-  const allowedKinds = correct ? RIGHT_WORKED_KINDS : WRONG_WORKED_KINDS;
-  if (typeof worked.kind !== 'string' || !allowedKinds.has(worked.kind)) return false;
-  if (typeof worked.sum !== 'string' || worked.sum.trim().length === 0) return false;
-  if (typeof worked.answerText !== 'string' || worked.answerText.trim().length === 0) return false;
-  if (typeof worked.explanation !== 'string' || worked.explanation.length > MAX_EXPLANATION_CHARS) return false;
-  const msg = worked.gameMessage;
-  if (msg === null) return reveal === undefined;
-  if (typeof msg === 'string' && msg.length > 0 && msg.length <= MAX_GAME_MESSAGE_CHARS) return reveal === msg;
-  return false;
+function formatBuildValueSum(value) {
+  const total = 100 * value.hundreds + 10 * value.tens + value.ones;
+  const terms = [value.hundreds * 100, value.tens * 10, value.ones].filter((n) => n > 0);
+  return `${terms.length > 0 ? terms.join(' + ') : '0'} = ${total}`;
 }
 
-/** Strict bound receipt check before settling or deleting a queued game-attempt (L5C-D3). */
+function submittedValueSpec(value) {
+  if (!plain(value)) return null;
+  const keys = Object.keys(value).sort().join(',');
+  if (keys === 'number' && Number.isSafeInteger(value.number) && value.number >= 0) {
+    return { rightKind: 'right-number', wrongKind: 'reveal-number', rightSum: String(value.number) };
+  }
+  if (keys === 'hundreds,ones,tens'
+    && ['hundreds', 'tens', 'ones'].every((k) => Number.isSafeInteger(value[k]) && value[k] >= 0)) {
+    return { rightKind: 'child-build', wrongKind: 'one-way', rightSum: formatBuildValueSum(value) };
+  }
+  if (keys === 'option' && typeof value.option === 'string' && value.option.trim().length > 0) {
+    return { rightKind: 'right-choice', wrongKind: 'reveal-choice', rightSum: null };
+  }
+  return null;
+}
+
+function validWorkedAnswer(worked, value, correct, reveal) {
+  if (!plain(worked)) return false;
+  const spec = submittedValueSpec(value);
+  if (!spec) return false;
+  const expectedKind = correct ? spec.rightKind : spec.wrongKind;
+  if (worked.kind !== expectedKind) return false;
+  if (typeof worked.sum !== 'string' || worked.sum.trim().length === 0) return false;
+  if (correct && spec.rightSum !== null && worked.sum !== spec.rightSum) return false;
+  const expectedAnswerText = expectedKind === 'one-way' ? `One way: ${worked.sum}` : worked.sum;
+  if (worked.answerText !== expectedAnswerText) return false;
+  if (typeof worked.explanation !== 'string' || worked.explanation.length > MAX_EXPLANATION_CHARS) return false;
+  if (expectedAnswerText.length <= MAX_GAME_MESSAGE_CHARS) {
+    return worked.gameMessage === expectedAnswerText && reveal === expectedAnswerText;
+  }
+  return worked.gameMessage === null && reveal === undefined;
+}
+
+/** Strict bound receipt check before settling or deleting a queued game-attempt (L5C-D3, L5C-I4). */
 export function validGameAttemptReceipt(reply, op, who) {
   if (!plain(reply) || !plain(op) || typeof who !== 'string' || who.length === 0) return false;
   if (reply.saved !== true || reply.owner !== who || reply.sittingId !== op.sessionId) return false;
@@ -60,7 +84,7 @@ export function validGameAttemptReceipt(reply, op, who) {
   if (reply.done !== (reply.correct || reply.tryNumber === 3)) return false;
   if (reply.pendingContinue !== (!reply.correct && reply.done)) return false;
   if (!reply.done) return reply.worked === undefined && reply.reveal === undefined;
-  return validWorkedAnswer(reply.worked, reply.correct, reply.reveal);
+  return validWorkedAnswer(reply.worked, op.body?.value, reply.correct, reply.reveal);
 }
 
 /** JSON with every object's keys in sorted order, so equal content always gives equal text. */

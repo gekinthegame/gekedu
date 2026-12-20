@@ -14,8 +14,11 @@ import {
 
 export { practiceStagesOf, childGameHistory } from './child-game-views.js';
 
-const KNOWN_CONFLICT_RE = /constraint|abort|unique|invalid child game attempt state|start key must match|a child game sitting requires|cannot change ownership, pin|child game hint requires|settled child game items/i;
-const isConflict = (err) => KNOWN_CONFLICT_RE.test(String(err?.message));
+const START_CONFLICT_RE = /UNIQUE constraint failed:\s*child_game_(?:start_key|sitting)\.|start key must match its sitting target and mode|a child game sitting requires an approved lesson and active released game/i;
+const START_NOT_OFFERED_RE = /a child game sitting requires an approved lesson and active released game/i;
+const ATTEMPT_CONFLICT_RE = /UNIQUE constraint failed:\s*child_game_try\.|invalid child game attempt state/i;
+const isStartConflict = (err) => START_CONFLICT_RE.test(String(err?.message));
+const isAttemptConflict = (err) => ATTEMPT_CONFLICT_RE.test(String(err?.message));
 
 async function readMappedStart(q, startKey) {
   return q.first(
@@ -135,10 +138,10 @@ async function startSitting(c) {
     const existing = await resolveStartKeyOrJoin(c, target);
     if (existing) return existing;
   } catch (err) {
-    if (err instanceof HttpError || !isConflict(err)) throw err;
+    if (err instanceof HttpError || !isStartConflict(err)) throw err;
     const retried = await resolveStartKeyOrJoin(c, target);
     if (retried) return retried;
-    throw new HttpError(409, 'sitting_already_open');
+    throw err;
   }
 
   const { lesson, game, lessonJson, targetStage } = await loadApprovedGameAndStage(c, lessonId, version, stage);
@@ -150,10 +153,11 @@ async function startSitting(c) {
   try {
     await c.q.batch(stmts);
   } catch (err) {
-    if (!isConflict(err)) throw err;
+    if (!isStartConflict(err)) throw err;
     const retried = await resolveStartKeyOrJoin(c, target);
     if (retried) return retried;
-    throw new HttpError(409, 'game_not_offered');
+    if (START_NOT_OFFERED_RE.test(String(err?.message))) throw new HttpError(409, 'game_not_offered');
+    throw err;
   }
   return replayStartReply(c, await loadChildSitting(c.q, sittingId));
 }
@@ -210,7 +214,7 @@ function buildAttemptWrite(c, { loaded, itemId, attemptId, value, canonicalValue
   return stmts;
 }
 
-async function resolveAttemptConflict(c, loaded, attemptId, itemId, canonicalValue) {
+async function resolveAttemptConflict(c, { loaded, item, tryNumber, hadHint, attemptId, itemId, canonicalValue, cause }) {
   const raced = await lookupAttemptReceipt(c, loaded.sitting.id, attemptId, itemId, canonicalValue);
   if (raced) return raced;
   const after = await loadChildSitting(c.q, loaded.sitting.id);
@@ -218,7 +222,18 @@ async function resolveAttemptConflict(c, loaded, attemptId, itemId, canonicalVal
   const nowItem = after.items.find((it) => it.idx === after.sitting.current_index);
   if (nowItem?.pending_continue === 1) throw new HttpError(409, 'pending_continue');
   if (!nowItem || nowItem.item_id !== itemId || nowItem.settled === 1) throw new HttpError(409, 'wrong_item');
-  throw new HttpError(409, 'try_conflict');
+  const winnerTry = await c.q.first(
+    'SELECT attempt_id FROM child_game_try WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ? AND try_number = ?',
+    loaded.sitting.id, itemId, tryNumber,
+  );
+  const nowHint = Boolean(await c.q.first(
+    'SELECT 1 AS x FROM child_game_hint WHERE family_id = @family AND child_id = @child AND sitting_id = ? AND item_id = ?',
+    loaded.sitting.id, itemId,
+  ));
+  if (nowItem.tries_used !== item.tries_used || winnerTry || nowHint !== hadHint) {
+    throw new HttpError(409, 'try_conflict');
+  }
+  throw cause;
 }
 
 async function recordAttempt(c) {
@@ -265,8 +280,10 @@ async function recordAttempt(c) {
   try {
     await c.q.batch(stmts);
   } catch (err) {
-    if (!isConflict(err)) throw err;
-    return resolveAttemptConflict(c, loaded, attemptId, itemId, canonicalValue);
+    if (!isAttemptConflict(err)) throw err;
+    return resolveAttemptConflict(c, {
+      loaded, item, tryNumber, hadHint: Boolean(hintRow), attemptId, itemId, canonicalValue, cause: err,
+    });
   }
   return receiptFromTry(c, {
     sitting_id: loaded.sitting.id, attempt_id: attemptId, item_id: itemId, try_number: tryNumber,

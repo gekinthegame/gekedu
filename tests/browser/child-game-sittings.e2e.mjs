@@ -181,21 +181,22 @@ try {
     await page.waitFor(`.game-continue[data-sitting="${mainSittingId}"]`);
   });
 
-  await step('L5C-I4: third-miss worked={answerText:""} with all bindings keeps waiting queue entry until valid retry', async () => {
+  await step('L5C-I4: contradictory third-miss worked.answerText keeps exact original ID and value waiting until valid retry', async () => {
     await page.click(`.game-continue[data-sitting="${mainSittingId}"]`);
     await waitForFramePrompt(page, /127|hundreds|tens|Build/i);
     await page.eval(`(() => {
       const normal = window.fetch.bind(window);
       window.__origFetch = normal;
       window.__seenAttempts = 0;
-      window.fetch = async (url, ...args) => {
-        const res = await normal(url, ...args);
+      window.fetch = async (url, init, ...rest) => {
+        const res = await normal(url, init, ...rest);
         if (!String(url).endsWith('/attempts') || !res.ok) return res;
         window.__seenAttempts += 1;
+        const reqBody = typeof init?.body === 'string' ? JSON.parse(init.body) : null;
         const body = await res.clone().json();
         if (!body.done) return res;
-        body.worked = { answerText: '' };
-        delete body.reveal;
+        window.__tamperedReq = reqBody;
+        body.worked = { ...body.worked, answerText: 'One way: 4' };
         return new Response(JSON.stringify(body), { status: res.status, headers: res.headers });
       };
       return true;
@@ -207,16 +208,22 @@ try {
     }
     await page.waitForText('#notice', /waiting to be sent/i);
     assert.equal(await page.eval("document.getElementById('worked-continue')?.offsetWidth > 0"), false);
+    assert.equal(await page.eval("document.getElementById('worked-answer')?.textContent?.includes('4')"), false);
     const waiting = await readWaitingGameAttempts(page);
-    assert.equal(waiting.length, 1, 'incomplete worked payload must keep game-attempt waiting');
-    assert.ok(waiting[0].opId);
+    assert.equal(waiting.length, 1, 'contradictory worked payload must keep game-attempt waiting');
+    const tamperedReq = await page.eval('window.__tamperedReq');
+    assert.equal(waiting[0].opId, tamperedReq.attemptId, 'must preserve exact original attemptId');
+    assert.deepEqual(waiting[0].value, tamperedReq.value, 'must preserve exact submitted value');
 
-    // Valid retry via lesson-home flush clears the exact queued attempt cleanly.
+    // Valid retry via lesson-home flush replays the exact original attemptId once and clears the queue.
     await page.eval('window.fetch = window.__origFetch; true');
     await page.click('#leave');
     await page.waitForText('#student-hello', /Hello, Adabelle!/);
     const afterFlush = await readWaitingGameAttempts(page);
     assert.equal(afterFlush.length, 0, 'valid retry must settle and clear queued attempt');
+    const afterSitting = await page.eval(`fetch(${JSON.stringify(`${server.apiOrigin}/api/student/game-sittings/${mainSittingId}`)}, { credentials: 'include' }).then((r) => r.json())`);
+    assert.equal(afterSitting.sitting.pendingContinue, true);
+    assert.equal(afterSitting.sitting.worked.answerText, 'One way: 100 + 20 + 7 = 127');
   });
 
   await step('Bonus timeout persists no_clock across reload, then withdrawn-game reload works via /resume/<pass>/', async () => {
