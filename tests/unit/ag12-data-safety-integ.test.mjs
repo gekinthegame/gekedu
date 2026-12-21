@@ -45,7 +45,8 @@ async function seedChildSitting(fx, student, childId) {
     attemptId: randomUUID(), itemId: item.itemId, value: badValue,
   });
   assert.equal(att.status, 200, JSON.stringify(att.json));
-  const passHash = sha256Hex(Buffer.from(`pass-${childId}-${randomUUID()}`, 'utf8'));
+  const rawPass = `pass-${childId}-${randomUUID()}`;
+  const passHash = sha256Hex(Buffer.from(rawPass, 'utf8'));
   const sess = readDb(fx.server, (db) => db.prepare("SELECT token_hash, expires_at FROM session WHERE role = 'student' AND child_id = ? LIMIT 1").get(childId));
   writeDb(fx.server, (db) => {
     db.prepare(
@@ -55,7 +56,7 @@ async function seedChildSitting(fx, student, childId) {
        VALUES (?, ?, ?, ?, ?, 'standin', 1, ?, 'test-theme', 1, ?, ?, NULL)`,
     ).run(passHash, fx.famA.familyId, childId, sitting.id, sess.token_hash, fx.g1Sha, Date.now(), sess.expires_at);
   });
-  return sitting.id;
+  return { sittingId: sitting.id, passHash, rawPass };
 }
 
 function countByChild(server, childId) {
@@ -78,8 +79,29 @@ test('AG-11 + AG-12: 6 child_game_* delete guards stay strict yet allow authoriz
     withSecondFamily: true,
   });
   try {
-    await seedChildSitting(fx, fx.studentA1, fx.childA1);
-    await seedChildSitting(fx, fx.studentA2, fx.childA2);
+    const s1 = await seedChildSitting(fx, fx.studentA1, fx.childA1);
+    const s2 = await seedChildSitting(fx, fx.studentA2, fx.childA2);
+
+    const beforeExport = await fx.famA.parent.get('/api/parent/export');
+    assert.equal(beforeExport.status, 200);
+    const workA1 = await fx.famA.parent.get(`/api/parent/children/${fx.childA1}/child-lessons/${LESSON_ENC}/1/work`);
+    assert.equal(workA1.status, 200);
+    const expSittings = beforeExport.json.gameSittings;
+    assert.equal(expSittings.length, 2, 'export includes both siblings game sittings');
+    const expA1 = expSittings.find((s) => s.id === s1.sittingId);
+    const expA2 = expSittings.find((s) => s.id === s2.sittingId);
+    assert.ok(expA1 && expA2);
+    assert.equal(expA1.id, workA1.json.gameSittings[0].id);
+    assert.equal(expA1.items[0].hintUsed, true);
+    assert.equal(expA1.items[0].tries.length, 1);
+    assert.equal(expA1.items[0].tries[0].assisted, true);
+    const serialized = JSON.stringify(beforeExport.json);
+    for (const secret of [s1.passHash, s1.rawPass, s2.passHash, s2.rawPass, 'startKey', 'start_key', 'canonical_value', 'attemptId', 'attempt_id', '"seed"']) {
+      assert.equal(serialized.includes(secret), false, `export must omit ${secret}`);
+    }
+    const famBExport = await fx.famB.parent.get('/api/parent/export');
+    assert.equal(famBExport.status, 200);
+    assert.deepEqual(famBExport.json.gameSittings, [], 'other family export sees no famA game sittings');
 
     const beforeA1 = countByChild(fx.server, fx.childA1);
     const beforeA2 = countByChild(fx.server, fx.childA2);
@@ -116,6 +138,9 @@ test('AG-11 + AG-12: 6 child_game_* delete guards stay strict yet allow authoriz
     assert.equal(finishChild.status, 200, JSON.stringify(finishChild.json));
     for (const t of GAME_TABLES) assert.equal(countByChild(fx.server, fx.childA1)[t], 0, `${t} emptied for deleted child`);
     assert.deepEqual(countByChild(fx.server, fx.childA2), beforeA2, 'sibling game sitting rows preserved');
+    const afterChildExport = await fx.famA.parent.get('/api/parent/export');
+    assert.equal(afterChildExport.status, 200);
+    assert.deepEqual(afterChildExport.json.gameSittings.map((s) => s.id), [s2.sittingId]);
     assertIntegrity(fx.server);
 
     // Authorized family deletion removes childA2 across all 6 tables cleanly.
