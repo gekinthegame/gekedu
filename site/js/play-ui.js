@@ -40,6 +40,13 @@ export function consumeDraftMeta() {
   return { ticket: readMeta('gek-draft-ticket'), pass: readMeta('gek-draft-pass') };
 }
 
+export function consumeResumeMeta() {
+  const el = document.querySelector('meta[name="gek-resume-pass"]');
+  const content = el?.getAttribute('content') || null;
+  el?.remove();
+  return content;
+}
+
 export function parseTarget(params) {
   const b = params.get('b');
   if (b && b.includes('.')) {
@@ -185,18 +192,19 @@ export function resetMountUi(m, message, allowRetry, signedOut) {
   setControlsDisabled(true);
 }
 
-export function frameUrl(sitting, draftPass) {
+export function frameUrl(sitting, draftPass, resumePass = null) {
   const entry = sitting.entry || 'index.html';
   const themeQ = sitting.theme ? `?t=${sitting.theme.id}.${sitting.theme.version}` : '';
   if (draftPass) return `${GAME_ORIGIN}/draft/${draftPass}/${entry}${themeQ}`;
+  if (resumePass) return `${GAME_ORIGIN}/resume/${resumePass}/${entry}${themeQ}`;
   return `${GAME_ORIGIN}/b/${sitting.gameId}/${sitting.gameVersion}/${entry}${themeQ}`;
 }
 
-export function buildPreviewFrame(sitting, draftPass) {
+export function buildPreviewFrame(sitting, draftPass, resumePass = null, title = 'Game preview') {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
-  frame.title = 'Game preview';
-  frame.src = frameUrl(sitting, draftPass);
+  frame.title = title;
+  frame.src = frameUrl(sitting, draftPass, resumePass);
   return frame;
 }
 

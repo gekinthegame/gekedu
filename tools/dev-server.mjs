@@ -301,14 +301,69 @@ const resolveOperatorCookie = (req, nowMs) => {
   ).get(sess.token_hash, sess.created_at, sess.created_at, sess.rowid);
   return newer ? null : sess;
 };
+const resolveStudentCookie = (req, nowMs) => {
+  const token = readCookie(req, 'gek_s');
+  const devToken = readCookie(req, 'gek_d');
+  if (!token || !devToken) return null;
+  const tokenHash = createHash('sha256').update(token, 'utf8').digest('hex');
+  const devHash = createHash('sha256').update(devToken, 'utf8').digest('hex');
+  const sess = db.sqlite.prepare(
+    `SELECT s.token_hash, s.public_id, s.family_id, s.child_id, s.device_id, s.expires_at
+       FROM session s
+       JOIN device d ON d.id = s.device_id AND d.family_id = s.family_id AND d.revoked_at IS NULL
+      WHERE s.token_hash = ? AND s.role = 'student' AND s.expires_at > ? AND d.token_hash = ?`,
+  ).get(tokenHash, nowMs, devHash);
+  return sess ?? null;
+};
+const UUID_PARAM_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const RESUME_PASS_MS = 30 * 60_000;
 const entryForManifest = (manifestText) => {
   try { return JSON.parse(manifestText).entry || 'index.html'; } catch { return 'index.html'; }
 };
 const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
   const bParam = reqUrl.searchParams.get('b');
+  if (reqUrl.searchParams.get('role') === 'student') {
+    const student = resolveStudentCookie(req, nowMs);
+    const sittingId = reqUrl.searchParams.get('sitting') || reqUrl.searchParams.get('sittingId');
+    if (!student || !sittingId || !UUID_PARAM_RE.test(sittingId)) return { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
+    const row = db.sqlite.prepare(
+      `SELECT s.id, s.family_id, s.child_id, s.game_id, s.game_version, s.manifest_sha256,
+              s.theme_id, s.theme_version, s.entry, g.state AS game_state, g.manifest
+         FROM child_game_sitting s
+         JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version AND g.manifest_sha256 = s.manifest_sha256
+        WHERE s.id = ? AND s.family_id = ? AND s.child_id = ?
+          AND s.finished = 0 AND s.ended_at IS NULL
+          AND g.state IN ('released', 'withdrawn')`,
+    ).get(sittingId, student.family_id, student.child_id);
+    if (!row) return { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
+    const entry = row.entry || entryForManifest(row.manifest);
+    if (row.game_state === 'released') {
+      return { frameSrc: `${gameOrigin}/b/${row.game_id}/${row.game_version}/${entry}`, draftMeta: null, resumeMeta: null };
+    }
+    if (req.method !== 'GET') {
+      return { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
+    }
+    const pass = randomBytes(32).toString('base64url');
+    const passHash = createHash('sha256').update(pass, 'utf8').digest('hex');
+    const expiresAt = Math.min(nowMs + RESUME_PASS_MS, student.expires_at);
+    db.sqlite.prepare(
+      `UPDATE child_game_resume_pass SET revoked_at = COALESCE(revoked_at, ?)
+        WHERE sitting_id = ? AND session_token_hash = ? AND revoked_at IS NULL`,
+    ).run(nowMs, row.id, student.token_hash);
+    db.sqlite.prepare(
+      `INSERT INTO child_game_resume_pass
+         (pass_hash, family_id, child_id, sitting_id, session_token_hash, game_id, game_version,
+          manifest_sha256, theme_id, theme_version, created_at, expires_at, revoked_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
+    ).run(
+      passHash, row.family_id, row.child_id, row.id, student.token_hash, row.game_id, row.game_version,
+      row.manifest_sha256, row.theme_id, row.theme_version, nowMs, expiresAt,
+    );
+    return { frameSrc: `${gameOrigin}/resume/${pass}/${entry}`, draftMeta: null, resumeMeta: { pass } };
+  }
   if (reqUrl.searchParams.get('draft') === '1') {
     const op = resolveOperatorCookie(req, nowMs);
-    if (!op) return { frameSrc: "'none'", draftMeta: null };
+    if (!op) return { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
     let game = null;
     const sittingId = reqUrl.searchParams.get('sittingId');
     if (sittingId) {
@@ -326,7 +381,7 @@ const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
         game = db.sqlite.prepare("SELECT game_id, version AS game_version, manifest_sha256, manifest FROM library_game WHERE game_id = ? AND version = ? AND state <> 'withdrawn'").get(gId, gVer);
       }
     }
-    if (!game) return { frameSrc: "'none'", draftMeta: null };
+    if (!game) return { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
     const entry = entryForManifest(game.manifest);
     const pass = randomBytes(32).toString('base64url');
     const passHash = createHash('sha256').update(pass, 'utf8').digest('hex');
@@ -336,15 +391,15 @@ const resolvePlayFrameSrc = (req, reqUrl, nowMs) => {
       passHash, sessionTokenHash: op.token_hash, gameId: game.game_id, gameVersion: game.game_version,
       manifestSha256: game.manifest_sha256, expiresAt: nowMs + 60_000,
     });
-    return { frameSrc: `${gameOrigin}/draft/${pass}/${entry}`, draftMeta: { ticket, pass } };
+    return { frameSrc: `${gameOrigin}/draft/${pass}/${entry}`, draftMeta: { ticket, pass }, resumeMeta: null };
   }
   if (bParam && /^[a-z0-9][a-z0-9-]{0,39}\.[0-9]{1,6}$/.test(bParam)) {
     const [bId, bVer] = bParam.split('.');
     const row = db.sqlite.prepare("SELECT manifest FROM library_game WHERE game_id = ? AND version = ? AND state = 'released'").get(bId, Number(bVer));
     const entry = row ? entryForManifest(row.manifest) : 'index.html';
-    return { frameSrc: `${gameOrigin}/b/${bId}/${bVer}/${entry}`, draftMeta: null };
+    return { frameSrc: `${gameOrigin}/b/${bId}/${bVer}/${entry}`, draftMeta: null, resumeMeta: null };
   }
-  return { frameSrc: "'none'", draftMeta: null };
+  return { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
 };
 
 // site (public, static)
@@ -372,7 +427,7 @@ const siteFor = ({ allowed, origin, api, game }) => async (req, res) => {
     if (!verdict.ok) return send(404, 'text/plain', 'not found');
     if (pathname === '/play.html') {
       const reqUrl = new URL(req.url, origin);
-      const { frameSrc, draftMeta } = game ? resolvePlayFrameSrc(req, reqUrl, testControl.now()) : { frameSrc: "'none'", draftMeta: null };
+      const { frameSrc, draftMeta, resumeMeta } = game ? resolvePlayFrameSrc(req, reqUrl, testControl.now()) : { frameSrc: "'none'", draftMeta: null, resumeMeta: null };
       res.writeHead(200, {
         'content-type': TYPES['.html'],
         'cache-control': 'no-store',
@@ -384,6 +439,10 @@ const siteFor = ({ allowed, origin, api, game }) => async (req, res) => {
       let html = readFileSync(verdict.full, 'utf8');
       if (draftMeta) {
         const metaTags = `<meta name="gek-draft-ticket" content="${draftMeta.ticket}"><meta name="gek-draft-pass" content="${draftMeta.pass}">`;
+        html = html.replace('</head>', () => `${metaTags}</head>`);
+      }
+      if (resumeMeta) {
+        const metaTags = `<meta name="gek-resume-pass" content="${resumeMeta.pass}">`;
         html = html.replace('</head>', () => `${metaTags}</head>`);
       }
       return res.end(html);

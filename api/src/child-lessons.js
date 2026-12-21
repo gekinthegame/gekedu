@@ -12,6 +12,7 @@ import { scoped } from './scope.js';
 import { fromBase64 } from './lessons.js';
 import { worksheetForChild } from './worksheet-view.js';
 import { askedGame, chooseWrites, chosenGames, gameRefused } from './child-games.js';
+import { practiceStagesOf } from './child-game-sittings.js';
 
 const SHA256 = /^[0-9a-f]{64}$/;
 export const CHILD_ID = /^[A-Za-z0-9_-]{8,64}$/;
@@ -148,9 +149,71 @@ async function bringBack(c) {
 const OPENABLE = (c) => `FROM child_library_lesson cl JOIN library_lesson l ON l.lesson_id = cl.lesson_id AND l.version = cl.version AND l.sha256 = cl.sha256
   WHERE cl.child_id = @child AND cl.state = 'approved' AND ${usable(c)}`;
 
+async function rawLessonJson(c, lessonId, version) {
+  const file = await c.q.first("SELECT f.content FROM library_lesson_file f WHERE f.lesson_id = ? AND f.version = ? AND f.path = 'lesson.json'", lessonId, version);
+  if (!file) return null;
+  try { return JSON.parse(new TextDecoder().decode(fromBase64(file.content))); } catch { return null; }
+}
+
 async function worksheets(c) {
   const rows = await c.q.all(`SELECT cl.lesson_id, cl.version, l.title ${OPENABLE(c)} ORDER BY cl.lesson_id, cl.version DESC`);
-  return { worksheets: rows.map((r) => ({ lessonId: r.lesson_id, version: r.version, title: r.title })) };
+  const chosenRows = await c.q.all(
+    `SELECT cg.lesson_id, cg.lesson_version, cg.game_id, cg.game_version, g.title, g.state
+       FROM child_lesson_game cg
+       JOIN library_game g ON g.game_id = cg.game_id AND g.version = cg.game_version
+      WHERE cg.family_id = @family AND cg.child_id = @child AND cg.game_id IS NOT NULL`,
+  );
+  const chosenByLesson = new Map(chosenRows.map((g) => [`${g.lesson_id}\n${g.lesson_version}`, g]));
+  const openSittingRows = await c.q.all(
+    `SELECT s.id, s.lesson_id, s.lesson_version, s.stage_name, s.game_id, s.game_version,
+            s.current_index, s.item_count, l.title AS lesson_title, g.state AS game_state
+       FROM child_game_sitting s
+       JOIN library_lesson l ON l.lesson_id = s.lesson_id AND l.version = s.lesson_version
+       JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version
+      WHERE s.family_id = @family AND s.child_id = @child AND s.finished = 0 AND s.ended_at IS NULL
+      ORDER BY s.created_at, s.id`,
+  );
+  const openableKeys = new Set(rows.map((r) => `${r.lesson_id}\n${r.version}`));
+  const list = [];
+  for (const r of rows) {
+    const key = `${r.lesson_id}\n${r.version}`;
+    const chosen = chosenByLesson.get(key) ?? null;
+    let currentGame = null;
+    if (chosen) {
+      const available = chosen.state === 'released';
+      const stages = available ? practiceStagesOf(await rawLessonJson(c, r.lesson_id, r.version), c.env.lessonDealing) : [];
+      currentGame = { gameId: chosen.game_id, version: chosen.game_version, title: chosen.title, available, stages };
+    }
+    const openSittings = openSittingRows
+      .filter((s) => s.lesson_id === r.lesson_id && s.lesson_version === r.version)
+      .map((s) => ({
+        id: s.id,
+        stageName: s.stage_name,
+        gameId: s.game_id,
+        gameVersion: s.game_version,
+        available: s.game_state === 'released' || s.game_state === 'withdrawn',
+        withdrawn: s.game_state === 'withdrawn',
+        done: s.current_index,
+        total: s.item_count,
+      }));
+    list.push({ lessonId: r.lesson_id, version: r.version, title: r.title, currentGame, openSittings });
+  }
+  const resumableGames = openSittingRows
+    .filter((s) => !openableKeys.has(`${s.lesson_id}\n${s.lesson_version}`))
+    .map((s) => ({
+      id: s.id,
+      lessonId: s.lesson_id,
+      lessonVersion: s.lesson_version,
+      lessonTitle: s.lesson_title,
+      stageName: s.stage_name,
+      gameId: s.game_id,
+      gameVersion: s.game_version,
+      available: s.game_state === 'released' || s.game_state === 'withdrawn',
+      withdrawn: s.game_state === 'withdrawn',
+      done: s.current_index,
+      total: s.item_count,
+    }));
+  return { worksheets: list, resumableGames };
 }
 
 /**

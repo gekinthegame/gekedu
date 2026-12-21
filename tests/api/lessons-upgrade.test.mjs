@@ -20,7 +20,7 @@ const NEW_TABLES = ['library_lesson', 'library_lesson_file', 'library_lesson_eve
 // From the payments migration, which has its own upgrade check (tests/unit/billing.test.mjs).
 const BILLING_TABLES = ['family_billing', 'billing_notice'];
 // From the games migration (tests/unit/games.test.mjs, G15).
-const GAME_TABLES = ['library_game', 'library_game_content', 'library_game_file', 'library_game_preview', 'library_game_event', 'library_lesson_game', 'child_lesson_game', 'game_draft_pass', 'game_preview_sitting', 'game_preview_item', 'game_preview_try', 'game_preview_hint'];
+const GAME_TABLES = ['library_game', 'library_game_content', 'library_game_file', 'library_game_preview', 'library_game_event', 'library_lesson_game', 'child_lesson_game', 'game_draft_pass', 'game_preview_sitting', 'game_preview_item', 'game_preview_try', 'game_preview_hint', 'child_game_sitting', 'child_game_start_key', 'child_game_item', 'child_game_hint', 'child_game_try', 'child_game_resume_pass'];
 function readDatabase(file, read) {
   const db = new DatabaseSync(file, { readOnly: true });
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
@@ -76,7 +76,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
       for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);

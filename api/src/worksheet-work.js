@@ -17,6 +17,7 @@ import { scoped } from './scope.js';
 import { canonical } from './canonical.js';
 import { fromBase64 } from './lessons.js';
 import { openRow, sheetOf, versionOf, CHILD_ID } from './child-lessons.js';
+import { childGameHistory } from './child-game-sittings.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const MAX_DRAFT = 6000;
@@ -177,7 +178,24 @@ async function childWork(c) {
   const all = await c.q.all('SELECT question_id, try_number, result, answer, detail, received_at FROM worksheet_try WHERE family_id = @family AND child_id = ? AND lesson_id = ? AND version = ? ORDER BY question_id, try_number', childId, row.lesson_id, row.version);
   const triesOf = (id) => all.filter((t) => t.question_id === id).map((t) => ({ ...tryForChild(t), at: t.received_at }));
   const sections = Object.fromEntries(Object.entries(sheet.worksheet).map(([section, questions]) => [section, questions.map((q) => questionForParent(q, key[q.id], c.env.lessonMarking, triesOf(q.id)))]));
-  return { lessonId: row.lesson_id, version: row.version, title: sheet.title, state: row.state, withdrawn: row.library_state === 'withdrawn', sections };
+  let gameSittings = [];
+  let gameSittingsUnavailable = false;
+  try {
+    gameSittings = await childGameHistory(c.q.withChild(childId), row, key, c.env.lessonMarking);
+  } catch (err) {
+    c.env.log?.(`could not read game sittings for ${row.lesson_id} v${row.version}: ${err?.message ?? err}`);
+    gameSittingsUnavailable = true;
+  }
+  return {
+    lessonId: row.lesson_id,
+    version: row.version,
+    title: sheet.title,
+    state: row.state,
+    withdrawn: row.library_state === 'withdrawn',
+    sections,
+    gameSittings,
+    ...(gameSittingsUnavailable ? { gameSittingsUnavailable: true } : {}),
+  };
 }
 
 export function registerWorksheetWork({ route: plainRoute, PARENT, STUDENT }) {

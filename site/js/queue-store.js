@@ -238,7 +238,7 @@ export const uncounted = (owner) => run('readonly', async (s) => {
     if (o.kind === 'attempt' && o.state === 'refused') lines.push({ ref: { old: keyOf(o) }, fromOldList: true, label: null, bytes: o.bytes, at: o.at, reason: o.reason });
   }
   for (const o of await ownedBy(s.ops, owner)) {
-    if (o.kind === 'attempt' && NOT_COUNTED.has(o.state)) lines.push({ ref: { seq: o.seq }, fromOldList: false, label: o.label ?? null, at: o.at, reason: o.reason });
+    if ((o.kind === 'attempt' || o.kind === 'game-attempt') && NOT_COUNTED.has(o.state)) lines.push({ ref: { seq: o.seq }, fromOldList: false, label: o.label ?? null, at: o.at, reason: o.reason });
   }
   return lines;
 });
