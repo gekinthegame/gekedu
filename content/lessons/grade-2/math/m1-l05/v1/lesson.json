@@ -1,0 +1,823 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m1-l05",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "map": 1,
+  "position": 5,
+  "title": "Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More & 100 Less",
+  "skillId": "g2.math.nso.mental_10_100",
+  "standard": "math/MA.2.NSO.2.2",
+  "prerequisites": [
+    "math/MA.2.NSO.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "In the center of Skybridge City rises the 1,000-Floor Storm-Spire Skyscraper! Nova climbs up and down the glass tower using Ten-Floor Express Jumps (+10 and -10) and Hundred-Floor Turbo Boosts (+100 and -100) to unlock each power floor. You do not need to play any video game to learn this lesson—every mental-math rule (including crossing over 90s and 00s into a new hundred!) is taught step by step right on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can mentally find 10 more, 10 less, 100 more, and 100 less than any three-digit number—even when the tens cross over 90 into a new hundred or drop below 00 into the previous hundred!"
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "In a 3-digit number like 436, the digits stand for 4 hundreds (400), 3 tens (30), and 6 ones (6).",
+          "10 tens make 1 hundred! You can also read the first two digits together as total tens: 294 has 29 tens and 4 ones, and 405 has 40 tens and 5 ones."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "10 More (+10)",
+        "meaning": "Adds 1 ten. The ones digit never changes! (Example: 10 more than 436 is 446; 10 more than 294 is 304.)"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "10 Less (-10)",
+        "meaning": "Subtracts 1 ten. The ones digit never changes! (Example: 10 less than 436 is 426; 10 less than 405 is 395.)"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "100 More (+100)",
+        "meaning": "Adds 1 hundred. The tens and ones digits never change! (Example: 100 more than 436 is 536.)"
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "100 Less (-100)",
+        "meaning": "Subtracts 1 hundred. The tens and ones digits never change! (Example: 100 less than 436 is 336.)"
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Century Crossing",
+        "meaning": "When +10 turns 9 tens into 10 tens (a new hundred, like 294 -> 304) or -10 trades 1 hundred into 9 tens (like 405 -> 395)."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A sharp pencil. Optional: four small paper cards that you write +10, -10, +100 and -100 on, to hold up before each jump."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Three Skyscraper Elevator Rules for ±10 and ±100!"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. +100 and -100 Change ONLY the Hundreds Digit! When you add 100 or subtract 100, you are adding or removing 1 Hundred-Flat. The tens digit and ones digit stay the exact same! From 436: 100 more is 536, and 100 less is 336. Even at the edges: 100 less than 148 is 48 (0 hundreds, 4 tens, 8 ones), and 100 more than 900 is 1,000 (10 hundreds)!"
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. +10 and -10 Change the Tens—and the Ones Digit NEVER Changes! When you add 10 or subtract 10, you are adding or removing 1 Ten-Rod, so the ones digit never changes! Usually only the middle tens digit steps up or down by 1: from 436, 10 more is 446 and 10 less is 426."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. The Total-Tens Secret for Crossing 90s and 00s! What happens when the tens digit is 9 (like 294) or 0 (like 405)? Read the hundreds and tens together as TOTAL TENS! 294 is 29 tens and 4 ones -> 1 more ten makes 30 tens and 4 ones = 304! 405 is 40 tens and 5 ones -> 1 less ten makes 39 tens and 5 ones = 395!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: The Four-Way Skyscraper Compass Around 436. Nova stands on Floor 436 (4 hundreds, 3 tens, 6 ones) and checks all four express jumps:"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "100 MORE (+100): 4 hundreds + 1 hundred = 5 hundreds -> 536 (tens & ones stay 36!)."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "100 LESS (-100): 4 hundreds - 1 hundred = 3 hundreds -> 336 (tens & ones stay 36!)."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "10 MORE (+10): 3 tens + 1 ten = 4 tens -> 446 (hundreds stay 4, ones stay 6!)."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "10 LESS (-10): 3 tens - 1 ten = 2 tens -> 426 (hundreds stay 4, ones stay 6!)."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Changing tens or hundreds never touches the 6 ones!"
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Crossing Into a New Hundred (294 + 10) & Back Across Zero Tens (405 - 10). Watch how Leo at HQ uses Total Tens so Nova never gets tricked by a 9 or a 0 in the tens place:"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "10 MORE than 294: Underline the 29 tens in 294. One more ten is 30 tens! Keep the 4 ones -> 304! (Notice 9 tens + 1 ten = 10 tens = 1 new hundred, so 2 hundreds becomes 3 hundreds and tens resets to 0.)"
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "10 LESS than 405: Underline the 40 tens in 405. One less ten is 39 tens! Keep the 5 ones -> 395! (Trading 1 hundred gives 9 tens left over.)"
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Counting 29 tens -> 30 tens (and 40 tens -> 39 tens) is as easy as counting 29 -> 30 and 40 -> 39!"
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Following a Multi-Floor Skyscraper Climb Chain. Start on Floor 382 -> climb +10 -> climb +10 -> boost +100 -> drop -10:"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Start at 382 -> +10 gives 392."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "From 392 -> +10 crosses 39 tens to 40 tens -> 402!"
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "From 402 -> +100 adds 1 hundred -> 502!"
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "From 502 -> -10 drops 50 tens to 49 tens -> 492!"
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Check which place changes on each single arrow before taking the next elevator jump!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "multi-field",
+      "prompt": "Complete the Four-Way Skyscraper Compass for Floor 547: write 10 less, 10 more, 100 less, and 100 more.",
+      "data": {
+        "fields": [
+          {
+            "id": "ten-less",
+            "label": "10 less than 547",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ten-more",
+            "label": "10 more than 547",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundred-less",
+            "label": "100 less than 547",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundred-more",
+            "label": "100 more than 547",
+            "kind": "number",
+            "maxDigits": 4
+          }
+        ]
+      },
+      "hint": "547 has 5 hundreds, 4 tens, and 7 ones. Notice the 7 ones stays 7 in all four answers!"
+    },
+    {
+      "id": "gp2",
+      "type": "multi-field",
+      "prompt": "Century-Up Boost! Starting at Floor 396, find (a) 10 more than 396 and (b) 100 more than 396.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) 10 more than 396",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "b",
+            "label": "(b) 100 more than 396",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "396 has 39 tens and 6 ones. Adding 1 more ten makes 40 tens and 6 ones!"
+    },
+    {
+      "id": "gp3",
+      "type": "multi-field",
+      "prompt": "Century-Down Drop! Starting at Floor 603, find (a) 10 less than 603 and (b) 100 less than 603.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) 10 less than 603",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "b",
+            "label": "(b) 100 less than 603",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "603 has 60 tens and 3 ones. What is 1 ten less than 60 tens?"
+    },
+    {
+      "id": "gp4",
+      "type": "multi-field",
+      "prompt": "Follow the 3-Jump Skyscraper Chain starting at 275:  275  --(+100)--> [ ? ] --(+10)--> [ ? ] --(-100)--> [ ? ]",
+      "data": {
+        "fields": [
+          {
+            "id": "step1",
+            "label": "Box 1: after +100",
+            "kind": "number",
+            "maxDigits": 4
+          },
+          {
+            "id": "step2",
+            "label": "Box 2: after +10",
+            "kind": "number",
+            "maxDigits": 4
+          },
+          {
+            "id": "step3",
+            "label": "Box 3: after -100",
+            "kind": "number",
+            "maxDigits": 4
+          }
+        ]
+      },
+      "hint": "Do one arrow at a time and keep the 5 ones in every box!"
+    },
+    {
+      "id": "ip1",
+      "type": "multi-field",
+      "prompt": "Complete the Four-Way Skyscraper Compass for Floor 728 (10 less, 10 more, 100 less, and 100 more).",
+      "data": {
+        "fields": [
+          {
+            "id": "ten-less",
+            "label": "10 less than 728",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ten-more",
+            "label": "10 more than 728",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundred-less",
+            "label": "100 less than 728",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundred-more",
+            "label": "100 more than 728",
+            "kind": "number",
+            "maxDigits": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "multi-field",
+      "prompt": "Century-Up Shifts! Find: (a) 10 more than 492, and (b) 10 more than 799.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) 10 more than 492",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "b",
+            "label": "(b) 10 more than 799",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "multi-field",
+      "prompt": "Century-Down Shifts! Find: (a) 10 less than 508, and (b) 10 less than 300.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) 10 less than 508",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "b",
+            "label": "(b) 10 less than 300",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Bottom & Summit Floors! Find: (a) 100 less than 164, and (b) 100 more than 900.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) 100 less than 164",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "b",
+            "label": "(b) 100 more than 900",
+            "kind": "number",
+            "maxDigits": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "multi-field",
+      "prompt": "Complete the 4-Jump Skyscraper Climb Chain starting at 486:  486 --(+10)--> [ ? ] --(+10)--> [ ? ] --(+100)--> [ ? ] --(-10)--> [ ? ]",
+      "data": {
+        "fields": [
+          {
+            "id": "step1",
+            "label": "Box 1: after +10",
+            "kind": "number",
+            "maxDigits": 4
+          },
+          {
+            "id": "step2",
+            "label": "Box 2: after +10",
+            "kind": "number",
+            "maxDigits": 4
+          },
+          {
+            "id": "step3",
+            "label": "Box 3: after +100",
+            "kind": "number",
+            "maxDigits": 4
+          },
+          {
+            "id": "step4",
+            "label": "Box 4: after -10",
+            "kind": "number",
+            "maxDigits": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "multi-field",
+      "prompt": "Which Elevator Button (+10, -10, +100 or -100) moved Nova from the first floor to the second floor? Write each move as an equation, like 436 + 10 = 446.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) 641 to 741",
+            "kind": "equation"
+          },
+          {
+            "id": "b",
+            "label": "(b) 513 to 503",
+            "kind": "equation"
+          },
+          {
+            "id": "c",
+            "label": "(c) 804 to 794",
+            "kind": "equation"
+          },
+          {
+            "id": "d",
+            "label": "(d) 359 to 259",
+            "kind": "equation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-many",
+      "prompt": "Golden Sky-Ring Check! Select ALL floor clues below that land on Floor 510:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10 more than 500"
+          },
+          {
+            "id": "o2",
+            "label": "100 less than 610"
+          },
+          {
+            "id": "o3",
+            "label": "10 less than 520"
+          },
+          {
+            "id": "o4",
+            "label": "100 more than 400"
+          },
+          {
+            "id": "o5",
+            "label": "100 more than 410"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "multi-field",
+      "prompt": "Two-Step Rooftop Beacon! Nova starts on Floor 695. First she climbs 10 MORE floors, and then she drops 100 LESS floors. Write her floor after Step 1 and her final floor after Step 2.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "Floor after Step 1",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "b",
+            "label": "Final floor after Step 2",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Spot the Mistake! Two helper drones tried to find 10 MORE than 297. Drone A wrote 2,107 and Drone B wrote 207. Write the true number that is 10 more than 297, and explain using tens and hundreds why both drones are wrong.",
+      "data": {
+        "maxDigits": 4,
+        "valueLabel": "The true number that is 10 more than 297",
+        "writtenLabel": "Why both drones are wrong"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "multi-field",
+      "prompt": "Optional Rooftop Riddle: 'I am a 3-digit Skyscraper floor. 10 MORE than me is Floor 504. What floor am I, and what number is 100 MORE than me?'",
+      "data": {
+        "fields": [
+          {
+            "id": "floor",
+            "label": "The mystery floor",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "hundred-more",
+            "label": "100 more than the mystery floor",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "ten-plain",
+      "type": "number-entry",
+      "prompt": "What is {size} {dir} than {n}?",
+      "data": {
+        "maxDigits": 4
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "size": 10,
+            "dir": "more",
+            "n": 213
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "size": 10,
+            "dir": "less",
+            "n": 358
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "size": 10,
+            "dir": "more",
+            "n": 631
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "size": 10,
+            "dir": "less",
+            "n": 872
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "size": 10,
+            "dir": "more",
+            "n": 125
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "size": 10,
+            "dir": "less",
+            "n": 567
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-up",
+      "type": "number-entry",
+      "prompt": "What is {size} {dir} than {n}?",
+      "data": {
+        "maxDigits": 4
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "size": 10,
+            "dir": "more",
+            "n": 193
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "size": 10,
+            "dir": "more",
+            "n": 598
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "size": 10,
+            "dir": "more",
+            "n": 891
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-down",
+      "type": "number-entry",
+      "prompt": "What is {size} {dir} than {n}?",
+      "data": {
+        "maxDigits": 4
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "size": 10,
+            "dir": "less",
+            "n": 702
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "size": 10,
+            "dir": "less",
+            "n": 700
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "size": 10,
+            "dir": "less",
+            "n": 106
+          }
+        }
+      ]
+    },
+    {
+      "id": "hundred",
+      "type": "number-entry",
+      "prompt": "What is {size} {dir} than {n}?",
+      "data": {
+        "maxDigits": 4
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "size": 100,
+            "dir": "more",
+            "n": 264
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "size": 100,
+            "dir": "less",
+            "n": 735
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "size": 100,
+            "dir": "more",
+            "n": 850
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "size": 100,
+            "dir": "less",
+            "n": 129
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "size": 100,
+            "dir": "less",
+            "n": 183
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "size": 100,
+            "dir": "more",
+            "n": 617
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "ten-plain": [
+      "ten-plain/r1",
+      "ten-plain/r2",
+      "ten-plain/r3",
+      "ten-plain/r4",
+      "ten-plain/r5",
+      "ten-plain/r6"
+    ],
+    "cross-up": [
+      "cross-up/r1",
+      "cross-up/r2",
+      "cross-up/r3"
+    ],
+    "cross-down": [
+      "cross-down/r1",
+      "cross-down/r2",
+      "cross-down/r3"
+    ],
+    "hundred": [
+      "hundred/r1",
+      "hundred/r2",
+      "hundred/r3",
+      "hundred/r4",
+      "hundred/r5",
+      "hundred/r6"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "ten-plain",
+          "count": 2
+        },
+        {
+          "pool": "cross-up",
+          "count": 2
+        },
+        {
+          "pool": "cross-down",
+          "count": 2
+        },
+        {
+          "pool": "hundred",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "ten-plain",
+          "count": 1
+        },
+        {
+          "pool": "cross-up",
+          "count": 1
+        },
+        {
+          "pool": "cross-down",
+          "count": 1
+        },
+        {
+          "pool": "hundred",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

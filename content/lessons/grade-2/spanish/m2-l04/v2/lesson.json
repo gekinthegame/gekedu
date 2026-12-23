@@ -1,0 +1,1110 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m2-l04",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 2,
+  "position": 4,
+  "title": "Mi familia: Talking About My Family",
+  "skillId": "g2.spanish.nm.exchange_family_information",
+  "standard": "spanish/WL.K12.NM.3.4",
+  "prerequisites": [
+    "spanish/WL.K12.NM.4.1"
+  ],
+  "theme": {
+    "themeId": "culture-spain",
+    "version": 1,
+    "manifestSha256": "a56353b895937d911e8367a50a74a176a3f58c5ac763ac5186fde58f5285f5cd"
+  },
+  "game": {
+    "bundleId": "memory-super-pairs",
+    "version": 1,
+    "manifestSha256": "6d372fef36f27c9f3021f7140ca7abc94741e821c7a44b49d609104d22669ffc",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Lucía plays a guessing game. Two partners imagine different families. Each has facts the other needs. Take turns asking in Spanish and find the missing details."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Ask and answer questions about a family. Listen for names, how many people and an age. Show what you understood. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use a pretend family. Include yourself as a character. Make up first names and ages. Keep real details off the page.",
+          "Play with a parent or familiar adult. Pick a family of two, three or four people for each player. Families can be many sizes."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "¿Cómo te llamas?",
+        "meaning": "What is your name? KOH-moh teh YAH-mahs."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "¿Cómo se llama?",
+        "meaning": "What is that person's name? KOH-moh seh YAH-mah."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "¿Cuántas personas hay en tu familia?",
+        "meaning": "How many people are in your family? KWAHN-tahs pehr-SOH-nahs eye en too fah-MEE-lyah."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "¿Cuántos años tiene?",
+        "meaning": "How old is that person? KWAHN-tohs AH-nyohs TYEH-neh."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Keep your facts hidden until the end. Make a tiny picture for each person so you can count. Put a star by one other person. Give that person a pretend age from six to ten."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "First name yourself in the game. Me llamo Ana. My name is Ana. To name someone else, say Se llama Nico. That person's name is Nico.",
+          "Count everyone in your pretend family, including your character. Hay tres personas. There are three people. Dos means two. Cuatro means four.",
+          "Use the star for the other person. Tiene siete años means that person is seven years old. Try seis (6), siete (7), ocho (8), nueve (9) or diez (10)."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Each player can keep the names and numbers on a hidden key. Show your partner just a star mark to stand for your chosen person. After talking, reveal your pretend picture to check the details."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Your partner asks how many people. You count yourself and one other."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Count two in all."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Say Hay dos personas."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Your own character counts too."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "You know the star person's name but need the age."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Use ¿Cuántos años tiene?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Listen for a number and años."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. That question is about years rather than the number of people."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "The reply is Se llama Sol. Tiene ocho años."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Point to the star. Say Sol."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Hold up an eight card or repeat Tiene ocho años."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Your partner can confirm both facts."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which reply gives your own character's name?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Se llama Paz."
+          },
+          {
+            "id": "o2",
+            "label": "Hay dos personas."
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo Paz."
+          }
+        ]
+      },
+      "hint": "Who is talking?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "How many people are in Hay cuatro personas?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three"
+          },
+          {
+            "id": "o2",
+            "label": "four"
+          },
+          {
+            "id": "o3",
+            "label": "two"
+          }
+        ]
+      },
+      "hint": "Use the count list."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Complete Tiene seis ___ to give an age.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "años"
+          },
+          {
+            "id": "o2",
+            "label": "personas"
+          },
+          {
+            "id": "o3",
+            "label": "casas"
+          }
+        ]
+      },
+      "hint": "Which word is about years?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "What should stay hidden until both players have listened?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the words for asking"
+          },
+          {
+            "id": "o2",
+            "label": "the answer pictures"
+          },
+          {
+            "id": "o3",
+            "label": "the idea of a family"
+          }
+        ]
+      },
+      "hint": "What will you use to check later?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which question asks the partner's name?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Cómo se llama?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Cómo te llamas?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Cuántos años tiene?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Your character and two others make a group. What can you say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay dos personas."
+          },
+          {
+            "id": "o2",
+            "label": "Hay cuatro personas."
+          },
+          {
+            "id": "o3",
+            "label": "Hay tres personas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick both lines about the star person in this game.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Se llama Leo."
+          },
+          {
+            "id": "o2",
+            "label": "Me llamo Mar."
+          },
+          {
+            "id": "o3",
+            "label": "Tiene diez años."
+          },
+          {
+            "id": "o4",
+            "label": "Hay dos personas."
+          },
+          {
+            "id": "o5",
+            "label": "Me llamo Eva."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A reply includes ocho años. Which fact should you check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "name"
+          },
+          {
+            "id": "o2",
+            "label": "family size"
+          },
+          {
+            "id": "o3",
+            "label": "age"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Read Hay dos personas. Se llama Luz. Which detail names the other character?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Luz"
+          },
+          {
+            "id": "o2",
+            "label": "dos"
+          },
+          {
+            "id": "o3",
+            "label": "personas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "You need the size of the group. Which word belongs in the question?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "años"
+          },
+          {
+            "id": "o2",
+            "label": "personas"
+          },
+          {
+            "id": "o3",
+            "label": "llama"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "You hear Tiene nueve años. Which number card fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "You missed the name while listening. What could you do next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ask the name again"
+          },
+          {
+            "id": "o2",
+            "label": "guess an age"
+          },
+          {
+            "id": "o3",
+            "label": "copy your own name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Pretend you are Mar. Your family picture shows you, Noa, Eli and Luz. Noa is the star and is eight. How many people are there? Say the count and Noa's name and age in Spanish.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "People in all",
+        "writtenLabel": "Count, name and age"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Play both sides with your parent. Ask about their pretend name, family size and the star person's name and age. Show what you heard before seeing the picture. Answer the same four questions about your own invented group. Tell which question helped. Keep real details private.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Change the star person's age but keep the group the same. Ask your partner which fact changed.",
+      "data": {}
+    },
+    {
+      "id": "c-self",
+      "type": "choose-one",
+      "prompt": "Me llamo Iris. Se llama Dani. Who is speaking?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both"
+          },
+          {
+            "id": "o2",
+            "label": "Dani"
+          },
+          {
+            "id": "o3",
+            "label": "Iris"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-star",
+      "type": "choose-one",
+      "prompt": "You want to learn what to call the person marked with a star. What do you ask?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Cómo te llamas?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Cómo se llama?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Cuántos años tiene?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-hear",
+      "type": "choose-one",
+      "prompt": "You play Isa. Your star is Joel. How do you introduce Joel?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Se llama Isa."
+          },
+          {
+            "id": "o2",
+            "label": "Se llama Joel."
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo Joel."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-partner",
+      "type": "choose-one",
+      "prompt": "Pia turns to you and says ¿Cómo te llamas? What information will you give Pia in this game?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "your name"
+          },
+          {
+            "id": "o2",
+            "label": "your partner's age"
+          },
+          {
+            "id": "o3",
+            "label": "your group size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-all",
+      "type": "choose-one",
+      "prompt": "Hay tres personas. One is the speaker. How many others are in the picture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-more",
+      "type": "choose-one",
+      "prompt": "I drew myself beside three more people. Complete the sentence for our whole group. Hay ___ personas.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tres"
+          },
+          {
+            "id": "o2",
+            "label": "dos"
+          },
+          {
+            "id": "o3",
+            "label": "cuatro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-size",
+      "type": "choose-one",
+      "prompt": "¿Cuántas personas hay en tu familia? Which reply fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay dos personas."
+          },
+          {
+            "id": "o2",
+            "label": "Me llamo Gil."
+          },
+          {
+            "id": "o3",
+            "label": "Tiene ocho años."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-marks",
+      "type": "choose-one",
+      "prompt": "A partner tells you Hay dos personas. Which picture matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a pair"
+          },
+          {
+            "id": "o2",
+            "label": "a group of three"
+          },
+          {
+            "id": "o3",
+            "label": "one person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-years",
+      "type": "choose-one",
+      "prompt": "The star has had ten birthdays. What could you say about that person's age?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tiene seis años."
+          },
+          {
+            "id": "o2",
+            "label": "Tiene diez años."
+          },
+          {
+            "id": "o3",
+            "label": "Tiene ocho años."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "Se llama Beto. Tiene seis años. Hay tres personas. How old is Beto?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-listen",
+      "type": "choose-one",
+      "prompt": "¿Cuántos años tiene? You know the person is eight. Which word do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nueve"
+          },
+          {
+            "id": "o2",
+            "label": "siete"
+          },
+          {
+            "id": "o3",
+            "label": "ocho"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-older",
+      "type": "choose-one",
+      "prompt": "A friend tells you Tiene siete años. Which age card should go beside the star?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "9"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-missing",
+      "type": "choose-one",
+      "prompt": "Your partner said Se llama Ada. You also need to know how old Ada is. What next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Cuántos años tiene?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Cómo se llama?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Cómo te llamas?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-repeat",
+      "type": "choose-one",
+      "prompt": "A player gives the number of family members too softly to hear. What would help you get that fact?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "show your key"
+          },
+          {
+            "id": "o2",
+            "label": "take a guess"
+          },
+          {
+            "id": "o3",
+            "label": "ask again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-echo",
+      "type": "choose-one",
+      "prompt": "Listen to Me llamo Eva. Se llama Max. When you point to the star, what do you say back?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both names"
+          },
+          {
+            "id": "o2",
+            "label": "Eva"
+          },
+          {
+            "id": "o3",
+            "label": "Max"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap",
+      "type": "choose-one",
+      "prompt": "You have asked all four questions and shown what you heard. What will make it a two-way exchange?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ask everything again"
+          },
+          {
+            "id": "o2",
+            "label": "answer your partner"
+          },
+          {
+            "id": "o3",
+            "label": "hide both pictures"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-hidden",
+      "type": "choose-one",
+      "prompt": "A pretend player says “Me llamo Aro. Se llama Luz.” Which name goes on the star for the other person?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Aro"
+          },
+          {
+            "id": "o2",
+            "label": "Luz"
+          },
+          {
+            "id": "o3",
+            "label": "Both names"
+          }
+        ]
+      },
+      "hint": "Listen for the change from me to se."
+    },
+    {
+      "id": "play-count",
+      "type": "choose-one",
+      "prompt": "A picture shows a player, a star person and a third person. The star is only a mark. Which line counts everyone once?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay cuatro personas."
+          },
+          {
+            "id": "o2",
+            "label": "Hay dos personas."
+          },
+          {
+            "id": "o3",
+            "label": "Hay tres personas."
+          }
+        ]
+      },
+      "hint": "Count the people, including the player. Does a mark add a person?"
+    },
+    {
+      "id": "play-number-type",
+      "type": "choose-one",
+      "prompt": "A pretend card says “Hay dos personas. Tiene nueve años.” Which number goes beside the star’s birthday cake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      },
+      "hint": "Work out what each number on the card tells you."
+    },
+    {
+      "id": "play-ask-first",
+      "type": "choose-one",
+      "prompt": "A partner points to a star and asks “¿Cuántos años tiene?” The pretend star is Eva, age 10. Which reply fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tiene diez años."
+          },
+          {
+            "id": "o2",
+            "label": "Hay dos personas."
+          },
+          {
+            "id": "o3",
+            "label": "Se llama Eva."
+          }
+        ]
+      },
+      "hint": "Which fact belongs to the birthday symbol?"
+    },
+    {
+      "id": "play-change",
+      "type": "choose-one",
+      "prompt": "A pretend family picture shows four people. The star is six. Which line needs a fix?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tiene seis años."
+          },
+          {
+            "id": "o2",
+            "label": "Hay cuatro personas."
+          },
+          {
+            "id": "o3",
+            "label": "Hay tres personas."
+          }
+        ]
+      },
+      "hint": "Check the age and group size one at a time."
+    },
+    {
+      "id": "play-two-names",
+      "type": "choose-one",
+      "prompt": "“¿Cómo te llamas?” comes first. “¿Cómo se llama?” comes next, pointing at a star. Which order fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Star’s name twice"
+          },
+          {
+            "id": "o2",
+            "label": "Player’s name, then star’s name"
+          },
+          {
+            "id": "o3",
+            "label": "Star’s name, then player’s name"
+          }
+        ]
+      },
+      "hint": "Follow who the question is about each time."
+    },
+    {
+      "id": "play-read-back",
+      "type": "choose-one",
+      "prompt": "The star says 8 on a pretend card. A partner repeats “Tiene siete años.” Which word should replace siete?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "seis"
+          },
+          {
+            "id": "o2",
+            "label": "diez"
+          },
+          {
+            "id": "o3",
+            "label": "ocho"
+          }
+        ]
+      },
+      "hint": "Check the age on the card against the repeated number."
+    },
+    {
+      "id": "play-missing",
+      "type": "choose-one",
+      "prompt": "“Me llamo Leo. Hay cuatro personas. Tiene nueve años.” A partner wants to ask for the one missing fact about the star. Which question fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Cuántos años tiene?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Cómo se llama?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Cómo te llamas?"
+          }
+        ]
+      },
+      "hint": "Check which facts the player has already given."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "names": [
+      "c-self",
+      "c-star",
+      "c-hear",
+      "c-partner"
+    ],
+    "count": [
+      "c-all",
+      "c-more",
+      "c-size",
+      "c-marks"
+    ],
+    "age": [
+      "c-years",
+      "c-read",
+      "c-listen",
+      "c-older"
+    ],
+    "conversation": [
+      "c-missing",
+      "c-repeat",
+      "c-echo",
+      "c-swap"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "the-hidden-star",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-hidden"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-count",
+              "play-number-type",
+              "play-ask-first"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-change",
+              "play-two-names"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-read-back",
+              "play-missing"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "names",
+          "count": 2
+        },
+        {
+          "pool": "count",
+          "count": 2
+        },
+        {
+          "pool": "age",
+          "count": 2
+        },
+        {
+          "pool": "conversation",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "names",
+          "count": 1
+        },
+        {
+          "pool": "count",
+          "count": 1
+        },
+        {
+          "pool": "age",
+          "count": 1
+        },
+        {
+          "pool": "conversation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

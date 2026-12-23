@@ -1,0 +1,1114 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/science/m3-l08",
+  "version": 2,
+  "grade": 2,
+  "subject": "science",
+  "map": 3,
+  "position": 8,
+  "title": "Where Did the Water Go? Open and Closed Containers",
+  "skillId": "g2.science.e.evaporation_open_closed",
+  "standard": "science/SC.2.E.7.3",
+  "prerequisites": [
+    "science/SC.2.P.8.4"
+  ],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": {
+    "bundleId": "number-chain-snake",
+    "version": 1,
+    "manifestSha256": "86a69e2692f7ba708526085f44104fe032c3b9d1d5497d37129ea91949e701ab",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Marina packs two small cups of water. One has a tight lid. A few days later one water line is lower. Is that enough to say the water vanished?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "I can compare what happens to water in open and closed containers over several days and explain where the water goes. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Work with a helper. Use two matching clear plastic cups, one tight lid, a little tap water, tape, a pencil, a tray and paper.",
+          "An adult sets the tray on a level indoor shelf away from sun, heat, pets and small children. Use no heat. Do not drink the samples. A helper empties and cleans the cups afterward."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Evaporation",
+        "meaning": "Liquid water changing to invisible water vapor."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Condensation",
+        "meaning": "Water vapor changing into drops of liquid."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Water level",
+        "meaning": "How high the top of the water is in the cup."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Some water can turn to gas in either cup. What matters is where the gas can go."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "In an open cup, water vapor can leave and mix with room air. Over time the water line may fall.",
+          "In a tightly closed cup, vapor stays inside. Some can change back to drops on the walls or lid. Some can return to the pool.",
+          "Count the water in the whole closed cup, including drops and vapor. Even if the pool changes a bit, the water stays in the sealed cup."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Start together. Label the matching cups Open and Closed. Fill both to the same low line. Close just the second cup tightly. Mark both starting levels on the outside. Keep the cups side by side."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "On paper draw columns for day, open level, closed level and drops. Check at eye height at the same hour each day for four days. Mark each new level on the outside. Keep the lid on. Do not add water or tip a cup."
+      },
+      {
+        "id": "t-note2",
+        "kind": "text",
+        "text": "Describe what you actually see, even a tie. Look for spills or a loose lid. Ask a helper to repeat or watch longer if the change is hard to see."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "On day two, both lines look the same. Did the test fail?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Small changes can be hard to see. Record both lines as they look."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Check again at the planned hour tomorrow."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Keeping the first marks lets you compare over more days."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "On day four the open line is lower. The cup is upright and the tray is dry."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Some liquid could have become water vapor and left through the open top."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Draw an arrow from the water into the room air."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Evaporation explains how the liquid can shrink without a spill."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "The closed cup has new drops under the lid."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Water vapor can cool and turn back into liquid inside the cup."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Draw arrows from the pool to the air inside and then to a drop."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The water can change state while staying inside the closed container."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "A cup has no lid. Where can water vapor go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Into a solid block"
+          },
+          {
+            "id": "o2",
+            "label": "Only to the cup bottom"
+          },
+          {
+            "id": "o3",
+            "label": "Into the room"
+          }
+        ]
+      },
+      "hint": "Look for the open path."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which change makes invisible vapor from liquid?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Evaporation"
+          },
+          {
+            "id": "o2",
+            "label": "Melting"
+          },
+          {
+            "id": "o3",
+            "label": "Condensation"
+          }
+        ]
+      },
+      "hint": "Think of a drying patch."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Where can new drops form in a closed cup?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Inside a solid wall"
+          },
+          {
+            "id": "o2",
+            "label": "Under the lid"
+          },
+          {
+            "id": "o3",
+            "label": "Only on the table"
+          }
+        ]
+      },
+      "hint": "Where can trapped vapor reach?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "What should be different between the cups at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One has more water."
+          },
+          {
+            "id": "o2",
+            "label": "One is much wider."
+          },
+          {
+            "id": "o3",
+            "label": "One has a lid."
+          }
+        ]
+      },
+      "hint": "Keep the cups and starting amounts alike."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which mark helps you tell how far the pool fell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The starting water line"
+          },
+          {
+            "id": "o2",
+            "label": "The cup's name"
+          },
+          {
+            "id": "o3",
+            "label": "The edge of the tray"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A tight lid holds vapor in a cup. What is true about that vapor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It must be ice."
+          },
+          {
+            "id": "o2",
+            "label": "It has left the cup."
+          },
+          {
+            "id": "o3",
+            "label": "It is still water."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Which TWO choices help keep the comparison fair?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put one near a heater."
+          },
+          {
+            "id": "o2",
+            "label": "Add water to the open one."
+          },
+          {
+            "id": "o3",
+            "label": "Open the lid at each check."
+          },
+          {
+            "id": "o4",
+            "label": "Use matching containers."
+          },
+          {
+            "id": "o5",
+            "label": "Start at the same level."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Both lines look unchanged after a short wait. What helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Record this and check later."
+          },
+          {
+            "id": "o2",
+            "label": "Lower one mark."
+          },
+          {
+            "id": "o3",
+            "label": "Pour some out."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "The tray is wet and the open cup is tipped over. Why repeat the test?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The lid must be missing."
+          },
+          {
+            "id": "o2",
+            "label": "A spill could lower the level."
+          },
+          {
+            "id": "o3",
+            "label": "The water has frozen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A drop hangs inside the lid. What state is the water in that drop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gas"
+          },
+          {
+            "id": "o2",
+            "label": "Liquid"
+          },
+          {
+            "id": "o3",
+            "label": "Solid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A child adds water each morning. What becomes hard to track?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The change from the starting line"
+          },
+          {
+            "id": "o2",
+            "label": "The name of each cup"
+          },
+          {
+            "id": "o3",
+            "label": "Which cup has a lid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "After four days, which result fits the usual pattern?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both cups froze."
+          },
+          {
+            "id": "o2",
+            "label": "The sealed cup lost all its water."
+          },
+          {
+            "id": "o3",
+            "label": "The open cup lost more water."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "The open line is at its mark on day one and below it on days two, three and four. The closed line stays near its mark. How many days show the open line below its start? Explain the difference. Where could water be inside the closed cup?",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Days below the mark",
+        "writtenLabel": "Explain where water goes in each cup."
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "With an adult, mark equal starts in two matching cups. Seal one. Leave the other open. Watch both for four days. Make a paper table with day, both levels and any drops. Compare your first and last rows. Explain your evidence. If both levels look the same, say so.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Draw a drop taking a trip from a pool in a closed cup to the inside of its lid. Label a gas and a liquid.",
+      "data": {}
+    },
+    {
+      "id": "c-o-air",
+      "type": "choose-one",
+      "prompt": "A bowl of water sits uncovered for days. In what form can water escape into the room as it dries?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Liquid in a pool"
+          },
+          {
+            "id": "o2",
+            "label": "As a gas"
+          },
+          {
+            "id": "o3",
+            "label": "A sheet of ice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-o-change",
+      "type": "choose-one",
+      "prompt": "A wet spot on a tray shrinks with no spill. Which change could explain it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Freezing"
+          },
+          {
+            "id": "o2",
+            "label": "Evaporation"
+          },
+          {
+            "id": "o3",
+            "label": "Melting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-o-path",
+      "type": "choose-one",
+      "prompt": "An open glass loses water over a week. Which path fits evaporation?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gas to liquid"
+          },
+          {
+            "id": "o2",
+            "label": "Solid to liquid"
+          },
+          {
+            "id": "o3",
+            "label": "Liquid to gas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-o-level",
+      "type": "choose-one",
+      "prompt": "Some water leaves a cup as vapor. No new water is added. How can the level change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lower"
+          },
+          {
+            "id": "o2",
+            "label": "Higher"
+          },
+          {
+            "id": "o3",
+            "label": "Twice as high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-stay",
+      "type": "choose-one",
+      "prompt": "A sealed cup contains water vapor. Where can it go while the lid stays tight?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Through a solid lid into the room"
+          },
+          {
+            "id": "o2",
+            "label": "Onto the lid inside as drops"
+          },
+          {
+            "id": "o3",
+            "label": "Straight through the cup wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-drop",
+      "type": "choose-one",
+      "prompt": "Which change can form a new drop inside a closed lid?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Melting"
+          },
+          {
+            "id": "o2",
+            "label": "Evaporation"
+          },
+          {
+            "id": "o3",
+            "label": "Condensation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-amount",
+      "type": "choose-one",
+      "prompt": "A little water in a sealed jar turns to vapor. How much water remains inside if we count gas and liquid together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It goes down."
+          },
+          {
+            "id": "o2",
+            "label": "It stays equal."
+          },
+          {
+            "id": "o3",
+            "label": "It goes up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-think",
+      "type": "choose-one",
+      "prompt": "Lee sees a wet lid over a pool of water. Which idea fits a closed cup?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Drops can form inside."
+          },
+          {
+            "id": "o2",
+            "label": "Each drop must be ice."
+          },
+          {
+            "id": "o3",
+            "label": "The lid makes extra water."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-f-pair",
+      "type": "choose-one",
+      "prompt": "Which starting pair best tests the effect of a lid?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Equal water in two sealed cups"
+          },
+          {
+            "id": "o2",
+            "label": "Two open cups filled halfway"
+          },
+          {
+            "id": "o3",
+            "label": "Equal water in twin cups, one shut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-f-spot",
+      "type": "choose-one",
+      "prompt": "Where should both test cups stand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One in sun and one in shade"
+          },
+          {
+            "id": "o2",
+            "label": "Side by side on one tray"
+          },
+          {
+            "id": "o3",
+            "label": "One outdoors and one indoors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-f-line",
+      "type": "choose-one",
+      "prompt": "Why put tape at the starting surface of the water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To compare levels later"
+          },
+          {
+            "id": "o2",
+            "label": "To warm the liquid"
+          },
+          {
+            "id": "o3",
+            "label": "To make a lid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-f-choice",
+      "type": "choose-one",
+      "prompt": "Which action could spoil a comparison of an open jar with a sealed jar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lifting the lid each day"
+          },
+          {
+            "id": "o2",
+            "label": "Checking at noon each day"
+          },
+          {
+            "id": "o3",
+            "label": "Writing down both heights"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-e-spill",
+      "type": "choose-one",
+      "prompt": "An open cup loses water overnight. Which clue suggests a spill too?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The tray has a label."
+          },
+          {
+            "id": "o2",
+            "label": "The room is bright."
+          },
+          {
+            "id": "o3",
+            "label": "It lies in a puddle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-e-log",
+      "type": "choose-one",
+      "prompt": "A mark was made on day one. On day four the surface looks even with that mark. Which note describes the observation?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Vapor cannot form."
+          },
+          {
+            "id": "o2",
+            "label": "All the water escaped."
+          },
+          {
+            "id": "o3",
+            "label": "It looks level with the mark."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-e-dry",
+      "type": "choose-one",
+      "prompt": "The open line fell. The sealed line hardly moved. Both cups stayed upright and dry outside. What could explain this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Vapor left through the open top."
+          },
+          {
+            "id": "o2",
+            "label": "The sealed jar lost more water."
+          },
+          {
+            "id": "o3",
+            "label": "Both lids were closed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-e-time",
+      "type": "choose-one",
+      "prompt": "Which record would help a partner compare the two cups over time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One mark on day two"
+          },
+          {
+            "id": "o2",
+            "label": "Two lines each day"
+          },
+          {
+            "id": "o3",
+            "label": "The room name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-start",
+      "type": "choose-one",
+      "prompt": "Kit has two matching cups, one open and one sealed. What should she mark on each before watching for changes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The place to put a second lid"
+          },
+          {
+            "id": "o2",
+            "label": "The tallest drop she might see"
+          },
+          {
+            "id": "o3",
+            "label": "The line where the water starts"
+          }
+        ]
+      },
+      "hint": "What will you want to compare with the last day?"
+    },
+    {
+      "id": "play-shelf",
+      "type": "choose-one",
+      "prompt": "Leo put the open cup by a sunny window and the closed one on a cool shelf. How can he make the test fairer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Set them side by side on the shelf."
+          },
+          {
+            "id": "o2",
+            "label": "Put both cups in different rooms."
+          },
+          {
+            "id": "o3",
+            "label": "Give the sunny cup a lot more water."
+          }
+        ]
+      },
+      "hint": "Look for a difference besides the lids."
+    },
+    {
+      "id": "play-notes",
+      "type": "choose-one",
+      "prompt": "Jo sees tiny drops inside a lid above a pool of water. Which note records just what Jo can see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There are drops under the lid."
+          },
+          {
+            "id": "o2",
+            "label": "The drops came through the lid."
+          },
+          {
+            "id": "o3",
+            "label": "All the water left the cup."
+          }
+        ]
+      },
+      "hint": "Which note could you check in a picture?"
+    },
+    {
+      "id": "play-escape",
+      "type": "choose-one",
+      "prompt": "An open cup stands on a dry tray. Its water line slowly falls. What could carry some water away without a spill?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Liquid soaking through solid plastic"
+          },
+          {
+            "id": "o2",
+            "label": "Water vapor moving into the room"
+          },
+          {
+            "id": "o3",
+            "label": "Ice piling up above the water line"
+          }
+        ]
+      },
+      "hint": "Think about forms of water that are hard to see."
+    },
+    {
+      "id": "play-pool",
+      "type": "choose-one",
+      "prompt": "A sealed cup has a lower pool and new drops under the lid. What should Ria count as water in the cup?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pool and the drops alone"
+          },
+          {
+            "id": "o2",
+            "label": "Just the water below the old line"
+          },
+          {
+            "id": "o3",
+            "label": "The pool, the drops and the vapor"
+          }
+        ]
+      },
+      "hint": "Think about the whole space inside the seal."
+    },
+    {
+      "id": "play-tie",
+      "type": "choose-one",
+      "prompt": "After one day both levels still look alike. What should Eli do with the two marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Erase the first marks and start guessing."
+          },
+          {
+            "id": "o2",
+            "label": "Record the tie and check again tomorrow."
+          },
+          {
+            "id": "o3",
+            "label": "Draw the open line a little lower now."
+          }
+        ]
+      },
+      "hint": "How can Eli keep a true record over several days?"
+    },
+    {
+      "id": "play-spill",
+      "type": "choose-one",
+      "prompt": "On day four, one cup is on its side and the tray is wet. Can its low line tell how much water evaporated?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Every missing drop became vapor."
+          },
+          {
+            "id": "o2",
+            "label": "No. A spill may explain part of the loss."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. The wet tray proves it was all vapor."
+          }
+        ]
+      },
+      "hint": "What other route could water have taken?"
+    },
+    {
+      "id": "play-path",
+      "type": "choose-one",
+      "prompt": "A drop forms inside a tightly closed cup above the pool. How could water get there without splashing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Water passed through the tight seal."
+          },
+          {
+            "id": "o2",
+            "label": "Air made a drop without any water in it."
+          },
+          {
+            "id": "o3",
+            "label": "Vapor cooled and became liquid again."
+          }
+        ]
+      },
+      "hint": "Follow the water from the pool to the cooler lid."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "escape": [
+      "c-o-air",
+      "c-o-change",
+      "c-o-path",
+      "c-o-level"
+    ],
+    "closed": [
+      "c-c-stay",
+      "c-c-drop",
+      "c-c-amount",
+      "c-c-think"
+    ],
+    "match": [
+      "c-f-pair",
+      "c-f-spot",
+      "c-f-line",
+      "c-f-choice"
+    ],
+    "evidence": [
+      "c-e-spill",
+      "c-e-log",
+      "c-e-dry",
+      "c-e-time"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "the-water-detectives",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-start"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-shelf",
+              "play-notes",
+              "play-escape"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-pool",
+              "play-tie"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-spill",
+              "play-path"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "escape",
+          "count": 2
+        },
+        {
+          "pool": "closed",
+          "count": 2
+        },
+        {
+          "pool": "match",
+          "count": 2
+        },
+        {
+          "pool": "evidence",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "escape",
+          "count": 1
+        },
+        {
+          "pool": "closed",
+          "count": 1
+        },
+        {
+          "pool": "match",
+          "count": 1
+        },
+        {
+          "pool": "evidence",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

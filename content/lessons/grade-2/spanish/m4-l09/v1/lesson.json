@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l09",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 9,
+  "title": "Showtime: Skits, Songs and Poems",
+  "skillId": "g2.spanish.nm.perform_skits_songs_poems",
+  "standard": "spanish/WL.K12.NM.4.5",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.5"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila cannot find her pencil. A helper finds a book instead. Can you change one word so the helper brings the right thing?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Perform a short skit in Spanish about finding a lost object. Take turns with a partner and try a changed scene. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Pick a pencil or a book, real or pretend. Invite a family member to watch or take a part.",
+          "Use your voice, a speech device or Spanish line cards you can choose and show."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "¿Dónde está…?",
+        "meaning": "Where is…? DON-deh ehs-TAH"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Aquí está…",
+        "meaning": "Here is… ah-KEE ehs-TAH"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "¡Gracias!",
+        "meaning": "Thank you! GRAH-syahs"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "De nada.",
+        "meaning": "You're welcome. deh NAH-dah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "A skit is a little scene you act out. The seeker asks. The helper answers. Listen or watch for your cue before giving your next line."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Seeker. ¿Dónde está mi lápiz? Where is my pencil?",
+          "Helper. Aquí está tu lápiz. Here is your pencil.",
+          "Seeker. ¡Gracias! Helper. De nada.",
+          "Mi means my. Tu means your. For a book, use libro instead of lápiz in both opening lines."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Act it out. Look for the item as you ask. Point to it as you answer. You may use another signal. Pause to give your partner a turn."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "You play the seeker in the book scene."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Think about whose book is lost."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Ask ¿Dónde está mi libro?"
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The seeker asks about my book."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "The helper spots the book."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Keep libro. Use tu to speak to its owner."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Answer Aquí está tu libro."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The answer matches the missing thing."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "The seeker gives thanks."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Use ¡Gracias! and pause."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Let the helper close with De nada."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Each person gets a second turn."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which role starts the lost object scene?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "seeker"
+          },
+          {
+            "id": "o2",
+            "label": "helper"
+          },
+          {
+            "id": "o3",
+            "label": "audience"
+          }
+        ]
+      },
+      "hint": "Who asks for help?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which line asks about my pencil?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Dónde está mi lápiz?"
+          },
+          {
+            "id": "o2",
+            "label": "Aquí está tu lápiz."
+          },
+          {
+            "id": "o3",
+            "label": "¿Dónde está mi libro?"
+          }
+        ]
+      },
+      "hint": "Find a question and the pencil word."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "How does the helper show a book was found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Aquí está tu lápiz."
+          },
+          {
+            "id": "o2",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o3",
+            "label": "Aquí está tu libro."
+          }
+        ]
+      },
+      "hint": "Use the word for book in a reply."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "After the seeker says thanks, which line closes the skit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o2",
+            "label": "¿Dónde está mi libro?"
+          },
+          {
+            "id": "o3",
+            "label": "De nada."
+          }
+        ]
+      },
+      "hint": "Think of the English words you're welcome."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which word belongs before libro when the seeker asks about my book?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tu"
+          },
+          {
+            "id": "o2",
+            "label": "mi"
+          },
+          {
+            "id": "o3",
+            "label": "nada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Read ¿Dónde está mi lápiz? What should the helper look for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a book"
+          },
+          {
+            "id": "o2",
+            "label": "a pencil"
+          },
+          {
+            "id": "o3",
+            "label": "a shoe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Select both helper lines in the pencil scene.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o2",
+            "label": "Aquí está tu lápiz."
+          },
+          {
+            "id": "o3",
+            "label": "¿Dónde está mi lápiz?"
+          },
+          {
+            "id": "o4",
+            "label": "De nada."
+          },
+          {
+            "id": "o5",
+            "label": "Aquí está tu libro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Pick the line a seeker uses to thank someone.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "De nada."
+          },
+          {
+            "id": "o2",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o3",
+            "label": "Aquí está tu libro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "What do the marks ¿ and ? tell the actors?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a question is coming"
+          },
+          {
+            "id": "o2",
+            "label": "the play has ended"
+          },
+          {
+            "id": "o3",
+            "label": "the item was found"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "The helper says Aquí está tu libro. Which thing was found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a book"
+          },
+          {
+            "id": "o2",
+            "label": "a pencil"
+          },
+          {
+            "id": "o3",
+            "label": "a hat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A partner is still giving a line. What helps the next turn make sense?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "speak over the line"
+          },
+          {
+            "id": "o2",
+            "label": "wait for the cue"
+          },
+          {
+            "id": "o3",
+            "label": "skip the reply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "The new scene is about a book. Where should libro replace lápiz?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in the question only"
+          },
+          {
+            "id": "o2",
+            "label": "in the reply only"
+          },
+          {
+            "id": "o3",
+            "label": "in the question and reply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "How many lines does the helper have in the four-line scene? Write or show the helper's first line for a pencil. Add a cue for the audience.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Helper lines",
+        "writtenLabel": "First reply"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Perform the skit for someone in your family. Change the item and try again. Tell what the listener recognized.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Switch roles for another short performance. Show one cue that helped you know when to respond.",
+      "data": {}
+    },
+    {
+      "id": "c-lost",
+      "type": "choose-one",
+      "prompt": "Camila opens her empty bag and asks, “¿Dónde está mi libro?” Which part is she playing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "audience"
+          },
+          {
+            "id": "o2",
+            "label": "helper"
+          },
+          {
+            "id": "o3",
+            "label": "seeker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find",
+      "type": "choose-one",
+      "prompt": "One actor offers the object back. Name the part.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the helper"
+          },
+          {
+            "id": "o2",
+            "label": "the seeker"
+          },
+          {
+            "id": "o3",
+            "label": "the listener"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who",
+      "type": "choose-one",
+      "prompt": "Which speaker uses tu when returning a school supply in this play?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "helper"
+          },
+          {
+            "id": "o2",
+            "label": "neither"
+          },
+          {
+            "id": "o3",
+            "label": "seeker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-watch",
+      "type": "choose-one",
+      "prompt": "A family member watches without acting. What role does that person fill?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the seeker"
+          },
+          {
+            "id": "o2",
+            "label": "the audience"
+          },
+          {
+            "id": "o3",
+            "label": "the helper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-opening",
+      "type": "choose-one",
+      "prompt": "Choose a Spanish starter for asking where something is.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o2",
+            "label": "Aquí está…"
+          },
+          {
+            "id": "o3",
+            "label": "¿Dónde está…?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-mine",
+      "type": "choose-one",
+      "prompt": "An actor needs to say my pencil. Which pair works?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tu lápiz"
+          },
+          {
+            "id": "o2",
+            "label": "mi libro"
+          },
+          {
+            "id": "o3",
+            "label": "mi lápiz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-word",
+      "type": "choose-one",
+      "prompt": "A character has misplaced something to read. Finish the question ¿Dónde está mi …?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lápiz"
+          },
+          {
+            "id": "o2",
+            "label": "libro"
+          },
+          {
+            "id": "o3",
+            "label": "nada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-signal",
+      "type": "choose-one",
+      "prompt": "A student wants to draw but cannot find a writing tool. Pick the question this character could ask.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Dónde está mi lápiz?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Dónde está mi libro?"
+          },
+          {
+            "id": "o3",
+            "label": "Aquí está tu lápiz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-answer",
+      "type": "choose-one",
+      "prompt": "Listen to the missing object cue mi libro. Which response gives the right thing back?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o2",
+            "label": "Aquí está tu lápiz."
+          },
+          {
+            "id": "o3",
+            "label": "Aquí está tu libro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reply",
+      "type": "choose-one",
+      "prompt": "What would a Spanish speaker in this skit say to mean you're welcome?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o2",
+            "label": "De nada."
+          },
+          {
+            "id": "o3",
+            "label": "Aquí está…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-yours",
+      "type": "choose-one",
+      "prompt": "The finder needs the Spanish word for your before naming the object. Which fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "aquí"
+          },
+          {
+            "id": "o2",
+            "label": "mi"
+          },
+          {
+            "id": "o3",
+            "label": "tu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cue",
+      "type": "choose-one",
+      "prompt": "Which cue tells the helper to give the final reply?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Gracias!"
+          },
+          {
+            "id": "o2",
+            "label": "¿Dónde está mi libro?"
+          },
+          {
+            "id": "o3",
+            "label": "Aquí está tu lápiz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pause",
+      "type": "choose-one",
+      "prompt": "Which action leaves space for a partner to answer the question?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pausing"
+          },
+          {
+            "id": "o2",
+            "label": "talking over them"
+          },
+          {
+            "id": "o3",
+            "label": "asking again at once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match",
+      "type": "choose-one",
+      "prompt": "A listener hears a request for a pencil but sees a book handed back. What should the helper fix?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the audience"
+          },
+          {
+            "id": "o2",
+            "label": "the ending"
+          },
+          {
+            "id": "o3",
+            "label": "the object"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-act",
+      "type": "choose-one",
+      "prompt": "Which example shows someone performing the role for another person?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "counting words"
+          },
+          {
+            "id": "o2",
+            "label": "giving a line on cue"
+          },
+          {
+            "id": "o3",
+            "label": "looking at a script alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-check",
+      "type": "choose-one",
+      "prompt": "What could a listener tell you to show the main idea came through?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "how many chairs there were"
+          },
+          {
+            "id": "o2",
+            "label": "what went missing"
+          },
+          {
+            "id": "o3",
+            "label": "the time of day"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "role": [
+      "c-lost",
+      "c-find",
+      "c-who",
+      "c-watch"
+    ],
+    "ask": [
+      "c-opening",
+      "c-mine",
+      "c-word",
+      "c-signal"
+    ],
+    "answer": [
+      "c-answer",
+      "c-reply",
+      "c-yours",
+      "c-cue"
+    ],
+    "perform": [
+      "c-pause",
+      "c-match",
+      "c-act",
+      "c-check"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "role",
+          "count": 2
+        },
+        {
+          "pool": "ask",
+          "count": 2
+        },
+        {
+          "pool": "answer",
+          "count": 2
+        },
+        {
+          "pool": "perform",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "role",
+          "count": 1
+        },
+        {
+          "pool": "ask",
+          "count": 1
+        },
+        {
+          "pool": "answer",
+          "count": 1
+        },
+        {
+          "pool": "perform",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

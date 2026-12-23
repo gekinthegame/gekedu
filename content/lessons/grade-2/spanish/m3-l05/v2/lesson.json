@@ -1,0 +1,1111 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l05",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 5,
+  "title": "Words in Context: Animals and Places",
+  "skillId": "g2.spanish.nm.recognize_words_in_context",
+  "standard": "spanish/WL.K12.NM.2.4",
+  "prerequisites": [
+    "spanish/WL.K12.NM.2.1"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": {
+    "bundleId": "swap-fortify-defense",
+    "version": 1,
+    "manifestSha256": "4fa95e19b43505c6810916f873cdfaae8fd586f37264a1f58dcc0af25b674bf3",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip has a notebook of animal sightings. One note says El pez nada en el río. A little splash is drawn beside it. Which words tell what Pip saw and where?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Use the rest of a Spanish sentence to find an animal, an action and a place. Explain one clue that helped. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Think about a river, a house and a tree. What might you see near each one?",
+          "Use your finger or a strip of paper to find the small groups of words. You may point to a picture or explain in words."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "el perro",
+        "meaning": "the dog, el PEH-rroh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el pez",
+        "meaning": "the fish, el pehs"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "el pájaro",
+        "meaning": "the bird, el PAH-hah-roh"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "el gato",
+        "meaning": "the cat, el GAH-toh"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Try three questions for each sighting. Who is there? What is happening? Where does it happen?"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "At a river, El pez nada means the fish swims. At a tree, El pájaro canta means the bird sings.",
+          "Near home, El perro corre means the dog runs. On a rest stop, El gato duerme means the cat sleeps. Animals can do other things too.",
+          "En el río means in the river. En la casa means in the house. En el árbol means in the tree.",
+          "Cerca de la casa means near the house. Debajo del árbol means under the tree. Read all the little words to find the spot."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "The note is your evidence. If you expect a bird but read El gato duerme en el árbol, picture a cat sleeping in the tree."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A map label says El perro corre cerca de la casa."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Touch perro and corre."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Trace cerca de la casa as one group."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The dog runs near the house. The label does not say inside."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A photo caption says El pájaro canta debajo del árbol."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Look for the singing word, canta."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Read the place all the way through."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The bird sings under the tree. It could be on the ground."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A page has a splash and the words El perro nada en el río."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "You might expect a fish. Check the animal word."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Perro means dog."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Here the dog is the swimmer. The splash alone cannot tell us who."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "El gato corre en la casa. Who is running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the dog"
+          },
+          {
+            "id": "o3",
+            "label": "the fish"
+          }
+        ]
+      },
+      "hint": "Find the animal before corre."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Read El pez nada en el río. Which words tell where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el pez"
+          },
+          {
+            "id": "o2",
+            "label": "nada"
+          },
+          {
+            "id": "o3",
+            "label": "en el río"
+          }
+        ]
+      },
+      "hint": "Look past the action."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "El perro duerme. What does the dog do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "runs"
+          },
+          {
+            "id": "o2",
+            "label": "sings"
+          },
+          {
+            "id": "o3",
+            "label": "sleeps"
+          }
+        ]
+      },
+      "hint": "Find the rest word."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "A tag has cerca de la casa. What does cerca tell you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in"
+          },
+          {
+            "id": "o2",
+            "label": "near"
+          },
+          {
+            "id": "o3",
+            "label": "under"
+          }
+        ]
+      },
+      "hint": "Read the whole place phrase."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "El pájaro duerme en el árbol. Which animal should Pip draw?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a bird"
+          },
+          {
+            "id": "o2",
+            "label": "a cat"
+          },
+          {
+            "id": "o3",
+            "label": "a dog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A card says El perro corre debajo del árbol. Where should its toy go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in a house"
+          },
+          {
+            "id": "o2",
+            "label": "in a river"
+          },
+          {
+            "id": "o3",
+            "label": "under a tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "El gato nada en el río. Pick the two facts in this note.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A dog is there."
+          },
+          {
+            "id": "o2",
+            "label": "A cat is there."
+          },
+          {
+            "id": "o3",
+            "label": "The cat swims."
+          },
+          {
+            "id": "o4",
+            "label": "The cat sleeps."
+          },
+          {
+            "id": "o5",
+            "label": "The cat is in the house."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "El pájaro canta. Which action could you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "sleeping"
+          },
+          {
+            "id": "o3",
+            "label": "swimming"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A map caption has en la casa. Which place is named?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tree"
+          },
+          {
+            "id": "o2",
+            "label": "house"
+          },
+          {
+            "id": "o3",
+            "label": "river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "El gato duerme cerca de la casa. Which words tell you to use near in the translation?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el gato"
+          },
+          {
+            "id": "o2",
+            "label": "cerca de"
+          },
+          {
+            "id": "o3",
+            "label": "duerme"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "El pez nada. El perro nada. What is the same?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the animal"
+          },
+          {
+            "id": "o2",
+            "label": "the action"
+          },
+          {
+            "id": "o3",
+            "label": "a tree in both lines"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "El pájaro corre. Your friend thinks it sings. Which word helps you fix the guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "corre"
+          },
+          {
+            "id": "o2",
+            "label": "pájaro"
+          },
+          {
+            "id": "o3",
+            "label": "el"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Read El gato duerme en la casa. El perro duerme cerca de la casa. How many animals are sleeping? Tell one difference between the places. Use words from the notes.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Sleepers",
+        "writtenLabel": "Place words and meanings"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Read two fresh notes from a helper. Show who, what and where for each one. Point to Spanish words for one thing that changes and one that stays the same.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Take the note about the fish in the river. Replace the fish with a dog. Show which Spanish word changes and which stay.",
+      "data": {}
+    },
+    {
+      "id": "c-swim",
+      "type": "choose-one",
+      "prompt": "Pip writes Nada el pez. The action comes first. What goes on the animal sticker?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fish"
+          },
+          {
+            "id": "o2",
+            "label": "cat"
+          },
+          {
+            "id": "o3",
+            "label": "bird"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-paws",
+      "type": "choose-one",
+      "prompt": "Near a gate the note says El perro canta. Who is making music in this make-believe scene?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a dog"
+          },
+          {
+            "id": "o2",
+            "label": "a cat"
+          },
+          {
+            "id": "o3",
+            "label": "a bird"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-shade",
+      "type": "choose-one",
+      "prompt": "Debajo del árbol duerme el gato. Look at the end. Which word names the resting animal?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "árbol"
+          },
+          {
+            "id": "o2",
+            "label": "duerme"
+          },
+          {
+            "id": "o3",
+            "label": "gato"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sky",
+      "type": "choose-one",
+      "prompt": "The note says El pájaro nada. Pick the swimmer even if you expected a fish.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a fish"
+          },
+          {
+            "id": "o2",
+            "label": "a bird"
+          },
+          {
+            "id": "o3",
+            "label": "a dog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-water",
+      "type": "choose-one",
+      "prompt": "A map has a town beside water. A note reads En el río nada el pez. Which feature should Pip label río?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a fish"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-house",
+      "type": "choose-one",
+      "prompt": "El perro canta en la casa. Where should the comic show the singer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in a river"
+          },
+          {
+            "id": "o2",
+            "label": "under a tree"
+          },
+          {
+            "id": "o3",
+            "label": "in a house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-high",
+      "type": "choose-one",
+      "prompt": "Both nests are by one tree. The first is high in its branches. The second sits on the ground underneath. What describes the first one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "en el árbol"
+          },
+          {
+            "id": "o2",
+            "label": "debajo del árbol"
+          },
+          {
+            "id": "o3",
+            "label": "cerca de la casa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-beside",
+      "type": "choose-one",
+      "prompt": "Pip translates the last part of El pájaro corre cerca de la casa. Which meaning fits the whole ending?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "near the house"
+          },
+          {
+            "id": "o2",
+            "label": "in the river"
+          },
+          {
+            "id": "o3",
+            "label": "under the tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-doze",
+      "type": "choose-one",
+      "prompt": "The note begins En el árbol duerme el pájaro. What could Pip add to show the action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a running pose"
+          },
+          {
+            "id": "o2",
+            "label": "a singing pose"
+          },
+          {
+            "id": "o3",
+            "label": "a sleeping pose"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-motion",
+      "type": "choose-one",
+      "prompt": "El gato corre. El perro canta. Which word tells what the second animal does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "canta"
+          },
+          {
+            "id": "o2",
+            "label": "perro"
+          },
+          {
+            "id": "o3",
+            "label": "corre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-dog",
+      "type": "choose-one",
+      "prompt": "Pip drew a fish and a dog. The dog is swimming. Choose the Spanish action for the dog in this picture.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "corre"
+          },
+          {
+            "id": "o2",
+            "label": "duerme"
+          },
+          {
+            "id": "o3",
+            "label": "nada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-song",
+      "type": "choose-one",
+      "prompt": "The music page says Canta el pájaro. Which English label goes with canta?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "swims"
+          },
+          {
+            "id": "o2",
+            "label": "sings"
+          },
+          {
+            "id": "o3",
+            "label": "runs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-change",
+      "type": "choose-one",
+      "prompt": "Compare El perro corre with El gato corre. What changed in these two entries?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "action"
+          },
+          {
+            "id": "o2",
+            "label": "animal"
+          },
+          {
+            "id": "o3",
+            "label": "time of day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-twist",
+      "type": "choose-one",
+      "prompt": "A scene shows a dog sleeping in a house. A note reads El perro canta en la casa. Which detail needs fixing in the scene?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the building"
+          },
+          {
+            "id": "o2",
+            "label": "the animal"
+          },
+          {
+            "id": "o3",
+            "label": "the action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-word",
+      "type": "choose-one",
+      "prompt": "At a tree you see El gato canta and El gato duerme. Which clue separates the quiet scene from the music?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "gato"
+          },
+          {
+            "id": "o2",
+            "label": "duerme"
+          },
+          {
+            "id": "o3",
+            "label": "el"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-finish",
+      "type": "choose-one",
+      "prompt": "Which short note matches a fish swimming, even without a place word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El pez nada."
+          },
+          {
+            "id": "o2",
+            "label": "El gato duerme."
+          },
+          {
+            "id": "o3",
+            "label": "El pez duerme."
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-river-visitor",
+      "type": "choose-one",
+      "prompt": "A splash covers part of Pip’s drawing. The note says “El perro nada en el río.” Which animal belongs in the water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A fish"
+          },
+          {
+            "id": "o2",
+            "label": "A dog"
+          },
+          {
+            "id": "o3",
+            "label": "A cat"
+          }
+        ]
+      },
+      "hint": "The splash tells you about the action. Look for the word that names the swimmer."
+    },
+    {
+      "id": "play-branch-song",
+      "type": "choose-one",
+      "prompt": "Pip writes “El pájaro canta en el árbol.” Where should the bird’s song bubble go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Up in the tree"
+          },
+          {
+            "id": "o2",
+            "label": "Under the tree"
+          },
+          {
+            "id": "o3",
+            "label": "Inside the house"
+          }
+        ]
+      },
+      "hint": "Read the little word just before el árbol to place the bird."
+    },
+    {
+      "id": "play-nap-time",
+      "type": "choose-one",
+      "prompt": "The caption reads “El gato duerme debajo del árbol.” What is the cat doing there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Running"
+          },
+          {
+            "id": "o2",
+            "label": "Singing"
+          },
+          {
+            "id": "o3",
+            "label": "Sleeping"
+          }
+        ]
+      },
+      "hint": "Find the action between the animal and the place."
+    },
+    {
+      "id": "play-doorstep",
+      "type": "choose-one",
+      "prompt": "Pip drew a dog running inside a house. The note says “El perro corre cerca de la casa.” What should Pip change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Show a cat running."
+          },
+          {
+            "id": "o2",
+            "label": "Move the dog near the house."
+          },
+          {
+            "id": "o3",
+            "label": "Show the dog sleeping."
+          }
+        ]
+      },
+      "hint": "Check who, what and where. Which part of the sketch needs a fix?"
+    },
+    {
+      "id": "play-moving-cat",
+      "type": "choose-one",
+      "prompt": "Two pages say “El gato corre en la casa” and “El gato duerme en la casa.” What changes on page two?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The animal"
+          },
+          {
+            "id": "o2",
+            "label": "The place"
+          },
+          {
+            "id": "o3",
+            "label": "The action"
+          }
+        ]
+      },
+      "hint": "Match the words that stay the same. Then read the words left over."
+    },
+    {
+      "id": "play-song-swap",
+      "type": "choose-one",
+      "prompt": "In a silly story, the cat sings and the bird sleeps. Which note matches the singer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El gato canta."
+          },
+          {
+            "id": "o2",
+            "label": "El pájaro canta."
+          },
+          {
+            "id": "o3",
+            "label": "El gato duerme."
+          }
+        ]
+      },
+      "hint": "Use the animal and action together, even if the story surprises you."
+    },
+    {
+      "id": "play-two-places",
+      "type": "choose-one",
+      "prompt": "Read “El pájaro duerme en el árbol. El perro duerme debajo del árbol.” Who is asleep under the tree?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The bird alone"
+          },
+          {
+            "id": "o2",
+            "label": "The dog alone"
+          },
+          {
+            "id": "o3",
+            "label": "Both animals"
+          }
+        ]
+      },
+      "hint": "Both animals are resting. Compare the two place phrases."
+    },
+    {
+      "id": "play-river-pair",
+      "type": "choose-one",
+      "prompt": "Pip sees a fish swimming in the river and a cat running near the house. Which pair of notes gets both actions right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El pez nada. El gato corre."
+          },
+          {
+            "id": "o2",
+            "label": "El pez nada. El gato duerme."
+          },
+          {
+            "id": "o3",
+            "label": "El pez corre. El gato nada."
+          }
+        ]
+      },
+      "hint": "Check the fish’s action first, then the cat’s. The places are already drawn."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "animals": [
+      "c-swim",
+      "c-paws",
+      "c-shade",
+      "c-sky"
+    ],
+    "places": [
+      "c-water",
+      "c-house",
+      "c-high",
+      "c-beside"
+    ],
+    "actions": [
+      "c-doze",
+      "c-motion",
+      "c-dog",
+      "c-song"
+    ],
+    "context": [
+      "c-change",
+      "c-twist",
+      "c-word",
+      "c-finish"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "the-sighting-book",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-river-visitor"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-branch-song",
+              "play-nap-time",
+              "play-doorstep"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-moving-cat",
+              "play-song-swap"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-two-places",
+              "play-river-pair"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "animals",
+          "count": 2
+        },
+        {
+          "pool": "places",
+          "count": 2
+        },
+        {
+          "pool": "actions",
+          "count": 2
+        },
+        {
+          "pool": "context",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "animals",
+          "count": 1
+        },
+        {
+          "pool": "places",
+          "count": 1
+        },
+        {
+          "pool": "actions",
+          "count": 1
+        },
+        {
+          "pool": "context",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

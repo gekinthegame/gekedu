@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { ROOT, runServer, OPERATOR_CODE } from '../helpers/server.mjs';
+import { ROOT, runServer, OPERATOR_CODE, withStartSlot } from '../helpers/server.mjs';
 import { LocalD1 } from '../../tools/lib/sqlite-d1.mjs';
 import { migrate, upgradeFailureText } from '../../tools/lib/migrate.mjs';
 
@@ -22,13 +22,13 @@ function newestStep(file) {
 }
 
 /** Starts the real local server and waits for it to exit (it is stopped if it gets as far as ready). */
-const startAndExit = (args, failing) => new Promise((resolve) => {
+const startAndExit = (args, failing) => withStartSlot(() => new Promise((resolve) => {
   const child = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev-server.mjs'), ...args], { cwd: ROOT, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, GEK_TEST_FAIL_MIGRATION: failing } });
   let output = '';
   child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
   child.stderr.on('data', (c) => { output += c; });
   child.on('exit', (code) => resolve({ code, output }));
-});
+}));
 
 /** A data folder whose database stands at migration 0014. */
 function installationAt0014() {

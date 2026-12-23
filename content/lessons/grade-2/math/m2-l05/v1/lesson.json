@@ -1,0 +1,774 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m2-l05",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "map": 2,
+  "position": 5,
+  "title": "Sprocket Lab Bolt Crates: Exploring 3-Digit Addition & Subtraction Within 1,000",
+  "skillId": "g2.math.nso.explore_add_sub_1000",
+  "standard": "math/MA.2.NSO.2.4",
+  "prerequisites": [
+    "math/MA.2.NSO.2.3",
+    "math/MA.2.NSO.2.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "When Beeper starts a big new build at Sprocket Lab, twin parts carts deliver full 100-Bolt Crates, 10-Bolt Bundles, and Single Bolts! This standalone lesson explores adding and subtracting 3-digit numbers up to 1,000 using place-value drawings, partial sums, open number lines, and two-step unbundling (1 hundred -> 10 tens and 1 ten -> 10 ones) without needing any video game."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can explore and solve 3-digit addition and subtraction problems up to 1,000 using 100-Crates, 10-Bundles, and 1-Bolts, place-value partial sums, and unbundling across tens and hundreds!"
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "10 Single Bolts = 1 Ten-Bundle (10), 10 Ten-Bundles = 1 Hundred-Crate (100), and 10 Hundred-Crates = 1,000!",
+          "You can read hundreds and tens together as Total Tens whenever there is a zero in the tens place: 503 has 50 tens and 3 ones!"
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Place-Value Partial Sums",
+        "meaning": "Adding hundreds + hundreds, tens + tens, and ones + ones separately, then combining (e.g., 168 + 157 = 200 + 110 + 15 = 325)."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Composing a New Hundred",
+        "meaning": "When tens add up to 10 tens or more (like 60 + 50 = 110), trade 10 tens for 1 new hundred (100 + 10)."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Two-Place Unbundling",
+        "meaning": "Trading 1 ten for 10 ones AND trading 1 hundred for 10 tens when both ones and tens need regrouping (like 312 - 145)."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Counting-Up Number Line",
+        "meaning": "Finding a difference like 504 - 168 by hopping up from 168 to friendly hundreds: +32 -> 200, +300 -> 500, +4 -> 504 (total hop = 336)!"
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil and paper for shorthand math drawings: squares for 100s, lines for 10s and dots for 1s. Optional: objects in 3 sizes to move with your hands, such as index cards for 100s, toothpicks or paper strips for 10s, and coins or beans for 1s."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Exploring 3-Digit Addition & Subtraction With Place Value"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Place-Value Partial Sums Make 3-Digit Addition Transparent (168 + 157). Split each 3-digit shipment into Hundreds, Tens, and Ones! In 168 + 157: 100 + 100 = 200; 60 + 50 = 110 (that is 1 new hundred and 1 ten!); and 8 + 7 = 15 (1 new ten and 5 ones!). Add the partial sums: 200 + 110 + 15 = 325 bolts!"
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Step-by-Step Unbundling in 3-Digit Subtraction (312 - 145). Start with 3 hundreds, 1 ten, and 2 ones (312). First check ones: 2 ones < 5 ones, so unbundle the 1 ten into 10 ones -> 3 hundreds, 0 tens, and 12 ones! Next check tens: 0 tens < 4 tens, so unbundle 1 of the 3 hundreds into 10 tens -> 2 hundreds, 10 tens, and 12 ones (200 + 100 + 12 = 312)! Now subtract: (2 - 1) hundred = 100, (10 - 4) tens = 60, (12 - 5) ones = 7 -> 167!"
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Two Ways to Conquer a Zero in the Tens Place (504 - 168). Method A (Total Tens): 504 has 50 tens and 4 ones. Unbundle 1 of the 50 tens into 10 ones -> 49 tens and 14 ones (4 hundreds, 9 tens, 14 ones)! Subtract 1 hundred, 6 tens, 8 ones -> 336! Method B (Count Up on an Open Number Line): Hop from 168 -> (+32) -> 200 -> (+304) -> 504; 32 + 304 = 336!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Combining Twin 3-Digit Cart Loads (346 + 278). Cart A brings 346 bolts and Cart B brings 278 bolts. Find the combined workshop total:"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Hundreds: 300 + 200 = 500. Tens: 40 + 70 = 110 (1 hundred + 10). Ones: 6 + 8 = 14 (1 ten + 4).",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 5,
+          "tens": 11,
+          "ones": 14,
+          "description": "Base-ten blocks: 5 hundreds, 11 tens and 14 ones."
+        }
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Combine all parts: 500 + 110 + 14 = 610 + 14 = 624 bolts!",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 6,
+          "tens": 2,
+          "ones": 4,
+          "description": "Base-ten blocks: 6 hundreds, 2 tens and 4 ones."
+        }
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Breaking by place value turns one big 3-digit sum into three friendly Grade 2 mental sums!"
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Unbundling Both a Ten and a Hundred (312 - 145). 312 bolts are sorted on the main workbench. Beeper moves 145 bolts to Bench B. How many remain?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Unbundle 1 ten into 10 ones: 3 hundreds, 1 ten, 2 ones -> 3 hundreds, 0 tens, 12 ones.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 3,
+          "tens": 0,
+          "ones": 12,
+          "description": "Base-ten blocks: 3 hundreds and 12 ones."
+        }
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Unbundle 1 hundred into 10 tens: -> 2 hundreds, 10 tens, 12 ones (check: 200 + 100 + 12 = 312!).",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 2,
+          "tens": 10,
+          "ones": 12,
+          "description": "Base-ten blocks: 2 hundreds, 10 tens and 12 ones."
+        }
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Subtract 1 hundred, 4 tens, 5 ones -> 1 hundred, 6 tens, 7 ones = 167 bolts!",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 1,
+          "tens": 6,
+          "ones": 7,
+          "description": "Base-ten blocks: 1 hundred, 6 tens and 7 ones."
+        }
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Checking 167 + 145 = 200 + 100 + 12 = 312 proves no bolt was gained or lost during unbundling."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Subtracting Across Zero Tens (504 - 168). From 504 workshop bolts, 168 bolts go into Beeper's new robot arm. How many bolts are left for the rest of the build?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Read 504 as 50 tens and 4 ones -> unbundle 1 ten -> 49 tens and 14 ones (4 hundreds, 9 tens, 14 ones).",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 4,
+          "tens": 9,
+          "ones": 14,
+          "description": "Base-ten blocks: 4 hundreds, 9 tens and 14 ones."
+        }
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Subtract: (4 - 1) hundreds = 300; (9 - 6) tens = 30; (14 - 8) ones = 6 -> 336 bolts!",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 3,
+          "tens": 3,
+          "ones": 6,
+          "description": "Base-ten blocks: 3 hundreds, 3 tens and 6 ones."
+        }
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: 400 + 90 + 14 = 504, and counting up 168 + 32 = 200, 200 + 304 = 504 gives 32 + 304 = 336!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Add 245 + 138 using place-value partial sums: write the 3-digit total.",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Hundreds: 200 + 100 = 300. Tens: 40 + 30 = 70. Ones: 5 + 8 = 13. Add 300 + 70 + 13!"
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Compose a new ten AND a new hundred: 376 + 258 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "300 + 200 = 500; 70 + 50 = 120; 6 + 8 = 14. Combine 500 + 120 + 14!"
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "Unbundle 1 ten to subtract: 542 - 119 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Trade 4 tens 2 ones into 3 tens 12 ones: (5 - 1) hundreds, (3 - 1) tens, (12 - 9) ones!"
+    },
+    {
+      "id": "gp4",
+      "type": "number-entry",
+      "prompt": "Unbundle both a ten and a hundred: 624 - 258 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "624 -> 6 hundreds, 1 ten, 14 ones -> 5 hundreds, 11 tens, 14 ones! Subtract 2 hundreds, 5 tens, 8 ones."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Solve: 318 + 267 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Solve: 465 + 279 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Mega 1,000 Machine! Solve: 536 + 464 = [ ? ]",
+      "data": {
+        "maxDigits": 4
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Solve: 583 - 249 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Solve: 731 - 365 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Zero-Tens Regrouping! Solve: 605 - 247 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-many",
+      "prompt": "Workshop Finale Check! Select ALL expressions below that equal 423:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "265 + 158"
+          },
+          {
+            "id": "o2",
+            "label": "542 - 119"
+          },
+          {
+            "id": "o3",
+            "label": "300 + 110 + 13"
+          },
+          {
+            "id": "o4",
+            "label": "600 - 187"
+          },
+          {
+            "id": "o5",
+            "label": "510 - 87"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "multi-field",
+      "prompt": "Place-Value Breakdown! For 168 + 157, write (a) the partial sums of hundreds + tens + ones, and (b) the final 3-digit sum.",
+      "data": {
+        "fields": [
+          {
+            "id": "hundreds",
+            "label": "(a) Hundreds + hundreds",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens",
+            "label": "(a) Tens + tens",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones",
+            "label": "(a) Ones + ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "total",
+            "label": "(b) The final 3-digit sum",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Spot the Mistake! Inventor Mia tried to solve 503 - 247. She traded 5 hundreds into 4 hundreds, 10 tens, AND 13 ones all at once and got 266. Find the true answer to 503 - 247, and explain using tens and ones why Mia ended up 10 too high!",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "The true answer to 503 - 247",
+        "writtenLabel": "Explain using tens and ones why Mia ended up 10 too high"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "number-entry",
+      "prompt": "Optional Missing Cart Load: Two parts carts together delivered 650 bolts. Cart A delivered 286 bolts. How many bolts did Cart B deliver?",
+      "data": {
+        "maxDigits": 3
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "add",
+      "type": "number-entry",
+      "prompt": "Solve: {a} + {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 154,
+            "b": 273
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 389,
+            "b": 236
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 476,
+            "b": 159
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 517,
+            "b": 294
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 648,
+            "b": 173
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 295,
+            "b": 437
+          }
+        }
+      ]
+    },
+    {
+      "id": "partial-sums",
+      "type": "multi-field",
+      "prompt": "For {a} + {b}, write the place-value partial sums of hundreds + tens + ones, and the final sum.",
+      "data": {
+        "fields": [
+          {
+            "id": "hundreds",
+            "label": "Hundreds + hundreds",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "tens",
+            "label": "Tens + tens",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "ones",
+            "label": "Ones + ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "total",
+            "label": "The final sum",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 263,
+            "b": 179
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 456,
+            "b": 297
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 147,
+            "b": 369
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 672,
+            "b": 189
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 139,
+            "b": 488
+          }
+        }
+      ]
+    },
+    {
+      "id": "subtract-one-place",
+      "type": "number-entry",
+      "prompt": "Solve: {a} - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 673,
+            "b": 259
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 826,
+            "b": 391
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 941,
+            "b": 524
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 718,
+            "b": 264
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 594,
+            "b": 176
+          }
+        }
+      ]
+    },
+    {
+      "id": "subtract-two-places",
+      "type": "number-entry",
+      "prompt": "Solve: {a} - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 532,
+            "b": 175
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 814,
+            "b": 368
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 721,
+            "b": 459
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 643,
+            "b": 287
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 952,
+            "b": 378
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 415,
+            "b": 238
+          }
+        }
+      ]
+    },
+    {
+      "id": "subtract-zero-tens",
+      "type": "number-entry",
+      "prompt": "Solve: {a} - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 703,
+            "b": 485
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 402,
+            "b": 186
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 801,
+            "b": 354
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 906,
+            "b": 579
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 306,
+            "b": 188
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 507,
+            "b": 298
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "add": [
+      "add/r1",
+      "add/r2",
+      "add/r3",
+      "add/r4",
+      "add/r5",
+      "add/r6"
+    ],
+    "partial-sums": [
+      "partial-sums/r1",
+      "partial-sums/r2",
+      "partial-sums/r3",
+      "partial-sums/r4",
+      "partial-sums/r5"
+    ],
+    "subtract-one-place": [
+      "subtract-one-place/r1",
+      "subtract-one-place/r2",
+      "subtract-one-place/r3",
+      "subtract-one-place/r4",
+      "subtract-one-place/r5"
+    ],
+    "subtract-two-places": [
+      "subtract-two-places/r1",
+      "subtract-two-places/r2",
+      "subtract-two-places/r3",
+      "subtract-two-places/r4",
+      "subtract-two-places/r5",
+      "subtract-two-places/r6"
+    ],
+    "subtract-zero-tens": [
+      "subtract-zero-tens/r1",
+      "subtract-zero-tens/r2",
+      "subtract-zero-tens/r3",
+      "subtract-zero-tens/r4",
+      "subtract-zero-tens/r5",
+      "subtract-zero-tens/r6"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add",
+          "count": 2
+        },
+        {
+          "pool": "partial-sums",
+          "count": 2
+        },
+        {
+          "pool": "subtract-one-place",
+          "count": 1
+        },
+        {
+          "pool": "subtract-two-places",
+          "count": 2
+        },
+        {
+          "pool": "subtract-zero-tens",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add",
+          "count": 1
+        },
+        {
+          "pool": "partial-sums",
+          "count": 1
+        },
+        {
+          "pool": "subtract-two-places",
+          "count": 1
+        },
+        {
+          "pool": "subtract-zero-tens",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

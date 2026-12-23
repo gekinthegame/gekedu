@@ -12,7 +12,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { ROOT, runServer, OPERATOR_CODE } from '../helpers/server.mjs';
+import { ROOT, runServer, OPERATOR_CODE, withStartSlot } from '../helpers/server.mjs';
 import { Browser, signUp, openSignup, approveAndSetPictures, studentLogin } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 import { right } from '../helpers/lesson-family.mjs';
@@ -33,13 +33,13 @@ function readDatabase(file, read) {
 const learningRows = (file) => readDatabase(file, (all) => JSON.stringify(LEARNING.map((t) => all(`SELECT * FROM ${t} ORDER BY rowid`))));
 const fingerprintOf = (file) => readDatabase(file, (all, db) => contentFingerprint(db).sha256);
 /** Start the current server and wait for it to exit (used when it is expected to refuse). */
-const startAndExit = (args, env = {}, root = ROOT) => new Promise((resolve) => {
+const startAndExit = (args, env = {}, root = ROOT) => withStartSlot(() => new Promise((resolve) => {
   const child = spawn(process.execPath, [path.join(root, 'tools', 'dev-server.mjs'), ...args], { cwd: root, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, ...env } });
   let output = '';
   child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
   child.stderr.on('data', (c) => { output += c; });
   child.on('exit', (code) => resolve({ code, output }));
-});
+}));
 /** The same signed-in person, talking to another server (their cookies still name them). */
 const moved = (server, who) => { const b = new Browser(server); b.cookies = new Map(who.cookies); b.as = who.as; b.childId = who.childId; b.children = who.children; b.familyId = who.familyId; return b; };
 

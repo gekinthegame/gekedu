@@ -47,7 +47,7 @@ try {
   const context = async () => (await cdp.send('Target.createBrowserContext')).browserContextId;
   const operator = await openPage('operator', await context());
   const homeContext = await context();
-  const home = await openPage('family', homeContext);
+  let home;
   let ada;
   let ben;
   let kids;
@@ -77,6 +77,7 @@ try {
 
   await step('the operator releases the TEST lesson; a family with two children signs up', async () => {
     await operatorOpensSignup(operator, server);
+    home = await openPage('family', homeContext);
     await familySignsUp(home, server, 'Adabelle', PICTURES);
     await home.type('#child-name', 'Benedikt');
     await home.click('#add-child');

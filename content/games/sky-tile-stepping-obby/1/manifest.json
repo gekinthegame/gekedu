@@ -1,0 +1,152 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "sky-tile-stepping-obby",
+  "version": 1,
+  "title": "Sky-Tile Stepping Obby",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "itemTypes": [
+    "choose-one",
+    "number-entry"
+  ],
+  "files": [
+    {
+      "path": "art/boss-hit.png",
+      "bytes": 272690,
+      "sha256": "f68b456614adb87c15634575a8a8b6a649147d2f89915b4bbbb1732b10dab4c9",
+      "type": "image/png",
+      "origin": "GEK assets/games/dinosaurs/v1/boss-hit.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-idle.png",
+      "bytes": 265182,
+      "sha256": "ad58e3c5d797b7519b569d80b8d208790553267c6ea7d54c11eb50e2f23bdd72",
+      "type": "image/png",
+      "origin": "GEK assets/games/dinosaurs/v1/boss-idle.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-victory.png",
+      "bytes": 284158,
+      "sha256": "6e8f11a5cb2f14f476fa3ccd5fdd407f524eec7592b5b40215d31b712bfaebc7",
+      "type": "image/png",
+      "origin": "GEK assets/games/dinosaurs/v1/boss-victory.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-dash.png",
+      "bytes": 184024,
+      "sha256": "42d6a88d49eaa631d7e7bae63222cf62cf16f1403faa5da3e81fb55d41243f16",
+      "type": "image/png",
+      "origin": "GEK assets/games/dinosaurs/v1/guide-dash.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-1.png",
+      "bytes": 196050,
+      "sha256": "ac1beda9a295593f52faed882999d12469d3c012b0ef6f5b1f7e5f95e1d63284",
+      "type": "image/png",
+      "origin": "GEK assets/games/dinosaurs/v1/guide-move-1.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-2.png",
+      "bytes": 189581,
+      "sha256": "d3ce21736ca51bffc9c85271d315b62b3ebf259dc069ef2d930c9963404260a8",
+      "type": "image/png",
+      "origin": "GEK assets/games/dinosaurs/v1/guide-move-2.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-1.webp",
+      "bytes": 252648,
+      "sha256": "792f0691c2bf4b16205b60b45723e77e20fcffe64468c8cc5834faafbb99385c",
+      "type": "image/webp",
+      "origin": "GEK assets/games/dinosaurs/v1/stage-1.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-2.webp",
+      "bytes": 246248,
+      "sha256": "d9243e0bd4f38552dc7af148345fbeabcd83871c4c77efcd860afe8b8e07e1d3",
+      "type": "image/webp",
+      "origin": "GEK assets/games/dinosaurs/v1/stage-2.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-3-boss.webp",
+      "bytes": 238740,
+      "sha256": "1e4066eeb12c1aaa813969390b53570ec702167867184a725f317b1abdf3540f",
+      "type": "image/webp",
+      "origin": "GEK assets/games/dinosaurs/v1/stage-3-boss.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 8117,
+      "sha256": "696ddc1500dd092285f0a1aebf71f3b2bca4cf2713d708f2b9f66fa09e2a29f8",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 5030,
+      "sha256": "a46cf5262612a49313db208857e3751ad223a6c2aeb8c80bcfdc9b097dd5c693",
+      "type": "text/css",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "host.js",
+      "bytes": 8456,
+      "sha256": "cb6430a53e6668f336db4ddbbd140f1eeebf2c581538417fd30b0066459ee367",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2145,
+      "sha256": "fa29ec70c9b38ec0acee932b2bcc16658713cd4c41adc44064d3c22e4922fcef",
+      "type": "text/html",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "paint.js",
+      "bytes": 6077,
+      "sha256": "4241ad0b1b9e54de97c95f1e7cdd2dfcd5ac478709f89e4bbad0341bd20e7744",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "play.js",
+      "bytes": 3105,
+      "sha256": "60e0ae6d474c9b6942812579682da7b413e6b1bb2335dec1de42ad1d36938b33",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    }
+  ]
+}

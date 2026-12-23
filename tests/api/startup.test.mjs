@@ -8,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import { runServer, ROOT, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
+import { runServer, ROOT, OPERATOR_CODE, sleep, withStartSlot } from '../helpers/server.mjs';
 
 // fetch() cannot set the Host header, so use a plain HTTP request for the DNS-rebinding check.
 const statusWithHost = (port, pathName, host) => new Promise((resolve, reject) => {
@@ -18,13 +18,13 @@ import { Browser, setupFamily, parentLogin } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
 function start(args, env = {}, root = ROOT) {
-  return new Promise((resolve) => {
+  return withStartSlot(() => new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(root, 'tools', 'dev-server.mjs'), ...args], { cwd: root, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, ...env } });
     let output = '';
     child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
     child.stderr.on('data', (c) => { output += c; });
     child.on('exit', (code) => resolve({ code, output }));
-  });
+  }));
 }
 
 test('a fresh data directory gets a migrated database, and data survives a restart', async () => {

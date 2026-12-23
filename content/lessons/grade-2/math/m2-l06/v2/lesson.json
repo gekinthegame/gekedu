@@ -1,0 +1,1699 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m2-l06",
+  "version": 2,
+  "grade": 2,
+  "subject": "math",
+  "map": 2,
+  "position": 6,
+  "title": "Solar Panel Grids: Rows, Columns & Repeated Addition Equations",
+  "skillId": "g2.math.ar.repeated_addition_arrays",
+  "standard": "math/MA.2.AR.3.2",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1",
+    "math/MA.2.AR.3.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1",
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "hex-honeycomb-territory",
+    "version": 1,
+    "manifestSha256": "4c89325f71c48c907cff9f246103d26ed6ecf8c6dd66bf24a301ccaa08bd95c8",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beeper the robot helper is putting solar panels on the roof of Sprocket Lab. The panels go in neat grids called arrays. Your job is to find how many panels are in a grid by adding equal groups, and to write an equation that shows it. This lesson needs no game or video. Everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can use repeated addition to find how many things are in equal groups or in an array, and write an equation with equal addends, adding the rows or adding the columns."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "Equal means the same. Equal groups all have the same number of things in them.",
+          "You can add more than two numbers. Add them one at a time, or count by the same number each time."
+        ]
+      },
+      {
+        "id": "g-pairs",
+        "kind": "text",
+        "text": "In the even and odd lesson you put dots in pairs, one above the other. These 6 dots make 3 pairs. The top dots make one row and the bottom dots make another row: 2 rows of 3. Pairs make 2 equal rows.",
+        "figure": {
+          "kind": "pairs",
+          "count": 6,
+          "description": "6 dots in 3 pairs, each pair one above the other. The dots make 2 rows and 3 columns."
+        }
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "equal groups",
+        "meaning": "Groups that all have the same number of things. 4 boxes with 3 bolts in each box are 4 equal groups."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "array",
+        "meaning": "Things set out in straight rows and straight columns, with the same number in every row. The arrays in this lesson have up to 5 rows and up to 5 columns."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "row",
+        "meaning": "A line of things that goes across, from left to right."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "column",
+        "meaning": "A line of things that goes up and down."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "repeated addition",
+        "meaning": "Adding the same number again and again. In 4 + 4 + 4 = 12 the addends are equal: each one is 4."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: a pencil and some scrap paper for planning and drawing. If you like, use up to 25 small things to build arrays, such as beans, buttons or coins. On a screen, type or choose every answer in its box; the paper is only for planning."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Equal groups, rows and columns"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Equal groups have the same number in each group. Beeper has 4 boxes with 3 bolts in each box. Add 3 once for each box: 3 + 3 + 3 + 3 = 12. Adding the same number again and again is called repeated addition."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. An array sets things out in rows and columns. A row goes across, from left to right. A column goes up and down. An array needs two things. Each row has the same number of things. And the rows are lined up, so each thing is straight above or below another thing. Then the columns are straight too."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. To add the rows, write one addend for each row. Each addend is the number in one row. 3 rows of 4 is 4 + 4 + 4 = 12."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. You can add the columns of the same array instead. 3 rows of 4 has 4 columns, and each column has 3. So add 3 once for each column: 3 + 3 + 3 + 3 = 12. Adding the rows and adding the columns give the same total."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. It is an array only if every row has the same number. Rows of 4, 4 and 3 are not an array, because the last row is short."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Example 1: Beeper's first grid of solar panels. Each ■ is one panel. How many panels are there?"
+      },
+      {
+        "id": "w1-grid",
+        "kind": "list",
+        "items": [
+          "■ ■ ■ ■",
+          "■ ■ ■ ■",
+          "■ ■ ■ ■"
+        ]
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count the rows: there are 3 rows. Count the panels in one row: there are 4."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Add one 4 for each row: 4 + 4 + 4. Count by 4s: 4, 8, 12."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "The equation is 4 + 4 + 4 = 12. There are 12 panels."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: every row has 4 panels, so each row adds the same number, 4."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Example 2: Add the columns of the same grid."
+      },
+      {
+        "id": "w2-grid",
+        "kind": "list",
+        "items": [
+          "■ ■ ■ ■",
+          "■ ■ ■ ■",
+          "■ ■ ■ ■"
+        ]
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Look down each column. There are 4 columns, and each column has 3 panels."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Add one 3 for each column: 3 + 3 + 3 + 3. Count by 3s: 3, 6, 9, 12."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "The equation is 3 + 3 + 3 + 3 = 12. Adding the columns gives 12 too."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: the same panels are counted either way, so the total is the same. 3 rows of 4 is the same grid as 4 columns of 3."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Example 3: Equal groups make an array. Beeper has 4 boxes with 3 bolts in each box. Put the bolts from each box in a row."
+      },
+      {
+        "id": "w3-grid",
+        "kind": "list",
+        "items": [
+          "■ ■ ■",
+          "■ ■ ■",
+          "■ ■ ■",
+          "■ ■ ■"
+        ]
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "There are 4 rows of 3 bolts, one row for each box."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Add one 3 for each box: 3 + 3 + 3 + 3. Count by 3s: 3, 6, 9, 12. There are 12 bolts."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: each box is one row, so equal groups are added the same way as the rows of an array."
+      },
+      {
+        "id": "w4-intro",
+        "kind": "text",
+        "text": "Example 4: Which grid is an array?"
+      },
+      {
+        "id": "w4-first",
+        "kind": "text",
+        "text": "The first grid:"
+      },
+      {
+        "id": "w4-grid1",
+        "kind": "list",
+        "items": [
+          "■ ■ ■",
+          "■ ■ ■",
+          "■ ■ ■"
+        ]
+      },
+      {
+        "id": "w4-s1",
+        "kind": "text",
+        "text": "The first grid has 3 rows of 3. Every row has 3 panels, and each panel is straight above or below another panel, so it is an array: 3 + 3 + 3 = 9."
+      },
+      {
+        "id": "w4-second",
+        "kind": "text",
+        "text": "The second grid:"
+      },
+      {
+        "id": "w4-grid2",
+        "kind": "list",
+        "items": [
+          "■ ■",
+          "■ ■ ■",
+          "■ ■ ■"
+        ]
+      },
+      {
+        "id": "w4-s2",
+        "kind": "text",
+        "text": "The second grid has rows of 2, 3 and 3 panels. The top row is short, so it is not an array. Add one number for each row: 2 + 3 + 3. These addends are not all the same."
+      },
+      {
+        "id": "w4-why",
+        "kind": "text",
+        "text": "Why it works: an array needs two things. Each row has the same number of panels. And the rows are lined up, so each panel is straight above or below another panel. If one row of the first grid slid a little to the side, the panels would not line up, so it would not be an array."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Beeper fills 5 boxes. Each box holds 4 bolts. How many bolts are there in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Add one 4 for each box: 4 + 4 + 4 + 4 + 4. Count by 4s."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which equation adds the rows of an array with 5 rows of 4 dots?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + 5 + 5 + 5 = 20"
+          },
+          {
+            "id": "o2",
+            "label": "4 + 4 + 4 + 4 + 4 = 20"
+          },
+          {
+            "id": "o3",
+            "label": "5 + 4 = 9"
+          },
+          {
+            "id": "o4",
+            "label": "5 + 5 + 5 + 5 + 5 = 25"
+          }
+        ]
+      },
+      "hint": "Each row has 4 dots. Write one 4 for each of the 5 rows."
+    },
+    {
+      "id": "gp3",
+      "type": "multi-field",
+      "prompt": "An array has 4 rows of 3 dots. Find the total two ways: add the rows, then add the columns.",
+      "data": {
+        "fields": [
+          {
+            "id": "rows",
+            "label": "Add the rows: 3 + 3 + 3 + 3 =",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "columns",
+            "label": "Add the columns: 4 + 4 + 4 =",
+            "kind": "number",
+            "maxDigits": 2
+          }
+        ]
+      },
+      "hint": "The array has 3 columns, and each column has 4 dots. Count by 3s for the rows and by 4s for the columns."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Kai lays out solar panels in 3 rows: 5 panels in the top row, 4 in the middle row and 5 in the bottom row. Kai says the panels make an array. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Kai is right: there are 3 rows."
+          },
+          {
+            "id": "o2",
+            "label": "Kai is not right: an array needs 5 rows."
+          },
+          {
+            "id": "o3",
+            "label": "Kai is right: the top and bottom rows have 5 panels each."
+          },
+          {
+            "id": "o4",
+            "label": "Kai is not right: the middle row has 4 panels, not 5."
+          }
+        ]
+      },
+      "hint": "In an array, every row has the same number. Count the panels in each row."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "A solar panel grid has 4 rows of 5 panels. How many panels are in the grid?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which equation adds the columns of an array with 2 rows of 3 dots?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 3 = 6"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 3 = 5"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 2 + 2 = 6"
+          },
+          {
+            "id": "o4",
+            "label": "3 + 3 + 3 = 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Each choice tells how many panels are in each row of a grid, top row first. In every grid the rows start at the same place and the panels are lined up in columns. Choose every choice that makes an array.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rows of 4, 3 and 4"
+          },
+          {
+            "id": "o2",
+            "label": "Rows of 3, 3, 3 and 3"
+          },
+          {
+            "id": "o3",
+            "label": "Rows of 5, 5, 5 and 4"
+          },
+          {
+            "id": "o4",
+            "label": "Rows of 2, 2 and 2"
+          },
+          {
+            "id": "o5",
+            "label": "Rows of 5, 5, 5, 5 and 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which array do you add as 2 + 2 + 2 = 6 when you add its rows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 rows of 2 dots"
+          },
+          {
+            "id": "o2",
+            "label": "2 rows of 3 dots"
+          },
+          {
+            "id": "o3",
+            "label": "3 rows of 3 dots"
+          },
+          {
+            "id": "o4",
+            "label": "3 rows of 4 dots"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "An array has 4 rows of 5 dots. Which sentence about this array is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has 4 columns of 5 dots."
+          },
+          {
+            "id": "o2",
+            "label": "Each column has 5 dots."
+          },
+          {
+            "id": "o3",
+            "label": "Each column has 4 dots."
+          },
+          {
+            "id": "o4",
+            "label": "It has 5 rows of 4 dots."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "multi-field",
+      "prompt": "An array has 3 rows of 2 dots. Type an equation that adds its columns, with one addend for each column.",
+      "data": {
+        "fields": [
+          {
+            "id": "eq",
+            "label": "Your equation",
+            "kind": "equation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "Beeper fills 3 packs. Each pack holds 4 batteries. How many batteries are there in all?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Leo says an array with 4 rows of 3 dots has 7 dots, because 4 + 3 = 7. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leo is right: 4 + 3 is 7."
+          },
+          {
+            "id": "o2",
+            "label": "Leo is not right: 3 + 3 + 3 + 3 is 12."
+          },
+          {
+            "id": "o3",
+            "label": "Leo is not right: each row has 4 dots."
+          },
+          {
+            "id": "o4",
+            "label": "Leo is right: each row has 3 dots, and 4 + 3 is 7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Beeper fills 5 crates. Each crate holds 5 bolts. How many bolts are there in all? Then explain: draw an array on scrap paper with one row for each crate, write an equation with equal addends, and tell how your array shows the crates.",
+      "data": {
+        "maxDigits": 2,
+        "valueLabel": "How many bolts there are in all",
+        "writtenLabel": "Your equation and how your array shows the crates. On a screen, type it here."
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: Make up your own solar panel grid with 2 to 5 rows and the same number of panels, 2 to 5, in every row, lined up in straight columns. Draw it on scrap paper. Write an equation that adds the rows and an equation that adds the columns, and say why they have the same total. On a screen, type it in the box. On the printed page, write it on the lines.",
+      "data": {}
+    },
+    {
+      "id": "grid-tut",
+      "type": "number-entry",
+      "prompt": "A solar panel grid has 1 row of 4 panels. How many panels are in the grid?",
+      "hint": "There is only one row. Count its panels.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "col-3",
+      "type": "number-entry",
+      "prompt": "A solar panel grid has 3 rows with 1 panel in each row. How many panels are in the grid?",
+      "hint": "Each row has just one panel. Add once for each row.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "grid-3-3",
+      "type": "number-entry",
+      "prompt": "A solar panel grid has 3 rows of 3 panels. How many panels are in the grid?",
+      "hint": "Add the panels in each row.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "equal-groups",
+      "type": "choose-one",
+      "prompt": "Which one shows equal groups?",
+      "hint": "Equal groups all have the same number in them.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Groups of 3, 3 and 4"
+          },
+          {
+            "id": "o2",
+            "label": "Groups of 2, 3 and 2"
+          },
+          {
+            "id": "o3",
+            "label": "Groups of 6, 6 and 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unequal",
+      "type": "choose-one",
+      "prompt": "Beeper lays panels in rows of 3, 3 and 2. Why is it not an array?",
+      "hint": "In an array, every row has the same number.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The last row has fewer panels"
+          },
+          {
+            "id": "o2",
+            "label": "It has 3 rows"
+          },
+          {
+            "id": "o3",
+            "label": "It has too many panels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-row-5",
+      "type": "number-entry",
+      "prompt": "An array has 1 row of 5 dots. How many columns does it have?",
+      "hint": "Each dot in a single row stands in its own column.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "boss-same",
+      "type": "choose-one",
+      "prompt": "Beeper adds the rows of a grid and gets 18. Then Beeper adds the columns. What total does Beeper get?",
+      "hint": "Rows and columns count the very same panels.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "18"
+          },
+          {
+            "id": "o2",
+            "label": "A different number"
+          },
+          {
+            "id": "o3",
+            "label": "36"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cups-2",
+      "type": "number-entry",
+      "prompt": "Beeper fills 2 cups. Each cup holds 1 bolt. How many bolts are there in all?",
+      "hint": "Add the same number once for each cup.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "cols-eq",
+      "type": "choose-one",
+      "prompt": "Which equation adds the columns of an array with 1 row of 3 dots?",
+      "hint": "One addend for each column. How many dots are in each column?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 3 = 6"
+          },
+          {
+            "id": "o2",
+            "label": "1 + 1 + 1 = 3"
+          },
+          {
+            "id": "o3",
+            "label": "1 + 3 = 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing",
+      "type": "number-entry",
+      "prompt": "Beeper adds the rows of an array with 3 rows: 3 + 3 + ? = 9. What number is missing?",
+      "hint": "Every row of an array has the same number.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "same-rows",
+      "type": "choose-one",
+      "prompt": "Which one could be a grid where every row is the same?",
+      "hint": "In an array, every row has the same number.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rows of 4, 4 and 3"
+          },
+          {
+            "id": "o2",
+            "label": "Rows of 3, 3 and 3"
+          },
+          {
+            "id": "o3",
+            "label": "Rows of 2, 3 and 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-col-5",
+      "type": "number-entry",
+      "prompt": "A solar panel grid has 5 rows with 1 panel in each row. How many panels are in the grid?",
+      "hint": "Each row has just one panel. Add once for each row.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "bonus-jars",
+      "type": "number-entry",
+      "prompt": "Beeper fills 3 jars. Each jar holds 3 gears. How many gears are there in all?",
+      "hint": "Add the same number once for each jar.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "bonus-rows-cols",
+      "type": "choose-one",
+      "prompt": "An array has 3 rows of 3 dots. Which sentence is true?",
+      "hint": "The number in each row tells how many columns there are.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has 2 columns."
+          },
+          {
+            "id": "o2",
+            "label": "Each column has 9 dots."
+          },
+          {
+            "id": "o3",
+            "label": "Each column has 3 dots."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-one-col",
+      "type": "number-entry",
+      "prompt": "An array has 1 row of 5 dots. How many dots does each column have?",
+      "hint": "How many rows does the array have?",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "boss-take-one",
+      "type": "choose-one",
+      "prompt": "A grid has rows of 3, 3 and 3 panels. Beeper takes 1 panel off the last row. Is it still an array?",
+      "hint": "Does every row still have the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, it has 3 rows"
+          },
+          {
+            "id": "o2",
+            "label": "No, the rows are not equal"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, it has 8 panels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-match",
+      "type": "choose-one",
+      "prompt": "Which array do you add as 1 + 1 + 1 + 1 = 4 when you add its rows?",
+      "hint": "Each addend is one row. Count the addends.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 row of 4 dots"
+          },
+          {
+            "id": "o2",
+            "label": "4 rows of 4 dots"
+          },
+          {
+            "id": "o3",
+            "label": "4 rows of 1 dot"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "array-total",
+      "type": "number-entry",
+      "prompt": "A solar panel grid has {r} rows of {c} panels. How many panels are in the grid?",
+      "data": {
+        "maxDigits": 2
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "r": 4,
+            "c": 4
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "r": 5,
+            "c": 2
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "r": 3,
+            "c": 5
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "r": 2,
+            "c": 4
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "r": 2,
+            "c": 2
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "r": 5,
+            "c": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-total",
+      "type": "number-entry",
+      "prompt": "Beeper fills {g} {many}. Each {one} holds {s} {things}. How many {things} are there in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "g": 3,
+            "many": "bags",
+            "one": "bag",
+            "s": 5,
+            "things": "bolts"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "g": 2,
+            "many": "jars",
+            "one": "jar",
+            "s": 4,
+            "things": "screws"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "g": 5,
+            "many": "boxes",
+            "one": "box",
+            "s": 2,
+            "things": "gears"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "g": 4,
+            "many": "crates",
+            "one": "crate",
+            "s": 4,
+            "things": "wheels"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "g": 2,
+            "many": "buckets",
+            "one": "bucket",
+            "s": 5,
+            "things": "springs"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "g": 4,
+            "many": "bins",
+            "one": "bin",
+            "s": 2,
+            "things": "magnets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-equation",
+      "type": "choose-one",
+      "prompt": "Which equation adds the rows of an array with {r} rows of {c} dots?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "r": 2,
+            "c": 4,
+            "n1": "2 + 4 = 6",
+            "n2": "4 + 4 = 8",
+            "n3": "4 + 4 + 4 + 4 = 16",
+            "n4": "2 + 2 + 2 + 2 = 8"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "r": 4,
+            "c": 2,
+            "n1": "4 + 4 = 8",
+            "n2": "4 + 2 = 6",
+            "n3": "2 + 2 + 2 + 2 + 2 = 10",
+            "n4": "2 + 2 + 2 + 2 = 8"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "r": 2,
+            "c": 5,
+            "n1": "5 + 5 = 10",
+            "n2": "2 + 5 = 7",
+            "n3": "2 + 2 + 2 + 2 + 2 = 10",
+            "n4": "5 + 5 + 5 = 15"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "r": 5,
+            "c": 2,
+            "n1": "5 + 5 = 10",
+            "n2": "2 + 2 + 2 + 2 = 8",
+            "n3": "2 + 2 + 2 + 2 + 2 = 10",
+            "n4": "5 + 2 = 7"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "r": 3,
+            "c": 5,
+            "n1": "3 + 3 + 3 + 3 + 3 = 15",
+            "n2": "5 + 5 + 5 = 15",
+            "n3": "3 + 5 = 8",
+            "n4": "5 + 5 = 10"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "r": 5,
+            "c": 3,
+            "n1": "3 + 3 + 3 + 3 + 3 = 15",
+            "n2": "5 + 3 = 8",
+            "n3": "2 + 2 + 2 + 2 + 2 = 10",
+            "n4": "5 + 5 + 5 = 15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "columns-equation",
+      "type": "choose-one",
+      "prompt": "Which equation adds the columns of an array with {r} rows of {c} dots?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "r": 2,
+            "c": 4,
+            "n1": "4 + 4 = 8",
+            "n2": "2 + 4 = 6",
+            "n3": "2 + 2 + 2 + 2 = 8",
+            "n4": "2 + 2 + 2 + 2 + 2 = 10"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "r": 4,
+            "c": 2,
+            "n1": "4 + 4 = 8",
+            "n2": "2 + 2 + 2 + 2 = 8",
+            "n3": "4 + 4 + 4 + 4 = 16",
+            "n4": "4 + 2 = 6"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "r": 2,
+            "c": 5,
+            "n1": "5 + 5 = 10",
+            "n2": "2 + 2 + 2 + 2 + 2 = 10",
+            "n3": "2 + 2 + 2 + 2 = 8",
+            "n4": "2 + 5 = 7"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "r": 5,
+            "c": 2,
+            "n1": "5 + 2 = 7",
+            "n2": "2 + 2 + 2 + 2 + 2 = 10",
+            "n3": "5 + 5 + 5 = 15",
+            "n4": "5 + 5 = 10"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "r": 3,
+            "c": 5,
+            "n1": "3 + 3 + 3 + 3 + 3 = 15",
+            "n2": "5 + 5 + 5 = 15",
+            "n3": "2 + 2 + 2 + 2 + 2 = 10",
+            "n4": "3 + 5 = 8"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "r": 5,
+            "c": 3,
+            "n1": "3 + 3 + 3 + 3 + 3 = 15",
+            "n2": "5 + 3 = 8",
+            "n3": "5 + 5 + 5 = 15",
+            "n4": "5 + 5 = 10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-equation",
+      "type": "multi-field",
+      "prompt": "An array has {r} rows of {c} dots. Type an equation that adds its {way}, with one addend for each {one}.",
+      "data": {
+        "fields": [
+          {
+            "id": "eq",
+            "label": "Your equation",
+            "kind": "equation"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "r": 2,
+            "c": 4,
+            "way": "rows",
+            "one": "row"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "r": 4,
+            "c": 2,
+            "way": "columns",
+            "one": "column"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "r": 2,
+            "c": 5,
+            "way": "rows",
+            "one": "row"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "r": 5,
+            "c": 2,
+            "way": "columns",
+            "one": "column"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "r": 2,
+            "c": 2,
+            "way": "rows",
+            "one": "row"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is-array",
+      "type": "choose-many",
+      "prompt": "Each choice tells how many panels are in each row of a grid, top row first. In every grid the rows start at the same place and the panels are lined up in columns. Choose every choice that makes an array.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          },
+          {
+            "id": "o5",
+            "label": "{n5}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "n1": "Rows of 5, 5 and 5",
+            "n2": "Rows of 4, 4 and 5",
+            "n3": "Rows of 2, 2, 2 and 2",
+            "n4": "Rows of 3, 4 and 4",
+            "n5": "Rows of 5 and 5"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "n1": "Rows of 2, 3, 3 and 3",
+            "n2": "Rows of 4, 4, 4 and 4",
+            "n3": "Rows of 3, 3, 3, 3 and 2",
+            "n4": "Rows of 2 and 2",
+            "n5": "Rows of 4, 5 and 4"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "n1": "Rows of 3, 3, 3, 3 and 3",
+            "n2": "Rows of 5, 5, 4 and 5",
+            "n3": "Rows of 4 and 4",
+            "n4": "Rows of 2, 2, 2, 2 and 2",
+            "n5": "Rows of 3, 2 and 2"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "n1": "Rows of 4, 4, 4 and 3",
+            "n2": "Rows of 2, 4 and 4",
+            "n3": "Rows of 5, 5 and 5",
+            "n4": "Rows of 3, 3, 3, 3 and 3",
+            "n5": "Rows of 4, 3, 3 and 3"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "n1": "Rows of 2, 2, 2, 2 and 2",
+            "n2": "Rows of 5, 5 and 3",
+            "n3": "Rows of 4, 4, 4 and 4",
+            "n4": "Rows of 3, 5 and 5",
+            "n5": "Rows of 2, 2 and 4"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "n1": "Rows of 3, 3 and 4",
+            "n2": "Rows of 5 and 5",
+            "n3": "Rows of 2, 2, 2 and 2",
+            "n4": "Rows of 4, 2 and 2",
+            "n5": "Rows of 4 and 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-array",
+      "type": "choose-one",
+      "prompt": "Which array do you add as {eq} when you add its {way}?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "eq": "5 + 5 = 10",
+            "way": "rows",
+            "n1": "5 rows of 2 dots",
+            "n2": "3 rows of 5 dots",
+            "n3": "2 rows of 5 dots",
+            "n4": "2 rows of 4 dots"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "eq": "2 + 2 + 2 + 2 = 8",
+            "way": "columns",
+            "n1": "2 rows of 4 dots",
+            "n2": "4 rows of 2 dots",
+            "n3": "5 rows of 2 dots",
+            "n4": "2 rows of 2 dots"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "eq": "4 + 4 + 4 + 4 = 16",
+            "way": "rows",
+            "n1": "2 rows of 4 dots",
+            "n2": "4 rows of 4 dots",
+            "n3": "4 rows of 2 dots",
+            "n4": "3 rows of 5 dots"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "eq": "5 + 5 + 5 = 15",
+            "way": "columns",
+            "n1": "3 rows of 5 dots",
+            "n2": "2 rows of 5 dots",
+            "n3": "5 rows of 2 dots",
+            "n4": "5 rows of 3 dots"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "eq": "2 + 2 + 2 + 2 + 2 = 10",
+            "way": "rows",
+            "n1": "2 rows of 5 dots",
+            "n2": "4 rows of 2 dots",
+            "n3": "5 rows of 2 dots",
+            "n4": "2 rows of 2 dots"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "eq": "4 + 4 = 8",
+            "way": "columns",
+            "n1": "4 rows of 4 dots",
+            "n2": "4 rows of 2 dots",
+            "n3": "2 rows of 4 dots",
+            "n4": "2 rows of 2 dots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rows-columns",
+      "type": "choose-one",
+      "prompt": "An array has {r} rows of {c} dots. Which sentence about this array is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{n1}"
+          },
+          {
+            "id": "o2",
+            "label": "{n2}"
+          },
+          {
+            "id": "o3",
+            "label": "{n3}"
+          },
+          {
+            "id": "o4",
+            "label": "{n4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "r": 2,
+            "c": 4,
+            "n1": "It has 2 columns of 4 dots.",
+            "n2": "Each column has 2 dots.",
+            "n3": "It has 4 rows of 2 dots.",
+            "n4": "Each column has 4 dots."
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "r": 4,
+            "c": 2,
+            "n1": "Each row has 4 dots.",
+            "n2": "It has 4 columns of 2 dots.",
+            "n3": "Each column has 2 dots.",
+            "n4": "It has 2 columns of 4 dots."
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "r": 2,
+            "c": 5,
+            "n1": "It has 5 columns of 2 dots.",
+            "n2": "It has 2 columns of 5 dots.",
+            "n3": "Each column has 5 dots.",
+            "n4": "It has 5 rows of 2 dots."
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "r": 5,
+            "c": 2,
+            "n1": "It has 2 rows of 5 dots.",
+            "n2": "Each row has 5 dots.",
+            "n3": "Each column has 5 dots.",
+            "n4": "Each column has 2 dots."
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "r": 3,
+            "c": 5,
+            "n1": "It has 3 columns of 5 dots.",
+            "n2": "Each row has 3 dots.",
+            "n3": "It has 5 columns of 3 dots.",
+            "n4": "It has 5 rows of 3 dots."
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "r": 5,
+            "c": 3,
+            "n1": "Each column has 5 dots.",
+            "n2": "It has 5 columns of 3 dots.",
+            "n3": "Each column has 3 dots.",
+            "n4": "It has 3 rows of 5 dots."
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "array-total": [
+      "array-total/r1",
+      "array-total/r2",
+      "array-total/r3",
+      "array-total/r4",
+      "array-total/r5",
+      "array-total/r6"
+    ],
+    "group-total": [
+      "group-total/r1",
+      "group-total/r2",
+      "group-total/r3",
+      "group-total/r4",
+      "group-total/r5",
+      "group-total/r6"
+    ],
+    "rows-equation": [
+      "rows-equation/r1",
+      "rows-equation/r2",
+      "rows-equation/r3",
+      "rows-equation/r4",
+      "rows-equation/r5",
+      "rows-equation/r6"
+    ],
+    "columns-equation": [
+      "columns-equation/r1",
+      "columns-equation/r2",
+      "columns-equation/r3",
+      "columns-equation/r4",
+      "columns-equation/r5",
+      "columns-equation/r6"
+    ],
+    "type-equation": [
+      "type-equation/r1",
+      "type-equation/r2",
+      "type-equation/r3",
+      "type-equation/r4",
+      "type-equation/r5"
+    ],
+    "is-array": [
+      "is-array/r1",
+      "is-array/r2",
+      "is-array/r3",
+      "is-array/r4",
+      "is-array/r5",
+      "is-array/r6"
+    ],
+    "match-array": [
+      "match-array/r1",
+      "match-array/r2",
+      "match-array/r3",
+      "match-array/r4",
+      "match-array/r5",
+      "match-array/r6"
+    ],
+    "rows-columns": [
+      "rows-columns/r1",
+      "rows-columns/r2",
+      "rows-columns/r3",
+      "rows-columns/r4",
+      "rows-columns/r5",
+      "rows-columns/r6"
+    ],
+    "grid-bonus": [
+      "bonus-col-5",
+      "bonus-jars",
+      "bonus-rows-cols",
+      "bonus-one-col"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "grid-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "grid-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "col-3",
+              "grid-3-3"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "equal-groups",
+              "unequal"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-row-5",
+              "boss-same"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "grid-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "cups-2",
+              "cols-eq"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "missing",
+              "same-rows"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "grid-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-take-one",
+              "boss-match"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "array-total",
+          "count": 1
+        },
+        {
+          "pool": "group-total",
+          "count": 1
+        },
+        {
+          "pool": "type-equation",
+          "count": 1
+        },
+        {
+          "pool": "rows-equation",
+          "count": 1
+        },
+        {
+          "pool": "columns-equation",
+          "count": 1
+        },
+        {
+          "pool": "is-array",
+          "count": 1
+        },
+        {
+          "pool": "match-array",
+          "count": 1
+        },
+        {
+          "pool": "rows-columns",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "array-total",
+          "count": 1
+        },
+        {
+          "pool": "type-equation",
+          "count": 1
+        },
+        {
+          "pool": "columns-equation",
+          "count": 1
+        },
+        {
+          "pool": "is-array",
+          "count": 1
+        },
+        {
+          "pool": "rows-columns",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

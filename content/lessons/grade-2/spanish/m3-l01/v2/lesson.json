@@ -1,0 +1,1113 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l01",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 1,
+  "title": "Look and Listen: Simple Facts from Pictures and Media",
+  "skillId": "g2.spanish.nm.understand_information_with_visuals",
+  "standard": "spanish/WL.K12.NM.1.4",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": {
+    "bundleId": "sonar-grid-treasure",
+    "version": 1,
+    "manifestSha256": "588be0dfc0aac8efed257248bd1a6ebd8c59db0a82d429c546e648bbd981cc1d",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip has three pond signs. A gust of wind mixed up the labels. Help Pip put each Spanish message with the right picture."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Use a picture with Spanish you read or hear to find an animal, a number and a place. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Pip's picture key uses ● for a duck, ▲ for a frog and ■ for a fish. Trace the shapes, or use a round token, a triangle and a square.",
+          "Each dot, triangle or square is one animal. A helper can name the marks without telling you the Spanish."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "un pato",
+        "meaning": "one duck, oon PAH-toh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "una rana",
+        "meaning": "one frog, OO-nah RAH-nah"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "un pez",
+        "meaning": "one fish, oon pehs"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "en",
+        "meaning": "in, on or at, depending on the place"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Make three picture cards. Keep each place label with its marks. Read the small poster left to right or have a helper describe each row."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A   Lago   ● ● ▲",
+          "B   Río   ■ ■ ■ ●",
+          "C   Roca   ▲ ▲"
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Lago means lake. Río means river. Roca means rock. Try LAH-goh, REE-oh and ROH-kah."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "Hay means there is or there are. Listen for dos (two) or tres (three). More than one gives patos, ranas or peces. Try PEH-sehs for peces."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Where can we put Dos patos?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Find two rounds together."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Try card A. Say Dos patos en el lago."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Card A shows two ducks at the lake. Its triangle is a frog."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Listen to Hay tres peces."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Tap the squares on B."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Count three. Leave the circle out."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Only the squares match peces."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A radio voice says Una rana en la roca."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Find C. It has two triangles."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Cover one triangle to make the message true."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The place was right. The frog count had to change."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which picture mark is a rana?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "●"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "■"
+          }
+        ]
+      },
+      "hint": "Find frog in the key."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which message fits ■ ■?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dos peces"
+          },
+          {
+            "id": "o2",
+            "label": "dos patos"
+          },
+          {
+            "id": "o3",
+            "label": "tres peces"
+          }
+        ]
+      },
+      "hint": "Check shape and number."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which card shows a río?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "B"
+          },
+          {
+            "id": "o2",
+            "label": "C"
+          },
+          {
+            "id": "o3",
+            "label": "A"
+          }
+        ]
+      },
+      "hint": "Find the accent over the i."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Hay dos ranas. Which card has that many frogs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A"
+          },
+          {
+            "id": "o2",
+            "label": "B"
+          },
+          {
+            "id": "o3",
+            "label": "C"
+          }
+        ]
+      },
+      "hint": "Count triangles only."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Look at ● ▲ ▲. What does the single circle stand for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un pez"
+          },
+          {
+            "id": "o2",
+            "label": "una rana"
+          },
+          {
+            "id": "o3",
+            "label": "un pato"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "The label says tres patos. Which marks fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "▲ ▲ ▲"
+          },
+          {
+            "id": "o2",
+            "label": "● ● ●"
+          },
+          {
+            "id": "o3",
+            "label": "● ●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Look at card B. Pick both true messages.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay tres peces."
+          },
+          {
+            "id": "o2",
+            "label": "Hay dos patos."
+          },
+          {
+            "id": "o3",
+            "label": "Hay una rana."
+          },
+          {
+            "id": "o4",
+            "label": "Hay dos peces."
+          },
+          {
+            "id": "o5",
+            "label": "Hay un pato."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which phrase means on the rock?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "en el lago"
+          },
+          {
+            "id": "o2",
+            "label": "en el río"
+          },
+          {
+            "id": "o3",
+            "label": "en la roca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Cover the frog on card A. What is left?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dos ranas"
+          },
+          {
+            "id": "o2",
+            "label": "un pato"
+          },
+          {
+            "id": "o3",
+            "label": "dos patos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Your partner says Hay un pez. What would you put down?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■"
+          },
+          {
+            "id": "o2",
+            "label": "●"
+          },
+          {
+            "id": "o3",
+            "label": "▲"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The scene is ■ ▲ ■. Which pair of words counts only fish?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tres peces"
+          },
+          {
+            "id": "o2",
+            "label": "dos peces"
+          },
+          {
+            "id": "o3",
+            "label": "dos ranas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A lake card has two triangles. You hear Dos ranas en el río. What must change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the place"
+          },
+          {
+            "id": "o2",
+            "label": "the number"
+          },
+          {
+            "id": "o3",
+            "label": "the animal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Use a new river sign with ■ ■ ● ▲. How many fish does it show? Say that fact in Spanish and explain the marks you counted.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Fish",
+        "writtenLabel": "Fact and clue"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Use the poster and listen to a partner. Match a printed message. Find a card for a spoken clue. Then use loose shapes or tell a helper how to make two new scenes. Explain a place word you used.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make a picture that is one mark away from matching Tres patos en el lago. Fix it and tell how.",
+      "data": {}
+    },
+    {
+      "id": "c-fish",
+      "type": "choose-one",
+      "prompt": "Un pez moves away from this group. Which mark should go? ● ■ ▲",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pair",
+      "type": "choose-one",
+      "prompt": "Two stickers read ranas. What are the stickers for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fish"
+          },
+          {
+            "id": "o2",
+            "label": "ducks"
+          },
+          {
+            "id": "o3",
+            "label": "frogs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-duck",
+      "type": "choose-one",
+      "prompt": "A pond sign shows just ●. Which Spanish animal name fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pez"
+          },
+          {
+            "id": "o2",
+            "label": "pato"
+          },
+          {
+            "id": "o3",
+            "label": "rana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-join",
+      "type": "choose-one",
+      "prompt": "A friend says un pato y un pez. Here y means and. Which two marks go together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "▲ ●"
+          },
+          {
+            "id": "o2",
+            "label": "■ ▲"
+          },
+          {
+            "id": "o3",
+            "label": "■ ●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-three",
+      "type": "choose-one",
+      "prompt": "Count only the ranas in ▲ ● ▲ ■ ▲. What number do you get?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "una"
+          },
+          {
+            "id": "o2",
+            "label": "tres"
+          },
+          {
+            "id": "o3",
+            "label": "dos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-one",
+      "type": "choose-one",
+      "prompt": "A child makes this row for dos peces. ■ ■ ■. How many marks must go away?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fix",
+      "type": "choose-one",
+      "prompt": "Your scene has ● ●. The next message is Hay tres patos. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "Find the group that has dos patos and no other animals.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "● ●"
+          },
+          {
+            "id": "o2",
+            "label": "● ● ■"
+          },
+          {
+            "id": "o3",
+            "label": "● ▲"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-river",
+      "type": "choose-one",
+      "prompt": "A reporter says en el río as you hold up a drawing. What should the drawing show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a rock"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-stone",
+      "type": "choose-one",
+      "prompt": "Pick the label for Pip's flat rock. No animals are on it yet.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "roca"
+          },
+          {
+            "id": "o2",
+            "label": "lago"
+          },
+          {
+            "id": "o3",
+            "label": "rana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-water",
+      "type": "choose-one",
+      "prompt": "En el lago hay un pez. Where would you set the square?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at the lake"
+          },
+          {
+            "id": "o2",
+            "label": "on a rock"
+          },
+          {
+            "id": "o3",
+            "label": "at the river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move",
+      "type": "choose-one",
+      "prompt": "Pip moves from la roca to el río. Which place did Pip leave?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the lake"
+          },
+          {
+            "id": "o2",
+            "label": "the river"
+          },
+          {
+            "id": "o3",
+            "label": "the rock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-check",
+      "type": "choose-one",
+      "prompt": "The new scene is ▲ ● at a lake. Which line describes the frog?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Una rana en el lago."
+          },
+          {
+            "id": "o2",
+            "label": "Una rana en el río."
+          },
+          {
+            "id": "o3",
+            "label": "Un pez en el río."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both",
+      "type": "choose-one",
+      "prompt": "A voice says Dos peces en el lago. Pick the right picture card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "river ■ ■"
+          },
+          {
+            "id": "o2",
+            "label": "lake ● ●"
+          },
+          {
+            "id": "o3",
+            "label": "lake ■ ■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wrong",
+      "type": "choose-one",
+      "prompt": "La roca has ▲ ▲ ▲. Your partner says Dos ranas en la roca. What did they mix up?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "which place"
+          },
+          {
+            "id": "o2",
+            "label": "how many"
+          },
+          {
+            "id": "o3",
+            "label": "which animal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last",
+      "type": "choose-one",
+      "prompt": "A lake sign has ● ● ■. Which detail can you send to Pip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay una rana."
+          },
+          {
+            "id": "o2",
+            "label": "Hay tres patos."
+          },
+          {
+            "id": "o3",
+            "label": "Hay un pez."
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-animal",
+      "type": "choose-one",
+      "prompt": "Pip uses circles for ducks, triangles for frogs and squares for fish. A label reads una rana. Which token fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A triangle"
+          },
+          {
+            "id": "o2",
+            "label": "A circle"
+          },
+          {
+            "id": "o3",
+            "label": "A square"
+          }
+        ]
+      },
+      "hint": "Use the Spanish animal name first. Then check Pip’s key."
+    },
+    {
+      "id": "play-visitor",
+      "type": "choose-one",
+      "prompt": "Pip reads “Un pato en la roca.” Which word names the place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un"
+          },
+          {
+            "id": "o2",
+            "label": "roca"
+          },
+          {
+            "id": "o3",
+            "label": "pato"
+          }
+        ]
+      },
+      "hint": "Read the line once for the animal and once for its location."
+    },
+    {
+      "id": "play-count",
+      "type": "choose-one",
+      "prompt": "A picture shows two fish and one duck. The line begins “Hay dos…” Which ending tells about the group of two?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "patos"
+          },
+          {
+            "id": "o2",
+            "label": "peces"
+          },
+          {
+            "id": "o3",
+            "label": "ranas"
+          }
+        ]
+      },
+      "hint": "Separate the pair of matching animals from the single animal."
+    },
+    {
+      "id": "play-new-sign",
+      "type": "choose-one",
+      "prompt": "A drawing shows one frog beside two ducks at a river. Which caption tells where the frog is?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Una rana en el río."
+          },
+          {
+            "id": "o2",
+            "label": "Un pato en el río."
+          },
+          {
+            "id": "o3",
+            "label": "Una rana en el lago."
+          }
+        ]
+      },
+      "hint": "Match both the animal and the place. One clue alone can trick you."
+    },
+    {
+      "id": "play-switch",
+      "type": "choose-one",
+      "prompt": "A sign says “Tres peces en el río.” The artist keeps all three fish but changes the scene to a lake. Which new line fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dos peces en el lago."
+          },
+          {
+            "id": "o2",
+            "label": "Tres patos en el lago."
+          },
+          {
+            "id": "o3",
+            "label": "Tres peces en el lago."
+          }
+        ]
+      },
+      "hint": "Change the place. Check that the number and animal stay put."
+    },
+    {
+      "id": "play-double",
+      "type": "choose-one",
+      "prompt": "Lago has one duck. Río has two ducks. Roca has two frogs. Pip wants a card for dos patos. Which place fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Río"
+          },
+          {
+            "id": "o2",
+            "label": "Roca"
+          },
+          {
+            "id": "o3",
+            "label": "Lago"
+          }
+        ]
+      },
+      "hint": "Match the number and the kind of animal together."
+    },
+    {
+      "id": "play-new-key",
+      "type": "choose-one",
+      "prompt": "On a card marked Lago, Pip drew two circles and one square. His key uses circles for ducks and squares for fish. Which change would match “Tres patos en el lago”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add a square."
+          },
+          {
+            "id": "o2",
+            "label": "Remove a circle."
+          },
+          {
+            "id": "o3",
+            "label": "Add one circle."
+          }
+        ]
+      },
+      "hint": "Count only marks for the animal in the new line."
+    },
+    {
+      "id": "play-missing",
+      "type": "choose-one",
+      "prompt": "A new sign reads only “Tres ranas.” Which detail must a picture or a longer line add before we know the whole scene?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which animal the sign names"
+          },
+          {
+            "id": "o2",
+            "label": "Where the animals are"
+          },
+          {
+            "id": "o3",
+            "label": "How many animals there are"
+          }
+        ]
+      },
+      "hint": "Look for clues to number, animal and place. Which clue is absent?"
+    }
+  ],
+  "families": [],
+  "pools": {
+    "animals": [
+      "c-fish",
+      "c-pair",
+      "c-duck",
+      "c-join"
+    ],
+    "number": [
+      "c-three",
+      "c-one",
+      "c-fix",
+      "c-two"
+    ],
+    "location": [
+      "c-river",
+      "c-stone",
+      "c-water",
+      "c-move"
+    ],
+    "match": [
+      "c-check",
+      "c-both",
+      "c-wrong",
+      "c-last"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "pond-notes",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-animal"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-visitor",
+              "play-count",
+              "play-new-sign"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-switch",
+              "play-double"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-new-key",
+              "play-missing"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "animals",
+          "count": 2
+        },
+        {
+          "pool": "number",
+          "count": 2
+        },
+        {
+          "pool": "location",
+          "count": 2
+        },
+        {
+          "pool": "match",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "animals",
+          "count": 1
+        },
+        {
+          "pool": "number",
+          "count": 1
+        },
+        {
+          "pool": "location",
+          "count": 1
+        },
+        {
+          "pool": "match",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

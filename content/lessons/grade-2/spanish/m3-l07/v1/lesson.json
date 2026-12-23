@@ -1,0 +1,876 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l07",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 7,
+  "title": "Spanish in Math, Science and Art",
+  "skillId": "g2.spanish.nm.key_words_from_other_subjects",
+  "standard": "spanish/WL.K12.NM.7.1",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip dropped three labels into a box. One goes on a math drawing, one on a plant and one on a painting."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Use what you already know from math, science and art to find Spanish words and phrases. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Draw a triangle. Point out its sides.",
+          "Sketch a plant. Think about the roots, leaves and colors you know."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "lado",
+        "meaning": "side, LAH-doh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "raíz",
+        "meaning": "root, rah-EES"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "hoja",
+        "meaning": "leaf on a plant, OH-hah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "línea",
+        "meaning": "line, LEE-neh-ah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Start with a fact you know. Match the words to a part you can show."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Math. Un triángulo has tres lados, three sides. Un cuadrado has cuatro lados, four sides.",
+          "Science. Find la raíz, the root, then la hoja, the leaf. Dos hojas means two leaves.",
+          "Art. Una línea recta is a straight line. Una línea curva is a curved line. Verde means green. Azul means blue."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "A label can join two ideas. Una hoja verde tells both the plant part and its color."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A tag says cuatro lados."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Count the straight sides of your triangle."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Try a square instead. It has four."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Cuatro gives the count and lados tells what to count."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A plant label points below the soil."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Think of the part that takes in water."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Try raíz."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The drawing shows the root."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Your pencil follows a rainbow arch."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Decide if the mark bends."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Choose línea curva."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The art word curva fits a bend."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which shape has tres lados?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "square"
+          },
+          {
+            "id": "o2",
+            "label": "circle"
+          },
+          {
+            "id": "o3",
+            "label": "triangle"
+          }
+        ]
+      },
+      "hint": "Trace each edge."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which word labels a plant root?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "raíz"
+          },
+          {
+            "id": "o2",
+            "label": "línea"
+          },
+          {
+            "id": "o3",
+            "label": "lado"
+          }
+        ]
+      },
+      "hint": "Think below the soil."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which art word tells you a line is straight?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "curva"
+          },
+          {
+            "id": "o2",
+            "label": "recta"
+          },
+          {
+            "id": "o3",
+            "label": "verde"
+          }
+        ]
+      },
+      "hint": "Think of a ruler."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Dos hojas tells you to find what?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two lines"
+          },
+          {
+            "id": "o2",
+            "label": "four leaves"
+          },
+          {
+            "id": "o3",
+            "label": "two leaves"
+          }
+        ]
+      },
+      "hint": "Use both words."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "How many sides does cuatro lados name?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Pip points to a leaf on a stem. Which label fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoja"
+          },
+          {
+            "id": "o2",
+            "label": "lado"
+          },
+          {
+            "id": "o3",
+            "label": "raíz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Select both labels with a color word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoja verde"
+          },
+          {
+            "id": "o2",
+            "label": "línea azul"
+          },
+          {
+            "id": "o3",
+            "label": "dos hojas"
+          },
+          {
+            "id": "o4",
+            "label": "tres lados"
+          },
+          {
+            "id": "o5",
+            "label": "línea curva"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which mark fits una línea curva?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a straight edge"
+          },
+          {
+            "id": "o2",
+            "label": "an arch"
+          },
+          {
+            "id": "o3",
+            "label": "a dot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A square has four of these. Which word means sides?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lados"
+          },
+          {
+            "id": "o2",
+            "label": "hojas"
+          },
+          {
+            "id": "o3",
+            "label": "líneas curvas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "What color is una hoja verde?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blue"
+          },
+          {
+            "id": "o2",
+            "label": "green"
+          },
+          {
+            "id": "o3",
+            "label": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The clue is raíz. Where on a bean plant picture would you look first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at a flower"
+          },
+          {
+            "id": "o2",
+            "label": "below the soil"
+          },
+          {
+            "id": "o3",
+            "label": "at a leaf tip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which label asks for a blue line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoja verde"
+          },
+          {
+            "id": "o2",
+            "label": "línea verde"
+          },
+          {
+            "id": "o3",
+            "label": "línea azul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "A plant picture has a root, two leaves on the left and one on the right. How many leaves are there? Say the Spanish phrase for that many leaves and explain.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Leaves",
+        "writtenLabel": "Label and clue"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Match the three new tags from your helper. Point to a root and label it too. Explain a fact that helped you.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Give a plant leaf a new color. Change just one Spanish word in its label.",
+      "data": {}
+    },
+    {
+      "id": "c-shape",
+      "type": "choose-one",
+      "prompt": "A roof sign has three edges. Match its Spanish side count.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cuatro lados"
+          },
+          {
+            "id": "o2",
+            "label": "tres lados"
+          },
+          {
+            "id": "o3",
+            "label": "dos hojas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-box",
+      "type": "choose-one",
+      "prompt": "Pip outlines a square tile. Which word tells how many edges he traces?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dos"
+          },
+          {
+            "id": "o2",
+            "label": "tres"
+          },
+          {
+            "id": "o3",
+            "label": "cuatro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-one",
+      "type": "choose-one",
+      "prompt": "A finger slides along just one edge of a math shape. What is that part called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoja"
+          },
+          {
+            "id": "o2",
+            "label": "raíz"
+          },
+          {
+            "id": "o3",
+            "label": "lado"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fit",
+      "type": "choose-one",
+      "prompt": "Which classroom cutout fits the label triángulo?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three straight edges"
+          },
+          {
+            "id": "o2",
+            "label": "four equal sides"
+          },
+          {
+            "id": "o3",
+            "label": "a round disk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-leaf",
+      "type": "choose-one",
+      "prompt": "A tree tag says hoja. What did the artist label on the branch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a leaf"
+          },
+          {
+            "id": "o2",
+            "label": "a root"
+          },
+          {
+            "id": "o3",
+            "label": "a line"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-water",
+      "type": "choose-one",
+      "prompt": "In a bean diagram which label belongs on the part taking up water from soil?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoja"
+          },
+          {
+            "id": "o2",
+            "label": "raíz"
+          },
+          {
+            "id": "o3",
+            "label": "lado"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pair",
+      "type": "choose-one",
+      "prompt": "The tag reads cuatro hojas. Which drawing fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four leaves"
+          },
+          {
+            "id": "o2",
+            "label": "two leaves"
+          },
+          {
+            "id": "o3",
+            "label": "three leaves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-below",
+      "type": "choose-one",
+      "prompt": "Pip labels a bean plant. Which part should get the tag raíz?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a green leaf"
+          },
+          {
+            "id": "o2",
+            "label": "a pink flower"
+          },
+          {
+            "id": "o3",
+            "label": "a root below ground"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ink",
+      "type": "choose-one",
+      "prompt": "Which pencil will you use for an azul sky in this scene?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "green"
+          },
+          {
+            "id": "o2",
+            "label": "blue"
+          },
+          {
+            "id": "o3",
+            "label": "black"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bend",
+      "type": "choose-one",
+      "prompt": "Pip traces a wave in his sketch. Pick the word for its shape.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "recta"
+          },
+          {
+            "id": "o2",
+            "label": "curva"
+          },
+          {
+            "id": "o3",
+            "label": "hoja"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rule",
+      "type": "choose-one",
+      "prompt": "A student uses a ruler for a straight stroke. What phrase fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "línea recta"
+          },
+          {
+            "id": "o2",
+            "label": "línea curva"
+          },
+          {
+            "id": "o3",
+            "label": "hoja verde"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-green",
+      "type": "choose-one",
+      "prompt": "A paint pot says verde. Which patch matches it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blue"
+          },
+          {
+            "id": "o2",
+            "label": "yellow"
+          },
+          {
+            "id": "o3",
+            "label": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-garden",
+      "type": "choose-one",
+      "prompt": "Find the picture for una hoja azul in a pretend garden.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a blue line"
+          },
+          {
+            "id": "o2",
+            "label": "a blue leaf"
+          },
+          {
+            "id": "o3",
+            "label": "a green leaf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sketch",
+      "type": "choose-one",
+      "prompt": "Pip changes línea recta to línea curva. What changes in the drawing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "size of a leaf"
+          },
+          {
+            "id": "o2",
+            "label": "bend"
+          },
+          {
+            "id": "o3",
+            "label": "color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-count",
+      "type": "choose-one",
+      "prompt": "A sketch has two leaves. Its label says tres hojas. Which word needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tres"
+          },
+          {
+            "id": "o2",
+            "label": "both words"
+          },
+          {
+            "id": "o3",
+            "label": "hojas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tag",
+      "type": "choose-one",
+      "prompt": "A green stroke runs across a page. Which pair describes it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoja verde"
+          },
+          {
+            "id": "o2",
+            "label": "línea azul"
+          },
+          {
+            "id": "o3",
+            "label": "línea verde"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "math": [
+      "c-shape",
+      "c-box",
+      "c-one",
+      "c-fit"
+    ],
+    "science": [
+      "c-leaf",
+      "c-water",
+      "c-pair",
+      "c-below"
+    ],
+    "art": [
+      "c-ink",
+      "c-bend",
+      "c-rule",
+      "c-green"
+    ],
+    "phrases": [
+      "c-garden",
+      "c-sketch",
+      "c-count",
+      "c-tag"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "math",
+          "count": 2
+        },
+        {
+          "pool": "science",
+          "count": 2
+        },
+        {
+          "pool": "art",
+          "count": 2
+        },
+        {
+          "pool": "phrases",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "math",
+          "count": 1
+        },
+        {
+          "pool": "science",
+          "count": 1
+        },
+        {
+          "pool": "art",
+          "count": 1
+        },
+        {
+          "pool": "phrases",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

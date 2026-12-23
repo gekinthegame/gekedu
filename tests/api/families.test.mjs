@@ -97,7 +97,7 @@ before(async () => {
     assert.equal((await holder.post('/api/parent/recover', { recoveryCode: codes[key] })).status, 200);
   }
 });
-after(async () => { await server.stop(); });
+after(async () => { await server?.stop(); });
 
 // X1
 // Who may call each route. The list is written out here and compared with the server's own list, so a

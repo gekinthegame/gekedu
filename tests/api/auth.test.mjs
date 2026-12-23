@@ -4,7 +4,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { runServer, OPERATOR_CODE } from '../helpers/server.mjs';
-import { Browser, openSignup, signUp, parentLogin } from '../helpers/client.mjs';
+import { Browser, openSignup, signUp, parentLogin, FOREIGN_ORIGIN } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
 let server;
@@ -17,7 +17,7 @@ let familyB;
 const signedIn = async (key = passkey) => { const b = new Browser(server); assert.equal((await parentLogin(b, key)).status, 200); return b; };
 
 before(async () => { server = await runServer(); });
-after(async () => { await server.stop(); });
+after(async () => { await server?.stop(); });
 
 test('a fresh server says nothing about accounts, and nobody can sign up until the operator allows it', async () => {
   const b = new Browser(server);
@@ -36,7 +36,7 @@ test('sign-up refuses forged or replayed passkey registrations and creates nothi
   const b = new Browser(server);
   await openSignup(b);
   const cases = [
-    ['wrong origin', { origin: 'https://evil.example' }],
+    ['wrong origin', { origin: FOREIGN_ORIGIN }],
     ['wrong challenge', { challenge: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' }],
     ['wrong ceremony type', { type: 'webauthn.get' }],
     ['wrong relying party', { rpId: 'evil.example' }],
@@ -146,7 +146,7 @@ test('X7b: passkey sign-in names no credentials, and each passkey opens only its
 test('sign-in refuses tampered, forged, and replayed assertions', async () => {
   const cases = [
     ['tampered signature', { signature: true }],
-    ['wrong origin', { origin: 'https://evil.example' }],
+    ['wrong origin', { origin: FOREIGN_ORIGIN }],
     ['wrong challenge', { challenge: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' }],
     ['wrong ceremony type', { type: 'webauthn.create' }],
     ['wrong relying party', { rpId: 'evil.example' }],
@@ -303,9 +303,9 @@ test("X7c: finishing recovery replaces the code and ends that family's other ses
   recoveryCode = rotated.json.recoveryCode;
 });
 
-test('replacing the recovery code ends a recovery that had already started with the old code', async () => {
-  // Audit finding F2. Someone holding the old code has opened a limited session and begun adding a
-  // passkey; the signed-in parent then replaces the code.
+test('F2: replacing the recovery code ends a recovery that had already started with the old code', async () => {
+  // Someone holding the old code has opened a limited session and begun adding a passkey; the
+  // signed-in parent then replaces the code.
   const parent = await signedIn(passkey);
   const holder = new Browser(server);
   assert.equal((await holder.post('/api/parent/recover', { recoveryCode })).status, 200);

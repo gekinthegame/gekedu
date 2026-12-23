@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sky-Tile Stepping Obby</title>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="paint.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="play.js"></script>
+  <script defer src="host.js"></script>
+</head>
+<body data-game="sky-tile-stepping-obby" class="valley">
+  <header>
+    <h1>Sky-Tile Stepping Obby</h1>
+    <strong id="preview" hidden>Preview</strong>
+    <nav aria-label="Play settings">
+      <button id="calm" aria-pressed="false">Calm</button>
+      <button id="sound" aria-pressed="false">Sound</button>
+      <button id="pause">Pause</button>
+    </nav>
+  </header>
+  <main>
+    <section aria-label="Play area">
+      <div class="ribbon">
+        <b id="phase">Trailhead</b>
+        <span id="meter"></span>
+        <span id="points">0 stars · 0 in a row</span>
+      </div>
+      <canvas width="1200" height="690" aria-label="Trixie hops between numbered stones to reach a summit chest." role="img"></canvas>
+      <p id="guide"></p>
+      <div id="tools" class="buttons"></div>
+    </section>
+    <section class="panel" aria-label="Your turn">
+      <div id="turn" role="region" aria-label="Question and choices" tabindex="0">
+        <h2 id="prompt" tabindex="-1">Waiting for the lesson…</h2>
+        <p id="picture" hidden></p>
+        <p id="feedback" role="status"></p>
+        <p id="clue" role="status"></p>
+        <div id="inputs">
+          <div id="options" class="buttons"></div>
+          <div id="entry" hidden>
+            <label>Number <input type="text" inputmode="numeric" autocomplete="off" id="digits"></label>
+            <button id="undo" aria-label="Erase last digit">Erase</button>
+          </div>
+          <div id="keys"></div>
+        </div>
+      </div>
+      <div class="buttons">
+        <button id="action" disabled>Play</button>
+        <button id="hint" disabled>Hint</button>
+      </div>
+    </section>
+  </main>
+  <aside id="veil" role="status" hidden>Paused. Resume in the lesson.</aside>
+</body>
+</html>

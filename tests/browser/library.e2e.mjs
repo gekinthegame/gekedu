@@ -64,7 +64,7 @@ try {
   const context = async () => (await cdp.send('Target.createBrowserContext')).browserContextId;
   const operator = await openPage('operator', await context());
   const homeContext = await context();
-  const home = await openPage('second-family', homeContext);        // the family with two children; this is their computer
+  let home;      // the family with two children; this is their computer. Opened when they sign up (see there).
   let earlier;   // the family with a lesson from before the library; opened when it arrives
   const TITLE = 'Read and write numbers to 1,000';
   const TITLE2 = 'Numbers to 1,000, second edition';
@@ -90,6 +90,9 @@ try {
   });
 
   await step('a family signs up while nothing is released: no lessons, and nothing in the library', async () => {
+    // Opened only now, after the operator's own passkey steps. Opened before them, Chrome refused this
+    // tab's passkey for lack of focus, although the page said it had focus.
+    home = await openPage('second-family', homeContext);
     await familySignsUp(home, server, 'Adabelle', PICTURES);
     await home.waitFor('#library-card');
     assert.match(await home.text('#no-packs'), /No lessons yet/);

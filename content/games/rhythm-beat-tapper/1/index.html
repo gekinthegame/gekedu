@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Tapper</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="stage">
+  <header id="ribbon">
+    <span id="label" hidden>Preview</span>
+    <span id="role"></span>
+    <span id="progress"></span>
+    <span id="band"></span>
+    <span id="timer" hidden></span>
+  </header>
+  <h1 id="prompt">Getting ready.</h1>
+  <div id="middle">
+    <canvas id="scene" role="img" aria-label="The beat line and the drum pads"></canvas>
+    <div id="work"></div>
+  </div>
+  <p id="feedback" role="status"></p>
+  <p id="hint"></p>
+  <div id="actions">
+    <button id="go" type="button" hidden>Play</button>
+    <button id="ask-hint" type="button" hidden>Help</button>
+    <button id="next" type="button" hidden>Next</button>
+  </div>
+</main>
+<script src="audio.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

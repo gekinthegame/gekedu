@@ -1,0 +1,1371 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m2-l03",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 2,
+  "position": 3,
+  "title": "Build a Strong Password (Practice Only)",
+  "skillId": "g2.computer-science.hs.weak_and_strong_passwords",
+  "standard": "computer-science/SC.2.HS.1.3",
+  "prerequisites": [
+    "computer-science/SC.2.HS.1.2"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": {
+    "bundleId": "skybridge-drone-drop",
+    "version": 1,
+    "manifestSha256": "8ed7650454c944bd8c8f39dfffd3c668419d269e3df9f4ad976ae6c75e3de597",
+    "itemTypes": [
+      "build-number",
+      "number-entry",
+      "choose-one"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Whoosh! Nova's locker key in Skybridge Tower has many little teeth, so it is hard to copy. The broom closet key has one big tooth. Anyone could copy that one. Passwords are the same. Some are easy to guess, and some are very hard. Today you will learn to tell them apart and to check a practice password with the Skybridge rules. You do not need to play any game for this lesson."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell the difference between a weak password and a strong password, and I can check a practice password with the Skybridge rules."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A password is a secret key that opens an account.",
+          "A password is not shared with other people. Trusted grown-ups keep it in a secure place."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Character",
+        "meaning": "One letter, one number or one mark in a password. Each one counts as 1."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Capital letter",
+        "meaning": "A big letter, such as A, B or C."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Guess",
+        "meaning": "To try an answer without knowing it."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Weak password",
+        "meaning": "A password that is easy to guess."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Strong password",
+        "meaning": "A password that is very hard to guess."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Practice password",
+        "meaning": "A made-up password for learning. It is never used for a real account."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil and paper. A computer or tablet is not needed. Every password in this lesson is a practice password. Do not write, type or say a real password while you work. When you build a practice password, build it on paper with your grown-up. Do not type it into an answer box."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Weak Keys and Strong Keys"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. People try to guess passwords. Someone who wants to get into an account tries easy guesses first: names, birthdays and words that many people use. A weak password is found fast. A strong password is not."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Count the characters. Every letter and every number is one character. The practice password Sky7 has 4 characters: S, k, y and 7."
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are the Skybridge rules. They are classroom rules for the practice passwords in this lesson. Use them for every question here. Real accounts have their own rules, and a trusted grown-up helps with those."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Long: it has 10 or more characters.",
+          "Capital: it has a capital letter.",
+          "Number: it has a number.",
+          "Hard to guess: it is not a name, a birthday, a row like 12345, or the word password."
+        ]
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. A practice password meets the Skybridge rules only when it follows all four. The practice password MoonRocket has 10 characters and capital letters, but no number. It does not meet the Skybridge rules. The rules are a checklist to help you. What makes a password strong is that it is very hard to guess."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Things people know about you are easy to guess. Your name, your pet's name, your street and your birthday make weak passwords, even with a capital letter and a number."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Longer helps when the added part is hard to guess too. Think of two passwords made the same way, from words nobody could guess. The one with 14 characters takes many more guesses to find than the one with 10. Adding 1234 to the end makes a password longer, but hardly any harder to guess."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Use the three-word trick, in this order. First pick three words that do not go together, such as Mud, Kite and Box. Next start each one with a capital letter. Then put a number in. Now you have MudKite4Box."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Last, check your work. Count the characters. Look for a capital letter. Look for a number. Ask: could someone who knows me guess it?"
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Practice only. Every password printed in this lesson is for practice. Everyone who reads the lesson has seen it, so it is never used for a real account. Real passwords are made with a trusted grown-up, kept in a secure place and not shared. They are never typed into a lesson."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Does the practice password sunny meet the Skybridge rules? Nova checks them one at a time."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Long: s, u, n, n, y. That is 5 characters. The rule asks for 10 or more. Rule not met."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Capital: no capital letter. Rule not met."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Number: no number. Rule not met."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "Decide: sunny does not meet the Skybridge rules. It is also a common word, so it is easy to guess. It is a weak password."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: One rule that is not met is enough. This one misses three."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Does the practice password MudKite4Box meet the Skybridge rules?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Long: Mud is 3, Kite is 4 more, the 4 is 1 more, and Box is 3 more. 3 + 4 + 1 + 3 = 11 characters. Rule met."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Capital: M, K and B are capital letters. Rule met."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Number: it has a 4. Rule met."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "Hard to guess: three words that do not go together, and none is a name or a birthday. Rule met."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: All four rules are met, so it meets the Skybridge rules. It is still only for practice, because it is printed here and everyone has seen it."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Make it meet the rules. The practice password moonrocket has 10 characters, but it does not meet the Skybridge rules."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Find the rules that are not met: no capital letter, and no number."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Fix the capital: MoonRocket."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Fix the number: MoonRocket5."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "Check: 11 characters, capital letters, a number, and not a name or a birthday. Now it meets the Skybridge rules."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Fixing one rule at a time turns a practice password that misses rules into one that meets them all."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "How many characters are in the practice password Sun4Hat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      },
+      "hint": "Count every letter and the number."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "The rules ask for 10 or more characters. Which practice password is long enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox2"
+          },
+          {
+            "id": "o2",
+            "label": "RedFox2"
+          },
+          {
+            "id": "o3",
+            "label": "RedFox2Jumps"
+          }
+        ]
+      },
+      "hint": "Count the characters in each one."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "The practice password greenbus9jam has 12 characters and a number. Which Skybridge rule does it miss?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has no capital letter"
+          },
+          {
+            "id": "o2",
+            "label": "It has no number"
+          },
+          {
+            "id": "o3",
+            "label": "It is too short"
+          }
+        ]
+      },
+      "hint": "Look at the second rule."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Why does a pet's name make a weak password?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pets do not like it"
+          },
+          {
+            "id": "o2",
+            "label": "People who know you can guess it"
+          },
+          {
+            "id": "o3",
+            "label": "It has too many letters"
+          }
+        ]
+      },
+      "hint": "Who knows your pet's name?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each practice password that meets all four Skybridge rules.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "TinyDrum3Fox"
+          },
+          {
+            "id": "o2",
+            "label": "password12"
+          },
+          {
+            "id": "o3",
+            "label": "BlueFrog7Hat"
+          },
+          {
+            "id": "o4",
+            "label": "Tiny3"
+          },
+          {
+            "id": "o5",
+            "label": "bluefroghat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which practice password is the easiest to guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "WetSock8Lamp"
+          },
+          {
+            "id": "o2",
+            "label": "12345678910"
+          },
+          {
+            "id": "o3",
+            "label": "OldBoat2Corn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "The practice password MoonRocket has 10 characters and capital letters. Why does it not meet the Skybridge rules?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is too long"
+          },
+          {
+            "id": "o2",
+            "label": "It has two capital letters"
+          },
+          {
+            "id": "o3",
+            "label": "It has no number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Nova builds a practice password with the three-word trick, the way ideas 6 and 7 teach it. Number the steps in the order the lesson teaches them.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Put a number in.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Pick three words that do not go together.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Count the characters to check for 10 or more.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Start each word with a capital letter.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Nova says, \"My practice password is Nova2019. It has a capital letter and numbers, so it is strong.\" Is Nova right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. It has a capital letter and numbers."
+          },
+          {
+            "id": "o2",
+            "label": "No. It is too short, and a name is easy to guess."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. A name is the best password."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "The practice password SnowPig4 has 8 characters. Which change makes it meet the Skybridge rules?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add the word Lamp to the end"
+          },
+          {
+            "id": "o2",
+            "label": "Take away the 4"
+          },
+          {
+            "id": "o3",
+            "label": "Make every letter small"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Two practice passwords are made the same way, from words nobody could guess. One is longer. Why is the longer one harder to find?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It looks nicer"
+          },
+          {
+            "id": "o2",
+            "label": "It is easier to say out loud"
+          },
+          {
+            "id": "o3",
+            "label": "It takes many more guesses to find"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "This lesson prints the practice password MudKite4Box, which meets all four Skybridge rules. May Nova use it for a real account?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. It follows all four rules."
+          },
+          {
+            "id": "o2",
+            "label": "No. Everyone who reads the lesson has seen it."
+          },
+          {
+            "id": "o3",
+            "label": "Yes, after Nova tells a friend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "The practice password Moon5Cat has a capital letter and a number, but it is too short for the Skybridge rules. Count its characters. How many more characters does it need to reach ten? Then, on paper with your grown-up, add one of these pretend word cards to it: Hop, Lamp or Drum. Do not type the password. In the box, write which word card you added, how many characters there are now, and which Skybridge rules you checked.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "How many more characters it needs",
+        "writtenLabel": "What you added, the new count and the rules you checked"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "On paper with your grown-up, build a practice password with the three-word trick. Use three of these pretend word cards: Pink, Truck, Bell, Sock, Drum, Lamp, and one number. Do not type the password. In the box, write how many characters it has and which Skybridge rules you checked. This is practice only. Never use it for a real account.",
+      "data": {}
+    },
+    {
+      "id": "c-len-count",
+      "type": "choose-one",
+      "prompt": "Pia counts the characters in the practice password Owl5Tree. What number does she get?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "9"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-len-enough",
+      "type": "choose-one",
+      "prompt": "Tower helpers need ten characters or more. Which made-up one below has that many?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Jam4Top"
+          },
+          {
+            "id": "o2",
+            "label": "Jam4TopHill"
+          },
+          {
+            "id": "o3",
+            "label": "Jam4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-len-short",
+      "type": "choose-one",
+      "prompt": "Dex made up Kite3Up for practice. What stops it from passing the Tower check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Kite3Up has too few characters"
+          },
+          {
+            "id": "o2",
+            "label": "Kite3Up has a digit inside"
+          },
+          {
+            "id": "o3",
+            "label": "Kite3Up has too few capital letters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-len-longer",
+      "type": "choose-one",
+      "prompt": "Ten is the smallest count the Tower allows. Which made-up one below falls under ten?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Net7PodLampSky"
+          },
+          {
+            "id": "o2",
+            "label": "Net7PodLamp"
+          },
+          {
+            "id": "o3",
+            "label": "Net7Pod"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-part-capital",
+      "type": "choose-one",
+      "prompt": "Which of these practice passwords has a capital letter?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pinkdrum6sock"
+          },
+          {
+            "id": "o2",
+            "label": "PinkDrum6Sock"
+          },
+          {
+            "id": "o3",
+            "label": "6pinkdrumsock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-part-needs",
+      "type": "choose-one",
+      "prompt": "Hugo's practice password is WindyHillBarn. He counted 13 characters and found three big letters. Which Skybridge rule did he forget?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rule about digits"
+          },
+          {
+            "id": "o2",
+            "label": "The rule about being long enough"
+          },
+          {
+            "id": "o3",
+            "label": "The rule about capital letters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-part-number",
+      "type": "choose-one",
+      "prompt": "Which of these practice passwords has a number in it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "TallGoat5Rope"
+          },
+          {
+            "id": "o2",
+            "label": "TallGoatRopesKnot"
+          },
+          {
+            "id": "o3",
+            "label": "TallGoatRope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-part-rule",
+      "type": "choose-one",
+      "prompt": "Ava's practice password is softbread2go. It is long enough, and it has a 2 in it. How can she make it meet the Skybridge rules?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Take away the 2"
+          },
+          {
+            "id": "o2",
+            "label": "Change some small letters into big ones"
+          },
+          {
+            "id": "o3",
+            "label": "Cut off the last four letters and the digit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-guess-dog",
+      "type": "choose-one",
+      "prompt": "Mr. Lee's dog is named Biscuit, and all the neighbors know it. Why is Biscuit a weak password for him?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Biscuit is no secret"
+          },
+          {
+            "id": "o2",
+            "label": "Biscuit is hard to spell right"
+          },
+          {
+            "id": "o3",
+            "label": "Biscuit has a capital letter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-guess-first",
+      "type": "choose-one",
+      "prompt": "Which of these would a stranger most likely try first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "TwoHats9Rain"
+          },
+          {
+            "id": "o2",
+            "label": "password"
+          },
+          {
+            "id": "o3",
+            "label": "FogLamp3Shoe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-guess-birthday",
+      "type": "choose-one",
+      "prompt": "Rosa wants to use her birthday as her password. What should a friend tell her?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Birthdays are known by lots of her friends"
+          },
+          {
+            "id": "o2",
+            "label": "Birthdays bring good luck all year long"
+          },
+          {
+            "id": "o3",
+            "label": "Birthdays need a cake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-guess-row",
+      "type": "choose-one",
+      "prompt": "Why is 1234567890 a weak password, even though it has 10 characters?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rows like that have too few digits"
+          },
+          {
+            "id": "o2",
+            "label": "Rows like that are slow"
+          },
+          {
+            "id": "o3",
+            "label": "Rows like that get tried early"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-judge-all",
+      "type": "choose-one",
+      "prompt": "Only one of these made-up ones passes every check Nova uses. Which one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "goldmap6tent"
+          },
+          {
+            "id": "o2",
+            "label": "GoldMap"
+          },
+          {
+            "id": "o3",
+            "label": "GoldMap6Tent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-judge-why",
+      "type": "choose-one",
+      "prompt": "Why does the practice password BrickOwl8Sail meet the Skybridge rules?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "All practice passwords with an owl do"
+          },
+          {
+            "id": "o2",
+            "label": "All four checks come out right"
+          },
+          {
+            "id": "o3",
+            "label": "All passwords with a B do"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-judge-fix",
+      "type": "choose-one",
+      "prompt": "Sam's practice password is frog. Which change makes it meet the Skybridge rules?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Frog"
+          },
+          {
+            "id": "o2",
+            "label": "frog1"
+          },
+          {
+            "id": "o3",
+            "label": "FrogDesk4Rain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-judge-printed",
+      "type": "choose-one",
+      "prompt": "A practice password that meets every rule is printed in a workbook that many children read. Should Eli use it for his real game account?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes since workbooks are checked"
+          },
+          {
+            "id": "o2",
+            "label": "No since others saw it"
+          },
+          {
+            "id": "o3",
+            "label": "Yes since every rule is met"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-tut",
+      "type": "number-entry",
+      "prompt": "How many characters are in the practice password Sky7?",
+      "hint": "Count each letter and the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-count-1",
+      "type": "number-entry",
+      "prompt": "How many characters are in the practice password Kite4Box?",
+      "hint": "Count each letter and count the digit once.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-count-2",
+      "type": "number-entry",
+      "prompt": "The practice password Sun!9 has a mark in it. How many characters does it have?",
+      "hint": "The mark counts too. Count one at a time.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-rule-1",
+      "type": "number-entry",
+      "prompt": "The Long rule asks for at least how many characters?",
+      "hint": "The practice password MoonRocket is just long enough. Count its characters.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-rule-2",
+      "type": "number-entry",
+      "prompt": "How many Skybridge rules must a practice password follow to meet the rules?",
+      "hint": "Say each rule from the lesson. Put up one finger for each.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-boss-1",
+      "type": "number-entry",
+      "prompt": "In the practice password MudKite4Box, Mud is 3, Kite is 4, the number is 1 and Box is 3. How many characters is that in all?",
+      "hint": "Add the parts one at a time.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-boss-2",
+      "type": "choose-one",
+      "prompt": "The practice password tallgreenfrog7 has 14 characters and a number. Which Skybridge rule does it miss?",
+      "hint": "Look at how each letter is written.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Long"
+          },
+          {
+            "id": "o2",
+            "label": "Number"
+          },
+          {
+            "id": "o3",
+            "label": "Capital"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-guess-1",
+      "type": "choose-one",
+      "prompt": "Which of these makes a weak password?",
+      "hint": "People who know you can guess things about you.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A long mix of odd words"
+          },
+          {
+            "id": "o2",
+            "label": "Your pet's name"
+          },
+          {
+            "id": "o3",
+            "label": "A password nobody could guess"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-guess-2",
+      "type": "choose-one",
+      "prompt": "Which guesses do people try first?",
+      "hint": "A person guessing starts with what is quick to try.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No guesses at all"
+          },
+          {
+            "id": "o2",
+            "label": "Easy guesses, like names and birthdays"
+          },
+          {
+            "id": "o3",
+            "label": "The hardest guesses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-trick-1",
+      "type": "choose-one",
+      "prompt": "In the three-word trick, what do you pick first?",
+      "hint": "Think how MudKite4Box began.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Three words that do not go together"
+          },
+          {
+            "id": "o2",
+            "label": "A number"
+          },
+          {
+            "id": "o3",
+            "label": "Your own name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-trick-2",
+      "type": "choose-one",
+      "prompt": "In the three-word trick, how does each word start?",
+      "hint": "Look at the M, the K and the B in MudKite4Box.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "With a capital letter"
+          },
+          {
+            "id": "o2",
+            "label": "With a number"
+          },
+          {
+            "id": "o3",
+            "label": "With a small letter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-1",
+      "type": "choose-one",
+      "prompt": "Which of these is ONE character?",
+      "hint": "A whole word has more than one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Kite"
+          },
+          {
+            "id": "o2",
+            "label": "Box4"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-2",
+      "type": "choose-one",
+      "prompt": "What is a strong password?",
+      "hint": "Think about what would be hard for someone else to guess.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One that is very hard to guess"
+          },
+          {
+            "id": "o2",
+            "label": "One that is easy to guess"
+          },
+          {
+            "id": "o3",
+            "label": "One that is very short"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is a practice password?",
+      "hint": "Every password printed in this lesson is one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A password for a real account"
+          },
+          {
+            "id": "o2",
+            "label": "A grown-up's password"
+          },
+          {
+            "id": "o3",
+            "label": "A made-up password for learning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-4",
+      "type": "choose-one",
+      "prompt": "What is a capital letter?",
+      "hint": "A name starts with one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A number"
+          },
+          {
+            "id": "o2",
+            "label": "A mark"
+          },
+          {
+            "id": "o3",
+            "label": "A big letter, such as A, B or C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-boss-3",
+      "type": "choose-one",
+      "prompt": "You add 1234 to the end of a practice password. Is it much harder to guess now?",
+      "hint": "A row of numbers in order is one of the first things people try.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, much harder"
+          },
+          {
+            "id": "o2",
+            "label": "No, hardly any harder"
+          },
+          {
+            "id": "o3",
+            "label": "Nobody can guess it now"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-boss-4",
+      "type": "choose-one",
+      "prompt": "Who helps you make a real password?",
+      "hint": "It is someone who also keeps the password in a secure place.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A player online"
+          },
+          {
+            "id": "o2",
+            "label": "A trusted grown-up"
+          },
+          {
+            "id": "o3",
+            "label": "Nobody at all"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "counting-and-length": [
+      "c-len-count",
+      "c-len-enough",
+      "c-len-short",
+      "c-len-longer"
+    ],
+    "capital-and-number": [
+      "c-part-capital",
+      "c-part-needs",
+      "c-part-number",
+      "c-part-rule"
+    ],
+    "easy-to-guess": [
+      "c-guess-dog",
+      "c-guess-first",
+      "c-guess-birthday",
+      "c-guess-row"
+    ],
+    "strong-or-weak": [
+      "c-judge-all",
+      "c-judge-why",
+      "c-judge-fix",
+      "c-judge-printed"
+    ],
+    "drone-bonus": [
+      "drone-bonus-1",
+      "drone-bonus-2",
+      "drone-bonus-3",
+      "drone-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "drone-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "drone-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-count-1",
+              "drone-count-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-rule-1",
+              "drone-rule-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "drone-boss-1",
+              "drone-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "drone-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-guess-1",
+              "drone-guess-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-trick-1",
+              "drone-trick-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "drone-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "drone-boss-3",
+              "drone-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "counting-and-length",
+          "count": 2
+        },
+        {
+          "pool": "capital-and-number",
+          "count": 2
+        },
+        {
+          "pool": "easy-to-guess",
+          "count": 2
+        },
+        {
+          "pool": "strong-or-weak",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "counting-and-length",
+          "count": 1
+        },
+        {
+          "pool": "capital-and-number",
+          "count": 1
+        },
+        {
+          "pool": "easy-to-guess",
+          "count": 1
+        },
+        {
+          "pool": "strong-or-weak",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

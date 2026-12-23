@@ -1,0 +1,890 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m2-l02",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 2,
+  "position": 2,
+  "title": "¿Te gusta? Asking About Likes",
+  "skillId": "g2.spanish.nm.ask_and_answer_about_preferences",
+  "standard": "spanish/WL.K12.NM.3.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.2"
+  ],
+  "theme": {
+    "themeId": "culture-spain",
+    "version": 1,
+    "manifestSha256": "a56353b895937d911e8367a50a74a176a3f58c5ac763ac5186fde58f5285f5cd"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Lucía wants to choose a game with a family member. She likes singing. Does her partner like it too? She needs to ask and listen."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Ask two Spanish questions about likes. Listen to the replies. Answer two questions that a family member asks you. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use a familiar partner. Point to a picture of an activity to help you remember its word.",
+          "Use pretend examples on the page. Give your own answers in the conversation."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "¿Te gusta cantar?",
+        "meaning": "Do you like to sing? Say teh GOOS-tah kahn-TAHR."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Sí, me gusta.",
+        "meaning": "Yes, I like it. Say see meh GOOS-tah."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "No, no me gusta.",
+        "meaning": "No, I do not like it. Say noh noh meh GOOS-tah."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "bailar",
+        "meaning": "To dance. Say bye-LAHR."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "dibujar",
+        "meaning": "To draw. Say dee-boo-HAHR."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "correr",
+        "meaning": "To run. Say koh-RREHR."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Change roles with your partner. Te points to the person you ask. Me points back to you when you answer."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Ask ¿Te gusta bailar? to find out if your partner likes dancing. Wait for a reply.",
+          "Listen for sí or no. Check what you understood by pointing to a yes or no card. Let your partner confirm.",
+          "Switch roles. Hear the activity at the end. Answer with Sí, me gusta or No, no me gusta. A short Sí or No works when the activity is clear."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "You can name the action in your answer. Me gusta cantar. I like to sing. No me gusta correr. I do not like to run. In No, no me gusta, the first no answers the question and the next says I do not like it."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "You want to know about drawing."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Choose dibujar."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Ask ¿Te gusta dibujar? Pause for your partner."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Te makes this a question about the other person."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A friend asks ¿Te gusta correr? Pretend you enjoy running."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Correr tells you the activity."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Say Sí, me gusta correr."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The answer is about you and the same action."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Your partner gives a no answer about singing."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Point to no for cantar."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Try another idea. ¿Te gusta bailar?"
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. A new question can help you find a shared interest."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Ask a partner about singing. Which question fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta bailar?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta correr?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta cantar?"
+          }
+        ]
+      },
+      "hint": "Look for the action word for a song."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "What does Sí, me gusta tell you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I dislike it."
+          },
+          {
+            "id": "o2",
+            "label": "I like it."
+          },
+          {
+            "id": "o3",
+            "label": "I am asking you."
+          }
+        ]
+      },
+      "hint": "Recall the yes word."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which reply tells a partner you do not like drawing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta dibujar."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta cantar."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta dibujar."
+          }
+        ]
+      },
+      "hint": "Find both the action and the negative word."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "After your first question, what helps you learn a preference?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wait for the reply"
+          },
+          {
+            "id": "o2",
+            "label": "ask three more at once"
+          },
+          {
+            "id": "o3",
+            "label": "answer for your partner"
+          }
+        ]
+      },
+      "hint": "Whose turn is next?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "To ask about running use which action word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bailar"
+          },
+          {
+            "id": "o2",
+            "label": "correr"
+          },
+          {
+            "id": "o3",
+            "label": "cantar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Complete ¿___ gusta dibujar? when asking a friend directly.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te"
+          },
+          {
+            "id": "o2",
+            "label": "Me"
+          },
+          {
+            "id": "o3",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick two ways to agree when asked ¿Te gusta bailar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No."
+          },
+          {
+            "id": "o2",
+            "label": "Sí."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta bailar."
+          },
+          {
+            "id": "o4",
+            "label": "No, no me gusta."
+          },
+          {
+            "id": "o5",
+            "label": "Sí, me gusta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "In No, no me gusta, what does the second no do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "says I do not like it"
+          },
+          {
+            "id": "o2",
+            "label": "names an activity"
+          },
+          {
+            "id": "o3",
+            "label": "asks a question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Lucía says Me gusta correr. What does she enjoy?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "running"
+          },
+          {
+            "id": "o3",
+            "label": "drawing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A partner says No me gusta bailar. What did you learn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The partner likes dancing."
+          },
+          {
+            "id": "o2",
+            "label": "The partner asks about singing."
+          },
+          {
+            "id": "o3",
+            "label": "The partner dislikes dancing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which changes the topic after a question about singing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta cantar?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta correr?"
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta cantar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Your partner asks about drawing. You like it. Which full reply matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta dibujar."
+          },
+          {
+            "id": "o2",
+            "label": "Sí, me gusta bailar."
+          },
+          {
+            "id": "o3",
+            "label": "Sí, me gusta dibujar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "A puppet asks about singing, waits for a reply, asks about running and waits again. Then it answers one question. How many questions did the puppet ask? Write, point to or say one of its questions in Spanish.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Questions asked",
+        "writtenLabel": "An example"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Ask someone in your family two different questions in Spanish about likes. Pause and show what each reply means. Switch. Answer two preference questions in Spanish. Afterward give an example with a made-up answer. Keep real family details private.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "A partner likes drawing but dislikes running. Suggest another activity and ask about it in Spanish.",
+      "data": {}
+    },
+    {
+      "id": "c-sing",
+      "type": "choose-one",
+      "prompt": "A new partner is holding a microphone. Which line finds out if the partner likes singing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta bailar?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta dibujar?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta cantar?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turn",
+      "type": "choose-one",
+      "prompt": "Me gusta correr tells a preference. Which new line asks the listener about the same action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta correr?"
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta correr."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta cantar?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-paint",
+      "type": "choose-one",
+      "prompt": "Lucía plans to ask if a classmate likes drawing pictures. Choose the last word of her question.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "correr"
+          },
+          {
+            "id": "o2",
+            "label": "dibujar"
+          },
+          {
+            "id": "o3",
+            "label": "bailar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who",
+      "type": "choose-one",
+      "prompt": "The start ¿Te gusta ...? asks about whose likes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the partner"
+          },
+          {
+            "id": "o2",
+            "label": "a stranger outside"
+          },
+          {
+            "id": "o3",
+            "label": "the speaker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-enjoy",
+      "type": "choose-one",
+      "prompt": "A runner likes running. Which statement shares this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta cantar."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta correr."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta correr."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-yes",
+      "type": "choose-one",
+      "prompt": "Your cousin asks about a dance. Which single word could you say for yes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te"
+          },
+          {
+            "id": "o2",
+            "label": "No"
+          },
+          {
+            "id": "o3",
+            "label": "Sí"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sound",
+      "type": "choose-one",
+      "prompt": "A singer replies Sí, me gusta cantar. Which picture could you mark with a happy face for that reply?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "someone dancing"
+          },
+          {
+            "id": "o2",
+            "label": "someone running"
+          },
+          {
+            "id": "o3",
+            "label": "someone singing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-my",
+      "type": "choose-one",
+      "prompt": "For an answer meaning I like to dance, which word belongs before gusta bailar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me"
+          },
+          {
+            "id": "o2",
+            "label": "Te"
+          },
+          {
+            "id": "o3",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-dislike",
+      "type": "choose-one",
+      "prompt": "A puppet dislikes singing. Which sentence gives its view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta cantar."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta correr."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta cantar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-hear",
+      "type": "choose-one",
+      "prompt": "A character says No me gusta correr. What activity is the character turning down?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a dance"
+          },
+          {
+            "id": "o2",
+            "label": "a run"
+          },
+          {
+            "id": "o3",
+            "label": "a song"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-flip",
+      "type": "choose-one",
+      "prompt": "A new answer must turn Me gusta dibujar into a dislike. What can you add at the front?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No"
+          },
+          {
+            "id": "o2",
+            "label": "Sí"
+          },
+          {
+            "id": "o3",
+            "label": "Te"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reply",
+      "type": "choose-one",
+      "prompt": "What does a partner mean by No, no me gusta after a question about dancing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is a new question."
+          },
+          {
+            "id": "o2",
+            "label": "The answer is positive."
+          },
+          {
+            "id": "o3",
+            "label": "The answer is negative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-switch",
+      "type": "choose-one",
+      "prompt": "After you have asked a pair of questions and heard the replies, how can you switch roles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "answer for the other person"
+          },
+          {
+            "id": "o2",
+            "label": "listen and respond"
+          },
+          {
+            "id": "o3",
+            "label": "ask all over again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-topic",
+      "type": "choose-one",
+      "prompt": "Your partner asks about running. You dislike it. Which answer stays with that activity?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta cantar."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta bailar."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta correr."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-repeat",
+      "type": "choose-one",
+      "prompt": "You hear the first word of a reply but miss the activity. What can help you understand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ask for a repeat"
+          },
+          {
+            "id": "o2",
+            "label": "skip the reply"
+          },
+          {
+            "id": "o3",
+            "label": "guess no"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both",
+      "type": "choose-one",
+      "prompt": "A bear likes singing. A fox says Sí, me gusta cantar. What have they found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one likes singing"
+          },
+          {
+            "id": "o2",
+            "label": "both like singing"
+          },
+          {
+            "id": "o3",
+            "label": "neither likes singing"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "ask": [
+      "c-sing",
+      "c-turn",
+      "c-paint",
+      "c-who"
+    ],
+    "yes": [
+      "c-enjoy",
+      "c-yes",
+      "c-sound",
+      "c-my"
+    ],
+    "no": [
+      "c-dislike",
+      "c-hear",
+      "c-flip",
+      "c-reply"
+    ],
+    "exchange": [
+      "c-switch",
+      "c-topic",
+      "c-repeat",
+      "c-both"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "ask",
+          "count": 2
+        },
+        {
+          "pool": "yes",
+          "count": 2
+        },
+        {
+          "pool": "no",
+          "count": 2
+        },
+        {
+          "pool": "exchange",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "ask",
+          "count": 1
+        },
+        {
+          "pool": "yes",
+          "count": 1
+        },
+        {
+          "pool": "no",
+          "count": 1
+        },
+        {
+          "pool": "exchange",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

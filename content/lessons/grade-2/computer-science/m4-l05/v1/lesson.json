@@ -1,0 +1,880 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l05",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 5,
+  "title": "Sort the Cargo: Putting Data into Like Groups",
+  "skillId": "g2.computer-science.pe.group_like_data",
+  "standard": "computer-science/SC.2.PE.2.2",
+  "prerequisites": [
+    "computer-science/SC.2.PE.2.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Cosmo has a mixed load for the Starhop crew. A pilot asks for every bag. A cook asks for every snack. Can one load make two different sorts?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Sort the same data in two ways. Tell what the members of each group have in common. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use paper and a pencil or tell a helper where each item goes.",
+          "Read each cargo tag as a letter and two facts."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Data",
+        "meaning": "Facts we can use, such as the kind of pack and what is inside."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Feature",
+        "meaning": "One detail to look at."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Sort",
+        "meaning": "Put things into groups by a rule."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "A useful rule tells us which feature to use. Pick one feature for the whole sort. Give each group a name."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A is a bag of nuts. B is a box of nuts. C is a bag of socks.",
+          "To find bags, sort by pack. Bags get A and C. Boxes get B.",
+          "To find nuts, start again. Sort by what is inside. Nuts get A and B. Socks get C."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "In each sort place each letter once. Read the group names and check the facts. Count the letters too. A count can miss a mistake if one letter was copied and another left out."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "If a tag is hard to read, keep it in a group called Need a clue. Find the lost fact before moving it."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A bin says 'Round.' Should a small round lid go in?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "The name tells us to use shape."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Put the lid in. Being small does not change its shape."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. We keep the feature steady."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Two bags have the same size but different contents. Must they stay together?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Sort by size. They match."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Sort by contents. They split up."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The rule can change the grouping."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A list starts with P, Q and R. The groups show P, P and R."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Count three places. Then check each letter."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "P appears twice. Find the facts for Q to put it back in the right place."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Equal totals do not prove every tag was used."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "To find the long ropes, what feature should you use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "weight"
+          },
+          {
+            "id": "o2",
+            "label": "cost"
+          },
+          {
+            "id": "o3",
+            "label": "length"
+          }
+        ]
+      },
+      "hint": "What does long tell you?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "A crate and a bag hold rice. Sort by food. Where do they go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "together"
+          },
+          {
+            "id": "o2",
+            "label": "in different food groups"
+          },
+          {
+            "id": "o3",
+            "label": "outside the sort"
+          }
+        ]
+      },
+      "hint": "Read what is inside."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A tall cup and a short cup are together by kind of dish. Which rule separates them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "kind of dish"
+          },
+          {
+            "id": "o2",
+            "label": "number of handles if both have one"
+          },
+          {
+            "id": "o3",
+            "label": "height"
+          }
+        ]
+      },
+      "hint": "Find the detail that differs."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Tags K, L and M go into two groups. One has K. The other has L. Which is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "L"
+          },
+          {
+            "id": "o2",
+            "label": "M"
+          },
+          {
+            "id": "o3",
+            "label": "K"
+          }
+        ]
+      },
+      "hint": "Point to each letter as you find it."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "The groups are cloth, wood and metal. What is the rule?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "how large it is"
+          },
+          {
+            "id": "o2",
+            "label": "where it goes"
+          },
+          {
+            "id": "o3",
+            "label": "what it is made of"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Use the number of wheels. Which joins a cart with four wheels?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a four-wheel van"
+          },
+          {
+            "id": "o2",
+            "label": "a two-wheel cart"
+          },
+          {
+            "id": "o3",
+            "label": "a three-wheel bike"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick two records that belong in the group 'two seats.'",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a ship with one seat"
+          },
+          {
+            "id": "o2",
+            "label": "a two-seat ship"
+          },
+          {
+            "id": "o3",
+            "label": "a bus with ten seats"
+          },
+          {
+            "id": "o4",
+            "label": "a bike with one seat"
+          },
+          {
+            "id": "o5",
+            "label": "a two-seat car"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "W and X are light boxes. Y is a heavy box. Group by weight. Which is alone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Y"
+          },
+          {
+            "id": "o2",
+            "label": "W"
+          },
+          {
+            "id": "o3",
+            "label": "X"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A wide disk and a narrow disk match by shape. What puts them apart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "round shape"
+          },
+          {
+            "id": "o2",
+            "label": "being disks"
+          },
+          {
+            "id": "o3",
+            "label": "width"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Three socks have tags F, G and H. A sort shows G, H, H. Which repair keeps each tag once?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "replace G with F"
+          },
+          {
+            "id": "o2",
+            "label": "replace one H with F"
+          },
+          {
+            "id": "o3",
+            "label": "add one more G"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Group by destination. A label gives weight but the place name is torn off. What helps most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "put it with heavy packs"
+          },
+          {
+            "id": "o2",
+            "label": "ask where it goes"
+          },
+          {
+            "id": "o3",
+            "label": "use the first group"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A drum and a bell both make sounds. Which group name fits both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "musical instruments"
+          },
+          {
+            "id": "o2",
+            "label": "drums"
+          },
+          {
+            "id": "o3",
+            "label": "bells"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Here are five tags. D is a box of pens. E is a bag of pens. F is a box of maps. G is a bag of maps. H is a box of pens. Sort by pack. How many boxes? Show both labeled groups with letters. Explain one placement.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Box count",
+        "writtenLabel": "Both groups and one reason"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Sort the same five tags again by what is inside. Show both groups. Name a pair together the first time and apart now. Tell why. Check both sorts against the tag list. Use paper or direct a helper.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Add a bag of maps labeled J. Show where it fits in each sort and explain.",
+      "data": {}
+    },
+    {
+      "id": "c-shape",
+      "type": "choose-one",
+      "prompt": "One tray has triangles. The other has circles. What did the sorter use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the shape"
+          },
+          {
+            "id": "o2",
+            "label": "the length"
+          },
+          {
+            "id": "o3",
+            "label": "the price"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cost",
+      "type": "choose-one",
+      "prompt": "A crew wants to put tickets that cost the same together. What should it read?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the time"
+          },
+          {
+            "id": "o2",
+            "label": "the seat"
+          },
+          {
+            "id": "o3",
+            "label": "the price"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-names",
+      "type": "choose-one",
+      "prompt": "A robot sorts by how fast it rolls. Which labels work?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "big and small"
+          },
+          {
+            "id": "o2",
+            "label": "slow and fast"
+          },
+          {
+            "id": "o3",
+            "label": "old and new"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-kind",
+      "type": "choose-one",
+      "prompt": "A pile has spoons of many sizes. Another has forks of many sizes. Name the rule.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "age of tool"
+          },
+          {
+            "id": "o2",
+            "label": "type of tool"
+          },
+          {
+            "id": "o3",
+            "label": "size of tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bars",
+      "type": "choose-one",
+      "prompt": "Group by stripes. A long flag has two stripes. Which belongs with it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three on a long flag"
+          },
+          {
+            "id": "o2",
+            "label": "two on a short flag"
+          },
+          {
+            "id": "o3",
+            "label": "one on a long flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-date",
+      "type": "choose-one",
+      "prompt": "Put rides together by day. Monday has a trip to a hill. Which trip joins it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a Monday boat ride"
+          },
+          {
+            "id": "o2",
+            "label": "a Sunday hill ride"
+          },
+          {
+            "id": "o3",
+            "label": "a Friday hill ride"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wood",
+      "type": "choose-one",
+      "prompt": "Sort by material. Which pair stays together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wood peg and wood ring"
+          },
+          {
+            "id": "o2",
+            "label": "tin ring and wood ring"
+          },
+          {
+            "id": "o3",
+            "label": "wood peg and tin peg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-code",
+      "type": "choose-one",
+      "prompt": "Use the first letter of each code. Where does T6 go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "with S6"
+          },
+          {
+            "id": "o2",
+            "label": "with R6"
+          },
+          {
+            "id": "o3",
+            "label": "with T1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link",
+      "type": "choose-one",
+      "prompt": "A large kite and a large drum go together by size. What would split them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sort by type"
+          },
+          {
+            "id": "o2",
+            "label": "sort by being large"
+          },
+          {
+            "id": "o3",
+            "label": "sort by size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prize",
+      "type": "choose-one",
+      "prompt": "A star patch and a round patch both cost five coins. Which sort joins them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "number of tips"
+          },
+          {
+            "id": "o2",
+            "label": "shape"
+          },
+          {
+            "id": "o3",
+            "label": "price"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-coat",
+      "type": "choose-one",
+      "prompt": "A small coat and a large coat hang on one hook. Sort by size now. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They stay paired."
+          },
+          {
+            "id": "o2",
+            "label": "They split up."
+          },
+          {
+            "id": "o3",
+            "label": "Both go in small."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-switch",
+      "type": "choose-one",
+      "prompt": "Cups have lids or no lids. Each size has both kinds. What sort shows which cups need a lid?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "with lids or without"
+          },
+          {
+            "id": "o2",
+            "label": "tall or short"
+          },
+          {
+            "id": "o3",
+            "label": "wide or slim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-twice",
+      "type": "choose-one",
+      "prompt": "The tags start as A, B, C and D. The list reads C, D, B, B. What is the error?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A twice, C missing"
+          },
+          {
+            "id": "o2",
+            "label": "B twice, A missing"
+          },
+          {
+            "id": "o3",
+            "label": "D twice, A missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-lost",
+      "type": "choose-one",
+      "prompt": "The crew starts with eight parts. Three are put away in a bin and four more in a bag. How many are left out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two"
+          },
+          {
+            "id": "o2",
+            "label": "three"
+          },
+          {
+            "id": "o3",
+            "label": "one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wrong",
+      "type": "choose-one",
+      "prompt": "The small tray holds two small pins and a large pin. Which item breaks the size rule?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the large pin"
+          },
+          {
+            "id": "o2",
+            "label": "a small pin"
+          },
+          {
+            "id": "o3",
+            "label": "both small pins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "The crew sorts by shape. The tag says heavy but hides the shape. What fact is needed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "its owner"
+          },
+          {
+            "id": "o2",
+            "label": "its weight"
+          },
+          {
+            "id": "o3",
+            "label": "its outline"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "rule": [
+      "c-shape",
+      "c-cost",
+      "c-names",
+      "c-kind"
+    ],
+    "sort": [
+      "c-bars",
+      "c-date",
+      "c-wood",
+      "c-code"
+    ],
+    "regroup": [
+      "c-link",
+      "c-prize",
+      "c-coat",
+      "c-switch"
+    ],
+    "check": [
+      "c-twice",
+      "c-lost",
+      "c-wrong",
+      "c-read"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "rule",
+          "count": 2
+        },
+        {
+          "pool": "sort",
+          "count": 2
+        },
+        {
+          "pool": "regroup",
+          "count": 2
+        },
+        {
+          "pool": "check",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "rule",
+          "count": 1
+        },
+        {
+          "pool": "sort",
+          "count": 1
+        },
+        {
+          "pool": "regroup",
+          "count": 1
+        },
+        {
+          "pool": "check",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  },
+  "habits": [
+    "computer-science/SC.K12.CTR.6.1"
+  ]
+}

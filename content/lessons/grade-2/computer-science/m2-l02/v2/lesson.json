@@ -1,0 +1,1424 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m2-l02",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 2,
+  "position": 2,
+  "title": "Secret Keys: Why We Never Share Passwords",
+  "skillId": "g2.computer-science.hs.keep_logins_private",
+  "standard": "computer-science/SC.2.HS.1.2",
+  "prerequisites": [],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": {
+    "bundleId": "sky-tile-stepping-obby",
+    "version": 1,
+    "manifestSha256": "2b49f071b1be6154356e1095b34b2965e934cb12026417d6dc3a5f0c3be8c360",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Whoosh! In Skybridge Tower, every helper has a locker. Nova's locker holds a cape, a map and a box of notes from friends. A small key opens it. If Nova gave that key away, anyone who held it could open the locker, read the notes and take the cape. A password is a key like that. Today you will learn why helpers keep their keys to themselves. You do not need to play any game for this lesson."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can explain why usernames, passwords and passcodes are not shared with other people, and I know where they are kept safe."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "People use devices to send words, pictures and videos to other people.",
+          "Private information is not given to people online."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Account",
+        "meaning": "Your own space in an app, a game or a website. It holds your things, such as saved work, messages and pictures."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Login",
+        "meaning": "What you type to open an account. Most logins have two parts: a username and a password."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Username",
+        "meaning": "The name an account knows you by."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Password",
+        "meaning": "A secret set of letters, numbers or marks that helps open an account."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Passcode",
+        "meaning": "A secret set of numbers that opens a phone or a tablet."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Secure place",
+        "meaning": "A safe spot that a grown-up chooses, where other people cannot see or find what is kept there."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A computer or tablet is not needed. This lesson never asks for a real username, password or passcode. Do not write, type or say a real one while you work."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "A Password Is a Key"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. An account is like a locker. It holds things that belong to you or your family: saved work, messages, pictures, and sometimes a way to pay for things."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A login is the key. A username and a password open an account. A passcode opens a phone or a tablet. Someone who knows your password might get into your account and pretend to be you."
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "This is what a person who has your key could do. Use this list for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Look: read your messages and see your pictures.",
+          "Change: delete or change your saved work.",
+          "Pretend: send messages that look as if they came from you.",
+          "Spend: buy things with your family's money.",
+          "Lock you out: change the password, so you cannot get in."
+        ]
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. So a login is not shared with other people. Not with a best friend, a classmate, a cousin or a neighbor. Not with a person online, even one who says they are a helper. A real helper never asks for your password. The password is the secret part. A username is not a secret in the same way, but it is still sign-in information, so do not hand it out either."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. A secret that is told can spread. A friend may mean well and still tell one more person, who tells one more. A promise cannot bring a secret back."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. The grown-up who looks after an account is different. The grown-ups who take care of you at home look after your home accounts, so they may know those logins and keep them for you. A teacher looks after a school account and may hand you a school login. A login goes only to the grown-up who looks after that account, not to every grown-up you trust."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A grown-up's login is not yours to tell. If you see or hear a family member's password or passcode, keep it to yourself, and tell that grown-up you saw it. When someone types a password or passcode, look away."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Logins live in a secure place. A grown-up chooses it: a locked drawer, a locked box, or a password keeper program that only the grown-up can open. A sticky note on the screen, a backpack and a wall are not secure places. Saying a password out loud where others can hear is not secure either."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. If a key gets out, tell. If a person next to you asks for your login, say no and tell a trusted grown-up. If a message or a pop-up asks for it, stop, do not answer it at all, and tell a trusted grown-up. If you shared a login, or someone saw it, tell a grown-up right away. The grown-up can change the password, and the old key stops working. You will not be in trouble for telling."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Jet asks. Nova's best friend Jet says, \"Tell me the password for your drawing account. I will not tell anyone.\""
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Think: what is in the account? Nova's drawings and messages."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Think: what could happen? With the key, anyone could look at them, change them or delete them. Jet might tell someone else, even without meaning to."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Decide: Nova says, \"No. I keep my password private. Let's draw together on my screen.\""
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Nova stays kind and still keeps the key. A good friend does not need your password."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: The key gets out. At lunch, Nova read a login card out loud. Two children at the next table heard it."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Notice: the password is not a secret any more."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Tell: Nova tells Dad what happened that same day."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Fix: Dad changes the password. The old one does not open the account any more."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "Store: Dad puts the new one in the locked drawer where the family keeps logins."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Changing the password is like changing the lock. Telling quickly gives other people less time to use the old key."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Mom's phone. Mom taps her passcode to open her phone while Nova sits beside her."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Nova looks away while Mom taps."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Later, Nova's cousin asks, \"What is your mom's passcode? I want to play on her phone.\""
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Nova says, \"That is Mom's. Ask her.\""
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: A grown-up's login is theirs. Mom's phone can open her messages, her pictures and the family's money."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a password most like?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A name tag that everyone can read"
+          },
+          {
+            "id": "o2",
+            "label": "A key that opens your locker"
+          },
+          {
+            "id": "o3",
+            "label": "A toy that everyone takes turns with"
+          }
+        ]
+      },
+      "hint": "Think of what opens Nova's locker."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Nova's best friend says, \"Tell me your password. I promise not to tell.\" What should Nova do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell, because best friends share everything"
+          },
+          {
+            "id": "o2",
+            "label": "Tell only the first half"
+          },
+          {
+            "id": "o3",
+            "label": "Say no and keep it private"
+          }
+        ]
+      },
+      "hint": "Read idea 3 again."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Who is allowed to know the login for Nova's home drawing account?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The grown-ups who take care of Nova at home"
+          },
+          {
+            "id": "o2",
+            "label": "Everyone in Nova's class"
+          },
+          {
+            "id": "o3",
+            "label": "Any grown-up who asks nicely"
+          }
+        ]
+      },
+      "hint": "Who looks after this account?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Nova's login is written on a card. Where is a secure place for the card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On a sticky note on the screen"
+          },
+          {
+            "id": "o2",
+            "label": "In the drawer Dad keeps locked"
+          },
+          {
+            "id": "o3",
+            "label": "In Nova's backpack"
+          }
+        ]
+      },
+      "hint": "Which place can other people not get into?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each thing a person could do if they had your login.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read your messages"
+          },
+          {
+            "id": "o2",
+            "label": "Delete your saved work"
+          },
+          {
+            "id": "o3",
+            "label": "Make your tablet bigger"
+          },
+          {
+            "id": "o4",
+            "label": "Send messages that look as if they came from you"
+          },
+          {
+            "id": "o5",
+            "label": "Make it rain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Nova saw the numbers when Mom opened her phone. What should Nova do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell a friend the numbers"
+          },
+          {
+            "id": "o2",
+            "label": "Keep them private and tell Mom"
+          },
+          {
+            "id": "o3",
+            "label": "Open the phone when Mom is away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "A message says, \"I am a game helper. Send me your password, and I will give you 100 coins.\" What is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A real helper never asks for a password"
+          },
+          {
+            "id": "o2",
+            "label": "Helpers need passwords to give coins"
+          },
+          {
+            "id": "o3",
+            "label": "It is fine, because coins are a gift"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Nova told a friend a password by mistake. Number the steps in the order they happen.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) The grown-up changes the password.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Nova tells a trusted grown-up what happened.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) The next day, the friend asks for the new password. Nova says no.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) That evening, the grown-up puts the new password in a secure place.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Jet says, \"If you were really my friend, you would tell me your password.\" Is Jet right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Friends share passwords."
+          },
+          {
+            "id": "o2",
+            "label": "Yes, if Jet promises twice."
+          },
+          {
+            "id": "o3",
+            "label": "No. A good friend does not need your password."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Dad begins to type his password. What is the polite and safe thing for Nova to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look away"
+          },
+          {
+            "id": "o2",
+            "label": "Watch his fingers closely"
+          },
+          {
+            "id": "o3",
+            "label": "Say each letter out loud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Why is a sticky note on the screen NOT a secure place for a password?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sticky notes are too small"
+          },
+          {
+            "id": "o2",
+            "label": "Anyone who comes near can read it"
+          },
+          {
+            "id": "o3",
+            "label": "The glue can hurt the screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Nova's little cousin wants to play in Nova's game account. What is the best choice?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Give the cousin the password"
+          },
+          {
+            "id": "o2",
+            "label": "Write the password on the cousin's hand"
+          },
+          {
+            "id": "o3",
+            "label": "Ask a grown-up to help the cousin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "This is a made-up story about a pretend account. In the story, Nova has a password that opens Nova's pretend drawing account. Nova told it to one friend. That friend told two more children. Each of those two children told a different new child. How many children, not counting Nova, know the password now? Then explain why telling just one friend was not safe.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "How many children know it",
+        "writtenLabel": "Why telling one friend was not safe"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Write two rules for keeping logins safe, and tell why each rule matters. Do not write a real username, password or passcode.",
+      "data": {}
+    },
+    {
+      "id": "c-why-castles",
+      "type": "choose-one",
+      "prompt": "Kai gave his game password to a boy at the park. The next day, all of Kai's saved castles were gone. What most likely happened?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The castles faded after a day"
+          },
+          {
+            "id": "o2",
+            "label": "The game got tired and hid them"
+          },
+          {
+            "id": "o3",
+            "label": "The boy opened the account and deleted them all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-pretend",
+      "type": "choose-one",
+      "prompt": "Someone who has Lena's login can send messages under her name. Why is that a problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Friends may think Lena types slowly"
+          },
+          {
+            "id": "o2",
+            "label": "Friends may think Lena wrote mean words"
+          },
+          {
+            "id": "o3",
+            "label": "Friends may think Lena has a brand new screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-money",
+      "type": "choose-one",
+      "prompt": "Uncle Ray's shopping login can pay for things. Why does he keep its password private?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "So boxes come faster"
+          },
+          {
+            "id": "o2",
+            "label": "So nobody spends his money"
+          },
+          {
+            "id": "o3",
+            "label": "So the store stays open late"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-key",
+      "type": "choose-one",
+      "prompt": "How is a password like the key to a home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both are made of shiny metal"
+          },
+          {
+            "id": "o2",
+            "label": "Both hide under door mats"
+          },
+          {
+            "id": "o3",
+            "label": "Both let people in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who-promise",
+      "type": "choose-one",
+      "prompt": "Mia's best friend asks for the passcode of Mia's tablet and promises not to tell. What is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mia keeps the passcode"
+          },
+          {
+            "id": "o2",
+            "label": "Mia may share because of the promise"
+          },
+          {
+            "id": "o3",
+            "label": "Mia may share for one day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who-keeps",
+      "type": "choose-one",
+      "prompt": "Who helps second graders keep the logins for their home accounts safe?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Their whole class"
+          },
+          {
+            "id": "o2",
+            "label": "Their game friends who are online"
+          },
+          {
+            "id": "o3",
+            "label": "Their grown-ups at home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who-neighbor",
+      "type": "choose-one",
+      "prompt": "Omar saw his mom's passcode when she opened her phone. The boy next door asks him for it. What should Omar do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep all of it private"
+          },
+          {
+            "id": "o2",
+            "label": "Whisper all of it"
+          },
+          {
+            "id": "o3",
+            "label": "Tell half"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who-popup",
+      "type": "choose-one",
+      "prompt": "A box pops up on Ada's screen: \"We are the game team. Type your password here to keep your account.\" What should Ada think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This box is the real team"
+          },
+          {
+            "id": "o2",
+            "label": "This box is from a kind school friend"
+          },
+          {
+            "id": "o3",
+            "label": "This box should not get her password"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-screen",
+      "type": "choose-one",
+      "prompt": "Grandpa keeps his password card in a clear pocket on the outside of his bag, with the writing facing out. Why is that not a secure place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sunlight could slowly fade the whole card"
+          },
+          {
+            "id": "o2",
+            "label": "Wind could easily bend the card"
+          },
+          {
+            "id": "o3",
+            "label": "Strangers could read the card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-best",
+      "type": "choose-one",
+      "prompt": "Which is the most secure place for a family's written logins?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A locked box that only adults open"
+          },
+          {
+            "id": "o2",
+            "label": "A page of some school notebook"
+          },
+          {
+            "id": "o3",
+            "label": "A fridge door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-bus",
+      "type": "choose-one",
+      "prompt": "Tess reads her login card out loud on the school bus. What is wrong with that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Other riders lose their good seats"
+          },
+          {
+            "id": "o2",
+            "label": "Other riders hear the login"
+          },
+          {
+            "id": "o3",
+            "label": "Other riders get bored"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-card",
+      "type": "choose-one",
+      "prompt": "Ravi has a login card for his reading app. Where should the card be kept?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Inside his lunch box lid"
+          },
+          {
+            "id": "o2",
+            "label": "Inside the drawer his mother locks"
+          },
+          {
+            "id": "o3",
+            "label": "Inside the window"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-threat",
+      "type": "choose-one",
+      "prompt": "A classmate tells Jo, \"Give me your password, or I will not play with you.\" What should Jo do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Say yes and play"
+          },
+          {
+            "id": "o2",
+            "label": "Say no and find help"
+          },
+          {
+            "id": "o3",
+            "label": "Say half of the password to her"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-slip",
+      "type": "choose-one",
+      "prompt": "Last week Ben told a friend his password. Now he wishes he had not. What is the best thing to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell Mom so she changes the password"
+          },
+          {
+            "id": "o2",
+            "label": "Tell the friend to forget"
+          },
+          {
+            "id": "o3",
+            "label": "Tell nobody and keep the password"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-taps",
+      "type": "choose-one",
+      "prompt": "Aunt Flo starts to tap her passcode next to Zoe. What should Zoe do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look away"
+          },
+          {
+            "id": "o2",
+            "label": "Look very closely"
+          },
+          {
+            "id": "o3",
+            "label": "Look and count taps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-found",
+      "type": "choose-one",
+      "prompt": "On the playground, Liam finds a paper with a username and a password on it. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Give the paper to all of his friends"
+          },
+          {
+            "id": "o2",
+            "label": "Give the paper to a teacher"
+          },
+          {
+            "id": "o3",
+            "label": "Try the paper on some school computer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-tut",
+      "type": "choose-one",
+      "prompt": "What opens a phone or a tablet?",
+      "hint": "It is a secret set of numbers.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A passcode"
+          },
+          {
+            "id": "o2",
+            "label": "A cape"
+          },
+          {
+            "id": "o3",
+            "label": "A map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-acct-1",
+      "type": "choose-one",
+      "prompt": "What is an account like?",
+      "hint": "It holds things that belong to you, and a key opens it.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A locker"
+          },
+          {
+            "id": "o2",
+            "label": "A window"
+          },
+          {
+            "id": "o3",
+            "label": "A sidewalk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-acct-2",
+      "type": "number-entry",
+      "prompt": "Most logins have a username and a password. How many parts is that?",
+      "hint": "Count them: a username and a password.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "tile-could-1",
+      "type": "choose-one",
+      "prompt": "Someone has your login and sends messages that look as if they came from you. Which word from the list is that?",
+      "hint": "The messages look as if you wrote them.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look"
+          },
+          {
+            "id": "o2",
+            "label": "Pretend"
+          },
+          {
+            "id": "o3",
+            "label": "Spend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-could-2",
+      "type": "choose-one",
+      "prompt": "Someone has your login and deletes your saved work. Which word from the list is that?",
+      "hint": "The saved work is not the same as before.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Change"
+          },
+          {
+            "id": "o2",
+            "label": "Spend"
+          },
+          {
+            "id": "o3",
+            "label": "Look"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-1",
+      "type": "choose-one",
+      "prompt": "A friend promises to keep your password secret. Can a promise bring a secret back once it is told?",
+      "hint": "A secret that is told can spread.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, always"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, if the friend tries"
+          },
+          {
+            "id": "o3",
+            "label": "No, it cannot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-2",
+      "type": "choose-one",
+      "prompt": "Which of these people do you share your login with?",
+      "hint": "A login is like the key to your locker.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A best friend"
+          },
+          {
+            "id": "o2",
+            "label": "A cousin"
+          },
+          {
+            "id": "o3",
+            "label": "Neither of them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-grown-1",
+      "type": "choose-one",
+      "prompt": "You hear your aunt's password by accident. What do you do?",
+      "hint": "It is her login, not yours.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell your friends"
+          },
+          {
+            "id": "o2",
+            "label": "Keep it to yourself and tell her you heard it"
+          },
+          {
+            "id": "o3",
+            "label": "Use it to open her account"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-grown-2",
+      "type": "choose-one",
+      "prompt": "Who chooses the secure place for logins?",
+      "hint": "It is someone who looks after the accounts.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up"
+          },
+          {
+            "id": "o2",
+            "label": "A friend"
+          },
+          {
+            "id": "o3",
+            "label": "The youngest child"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-place-1",
+      "type": "choose-one",
+      "prompt": "Which of these is a secure place for a login?",
+      "hint": "A secure place is one that other people cannot see or open.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sticky note on the screen"
+          },
+          {
+            "id": "o2",
+            "label": "A backpack"
+          },
+          {
+            "id": "o3",
+            "label": "A password keeper only the grown-up can open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-place-2",
+      "type": "choose-one",
+      "prompt": "Is a wall a secure place for a written password?",
+      "hint": "Think about who walks past a wall.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, it is safe there"
+          },
+          {
+            "id": "o2",
+            "label": "No, other people can see it"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, if it is high up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-1",
+      "type": "choose-one",
+      "prompt": "What is a username?",
+      "hint": "It is the part of a login that is not the password.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The name an account knows you by"
+          },
+          {
+            "id": "o2",
+            "label": "A secret set of numbers"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of locker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-2",
+      "type": "choose-one",
+      "prompt": "What is a passcode?",
+      "hint": "You tap it on a locked screen.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A cape for a helper"
+          },
+          {
+            "id": "o2",
+            "label": "Secret numbers that open a phone or a tablet"
+          },
+          {
+            "id": "o3",
+            "label": "A message from a friend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is an account?",
+      "hint": "It holds your saved work, messages and pictures.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A key"
+          },
+          {
+            "id": "o2",
+            "label": "A cable"
+          },
+          {
+            "id": "o3",
+            "label": "Your own space in an app, a game or a website"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-4",
+      "type": "choose-one",
+      "prompt": "What is a login?",
+      "hint": "It often has a username and a password.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A locked drawer"
+          },
+          {
+            "id": "o2",
+            "label": "What you type to open an account"
+          },
+          {
+            "id": "o3",
+            "label": "A saved picture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-3",
+      "type": "choose-one",
+      "prompt": "Two children heard Nova's password, so Dad changes it. What happens to the old password?",
+      "hint": "A changed lock needs a new key.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It does not open the account any more"
+          },
+          {
+            "id": "o2",
+            "label": "It still opens the account"
+          },
+          {
+            "id": "o3",
+            "label": "It opens every account"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-4",
+      "type": "choose-one",
+      "prompt": "A password got out. When should you tell a trusted grown-up?",
+      "hint": "Do not wait.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Next month"
+          },
+          {
+            "id": "o2",
+            "label": "That same day"
+          },
+          {
+            "id": "o3",
+            "label": "Never"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "why-not-share": [
+      "c-why-castles",
+      "c-why-pretend",
+      "c-why-money",
+      "c-why-key"
+    ],
+    "who-may-know": [
+      "c-who-promise",
+      "c-who-keeps",
+      "c-who-neighbor",
+      "c-who-popup"
+    ],
+    "secure-place": [
+      "c-place-screen",
+      "c-place-best",
+      "c-place-bus",
+      "c-place-card"
+    ],
+    "what-to-do": [
+      "c-do-threat",
+      "c-do-slip",
+      "c-do-taps",
+      "c-do-found"
+    ],
+    "tile-bonus": [
+      "tile-bonus-1",
+      "tile-bonus-2",
+      "tile-bonus-3",
+      "tile-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "tile-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "tile-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-acct-1",
+              "tile-acct-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-could-1",
+              "tile-could-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "tile-boss-1",
+              "tile-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tile-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-grown-1",
+              "tile-grown-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-place-1",
+              "tile-place-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "tile-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "tile-boss-3",
+              "tile-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "why-not-share",
+          "count": 2
+        },
+        {
+          "pool": "who-may-know",
+          "count": 2
+        },
+        {
+          "pool": "secure-place",
+          "count": 2
+        },
+        {
+          "pool": "what-to-do",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "why-not-share",
+          "count": 1
+        },
+        {
+          "pool": "who-may-know",
+          "count": 1
+        },
+        {
+          "pool": "secure-place",
+          "count": 1
+        },
+        {
+          "pool": "what-to-do",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

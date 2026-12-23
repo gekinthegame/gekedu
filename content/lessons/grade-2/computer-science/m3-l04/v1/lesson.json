@@ -1,0 +1,974 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m3-l04",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 4,
+  "title": "Real or Changed? Checking Whether Information Is Accurate",
+  "skillId": "g2.computer-science.ti.is_information_accurate",
+  "standard": "computer-science/SC.2.TI.2.1",
+  "prerequisites": [
+    "computer-science/SC.2.CC.1.3"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "A strange picture has come to the Magnifier Club: a rabbit with antlers like a deer. Half the club says it is real. Nora is not so sure. A detective does not believe a thing just because it is on a screen or a page. A detective checks. Today you will learn three checks for anything you read or see."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can check whether something I read or see is accurate, and say what to do when I am not sure."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A keyword is an important word that you use to search.",
+          "A result is one thing on the list that a search gives back."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Information",
+        "meaning": "Words or pictures that tell you something."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Accurate",
+        "meaning": "Correct and true."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "False",
+        "meaning": "Not true."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Changed picture",
+        "meaning": "A picture that someone has changed on a computer so that it shows something that did not happen."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Source",
+        "meaning": "Where information comes from: the person, book or website that tells it."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Trusted source",
+        "meaning": "A source that checks its facts, such as an encyclopedia, a library, a museum or a school."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Check Before You Believe"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are the Magnifier Club's three checks. Use them for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Check 1. Who made it? Look for the source.",
+          "Check 2. Does it fit what I know?",
+          "Check 3. Can I find it in another trusted source?",
+          "Still not sure? Ask a grown-up, and do not pass it on as true."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Information is words or pictures that tell you something. Accurate information is correct and true. Not everything you read or see is accurate."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Words can be false. Someone may have made a mistake. Someone may be joking. Someone may want to trick you or sell you something. False words can look just as neat as true ones."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Pictures can be changed. On a computer a person can add something to a picture, take something out, or change its size or color. A picture of a rabbit with antlers is a changed picture or a made-up model. No such animal lives anywhere."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Check 1 is the source. Ask who made it. An encyclopedia, a library, a museum and a school check their facts, so they are trusted sources. Be careful when there is no name at all, or when the source wants to sell you something."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Check 2 is what you know. Rabbits do not grow antlers. Fish do not ride bikes. If something does not fit what you know, check more. But be fair: some surprising things are true. An octopus really has three hearts. Surprising is a reason to check, not a reason to say false."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Check 3 is another trusted source. Look for the same information in an encyclopedia, a library book or a museum website. When trusted sources agree, the information is likely accurate. When no trusted source says it, it may be false. A trusted source can still make a mistake, which is why a second one helps."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. A changed picture sometimes leaves clues. A shadow points the wrong way. A part is far too big or too small. An edge looks cut out. Many changed pictures leave no clue you can see, so use Check 1 and Check 3 on pictures too."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. When you are still not sure, say so. \"I am not sure yet\" is a good detective's answer. Ask a grown-up to help you check, and do not pass the information on as true."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: The rabbit with antlers. The picture has no name on it. A caption says, \"Found in the woods last week.\""
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Check 1: Who made it? There is no source."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Check 2: Does it fit what I know? Rabbits do not grow antlers."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Check 3: Nora looks up rabbit in the encyclopedia. No rabbit has antlers."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "Nora decides the picture is changed or made up. It is not accurate."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: The picture failed all three checks. One failed check is a reason to look closer. Three is a clear answer."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: A surprising fact. A card says, \"An octopus has three hearts.\" It sounds too strange to be true."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Check 1: The card comes from the aquarium. An aquarium checks its facts."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Check 2: Nora does not know how many hearts an octopus has. This check cannot tell her."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Check 3: The encyclopedia says the same thing."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "Nora decides the fact is accurate."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Surprising does not mean false. Two trusted sources agree, so the fact is likely accurate."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Not sure yet. A page with no name says the town pool will be free on Saturday."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Check 1: There is no source."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Check 2: It could be true. Nora cannot tell."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Check 3: Nora has not looked anywhere else yet."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "Nora says, \"I am not sure yet.\" She asks Mom to help her look at the town pool's own website."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: When the checks do not give an answer, a detective says so, asks for help and does not pass the information on as true."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What does accurate mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Correct and true"
+          },
+          {
+            "id": "o2",
+            "label": "New and bright"
+          },
+          {
+            "id": "o3",
+            "label": "Funny and short"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Nora asks, \"Who made this?\" Which check is she using?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check 2"
+          },
+          {
+            "id": "o2",
+            "label": "Check 1"
+          },
+          {
+            "id": "o3",
+            "label": "Check 3"
+          }
+        ]
+      },
+      "hint": "Read the three checks."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A picture shows a dog driving a bus. Which check tells Nora right away to look closer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Does it fit what I know?"
+          },
+          {
+            "id": "o2",
+            "label": "Is the picture big?"
+          },
+          {
+            "id": "o3",
+            "label": "Is the bus yellow?"
+          }
+        ]
+      },
+      "hint": "Read Check 2."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which of these is a trusted source for a fact about the moon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A page with no name"
+          },
+          {
+            "id": "o2",
+            "label": "A joke book"
+          },
+          {
+            "id": "o3",
+            "label": "An encyclopedia"
+          }
+        ]
+      },
+      "hint": "Read idea 4 again."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each thing a person can do to a picture on a computer.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add something that was not there."
+          },
+          {
+            "id": "o2",
+            "label": "Take something out."
+          },
+          {
+            "id": "o3",
+            "label": "Make it true."
+          },
+          {
+            "id": "o4",
+            "label": "Change the size of one part."
+          },
+          {
+            "id": "o5",
+            "label": "Change a color."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Why might words on a page be false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Paper is always wrong"
+          },
+          {
+            "id": "o2",
+            "label": "Someone made a mistake or wants to trick you"
+          },
+          {
+            "id": "o3",
+            "label": "Words cannot be true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "A page says, \"Buy Zoom Shoes and you will run faster than a car.\" The shoe company made the page. Why should Nora be careful?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The source wants to sell something"
+          },
+          {
+            "id": "o2",
+            "label": "The page has too many words"
+          },
+          {
+            "id": "o3",
+            "label": "Shoes are never on websites"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Nora sees a strange picture. Number her steps in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Does it fit what I know?",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Still not sure? Ask a grown-up.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Who made it?",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Can I find it in another trusted source?",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which is a clue that a picture was changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is in color"
+          },
+          {
+            "id": "o2",
+            "label": "A part is far too big for the rest"
+          },
+          {
+            "id": "o3",
+            "label": "It shows a tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A fact sounds surprising. What does that tell Nora?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is false"
+          },
+          {
+            "id": "o2",
+            "label": "It is true"
+          },
+          {
+            "id": "o3",
+            "label": "It is a reason to check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The encyclopedia and the museum both say a snail has thousands of tiny teeth. What can Nora decide?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is likely accurate"
+          },
+          {
+            "id": "o2",
+            "label": "It is a joke"
+          },
+          {
+            "id": "o3",
+            "label": "It is a changed picture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Nora is still not sure a story is true. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell everyone it is true"
+          },
+          {
+            "id": "o2",
+            "label": "Stop reading forever"
+          },
+          {
+            "id": "o3",
+            "label": "Ask a grown-up to help her check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Nora has four cards. Card A says fish breathe with gills; it is from her science book. Card B is a picture of a rabbit with antlers; it has no name on it. Card C says the moon is made of cheese; it is from a joke page. Card D says Florida is a state; it is from the encyclopedia. How many cards have no maker named or come from a joke page? Then pick one of those cards and write one way to check it and what you think you would find.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Cards with no maker named or from a joke page",
+        "writtenLabel": "The card you picked, one way to check it, and what you would find"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Be a fact detective. With your grown-up, pick one surprising fact about an animal from a book, a cereal box or a website. Write the fact. Write its source. Then look for it in one other trusted source and write whether the two agree. Or, with no second source at hand, write the fact, its source and which of the three checks you could still use.",
+      "data": {}
+    },
+    {
+      "id": "c-pic-shark",
+      "type": "choose-one",
+      "prompt": "A picture shows a shark swimming along a city street after a storm. It has no name on it. What should Maya think first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The picture must be accurate"
+          },
+          {
+            "id": "o2",
+            "label": "The picture may be changed"
+          },
+          {
+            "id": "o3",
+            "label": "The picture is from a trusted source"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pic-how",
+      "type": "choose-one",
+      "prompt": "A picture shows a cat as tall as a house. How could such a picture be made?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Someone stretched the cat on a computer"
+          },
+          {
+            "id": "o2",
+            "label": "Someone checked the cat's source"
+          },
+          {
+            "id": "o3",
+            "label": "Someone found the cat in a book"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pic-clue",
+      "type": "choose-one",
+      "prompt": "A picture shows a girl beside a tree at noon. The tree's shadow points one way and the girl's shadow points the other way. What does that tell Tia?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is proof of a trusted source"
+          },
+          {
+            "id": "o2",
+            "label": "It is how real shadows fall"
+          },
+          {
+            "id": "o3",
+            "label": "It is a clue that something is off"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pic-noclue",
+      "type": "choose-one",
+      "prompt": "Leo looks hard at a strange picture and sees no clue that it was changed. What can he still do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Say he knows it is false"
+          },
+          {
+            "id": "o2",
+            "label": "Decide its source is trusted"
+          },
+          {
+            "id": "o3",
+            "label": "Look for its source"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-src-ask",
+      "type": "choose-one",
+      "prompt": "Which question asks about the source?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Who can find it first"
+          },
+          {
+            "id": "o2",
+            "label": "Who do I know that likes it"
+          },
+          {
+            "id": "o3",
+            "label": "Who made this"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-src-pick",
+      "type": "choose-one",
+      "prompt": "Two pages tell how long a blue whale is. One is from a science museum. The other has no name on it. Which is the better source?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The page with no name"
+          },
+          {
+            "id": "o2",
+            "label": "The museum's page"
+          },
+          {
+            "id": "o3",
+            "label": "Neither page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-src-sell",
+      "type": "choose-one",
+      "prompt": "A page says a toy robot can do all your homework. The company that sells the robot made the page. Why be careful?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The source wants to sell it"
+          },
+          {
+            "id": "o2",
+            "label": "The source checked it twice"
+          },
+          {
+            "id": "o3",
+            "label": "The source is an encyclopedia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-src-school",
+      "type": "choose-one",
+      "prompt": "Ben reads a note at recess that says school is closed tomorrow. Which source should he check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A friend's best guess"
+          },
+          {
+            "id": "o2",
+            "label": "The page with no name"
+          },
+          {
+            "id": "o3",
+            "label": "The school's own message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two-agree",
+      "type": "choose-one",
+      "prompt": "A museum's page says an owl can turn its head very far around. The library's owl book says the same. What does that tell Zoe?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is likely accurate"
+          },
+          {
+            "id": "o2",
+            "label": "It is likely a silly joke"
+          },
+          {
+            "id": "o3",
+            "label": "It is false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two-none",
+      "type": "choose-one",
+      "prompt": "A page says a purple planet was found last week. Lena cannot find it in any trusted source. What should she say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I am not sure yet"
+          },
+          {
+            "id": "o2",
+            "label": "It must be accurate"
+          },
+          {
+            "id": "o3",
+            "label": "It can be trusted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two-where",
+      "type": "choose-one",
+      "prompt": "Where could Omar check a fact about volcanoes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "In an ad for a toy volcano"
+          },
+          {
+            "id": "o2",
+            "label": "In an encyclopedia"
+          },
+          {
+            "id": "o3",
+            "label": "In a note with no name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two-differ",
+      "type": "choose-one",
+      "prompt": "One page says a spider has six legs. The encyclopedia and the museum both say eight. Which is most likely accurate?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Six legs"
+          },
+          {
+            "id": "o2",
+            "label": "Eight legs"
+          },
+          {
+            "id": "o3",
+            "label": "Both numbers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-unsure",
+      "type": "choose-one",
+      "prompt": "Ivy reads about a dog that can talk. She cannot tell whether it is true. What is her next move?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pass it on to her class as true"
+          },
+          {
+            "id": "o2",
+            "label": "Ask a grown-up if it is true"
+          },
+          {
+            "id": "o3",
+            "label": "Tell a grown-up it is false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-share",
+      "type": "choose-one",
+      "prompt": "Sam is not sure a picture is real. His cousin wants him to show it to everyone. What is the careful thing for Sam to say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is too soon"
+          },
+          {
+            "id": "o2",
+            "label": "It is accurate so pass it on"
+          },
+          {
+            "id": "o3",
+            "label": "I know it is from a museum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-amazing",
+      "type": "choose-one",
+      "prompt": "A cereal box says a hummingbird can fly backward. It sounds too amazing to be true. What is the right move?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Call it false at once"
+          },
+          {
+            "id": "o2",
+            "label": "Pass it on as a true fact"
+          },
+          {
+            "id": "o3",
+            "label": "Check a trusted source"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-word",
+      "type": "choose-one",
+      "prompt": "Kai reads on a page with no name that a new park opens tomorrow. He has not checked it. His sister asks if it is true. What should Kai do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell her he must find out"
+          },
+          {
+            "id": "o2",
+            "label": "Tell her yes"
+          },
+          {
+            "id": "o3",
+            "label": "Tell her no"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "changed-pictures": [
+      "c-pic-shark",
+      "c-pic-how",
+      "c-pic-clue",
+      "c-pic-noclue"
+    ],
+    "the-source": [
+      "c-src-ask",
+      "c-src-pick",
+      "c-src-sell",
+      "c-src-school"
+    ],
+    "another-source": [
+      "c-two-agree",
+      "c-two-none",
+      "c-two-where",
+      "c-two-differ"
+    ],
+    "not-sure-yet": [
+      "c-do-unsure",
+      "c-do-share",
+      "c-do-amazing",
+      "c-do-word"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "changed-pictures",
+          "count": 2
+        },
+        {
+          "pool": "the-source",
+          "count": 2
+        },
+        {
+          "pool": "another-source",
+          "count": 2
+        },
+        {
+          "pool": "not-sure-yet",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "changed-pictures",
+          "count": 1
+        },
+        {
+          "pool": "the-source",
+          "count": 1
+        },
+        {
+          "pool": "another-source",
+          "count": 1
+        },
+        {
+          "pool": "not-sure-yet",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

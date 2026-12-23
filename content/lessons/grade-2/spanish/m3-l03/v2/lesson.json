@@ -1,0 +1,1110 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l03",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 3,
+  "title": "Pip's Story Time: Short Stories in Spanish",
+  "skillId": "g2.spanish.nm.understand_short_written_stories",
+  "standard": "spanish/WL.K12.NM.2.2",
+  "prerequisites": [
+    "spanish/WL.K12.NM.2.1"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": {
+    "bundleId": "sequence-run-solitaire",
+    "version": 1,
+    "manifestSha256": "4a9fec5097ce665f20938ddc4e54a1c9a0374cf8c613b714cc00495a46ce22bd",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "A small red ball bobs on the lake. A cat waits on a rock. Pip opens a book to find out why."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Read a tiny Spanish story. Find the characters and place. Use words in the story to show what happens and how it ends. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Try reading a line at a time. Slide a blank card down the page to keep your place.",
+          "You can point to words and use your own language to tell what you found. A helper may read the English directions."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "el gato",
+        "meaning": "the cat, el GAH-toh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el pato",
+        "meaning": "the duck, el PAH-toh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "la rana",
+        "meaning": "the frog, lah RAH-nah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "la pelota",
+        "meaning": "the ball, lah peh-LOH-tah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Look for the words that move a story along. Busca means looks for. Ve means sees. Trae means brings. Juegan means they play."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "En el lago means at the lake. En la roca means on the rock. En la casa means in the house.",
+          "Al gato means to the cat. Al pato means to the duck. A la rana means to the frog. Look for the little a or al before the one who gets something.",
+          "Pip's first story. El gato busca la pelota. El pato ve la pelota en el lago. El pato trae la pelota al gato. El gato y el pato juegan."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Y means and. Point to the words that tell how the search ends. Then try the story again with a new ending of your own."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Who needs help? Read the first sentence."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Find busca and the animal before it."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "The cat is looking for the ball."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The name before busca tells who is searching."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Where does the duck see the ball?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Read to the end of the second sentence."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "En el lago gives the place."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. It tells us where the ball is seen."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "How can you tell the cat has company at the end?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Find the two animal names joined by y."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Read juegan. Both animals play."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The last sentence brings the two characters together."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "El pato busca la pelota. Who is searching?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the duck"
+          },
+          {
+            "id": "o2",
+            "label": "the cat"
+          },
+          {
+            "id": "o3",
+            "label": "the frog"
+          }
+        ]
+      },
+      "hint": "Find the animal at the start."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "El gato ve la pelota en la roca. Where is the ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in a house"
+          },
+          {
+            "id": "o2",
+            "label": "on a rock"
+          },
+          {
+            "id": "o3",
+            "label": "at a lake"
+          }
+        ]
+      },
+      "hint": "Read the last three words."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "La rana trae la pelota al pato. What does the frog do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "looks for the ball"
+          },
+          {
+            "id": "o2",
+            "label": "plays with the cat"
+          },
+          {
+            "id": "o3",
+            "label": "brings the ball"
+          }
+        ]
+      },
+      "hint": "Check the action words."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "El gato y la rana juegan. What picture could end this tale?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a cat and a frog playing"
+          },
+          {
+            "id": "o2",
+            "label": "a duck alone"
+          },
+          {
+            "id": "o3",
+            "label": "a frog looking for a ball"
+          }
+        ]
+      },
+      "hint": "Look for the two names with y."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "La rana busca la pelota. El pato ve la pelota. Who sees it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the frog"
+          },
+          {
+            "id": "o2",
+            "label": "the duck"
+          },
+          {
+            "id": "o3",
+            "label": "the cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "El gato busca la pelota en la casa. Which words name the place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la casa"
+          },
+          {
+            "id": "o2",
+            "label": "el gato"
+          },
+          {
+            "id": "o3",
+            "label": "la pelota"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "El pato ve la pelota en la roca. El pato trae la pelota al gato. Pick both true details.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The cat sees it at the lake."
+          },
+          {
+            "id": "o2",
+            "label": "The ball is seen on the rock."
+          },
+          {
+            "id": "o3",
+            "label": "The frog brings it."
+          },
+          {
+            "id": "o4",
+            "label": "The cat brings it to the duck."
+          },
+          {
+            "id": "o5",
+            "label": "The duck brings it to the cat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "La rana busca la pelota. Ahora la rana juega. Ahora means now and juega means plays. What happens first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a game"
+          },
+          {
+            "id": "o2",
+            "label": "a search"
+          },
+          {
+            "id": "o3",
+            "label": "a nap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "El gato trae la pelota al pato. Who gets the ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the duck"
+          },
+          {
+            "id": "o2",
+            "label": "the cat"
+          },
+          {
+            "id": "o3",
+            "label": "the frog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "El pato y la rana juegan en el lago. Where do they play?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the rock"
+          },
+          {
+            "id": "o2",
+            "label": "in the house"
+          },
+          {
+            "id": "o3",
+            "label": "at the lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "El gato busca la pelota. Does this line tell you he has it yet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It says he gets it."
+          },
+          {
+            "id": "o2",
+            "label": "It says he brings it back."
+          },
+          {
+            "id": "o3",
+            "label": "It only says he looks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "El gato busca la pelota. La rana trae la pelota al gato. What has changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The frog loses a book."
+          },
+          {
+            "id": "o2",
+            "label": "The duck starts a game."
+          },
+          {
+            "id": "o3",
+            "label": "The cat gets the ball."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "El pato busca la pelota. La rana trae la pelota al pato. El pato y la rana juegan. How many play at the end? Tell how the duck's problem was solved.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Players",
+        "writtenLabel": "What helped the duck"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Read the new story your helper shows you. Tell who was looking, where the ball was seen, who helped and how it ended. Point to words that helped you.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Change one place in a story. Show the words you changed and describe the new scene.",
+      "data": {}
+    },
+    {
+      "id": "c-start",
+      "type": "choose-one",
+      "prompt": "El gato ve una flor. La rana busca una flor. Flor means flower. Which character is looking for one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the duck"
+          },
+          {
+            "id": "o3",
+            "label": "the frog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-giver",
+      "type": "choose-one",
+      "prompt": "Paz is a duck. Paz busca su libro. El gato trae el libro a Paz. Libro means book. Who helps by bringing something?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the frog"
+          },
+          {
+            "id": "o3",
+            "label": "the duck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-get",
+      "type": "choose-one",
+      "prompt": "La rana trae un regalo al gato. Regalo means gift. Which words tell you who receives this surprise?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un regalo"
+          },
+          {
+            "id": "o2",
+            "label": "al gato"
+          },
+          {
+            "id": "o3",
+            "label": "la rana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-friends",
+      "type": "choose-one",
+      "prompt": "El pato y el gato juegan. La rana busca la pelota. Who is busy with a different task from the two players?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el gato"
+          },
+          {
+            "id": "o2",
+            "label": "el pato"
+          },
+          {
+            "id": "o3",
+            "label": "la rana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-home",
+      "type": "choose-one",
+      "prompt": "En la casa, el pato ve una flor. El gato busca una flor en el lago. Flor means flower. Where does the duck see one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the rock"
+          },
+          {
+            "id": "o2",
+            "label": "at the lake"
+          },
+          {
+            "id": "o3",
+            "label": "in the house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-lake",
+      "type": "choose-one",
+      "prompt": "La rana ve la pelota en el lago. La rana trae la pelota al pato. Which word names the spot where she saw it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pato"
+          },
+          {
+            "id": "o2",
+            "label": "lago"
+          },
+          {
+            "id": "o3",
+            "label": "pelota"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rock",
+      "type": "choose-one",
+      "prompt": "The book says En la roca, la rana y el gato juegan. Where should Pip draw them playing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on a rock"
+          },
+          {
+            "id": "o2",
+            "label": "in a house"
+          },
+          {
+            "id": "o3",
+            "label": "at a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "El gato busca en la casa. El pato busca en el lago. Pip draws a house and a lake. Who belongs beside the water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the duck"
+          },
+          {
+            "id": "o3",
+            "label": "both of them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-thing",
+      "type": "choose-one",
+      "prompt": "Pip watches from the bank. El pato trae la pelota a la rana. Which object travels between friends?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a book"
+          },
+          {
+            "id": "o2",
+            "label": "a rock"
+          },
+          {
+            "id": "o3",
+            "label": "a ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-see",
+      "type": "choose-one",
+      "prompt": "El gato busca la pelota. La rana ve la pelota. What has the frog done so far?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "given it to the cat"
+          },
+          {
+            "id": "o2",
+            "label": "seen it"
+          },
+          {
+            "id": "o3",
+            "label": "taken it home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-order",
+      "type": "choose-one",
+      "prompt": "El pato ve la pelota en la casa. El pato trae la pelota a la rana. What happens before the duck brings it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "He searches a rock."
+          },
+          {
+            "id": "o2",
+            "label": "He plays at the lake."
+          },
+          {
+            "id": "o3",
+            "label": "He spots it indoors."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-help",
+      "type": "choose-one",
+      "prompt": "La rana busca un libro. El gato trae el libro a la rana. Libro means book. Which word shows help arriving?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "trae"
+          },
+          {
+            "id": "o2",
+            "label": "busca"
+          },
+          {
+            "id": "o3",
+            "label": "rana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both",
+      "type": "choose-one",
+      "prompt": "La rana ve al pato. La rana y el pato juegan. Which final scene fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a frog bringing a ball"
+          },
+          {
+            "id": "o2",
+            "label": "a cat searching alone"
+          },
+          {
+            "id": "o3",
+            "label": "a frog playing with a duck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-open",
+      "type": "choose-one",
+      "prompt": "A tale stops at El pato busca la pelota en la roca. What is still a mystery?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the result"
+          },
+          {
+            "id": "o2",
+            "label": "the place"
+          },
+          {
+            "id": "o3",
+            "label": "the animal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-close",
+      "type": "choose-one",
+      "prompt": "La rana y el gato juegan. El gato ve la pelota en el lago. Which action comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "seeing the ball"
+          },
+          {
+            "id": "o2",
+            "label": "bringing the ball"
+          },
+          {
+            "id": "o3",
+            "label": "playing together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-gift",
+      "type": "choose-one",
+      "prompt": "El pato busca su gorra. El gato trae la gorra al pato. Gorra means cap. Why can the duck stop looking now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The duck gives it away."
+          },
+          {
+            "id": "o2",
+            "label": "The cat brings it."
+          },
+          {
+            "id": "o3",
+            "label": "The frog hides it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-look",
+      "type": "choose-one",
+      "prompt": "La rana busca la pelota en el lago. What is the frog doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bringing the ball back"
+          },
+          {
+            "id": "o2",
+            "label": "Looking for the ball"
+          },
+          {
+            "id": "o3",
+            "label": "Playing with the cat"
+          }
+        ]
+      },
+      "hint": "Look at the action word after la rana."
+    },
+    {
+      "id": "play-place",
+      "type": "choose-one",
+      "prompt": "El pato ve la pelota en la casa. Which words show where the ball is seen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El pato"
+          },
+          {
+            "id": "o2",
+            "label": "La pelota"
+          },
+          {
+            "id": "o3",
+            "label": "En la casa"
+          }
+        ]
+      },
+      "hint": "Find the group of words that gives a place."
+    },
+    {
+      "id": "play-gift",
+      "type": "choose-one",
+      "prompt": "El pato trae la pelota a la rana. Which character receives the ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The frog"
+          },
+          {
+            "id": "o2",
+            "label": "The duck"
+          },
+          {
+            "id": "o3",
+            "label": "The cat"
+          }
+        ]
+      },
+      "hint": "Read the little words after pelota, too."
+    },
+    {
+      "id": "play-rock",
+      "type": "choose-one",
+      "prompt": "El gato busca la pelota. La rana ve la pelota en la roca. What does the second line add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The frog sees the ball on the rock."
+          },
+          {
+            "id": "o2",
+            "label": "The cat brings the ball to the frog."
+          },
+          {
+            "id": "o3",
+            "label": "The frog plays with the cat at home."
+          }
+        ]
+      },
+      "hint": "Read who comes before ve and what comes after en."
+    },
+    {
+      "id": "play-ending",
+      "type": "choose-one",
+      "prompt": "El gato ve la pelota. El gato y el pato juegan en la casa. What happens at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The cat and frog play at the lake."
+          },
+          {
+            "id": "o2",
+            "label": "The duck brings the ball to the cat."
+          },
+          {
+            "id": "o3",
+            "label": "The cat and duck play in the house."
+          }
+        ]
+      },
+      "hint": "Read both names and the place in the last line."
+    },
+    {
+      "id": "play-first",
+      "type": "choose-one",
+      "prompt": "El pato busca la pelota en el lago. El gato trae la pelota al pato. What happens in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The cat looked for it in the house."
+          },
+          {
+            "id": "o2",
+            "label": "The duck looked for it at the lake."
+          },
+          {
+            "id": "o3",
+            "label": "The duck gave it to the cat."
+          }
+        ]
+      },
+      "hint": "Read the line that leads to the cat’s action."
+    },
+    {
+      "id": "play-check",
+      "type": "choose-one",
+      "prompt": "La rana ve la pelota. El pato trae la pelota al gato. Jo says the frog brings it. Which words show who really brings it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "La rana ve"
+          },
+          {
+            "id": "o2",
+            "label": "Al gato"
+          },
+          {
+            "id": "o3",
+            "label": "El pato trae"
+          }
+        ]
+      },
+      "hint": "Find the action Jo is describing and read who does it."
+    },
+    {
+      "id": "play-proof",
+      "type": "choose-one",
+      "prompt": "La rana busca la pelota. El gato ve la pelota. La rana y el gato juegan. Which detail is still a mystery?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which animal sees the ball"
+          },
+          {
+            "id": "o2",
+            "label": "Where the two play"
+          },
+          {
+            "id": "o3",
+            "label": "Who looks for the ball"
+          }
+        ]
+      },
+      "hint": "Check each detail against the three sentences."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "characters": [
+      "c-start",
+      "c-giver",
+      "c-get",
+      "c-friends"
+    ],
+    "setting": [
+      "c-home",
+      "c-lake",
+      "c-rock",
+      "c-two"
+    ],
+    "events": [
+      "c-thing",
+      "c-see",
+      "c-order",
+      "c-help"
+    ],
+    "ending": [
+      "c-both",
+      "c-open",
+      "c-close",
+      "c-gift"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "the-lost-ball",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-look"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-place",
+              "play-gift",
+              "play-rock"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-ending",
+              "play-first"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-check",
+              "play-proof"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "characters",
+          "count": 2
+        },
+        {
+          "pool": "setting",
+          "count": 2
+        },
+        {
+          "pool": "events",
+          "count": 2
+        },
+        {
+          "pool": "ending",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "characters",
+          "count": 1
+        },
+        {
+          "pool": "setting",
+          "count": 1
+        },
+        {
+          "pool": "events",
+          "count": 1
+        },
+        {
+          "pool": "ending",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

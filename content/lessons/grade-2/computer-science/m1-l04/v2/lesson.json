@@ -1,0 +1,1399 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m1-l04",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 4,
+  "title": "Is It Running? When a Program Starts",
+  "skillId": "g2.computer-science.co.program_is_running",
+  "standard": "computer-science/SC.2.CO.1.6",
+  "prerequisites": [
+    "computer-science/SC.2.CO.1.7"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "dual-switch-puzzle-temple",
+    "version": 1,
+    "manifestSha256": "5462087f7245e209c499043866008f5ebe6bf9bb21fe2d2693350a35e60a57f6",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beep-boop! In Sprocket Lab, Beeper the robot helper has a music program on the lab computer. Right now the lab is quiet. The program is there, but it is not doing anything. Then Beeper clicks its icon, and a song begins. What changed? Today you will learn what it means for a program to run. You do not need to play any game for this lesson."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can explain that a program is running when the computer is carrying out its instructions, tell what makes a program start and stop, and tell whether a program is running."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "Software is the programs on a computer. A game, a drawing app and a music program are software.",
+          "A program is a set of instructions that tell a computer what to do."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Run",
+        "meaning": "A program runs when the computer is carrying out its instructions."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Command",
+        "meaning": "An instruction you give a computer, such as a click, a tap or a key press."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Execute",
+        "meaning": "To carry out an instruction. A computer executes a command when it does what the command says."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Start",
+        "meaning": "To make a program begin to run. Another word for this is launch."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Close",
+        "meaning": "To stop a program so it is not running any more. Some computers call this Quit."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A computer or tablet is not needed for this lesson. If your family has one, a grown-up may show you a program starting and closing."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Running: When a Computer Carries Out a Program"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A program can wait. A program that is installed on a computer is not always doing something. It is like a recipe in a closed cookbook. The steps are all there, but nobody is cooking yet."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A command starts it. When you click or tap a program's icon, you give the computer a command: start this program. The computer executes the command. That means it does what the command says. A key, a button, a spoken word or a switch can give a command too. Some people give commands with their eyes."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Running means the computer is carrying out the program's instructions. It follows them one after another, very fast. Now the cook has opened the book and is doing the steps."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. You can tell when a program is running. It shows on the screen. Its pictures move or change. It plays sounds. It answers when you click, tap or press a key."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Commands inside a program are executed too. In a drawing program, clicking Print is a command. The computer executes it, and the printer prints. Pressing a key is a command, and a letter appears."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A program runs until it finishes or you close it. When you close a program, it stops running. It is still installed. You can start it again later with a new command. Take care: on some devices, putting a program out of sight does not close it. It may keep running where you cannot see it. A grown-up can show you how to close a program all the way."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Not running: the program waits or has stopped. Its icon can stay. The computer is not doing its steps: no page shows, no sound plays, and nothing answers you.",
+          "Running: the computer is carrying out its instructions. It shows, moves, sounds or answers."
+        ]
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "More than one program can run at the same time. A music program can play a song while you paint in a drawing program. Some programs start by themselves, such as an alarm. So an icon alone cannot tell you. Look for what the program is doing."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Is it running? The lab computer was just turned on. Beeper sees the puzzle program's icon. Nobody has clicked it, and the puzzle program never starts by itself."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Ask: has anything started it? No. Nobody clicked or tapped the icon, and it does not start by itself."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Look for signs: no puzzle is showing, nothing is moving, and there is no sound from it."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "So the puzzle program is not running. It is waiting."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: An icon only shows that a program is there. A program runs when the computer is carrying out its instructions."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: From waiting to running. Beeper wants to paint."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Beeper clicks the drawing program's icon. That click is a command."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The computer executes the command. It begins to carry out the drawing program's instructions."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "A blank page and a row of colors show on the monitor. Beeper clicks red, and the brush turns red."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "So the drawing program is running. It shows on the screen, and it answers Beeper's clicks."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: The command started the program. The computer is now carrying out its instructions, so the program is running."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Stopping. Beeper is done painting."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Beeper clicks Quit to close the program all the way. That is a command too."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "The computer executes it. It stops carrying out the drawing program's instructions."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "The page and the colors are gone from the monitor. The program is not running."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "The icon is still there. Beeper can start the program again tomorrow."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Closing stops a program from running. It does not take the program off the computer."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What does it mean when a program is running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The program is being put in a box"
+          },
+          {
+            "id": "o2",
+            "label": "The computer is carrying out its instructions"
+          },
+          {
+            "id": "o3",
+            "label": "The computer is turned off"
+          }
+        ]
+      },
+      "hint": "Think of the cook who has opened the cookbook. What is the cook doing with the steps?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Beeper wants the music program to start. On the lab computer, a click on its icon is the command that starts it. What should Beeper do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Click the program's icon"
+          },
+          {
+            "id": "o2",
+            "label": "Wait for it to start by itself"
+          },
+          {
+            "id": "o3",
+            "label": "Turn the monitor off"
+          }
+        ]
+      },
+      "hint": "Which one gives the computer a command?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A game shows on the tablet's screen. A car in the game moves when Ana tilts the tablet. Is the game running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, it is waiting"
+          },
+          {
+            "id": "o2",
+            "label": "No, it was removed"
+          },
+          {
+            "id": "o3",
+            "label": "Yes"
+          }
+        ]
+      },
+      "hint": "Does it show, move or answer?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Beeper closes the drawing program all the way. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It runs faster"
+          },
+          {
+            "id": "o2",
+            "label": "It stops running"
+          },
+          {
+            "id": "o3",
+            "label": "It is gone from the computer for good"
+          }
+        ]
+      },
+      "hint": "Close means stop."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each sign that a program is running.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It shows on the screen"
+          },
+          {
+            "id": "o2",
+            "label": "Its icon is sitting there, and nobody has tapped it"
+          },
+          {
+            "id": "o3",
+            "label": "It plays sounds"
+          },
+          {
+            "id": "o4",
+            "label": "It answers when you tap"
+          },
+          {
+            "id": "o5",
+            "label": "It was closed a minute ago"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Sam taps the camera app's icon. What is that tap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A piece of hardware"
+          },
+          {
+            "id": "o2",
+            "label": "A command"
+          },
+          {
+            "id": "o3",
+            "label": "A mistake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "The laptop was just turned on. Nobody has started the story program, and it never starts by itself. What is it doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Waiting. It is not running."
+          },
+          {
+            "id": "o2",
+            "label": "Running very quietly"
+          },
+          {
+            "id": "o3",
+            "label": "Printing stories"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Number the steps in the order they happen.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) The game runs and shows on the screen.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Mia taps the game's icon.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) The game stops running.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Mia taps Close.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "In the writing program, Ravi presses the A key. The letter A appears on the page. What did the computer do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It executed a command"
+          },
+          {
+            "id": "o2",
+            "label": "It closed the program"
+          },
+          {
+            "id": "o3",
+            "label": "It turned into hardware"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A song is playing from the music program. At the same time, Ana paints in the drawing program. How many programs are running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "None"
+          },
+          {
+            "id": "o2",
+            "label": "One"
+          },
+          {
+            "id": "o3",
+            "label": "Two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Beeper says, \"The puzzle program is running, because I can see its icon.\" Is Beeper right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. An icon means it is running."
+          },
+          {
+            "id": "o2",
+            "label": "No. Nothing runs on a computer."
+          },
+          {
+            "id": "o3",
+            "label": "No. An icon only shows the program is there."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Kai closed the game last night. Today he wants to play again. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Buy a new tablet"
+          },
+          {
+            "id": "o2",
+            "label": "Give the command to start it again"
+          },
+          {
+            "id": "o3",
+            "label": "Nothing. Closed games are gone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Here is Beeper's tablet right now. The music app is playing a song. The drawing app is open, and Beeper is painting in it. The puzzle game has never been started, and it never starts by itself. The timer app is counting down. The story app was closed all the way an hour ago, and it has stayed stopped. Of these five apps, how many are running? Then explain how you can tell that a program is running. Use one program from the list as an example.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Number of programs running",
+        "writtenLabel": "How I can tell a program is running, with one example"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Think of a program you would like to use, such as a game or a drawing app. Tell what command starts it. Tell one thing it does while it is running. Tell how you stop it.",
+      "data": {}
+    },
+    {
+      "id": "c-is-calc",
+      "type": "choose-one",
+      "prompt": "Dad put a new calculator on Lena's tablet a minute ago. Nobody has started it, and it never starts by itself. Is the calculator running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. Nothing has started it yet."
+          },
+          {
+            "id": "o2",
+            "label": "Yes. It runs a little."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. Its icon is right there on the screen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-is-video",
+      "type": "choose-one",
+      "prompt": "A video app is showing a cartoon. The cartoon moves, and its sound plays. Is the video app running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. It is running right now."
+          },
+          {
+            "id": "o2",
+            "label": "No. It was closed today."
+          },
+          {
+            "id": "o3",
+            "label": "No. It is waiting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-is-alarm",
+      "type": "choose-one",
+      "prompt": "At 7:00 Dad's phone rings to wake him, though he did not touch it. He set the alarm last night. What is the phone doing at 7:00?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Waiting for a tap"
+          },
+          {
+            "id": "o2",
+            "label": "Carrying out the instruction to wake Dad"
+          },
+          {
+            "id": "o3",
+            "label": "Ringing because it is broken"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-is-watch",
+      "type": "choose-one",
+      "prompt": "A stopwatch app shows seconds going up: 7, then 8, then 9. Nobody is touching the tablet. Is the stopwatch app running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. A stopwatch is hardware."
+          },
+          {
+            "id": "o2",
+            "label": "No. Nobody is touching it."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. It is running."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-go-voice",
+      "type": "choose-one",
+      "prompt": "Grandma says to her smart speaker, \"Play the weather.\" The speaker begins to tell the weather. What did Grandma's words do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They were a command that started a program"
+          },
+          {
+            "id": "o2",
+            "label": "They broke the speaker"
+          },
+          {
+            "id": "o3",
+            "label": "They were a song that the speaker likes to hear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-go-double",
+      "type": "choose-one",
+      "prompt": "On the library computer, Theo clicks an icon two times quickly. A map program opens. What made it start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The map's colors"
+          },
+          {
+            "id": "o2",
+            "label": "Theo's command"
+          },
+          {
+            "id": "o3",
+            "label": "The lights in the library"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-go-button",
+      "type": "choose-one",
+      "prompt": "A toy robot has a program for dancing. It dances only after Nia presses its green Go button. What does pressing Go do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It removes the program"
+          },
+          {
+            "id": "o2",
+            "label": "It charges the robot"
+          },
+          {
+            "id": "o3",
+            "label": "It gives the command to run the program"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-go-wait",
+      "type": "choose-one",
+      "prompt": "On Ben's tablet, this game starts only when Play is chosen. Ben waits and does not choose Play. Will the game start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Waiting starts it."
+          },
+          {
+            "id": "o2",
+            "label": "No. No command was given."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. It starts after one minute."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-movie",
+      "type": "choose-one",
+      "prompt": "A movie in the video app plays to its end, and the app closes by itself. Is the app running after that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Its icon is still on the screen."
+          },
+          {
+            "id": "o2",
+            "label": "No. It finished and then it stopped."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. An app runs until the tablet is off."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-there",
+      "type": "choose-one",
+      "prompt": "Ida closes the painting app. Then she looks for its icon. Will the icon still be there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. The app is still installed."
+          },
+          {
+            "id": "o2",
+            "label": "No. Closing removes the app."
+          },
+          {
+            "id": "o3",
+            "label": "No. A closed app has no icon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-two",
+      "type": "choose-one",
+      "prompt": "A music app and a puzzle app are both running. Eli closes the puzzle app. What is running now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the puzzle app"
+          },
+          {
+            "id": "o2",
+            "label": "Nothing"
+          },
+          {
+            "id": "o3",
+            "label": "Only the music app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-stop",
+      "type": "choose-one",
+      "prompt": "A robot toy is carrying out its dance program. Zoe presses its red Stop button. What happens to the program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It runs two times as fast"
+          },
+          {
+            "id": "o2",
+            "label": "It stops running"
+          },
+          {
+            "id": "o3",
+            "label": "It turns into a new program"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-cook",
+      "type": "choose-one",
+      "prompt": "A recipe sits in a closed cookbook. Then a cook opens the book and does the steps. Which part is like a program running?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The picture on the cover of the cookbook"
+          },
+          {
+            "id": "o2",
+            "label": "The closed cookbook on the shelf"
+          },
+          {
+            "id": "o3",
+            "label": "The cook doing the steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-execute",
+      "type": "choose-one",
+      "prompt": "Ada clicks Save in her story program, and the computer saves her story. Which word tells what the computer did with her command?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It ignored it"
+          },
+          {
+            "id": "o2",
+            "label": "It executed it"
+          },
+          {
+            "id": "o3",
+            "label": "It installed it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-fast",
+      "type": "choose-one",
+      "prompt": "A game is running. What is the tablet doing the whole time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Waiting to be installed"
+          },
+          {
+            "id": "o2",
+            "label": "Resting until later"
+          },
+          {
+            "id": "o3",
+            "label": "Carrying out the game's instructions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why-noth",
+      "type": "choose-one",
+      "prompt": "Max installs a new app. He never starts it, and it never starts by itself. A week goes by. Did the app run that week?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. Nothing ever started the app."
+          },
+          {
+            "id": "o2",
+            "label": "Yes. It ran when it was installed."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. It ran every night."
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-tut",
+      "type": "choose-one",
+      "prompt": "Beeper clicks the music program's icon, and a song begins. Is the music program running now?",
+      "hint": "Listen: the song is playing.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, it is running"
+          },
+          {
+            "id": "o2",
+            "label": "No, it is waiting"
+          },
+          {
+            "id": "o3",
+            "label": "No, it was removed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-run-1",
+      "type": "choose-one",
+      "prompt": "Which one is a sign that a program is running?",
+      "hint": "A running program is doing something you can see or hear.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Its pictures move or change"
+          },
+          {
+            "id": "o2",
+            "label": "Its icon is on the screen"
+          },
+          {
+            "id": "o3",
+            "label": "The computer sits on a table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-run-2",
+      "type": "choose-one",
+      "prompt": "What does an icon alone tell you?",
+      "hint": "An icon can sit on the screen while nothing happens.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That the program is running"
+          },
+          {
+            "id": "o2",
+            "label": "That the program is there"
+          },
+          {
+            "id": "o3",
+            "label": "That the program is new"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-cmd-1",
+      "type": "choose-one",
+      "prompt": "Which of these is a command?",
+      "hint": "A command is something you tell the computer to do.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A tap on an icon"
+          },
+          {
+            "id": "o2",
+            "label": "A dark screen"
+          },
+          {
+            "id": "o3",
+            "label": "A quiet room"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-cmd-2",
+      "type": "choose-one",
+      "prompt": "The computer does what a command says. What is the word for that?",
+      "hint": "It is the word for carrying out an instruction.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Install"
+          },
+          {
+            "id": "o2",
+            "label": "Execute"
+          },
+          {
+            "id": "o3",
+            "label": "Close"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-boss-1",
+      "type": "number-entry",
+      "prompt": "A music program plays a song. A drawing program is open for painting. A clock program shows the time. How many programs are running?",
+      "hint": "Count each program that is doing its job.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "switch-boss-2",
+      "type": "choose-one",
+      "prompt": "In a drawing program, Beeper clicks Print, and the printer prints. What was the click on Print?",
+      "hint": "The click told the computer to do something.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An icon"
+          },
+          {
+            "id": "o2",
+            "label": "A program"
+          },
+          {
+            "id": "o3",
+            "label": "A command"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-stop-1",
+      "type": "choose-one",
+      "prompt": "Beeper clicks Quit in the drawing program. What does the computer stop doing?",
+      "hint": "Quit closes that one program only.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Carrying out that program's instructions"
+          },
+          {
+            "id": "o2",
+            "label": "Showing any icons"
+          },
+          {
+            "id": "o3",
+            "label": "Using any power"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-stop-2",
+      "type": "choose-one",
+      "prompt": "How long does a program run?",
+      "hint": "Think about the two ways a program can stop.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "For one minute only"
+          },
+          {
+            "id": "o2",
+            "label": "Until it finishes or you close it"
+          },
+          {
+            "id": "o3",
+            "label": "Forever"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-sign-1",
+      "type": "choose-one",
+      "prompt": "A game answers each time Ana taps. What does that tell you?",
+      "hint": "The game does something each time she taps.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The game is waiting"
+          },
+          {
+            "id": "o2",
+            "label": "The game is not installed"
+          },
+          {
+            "id": "o3",
+            "label": "The game is running"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-sign-2",
+      "type": "choose-one",
+      "prompt": "An alarm program rings by itself in the morning. What does that show?",
+      "hint": "Nobody tapped anything in the morning.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No program was running"
+          },
+          {
+            "id": "o2",
+            "label": "An alarm is not a program"
+          },
+          {
+            "id": "o3",
+            "label": "Some programs start by themselves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-bonus-1",
+      "type": "choose-one",
+      "prompt": "What is a command?",
+      "hint": "A click on Print is one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An instruction you give a computer"
+          },
+          {
+            "id": "o2",
+            "label": "A part of the screen"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of icon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-bonus-2",
+      "type": "choose-one",
+      "prompt": "What does execute mean?",
+      "hint": "It is what the computer does with a command.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To erase a program"
+          },
+          {
+            "id": "o2",
+            "label": "To carry out an instruction"
+          },
+          {
+            "id": "o3",
+            "label": "To draw a picture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-bonus-3",
+      "type": "choose-one",
+      "prompt": "What does close mean?",
+      "hint": "Quit does this to a program.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To put a program on a computer"
+          },
+          {
+            "id": "o2",
+            "label": "To make a program louder"
+          },
+          {
+            "id": "o3",
+            "label": "To stop a program so it is not running"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-bonus-4",
+      "type": "choose-one",
+      "prompt": "What is another word for start?",
+      "hint": "You do it when you tap an icon.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Quit"
+          },
+          {
+            "id": "o2",
+            "label": "Launch"
+          },
+          {
+            "id": "o3",
+            "label": "Wait"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-boss-3",
+      "type": "number-entry",
+      "prompt": "A music app, a puzzle app and a video app are running. Eli closes two of them. How many apps are running now?",
+      "hint": "Start with three apps and take two away.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "switch-boss-4",
+      "type": "choose-one",
+      "prompt": "Jo puts a running game out of sight on a tablet. Did that close the game for sure?",
+      "hint": "Out of sight is not the same as closed.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, always"
+          },
+          {
+            "id": "o2",
+            "label": "No, on some devices it may still be running"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, and it removed the game"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "running": [
+      "c-is-calc",
+      "c-is-video",
+      "c-is-alarm",
+      "c-is-watch"
+    ],
+    "starting": [
+      "c-go-voice",
+      "c-go-double",
+      "c-go-button",
+      "c-go-wait"
+    ],
+    "stopping": [
+      "c-end-movie",
+      "c-end-there",
+      "c-end-two",
+      "c-end-stop"
+    ],
+    "explaining": [
+      "c-why-cook",
+      "c-why-execute",
+      "c-why-fast",
+      "c-why-noth"
+    ],
+    "switch-bonus": [
+      "switch-bonus-1",
+      "switch-bonus-2",
+      "switch-bonus-3",
+      "switch-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "switch-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "switch-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "switch-run-1",
+              "switch-run-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "switch-cmd-1",
+              "switch-cmd-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "switch-boss-1",
+              "switch-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "switch-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "switch-stop-1",
+              "switch-stop-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "switch-sign-1",
+              "switch-sign-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "switch-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "switch-boss-3",
+              "switch-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "running",
+          "count": 2
+        },
+        {
+          "pool": "starting",
+          "count": 2
+        },
+        {
+          "pool": "stopping",
+          "count": 2
+        },
+        {
+          "pool": "explaining",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "running",
+          "count": 1
+        },
+        {
+          "pool": "starting",
+          "count": 1
+        },
+        {
+          "pool": "stopping",
+          "count": 1
+        },
+        {
+          "pool": "explaining",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "dual-switch-puzzle-temple",
+  "version": 1,
+  "title": "Dual-Switch Puzzle Temple",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "itemTypes": [
+    "choose-one",
+    "number-entry"
+  ],
+  "files": [
+    {
+      "path": "art/boss-hit.png",
+      "bytes": 248545,
+      "sha256": "0cbcfee30ba3df32ec7ae834158196cd6fd13185758ba0bbbbdfffd6bdd2921e",
+      "type": "image/png",
+      "origin": "GEK assets/games/medieval-times/v1/boss-hit.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-idle.png",
+      "bytes": 216357,
+      "sha256": "d794f31f922b8e80c44f6c513f411b3ecc2f92a5d9fb9bf7fccf01d0d2d4d121",
+      "type": "image/png",
+      "origin": "GEK assets/games/medieval-times/v1/boss-idle.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-victory.png",
+      "bytes": 282592,
+      "sha256": "a66100af6c4477f4841bf21edb77eb4c7e95142bb5c55b5acf703618dd559240",
+      "type": "image/png",
+      "origin": "GEK assets/games/medieval-times/v1/boss-victory.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-dash.png",
+      "bytes": 201342,
+      "sha256": "6ec059dfb0863791ea74633d269dd859559f0dd9790cc89eeb4b3edf466dd33e",
+      "type": "image/png",
+      "origin": "GEK assets/games/medieval-times/v1/guide-dash.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-1.png",
+      "bytes": 162515,
+      "sha256": "965c34f7c08654167b19be2099c67a3769e95721fff4089f8f86a8044282abfb",
+      "type": "image/png",
+      "origin": "GEK assets/games/medieval-times/v1/guide-move-1.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-2.png",
+      "bytes": 194066,
+      "sha256": "408be0148d3ca49a789597d005f6c8e0febd0a2acfba7127d9d68f130fd1eafe",
+      "type": "image/png",
+      "origin": "GEK assets/games/medieval-times/v1/guide-move-2.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-1.webp",
+      "bytes": 117306,
+      "sha256": "446fa5caed12479f6ed62506e84ee226a3610ab8b1427027c111a947270f6ec4",
+      "type": "image/webp",
+      "origin": "GEK assets/games/medieval-times/v1/stage-1.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-2.webp",
+      "bytes": 122910,
+      "sha256": "59e96e0adeb846f1f85b717663fa73674fba9a2b6a0483ed389e82abe0076e67",
+      "type": "image/webp",
+      "origin": "GEK assets/games/medieval-times/v1/stage-2.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-3-boss.webp",
+      "bytes": 85520,
+      "sha256": "e571e051d6eb56abee71475d3683adc09ad4e8bdf1361f1f6894769ae645c6df",
+      "type": "image/webp",
+      "origin": "GEK assets/games/medieval-times/v1/stage-3-boss.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 8117,
+      "sha256": "696ddc1500dd092285f0a1aebf71f3b2bca4cf2713d708f2b9f66fa09e2a29f8",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 5030,
+      "sha256": "a46cf5262612a49313db208857e3751ad223a6c2aeb8c80bcfdc9b097dd5c693",
+      "type": "text/css",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "host.js",
+      "bytes": 8456,
+      "sha256": "cb6430a53e6668f336db4ddbbd140f1eeebf2c581538417fd30b0066459ee367",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2139,
+      "sha256": "55fbf6d65e1c164e890b863b0c1f9c42947d0de58394ba27198a777b50a48b26",
+      "type": "text/html",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "paint.js",
+      "bytes": 6077,
+      "sha256": "4241ad0b1b9e54de97c95f1e7cdd2dfcd5ac478709f89e4bbad0341bd20e7744",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "play.js",
+      "bytes": 3408,
+      "sha256": "7cb22b6c367266cf2ee9d7e3fccbb907d5a8794040a21131fa4139893edf5b08",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    }
+  ]
+}

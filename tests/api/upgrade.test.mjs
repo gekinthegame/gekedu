@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { ROOT } from '../../tools/check-publishable.mjs';
 import { contentFingerprint } from '../../tools/lib/backup.mjs';
-import { runServer, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
+import { runServer, OPERATOR_CODE, sleep, takeStartSlot, withStartSlot } from '../helpers/server.mjs';
 import { Browser, parentLogin, setupOperator, signUp, studentLogin, approveAndSetPictures } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 import { preUpgradeFamily, OLD_PACK } from '../helpers/pre-upgrade.mjs';
@@ -23,13 +23,13 @@ import { right } from '../helpers/lesson-family.mjs';
 const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const fingerprintOf = (file) => { const db = new DatabaseSync(file, { readOnly: true }); try { return contentFingerprint(db); } finally { db.close(); } };
 /** Start the server and wait for it to exit (used when it is expected to refuse to start). */
-const startAndExit = (args, env = {}) => new Promise((resolve) => {
+const startAndExit = (args, env = {}) => withStartSlot(() => new Promise((resolve) => {
   const child = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev-server.mjs'), ...args], { cwd: ROOT, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, ...env } });
   let output = '';
   child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
   child.stderr.on('data', (c) => { output += c; });
   child.on('exit', (code) => resolve({ code, output }));
-});
+}));
 
 test('X9: the existing family carries over: sign-ins, pictures, computer, lesson, and every piece of work', async () => {
   const old = await preUpgradeFamily();
@@ -370,6 +370,9 @@ test('F1-I3: simultaneous starts reclaiming a dead PID have one owner, including
   try {
     const gone = Number(spawnSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))']).stdout);
     writeFileSync(lock, JSON.stringify({ pid: gone }));
+    // The four starts stay simultaneous. Together they hold one start slot, so that the other test files'
+    // starts do not pile on top of them.
+    const freeSlot = await takeStartSlot();
     const starts = Array.from({ length: 4 }, () => {
       const child = spawn(process.execPath, [path.join(ROOT, 'tools/dev-server.mjs'), ...old.args], {
         cwd: ROOT, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE },
@@ -378,7 +381,7 @@ test('F1-I3: simultaneous starts reclaiming a dead PID have one owner, including
       const state = { child, exited, output: '' };
       children.push(state);
       return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error(`start hung: ${state.output}`)), 15000);
+        const timer = setTimeout(() => reject(new Error(`start hung: ${state.output}`)), 30000);
         const done = (value) => { clearTimeout(timer); resolve({ ...state, ...value }); };
         child.stdout.on('data', (chunk) => {
           state.output += chunk;
@@ -390,7 +393,7 @@ test('F1-I3: simultaneous starts reclaiming a dead PID have one owner, including
         child.on('error', (err) => { clearTimeout(timer); reject(err); });
       });
     });
-    const results = await Promise.all(starts);
+    const results = await Promise.all(starts).finally(freeSlot);
     const owners = results.filter((r) => r.ready);
     assert.equal(owners.length, 1, 'exactly one start may own and migrate the installation');
     for (const loser of results.filter((r) => !r.ready)) {

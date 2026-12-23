@@ -6,6 +6,7 @@ import { h, show, when, act } from './ui.js';
 import { notOverLink } from './home-link.js';
 import { operatorLibraryCard } from './studio.js';
 import { operatorLessonsCard } from './lessons.js';
+import { operatorGamesCard } from './games.js';
 import { createPasskey, usePasskey } from './passkey.js';
 import { now, watch, stopWatching, putAway, bringingCode, endSignIn } from './idle.js';
 import { operatorBillingCard } from './billing.js';
@@ -77,7 +78,9 @@ function signInScreen({ error, render }) {
 
 /** The operator's own page. */
 async function operatorHome({ error, render, signOut, newPasskey, recoveryCodeScreen }) {
-  const [data, library, newLessons] = await Promise.all([api('GET', '/api/operator/overview'), operatorLibraryCard(render), operatorLessonsCard(render)]);
+  // The lessons card and the games card read the same list: it is asked for once.
+  const lessonList = api('GET', '/api/operator/lessons');
+  const [data, library, newLessons, games] = await Promise.all([api('GET', '/api/operator/overview'), operatorLibraryCard(render), operatorLessonsCard(render, lessonList), operatorGamesCard(render, lessonList)]);
   const { signup } = data;
   const setSignup = (open) => (e) => act(e.currentTarget, error, async () => { await api('PUT', '/api/operator/signup', { open }); await render(); });
   return show(
@@ -92,6 +95,7 @@ async function operatorHome({ error, render, signOut, newPasskey, recoveryCodeSc
     operatorBillingCard(data.billing),
     library,
     newLessons,
+    games,
     h('section', { class: 'card' },
       h('h2', {}, 'New family sign-up'),
       h('p', { id: 'signup-state', class: signup.open ? 'ok' : 'error' }, signup.open ? 'Sign-up is ON: anyone who can reach this site can create a family account.' : 'Sign-up is OFF: nobody can create a family account.'),

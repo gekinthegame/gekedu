@@ -233,7 +233,7 @@ export function makeMountState(actor, refKey, sitting, frame) {
     passTimer: null, draftUntil: null, lastDraftSentAt: -Infinity,
     skipInFlight: null, noClock: Boolean(sitting.noClock),
     pendingContinue: Boolean(sitting.pendingContinue && sitting.worked),
-    pendingContinueItemId: sitting.pendingContinueItemId ?? null, deferredNeedItem: false, recent: [], lastAnnounce: 0,
+    pendingContinueItemId: sitting.pendingContinueItemId ?? null, deferredNeedItem: false, recent: [], lastAnnounce: -Infinity,
   };
 }
 

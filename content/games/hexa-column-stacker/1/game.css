@@ -1,0 +1,88 @@
+* { box-sizing: border-box }
+[hidden], p:empty, div:empty { display:none !important }
+body { --ink:#101c38; --accent:#ffda72; --bright:#85f7ec; --panel:#203359;
+ background:radial-gradient(ellipse at 10% 5%,var(--panel),var(--ink) 80%);
+ color:#fbfdff; min-height:100vh; margin:0 auto; padding:clamp(8px,1.5vw,20px);
+ font:600 18px/1.35 system-ui,sans-serif; max-width:1480px; overflow-wrap:anywhere }
+body.valley { --panel:#124440; --ink:#0c222a; --accent:#ffe47e; --bright:#80f5aa }
+body.tower { --panel:#383560; --ink:#1e1739; --accent:#ffc98c; --bright:#97e9ff }
+body.temple { --panel:#3f354b; --ink:#1e192b; --accent:#ffd798; --bright:#86ffe1 }
+body.reef { --panel:#144057; --ink:#0b2032; --accent:#ffcf88; --bright:#76f0da }
+body.lab { --panel:#3e2968; --ink:#181333; --bright:#74eeff; --accent:#ffda64 }
+header, nav, .ribbon, .buttons, #entry { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+header,.ribbon { justify-content:space-between; margin-bottom:10px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(19px,2.6vw,32px); line-height:1.1; letter-spacing:-.03em }
+h2 { font-size:clamp(19px,2vw,25px); line-height:1.26; white-space:pre-line }
+main { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(375px,1fr); gap:14px }
+section { min-width:0 }
+.ribbon { padding:2px 4px; color:var(--bright); font-size:18px }
+#points,#preview { color:var(--accent) }
+canvas { width:100%; display:block; border-radius:20px; border:2px solid #ffffff40; background:var(--ink); touch-action:manipulation }
+.reef canvas { touch-action:none }
+.panel { background:#ffffff09; border:1px solid #ffffff2e; padding:clamp(10px,1.5vw,20px); border-radius:20px; align-self:start }
+p { margin:10px 0; white-space:pre-line }
+#picture { white-space:pre-wrap; font:600 18px/1.45 ui-monospace,monospace }
+#feedback,#clue { color:var(--bright) }
+button,input { font:inherit; color:inherit; min-height:46px; border:1px solid #ffffff55;
+ background:var(--panel); border-radius:13px; box-shadow:0 2px 0 #0005; padding:7px 13px;
+ touch-action:manipulation }
+button { cursor:pointer; font-weight:750 }
+button:disabled { opacity:.55; cursor:default }
+button[aria-pressed=true] { color:var(--ink); background:var(--bright); border-color:var(--bright) }
+button:enabled:hover { border-color:white; box-shadow:0 0 0 1px white inset }
+:focus-visible { outline:3px solid white; outline-offset:3px }
+#options { margin:16px 0; display:grid; grid-template-columns:1fr; align-items:stretch }
+#options button { display:flex; align-items:center; gap:12px; text-align:left }
+#options b { flex:none; text-align:center; color:var(--ink); background:var(--accent); border-radius:50%; width:29px; line-height:29px }
+#action { flex:1; color:var(--ink); background:var(--accent); font-size:19px }
+#entry { margin:16px 0; justify-content:space-between }
+input { width:6em; text-align:center; font:800 21px ui-monospace,monospace; background:var(--ink) }
+#keys { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:16px }
+#tools button { flex:auto }
+#guide { font-size:18px }
+aside { position:fixed; inset:0; background:#11182bf5; color:white; display:grid; place-items:center; padding:12px; text-align:center; font-size:24px }
+@media(max-width:800px) {
+ main { grid-template-columns:1fr }
+ header { gap:8px }
+ nav { gap:6px }
+ nav button { padding:6px 11px; font-size:18px }
+ canvas { max-height:40vh; width:auto; max-width:100%; margin:auto }
+ .ribbon { font-size:18px; margin-bottom:6px }
+ #guide { margin:6px 0; font-size:18px }
+ #options { margin:10px 0 }
+}
+@media(min-width:460px) and (max-width:800px) {
+ #options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+
+/* The lesson host can have a short viewport even on a wide display. */
+@media(min-width:801px) {
+ body { padding:10px 12px }
+ canvas { max-width:calc((100vh - 226px) * 1.73); margin:0 auto; min-width:min(360px,100%) }
+ .panel { padding:10px; display:flex; flex-direction:column; gap:8px;
+   max-height:max(365px,calc(100vh - 80px)) }
+ #turn { min-height:0; overflow:auto; padding:6px; margin:-4px; scroll-padding:6px }
+ #turn:focus-visible { outline-offset:0 }
+ .panel > .buttons { flex:none; padding:2px 2px 4px }
+ #options button { gap:9px; padding:6px 10px; line-height:1.2 }
+ #tools button { padding:7px }
+ .ribbon { margin-bottom:5px }
+ #options { margin:9px 0 2px; gap:6px }
+ #guide { text-align:center; margin:7px 0 }
+}
+@media(min-width:1180px) {
+ #options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ #options button { gap:7px; padding:9px }
+}
+body.grove { --panel:#164237; --ink:#122929; --bright:#7effb6; --accent:#ffcf88 }
+body.hexa { --panel:#223462; --ink:#121d42; --bright:#84efff; --accent:#ffdb6c }
+h1 img { vertical-align:middle; margin-right:10px }
+#guide { min-height:1.35em }
+#options button { min-width:0; overflow-wrap:anywhere; white-space:pre-line }
+#options b { font-variant-numeric:tabular-nums }
+#tools button { min-width:44px }
+@media(max-width:420px) {
+ #tools button { padding:6px; font-size:18px }
+ #keys button { padding:5px }
+}

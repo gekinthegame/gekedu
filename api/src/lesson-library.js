@@ -7,7 +7,7 @@
 // These routes are for a signed-in parent only; there is no student route to these tables.
 import { HttpError } from './http.js';
 import { shared } from './scope.js';
-import { describeLesson } from './lessons.js';
+import { describeLesson, gamePartsOf } from './lessons.js';
 import { bindings } from './game-bindings.js';
 
 export function registerLessonLibrary({ route, PARENT }) {
@@ -33,6 +33,8 @@ export function registerLessonLibrary({ route, PARENT }) {
     // A draft, a withdrawn version and a version that does not exist get the same reply.
     const row = await shared(c.db).first("SELECT * FROM library_lesson WHERE lesson_id = ? AND version = ? AND state = 'released'", c.params.lesson, version);
     if (!row) throw new HttpError(404, 'not_found');
-    return { lesson: forParent(row, await bindings(shared(c.db), { lesson: row, releasedOnly: true })), sheet: row.sheet };
+    // The practice stages by name, so a parent can try each one with each offered game before choosing.
+    const lesson = { ...forParent(row, await bindings(shared(c.db), { lesson: row, releasedOnly: true })), stages: (await gamePartsOf(c, row)).stages };
+    return { lesson, sheet: row.sheet };
   });
 }

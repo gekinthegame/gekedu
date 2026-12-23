@@ -4,14 +4,13 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { runServer, sleep } from '../helpers/server.mjs';
 import {
-  Browser, setupFamily, parentLogin, approveAndSetPictures, studentLogin, PICTURES, WRONG_PICTURES,
+  Browser, setupFamily, parentLogin, approveAndSetPictures, studentLogin, PICTURES, WRONG_PICTURES, FOREIGN_ORIGIN,
 } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
 let server;
 const passkey = new SoftAuthenticator();
 let laptop;      // a browser profile the parent approves as the student's device
-let recoveryCode;
 
 // Every route that only the full parent session may use.
 const PARENT_ROUTES = [
@@ -33,11 +32,11 @@ const PARENT_OR_RECOVERY_ROUTES = [
 before(async () => {
   server = await runServer();
   laptop = new Browser(server);
-  recoveryCode = await setupFamily(laptop, passkey);
+  await setupFamily(laptop, passkey);
   await approveAndSetPictures(laptop, 'Family laptop');
   await laptop.post('/api/logout');
 });
-after(async () => { await server.stop(); });
+after(async () => { await server?.stop(); });
 
 async function studentOn(browser) {
   const res = await studentLogin(browser, laptop.childId);
@@ -204,7 +203,7 @@ test('changing the pictures signs the student out and the old pictures stop work
 });
 
 test('requests from other origins are refused, for reads and writes', async () => {
-  for (const origin of ['https://evil.example', 'http://localhost:1', server.siteOrigin.replace('localhost', '127.0.0.1'), `${server.siteOrigin}.evil.example`, 'null']) {
+  for (const origin of [FOREIGN_ORIGIN, 'http://localhost:1', server.siteOrigin.replace('localhost', '127.0.0.1'), `${server.siteOrigin}.evil.example`, 'null']) {
     const evil = laptopProfile();
     evil.origin = origin;
     for (const [method, path, body] of [['GET', '/api/health'], ['GET', '/api/session'], ['GET', '/api/parent/me'], ['POST', '/api/student/login', { childId: laptop.childId, pictures: PICTURES }], ['POST', '/api/logout', {}]]) {
@@ -246,7 +245,7 @@ test('CORS is granted only to the exact site origin, with credentials', async ()
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get('access-control-allow-origin'), server.siteOrigin);
   assert.match(preflight.headers.get('access-control-allow-headers'), /x-gek-for/, "a child's page may say which child a request is for");
-  const evil = new Browser(server, { origin: 'https://evil.example' });
+  const evil = new Browser(server, { origin: FOREIGN_ORIGIN });
   const refused = await evil.request('OPTIONS', '/api/parent/children', undefined, { headers: { 'access-control-request-method': 'PUT' } });
   assert.equal(refused.status, 403);
   assert.equal(refused.headers.get('access-control-allow-origin'), null);

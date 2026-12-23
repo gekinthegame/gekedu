@@ -10,6 +10,7 @@ import { supersede } from './identity.js';
 import { sheetView } from './sheet-view.js';
 import { childWorkScreen } from './child-work.js';
 import { printScreen } from './print-view.js';
+import { lessonGamesCard, gameChooser, parentPlayLines, savedGameLines } from './games.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -67,22 +68,26 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions, print
   );
 }
 
-export async function operatorLessonsCard(render) {
-  const { lessons, importProblems } = await api('GET', '/api/operator/lessons');
+/** `loaded` is the lesson list when the page has already asked for it, so two cards share one request. */
+export async function operatorLessonsCard(render, loaded = api('GET', '/api/operator/lessons')) {
+  const { lessons, importProblems } = await loaded;
   const error = h('p', { class: 'error', id: 'lessons-error', role: 'alert' });
   const showLesson = async (lesson) => {
     const data = await api('GET', lessonUrl('/api/operator/lessons', lesson));
     const problem = h('p', { class: 'error', id: 'lesson-error', role: 'alert' });
     const reason = h('input', { type: 'text', id: 'withdraw-lesson-reason', maxlength: '200', autocomplete: 'off' });
-    const actions = [];
+    const playedGame = h('input', { type: 'checkbox', id: 'lesson-game-played' });
+    const actions = [await lessonGamesCard(data.lesson, () => showLesson(lesson))];
     if (data.lesson.state === 'draft') {
       actions.push(h('section', { class: 'card' },
         h('h2', {}, 'Release this version'),
         h('p', {}, 'Releasing lets every parent read this lesson. It reaches no child by itself: each parent chooses which of their own children may open it and answer its worksheet on the screen. A released version can never be changed; an edit needs a new version number.'),
         data.lesson.blockers.length ? h('ul', { class: 'problems', id: 'lesson-blockers' }, data.lesson.blockers.map((code) => h('li', {}, BLOCKER[code] ?? code))) : null,
+        data.lesson.hasGame ? h('label', { for: 'lesson-game-played' }, playedGame, ' I played its game to the end with this lesson myself.') : null,
         h('button', { id: 'release-lesson', disabled: data.lesson.blockers.length > 0, onclick: (ev) => act(ev.currentTarget, problem, async () => {
+          if (data.lesson.hasGame && !playedGame.checked) { problem.textContent = 'Tick the box first, if you played its game to the end with this lesson.'; return; }
           // The exact files whose sheet was just shown are what gets released.
-          await api('POST', `${lessonUrl('/api/operator/lessons', lesson)}/release`, { sha256: data.lesson.sha256 });
+          await api('POST', `${lessonUrl('/api/operator/lessons', lesson)}/release`, { sha256: data.lesson.sha256, ...(data.lesson.hasGame ? { played: true } : {}) });
           await render();
         }) }, 'I have read the reading sheet. Release it.'),
         problem));
@@ -115,13 +120,29 @@ export async function operatorLessonsCard(render) {
   );
 }
 
+/**
+ * For a child who has a lesson with a game: which game version they play, and a way to change it.
+ * The change names the exact version the parent sees here; it touches no work the child has done.
+ */
+function childGame(lesson, child, row, change) {
+  if (!lesson.hasGame) return null;
+  const { select, chosen } = gameChooser(lesson, `game-for-${child.id}`, row.game ?? null);
+  const path = `/api/parent/children/${enc(child.id)}/child-lessons/${enc(lesson.lessonId)}/${lesson.version}/game`;
+  const save = h('button', { class: 'plain small child-game-save', 'data-child': child.id, onclick: (e) => (chosen() === undefined ? null : change(e.currentTarget, () => api('POST', path, { game: chosen() }))) }, 'Change game');
+  return h('div', { class: 'child-game', 'data-child': child.id },
+    savedGameLines(lesson, child.displayName, row.game ?? null),
+    row.game && !row.game.available ? h('p', { class: 'error' }, 'This game version was withdrawn. Choose another, or no game.') : null,
+    h('span', { class: 'row' }, h('label', { for: `game-for-${child.id}` }, 'Change to'), select, save));
+}
+
 /** One child's line under a lesson: has it (Stop), had it stopped (Bring back), or a box to tick. */
-function childLine(child, row, withdrawn, change, seeWork) {
+function childLine(child, row, withdrawn, change, seeWork, game) {
   const path = (action) => `/api/parent/children/${enc(child.id)}/child-lessons/${enc(row.lessonId)}/${row.version}/${action}`;
   const button = (cls, action, label) => h('button', { class: `plain small ${cls}`, 'data-child': child.id, onclick: (e) => change(e.currentTarget, () => api('POST', path(action), {})) }, label);
   const work = h('button', { class: 'plain small child-lesson-work', 'data-child': child.id, onclick: (e) => seeWork(e.currentTarget, child) }, 'See their work');
-  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), work, button('child-lesson-stop', 'stop', 'Stop'));
-  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), work, withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
+  if (row.state === 'approved') return h('li', { 'data-child': child.id, 'data-state': 'approved' }, h('span', {}, `${child.displayName} has this lesson${withdrawn ? ', but cannot open it now.' : '.'}`), withdrawn ? null : game, work, button('child-lesson-stop', 'stop', 'Stop'));
+  // The game can be chosen while the lesson is stopped: it is what the child meets when it is brought back.
+  return h('li', { 'data-child': child.id, 'data-state': 'stopped' }, h('span', {}, `Stopped for ${child.displayName}.`), withdrawn ? null : game, work, withdrawn ? null : button('child-lesson-back', 'bring-back', 'Bring back'));
 }
 
 /**
@@ -137,19 +158,28 @@ async function giveCard(lesson, again) {
   const seeWork = (button, child) => { supersede(); return act(button, error, () => childWorkScreen(child, lesson, again)); };
   const without = me.children.filter((k) => !rows.has(k.id));
   const boxes = without.map((k) => h('input', { type: 'checkbox', class: 'give-to', 'data-child': k.id, id: `give-to-${k.id}` }));
+  const picker = lesson.hasGame && without.length ? gameChooser(lesson, 'give-game', undefined) : null;
   const give = (e) => {
     const childIds = without.filter((k, i) => boxes[i].checked).map((k) => k.id);
     if (childIds.length === 0) { error.textContent = 'Tick at least one child first.'; return null; }
+    // Which game comes with the lesson is the parent's to say: one of the offered versions, or none.
+    const game = picker ? picker.chosen() : undefined;
+    if (picker && game === undefined) { error.textContent = 'Choose a game for this lesson first, or choose "No game".'; return null; }
     // The identity is the one whose reading sheet is on this page.
-    return change(e.currentTarget, () => api('POST', '/api/parent/child-lessons/give', { lessonId: lesson.lessonId, version: lesson.version, sha256: lesson.sha256, childIds }));
+    return change(e.currentTarget, () => api('POST', '/api/parent/child-lessons/give', { lessonId: lesson.lessonId, version: lesson.version, sha256: lesson.sha256, childIds, ...(picker ? { game } : {}) }));
   };
   return h('section', { class: 'card', id: 'give-lesson' },
     h('h2', {}, 'Give this lesson to a child'),
     h('p', {}, 'A child you give it to can open this lesson on their own screen: the teaching, the worked examples and the practice questions. They answer each question on the screen and are told whether it is right, never what the answer is. Every answer they have checked is kept for you to read here. The answers on this page are never sent to a child.'),
     me.children.length === 0 ? h('p', { class: 'muted', id: 'give-no-children' }, 'Add a child first.') : null,
-    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change, seeWork))) : null,
+    lesson.hasGame ? [
+      h('p', { class: 'muted', id: 'give-game-note' }, 'This lesson has a game for extra practice. You choose which version a child plays, or no game. The worksheet and the check are the same either way, and you can change the choice later. You can play each version yourself first; that keeps nothing for any child.'),
+      parentPlayLines(lesson),
+    ] : null,
+    rows.size ? h('ul', { class: 'list', id: 'child-lesson-list' }, me.children.filter((k) => rows.has(k.id)).map((k) => childLine(k, rows.get(k.id), rows.get(k.id).withdrawn, change, seeWork, childGame(lesson, k, rows.get(k.id), change)))) : null,
     without.length ? [
       h('div', { class: 'child-picker' }, without.map((k, i) => h('label', { for: `give-to-${k.id}` }, boxes[i], k.displayName))),
+      picker ? h('p', { id: 'give-game-line' }, h('label', { for: 'give-game' }, 'Game that comes with it '), picker.select) : null,
       h('p', {}, h('button', { id: 'give-lesson-button', onclick: give }, 'I have read it. Give it to the children I ticked.')),
     ] : null,
     error);

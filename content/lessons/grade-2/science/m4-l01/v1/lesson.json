@@ -1,0 +1,882 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/science/m4-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "science",
+  "map": 4,
+  "position": 1,
+  "title": "Pip's Body Map: Brain, Heart, Lungs, Stomach, Muscles and Skeleton",
+  "skillId": "g2.science.l.body_parts_and_functions",
+  "standard": "science/SC.2.L.14.1",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip the river otter draws a map of a human body. He gives the lungs a job card that says “pump blood.” Which part should get that card? What should he write for the lungs?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "I can name six human body parts, show where they belong and tell how their jobs differ. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Sketch a simple person on paper or ask someone to draw. You can point, speak or move labels. Use the drawing, with no need to touch a person.",
+          "Think of what happens when a person remembers a song, takes a breath or moves a hand."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Function",
+        "meaning": "The job of a body part."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Oxygen",
+        "meaning": "A gas in the air that our bodies use."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Digest",
+        "meaning": "Break food down so the body can use it."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Skeleton",
+        "meaning": "The frame of bones inside the body."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Follow Pip from the head down. Match each name to a place and a job."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Inside the skull, the brain helps us think and remember. It sends messages to guide movement.",
+          "In the chest, the heart is a muscle that pumps blood around the body. The two lungs help us breathe. Oxygen from air goes into blood there.",
+          "Below the lungs, in the upper belly, the stomach mixes swallowed food with juices. This helps break the food down.",
+          "Muscles around the body can tighten. Many pull on bones to move body parts. The skeleton supports the body. The skull protects the brain. Ribs help protect the heart and lungs."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Some parts work together. Blood carries oxygen picked up in the lungs. The heart pumps this blood to other parts, such as the muscles."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "Draw or point to all six places. For each one tell a partner a job. Switch turns. Can you name the part when your partner gives just a job?"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Pip finds two cards for the chest. Which one gets the pumping job?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Blood moves because the heart pumps it. Put that card by the heart."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Put the card about oxygen moving from air into blood beside the lungs."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The parts share a place but do different work."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A person remembers where to put a book and bends an arm to lift it. Which parts help?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "The brain remembers and sends messages. Muscles tighten to pull on bones."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "The bones are parts of the skeleton. They give the arm a frame to move."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Planning a move, pulling and supporting are different jobs."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Pip draws a cracker moving into the lungs after a bite. What should he fix?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Follow food after it is swallowed. It travels down a food tube to the stomach."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Put the cracker in the stomach, where it mixes with juices."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The lungs handle air. The stomach helps digest food."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which part inside the skull helps you remember a name?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Brain"
+          },
+          {
+            "id": "o2",
+            "label": "Heart"
+          },
+          {
+            "id": "o3",
+            "label": "Stomach"
+          }
+        ]
+      },
+      "hint": "Start at the head."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "What does the heart pump?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Air"
+          },
+          {
+            "id": "o2",
+            "label": "Food"
+          },
+          {
+            "id": "o3",
+            "label": "Blood"
+          }
+        ]
+      },
+      "hint": "What travels to the muscles from the heart?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Where does oxygen pass from air into the blood?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Stomach"
+          },
+          {
+            "id": "o2",
+            "label": "Lungs"
+          },
+          {
+            "id": "o3",
+            "label": "Skull"
+          }
+        ]
+      },
+      "hint": "Look for the pair in the chest."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which part mixes swallowed food with juices?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lungs"
+          },
+          {
+            "id": "o2",
+            "label": "Stomach"
+          },
+          {
+            "id": "o3",
+            "label": "Heart"
+          }
+        ]
+      },
+      "hint": "Think of the upper belly."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What can tighten and pull on an arm bone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An arm muscle"
+          },
+          {
+            "id": "o2",
+            "label": "A rib"
+          },
+          {
+            "id": "o3",
+            "label": "A lung"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which part is a frame that gives the body support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Skeleton"
+          },
+          {
+            "id": "o2",
+            "label": "Heart"
+          },
+          {
+            "id": "o3",
+            "label": "Brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Which TWO parts lie inside the chest and are protected by the ribs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heart"
+          },
+          {
+            "id": "o2",
+            "label": "Brain"
+          },
+          {
+            "id": "o3",
+            "label": "Leg muscles"
+          },
+          {
+            "id": "o4",
+            "label": "Lungs"
+          },
+          {
+            "id": "o5",
+            "label": "Stomach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which pair names a protective bone structure first and the part inside it second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Skull and brain"
+          },
+          {
+            "id": "o2",
+            "label": "Brain and skull"
+          },
+          {
+            "id": "o3",
+            "label": "Ribs and brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Pip puts a memory card on a stomach drawing. Where should he move it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Next to the food tube in the belly"
+          },
+          {
+            "id": "o2",
+            "label": "Inside the head"
+          },
+          {
+            "id": "o3",
+            "label": "Inside the knee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which part is a muscle that works as a pump for blood?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Stomach"
+          },
+          {
+            "id": "o2",
+            "label": "Skeleton"
+          },
+          {
+            "id": "o3",
+            "label": "Heart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which job is shared by the skull and the ribs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mixing food"
+          },
+          {
+            "id": "o2",
+            "label": "Sending messages"
+          },
+          {
+            "id": "o3",
+            "label": "Protecting body parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A player thinks about lifting a hand. Which order matches sending a message and then pulling on bones?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Muscles, then heart"
+          },
+          {
+            "id": "o2",
+            "label": "Brain, then muscles"
+          },
+          {
+            "id": "o3",
+            "label": "Stomach, then lungs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Pip has six job cards. Brain remembers. Heart takes oxygen from air into blood. Lungs pump blood. Stomach mixes food. Muscles pull on bones. Skeleton supports the body. How many cards are correct? Fix the other cards and explain the two jobs.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Correct cards",
+        "writtenLabel": "Fix the mix-up and explain both jobs."
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Make a human body map on paper or in words. Locate the brain, heart, lungs, stomach, muscles and skeleton. Give one job for each. Tell how two parts work together. A helper may write.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Give two clues for a mystery body part. Include a place and a job. Then say its name.",
+      "data": {}
+    },
+    {
+      "id": "c-b-map",
+      "type": "choose-one",
+      "prompt": "On two labels, which parts go with thinking first and pumping blood second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lungs, stomach"
+          },
+          {
+            "id": "o2",
+            "label": "Brain, heart"
+          },
+          {
+            "id": "o3",
+            "label": "Heart, brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-b-jobs",
+      "type": "choose-one",
+      "prompt": "Read brain first and heart second. Which jobs fit in that order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Digest food, breathe"
+          },
+          {
+            "id": "o2",
+            "label": "Pump blood, remember"
+          },
+          {
+            "id": "o3",
+            "label": "Remember, pump blood"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-b-place",
+      "type": "choose-one",
+      "prompt": "Which pair goes with the chest muscle that moves blood, then the organ in the skull that plans?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Brain and heart"
+          },
+          {
+            "id": "o2",
+            "label": "Stomach and lungs"
+          },
+          {
+            "id": "o3",
+            "label": "Heart and brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-b-link",
+      "type": "choose-one",
+      "prompt": "Which parts help a child recall a tune and send blood to the feet, in that order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Brain, heart"
+          },
+          {
+            "id": "o2",
+            "label": "Skeleton, muscles"
+          },
+          {
+            "id": "o3",
+            "label": "Stomach, lungs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-map",
+      "type": "choose-one",
+      "prompt": "First find where oxygen from air enters blood. Then find what mixes a snack with juices. Which pair fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heart and brain"
+          },
+          {
+            "id": "o2",
+            "label": "Stomach and lungs"
+          },
+          {
+            "id": "o3",
+            "label": "Lungs and stomach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-jobs",
+      "type": "choose-one",
+      "prompt": "Pip says stomach and then lungs. Which job cards fit in order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Move bones, give support"
+          },
+          {
+            "id": "o2",
+            "label": "Mix food, take in oxygen"
+          },
+          {
+            "id": "o3",
+            "label": "Pump blood, remember"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-where",
+      "type": "choose-one",
+      "prompt": "Name the part below the chest that helps digest food, then the pair in the chest that helps breathing.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Muscles, skeleton"
+          },
+          {
+            "id": "o2",
+            "label": "Stomach, lungs"
+          },
+          {
+            "id": "o3",
+            "label": "Heart, brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-swap",
+      "type": "choose-one",
+      "prompt": "Pip drew air going into a food mixer and food going into the breathing parts. Which labels fix it, air first and food second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lungs then stomach"
+          },
+          {
+            "id": "o2",
+            "label": "Brain then heart"
+          },
+          {
+            "id": "o3",
+            "label": "Stomach then lungs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-m-frame",
+      "type": "choose-one",
+      "prompt": "Which pair fits the parts that pull on bones first and the frame made of bones second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Muscles and skeleton"
+          },
+          {
+            "id": "o2",
+            "label": "Skeleton and muscles"
+          },
+          {
+            "id": "o3",
+            "label": "Lungs and stomach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-m-jobs",
+      "type": "choose-one",
+      "prompt": "Read skeleton first and muscles next. Which jobs match in order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pull, support"
+          },
+          {
+            "id": "o2",
+            "label": "Support, pull"
+          },
+          {
+            "id": "o3",
+            "label": "Pump, think"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-m-move",
+      "type": "choose-one",
+      "prompt": "Name the frame that supports an arm and then what tightens to lift it.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Brain, heart"
+          },
+          {
+            "id": "o2",
+            "label": "Muscles, skeleton"
+          },
+          {
+            "id": "o3",
+            "label": "Skeleton, muscles"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-m-hold",
+      "type": "choose-one",
+      "prompt": "What moves a leg by pulling, and what includes the bones of the leg? Give the pulling part first.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lungs, heart"
+          },
+          {
+            "id": "o2",
+            "label": "Stomach, brain"
+          },
+          {
+            "id": "o3",
+            "label": "Muscles, skeleton"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-feed",
+      "type": "choose-one",
+      "prompt": "A person takes a breath. Which part first gets oxygen into blood and which then pumps that blood around?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lungs, heart"
+          },
+          {
+            "id": "o2",
+            "label": "Skeleton, muscles"
+          },
+          {
+            "id": "o3",
+            "label": "Stomach, brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-plan",
+      "type": "choose-one",
+      "prompt": "A person plans to wave and moves an arm. Name the planner first and the parts that pull second.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Skeleton, lungs"
+          },
+          {
+            "id": "o2",
+            "label": "Brain, muscles"
+          },
+          {
+            "id": "o3",
+            "label": "Muscles, brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-skull",
+      "type": "choose-one",
+      "prompt": "What body frame includes the skull, and what does the skull protect?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heart, stomach"
+          },
+          {
+            "id": "o2",
+            "label": "Muscles, lungs"
+          },
+          {
+            "id": "o3",
+            "label": "Skeleton, brain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-sort",
+      "type": "choose-one",
+      "prompt": "Two jobs get mixed up. What pumps blood and what mixes food with juices? Name the pump first.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lungs and brain"
+          },
+          {
+            "id": "o2",
+            "label": "Heart and stomach"
+          },
+          {
+            "id": "o3",
+            "label": "Stomach and heart"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "head-heart": [
+      "c-b-map",
+      "c-b-jobs",
+      "c-b-place",
+      "c-b-link"
+    ],
+    "lungs-stomach": [
+      "c-l-map",
+      "c-l-jobs",
+      "c-l-where",
+      "c-l-swap"
+    ],
+    "move": [
+      "c-m-frame",
+      "c-m-jobs",
+      "c-m-move",
+      "c-m-hold"
+    ],
+    "team": [
+      "c-t-feed",
+      "c-t-plan",
+      "c-t-skull",
+      "c-t-sort"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "head-heart",
+          "count": 2
+        },
+        {
+          "pool": "lungs-stomach",
+          "count": 2
+        },
+        {
+          "pool": "move",
+          "count": 2
+        },
+        {
+          "pool": "team",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "head-heart",
+          "count": 1
+        },
+        {
+          "pool": "lungs-stomach",
+          "count": 1
+        },
+        {
+          "pool": "move",
+          "count": 1
+        },
+        {
+          "pool": "team",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

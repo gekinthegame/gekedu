@@ -1,0 +1,1357 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l10",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 10,
+  "title": "Spanish Out and About",
+  "skillId": "g2.spanish.nm.use_spanish_in_community",
+  "standard": "spanish/WL.K12.NM.9.1",
+  "prerequisites": [
+    "spanish/WL.K12.NM.3.2"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": {
+    "bundleId": "hex-honeycomb-territory",
+    "version": 1,
+    "manifestSha256": "4c89325f71c48c907cff9f246103d26ed6ecf8c6dd66bf24a301ccaa08bd95c8",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g1",
+        "kind": "text",
+        "text": "I can use Spanish to do two things with others. I will join a school task and a different activity in my community."
+      },
+      {
+        "id": "g2",
+        "kind": "text",
+        "text": "Camila needs a pencil to finish a class sign. How can she ask for one? Try her words. Then choose words for your own turn."
+      },
+      {
+        "id": "v1",
+        "kind": "vocabulary",
+        "term": "Hola. / Adiós.",
+        "meaning": "Hello. / Goodbye."
+      },
+      {
+        "id": "v2",
+        "kind": "vocabulary",
+        "term": "Me toca. / Te toca.",
+        "meaning": "It’s my turn. / It’s your turn."
+      },
+      {
+        "id": "v3",
+        "kind": "vocabulary",
+        "term": "Por favor. / Gracias.",
+        "meaning": "Please. / Thank you."
+      },
+      {
+        "id": "v4",
+        "kind": "vocabulary",
+        "term": "un lápiz",
+        "meaning": "a pencil for writing"
+      },
+      {
+        "id": "v5",
+        "kind": "vocabulary",
+        "term": "una hoja",
+        "meaning": "a sheet of paper to draw on"
+      },
+      {
+        "id": "v6",
+        "kind": "vocabulary",
+        "term": "un libro",
+        "meaning": "a book to read"
+      },
+      {
+        "id": "v7",
+        "kind": "vocabulary",
+        "term": "una tarjeta",
+        "meaning": "a card, like a word card"
+      },
+      {
+        "id": "v8",
+        "kind": "vocabulary",
+        "term": "una regla",
+        "meaning": "a ruler for straight lines"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t1",
+        "kind": "text",
+        "text": "Pick a job to do together. You could make a sign in class or during a homeschool lesson. Work with someone who understands your Spanish. Start with Hola."
+      },
+      {
+        "id": "t2",
+        "kind": "text",
+        "text": "Name the thing you need. Add por favor. Try Un lápiz, por favor. Wait for the other person. Did you get a pencil? If so, use it and say Gracias."
+      },
+      {
+        "id": "t3",
+        "kind": "text",
+        "text": "Suppose you get a card instead. Point to a pencil and try the request again. If there is no pencil, choose something else that will work or ask your grown-up for help."
+      },
+      {
+        "id": "t4",
+        "kind": "text",
+        "text": "A community group brings people together to do something they care about. Try a different job with one. Maybe a book club takes turns picking stories. Say Me toca when the turn is yours. Tell a friend Te toca to pass the turn. Say Adiós when you leave."
+      },
+      {
+        "id": "t5",
+        "kind": "text",
+        "text": "A pretend market is a place to practice. For the real jobs, your words help someone do something with you. Your grown-up can join a familiar group with you from home. Let the grown-up set it up and stay with you."
+      },
+      {
+        "id": "t6",
+        "kind": "text",
+        "text": "You may speak, type or point to Spanish words. Tell what really happened. Write pending for a turn you still need. Leave out names, addresses and links. The app saves answers for your parent to read. Give your paper to your parent."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1",
+        "kind": "text",
+        "text": "School example. We need a straight line on our sign. Camila asks, “Una regla, por favor.” A classmate passes a ruler. Camila says “Gracias” and draws the line."
+      },
+      {
+        "id": "w2",
+        "kind": "text",
+        "text": "Community example. Camila has picked a story at book club. She tells her friend, “Te toca.” Her friend picks the next book. Camila passed the turn. Me toca would claim it for herself."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "You join a group. Which word means hello?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gracias."
+          },
+          {
+            "id": "o2",
+            "label": "Hola."
+          },
+          {
+            "id": "o3",
+            "label": "Adiós."
+          },
+          {
+            "id": "o4",
+            "label": "Te toca."
+          }
+        ]
+      },
+      "hint": "Think about what you say when you arrive."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Your job is to draw a line. Ask for a pencil, please.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Un lápiz, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Un libro, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Una hoja, por favor."
+          },
+          {
+            "id": "o4",
+            "label": "Una regla, por favor."
+          }
+        ]
+      },
+      "hint": "Find the word for what you draw with."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Camila says “Me toca.” Whose turn does she mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Her friend’s"
+          },
+          {
+            "id": "o2",
+            "label": "The whole group’s"
+          },
+          {
+            "id": "o3",
+            "label": "Her own"
+          },
+          {
+            "id": "o4",
+            "label": "Nobody’s"
+          }
+        ]
+      },
+      "hint": "Who is speaking?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "A partner gives you paper. Which word thanks them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hola."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "You need one card for a word game. How do you ask for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Una tarjeta, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Una regla, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Una hoja, por favor."
+          },
+          {
+            "id": "o4",
+            "label": "Un libro, por favor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which line tells your friend it is their turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me toca."
+          },
+          {
+            "id": "o2",
+            "label": "Gracias."
+          },
+          {
+            "id": "o3",
+            "label": "Te toca."
+          },
+          {
+            "id": "o4",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which words ask for a book to read?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Un lápiz, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Una regla, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Una tarjeta, por favor."
+          },
+          {
+            "id": "o4",
+            "label": "Un libro, por favor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which word means goodbye when the club ends?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hola."
+          },
+          {
+            "id": "o2",
+            "label": "Gracias."
+          },
+          {
+            "id": "o3",
+            "label": "Adiós."
+          },
+          {
+            "id": "o4",
+            "label": "Me toca."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A partner wants a sheet of paper for a drawing. Which request matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Una hoja, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Un lápiz, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Una tarjeta, por favor."
+          },
+          {
+            "id": "o4",
+            "label": "Una regla, por favor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "You asked for a pencil. You got a book. Which words ask for the pencil again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Un libro, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Un lápiz, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Una hoja, por favor."
+          },
+          {
+            "id": "o4",
+            "label": "Una tarjeta, por favor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which child used Spanish to give a real club partner a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I practiced “Te toca” with a toy at home."
+          },
+          {
+            "id": "o2",
+            "label": "I told a club partner “Te toca” during our game."
+          },
+          {
+            "id": "o3",
+            "label": "I circled “Te toca” on a page about clubs."
+          },
+          {
+            "id": "o4",
+            "label": "I wrote “Te toca” for a game I plan to play."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Your school task is done. Your first club meeting is next week. What goes in the club record today?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Used a card"
+          },
+          {
+            "id": "o2",
+            "label": "Passed a turn"
+          },
+          {
+            "id": "o3",
+            "label": "Asked for a book"
+          },
+          {
+            "id": "o4",
+            "label": "Pending"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Practice first. Pretend to shop for a school supply. Which Spanish words will you use? What are you asking for?",
+      "data": {}
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Do a real school task together. Tell the job, the Spanish you chose and what happened next. If you still need a turn, write pending.",
+      "data": {}
+    },
+    {
+      "id": "ae3",
+      "type": "written",
+      "prompt": "Join a different activity with a community group and your grown-up. Tell what you did, your Spanish and how someone responded. You can write pending.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "If you like, change one item in your practice shop. Ask for it and explain which word changed.",
+      "data": {}
+    },
+    {
+      "id": "c-turns-1",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Claim your own turn.” “Give a friend the next move.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-2",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Greet a new arrival.” “Say goodbye at the door.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-3",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Give a friend the next move.” “Thank a helper.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-4",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Thank a helper.” “Claim your own turn.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-5",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Greet a new arrival.” “Give a friend the next move.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-6",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Say goodbye at the door.” “Thank a helper.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-7",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Claim your own turn.” “Greet a new arrival.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-8",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Say goodbye at the door.” “Give a friend the next move.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-9",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Greet a new arrival.” “Thank a helper.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turns-10",
+      "type": "choose-many",
+      "prompt": "Choose the Spanish lines for these two jobs. “Claim your own turn.” “Say goodbye at the door.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te toca."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Me toca."
+          },
+          {
+            "id": "o4",
+            "label": "Gracias."
+          },
+          {
+            "id": "o5",
+            "label": "Hola."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-1",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Un libro, por favor.” “Una hoja, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-2",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Una tarjeta, por favor.” “Una regla, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-3",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Una hoja, por favor.” “Un lápiz, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-4",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Un lápiz, por favor.” “Un libro, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-5",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Una tarjeta, por favor.” “Una hoja, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-6",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Una regla, por favor.” “Un lápiz, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-7",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Un libro, por favor.” “Una tarjeta, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-8",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Una regla, por favor.” “Una hoja, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-9",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Una tarjeta, por favor.” “Un lápiz, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-supplies-10",
+      "type": "choose-many",
+      "prompt": "Pick the things these speakers request. “Un libro, por favor.” “Una regla, por favor.” Pick exactly two.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sheet of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A ruler"
+          },
+          {
+            "id": "o3",
+            "label": "A book"
+          },
+          {
+            "id": "o4",
+            "label": "A pencil"
+          },
+          {
+            "id": "o5",
+            "label": "A card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-arrive",
+      "type": "choose-one",
+      "prompt": "A partner joins your sign project. You want to greet them before asking for supplies. What can you say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gracias."
+          },
+          {
+            "id": "o2",
+            "label": "Adiós."
+          },
+          {
+            "id": "o3",
+            "label": "Hola."
+          }
+        ]
+      },
+      "hint": "Which word starts a visit?"
+    },
+    {
+      "id": "play-line",
+      "type": "choose-one",
+      "prompt": "You have a pencil and paper. Your partner can pass a ruler for a straight border. Which request fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Una hoja, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Una tarjeta, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Una regla, por favor."
+          }
+        ]
+      },
+      "hint": "Name what is still missing from the job."
+    },
+    {
+      "id": "play-mix",
+      "type": "choose-one",
+      "prompt": "A friend asks, “Un libro, por favor.” You offer a sheet of paper. What should you try passing instead?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pencil"
+          },
+          {
+            "id": "o2",
+            "label": "A book"
+          },
+          {
+            "id": "o3",
+            "label": "A card"
+          }
+        ]
+      },
+      "hint": "Which object does your friend name before por favor?"
+    },
+    {
+      "id": "play-thanks",
+      "type": "choose-one",
+      "prompt": "A partner passes the card you asked for. Which word shows you are thankful?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gracias."
+          },
+          {
+            "id": "o2",
+            "label": "Me toca."
+          },
+          {
+            "id": "o3",
+            "label": "Hola."
+          }
+        ]
+      },
+      "hint": "Think about how to respond after someone helps."
+    },
+    {
+      "id": "play-turn",
+      "type": "choose-one",
+      "prompt": "Noa tells Leo, “Te toca.” What should Leo understand at the story club?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Noa wants another turn."
+          },
+          {
+            "id": "o2",
+            "label": "Leo can take the next turn."
+          },
+          {
+            "id": "o3",
+            "label": "Noa is leaving the club."
+          }
+        ]
+      },
+      "hint": "Think about who is speaking and who is listening."
+    },
+    {
+      "id": "play-again",
+      "type": "choose-one",
+      "prompt": "You need a blank sheet for a poster. A helper hands you a book instead. Which words repeat the request for paper?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Una hoja, por favor."
+          },
+          {
+            "id": "o2",
+            "label": "Un lápiz, por favor."
+          },
+          {
+            "id": "o3",
+            "label": "Un libro, por favor."
+          }
+        ]
+      },
+      "hint": "Check which words name the thing you still need."
+    },
+    {
+      "id": "play-record",
+      "type": "choose-one",
+      "prompt": "Rae practiced a club greeting with a toy. The club has not met yet. How should Rae mark the real club turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Finished because the toy heard the greeting"
+          },
+          {
+            "id": "o2",
+            "label": "Finished because the club picked a date"
+          },
+          {
+            "id": "o3",
+            "label": "Pending until Rae takes a real club turn"
+          }
+        ]
+      },
+      "hint": "Who took part in the practice? Who would be in the real activity?"
+    },
+    {
+      "id": "play-report",
+      "type": "choose-one",
+      "prompt": "A child gave a club partner the next turn in Spanish. Which note shows both the words and what the partner did without sharing names?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I said “Te toca.” My partner sang."
+          },
+          {
+            "id": "o2",
+            "label": "I practiced “Te toca” alone."
+          },
+          {
+            "id": "o3",
+            "label": "I said “Te toca” and waited for a reply."
+          }
+        ]
+      },
+      "hint": "Look for a Spanish phrase and a response from another person."
+    }
+  ],
+  "families": [],
+  "stages": [
+    {
+      "name": "words-at-work",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-arrive"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-line",
+              "play-mix",
+              "play-thanks"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-turn",
+              "play-again"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-record",
+              "play-report"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "turns": [
+      "c-turns-1",
+      "c-turns-2",
+      "c-turns-3",
+      "c-turns-4",
+      "c-turns-5",
+      "c-turns-6",
+      "c-turns-7",
+      "c-turns-8",
+      "c-turns-9",
+      "c-turns-10"
+    ],
+    "supplies": [
+      "c-supplies-1",
+      "c-supplies-2",
+      "c-supplies-3",
+      "c-supplies-4",
+      "c-supplies-5",
+      "c-supplies-6",
+      "c-supplies-7",
+      "c-supplies-8",
+      "c-supplies-9",
+      "c-supplies-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2",
+      "ae3"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  },
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "turns",
+          "count": 4
+        },
+        {
+          "pool": "supplies",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "turns",
+          "count": 3
+        },
+        {
+          "pool": "supplies",
+          "count": 2
+        }
+      ]
+    }
+  }
+}

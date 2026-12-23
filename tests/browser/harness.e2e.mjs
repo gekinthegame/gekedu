@@ -94,6 +94,15 @@ function onHost(m) {
   if (m.type === 'result') R.result = m;
 }`,
   'hx-flood': `function onHost(m) { if (m.type === 'init') { for (var i = 0; i < 200; i += 1) send('save-state', { state: { i: i } }); } }`,
+  // Announces at once, again straight away, and again after more than a second.
+  'hx-announce': `
+function onHost(m) {
+  if (m.type !== 'init') return;
+  R.at = performance.now();
+  send('announce', { text: 'first' });
+  send('announce', { text: 'second' });
+  setTimeout(function () { send('announce', { text: 'third' }); }, 1300);
+}`,
   'hx-silent': { raw: "'use strict';\n" },
   'hx-wrong-id': { raw: `'use strict';
 window.addEventListener('message', function (event) { if (event.source === window.parent && event.ports[0]) event.ports[0].postMessage({ gek: 1, type: 'ready', contract: 1, id: 'standin', version: 1 }); });` },
@@ -287,6 +296,17 @@ const checks = {
     assert.equal(x.E.sinkLog.length, 0, 'nothing was asked of anywhere else');
     assert.ok(x.E.sim.requests.every((r) => r.origin === null || r.origin === x.E.origins.host), 'the lesson server heard only from the host page');
     await noProblems(x);
+  },
+
+  async 'B9 the first announcement is read out at once, one that follows too soon is not, and a later one is'(w) {
+    const x = await play(w, { bundle: 'hx-announce', items: [num('i1', 1)], theme: false });
+    const live = () => x.page.eval("document.getElementById('live').textContent");
+    await until(x.page, "document.getElementById('live').textContent !== ''", 900);
+    assert.equal(await live(), 'first', 'the first announcement is shown, however soon after the page opened');
+    await sleep(400);
+    assert.equal(await live(), 'first', 'one sent in the same second is ignored');
+    await until(x.page, "document.getElementById('live').textContent === 'third'", 3000);
+    assert.deepEqual(await x.page.eval('[window.harness.hostBugs.length, window.harness.ended.length]'), [0, 0]);
   },
 
   async 'B3 storage is out of reach, and a normal bundle does not need it'(w) {

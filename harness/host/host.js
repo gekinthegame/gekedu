@@ -354,7 +354,7 @@ function createMount({ owner, sessionId, sender, settings }) {
     current: null,            // the item on screen, as the server issued it
     pendingId: null, waitingTimer: null, readyTimer: null,
     recent: [],               // times of the bundle's recent messages
-    lastAnnounce: 0,
+    lastAnnounce: -Infinity,  // none yet: the first is shown at once, however soon after the page opened
     stateKey: `geks1:${owner}:${sessionId}:${BUNDLE.id}:${BUNDLE.version}`,
   };
   frame.addEventListener('load', () => onFrameLoad(m));
