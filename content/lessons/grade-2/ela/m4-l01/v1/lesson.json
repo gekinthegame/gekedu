@@ -1,0 +1,1300 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/ela/m4-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "ela",
+  "map": 4,
+  "position": 1,
+  "title": "Lanternkeep Notice Board: An Author's Opinion and Evidence",
+  "skillId": "g2.ela.r.authors_opinion_and_evidence",
+  "standard": "ela/ELA.2.R.2.4",
+  "prerequisites": [
+    "ela/ELA.2.R.2.3"
+  ],
+  "theme": {
+    "themeId": "medieval-times",
+    "version": 1,
+    "manifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "welcome",
+        "kind": "text",
+        "text": "A note has come loose from the notice board at Lanternkeep. Rowan, the town builder, has found it by the gate. What does the writer want the town to do? How can Rowan tell why?"
+      },
+      {
+        "id": "target",
+        "kind": "text",
+        "text": "I can tell what a writer thinks and explain how details in the note back up that opinion."
+      },
+      {
+        "id": "need",
+        "kind": "text",
+        "text": "You need these pages and a pencil. On screen, pick answers and type in the boxes. You can use scrap paper to plan. You can do the whole lesson without a game."
+      },
+      {
+        "id": "opinion",
+        "kind": "vocabulary",
+        "term": "Opinion",
+        "meaning": "What someone thinks is best, likes or believes."
+      },
+      {
+        "id": "evidence",
+        "kind": "vocabulary",
+        "term": "Evidence",
+        "meaning": "Details the writer gives to show why an opinion makes sense."
+      }
+    ],
+    "teach": [
+      {
+        "id": "top",
+        "kind": "text",
+        "text": "Read the whole note. Think about who wrote it. Another person in the note may have a different idea."
+      },
+      {
+        "id": "moves",
+        "kind": "list",
+        "items": [
+          "Find the opinion. What does the writer think is best? Words like should or I would pick can help. An opinion can come at the end.",
+          "Ask why. Look for what the writer saw, tried or learned. A detail can be true and still give no reason for the choice.",
+          "Make the link. Say how that detail helps. Try saying, “The writer thinks ___ because ___. That helps by ___.”"
+        ]
+      },
+      {
+        "id": "compare",
+        "kind": "text",
+        "text": "You may like a different plan. You can still explain the writer's plan. If the question asks for two details, find both in the note."
+      },
+      {
+        "id": "try",
+        "kind": "text",
+        "text": "A note can give more than one reason. If you need to pick two, test each one. Could I use this detail to explain why the writer likes this plan?"
+      }
+    ],
+    "worked": [
+      {
+        "id": "loose",
+        "kind": "text",
+        "text": "The loose note about lunch"
+      },
+      {
+        "id": "dry",
+        "kind": "text",
+        "text": "“I saw four wet seats after the rain. Six people had to stand because all the dry seats were full. I think we should put a roof over the lunch tables. Our tables are green.”"
+      },
+      {
+        "id": "dryview",
+        "kind": "text",
+        "text": "The writer wants a roof. That is the opinion. The wet seats and the people who had to stand help me see why. A roof would keep rain off the seats so people could sit to eat."
+      },
+      {
+        "id": "color",
+        "kind": "text",
+        "text": "The tables really are green. Their color tells me nothing about keeping a seat dry. I would leave that detail out of my answer."
+      },
+      {
+        "id": "other",
+        "kind": "text",
+        "text": "A second note about two builders"
+      },
+      {
+        "id": "route",
+        "kind": "text",
+        "text": "“Paz wants a path past the well. I would choose the path by the pond. I counted only ten steps that way. It took me thirty steps to go by the well.”"
+      },
+      {
+        "id": "explain",
+        "kind": "text",
+        "text": "I follow the word I. The writer picks the pond path. Paz picks the well path. Ten steps is fewer than thirty, so the pond path takes less walking. The two counts explain the writer's choice."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Read the loose note about lunch again. What does the writer think the town should do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Paint the tables green."
+          },
+          {
+            "id": "o2",
+            "label": "Put a roof over the tables."
+          },
+          {
+            "id": "o3",
+            "label": "Serve lunch by the gate."
+          },
+          {
+            "id": "o4",
+            "label": "Get rid of the seats."
+          }
+        ]
+      },
+      "hint": "Find the words I think. Read the rest of that sentence."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-many",
+      "prompt": "Which two details from the loose note help explain the need for a roof? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Four seats were wet."
+          },
+          {
+            "id": "o2",
+            "label": "The tables were green."
+          },
+          {
+            "id": "o3",
+            "label": "Six people stood to eat."
+          },
+          {
+            "id": "o4",
+            "label": "The note lay by the gate."
+          }
+        ]
+      },
+      "hint": "Ask which details show a problem for people who want to sit."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Read the second note about the paths again. Which plan belongs to the writer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Go by the well."
+          },
+          {
+            "id": "o2",
+            "label": "Make both paths longer."
+          },
+          {
+            "id": "o3",
+            "label": "Move the well."
+          },
+          {
+            "id": "o4",
+            "label": "Go by the pond."
+          }
+        ]
+      },
+      "hint": "Check who says I."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "How do the step counts in the second note support the writer's plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They show which walk is shorter."
+          },
+          {
+            "id": "o2",
+            "label": "They show which path has flowers."
+          },
+          {
+            "id": "o3",
+            "label": "They show who walked faster."
+          },
+          {
+            "id": "o4",
+            "label": "They show how deep the well is."
+          }
+        ]
+      },
+      "hint": "Compare the two counts."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Read this note. “Some folks want a drum at the start of the fair. I would pick a horn. I heard it all the way from the farm.” What is the writer's opinion?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Start with a drum."
+          },
+          {
+            "id": "o2",
+            "label": "Move the fair to the farm."
+          },
+          {
+            "id": "o3",
+            "label": "Start with a horn."
+          },
+          {
+            "id": "o4",
+            "label": "Hold the fair at noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Read this note. “Our new cart should have big wheels. On the muddy road, the cart with small wheels got stuck. The big wheels rolled right through.” What do the two trips show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Big wheels may cost less."
+          },
+          {
+            "id": "o2",
+            "label": "Big wheels work better in mud."
+          },
+          {
+            "id": "o3",
+            "label": "Small wheels look nicer."
+          },
+          {
+            "id": "o4",
+            "label": "Small wheels weigh less."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Read this note. “I like the tower room for music. It has two doors. Every singer fits inside. There is space for our drums. The doors are blue.” Which two details show that the room is big enough? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has two doors."
+          },
+          {
+            "id": "o2",
+            "label": "The singers all fit."
+          },
+          {
+            "id": "o3",
+            "label": "The doors are blue."
+          },
+          {
+            "id": "o4",
+            "label": "There is room for drums."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Read this note. “I tried two pens. The reed pen left spots on my page. My words were clear with the feather pen. For neat letters, the feather pen wins.” Which choice tells the opinion and why?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The reed pen wins because it is light."
+          },
+          {
+            "id": "o2",
+            "label": "The feather pen wins because it is cheap."
+          },
+          {
+            "id": "o3",
+            "label": "The reed pen wins because it is cheap."
+          },
+          {
+            "id": "o4",
+            "label": "The feather pen wins because it writes clearly."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Read this note. “We need a shelf for our bowls. Two bowls broke when we left them on the floor. The bowls have dots on them.” What does the writer want?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A shelf for the bowls."
+          },
+          {
+            "id": "o2",
+            "label": "A rug for the floor."
+          },
+          {
+            "id": "o3",
+            "label": "More dots on the bowls."
+          },
+          {
+            "id": "o4",
+            "label": "A box for each bowl."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Read this note. “I like the garden gate for our welcome sign. My sister likes the barn. Every visitor walks through the gate. Few walk past the barn.” Why does the writer mention every visitor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To tell how tall the sign is."
+          },
+          {
+            "id": "o2",
+            "label": "To show how the sign was made."
+          },
+          {
+            "id": "o3",
+            "label": "To show that more people will see it at the gate."
+          },
+          {
+            "id": "o4",
+            "label": "To explain why the sister likes the barn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-many",
+      "prompt": "Read this note. “The wool wrap is my pick for cold days. It kept my ears warm. My aunt made it. It kept the wind off my neck. It has a red stripe.” Which two details help explain the choice for cold days? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It warmed the writer’s ears."
+          },
+          {
+            "id": "o2",
+            "label": "It blocked wind at the neck."
+          },
+          {
+            "id": "o3",
+            "label": "The writer’s aunt made it."
+          },
+          {
+            "id": "o4",
+            "label": "It has a red stripe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Read this note. “Kim picks the rope with a knot. I pick the rope with a loop. I can slip the loop over a post with one hand.” Which choice explains the writer's view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick the knot because it is easy to tie."
+          },
+          {
+            "id": "o2",
+            "label": "Pick the loop because it is easy to put on the post."
+          },
+          {
+            "id": "o3",
+            "label": "Pick the knot because it is easy to see."
+          },
+          {
+            "id": "o4",
+            "label": "Pick the loop because it is easy to see."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Read this note. “Lee likes the stone bench. I would put the wooden bench in our reading spot. At noon the stone felt hot. The wood stayed cool. Both benches are long.” Write two or three complete sentences. Give the writer's opinion, use both heat clues and explain how they support the choice.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge. Read this note. “The baker wants a big loaf for the picnic. I prefer small rolls. Each person can take one. We can share them without a knife.” Write two or three complete sentences. Tell both opinions and explain how one detail supports the writer's choice.",
+      "data": {}
+    },
+    {
+      "id": "c-view-flag",
+      "type": "choose-one",
+      "prompt": "Read this note. “My choice for our flag is a boat. It reminds me of our first trip by sea. Others drew a crown, a flower or a sun.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The flower flag"
+          },
+          {
+            "id": "o2",
+            "label": "The sun flag"
+          },
+          {
+            "id": "o3",
+            "label": "The boat flag"
+          },
+          {
+            "id": "o4",
+            "label": "The crown flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-bread",
+      "type": "choose-one",
+      "prompt": "Read this note. “My brother wants cherry bread and Dad votes for peach bread. Mom likes plum bread. I choose oat bread for the fair because it stays soft for days.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The oat bread"
+          },
+          {
+            "id": "o2",
+            "label": "The peach bread"
+          },
+          {
+            "id": "o3",
+            "label": "The cherry bread"
+          },
+          {
+            "id": "o4",
+            "label": "The plum bread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-stage",
+      "type": "choose-one",
+      "prompt": "Read this note. “One friend picked the mill and another chose the stream. My vote for our stage goes to the fountain because we heard the singers there. At the forge we heard only tapping.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The mill site"
+          },
+          {
+            "id": "o2",
+            "label": "The fountain site"
+          },
+          {
+            "id": "o3",
+            "label": "The forge site"
+          },
+          {
+            "id": "o4",
+            "label": "The stream site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-ink",
+      "type": "choose-one",
+      "prompt": "Read this note. “My pick for the list of names is red ink. I could see it on our dark paper. I could hardly see the purple, blue or black ink.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The purple ink"
+          },
+          {
+            "id": "o2",
+            "label": "The blue ink"
+          },
+          {
+            "id": "o3",
+            "label": "The black ink"
+          },
+          {
+            "id": "o4",
+            "label": "The red ink"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-cart",
+      "type": "choose-one",
+      "prompt": "Read this note. “We tried the birch cart and the pine cart. I prefer the willow cart because it rolls well even with a heavy load. My uncle likes the oak cart.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pine cart"
+          },
+          {
+            "id": "o2",
+            "label": "The willow cart"
+          },
+          {
+            "id": "o3",
+            "label": "The oak cart"
+          },
+          {
+            "id": "o4",
+            "label": "The birch cart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-band",
+      "type": "choose-one",
+      "prompt": "Read this note. “Ava wants a flute to start the dance. I pick a fiddle because even the dancers in the back heard its first note. Ben votes for a harp and Dot likes a trumpet.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Use a fiddle"
+          },
+          {
+            "id": "o2",
+            "label": "Use a flute"
+          },
+          {
+            "id": "o3",
+            "label": "Use a harp"
+          },
+          {
+            "id": "o4",
+            "label": "Use a trumpet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-stall",
+      "type": "choose-one",
+      "prompt": "Read this note. “Aunt May likes the pottery stall. I want the cloth stall at the fair because I have ten scarves to sell. My cousins want the cheese stall or the toy stall.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The toy stall"
+          },
+          {
+            "id": "o2",
+            "label": "The cheese stall"
+          },
+          {
+            "id": "o3",
+            "label": "The cloth stall"
+          },
+          {
+            "id": "o4",
+            "label": "The pottery stall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-badge",
+      "type": "choose-one",
+      "prompt": "Read this note. “My friends drew a duck, an owl and a rabbit for the badge. I would put a horse on it for our runners. It can run fast.” Which idea does the writer favor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The owl badge"
+          },
+          {
+            "id": "o2",
+            "label": "The duck badge"
+          },
+          {
+            "id": "o3",
+            "label": "The rabbit badge"
+          },
+          {
+            "id": "o4",
+            "label": "The horse badge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-cups",
+      "type": "choose-one",
+      "prompt": "Read this note. “I prefer our clay cup for soup. I tried it yesterday. My fingers fit right through its wide handle.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cheap to make"
+          },
+          {
+            "id": "o2",
+            "label": "Easy to hold"
+          },
+          {
+            "id": "o3",
+            "label": "Hard to scratch"
+          },
+          {
+            "id": "o4",
+            "label": "Simple to wash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-benches",
+      "type": "choose-one",
+      "prompt": "Read this note. “The long tables are best for the hall. At lunch, we seated twelve guests. At our old tables only four could sit.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less loud talk"
+          },
+          {
+            "id": "o2",
+            "label": "More daylight inside"
+          },
+          {
+            "id": "o3",
+            "label": "More eating space"
+          },
+          {
+            "id": "o4",
+            "label": "Less time cleaning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-bells",
+      "type": "choose-one",
+      "prompt": "Read this note. “I like the bell on the east wall. Last night it rang. Even my uncle in a distant field heard it.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It costs less"
+          },
+          {
+            "id": "o2",
+            "label": "It sounds sweet"
+          },
+          {
+            "id": "o3",
+            "label": "It ends fast"
+          },
+          {
+            "id": "o4",
+            "label": "It reaches far"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-boots",
+      "type": "choose-one",
+      "prompt": "Read this note. “We should wear the new boots on the trail. I stepped in a puddle. My socks stayed dry.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They keep water out."
+          },
+          {
+            "id": "o2",
+            "label": "They make less sound."
+          },
+          {
+            "id": "o3",
+            "label": "They have softer soles."
+          },
+          {
+            "id": "o4",
+            "label": "They last three years."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-bag",
+      "type": "choose-one",
+      "prompt": "Read this note. “I choose this bag for the grain. I filled it to the top. I shook it hard and no seeds fell through the cloth.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It feels like silk."
+          },
+          {
+            "id": "o2",
+            "label": "It costs one coin."
+          },
+          {
+            "id": "o3",
+            "label": "It folds in half."
+          },
+          {
+            "id": "o4",
+            "label": "It holds every seed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-lamp",
+      "type": "choose-one",
+      "prompt": "Read this note. “I like the new lamp for the long watch. We lit it at sunset. It was still burning when the sun came up.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It fits small spaces."
+          },
+          {
+            "id": "o2",
+            "label": "It lasts all night."
+          },
+          {
+            "id": "o3",
+            "label": "It uses less oil."
+          },
+          {
+            "id": "o4",
+            "label": "It gives more light."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-books",
+      "type": "choose-one",
+      "prompt": "Read this note. “We should mark each book with a picture. It took me ten minutes to find the bird books before. With pictures it took just one minute.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Quicker searches"
+          },
+          {
+            "id": "o2",
+            "label": "Easier words"
+          },
+          {
+            "id": "o3",
+            "label": "Smaller pages"
+          },
+          {
+            "id": "o4",
+            "label": "Thicker covers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-mats",
+      "type": "choose-one",
+      "prompt": "Read this note. “I vote for thick mats by the hall door. When we tried them, only two muddy footprints reached the floor. Before we put them down, we counted twenty.” Which reason for the writer's choice does the note show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Warmer feet"
+          },
+          {
+            "id": "o2",
+            "label": "Softer steps"
+          },
+          {
+            "id": "o3",
+            "label": "Cleaner floors"
+          },
+          {
+            "id": "o4",
+            "label": "Quieter footsteps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-cloak",
+      "type": "choose-one",
+      "prompt": "Read this note. “Tess likes cotton because it is pretty. I like wool because it keeps me warm. We can choose just one cloth for our cloaks.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick wool for warmth."
+          },
+          {
+            "id": "o2",
+            "label": "Pick cotton for warmth."
+          },
+          {
+            "id": "o3",
+            "label": "Pick wool for looks."
+          },
+          {
+            "id": "o4",
+            "label": "Pick cotton for looks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-box",
+      "type": "choose-one",
+      "prompt": "Read this note. “I would use the box with a lock. I want to keep my coins safe. Hal likes the box with a strap since he can carry it easily.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A strap for carrying."
+          },
+          {
+            "id": "o2",
+            "label": "A strap for safety."
+          },
+          {
+            "id": "o3",
+            "label": "A lock for carrying."
+          },
+          {
+            "id": "o4",
+            "label": "A lock for safety."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-snack",
+      "type": "choose-one",
+      "prompt": "Read this note. “We can pack one snack. I vote for figs because they taste sweet. Mo wants apples because they are crunchy.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Choose apples for crunch."
+          },
+          {
+            "id": "o2",
+            "label": "Choose figs for sweetness."
+          },
+          {
+            "id": "o3",
+            "label": "Choose figs for crunch."
+          },
+          {
+            "id": "o4",
+            "label": "Choose apples for sweetness."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-craft",
+      "type": "choose-one",
+      "prompt": "Read this note. “I like to make pots. I can shape them with my hands. Jo loves to make dolls because she can paint their faces.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dolls for shaping."
+          },
+          {
+            "id": "o2",
+            "label": "Pots for decorating."
+          },
+          {
+            "id": "o3",
+            "label": "Dolls for decorating."
+          },
+          {
+            "id": "o4",
+            "label": "Pots for shaping."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-ride",
+      "type": "choose-one",
+      "prompt": "Read this note. “My pal likes Sunny for a smooth ride. I prefer Clover because she can go fast when I want a quick ride. Both are ponies.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sunny for comfort."
+          },
+          {
+            "id": "o2",
+            "label": "Clover for comfort."
+          },
+          {
+            "id": "o3",
+            "label": "Clover for speed."
+          },
+          {
+            "id": "o4",
+            "label": "Sunny for speed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-kite",
+      "type": "choose-one",
+      "prompt": "Read this note. “Nan wants a kite shaped like a bird because she likes the colors in its wings. I want a dragon. I love how its tail curls.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The bird for its curves."
+          },
+          {
+            "id": "o2",
+            "label": "The dragon for its curves."
+          },
+          {
+            "id": "o3",
+            "label": "The dragon for its color."
+          },
+          {
+            "id": "o4",
+            "label": "The bird for its color."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-spot",
+      "type": "choose-one",
+      "prompt": "Read this note. “Jin wants to rest by the brook to hear the birds sing. I prefer the hill. I can see the whole town from there.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The brook for the sights."
+          },
+          {
+            "id": "o2",
+            "label": "The hill for the song."
+          },
+          {
+            "id": "o3",
+            "label": "The hill for the sights."
+          },
+          {
+            "id": "o4",
+            "label": "The brook for the song."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-show",
+      "type": "choose-one",
+      "prompt": "Read this note. “I like the puppets best. Their jokes make me laugh. Nell prefers the play because she likes to hear the actors sing.” Which choice gives the writer's pick and the reason for it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The puppets for laughs."
+          },
+          {
+            "id": "o2",
+            "label": "The puppets for songs."
+          },
+          {
+            "id": "o3",
+            "label": "The play for laughs."
+          },
+          {
+            "id": "o4",
+            "label": "The play for songs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-room",
+      "type": "choose-many",
+      "prompt": "Read this note. “Kit likes this room for quiet work. I like it for its light. The windows let sunlight through. The walls block outside noise. The doors stop loud music. The lamps light every corner.” Which two details support the writer's opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The windows let sunlight through."
+          },
+          {
+            "id": "o2",
+            "label": "The walls block outside noise."
+          },
+          {
+            "id": "o3",
+            "label": "The doors stop loud music."
+          },
+          {
+            "id": "o4",
+            "label": "The lamps light every corner."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-rope",
+      "type": "choose-many",
+      "prompt": "Read this note. “Bo likes the way this rope feels. I would pick it for its strength. It lifted twelve logs. It held six sacks. It never scratches hands. It feels very smooth.” Which two details support the writer's opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It lifted twelve logs."
+          },
+          {
+            "id": "o2",
+            "label": "It held six sacks."
+          },
+          {
+            "id": "o3",
+            "label": "It never scratches hands."
+          },
+          {
+            "id": "o4",
+            "label": "It feels very smooth."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-tent",
+      "type": "choose-many",
+      "prompt": "Read this note. “I like our tent because it is fast to put up. Ana likes how it looks. Bright flags mark our entrance. Setup takes under one minute. Both poles spring open fast. Paper stars cover three sides.” Which two details support the writer's opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bright flags mark our entrance."
+          },
+          {
+            "id": "o2",
+            "label": "Setup takes under one minute."
+          },
+          {
+            "id": "o3",
+            "label": "Both poles spring open fast."
+          },
+          {
+            "id": "o4",
+            "label": "Paper stars cover three sides."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-tray",
+      "type": "choose-many",
+      "prompt": "Read this note. “I favor this tray for keeping cups in place. Paz likes its design. The tray shows painted birds. The tray has tiny dots. The tray holds cups snugly. The tray has raised edges.” Which two details support the writer's opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The tray shows painted birds."
+          },
+          {
+            "id": "o2",
+            "label": "The tray has tiny dots."
+          },
+          {
+            "id": "o3",
+            "label": "The tray holds cups snugly."
+          },
+          {
+            "id": "o4",
+            "label": "The tray has raised edges."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-tree",
+      "type": "choose-many",
+      "prompt": "Read this note. “Jo likes this tree for staying cool. I choose it for watching animals. We feel cool breezes. We watch squirrels climb. We enjoy deep shade. We spot nesting robins.” Which two details support the writer's opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We feel cool breezes."
+          },
+          {
+            "id": "o2",
+            "label": "We watch squirrels climb."
+          },
+          {
+            "id": "o3",
+            "label": "We enjoy deep shade."
+          },
+          {
+            "id": "o4",
+            "label": "We spot nesting robins."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-path",
+      "type": "choose-many",
+      "prompt": "Read this note. “I prefer the river path for a short walk. Eli picks it for the view. We skip seven bends. We see waterfalls nearby. We save seventeen minutes. We pass flower gardens.” Which two details support the writer's opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We skip seven bends."
+          },
+          {
+            "id": "o2",
+            "label": "We see waterfalls nearby."
+          },
+          {
+            "id": "o3",
+            "label": "We save seventeen minutes."
+          },
+          {
+            "id": "o4",
+            "label": "We pass flower gardens."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "view": [
+      "c-view-flag",
+      "c-view-bread",
+      "c-view-stage",
+      "c-view-ink",
+      "c-view-cart",
+      "c-view-band",
+      "c-view-stall",
+      "c-view-badge"
+    ],
+    "reason": [
+      "c-reason-cups",
+      "c-reason-benches",
+      "c-reason-bells",
+      "c-reason-boots",
+      "c-reason-bag",
+      "c-reason-lamp",
+      "c-reason-books",
+      "c-reason-mats"
+    ],
+    "link": [
+      "c-link-cloak",
+      "c-link-box",
+      "c-link-snack",
+      "c-link-craft",
+      "c-link-ride",
+      "c-link-kite",
+      "c-link-spot",
+      "c-link-show"
+    ],
+    "proof": [
+      "c-proof-room",
+      "c-proof-rope",
+      "c-proof-tent",
+      "c-proof-tray",
+      "c-proof-tree",
+      "c-proof-path"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "view",
+          "count": 2
+        },
+        {
+          "pool": "reason",
+          "count": 2
+        },
+        {
+          "pool": "link",
+          "count": 2
+        },
+        {
+          "pool": "proof",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "view",
+          "count": 1
+        },
+        {
+          "pool": "reason",
+          "count": 1
+        },
+        {
+          "pool": "link",
+          "count": 1
+        },
+        {
+          "pool": "proof",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,957 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m1-l06",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 6,
+  "title": "Am I Connected? The Network Symbol",
+  "skillId": "g2.computer-science.co.network_connection_symbol",
+  "standard": "computer-science/SC.2.CO.1.8",
+  "prerequisites": [],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beep-boop! Beeper the robot helper wants to send a photo of a new invention from the Sprocket Lab tablet to the lab computer. Sometimes the photo goes across in a blink. Sometimes it does not go at all. A tiny symbol in the corner of the screen tells Beeper why. Today you will learn to read that symbol. You do not need to play any game for this lesson."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell what a network is, find the network symbol on a device, and tell from the symbol whether the device is connected."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Network",
+        "meaning": "Computers and devices that are joined so they can send things to each other."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Connected",
+        "meaning": "Joined to a network. A connected device can send and get things."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Wi-Fi",
+        "meaning": "A way to join a network through the air, with no cable."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Router",
+        "meaning": "A box that joins the devices in a home or school to a network."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Symbol",
+        "meaning": "A small picture that stands for something."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Signal",
+        "meaning": "How strongly Wi-Fi reaches a device. A device close to the router gets a strong signal."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A computer or tablet is not needed for the worksheet. For the optional symbol hunt, a grown-up shows you the network symbol on a real device."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Networks and the Symbol That Tells You"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A network joins devices. When computers, tablets and printers are joined in a network, they can send things to each other: a photo, a message, a page to print. A video call, a web page and a message to Grandma all need a network."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. There are two ways to join. One way is a cable that plugs into the computer. The other way is Wi-Fi, which goes through the air. In many homes a box called a router joins all the devices to the network."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Look in the corner for the symbol. A small network symbol sits at the edge of the screen. On many tablets and some computers it is at the top. On other computers it is at the bottom, near the clock."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. The Wi-Fi symbol looks like a fan. It is a dot with curved lines above it, one over the other, each one wider. When the curved lines are dark and filled in, the device is connected by Wi-Fi."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Other devices show other symbols. A computer joined by a cable may show a tiny screen with a cable beside it. A phone may show a row of bars that get taller, like steps. All of them mean the same thing: connected."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Some symbols mean not connected by Wi-Fi. Look for an X on the fan, a line drawn across the fan, or a fan with all its curved lines empty. If even one curved line is filled in, the device is connected."
+      },
+      {
+        "id": "t-idea6b",
+        "kind": "text",
+        "text": "Two symbols need a second look. A little airplane means airplane mode. Most connections are switched off then, but Wi-Fi may still be on, so look for the fan too. A small globe means the device cannot reach the internet. The internet is the giant network that joins networks all over the world. The device may still be joined to the network in the building. Tell a grown-up when you see a globe."
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "This is Sprocket Lab's symbol key. Use it for every question in this lesson. Other devices may draw their symbols a little differently."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Connected: the fan's curved lines are filled in; or a tiny screen with a cable; or bars like steps.",
+          "Not connected: an X on the fan; a line across the fan; all the curved lines empty."
+        ]
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. The fan also shows the signal. All curved lines filled in means a strong signal. Only the dot and one line filled in means a weak signal: the device is connected, but things may be slow. Moving closer to the router can help."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Not connected? First look at the symbol. Then tell a grown-up what you see. A grown-up chooses the network and types any password. You do not change the settings yourself. Symbols look a little different from one device to another, so ask your grown-up to show you the one on your device."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Is the lab tablet connected? Beeper looks at the top corner of the tablet's screen."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Find the symbol: Beeper sees a dot with three curved lines above it. That is the Wi-Fi symbol."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Look at the lines: all three are dark and filled in. There is no X and no line across."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "So the tablet is connected, and the signal is strong."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Filled-in curved lines mean the device has joined a network by Wi-Fi. The more lines are filled in, the stronger the signal."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Why will the photo not send? Beeper taps Send, and nothing happens."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Find the symbol: Beeper sees the fan shape in the corner."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Look closely: a small X sits on the fan."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "So the tablet is not connected. With no network, the photo cannot go to the other computer."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "Beeper tells an inventor, \"The Wi-Fi symbol has an X on it.\""
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: An X on the network symbol means not connected. Sending needs a network, and telling a grown-up just what the symbol shows helps them fix it."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: A slow video. The video on the tablet keeps stopping. Beeper is in the far corner of the lab."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Find the symbol: the fan shows the dot and one curved line filled in. The other lines are gray."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "So the tablet is connected, but the signal is weak."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Beeper carries the tablet with two hands closer to the router. Now all the lines are filled in, and the video plays."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Wi-Fi goes through the air and gets weaker far from the router. The symbol shows how strong the signal is."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a network?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A kind of keyboard with extra keys for sending messages"
+          },
+          {
+            "id": "o2",
+            "label": "Devices joined so they can send things to each other"
+          },
+          {
+            "id": "o3",
+            "label": "A program for drawing"
+          }
+        ]
+      },
+      "hint": "Think of what lets a tablet send a photo to a computer."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "What does the Wi-Fi symbol look like?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A dot with curved lines above it, like a fan"
+          },
+          {
+            "id": "o2",
+            "label": "A small pencil"
+          },
+          {
+            "id": "o3",
+            "label": "A square with a capital letter in the middle of it"
+          }
+        ]
+      },
+      "hint": "It is the shape of a fan."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "The Wi-Fi symbol on the screen has a small X on it. Is the device connected?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, with a strong signal"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, with a weak signal"
+          },
+          {
+            "id": "o3",
+            "label": "No"
+          }
+        ]
+      },
+      "hint": "What does an X on a symbol tell you?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Where should Beeper look for the network symbol?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Under the tablet, next to the camera lens"
+          },
+          {
+            "id": "o2",
+            "label": "At the edge of the screen, in a corner"
+          },
+          {
+            "id": "o3",
+            "label": "On the charging cable"
+          }
+        ]
+      },
+      "hint": "It is on the screen, but not in the middle."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each symbol that means NOT connected.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A fan shape with all its lines filled in"
+          },
+          {
+            "id": "o2",
+            "label": "A fan shape with an X on it"
+          },
+          {
+            "id": "o3",
+            "label": "A fan shape with all its lines empty and gray"
+          },
+          {
+            "id": "o4",
+            "label": "Bars like steps, all filled in"
+          },
+          {
+            "id": "o5",
+            "label": "A fan shape with a line drawn across it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "All the curved lines of the Wi-Fi symbol are filled in. What does that tell you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Connected, with a strong signal"
+          },
+          {
+            "id": "o2",
+            "label": "Not connected to any network at all"
+          },
+          {
+            "id": "o3",
+            "label": "The battery is full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Only the dot and one curved line are filled in. The other lines are gray. What does that tell you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Not connected at all"
+          },
+          {
+            "id": "o2",
+            "label": "The tablet is turned off for the night"
+          },
+          {
+            "id": "o3",
+            "label": "Connected, but the signal is weak"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "A page will not open on the tablet. Number the steps in the order Beeper does them.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Tell a grown-up what the symbol shows.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Find the network symbol in the corner.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Wait while the grown-up fixes the connection.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Look for an X, a line across it, or all lines empty.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "The lab computer is joined to the network with a cable. Which symbol might it show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A fan shape with all its lines empty"
+          },
+          {
+            "id": "o2",
+            "label": "A tiny screen with a cable beside it"
+          },
+          {
+            "id": "o3",
+            "label": "A fan shape with an X"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which of these needs a network?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A video call with Grandma"
+          },
+          {
+            "id": "o2",
+            "label": "Drawing with a pencil"
+          },
+          {
+            "id": "o3",
+            "label": "Looking at the keyboard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Beeper says, \"The tablet is turned on, so it must be connected.\" Is Beeper right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Every tablet that is on is connected."
+          },
+          {
+            "id": "o2",
+            "label": "Yes, if the screen is bright"
+          },
+          {
+            "id": "o3",
+            "label": "No. The network symbol tells."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "The tablet is not connected. What should you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Type passwords until one works"
+          },
+          {
+            "id": "o2",
+            "label": "Tell a grown-up what the symbol shows"
+          },
+          {
+            "id": "o3",
+            "label": "Change the settings yourself"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Beeper checks five devices in the lab. The laptop shows a fan with all its lines filled in. The tablet shows a fan with an X on it. The phone shows bars like steps, all filled in. The big computer shows a tiny screen with a cable. The reader shows a fan with a line across it. How many devices are connected? Then explain how you can tell from a symbol whether a device is connected. Use one device as an example.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Number of devices connected",
+        "writtenLabel": "How I can tell from the symbol, with one example"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Draw the Wi-Fi symbol two ways on paper: connected with a strong signal, and not connected. Then tell in words how your two drawings are different.",
+      "data": {}
+    },
+    {
+      "id": "c-read-bus",
+      "type": "choose-one",
+      "prompt": "On a road trip, Rita's tablet shows the fan shape with a line drawn across it. Is her tablet connected?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, but only for games"
+          },
+          {
+            "id": "o2",
+            "label": "No, not connected"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, with a strong signal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read-globe",
+      "type": "choose-one",
+      "prompt": "The corner of the library computer's screen shows a small globe where the network symbol should be. What does that most likely mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The computer cannot reach the internet"
+          },
+          {
+            "id": "o2",
+            "label": "The computer shows a map"
+          },
+          {
+            "id": "o3",
+            "label": "The signal is strong"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read-stairs",
+      "type": "choose-one",
+      "prompt": "Uncle Ray's phone shows four bars that get taller, like steps. All four are filled in. Is the phone connected?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, never"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, it is connected"
+          },
+          {
+            "id": "o3",
+            "label": "No, not until the bars are gone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read-gray",
+      "type": "choose-one",
+      "prompt": "On Eli's laptop, the fan's curved lines are all empty and gray. Not one is filled in. What does that tell him?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The laptop is not connected"
+          },
+          {
+            "id": "o2",
+            "label": "The laptop needs a new screen"
+          },
+          {
+            "id": "o3",
+            "label": "The laptop is connected"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find-top",
+      "type": "choose-one",
+      "prompt": "Tess picks up a tablet she has not used before. Where is the best place to look for its network symbol?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Along the top edge of the screen"
+          },
+          {
+            "id": "o2",
+            "label": "In the middle of a game"
+          },
+          {
+            "id": "o3",
+            "label": "On the back of the tablet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find-row",
+      "type": "choose-one",
+      "prompt": "Grandpa's computer keeps a row of tiny symbols beside the time. Which one tells him whether the computer has joined the network?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The speaker shape with sound waves"
+          },
+          {
+            "id": "o2",
+            "label": "The battery shape with a lightning bolt"
+          },
+          {
+            "id": "o3",
+            "label": "The fan shape"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find-box",
+      "type": "choose-one",
+      "prompt": "In the hall of Jo's home sits a small box with blinking lights. It joins the family's devices to the network. What is the box called?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A keyboard"
+          },
+          {
+            "id": "o2",
+            "label": "A router"
+          },
+          {
+            "id": "o3",
+            "label": "A speaker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find-air",
+      "type": "choose-one",
+      "prompt": "Dev's tablet has no cable plugged in, yet it is connected to the network. What is it using?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wi-Fi, through the air"
+          },
+          {
+            "id": "o2",
+            "label": "The space bar"
+          },
+          {
+            "id": "o3",
+            "label": "A longer cable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sig-attic",
+      "type": "choose-one",
+      "prompt": "In the attic, Lin's tablet shows the dot and one curved line filled in. In the kitchen, next to the router, all the lines fill in. Why?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The signal is stronger close to the router"
+          },
+          {
+            "id": "o2",
+            "label": "The tablet is broken whenever it is in the attic"
+          },
+          {
+            "id": "o3",
+            "label": "The kitchen is warmer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sig-slow",
+      "type": "choose-one",
+      "prompt": "A cartoon keeps stopping and starting. The fan shows only its dot and one line filled in. What is the most likely reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The tablet is not connected at all"
+          },
+          {
+            "id": "o2",
+            "label": "The signal is weak"
+          },
+          {
+            "id": "o3",
+            "label": "The cartoon is too funny"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sig-best",
+      "type": "choose-one",
+      "prompt": "Three tablets sit side by side. Which tablet's fan shows the strongest signal?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The fan with only a dot"
+          },
+          {
+            "id": "o2",
+            "label": "The fan with an X"
+          },
+          {
+            "id": "o3",
+            "label": "The fan with every line filled in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sig-still",
+      "type": "choose-one",
+      "prompt": "Ivy's tablet shows two of the three curved lines filled in. Is it connected?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. Two lines mean it is off."
+          },
+          {
+            "id": "o2",
+            "label": "No. All lines must be filled in."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. Two lines are enough."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-plane",
+      "type": "choose-one",
+      "prompt": "Mom's phone shows a small airplane. Beside it is a fan with all its lines filled in. Is the phone joined to a Wi-Fi network?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. An airplane always means not connected."
+          },
+          {
+            "id": "o2",
+            "label": "No. Phones cannot use Wi-Fi."
+          },
+          {
+            "id": "o3",
+            "label": "Yes. The filled-in fan shows it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-print",
+      "type": "choose-one",
+      "prompt": "Zane clicks Print. Wi-Fi is the laptop's only link to the printer, and the laptop shows an X on its fan. What will happen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The page prints two times on both sides"
+          },
+          {
+            "id": "o2",
+            "label": "The page cannot get to the printer"
+          },
+          {
+            "id": "o3",
+            "label": "The printer prints faster"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-ask",
+      "type": "choose-one",
+      "prompt": "A box on the screen asks for the Wi-Fi password. What should a second grader do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Type their name"
+          },
+          {
+            "id": "o2",
+            "label": "Get a grown-up"
+          },
+          {
+            "id": "o3",
+            "label": "Guess a password"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-do-offline",
+      "type": "choose-one",
+      "prompt": "The tablet is not connected. Which of these can Mira still do on it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Draw in a drawing app that is on the tablet"
+          },
+          {
+            "id": "o2",
+            "label": "Watch a live video call"
+          },
+          {
+            "id": "o3",
+            "label": "Send a message to her cousin"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "reading-the-symbol": [
+      "c-read-bus",
+      "c-read-globe",
+      "c-read-stairs",
+      "c-read-gray"
+    ],
+    "finding-and-naming": [
+      "c-find-top",
+      "c-find-row",
+      "c-find-box",
+      "c-find-air"
+    ],
+    "signal": [
+      "c-sig-attic",
+      "c-sig-slow",
+      "c-sig-best",
+      "c-sig-still"
+    ],
+    "what-it-means": [
+      "c-do-plane",
+      "c-do-print",
+      "c-do-ask",
+      "c-do-offline"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "reading-the-symbol",
+          "count": 2
+        },
+        {
+          "pool": "finding-and-naming",
+          "count": 2
+        },
+        {
+          "pool": "signal",
+          "count": 2
+        },
+        {
+          "pool": "what-it-means",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "reading-the-symbol",
+          "count": 1
+        },
+        {
+          "pool": "finding-and-naming",
+          "count": 1
+        },
+        {
+          "pool": "signal",
+          "count": 1
+        },
+        {
+          "pool": "what-it-means",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

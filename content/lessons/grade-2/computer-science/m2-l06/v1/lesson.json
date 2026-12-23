@@ -1,0 +1,974 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m2-l06",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 2,
+  "position": 6,
+  "title": "Unplug and Play: Swapping Screen Time",
+  "skillId": "g2.computer-science.hs.reduce_screen_time",
+  "standard": "computer-science/SC.2.HS.2.2",
+  "prerequisites": [
+    "computer-science/SC.2.HS.2.1"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Whoosh! Nova has timed a whole week of screen use. Now Nova looks at the numbers and asks a helper's question: is this the right amount for me, or do I need less? Today you will learn three questions that tell you if you need less screen time, and a Swap Plan that trades screen time for unplugged play."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell if someone needs less screen time, and I can make a plan to swap screen time for an unplugged activity."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "Screen time is the time you spend looking at a device.",
+          "A timer or a clock tells you how many minutes you used a device.",
+          "You can add and subtract numbers up to 100."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Reduce",
+        "meaning": "To make something less."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Unplugged",
+        "meaning": "Without a screen or a device."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Swap",
+        "meaning": "To trade one thing for another."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Limit",
+        "meaning": "The most minutes your family agreed on."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Plan",
+        "meaning": "What you decide to do before you do it."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Timer chart",
+        "meaning": "A record of the minutes you really used each day."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Do I Need Less? Then Swap"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Screen time is not bad. Sometimes there is just too much of it. To reduce screen time means to make it less. First find out if you need to. Your grown-up sets your family's limit and helps you decide."
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "Ask the three Do I Need Less questions. If any answer is yes, tell your grown-up. It is time to reduce."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Minutes: Am I over my family's limit?",
+          "Body: After screen time, are my eyes sore, am I very tired, or is it hard to fall asleep?",
+          "Missing out: Am I skipping play, reading, chores, sleep or time with people to use a screen?"
+        ]
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. If every answer is no, your habits are working. Keep going. You do not need to reduce today. The questions are about screens. If you are tired after a long soccer game and used no screen, less screen time will not fix it. Tell your grown-up how you feel."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Unplugged means without a screen or a device. Riding a bike, drawing on paper, reading a paper book, building with blocks and playing tag are unplugged. A drawing app, a video about bikes and a game on a phone are not unplugged. They still use a screen."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. An Unplug and Play list is your own list of unplugged things you like to do. Think of things that move your body, things you make, things you read, things you play with other people and ways you help at home. Keep the list where you can see it."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. The Swap Plan has four steps. One: pick one screen time to swap. Two: choose an activity from your Unplug and Play list. Three: tell your grown-up your plan. Four: put the device away and do it."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Small swaps count. You do not have to stop all at once. Swapping one show for one game of catch is a good start. A device that is out of sight and out of reach, such as in a drawer in another room, is easier to leave alone."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Check again. Time your screen use after the swap. Subtract to see how many fewer minutes you used. Then ask all three questions again. If you are at or below your limit, you feel well and you are not missing out, the plan is working."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Does Nova need less? Nova's family limit is 40 minutes a day. On Wednesday Nova's timer chart says 65 minutes. Nova also skipped the helper bike ride to keep watching."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Minutes: 65 is more than 40. Nova is over the limit. Yes."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Body: Nova feels fine. No."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Missing out: Nova skipped the bike ride. Yes."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "Two answers are yes, so Nova needs to reduce screen time."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: One yes is enough. The three questions look at the minutes, the body and the things a helper would miss."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Nova's Swap Plan. Nova watches two shows after school. Nova wants to reduce."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Pick one screen time to swap: the second show."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Choose from the Unplug and Play list: jump rope."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Tell a grown-up: \"After one show I will jump rope.\""
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "Put the tablet in a drawer and go jump."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Nova knows what to do in place of the second show before the first show ends. The tablet is out of sight."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Did it work? Before the swap Nova's timer chart said 65 minutes. After the swap it says 35 minutes. The limit is 40."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Subtract to find how many fewer minutes: 65 - 35 = 30."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Minutes: 35 is below 40. No."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Body: Nova feels well. No."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "Missing out: Nova had time for the helper bike ride. No."
+      },
+      {
+        "id": "w3-s5",
+        "kind": "step",
+        "text": "Answer: Nova used 30 fewer minutes, and all three answers are no. The plan is working."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Timing again shows the change in minutes. Asking all three questions again shows the rest. Fewer minutes alone is progress, but the plan is working only when every answer is no."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Nova's limit is 40. Today the timer chart says 55. Which Do I Need Less question gets a yes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Minutes"
+          },
+          {
+            "id": "o2",
+            "label": "Body"
+          },
+          {
+            "id": "o3",
+            "label": "Missing out"
+          }
+        ]
+      },
+      "hint": "Compare 55 with 40."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which of these is unplugged?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A video about soccer"
+          },
+          {
+            "id": "o2",
+            "label": "Kicking a soccer ball"
+          },
+          {
+            "id": "o3",
+            "label": "A soccer game on a phone"
+          }
+        ]
+      },
+      "hint": "Unplugged means without a screen or a device."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "What is the first step of the Swap Plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put the device away"
+          },
+          {
+            "id": "o2",
+            "label": "Tell your grown-up"
+          },
+          {
+            "id": "o3",
+            "label": "Pick one screen time to swap"
+          }
+        ]
+      },
+      "hint": "Read idea 5 again."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Nova is under the limit, feels well and did not skip anything today. Does Nova need to reduce screen time today?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes she does"
+          },
+          {
+            "id": "o2",
+            "label": "Not now"
+          },
+          {
+            "id": "o3",
+            "label": "Only on the weekend"
+          }
+        ]
+      },
+      "hint": "Was any answer a yes?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each unplugged activity.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Painting a picture on paper"
+          },
+          {
+            "id": "o2",
+            "label": "Watching a cartoon"
+          },
+          {
+            "id": "o3",
+            "label": "Playing hide and seek"
+          },
+          {
+            "id": "o4",
+            "label": "Helping set the table"
+          },
+          {
+            "id": "o5",
+            "label": "Drawing in a tablet app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Nova's limit is 40 minutes. On Friday Nova used 70 minutes. How many minutes over the limit is that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "30 minutes"
+          },
+          {
+            "id": "o2",
+            "label": "40 minutes"
+          },
+          {
+            "id": "o3",
+            "label": "110 minutes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Nova stays up with a tablet and cannot fall asleep. Which Do I Need Less question gets a yes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Minutes"
+          },
+          {
+            "id": "o2",
+            "label": "Body"
+          },
+          {
+            "id": "o3",
+            "label": "None of them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Number the steps of the Swap Plan in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Tell your grown-up your plan.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Pick one screen time to swap.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Put the device away and do it.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Choose an activity from your Unplug and Play list.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Nova wants to swap the after-dinner show. Which is a swap to an unplugged activity?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A different show"
+          },
+          {
+            "id": "o2",
+            "label": "A card game with Dad"
+          },
+          {
+            "id": "o3",
+            "label": "A game on Dad's phone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Where can Nova put the tablet to make the swap easier?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On the pillow"
+          },
+          {
+            "id": "o2",
+            "label": "In a drawer in another room"
+          },
+          {
+            "id": "o3",
+            "label": "On the lap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Before the swap Nova used 60 minutes. After the swap Nova used 45 minutes. How many fewer minutes is that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "15 minutes"
+          },
+          {
+            "id": "o2",
+            "label": "45 minutes"
+          },
+          {
+            "id": "o3",
+            "label": "105 minutes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Nova used 25 minutes today. The limit is 40, and Nova feels well. But Nova skipped reading time to finish a game. Does Nova need to reduce?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No because 25 is under the limit"
+          },
+          {
+            "id": "o2",
+            "label": "Yes because Missing out gets a yes"
+          },
+          {
+            "id": "o3",
+            "label": "No because Nova feels well"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Nova wrote six ideas: fly a kite, watch a kite video, bake muffins with Dad, read a paper comic book, play a tablet game, build a fort. How many of the six ideas are unplugged? Then write two unplugged activities for your own Unplug and Play list.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Unplugged ideas",
+        "writtenLabel": "Two activities for my Unplug and Play list"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "With your grown-up, list five things you like to do without a screen. Circle one on paper or type its name again. Which screen activity could it replace, and when?",
+      "data": {}
+    },
+    {
+      "id": "c-need-over",
+      "type": "choose-one",
+      "prompt": "Mia's family agreed on 30 minutes a day. Her timer chart for today says 50. What does that tell Mia?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "She went over her time"
+          },
+          {
+            "id": "o2",
+            "label": "She has time left"
+          },
+          {
+            "id": "o3",
+            "label": "She used no time at all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-need-sleep",
+      "type": "choose-one",
+      "prompt": "Jay plays on a tablet late each evening. In the morning he is too tired for school. What could help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Jay could stop much sooner"
+          },
+          {
+            "id": "o2",
+            "label": "Jay could play later"
+          },
+          {
+            "id": "o3",
+            "label": "Jay could add one more tablet game"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-need-miss",
+      "type": "choose-one",
+      "prompt": "Rosa gave up soccer and story hour all week so she could watch shows. Why should she cut back?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Her shows got shorter"
+          },
+          {
+            "id": "o2",
+            "label": "Her shows pushed out other things"
+          },
+          {
+            "id": "o3",
+            "label": "Her shows cost money"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-need-fine",
+      "type": "choose-one",
+      "prompt": "Cal's family agreed on 45 minutes. He used 25. He feels well, and he did not skip anything to use a screen. Should Cal cut back today?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes because he felt well the whole day"
+          },
+          {
+            "id": "o2",
+            "label": "No because all three answers are no"
+          },
+          {
+            "id": "o3",
+            "label": "Yes because he used a screen today"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-unp-which",
+      "type": "choose-one",
+      "prompt": "Which of these could Ada do with every device switched off?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Watching a block video"
+          },
+          {
+            "id": "o2",
+            "label": "Playing a block app"
+          },
+          {
+            "id": "o3",
+            "label": "Building a tall block fort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-unp-list",
+      "type": "choose-one",
+      "prompt": "Ty is adding to his Unplug and Play list. Which idea belongs there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Draw with chalk"
+          },
+          {
+            "id": "o2",
+            "label": "Draw in a phone app"
+          },
+          {
+            "id": "o3",
+            "label": "Draw on a tablet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-unp-rain",
+      "type": "choose-one",
+      "prompt": "It is raining. Uma wants to trade her show for something with no screen. Which fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A puzzle on a phone"
+          },
+          {
+            "id": "o2",
+            "label": "A puzzle on the floor"
+          },
+          {
+            "id": "o3",
+            "label": "A longer cartoon on TV"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-unp-not",
+      "type": "choose-one",
+      "prompt": "Wes wrote three ideas for after school. Which one still uses a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Reading a long paper book"
+          },
+          {
+            "id": "o2",
+            "label": "Jumping rope outside"
+          },
+          {
+            "id": "o3",
+            "label": "Watching videos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap-first",
+      "type": "choose-one",
+      "prompt": "Ned wants less screen time this week. What is a good way to begin?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick one more show to add"
+          },
+          {
+            "id": "o2",
+            "label": "Pick a bigger TV to buy"
+          },
+          {
+            "id": "o3",
+            "label": "Pick one show to trade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap-away",
+      "type": "choose-one",
+      "prompt": "Lena is about to paint in place of her show. Which spot keeps her tablet out of view and away from her paints?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On the table by her paints"
+          },
+          {
+            "id": "o2",
+            "label": "On the chair beside her"
+          },
+          {
+            "id": "o3",
+            "label": "In a closed drawer in another room"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap-who",
+      "type": "choose-one",
+      "prompt": "Omar made a plan to trade one show for a walk. Who should hear his plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "His tablet battery"
+          },
+          {
+            "id": "o2",
+            "label": "His grown-up"
+          },
+          {
+            "id": "o3",
+            "label": "His high score"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap-smaller",
+      "type": "choose-one",
+      "prompt": "Pia watches three shows each day. Every show is ten minutes long. She wants to cut back. Which plan lowers her screen time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Watch two shows and then paint"
+          },
+          {
+            "id": "o2",
+            "label": "Watch four shows and then nap"
+          },
+          {
+            "id": "o3",
+            "label": "Watch three shows on big tablets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chg-over",
+      "type": "choose-one",
+      "prompt": "Gia's family agreed on 30 minutes. Gia used 45. How far past the agreed time did she go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "45 minutes"
+          },
+          {
+            "id": "o2",
+            "label": "75 minutes"
+          },
+          {
+            "id": "o3",
+            "label": "15 minutes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chg-goal",
+      "type": "choose-one",
+      "prompt": "Abe used 60 minutes on Monday. His goal for Tuesday is 20 minutes less. What is his goal?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "60 minutes"
+          },
+          {
+            "id": "o2",
+            "label": "80 minutes"
+          },
+          {
+            "id": "o3",
+            "label": "40 minutes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chg-trend",
+      "type": "choose-one",
+      "prompt": "Fay's chart says 50 minutes on Monday, 35 on Tuesday and 20 on Wednesday. What is happening to her screen time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is up"
+          },
+          {
+            "id": "o2",
+            "label": "It is going down each day"
+          },
+          {
+            "id": "o3",
+            "label": "It is staying the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chg-swap",
+      "type": "choose-one",
+      "prompt": "Kai planned 50 minutes of shows. He trades a 20-minute show for a bike ride. What is his screen time now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "30 minutes"
+          },
+          {
+            "id": "o2",
+            "label": "70 minutes"
+          },
+          {
+            "id": "o3",
+            "label": "50 minutes"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "do-i-need-less": [
+      "c-need-over",
+      "c-need-sleep",
+      "c-need-miss",
+      "c-need-fine"
+    ],
+    "unplugged-or-not": [
+      "c-unp-which",
+      "c-unp-list",
+      "c-unp-rain",
+      "c-unp-not"
+    ],
+    "swap-plan": [
+      "c-swap-first",
+      "c-swap-away",
+      "c-swap-who",
+      "c-swap-smaller"
+    ],
+    "count-the-change": [
+      "c-chg-over",
+      "c-chg-goal",
+      "c-chg-trend",
+      "c-chg-swap"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "do-i-need-less",
+          "count": 2
+        },
+        {
+          "pool": "unplugged-or-not",
+          "count": 2
+        },
+        {
+          "pool": "swap-plan",
+          "count": 2
+        },
+        {
+          "pool": "count-the-change",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "do-i-need-less",
+          "count": 1
+        },
+        {
+          "pool": "unplugged-or-not",
+          "count": 1
+        },
+        {
+          "pool": "swap-plan",
+          "count": 1
+        },
+        {
+          "pool": "count-the-change",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

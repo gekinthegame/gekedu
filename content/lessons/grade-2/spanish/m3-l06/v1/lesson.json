@@ -1,0 +1,876 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l06",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 6,
+  "title": "Statement, Question or Exclamation?",
+  "skillId": "g2.spanish.nm.statements_questions_exclamations",
+  "standard": "spanish/WL.K12.NM.3.8",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip hears El gato canta three ways. Once a friend is giving news. Once the friend wants an answer. Once the friend can hardly believe it!"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Listen to Spanish. Tell whether the speaker is giving information, asking a question or showing strong feeling. Show what the message means. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use the printed lines to practice. For listening, turn the page over and hear the whole message.",
+          "Choose three signals. A flat hand could mean telling, a cupped ear could mean asking and open hands could mean strong feeling. Use your own signals or words."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "el gato canta",
+        "meaning": "the cat sings, el GAH-toh KAHN-tah"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el perro corre",
+        "meaning": "the dog runs, el PEH-rroh KOH-rreh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "la rana salta",
+        "meaning": "the frog jumps, lah RAH-nah SAHL-tah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "el pato nada",
+        "meaning": "the duck swims, el PAH-toh NAH-dah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Listen for the job the words do. A voice can change the meaning even when the words stay the same."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "El gato canta. A statement tells something. In this example a friend calmly reports that the cat sings.",
+          "¿El gato canta? A question asks something. This time your friend wants to know if the cat sings.",
+          "¡El gato canta! An exclamation shows strong feeling. Imagine the surprise of hearing a cat sing."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "When you read, look at the marks at both ends. When you listen, notice the voice and the whole message. A question can sound different across speakers. Loudness alone cannot tell you the job."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Hear El perro corre as ordinary news."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Show your telling sign."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Explain that the dog runs."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The speaker gives you information."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Now hear ¿El perro corre? asked by someone who cannot see the dog."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Show your asking sign."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "If you see it running, you can answer Sí, or yes."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The speaker wants to know if the dog runs."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Amazed by a fast frog, a friend says ¡La rana salta!"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Show your feeling sign."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Tell what amazed the friend."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The frog jumps. The speaker reacts to it."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "El gato canta. Read this as a calm report. What is its job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "to ask"
+          },
+          {
+            "id": "o2",
+            "label": "to tell"
+          },
+          {
+            "id": "o3",
+            "label": "to show surprise"
+          }
+        ]
+      },
+      "hint": "Think about an ordinary report."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "¿El pato nada? What would the speaker like?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an answer"
+          },
+          {
+            "id": "o2",
+            "label": "a louder sound"
+          },
+          {
+            "id": "o3",
+            "label": "a new animal"
+          }
+        ]
+      },
+      "hint": "Notice the paired question marks."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "¡El perro corre! Your friend is amazed. Which kind of message fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "statement"
+          },
+          {
+            "id": "o2",
+            "label": "question"
+          },
+          {
+            "id": "o3",
+            "label": "exclamation"
+          }
+        ]
+      },
+      "hint": "Think about surprise."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which animal do you hear about in La rana salta?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a cat"
+          },
+          {
+            "id": "o2",
+            "label": "a duck"
+          },
+          {
+            "id": "o3",
+            "label": "a frog"
+          }
+        ]
+      },
+      "hint": "Use the word list."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Choose the line that simply reports the duck's action.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿El pato nada?"
+          },
+          {
+            "id": "o2",
+            "label": "¡El pato nada!"
+          },
+          {
+            "id": "o3",
+            "label": "El pato nada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Your partner asks ¿La rana salta? What are they asking about?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a frog jumping"
+          },
+          {
+            "id": "o2",
+            "label": "a dog running"
+          },
+          {
+            "id": "o3",
+            "label": "a cat singing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Select both lines written as questions.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El perro corre."
+          },
+          {
+            "id": "o2",
+            "label": "¡La rana salta!"
+          },
+          {
+            "id": "o3",
+            "label": "El gato canta."
+          },
+          {
+            "id": "o4",
+            "label": "¿El gato canta?"
+          },
+          {
+            "id": "o5",
+            "label": "¿El pato nada?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which line shows a surprised reaction to a singing cat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡El gato canta!"
+          },
+          {
+            "id": "o2",
+            "label": "El gato canta."
+          },
+          {
+            "id": "o3",
+            "label": "¿El gato canta?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "El perro corre. What information do you get?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the dog swims"
+          },
+          {
+            "id": "o2",
+            "label": "the dog runs"
+          },
+          {
+            "id": "o3",
+            "label": "the cat jumps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "You hear a quiet voice full of wonder. Can it still be an exclamation?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "no, it has to be loud"
+          },
+          {
+            "id": "o2",
+            "label": "yes, feeling can be quiet"
+          },
+          {
+            "id": "o3",
+            "label": "no, quiet always means asking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "You hear a request to know if the cat sings. What can you do if you know it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "answer Sí"
+          },
+          {
+            "id": "o2",
+            "label": "ask about a fish"
+          },
+          {
+            "id": "o3",
+            "label": "point only to the dog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "El pato nada. ¡El pato nada! What changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the action"
+          },
+          {
+            "id": "o2",
+            "label": "the speaker's feeling"
+          },
+          {
+            "id": "o3",
+            "label": "the animal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "A speaker tells you the frog jumps, asks if it jumps, then reacts with surprise. How many of these three turns ask for information? Explain what changes even when the Spanish words stay the same.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Asking turns",
+        "writtenLabel": "What the speaker means"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Hide the page. Listen to six messages. Signal each speaker's purpose. Show the animal and action each time. Explain how two turns using the same words felt different.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Have a partner give a calm report and a surprised reaction about a running dog at the same volume. Show what each means.",
+      "data": {}
+    },
+    {
+      "id": "c-news",
+      "type": "choose-one",
+      "prompt": "A friend tells the class in a plain voice that a dog runs. Which written version fits that job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El perro corre."
+          },
+          {
+            "id": "o2",
+            "label": "¿El perro corre?"
+          },
+          {
+            "id": "o3",
+            "label": "¡El perro corre!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "La rana salta. What does this report tell Pip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a duck swims"
+          },
+          {
+            "id": "o2",
+            "label": "a frog jumps"
+          },
+          {
+            "id": "o3",
+            "label": "a dog runs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-speaker",
+      "type": "choose-one",
+      "prompt": "Pip shares a fact about his pet without waiting for an answer or showing excitement. Name that kind of message.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an exclamation"
+          },
+          {
+            "id": "o2",
+            "label": "a question"
+          },
+          {
+            "id": "o3",
+            "label": "a statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find",
+      "type": "choose-one",
+      "prompt": "Which note gives plain news about a cat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El pato nada."
+          },
+          {
+            "id": "o2",
+            "label": "El gato canta."
+          },
+          {
+            "id": "o3",
+            "label": "La rana salta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reply",
+      "type": "choose-one",
+      "prompt": "A partner cannot see the water and says ¿El pato nada? What would a yes settle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "if the cat runs"
+          },
+          {
+            "id": "o2",
+            "label": "if the duck swims"
+          },
+          {
+            "id": "o3",
+            "label": "if the dog jumps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-help",
+      "type": "choose-one",
+      "prompt": "A child on the phone wants to find out if a dog runs. Which words and marks fit this request?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿El pato nada?"
+          },
+          {
+            "id": "o2",
+            "label": "¿El gato canta?"
+          },
+          {
+            "id": "o3",
+            "label": "¿El perro corre?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ask",
+      "type": "choose-one",
+      "prompt": "Mia genuinely wants to find out something and waits for an answer. Which job is her voice doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "asking"
+          },
+          {
+            "id": "o2",
+            "label": "reporting"
+          },
+          {
+            "id": "o3",
+            "label": "reacting in wonder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-no",
+      "type": "choose-one",
+      "prompt": "Someone asks if a frog jumps. You know it does not. Which reply answers directly?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡El gato canta!"
+          },
+          {
+            "id": "o2",
+            "label": "Sí."
+          },
+          {
+            "id": "o3",
+            "label": "No."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-feel",
+      "type": "choose-one",
+      "prompt": "A child whispers ¡El pato nada! with delight. What does the voice add to the swimming news?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "strong feeling"
+          },
+          {
+            "id": "o2",
+            "label": "a second swimmer"
+          },
+          {
+            "id": "o3",
+            "label": "a request for help"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-surprise",
+      "type": "choose-one",
+      "prompt": "Pip sees a tiny frog leap far. Which line could show his amazement at that jump?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡La rana salta!"
+          },
+          {
+            "id": "o2",
+            "label": "¡El perro corre!"
+          },
+          {
+            "id": "o3",
+            "label": "¡El gato canta!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-loud",
+      "type": "choose-one",
+      "prompt": "One speaker shouts to be heard across a field. You only know the volume. What else do you need to decide the purpose?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "what color the dog is"
+          },
+          {
+            "id": "o2",
+            "label": "how the message sounds and what it says"
+          },
+          {
+            "id": "o3",
+            "label": "how wide the field is"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-kind",
+      "type": "choose-one",
+      "prompt": "Your sister gasps with happy surprise about a singing pet. Which kind of message expresses her strong feeling?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "statement"
+          },
+          {
+            "id": "o2",
+            "label": "question"
+          },
+          {
+            "id": "o3",
+            "label": "exclamation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same",
+      "type": "choose-one",
+      "prompt": "Compare ¿El perro corre? with ¡El perro corre! What stays the same in the two lines?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the animal and action"
+          },
+          {
+            "id": "o2",
+            "label": "the marks at both ends"
+          },
+          {
+            "id": "o3",
+            "label": "the speaker's purpose"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first",
+      "type": "choose-one",
+      "prompt": "A listener hears a question followed by a report. When does the speaker seek an answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in the first turn"
+          },
+          {
+            "id": "o2",
+            "label": "in the last turn"
+          },
+          {
+            "id": "o3",
+            "label": "in both turns"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-job",
+      "type": "choose-one",
+      "prompt": "A calm voice tells Pip about a duck. A second voice asks about a cat. Which message is ordinary news?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both"
+          },
+          {
+            "id": "o2",
+            "label": "the first"
+          },
+          {
+            "id": "o3",
+            "label": "the second"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-change",
+      "type": "choose-one",
+      "prompt": "Two speakers use the words el gato canta. The first wants to know if it is true. The second is amazed. Who is looking for a yes or no reply?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "neither one"
+          },
+          {
+            "id": "o2",
+            "label": "the one reacting"
+          },
+          {
+            "id": "o3",
+            "label": "the one asking"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "statements": [
+      "c-news",
+      "c-read",
+      "c-speaker",
+      "c-find"
+    ],
+    "questions": [
+      "c-reply",
+      "c-help",
+      "c-ask",
+      "c-no"
+    ],
+    "exclamations": [
+      "c-feel",
+      "c-surprise",
+      "c-loud",
+      "c-kind"
+    ],
+    "meaning": [
+      "c-same",
+      "c-first",
+      "c-job",
+      "c-change"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "statements",
+          "count": 2
+        },
+        {
+          "pool": "questions",
+          "count": 2
+        },
+        {
+          "pool": "exclamations",
+          "count": 2
+        },
+        {
+          "pool": "meaning",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "statements",
+          "count": 1
+        },
+        {
+          "pool": "questions",
+          "count": 1
+        },
+        {
+          "pool": "exclamations",
+          "count": 1
+        },
+        {
+          "pool": "meaning",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

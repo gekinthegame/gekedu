@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l08",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 8,
+  "title": "Join In: Songs, Games and Dances",
+  "skillId": "g2.spanish.nm.take_part_in_cultural_activities",
+  "standard": "spanish/WL.K12.NM.6.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.6.1"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila has a folded paper marker. Can she travel to 10 and back without landing on its space?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Play a short tabletop version of mundo with a partner. Take a real turn and use a Spanish turn signal. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Ask an adult to help draw ten large boxes in one row on paper. Write 1 to 10 in order.",
+          "Fold a paper marker smaller than a box. Sit with a partner. Start just before 1."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "mundo",
+        "meaning": "a name for this game in Peru, MOON-doh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "mi turno",
+        "meaning": "my turn, mee TOOR-noh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "tu turno",
+        "meaning": "your turn, too TOOR-noh"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "la ficha",
+        "meaning": "the marker, lah FEE-chah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "A school reading from Peru describes mundo. Players hop along numbered spaces. They skip a marked space and pick up the marker on the way back. Similar games have other names too."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Our desk version uses a straight row and finger hops. Take turns. Say or point to mi turno. Slide the marker toward 1. If it touches a line or misses, lift it and give your partner a try.",
+          "If it lands inside, leave it there. Tap the boxes in order to 10. Skip the marked box. Touching a line ends the try.",
+          "Come back in reverse order. Stop just before the marked box. Pick up the marker and skip that box on the way home.",
+          "Pass the marker with tu turno. Clear the row after each try. After both try 1, both try 2. We stop there."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Home is just before 1. Direct a helper by voice, touch or pointing if you like. Choose when to stop, skip and pick up. If you miss, try again after your partner."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "You are first to try box 1."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Signal mi turno. Slide the marker inside 1."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Begin the trip by tapping 2, then 3."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. You leave the marked box alone."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Your paper touches an edge."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Clear the strip."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Signal tu turno."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Your partner gets a try."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "This time 2 is marked."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Travel from home to 1, then 3 through 10."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Return one box at a time to 3. Take the marker, then tap 1 and go home."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Box 2 gets skipped both ways."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which Spanish signal means it is my turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tu turno"
+          },
+          {
+            "id": "o2",
+            "label": "mi turno"
+          },
+          {
+            "id": "o3",
+            "label": "la ficha"
+          }
+        ]
+      },
+      "hint": "Think of which little word means my."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which box is the first target?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "10"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      },
+      "hint": "Check where the first slide goes."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "The marker is inside 1. Where is the first tap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "10"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      },
+      "hint": "Avoid the occupied box."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "How can I offer my partner a try?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mi turno"
+          },
+          {
+            "id": "o2",
+            "label": "tu turno"
+          },
+          {
+            "id": "o3",
+            "label": "la ficha"
+          }
+        ]
+      },
+      "hint": "Look for the phrase that means your turn."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which game did the reading from Peru describe?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mundo"
+          },
+          {
+            "id": "o2",
+            "label": "tag"
+          },
+          {
+            "id": "o3",
+            "label": "chess"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "In the desk version a slide stops on a line. What now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clear and switch"
+          },
+          {
+            "id": "o2",
+            "label": "start tapping"
+          },
+          {
+            "id": "o3",
+            "label": "slide again right away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick both changes we made for desk play.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "remove all numbers"
+          },
+          {
+            "id": "o2",
+            "label": "use finger taps"
+          },
+          {
+            "id": "o3",
+            "label": "skip the return trip"
+          },
+          {
+            "id": "o4",
+            "label": "stop after two targets"
+          },
+          {
+            "id": "o5",
+            "label": "play without a partner"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "With the marker on 2, what is the next tap after 1 going out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "At which number do you turn around?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9"
+          },
+          {
+            "id": "o2",
+            "label": "10"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which box do you tap right after 10 on the return trip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "9"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which label names the object you slide?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mi turno"
+          },
+          {
+            "id": "o2",
+            "label": "tu turno"
+          },
+          {
+            "id": "o3",
+            "label": "la ficha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "How can you join if you want someone else to move the paper?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "direct your own moves"
+          },
+          {
+            "id": "o2",
+            "label": "only watch a turn"
+          },
+          {
+            "id": "o3",
+            "label": "let them choose for you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "The marker is inside 2. Which number do you stop on to collect it on the way back? Explain your next move.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Pickup spot",
+        "writtenLabel": "Next move"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Play the desk version with a partner. Show how you take and give a turn. Record a move you really made or directed.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Play another round with the other person going first. What part of mundo stayed the same?",
+      "data": {}
+    },
+    {
+      "id": "c-country",
+      "type": "choose-one",
+      "prompt": "A friend asks where the school account of this numbered game came from. Choose its country.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Chile"
+          },
+          {
+            "id": "o2",
+            "label": "Spain"
+          },
+          {
+            "id": "o3",
+            "label": "Peru"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-game",
+      "type": "choose-one",
+      "prompt": "A visitor reads the Spanish name mundo on our activity card. What will the group do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sing"
+          },
+          {
+            "id": "o2",
+            "label": "play"
+          },
+          {
+            "id": "o3",
+            "label": "dance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-foot",
+      "type": "choose-one",
+      "prompt": "How do players move in the version from the school reading before our desk changes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "use finger taps"
+          },
+          {
+            "id": "o2",
+            "label": "slide chairs"
+          },
+          {
+            "id": "o3",
+            "label": "hop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-keep",
+      "type": "choose-one",
+      "prompt": "Which part did the short version keep from the longer one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "skip a marked space"
+          },
+          {
+            "id": "o2",
+            "label": "use only fingers"
+          },
+          {
+            "id": "o3",
+            "label": "stop after two targets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-paper",
+      "type": "choose-one",
+      "prompt": "A partner asks for la ficha during setup. What can you hand over?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a chair"
+          },
+          {
+            "id": "o2",
+            "label": "the entire board"
+          },
+          {
+            "id": "o3",
+            "label": "the folded paper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-land",
+      "type": "choose-one",
+      "prompt": "Which slide to the first target lets you start moving?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "inside 3"
+          },
+          {
+            "id": "o2",
+            "label": "inside 1"
+          },
+          {
+            "id": "o3",
+            "label": "touching a border"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-edge",
+      "type": "choose-one",
+      "prompt": "Your finger touches a border while tapping. Who takes the next try?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "your partner"
+          },
+          {
+            "id": "o2",
+            "label": "you"
+          },
+          {
+            "id": "o3",
+            "label": "both players together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next",
+      "type": "choose-one",
+      "prompt": "Both players have tried the first target. Where do they aim now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-back",
+      "type": "choose-one",
+      "prompt": "On the way home, you just tapped 7. What comes next if 1 holds the marker?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "8"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-skip",
+      "type": "choose-one",
+      "prompt": "Your first target is marked. Name the spot to tap after 2 on the way out.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-lift",
+      "type": "choose-one",
+      "prompt": "Your marker sits inside 1. On the return, which box is the last stop before home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-start",
+      "type": "choose-one",
+      "prompt": "The marker covers 2. As you leave home, which number do you touch before passing over the paper?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-me",
+      "type": "choose-one",
+      "prompt": "A friend passes you the marker. Signal in Spanish that you are ready to take your try.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mi turno"
+          },
+          {
+            "id": "o2",
+            "label": "tu turno"
+          },
+          {
+            "id": "o3",
+            "label": "la ficha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-you",
+      "type": "choose-one",
+      "prompt": "Which phrase invites the other player to begin?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la ficha"
+          },
+          {
+            "id": "o2",
+            "label": "mi turno"
+          },
+          {
+            "id": "o3",
+            "label": "tu turno"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-show",
+      "type": "choose-one",
+      "prompt": "A helper moves the marker. Which action shows the child is playing too?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "watching the marker"
+          },
+          {
+            "id": "o2",
+            "label": "calling the next number"
+          },
+          {
+            "id": "o3",
+            "label": "describing the game"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fair",
+      "type": "choose-one",
+      "prompt": "Two players decide who will start. What should the other player get after that first try?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a new paper strip"
+          },
+          {
+            "id": "o2",
+            "label": "the next try"
+          },
+          {
+            "id": "o3",
+            "label": "the right to skip all boxes"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "game": [
+      "c-country",
+      "c-game",
+      "c-foot",
+      "c-keep"
+    ],
+    "marker": [
+      "c-paper",
+      "c-land",
+      "c-edge",
+      "c-next"
+    ],
+    "route": [
+      "c-back",
+      "c-skip",
+      "c-lift",
+      "c-start"
+    ],
+    "turn": [
+      "c-me",
+      "c-you",
+      "c-show",
+      "c-fair"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "game",
+          "count": 2
+        },
+        {
+          "pool": "marker",
+          "count": 2
+        },
+        {
+          "pool": "route",
+          "count": 2
+        },
+        {
+          "pool": "turn",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "game",
+          "count": 1
+        },
+        {
+          "pool": "marker",
+          "count": 1
+        },
+        {
+          "pool": "route",
+          "count": 1
+        },
+        {
+          "pool": "turn",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

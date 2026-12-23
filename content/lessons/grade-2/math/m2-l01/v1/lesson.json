@@ -1,0 +1,724 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m2-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "map": 2,
+  "position": 1,
+  "title": "Sprocket Lab Gear Bins: Adding & Subtracting Whole Numbers Within 100",
+  "skillId": "g2.math.nso.add_sub_within_100",
+  "standard": "math/MA.2.NSO.2.3",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1",
+    "math/MA.2.NSO.1.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.3.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "At Sprocket Lab, Beeper the helper robot unpacks 10-Gear Bundles (tens) and Single Gears (ones) — plus 100-Gear Crates for full-hundred loads — so young inventors can build a sturdy new robot in time for the Invention Fair! You do not need to play any video game to complete this lesson: every regrouping strategy for adding and subtracting whole numbers within 100 is taught step by step right on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can reliably add two whole numbers with sums up to 100 and subtract whole numbers up to 100 — including bundling 10 ones into a new ten, unbundling a ten into 10 ones, and unbundling 100 into 9 tens and 10 ones!"
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "10 Single Gears bundle together to make 1 Ten-Bundle (10 ones = 1 ten), and 10 Ten-Bundles make 1 Hundred-Crate (10 tens = 100).",
+          "Addition and subtraction are inverse partners: if 83 - 47 = 36, then 47 + 36 must equal 83!"
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Compose (Bundle) a Ten",
+        "meaning": "When ones add up to 10 or more (like 6 + 8 = 14), trade 10 ones for 1 new ten and keep the leftover ones (1 ten + 4 ones)."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Decompose (Unbundle) a Ten",
+        "meaning": "When there are not enough ones to subtract (like 3 ones - 7 ones in 83 - 47), trade 1 ten for 10 ones (8 tens 3 ones -> 7 tens 13 ones)."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Unbundling 100 Across Zeros",
+        "meaning": "Trade 100 into 10 tens, then trade 1 ten into 10 ones: 100 = 9 tens + 10 ones (90 + 10)!"
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Inverse Check",
+        "meaning": "Add your difference + the subtracted part to verify you get the starting whole."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. Optional: bundles of 10 and single ones to move with your hands, such as 10 toothpicks or paper strips held with a rubber band for each ten, and coins or beans for the ones. You can also draw them."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Three Reliable Workshop Strategies Within 100"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Adding With Partial Sums & Bundling a New Ten (36 + 28). Add tens with tens (30 + 20 = 50) and ones with ones (6 + 8 = 14). Because 14 ones is 1 ten and 4 ones, bundle those 10 ones into 1 new Ten-Bundle: 50 + 10 + 4 = 64! You can also hop on an open number line: start at 36, jump +20 to 56, jump +4 to make 60, and jump +4 more to land on 64."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Subtracting by Unbundling 1 Ten Into 10 Ones (83 - 47). In 83 - 47, look at the ones first: we have 3 ones and need to take away 7 ones. Never flip 3 - 7 into 7 - 3! Instead, unbundle 1 of the 8 tens into 10 ones so 83 becomes 7 tens and 13 ones (70 + 13). Now subtract tens (70 - 40 = 30) and ones (13 - 7 = 6) to get 36!"
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Subtracting From 100 Without Getting Tricked by Zeros (100 - 36). 100 is 10 tens. Unbundle 1 of those 10 tens into 10 ones! That turns 100 into 9 tens and 10 ones (90 + 10). Now subtracting 36 (3 tens and 6 ones) is crystal clear: 9 tens - 3 tens = 6 tens (60), and 10 ones - 6 ones = 4 ones -> 64!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Adding Two Gear Loads With Regrouping (36 + 28). The robot arm needs 36 gears and the robot leg needs 28 gears. How many gears in all?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Break into tens and ones: 36 = 30 + 6, and 28 = 20 + 8."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Add tens: 30 + 20 = 50 (5 Ten-Bundles). Add ones: 6 + 8 = 14 (14 Single Gears).",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 5,
+          "ones": 14,
+          "description": "Base-ten blocks: 5 tens and 14 ones."
+        }
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Bundle 10 ones into 1 new Ten-Bundle: 50 + 14 = 50 + 10 + 4 = 64 gears!",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 6,
+          "ones": 4,
+          "description": "Base-ten blocks: 6 tens and 4 ones."
+        }
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Trading 10 single gears for 1 Ten-Bundle keeps the exact same total while putting every place in standard form."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Unbundling a Ten to Subtract (83 - 47). The new robot needs 83 gears total. The morning team already fitted 47. How many more gears are needed?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Check ones: 3 ones is less than 7 ones, so unbundle 8 tens 3 ones -> 7 tens and 13 ones.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 7,
+          "ones": 13,
+          "description": "Base-ten blocks: 7 tens and 13 ones."
+        }
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Subtract tens: 7 tens - 4 tens = 3 tens (30). Subtract ones: 13 ones - 7 ones = 6 ones."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Combine: 30 + 6 = 36 gears! Check with addition: 47 + 36 = 70 + 13 = 83."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: 7 tens + 13 ones still equals 83, giving us enough ones to subtract 7 cleanly."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Subtracting From 100 Across Zeros (100 - 36). A full 100-Gear Crate sits on the workbench. Beeper sends 36 gears to the paint station. How many stay on the workbench?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Trade 100 into 10 Ten-Bundles, then unbundle 1 Ten-Bundle into 10 Single Gears: 100 = 9 tens + 10 ones.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 9,
+          "ones": 10,
+          "description": "Base-ten blocks: 9 tens and 10 ones."
+        }
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Subtract 3 tens and 6 ones: (9 tens - 3 tens) = 6 tens; (10 ones - 6 ones) = 4 ones -> 64 gears!"
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: 90 + 10 = 100, so neither place has a zero blocking subtraction!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Add 47 + 26 by breaking into tens and ones: write the final sum.",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "40 + 20 = 60, and 7 + 6 = 13 (1 new ten and 3 ones). Combine 60 + 13!"
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Unbundle 1 ten to subtract: 74 - 38 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Trade 7 tens 4 ones into 6 tens and 14 ones. Then find (6 tens - 3 tens) and (14 ones - 8 ones)."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "Unbundle 100 into 9 tens and 10 ones to solve: 100 - 58 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "9 tens - 5 tens = 4 tens, and 10 ones - 8 ones = 2 ones."
+    },
+    {
+      "id": "gp4",
+      "type": "number-entry",
+      "prompt": "Missing Gear Load: 39 + [ ? ] = 85. Find the missing number of gears!",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Count up from 39 to 85 (39 + 1 -> 40, then + 45 -> 85) or subtract 85 - 39."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Solve: 58 + 35 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Exact-Ten Sum! Solve: 29 + 41 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Full-Crate Sum! Solve: 64 + 36 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Solve: 91 - 46 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Subtracting From a Decade! Solve: 70 - 27 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Subtracting From 100! Solve: 100 - 73 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-many",
+      "prompt": "Gear Check! Circle or select ALL expressions below that equal 64:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "38 + 26"
+          },
+          {
+            "id": "o2",
+            "label": "92 - 28"
+          },
+          {
+            "id": "o3",
+            "label": "47 + 27"
+          },
+          {
+            "id": "o4",
+            "label": "100 - 36"
+          },
+          {
+            "id": "o5",
+            "label": "81 - 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "multi-field",
+      "prompt": "Solve & Check With Addition! (a) Find 82 - 49 = [ ? ], and (b) write the addition equation that proves your answer is right.",
+      "data": {
+        "fields": [
+          {
+            "id": "difference",
+            "label": "(a) The difference",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "check",
+            "label": "(b) The addition equation (part + part = whole)",
+            "kind": "equation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Spot the Mistake! Young inventor Sam tried to solve 72 - 38. He did 7 tens - 3 tens = 4 tens and flipped the ones to 8 - 2 = 6, writing 46. Find the true answer to 72 - 38, and explain using tens and ones why flipping 2 - 8 into 8 - 2 does not work.",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "The true answer to 72 - 38",
+        "writtenLabel": "Explain with tens and ones why flipping 2 - 8 into 8 - 2 does not work"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional Workshop Challenge: Find two different 2-digit numbers that are NOT multiples of 10 (no 0 in the ones place!) whose sum is exactly 100!",
+      "data": {}
+    }
+  ],
+  "families": [
+    {
+      "id": "add",
+      "type": "number-entry",
+      "prompt": "Solve: {a} + {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 37,
+            "b": 15
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 59,
+            "b": 16
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 57,
+            "b": 37
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 48,
+            "b": 48
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 18,
+            "b": 59
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 79,
+            "b": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "subtract",
+      "type": "number-entry",
+      "prompt": "Solve: {a} - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 61,
+            "b": 24
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 71,
+            "b": 55
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 94,
+            "b": 79
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 86,
+            "b": 18
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 62,
+            "b": 44
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 95,
+            "b": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-100",
+      "type": "number-entry",
+      "prompt": "Solve: 100 - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "b": 21
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "b": 32
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "b": 63
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "b": 24
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "b": 48
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "b": 77
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-addend",
+      "type": "number-entry",
+      "prompt": "Find the missing number: {a} + [ ? ] = {c}",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 15,
+            "c": 63
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 48,
+            "c": 71
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 57,
+            "c": 75
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 16,
+            "c": 94
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 59,
+            "c": 96
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 37,
+            "c": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "solve-and-check",
+      "type": "multi-field",
+      "prompt": "Solve {a} - {b}. Then write the addition equation that checks your answer.",
+      "data": {
+        "fields": [
+          {
+            "id": "difference",
+            "label": "(a) The difference",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "check",
+            "label": "(b) The addition equation (part + part = whole)",
+            "kind": "equation"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 66,
+            "b": 48
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 87,
+            "b": 69
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 97,
+            "b": 18
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 31,
+            "b": 16
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "add": [
+      "add/r1",
+      "add/r2",
+      "add/r3",
+      "add/r4",
+      "add/r5",
+      "add/r6"
+    ],
+    "subtract": [
+      "subtract/r1",
+      "subtract/r2",
+      "subtract/r3",
+      "subtract/r4",
+      "subtract/r5",
+      "subtract/r6"
+    ],
+    "from-100": [
+      "from-100/r1",
+      "from-100/r2",
+      "from-100/r3",
+      "from-100/r4",
+      "from-100/r5",
+      "from-100/r6"
+    ],
+    "missing-addend": [
+      "missing-addend/r1",
+      "missing-addend/r2",
+      "missing-addend/r3",
+      "missing-addend/r4",
+      "missing-addend/r5",
+      "missing-addend/r6"
+    ],
+    "solve-and-check": [
+      "solve-and-check/r1",
+      "solve-and-check/r2",
+      "solve-and-check/r3",
+      "solve-and-check/r4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add",
+          "count": 2
+        },
+        {
+          "pool": "subtract",
+          "count": 2
+        },
+        {
+          "pool": "from-100",
+          "count": 1
+        },
+        {
+          "pool": "missing-addend",
+          "count": 2
+        },
+        {
+          "pool": "solve-and-check",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add",
+          "count": 1
+        },
+        {
+          "pool": "from-100",
+          "count": 1
+        },
+        {
+          "pool": "missing-addend",
+          "count": 1
+        },
+        {
+          "pool": "solve-and-check",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,929 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m1-l02",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "map": 1,
+  "position": 2,
+  "title": "Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways",
+  "skillId": "g2.math.nso.compose_decompose_1000",
+  "standard": "math/MA.2.NSO.1.2",
+  "prerequisites": [
+    "math/MA.2.NSO.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1",
+    "math/MA.K12.MTR.4.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Inside the East Wing of Skybridge City's Number Forge sits Nova's favorite invention: the Split-Beam! Sometimes a supply chute is jammed and cannot drop enough Hundred-Flats. With the Split-Beam, Nova trades 1 Hundred-Flat for 10 Ten-Rods (or 1 Ten-Rod for 10 One-Units) so the total power stays the exact same! Everything you need to learn this skill—with objects, quick math drawings, and equations—is taught step by step right here."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can put together (compose) and break apart (decompose) three-digit numbers in more than one way using hundreds, tens, and ones—and show my thinking with objects, math drawings, and equations!"
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "1 Hundred-Flat = 100, 1 Ten-Rod = 10, and 1 One-Unit = 1 (from Lesson M1-L01).",
+          "10 Ones equal 1 Ten (10 = 10), and 10 Tens equal 1 Hundred (100 = 100)."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Compose",
+        "meaning": "Put hundreds, tens, and ones together to find the total number."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Decompose",
+        "meaning": "Break a number apart into hundreds, tens, and ones."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Regroup (Fair Trade)",
+        "meaning": "Trade 1 hundred for 10 tens (or 1 ten for 10 ones)—or bundle 10 smaller units into 1 larger unit—without changing the total value."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Equation",
+        "meaning": "A math sentence with an equals sign (=) showing both sides have the same value, such as 200 + 140 + 2 = 342."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil and hands-on objects in 3 sizes: large squares or index cards for 100s, toothpicks or pencils for 10s, coins or beans for 1s. You can also draw them."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "The Split-Beam Secret: Fair Trades Keep the Same Total!"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Two Fair-Trade Rules. Whenever you trade 1 Hundred-Flat for 10 Ten-Rods, you did NOT add or lose any cubes—10 tens is still worth 100! And whenever you trade 1 Ten-Rod for 10 One-Units, 10 ones is still worth 10! You can also trade backward by bundling 10 ones into 1 ten, or 10 tens into 1 hundred."
+      },
+      {
+        "id": "t-trades",
+        "kind": "list",
+        "items": [
+          "1 Hundred-Flat (a Square) trades for 10 Ten-Rods (10 Lines). Both are worth 100.",
+          "1 Ten-Rod (a Line) trades for 10 One-Units (10 Dots). Both are worth 10."
+        ]
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Fast Skybridge Math Shorthand Drawings. Mathematicians do not draw 100 tiny little squares every time! Use Nova's quick shorthand: draw a Square [ ] for 100, a straight Tall Line | for 10, and a solid Dot * for 1. Group ten tall lines or ten dots in neat 5-and-5 rows so they are super easy to count!"
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Hands-On Object Warm-Up (Do This With Objects!). Start: place 2 Hundred-Squares, 3 Ten-Sticks, and 4 One-Dots on your desk to show 234.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 2,
+          "tens": 3,
+          "ones": 4,
+          "description": "Base-ten blocks: 2 hundreds, 3 tens and 4 ones."
+        }
+      },
+      {
+        "id": "t-idea3b",
+        "kind": "text",
+        "text": "After the trade: slide 1 Hundred-Square off and replace it with 10 Ten-Sticks. Now you have 1 hundred, 13 tens and 4 ones. Count your total value: 100 + 130 + 4 = 234! Same power, brand-new way to build it!",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 1,
+          "tens": 13,
+          "ones": 4,
+          "description": "Base-ten blocks: 1 hundred, 13 tens and 4 ones."
+        }
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Decomposing 342 in Three Different Ways. Nova needs a 342 Power Core. Look at three equal ways to build, draw, and write 342:"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Way A (Standard Place-Value Build): 3 Squares, 4 Lines, 2 Dots. 300 + 40 + 2 = 342",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 3,
+          "tens": 4,
+          "ones": 2,
+          "description": "Base-ten blocks: 3 hundreds, 4 tens and 2 ones."
+        }
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Way B (Split 1 Hundred -> 10 More Tens): 2 Squares, 14 Lines (10 + 4), 2 Dots. 200 + 140 + 2 = 342",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 2,
+          "tens": 14,
+          "ones": 2,
+          "description": "Base-ten blocks: 2 hundreds, 14 tens and 2 ones."
+        }
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Way C (Split 1 Ten -> 10 More Ones): 3 Squares, 3 Lines, 12 Dots (10 + 2). 300 + 30 + 12 = 342",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 3,
+          "tens": 3,
+          "ones": 12,
+          "description": "Base-ten blocks: 3 hundreds, 3 tens and 12 ones."
+        }
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: In Way B, 14 tens is worth 140 (100 + 40), so 200 + 140 + 2 still equals 342. In Way C, 12 ones is worth 12 (10 + 2), so 300 + 30 + 12 still equals 342!"
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Composing Parts When Tens Are More Than 9. What 3-digit number is made by 2 hundreds + 15 tens + 6 ones?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "15 tens is more than 9 tens! Bundle 10 of those tens into 1 Hundred-Flat: 15 tens = 1 hundred + 5 tens (150)."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Combine the hundreds: 2 hundreds + 1 new hundred = 3 hundreds (300)."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Put the places together: 3 hundreds + 5 tens + 6 ones -> 200 + 150 + 6 = 356!"
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Bundling 10 tens into 1 hundred reveals the hidden hundred inside 15 tens."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Trading Across Zero Tens (405). How can we decompose 405 if we need Ten-Rods or extra Ones?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Way 1 (Standard): 4 hundreds + 0 tens + 5 ones -> 400 + 5 = 405."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Way 2 (Split 1 hundred into 10 tens): 3 hundreds + 10 tens + 5 ones -> 300 + 100 + 5 = 405."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Way 3 (Now split 1 of those 10 tens into 10 ones!): 3 hundreds + 9 tens + 15 ones -> 300 + 90 + 15 = 405."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Even when a number starts with 0 tens, splitting 1 hundred gives you 10 fresh tens ready to use!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "multi-field",
+      "prompt": "Start with 253 = 2 hundreds + 5 tens + 3 ones. Trade 1 hundred for 10 tens! Draw the shorthand blocks (Squares, Lines, Dots) on your paper. Then fill in the new counts and the equation.",
+      "data": {
+        "fields": [
+          {
+            "id": "hundreds",
+            "label": "Hundreds",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "tens",
+            "label": "Tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "ones",
+            "label": "Ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "tens-value",
+            "label": "Equation: 100 + ___ + 3 = 253",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "Take 1 away from 2 hundreds (leaving 1 hundred), and add 10 tens to the 5 tens (5 + 10 = 15 tens)!"
+    },
+    {
+      "id": "gp2",
+      "type": "multi-field",
+      "prompt": "Compose! Put these blocks together to find the 3-digit number: 4 hundreds + 13 tens + 8 ones. Sketch the blocks on your paper and bundle 10 tens into 1 hundred. Then fill in the equation and the standard-form total.",
+      "data": {
+        "fields": [
+          {
+            "id": "tens-value",
+            "label": "13 tens = ___",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "total",
+            "label": "400 + 130 + 8 = ___",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "13 tens = 10 tens + 3 tens = 1 hundred + 3 tens (130). Add that 1 hundred to the 4 hundreds!",
+      "figure": {
+        "kind": "base-ten",
+        "hundreds": 4,
+        "tens": 13,
+        "ones": 8,
+        "description": "Base-ten blocks: 4 hundreds, 13 tens and 8 ones."
+      }
+    },
+    {
+      "id": "gp3",
+      "type": "multi-field",
+      "prompt": "Jammed Hundreds Chute! The chute holds at most 3 Hundred-Flats. Build 426 with 3 hundreds and fewer than 10 ones. How many tens and ones do you need? Then finish the equation.",
+      "data": {
+        "fields": [
+          {
+            "id": "tens",
+            "label": "Tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "ones",
+            "label": "Ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "tens-value",
+            "label": "Equation: 300 + ___ + 6 = 426",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "Trade 1 hundred from 4 hundreds into 10 extra tens: 2 tens + 10 tens = 12 tens. Keep the 6 ones."
+    },
+    {
+      "id": "gp4",
+      "type": "multi-field",
+      "prompt": "Zero-Tens Split! Decompose 308 in TWO different ways. Way 1 uses 3 hundreds. Way 2 uses 2 hundreds and fewer than 10 ones. Write the tens and ones for each way, then finish the equation for each way.",
+      "data": {
+        "fields": [
+          {
+            "id": "w1-tens",
+            "label": "Way 1 tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w1-ones",
+            "label": "Way 1 ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w1-value",
+            "label": "Way 1: 300 + ___ + 8 = 308",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "w2-tens",
+            "label": "Way 2 tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w2-ones",
+            "label": "Way 2 ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w2-value",
+            "label": "Way 2: 200 + ___ + 8 = 308",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      },
+      "hint": "One way can use 3 hundreds and 0 tens; for a second way, split 1 hundred into 10 tens!"
+    },
+    {
+      "id": "ip1",
+      "type": "multi-field",
+      "prompt": "Show 534 in TWO different ways! Way 1: use 4 hundreds and fewer than 10 ones. Way 2: start from Way 1 and trade 1 ten for 10 ones. For both ways, draw the shorthand blocks on your paper (Squares = 100, Lines = 10, Dots = 1), write the tens and ones, and finish the equation. Then invent a third way of your own on paper, with its equation, for a grown-up to check.",
+      "data": {
+        "fields": [
+          {
+            "id": "w1-tens",
+            "label": "Way 1 tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w1-ones",
+            "label": "Way 1 ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w1-value",
+            "label": "Way 1: 400 + ___ + 4 = 534",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "w2-tens",
+            "label": "Way 2 tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w2-ones",
+            "label": "Way 2 ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w2-value",
+            "label": "Way 2: 400 + 120 + ___ = 534",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "multi-field",
+      "prompt": "Compose these Forge blocks into one 3-digit standard number: 1 hundred + 17 tens + 4 ones. Regroup the tens, write the total, and write the matching equation on your paper.",
+      "data": {
+        "fields": [
+          {
+            "id": "left-tens",
+            "label": "17 tens = 1 hundred and ___ tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "hundreds",
+            "label": "So the number has ___ hundreds",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "total",
+            "label": "Standard form",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "multi-field",
+      "prompt": "Compose when Ones are more than 9! What 3-digit number is 6 hundreds + 2 tens + 18 ones? Fill in the trade and the equation.",
+      "data": {
+        "fields": [
+          {
+            "id": "left-ones",
+            "label": "18 ones = 1 ten and ___ ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "total",
+            "label": "600 + 20 + 18 = ___",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Jammed Chute Challenge! The Hundreds Chute can drop at most 3 Hundred-Flats. Build 517 with 3 hundreds and fewer than 10 ones. Sketch the blocks on your paper, write the tens and ones, and finish the equation.",
+      "data": {
+        "fields": [
+          {
+            "id": "tens",
+            "label": "Tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "ones",
+            "label": "Ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "tens-value",
+            "label": "Equation: 300 + ___ + 7 = 517",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-many",
+      "prompt": "Select ALL expressions below that equal 460 (more than one answer is right!).",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 hundreds + 6 tens + 0 ones (400 + 60)"
+          },
+          {
+            "id": "o2",
+            "label": "3 hundreds + 16 tens + 0 ones (300 + 160)"
+          },
+          {
+            "id": "o3",
+            "label": "4 hundreds + 5 tens + 10 ones (400 + 50 + 10)"
+          },
+          {
+            "id": "o4",
+            "label": "3 hundreds + 6 tens + 10 ones (300 + 60 + 10)"
+          },
+          {
+            "id": "o5",
+            "label": "2 hundreds + 26 tens + 0 ones (200 + 260)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "multi-field",
+      "prompt": "Fill in the missing block count in each fair-trade equation for 725: (a) 725 = 6 hundreds + [ ? ] tens + 5 ones. (b) 725 = 7 hundreds + 1 ten + [ ? ] ones.",
+      "data": {
+        "fields": [
+          {
+            "id": "a-tens",
+            "label": "(a) Missing tens count",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "b-ones",
+            "label": "(b) Missing ones count",
+            "kind": "number",
+            "maxDigits": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "multi-field",
+      "prompt": "Decompose 604 in TWO different ways (use objects or shorthand drawings to help!). Way 1 uses 6 hundreds. Way 2 uses 5 hundreds and fewer than 10 ones. Write the tens and ones for each way, then finish the equation for each way.",
+      "data": {
+        "fields": [
+          {
+            "id": "w1-tens",
+            "label": "Way 1 tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w1-ones",
+            "label": "Way 1 ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w1-value",
+            "label": "Way 1: 600 + ___ + 4 = 604",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "w2-tens",
+            "label": "Way 2 tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w2-ones",
+            "label": "Way 2 ones",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "w2-value",
+            "label": "Way 2: 500 + ___ + 4 = 604",
+            "kind": "number",
+            "maxDigits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Who Is Right? Nova built a Power Core with 2 hundreds, 8 tens, and 4 ones. Leo built his Power Core with 1 hundred, 18 tens, and 4 ones. Captain Static claims Leo's core has LESS power because Leo only used 1 Hundred-Flat! Is Captain Static right or wrong? Write equations for both cores and explain why.",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "Each core's total value",
+        "writtenLabel": "Right or wrong? Write both equations and explain"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "multi-field",
+      "prompt": "Optional Split-Beam Pattern Lab: Find every way to make 230 using ONLY Hundred-Flats and Ten-Rods (0 One-Units). Write how many tens go with 2 hundreds, with 1 hundred and with 0 hundreds. Then tell a grown-up the pattern you see.",
+      "data": {
+        "fields": [
+          {
+            "id": "h2-tens",
+            "label": "With 2 hundreds: ___ tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "h1-tens",
+            "label": "With 1 hundred: ___ tens",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "h0-tens",
+            "label": "With 0 hundreds: ___ tens",
+            "kind": "number",
+            "maxDigits": 2
+          }
+        ]
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "compose",
+      "type": "number-entry",
+      "prompt": "What number is {h} + {t} + {o}?",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "h": "3 hundreds",
+            "t": "14 tens",
+            "o": "2 ones"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "h": "2 hundreds",
+            "t": "11 tens",
+            "o": "9 ones"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "h": "5 hundreds",
+            "t": "6 tens",
+            "o": "17 ones"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "h": "1 hundred",
+            "t": "18 tens",
+            "o": "5 ones"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "h": "7 hundreds",
+            "t": "0 tens",
+            "o": "23 ones"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "h": "4 hundreds",
+            "t": "12 tens",
+            "o": "12 ones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-tens",
+      "type": "number-entry",
+      "prompt": "{n} = {h} + ___ tens + {o}. How many tens?",
+      "data": {
+        "maxDigits": 2
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "n": 462,
+            "h": "3 hundreds",
+            "o": "2 ones"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "n": 815,
+            "h": "7 hundreds",
+            "o": "5 ones"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "n": 309,
+            "h": "2 hundreds",
+            "o": "9 ones"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "n": 650,
+            "h": "5 hundreds",
+            "o": "0 ones"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "n": 571,
+            "h": "4 hundreds",
+            "o": "1 one"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-ones",
+      "type": "number-entry",
+      "prompt": "{n} = {h} + {t} + ___ ones. How many ones?",
+      "data": {
+        "maxDigits": 2
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "n": 348,
+            "h": "3 hundreds",
+            "t": "3 tens"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "n": 726,
+            "h": "7 hundreds",
+            "t": "1 ten"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "n": 490,
+            "h": "4 hundreds",
+            "t": "8 tens"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "n": 215,
+            "h": "2 hundreds",
+            "t": "0 tens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "which-equals",
+      "type": "choose-one",
+      "prompt": "Which one equals {n}?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{o1}"
+          },
+          {
+            "id": "o2",
+            "label": "{o2}"
+          },
+          {
+            "id": "o3",
+            "label": "{o3}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "n": 352,
+            "o1": "3 hundreds + 5 tens + 12 ones",
+            "o2": "3 hundreds + 4 tens + 12 ones",
+            "o3": "2 hundreds + 5 tens + 2 ones"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "n": 640,
+            "o1": "5 hundreds + 14 tens + 0 ones",
+            "o2": "5 hundreds + 4 tens + 0 ones",
+            "o3": "6 hundreds + 14 tens + 0 ones"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "n": 207,
+            "o1": "1 hundred + 1 ten + 7 ones",
+            "o2": "2 hundreds + 10 tens + 7 ones",
+            "o3": "1 hundred + 10 tens + 7 ones"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "n": 861,
+            "o1": "8 hundreds + 6 tens + 11 ones",
+            "o2": "8 hundreds + 5 tens + 11 ones",
+            "o3": "7 hundreds + 6 tens + 1 one"
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "compose": [
+      "compose/r1",
+      "compose/r2",
+      "compose/r3",
+      "compose/r4",
+      "compose/r5",
+      "compose/r6"
+    ],
+    "missing-tens": [
+      "missing-tens/r1",
+      "missing-tens/r2",
+      "missing-tens/r3",
+      "missing-tens/r4",
+      "missing-tens/r5"
+    ],
+    "missing-ones": [
+      "missing-ones/r1",
+      "missing-ones/r2",
+      "missing-ones/r3",
+      "missing-ones/r4"
+    ],
+    "which-equals": [
+      "which-equals/r1",
+      "which-equals/r2",
+      "which-equals/r3",
+      "which-equals/r4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "compose",
+          "count": 2
+        },
+        {
+          "pool": "missing-tens",
+          "count": 2
+        },
+        {
+          "pool": "missing-ones",
+          "count": 2
+        },
+        {
+          "pool": "which-equals",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "compose",
+          "count": 1
+        },
+        {
+          "pool": "missing-tens",
+          "count": 1
+        },
+        {
+          "pool": "missing-ones",
+          "count": 1
+        },
+        {
+          "pool": "which-equals",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

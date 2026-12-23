@@ -131,6 +131,8 @@ export async function parentLogin(browser, authenticator, tamper, { legacy = fal
   return browser.post('/api/parent/login/finish', { challengeId: begin.json.challengeId, credential });
 }
 
+/** A site that is not this one: requests said to come from it must be refused. */
+export const FOREIGN_ORIGIN = 'https://evil.example';
 export const PICTURES = ['sun', 'cat', 'rocket', 'apple'];
 export const WRONG_PICTURES = ['sun', 'cat', 'rocket', 'dog'];
 

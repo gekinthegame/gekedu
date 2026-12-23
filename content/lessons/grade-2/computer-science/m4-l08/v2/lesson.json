@@ -1,0 +1,1265 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l08",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 8,
+  "title": "Mission Questions: Solving with Models, Simulations and Data",
+  "skillId": "g2.computer-science.pe.solve_with_models_and_data",
+  "standard": "computer-science/SC.2.PE.3.4",
+  "prerequisites": [
+    "computer-science/SC.2.CC.1.4",
+    "computer-science/SC.2.PE.2.3"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": {
+    "bundleId": "shortcut-trail-board",
+    "version": 1,
+    "manifestSha256": "a10a948991134c2fc1ef1560073dbf8e1413bb922b688b1dc6e1cdc2ada6e5c6",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "The Starhop crew must choose a site for a sunny test. Cosmo has a map, a weather rule and a list of counts. Which clue can answer each question?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Use a model, a simulation and data to solve questions. Make a display to support a choice. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Get paper or ask a helper to put down your marks. Use the pretend facts here.",
+          "Say the question first. Decide whether you need a place, a change or a count."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Model",
+        "meaning": "A simple stand-in, like a map of a path."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Simulation",
+        "meaning": "A model run with steps to show what could happen."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Data",
+        "meaning": "Facts we can record and use."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Evidence",
+        "meaning": "A clue that supports an answer."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Match the tool to the question. Use the rule or read the labels. Give an answer and point to a clue that backs it up."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Where? A path model reads Base, Gate, Lab, Farm in that order. Move a finger one stop at a time from Base.",
+          "What could change? For a pretend rain tank, start at 1 cup. Add 2 on a wet day. Add nothing on a dry day. Nothing leaves this tank.",
+          "How many? A sky log shows Hill had 4 sunny days and Lake had 2 in the same week. Make a table with one row for each place and a column for sunny days."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "A result depends on the rules. A weather log tells about the days it covers. Neither the log nor a pretend run can promise what happens tomorrow."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Is the Lab two moves from Base?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Move from Base to Gate, then Gate to Lab."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Yes. Count two moves, even though three names were touched."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The starting place takes no move."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "The rain rule gets Wet, Dry, Wet. Will the tank have at least four cups?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Start at 1. The first wet day brings it to 3. Dry leaves it at 3."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "The last wet day brings it to 5. Yes, 5 is more than 4."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. We use the amount after each step and keep what is already there."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Which site had more sunny days, and how many more?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Trace the two table rows. Compare 4 and 2."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Hill had two more. Pair two days with two. Two are left."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Both counts are for the same week. They help compare those days."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "A map reads Hut, Dock, Ship. Start at Hut. How many moves to Ship, one stop at a time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      },
+      "hint": "Count the gaps between names."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Start at 3 tank cups. Add 2 for rain and none for dry. One rainy day passes. How many cups now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      },
+      "hint": "Use the start as well as the change."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A log gives 6 sunny days at East and 4 at West. How many more at East?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "10"
+          }
+        ]
+      },
+      "hint": "Compare before adding anything."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which clue helps find the first stop past the bridge?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a count of dry days"
+          },
+          {
+            "id": "o2",
+            "label": "a path with stops in order"
+          },
+          {
+            "id": "o3",
+            "label": "a picture of a cloud"
+          }
+        ]
+      },
+      "hint": "What tells where places are?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "A map uses one square per step. The lab is four squares straight ahead. You walk three. How many steps left?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A plant model adds one leaf per turn. A shoot starts with two leaves. How many after two turns?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "A child needs the total sunny days in two weeks. Pick two records to combine.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "week one sunny count"
+          },
+          {
+            "id": "o2",
+            "label": "name of the station"
+          },
+          {
+            "id": "o3",
+            "label": "length of the path"
+          },
+          {
+            "id": "o4",
+            "label": "date of a moon trip"
+          },
+          {
+            "id": "o5",
+            "label": "week two sunny count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Rain cups read 1, 3, 2 on three days. Which day had the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "day one"
+          },
+          {
+            "id": "o2",
+            "label": "day three"
+          },
+          {
+            "id": "o3",
+            "label": "day two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A path has a fork. The left branch is five moves and the right is three. Which fits a limit of four moves?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "left"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Each turn a model shows one more rock breaking into bits. Two rocks have broken by turn two. How many by turn four if the rule continues?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Cosmo uses one dot for each sample. The tray holds five samples but the row has four dots. How should the row change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "add one dot"
+          },
+          {
+            "id": "o2",
+            "label": "remove one dot"
+          },
+          {
+            "id": "o3",
+            "label": "add five dots"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Yesterday's log lists six clouds. What can we safely say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tomorrow will have six."
+          },
+          {
+            "id": "o2",
+            "label": "Each day must have six."
+          },
+          {
+            "id": "o3",
+            "label": "Six were recorded yesterday."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Draw or trace this path in order. Base, Pine, Red Pad, Blue Pad. One move takes you to the next name. How many moves from Base to Blue Pad? Give the count to Red Pad too. Both pads start with one charge point. Each sun day adds one point. A cloud day keeps the count the same. Nothing is spent.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Moves to Blue",
+        "writtenLabel": "Moves to Red and how you know"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Red gets sun, cloud, sun. Blue gets sun, sun, sun. Make or direct a table for both pads from the start through each day. A pad must be within three moves and finish with at least four points. Which fits? Explain both tests for both pads. Tell what the run cannot promise.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Keep the same path and point rule. Change the first day at Blue to cloud. Does a pad still fit? Show why.",
+      "data": {}
+    },
+    {
+      "id": "c-train",
+      "type": "choose-one",
+      "prompt": "A line shows Barn, Mill, Bay, Port. Move one stop at a time from Barn. Where are you after two moves?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at Port"
+          },
+          {
+            "id": "o2",
+            "label": "at Bay"
+          },
+          {
+            "id": "o3",
+            "label": "at Mill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-dots",
+      "type": "choose-one",
+      "prompt": "A map has a tower five squares east of a hut. A rover goes two squares east from the hut. How many squares to go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-seats",
+      "type": "choose-one",
+      "prompt": "A ship model has two rows of three seats each. Will seven toys fit, one per seat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one toy left out"
+          },
+          {
+            "id": "o2",
+            "label": "all fit exactly"
+          },
+          {
+            "id": "o3",
+            "label": "two seats left over"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-stack",
+      "type": "choose-one",
+      "prompt": "In a model a cube stands for two rocks. What does a stack of four cubes show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 rocks"
+          },
+          {
+            "id": "o2",
+            "label": "6 rocks"
+          },
+          {
+            "id": "o3",
+            "label": "8 rocks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sun",
+      "type": "choose-one",
+      "prompt": "A sprout starts at 4 units. Add one unit each warm turn. What height after three warm turns?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wind",
+      "type": "choose-one",
+      "prompt": "A wind model moves a flag two spaces right and one space back left. Where does it end compared with the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three spaces right"
+          },
+          {
+            "id": "o2",
+            "label": "one space right"
+          },
+          {
+            "id": "o3",
+            "label": "one space left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-soil",
+      "type": "choose-one",
+      "prompt": "Start with six whole leaves. Each round one more breaks down fully. How many whole leaves remain after two rounds?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four"
+          },
+          {
+            "id": "o2",
+            "label": "eight"
+          },
+          {
+            "id": "o3",
+            "label": "two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ice",
+      "type": "choose-one",
+      "prompt": "A pretend ice tray starts with 3 cubes. A hot turn melts one. A cool turn changes nothing. Run hot, hot, cool. How many remain?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "0"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-high",
+      "type": "choose-one",
+      "prompt": "A chart gives stars seen on three nights. Fri 4, Sat 7, Sun 5. Which night has the biggest count?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Friday"
+          },
+          {
+            "id": "o2",
+            "label": "Sunday"
+          },
+          {
+            "id": "o3",
+            "label": "Saturday"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-gap",
+      "type": "choose-one",
+      "prompt": "A meter log shows 9 drops by the shed and 6 by the gate. How many more by the shed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three"
+          },
+          {
+            "id": "o2",
+            "label": "nine"
+          },
+          {
+            "id": "o3",
+            "label": "six"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-day",
+      "type": "choose-one",
+      "prompt": "A log lists red, gold, gold, red, gold. What pair of counts belongs in the table?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red 3, gold 2"
+          },
+          {
+            "id": "o2",
+            "label": "red 2, gold 2"
+          },
+          {
+            "id": "o3",
+            "label": "red 2, gold 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-row",
+      "type": "choose-one",
+      "prompt": "A bar uses one box per launch. Row A fills two boxes. Row B fills four. How many launches in all?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four"
+          },
+          {
+            "id": "o2",
+            "label": "six"
+          },
+          {
+            "id": "o3",
+            "label": "two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cost",
+      "type": "choose-one",
+      "prompt": "A rover can move at most five steps. It must reach water. Which site fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pond, 5 steps, water"
+          },
+          {
+            "id": "o2",
+            "label": "hill, 3 steps, dry"
+          },
+          {
+            "id": "o3",
+            "label": "lake, 7 steps, water"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-carry",
+      "type": "choose-one",
+      "prompt": "A box holds at most four blocks. Kit J has five, K has four, L has six. Which kit fits in one box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "J"
+          },
+          {
+            "id": "o2",
+            "label": "K"
+          },
+          {
+            "id": "o3",
+            "label": "L"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ask",
+      "type": "choose-one",
+      "prompt": "A pilot needs the cooler of two sites. Which record should she compare for the same hour?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "temperatures"
+          },
+          {
+            "id": "o2",
+            "label": "day names"
+          },
+          {
+            "id": "o3",
+            "label": "flight times"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-test",
+      "type": "choose-one",
+      "prompt": "A rule adds two points per round. Ana starts at 0. Bo starts at 1. Who has at least five points after two rounds?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ana alone"
+          },
+          {
+            "id": "o2",
+            "label": "both players"
+          },
+          {
+            "id": "o3",
+            "label": "Bo alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-tut",
+      "type": "choose-one",
+      "prompt": "The path model reads Base, Gate, Lab, Farm. Which stop comes right after Base?",
+      "hint": "Move a finger one stop from Base.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gate"
+          },
+          {
+            "id": "o2",
+            "label": "Lab"
+          },
+          {
+            "id": "o3",
+            "label": "Farm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-path-1",
+      "type": "number-entry",
+      "prompt": "The path reads Base, Gate, Lab, Farm. How many moves is it from Base to Farm, one stop at a time?",
+      "hint": "Count the moves, not the names you touch.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-path-2",
+      "type": "number-entry",
+      "prompt": "You move from Base to Gate and from Gate to Lab. How many names did you touch?",
+      "hint": "Count Base, too.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-tank-1",
+      "type": "number-entry",
+      "prompt": "The rain tank starts at 1 cup. One wet day adds 2 cups. How many cups are in the tank?",
+      "hint": "Add the wet day's cups to the start.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-tank-2",
+      "type": "number-entry",
+      "prompt": "The rain tank holds 5 cups. A dry day passes. How many cups are in it now?",
+      "hint": "A dry day adds nothing, and nothing leaves this tank.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-boss-1",
+      "type": "number-entry",
+      "prompt": "The tank starts at 1 cup. Add 2 on a wet day and nothing on a dry day. The days are Wet, Wet, Wet. How many cups now?",
+      "hint": "Add the cups for each wet day to the start.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-boss-2",
+      "type": "number-entry",
+      "prompt": "Hill had 4 sunny days. Lake had 2. How many more sunny days did Hill have?",
+      "hint": "Compare the two counts and subtract.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-tool-1",
+      "type": "choose-one",
+      "prompt": "The question is: Where? Which tool fits?",
+      "hint": "You need a place.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A path model"
+          },
+          {
+            "id": "o2",
+            "label": "A rain rule"
+          },
+          {
+            "id": "o3",
+            "label": "A sunny-day count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-tool-2",
+      "type": "choose-one",
+      "prompt": "Which tool shows how many sunny days each site recorded?",
+      "hint": "You need a count for each place.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A path model"
+          },
+          {
+            "id": "o2",
+            "label": "Data in a table"
+          },
+          {
+            "id": "o3",
+            "label": "A guess"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-sure-1",
+      "type": "choose-one",
+      "prompt": "Can a weather log promise what happens tomorrow?",
+      "hint": "A log is a record of days that have passed.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, always"
+          },
+          {
+            "id": "o2",
+            "label": "No. It tells about the days it covers"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, if it was sunny"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-sure-2",
+      "type": "choose-one",
+      "prompt": "You change the rule in a pretend run. What happens to the result?",
+      "hint": "The result comes from the rule you follow.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It may change, too"
+          },
+          {
+            "id": "o2",
+            "label": "It must stay the same"
+          },
+          {
+            "id": "o3",
+            "label": "It turns into a log"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-bonus-1",
+      "type": "choose-one",
+      "prompt": "What is evidence?",
+      "hint": "You point to it to back up your answer.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A clue that supports an answer"
+          },
+          {
+            "id": "o2",
+            "label": "A wild guess"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of tank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-bonus-2",
+      "type": "choose-one",
+      "prompt": "What is a model in this lesson?",
+      "hint": "Base, Gate, Lab, Farm is one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A weather log"
+          },
+          {
+            "id": "o2",
+            "label": "A simple stand-in, like a map of a path"
+          },
+          {
+            "id": "o3",
+            "label": "A promise"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is data in this lesson?",
+      "hint": "Sunny-day counts are data.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A path"
+          },
+          {
+            "id": "o2",
+            "label": "A rule"
+          },
+          {
+            "id": "o3",
+            "label": "Facts we can record and use"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-bonus-4",
+      "type": "choose-one",
+      "prompt": "What is a simulation in this lesson?",
+      "hint": "The rain tank rule is one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A table"
+          },
+          {
+            "id": "o2",
+            "label": "A real storm"
+          },
+          {
+            "id": "o3",
+            "label": "A model run with steps to show what could happen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trail-boss-3",
+      "type": "number-entry",
+      "prompt": "The sky log gets one mark for each site on each sunny day. Hill has 4 marks and Lake has 2. How many marks are in the log in all?",
+      "hint": "Add the marks of the two sites.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "trail-boss-4",
+      "type": "choose-one",
+      "prompt": "The crew wants the site with more sunny days. Hill had 4 and Lake had 2. Which site do they choose?",
+      "hint": "Compare the two rows of the table.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lake"
+          },
+          {
+            "id": "o2",
+            "label": "Hill"
+          },
+          {
+            "id": "o3",
+            "label": "Either one"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "model": [
+      "c-train",
+      "c-dots",
+      "c-seats",
+      "c-stack"
+    ],
+    "simulate": [
+      "c-sun",
+      "c-wind",
+      "c-soil",
+      "c-ice"
+    ],
+    "data": [
+      "c-high",
+      "c-gap",
+      "c-day",
+      "c-row"
+    ],
+    "decide": [
+      "c-cost",
+      "c-carry",
+      "c-ask",
+      "c-test"
+    ],
+    "trail-bonus": [
+      "trail-bonus-1",
+      "trail-bonus-2",
+      "trail-bonus-3",
+      "trail-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "trail-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "trail-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "trail-path-1",
+              "trail-path-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "trail-tank-1",
+              "trail-tank-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "trail-boss-1",
+              "trail-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "trail-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "trail-tool-1",
+              "trail-tool-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "trail-sure-1",
+              "trail-sure-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "trail-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "trail-boss-3",
+              "trail-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "model",
+          "count": 2
+        },
+        {
+          "pool": "simulate",
+          "count": 2
+        },
+        {
+          "pool": "data",
+          "count": 2
+        },
+        {
+          "pool": "decide",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "model",
+          "count": 1
+        },
+        {
+          "pool": "simulate",
+          "count": 1
+        },
+        {
+          "pool": "data",
+          "count": 1
+        },
+        {
+          "pool": "decide",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  },
+  "habits": [
+    "computer-science/SC.K12.CTR.7.1"
+  ]
+}

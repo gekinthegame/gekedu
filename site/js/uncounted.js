@@ -11,6 +11,10 @@ const REASON = {
   'closed-here': 'This step was already being finished on this computer when the answer was given.',
   conflict: 'Two different answers were kept under the same id, so this one was not sent.',
   session_completed: 'The step was already finished when this answer reached the server.',
+  sitting_finished: 'The game was already finished when this answer reached the server.',
+  attempt_id_conflict: 'Two different game answers were kept under the same id, so this one was not saved.',
+  wrong_item: 'The game had already moved past this question when this answer arrived.',
+  pending_continue: 'This game question was waiting for Continue before taking another answer.',
   too_many_tries: 'This question already had as many tries as are kept.',
 };
 const reasonText = (code) => REASON[code] ?? `The server did not accept this answer (${code}).`;

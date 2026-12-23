@@ -66,12 +66,36 @@ function windows(lab, a, b) {
   // would hold up): the server ends the sign-in and the page's identity is cleared. If "I'm done" was
   // pressed in the first window, this one was told and shows nobody any more: nothing to do here.
   const leave = () => b.page.eval("(async () => { const id = await import('./js/identity.js'); if (!id.identity()) return true; const { session } = id.identity(); await (await import('./js/api.js')).api('POST', '/api/logout', { session }); id.forgetPageIdentity(); id.forgetRemembered(session); return true; })()");
+  // A child signs in in the other window while the first window keeps the database busy. The list of
+  // children that the pictures are tapped on is drawn only after that window has read the queue,
+  // which the busy database holds up, so nobody could tap there until the wait was over. What the
+  // tap on the last picture does is done instead, with the page's own code: the page asks the server
+  // to sign the child in (which tells the other windows) and records who it is for. Only its drawing
+  // of the lessons page, which reads the queue again, is left out. Then, with the wait still held,
+  // the server and this browser must both name that child.
+  const signInDuringWait = async (child) => {
+    const done = await b.page.eval(`(async () => {
+      const id = await import('./js/identity.js');
+      const done = await (await import('./js/api.js')).api('POST', '/api/student/login', { childId: ${JSON.stringify(child)}, pictures: ${JSON.stringify(PICTURES)} }, { anyScreen: true });
+      id.clearSignedOutMark();
+      id.askBeforeOpening(false);
+      id.setIdentity({ family: done.family, child: done.child, session: done.sessionId });
+      return { owner: id.owner(), session: done.sessionId, remembered: id.rememberedIdentity() };
+    })()`);
+    const owner = `${lab.family.familyId}.${child}`;
+    assert.equal(done.owner, owner, 'the other window is for the child who signed in');
+    assert.deepEqual([`${done.remembered.family}.${done.remembered.child}`, done.remembered.session], [owner, done.session], 'this browser remembers that sign-in');
+    const now = JSON.parse((await b.page.fetchStatus(lab.apiOrigin, 'GET', '/api/session')).body);
+    assert.deepEqual([now.role, now.child], ['student', child], 'the server says that child is signed in');
+    return done.session;
+  };
   const changes = {
     'the child signs out in the other window': leave,
-    'another child signs in in the other window': async () => { await leave(); await b.page.reload(); await signIn(b, ben); },
+    // (On the "I'm done" path `leave` does nothing: the first window's own sign-out is what is waiting.)
+    'another child signs in in the other window': async () => { await leave(); await signInDuringWait(ben); },
   };
   /** While a parent is signed in on this browser: a child signs in in the other window. */
-  const childSignsIn = async () => { await b.page.reload(); await signIn(b, ada); };
+  const childSignsIn = () => signInDuringWait(ada);
   /** The first child is signed in again in the other window, whatever it shows now. */
   const firstChildBack = async () => {
     await b.page.reload();
@@ -98,9 +122,10 @@ function windows(lab, a, b) {
  * @param path.requests  the requests of the path's own that must not leave the page once the
  *                       sign-in has changed (they would be made for whoever is signed in by then)
  * @param path.back      signs back in whoever the path is for, when that is not simply the first child
+ * @param path.held      called with the wait's name once that wait has begun, before the sign-in changes
  */
 async function everyWait(w, page, path, changeNames) {
-  const { name, prepare, act, settled, gone, boundary = SOMEONE_ELSE, resume = HOME, also, requests, back = w.firstChildBack } = path;
+  const { name, prepare, act, settled, gone, boundary = SOMEONE_ELSE, resume = HOME, also, requests, held, back = w.firstChildBack } = path;
   let count = 0;
   await step(`QB-I1 ${name} (control): with no change of sign-in the path ends as it always did`, async () => {
     await prepare();
@@ -118,7 +143,10 @@ async function everyWait(w, page, path, changeNames) {
         await armStorageWait(page, n);
         await act();
         await until(async () => (await storageWait(page)).held, `${at} to begin`);
+        if (held) await held(at);
         await w.changes[change]();
+        const during = await storageWait(page);
+        assert.deepEqual([during.held, during.over], [true, false], `${at}: the sign-in changed while the page was still waiting on storage`);
         await page.waitFor(boundary);
         // The change is given time to be over in the other window too, and from here on the page
         // is watched: what must not be drawn must not appear even for a moment.
@@ -280,7 +308,15 @@ async function onlinePaths(lab, a, b, w) {
     gone: '#stage-done, .lesson, #finish-pending',
   }, both);
 
+  // "I'm done" sends what is waiting, asks the server to end this one sign-in (by its name, so it can
+  // end no other), and then draws the list of children, which reads the queue once more. So its last
+  // wait on storage comes after its own request has left. That request was made before anybody else
+  // signed in; what must never happen is one that leaves after the sign-in changed. The requests are
+  // therefore counted when the wait begins, and the waits at which the request had already left are
+  // kept, to be sure the other ones are still checked the strict way: no request at all.
   let logouts = 0;
+  let atWait = 0;
+  const leftBefore = [];
   await everyWait(w, page, {
     name: '"I\'m done"',
     prepare: async () => {
@@ -291,12 +327,20 @@ async function onlinePaths(lab, a, b, w) {
     act: () => page.click('#student-logout'),
     settled: () => page.waitFor('#who-title'),
     gone: '#who-title',
+    held: async (at) => {
+      atWait = (await a.sent('POST .*/api/logout$')).length;
+      assert.ok(atWait - logouts <= 1, `${at}: at most the one request of this tap has left`);
+      if (atWait > logouts) leftBefore.push(at);
+    },
     also: async (at) => {
-      assert.equal((await a.sent('POST .*/api/logout$')).length, logouts, `${at}: this page did not ask the server to end a sign-in`);
+      assert.equal((await a.sent('POST .*/api/logout$')).length, atWait, `${at}: this page did not ask the server to end a sign-in once the sign-in had changed`);
       const now = JSON.parse((await b.page.fetchStatus(lab.apiOrigin, 'GET', '/api/session')).body);
       assert.deepEqual([now.role, now.child], ['student', w.ben], `${at}: the other child is still signed in`);
     },
   }, [otherChild]);
+  await step(`QB-I1 "I'm done": only its last wait comes after its own request to end the sign-in (${leftBefore.join(', ') || 'none'}); at every earlier wait no such request left the page at all`, async () => {
+    assert.ok(leftBefore.length <= 1 && leftBefore.every((at) => /^wait (\d+) of \1$/.test(at)), JSON.stringify(leftBefore));
+  });
 }
 
 async function parentsPage(lab, a, b, w) {

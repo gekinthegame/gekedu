@@ -1,0 +1,888 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/science/m3-l04",
+  "version": 1,
+  "grade": 2,
+  "subject": "science",
+  "map": 3,
+  "position": 4,
+  "title": "Same Water, Different Containers",
+  "skillId": "g2.science.p.compare_liquid_volumes",
+  "standard": "science/SC.2.P.8.6",
+  "prerequisites": [
+    "science/SC.2.P.8.3"
+  ],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Marina pours water from a tall cup into a wide bowl. The water looks much lower. Her friend says, “Some water is missing!” Can you test that idea?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "I can measure how much liquid is in different containers and compare the amounts using the same unit. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "With an adult, get a clear plastic measuring cup with number marks, a tall narrow plastic cup, a wider bowl of a different size, tap water, a tray and a towel.",
+          "Use a little water. Keep the tray level, away from cords and screens. Wipe spills with a helper. Each container needs room for the water."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Volume",
+        "meaning": "How much space something takes up. For this test, how much water there is."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Milliliter",
+        "meaning": "A small unit of volume. The letters mL stand for milliliters."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Compare",
+        "meaning": "Tell which amount is more or less, or if the amounts match."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Capacity",
+        "meaning": "How much a container can hold when full. It can hold less than that too."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Use the marked measuring cup to check the amount. Height alone can trick you when the shapes differ."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Choose one row of marks. In our stories the numbers are in mL. Find a low mark, like 50 mL, and a higher one, like 100 mL.",
+          "Set the measuring cup on a level surface. Wait until the water is still. Bring your eyes level with the water. Read the number and the unit at the water line.",
+          "Write readings with the same unit. If both say 50 mL, the amounts match. If one says 100 mL, it holds more water than 50 mL."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Test it with a helper. Measure to your higher mark. Write it down. Put that water in the tall cup. Predict what it will look like in the wide bowl. Pour the water back into the measuring cup. Read and record the amount from the tall cup."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "Pour that same water into the wide bowl. Sketch the new water line. Pour back and measure again. Compare the readings. If you spill or leave water behind, tell what happened. Try again with a fresh start."
+      },
+      {
+        "id": "t-note2",
+        "kind": "text",
+        "text": "Try a smaller amount in the bowl. Measure it too. Compare that reading with your first one. If your tool uses another unit, ask for help picking two marks. Keep the same unit for your whole test."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A cup has marks at 50, 100 and 150 mL. The water meets the middle mark. What should Marina write?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Put a finger beside the middle mark. It says 100."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Copy the number with its unit. Write 100 mL."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The number tells how many. The unit tells what you measured with."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Marina measures 100 mL from a tall cup. She moves it to a wider bowl and gets 100 mL again. What changed?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Compare the two numbers and units. They match."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "The water spread out. It looked lower in the bowl. The volume stayed the same."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The marks let you compare amounts even when the shapes are different."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A big bowl holds 50 mL of water. A small cup holds 100 mL of water. Where is there more water?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Check the unit on each reading. Both say mL."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Compare 100 with 50. The small cup has more water this time."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. A large bowl can have plenty of empty room. Its size alone cannot tell how much is in it now."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Water meets the mark labeled 80 on the mL scale. Which record is complete?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "80 cups"
+          },
+          {
+            "id": "o2",
+            "label": "80 mL"
+          },
+          {
+            "id": "o3",
+            "label": "8 mL"
+          }
+        ]
+      },
+      "hint": "Read the number and its unit together."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "A tall cup and a low bowl each have 60 mL. Which holds more water now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Neither, the amounts match."
+          },
+          {
+            "id": "o2",
+            "label": "The taller cup"
+          },
+          {
+            "id": "o3",
+            "label": "The wider bowl"
+          }
+        ]
+      },
+      "hint": "Check both records for the same number."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Jar A contains 40 mL. Jar B contains 70 mL. Where is there less water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Jar B"
+          },
+          {
+            "id": "o2",
+            "label": "The amounts match."
+          },
+          {
+            "id": "o3",
+            "label": "Jar A"
+          }
+        ]
+      },
+      "hint": "Find the smaller number."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "What will help you read a water line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A cup held on a slant"
+          },
+          {
+            "id": "o2",
+            "label": "A cup swinging by its handle"
+          },
+          {
+            "id": "o3",
+            "label": "A level table and still water"
+          }
+        ]
+      },
+      "hint": "Think about what changes when the cup tips."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "On a scale marked in mL, the lines from low to high are 20, 40 and 60. Water reaches the highest of these marks. What is its volume?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "20 mL"
+          },
+          {
+            "id": "o2",
+            "label": "60 mL"
+          },
+          {
+            "id": "o3",
+            "label": "40 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A big pot has 90 mL of water. A small mug has 100 mL. Which has more water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pot"
+          },
+          {
+            "id": "o2",
+            "label": "Both have the same amount."
+          },
+          {
+            "id": "o3",
+            "label": "The mug"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Which TWO readings match a sample of 75 mL?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tall cup, 75 mL"
+          },
+          {
+            "id": "o2",
+            "label": "Bowl, 57 mL"
+          },
+          {
+            "id": "o3",
+            "label": "Dish, 75 mL"
+          },
+          {
+            "id": "o4",
+            "label": "Bottle, 70 mL"
+          },
+          {
+            "id": "o5",
+            "label": "Jar, 80 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A little water is left in the bowl after a pour. Why could the new reading look too small?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The measuring cup got taller."
+          },
+          {
+            "id": "o2",
+            "label": "The bowl added water."
+          },
+          {
+            "id": "o3",
+            "label": "Some water stayed behind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A cup has marks for 25, 50 and 75 mL. Water reaches the middle mark. All of it goes into a bowl. What reading should you expect when you measure again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "25 mL"
+          },
+          {
+            "id": "o2",
+            "label": "50 mL"
+          },
+          {
+            "id": "o3",
+            "label": "75 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "One measure has marks in cups and mL. You recorded the first reading in mL. How can you compare the next number directly?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Use the mL scale again."
+          },
+          {
+            "id": "o2",
+            "label": "Use the cups scale instead."
+          },
+          {
+            "id": "o3",
+            "label": "Count marks on both scales together."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A classmate says a bottle has more water because its water line is higher than the line in a wide bowl. What should you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick the taller bottle."
+          },
+          {
+            "id": "o2",
+            "label": "Measure each amount in mL."
+          },
+          {
+            "id": "o3",
+            "label": "Pick the wider bowl."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Two students each measure 30 mL. One says it will take up more space in a wider dish. Which note is right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Their volumes are equal."
+          },
+          {
+            "id": "o2",
+            "label": "The wider dish adds volume."
+          },
+          {
+            "id": "o3",
+            "label": "The narrow dish adds volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Four water readings are 40 mL, 60 mL, 40 mL and 50 mL. How many are more than 40 mL? List the larger amounts. Explain how you checked. Could the two matching amounts be in different shapes?",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Larger readings",
+        "writtenLabel": "Name them and explain the matching readings."
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Try the test with a helper. Measure water from the tall cup and then the same water from the wide bowl. Record both numbers and the unit. How do they compare? Measure a smaller sample too. Explain what the water heights and readings tell you. Use extra paper if helpful.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Draw two containers with the same amount of water but different heights. Add matching volume labels to show your idea.",
+      "data": {}
+    },
+    {
+      "id": "c-r-what",
+      "type": "choose-one",
+      "prompt": "Which question can a cup with mL marks answer about a drink?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How much is there?"
+          },
+          {
+            "id": "o2",
+            "label": "How warm is it?"
+          },
+          {
+            "id": "o3",
+            "label": "What color is it?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-step",
+      "type": "choose-one",
+      "prompt": "Three lines read 10, 20 and 30 mL from bottom to top. Water stops at the second line. What do you record?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10 mL"
+          },
+          {
+            "id": "o2",
+            "label": "20 mL"
+          },
+          {
+            "id": "o3",
+            "label": "30 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-best",
+      "type": "choose-one",
+      "prompt": "How should you look at the water in a measuring cup on a level shelf to read its mark?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "From above the rim"
+          },
+          {
+            "id": "o2",
+            "label": "From under the base"
+          },
+          {
+            "id": "o3",
+            "label": "At surface height"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-unit",
+      "type": "choose-one",
+      "prompt": "The water reaches 60 on a milliliter scale. Which reading gives its volume?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "60 mL"
+          },
+          {
+            "id": "o2",
+            "label": "6 mL"
+          },
+          {
+            "id": "o3",
+            "label": "60 cups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-s-equal",
+      "type": "choose-one",
+      "prompt": "A thin bottle gives a reading of 45 mL. A wide dish gives a reading of 45 mL. How do the volumes compare?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They match."
+          },
+          {
+            "id": "o2",
+            "label": "The dish has more."
+          },
+          {
+            "id": "o3",
+            "label": "The bottle has more."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-s-move",
+      "type": "choose-one",
+      "prompt": "A helper reads 80 on the mL scale and pours that water into a wider jar. Every drop goes in. How much is in the jar now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "40 mL"
+          },
+          {
+            "id": "o2",
+            "label": "80 mL"
+          },
+          {
+            "id": "o3",
+            "label": "90 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-s-height",
+      "type": "choose-one",
+      "prompt": "Two samples have matching readings. Why might one water line be higher?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spill is certain."
+          },
+          {
+            "id": "o2",
+            "label": "The shapes differ."
+          },
+          {
+            "id": "o3",
+            "label": "The amounts differ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-s-log",
+      "type": "choose-one",
+      "prompt": "Which pair of records shows equal volumes in different holders?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Jar 20 mL, mug 25 mL"
+          },
+          {
+            "id": "o2",
+            "label": "Jar 25 mL, mug 52 mL"
+          },
+          {
+            "id": "o3",
+            "label": "Jar 25 mL, mug 25 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-most",
+      "type": "choose-one",
+      "prompt": "Bottle A gives 20 mL, bottle B gives 50 mL and bottle C gives 35 mL. Which has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bottle B"
+          },
+          {
+            "id": "o2",
+            "label": "Bottle C"
+          },
+          {
+            "id": "o3",
+            "label": "Bottle A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-little",
+      "type": "choose-one",
+      "prompt": "A large bowl has 15 mL of milk. A small glass has 25 mL. Which amount is less?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The glass's amount"
+          },
+          {
+            "id": "o2",
+            "label": "They are equal."
+          },
+          {
+            "id": "o3",
+            "label": "The bowl's amount"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-log",
+      "type": "choose-one",
+      "prompt": "Which result is larger than 65 mL?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "60 mL"
+          },
+          {
+            "id": "o2",
+            "label": "56 mL"
+          },
+          {
+            "id": "o3",
+            "label": "70 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-change",
+      "type": "choose-one",
+      "prompt": "The first reading of juice is 40 mL. After more goes in the new reading is 90 mL. Which statement fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The first volume was greater."
+          },
+          {
+            "id": "o2",
+            "label": "The new volume is greater."
+          },
+          {
+            "id": "o3",
+            "label": "The volumes match."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-splash",
+      "type": "choose-one",
+      "prompt": "A splash lands on the tray between readings. What would help check whether the shape alone matters?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Repeat with a careful pour."
+          },
+          {
+            "id": "o2",
+            "label": "Guess how much spilled."
+          },
+          {
+            "id": "o3",
+            "label": "Ignore the lost drops."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-mix",
+      "type": "choose-one",
+      "prompt": "One child writes 2 cups. Another writes 30 mL. What should they do before comparing just the numbers?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick 30 because it is larger."
+          },
+          {
+            "id": "o2",
+            "label": "Measure both in mL."
+          },
+          {
+            "id": "o3",
+            "label": "Pick 2 because cups are big."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-between",
+      "type": "choose-one",
+      "prompt": "A water line is between 20 mL and 40 mL. The cup has no marks between them. Which note tells just what the marks show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "More than 40 mL"
+          },
+          {
+            "id": "o2",
+            "label": "Over 20 and under 40 mL"
+          },
+          {
+            "id": "o3",
+            "label": "Less than 20 mL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-t-size",
+      "type": "choose-one",
+      "prompt": "You want to compare the water in two bowls of different sizes. What should you compare?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bowl sizes"
+          },
+          {
+            "id": "o2",
+            "label": "Water heights alone"
+          },
+          {
+            "id": "o3",
+            "label": "Measured volumes"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "read": [
+      "c-r-what",
+      "c-r-step",
+      "c-r-best",
+      "c-r-unit"
+    ],
+    "same": [
+      "c-s-equal",
+      "c-s-move",
+      "c-s-height",
+      "c-s-log"
+    ],
+    "compare": [
+      "c-c-most",
+      "c-c-little",
+      "c-c-log",
+      "c-c-change"
+    ],
+    "test": [
+      "c-t-splash",
+      "c-t-mix",
+      "c-t-between",
+      "c-t-size"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "read",
+          "count": 2
+        },
+        {
+          "pool": "same",
+          "count": 2
+        },
+        {
+          "pool": "compare",
+          "count": 2
+        },
+        {
+          "pool": "test",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "read",
+          "count": 1
+        },
+        {
+          "pool": "same",
+          "count": 1
+        },
+        {
+          "pool": "compare",
+          "count": 1
+        },
+        {
+          "pool": "test",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -15,7 +15,7 @@
 // it is kept, shown as such, and never called saved.
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { owner, moment } from './identity.js';
-import { wellFormed, digestOf, outcomeOf, stopsSending } from './queue.js';
+import { wellFormed, validGameAttemptReceipt, digestOf, outcomeOf, stopsSending } from './queue.js';
 import * as store from './queue-store.js';
 import { StorageError } from './queue-store.js';
 import { oldEntries } from './queue-old.js';
@@ -83,6 +83,8 @@ const fromNew = (o) => ({ key: `new:${o.opId}`, opId: o.opId, kind: o.kind, sess
  * left out only when a record matches its whole identity and content; one whose id is already used
  * with other content is a conflict and is never sent.
  */
+const isAnswer = (x) => x.kind === 'attempt' || x.kind === 'game-attempt';
+
 async function waitingFor(who) {
   const kept = await store.snapshot(who);
   const old = await oldEntries(who, { legacy: legacyOwner === who });
@@ -91,13 +93,14 @@ async function waitingFor(who) {
   const sendable = [];
   const conflicts = [];
   for (const entry of old.entries) {
+    if (entry.op?.kind === 'game-attempt') continue;
     const { opId, digest } = entry.identity;
     const record = records.get(keyText(entry.identity));
     if (record && record.state !== 'waiting') continue;
     const clash = kept.old.some((r) => r.opId === opId && r.digest !== digest) || (digests.has(opId) && digests.get(opId) !== digest);
     if (clash) conflicts.push(entry); else sendable.push(fromOld(entry));
   }
-  // A record that is not one of the two known operations is damage: left as it is, reported, never
+  // A record that is not one of the known operations is damage: left as it is, reported, never
   // sent, and it does not stop the others.
   let damaged = old.damaged;
   for (const op of kept.ops) {
@@ -109,9 +112,10 @@ async function waitingFor(who) {
 
 const ROUTE = { attempt: 'attempts', complete: 'complete' };
 function pathOf(op) {
-  // Checked again at the point of sending: nothing reaches the server unless it is one of the two
+  // Checked again at the point of sending: nothing reaches the server unless it is one of the
   // known operations, whichever way it got here.
   if (!wellFormed(op)) throw new StorageError('damaged');
+  if (op.kind === 'game-attempt') return `/api/student/game-sittings/${encodeURIComponent(op.sessionId)}/attempts`;
   return `/api/student/sessions/${op.sessionId}/${ROUTE[op.kind]}`;
 }
 
@@ -132,6 +136,9 @@ const settles = (outcome) => outcome.state === 'stored' || outcome.state === 're
 async function sendAnswer(who, item, still) {
   const outcome = await post(who, item, item.body);
   still();
+  if (item.kind === 'game-attempt' && outcome.state === 'stored' && !validGameAttemptReceipt(outcome.reply, item, who)) {
+    return { state: 'unavailable' };
+  }
   if (!settles(outcome)) return outcome;
   if (item.old) await store.settleOldAnswer(who, item.old, outcome, item.bytes, Date.now());
   else await store.settleAnswer(who, item.opId, item.sessionId, outcome, Date.now());
@@ -180,7 +187,7 @@ function note(pass, item, outcome) {
 
 async function report(who, reason, pass) {
   const waiting = await waitingFor(who);
-  const answers = waiting.sendable.filter((x) => x.kind === 'attempt');
+  const answers = waiting.sendable.filter(isAnswer);
   return {
     reason, results: pass.results, damaged: waiting.damaged,
     waiting: answers.length,
@@ -268,6 +275,22 @@ export async function keepAnswer(op, label) {
   const digest = await digestOf(op);
   return store.keepAnswer(who, op, { digest, label, at: Date.now() });
 }
+/** Keep one game-attempt answer durably before sending (L5C-D3). */
+export async function keepGameAttempt({ sittingId, attemptId, itemId, value, label }) {
+  const who = owner();
+  if (!who) throw new StorageError('no-owner');
+  const op = { opId: attemptId, kind: 'game-attempt', sessionId: sittingId, body: { attemptId, itemId, value } };
+  if (!wellFormed(op)) throw new StorageError('damaged');
+  const digest = await digestOf(op);
+  return store.keepAnswer(who, op, { digest, label, at: Date.now() });
+}
+/** Number of queued game-attempt entries still waiting for one sitting (L5C-D3). */
+export async function waitingForSitting(sittingId) {
+  const who = owner();
+  if (!who) throw new StorageError('no-owner');
+  const waiting = await waitingFor(who);
+  return waiting.sendable.filter((x) => x.kind === 'game-attempt' && x.sessionId === sittingId).length;
+}
 /** Keep a "finished": from this moment its step takes no new answer on this computer. */
 export async function keepFinished(op) {
   const who = owner();
@@ -301,11 +324,11 @@ export async function queueState() {
     const waiting = await waitingFor(who);
     return {
       unreadable: false, damaged: waiting.damaged,
-      waiting: waiting.sendable.filter((x) => x.kind === 'attempt').length,
-      notCounted: (await store.uncounted(who)).length + waiting.conflicts.filter((c) => c.op.kind === 'attempt').length,
+      waiting: waiting.sendable.filter(isAnswer).length,
+      notCounted: (await store.uncounted(who)).length + waiting.conflicts.filter((c) => isAnswer(c.op)).length,
       unfinished: waiting.sessions.filter((r) => r.state === 'unfinished').map((r) => r.sessionId),
       shut: new Map(waiting.sessions.filter((r) => r.state).map((r) => [r.sessionId, r.state])),
-      answers: waiting.sendable.filter((x) => x.kind === 'attempt'),
+      answers: waiting.sendable.filter(isAnswer),
     };
   } catch (err) {
     if (!(err instanceof StorageError)) throw err;

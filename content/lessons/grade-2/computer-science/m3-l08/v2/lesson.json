@@ -1,0 +1,1384 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m3-l08",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 8,
+  "title": "Clue Counters: Collecting and Totaling Data",
+  "skillId": "g2.computer-science.pe.collect_data",
+  "standard": "computer-science/SC.2.PE.2.1",
+  "prerequisites": [],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": {
+    "bundleId": "make-target-pyramid",
+    "version": 1,
+    "manifestSha256": "b8e3d2531cba648aee2e4e9b0b50e1eb756f4474a9da7564443e2197e42c406c",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "A detective does not guess. A detective collects clues, sorts them and counts them. Nora wants to know which fruit the Magnifier Club likes best. She could guess. She picks up her notebook to find out."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can collect data, sort it into groups and find the total."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count a group of things.",
+          "You can add small numbers."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Data",
+        "meaning": "Facts you collect to answer a question."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Collect",
+        "meaning": "To gather things one at a time."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Survey",
+        "meaning": "A way to collect data by asking many people the same question."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Sort",
+        "meaning": "To put things that are alike into groups."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Table",
+        "meaning": "Rows that keep data in order, one row for each group."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Total",
+        "meaning": "The number in all."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. Things to count at home, such as socks or spoons. A calculator helps if you have one. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "The Data Steps"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are the Magnifier Club's four data steps. Use them for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Step 1. Ask one question.",
+          "Step 2. Collect the data and record each piece right away.",
+          "Step 3. Sort the data into groups.",
+          "Step 4. Total: count each group, then add the groups.",
+          "Check: the total matches how many pieces you collected."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Data is facts you collect to answer a question. Start with one question, such as \"Which fruit does the club like best?\""
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. There are three ways to collect data. You can count things. You can ask people, which is a survey. In a survey each person gives one answer. You can measure with a tool."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Computing tools help people collect data. A counter button adds one each time you tap it. A digital thermometer measures how warm it is and shows a number. A form on a tablet saves each answer you tap."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Record each piece of data right away. A table keeps it in order. If you wait, you may forget a piece."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. To sort is to put data that is alike into groups. Every piece goes into one group. If a piece fits no group, start a new group for it."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. To total, count each group. Then add the groups to find the number in all. A calculator or a table on a computer can add for you."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Check your work. The total must match how many pieces you collected. If it does not match, check your adding first. Then look at your record. If the total is too small, a piece may be missing. If it is too big, a piece may be counted twice."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Data about people belongs to them. Ask before you collect it. Collect only what your question needs."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: The fruit survey. Nora asks 8 club members, \"Which fruit do you like best?\" Each member gives one answer."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "She records each answer right away: apple, banana, apple, grape, banana, apple, apple, banana."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "She sorts the answers into groups and counts each group. Apple: 4. Banana: 3. Grape: 1."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "She totals the groups. 4 + 3 + 1 = 8."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "She checks. She asked 8 members and the total is 8. Apple is the biggest group."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Nora used all four steps, and her total matches the number of members she asked."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Two counters. Leo wants to know how many birds visit the feeder before lunch, and what colors they are."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "He uses two counter buttons. He taps one for each red bird and the other for each brown bird. The counters sort as he collects."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "At lunch the red counter shows 5 and the brown counter shows 7."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "He totals. 5 + 7 = 12 birds."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Each tap added one right away, so Leo did not have to remember any bird."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: The missing clue. Nora asks 6 neighbors what pet they have."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Her table shows dog: 3, cat: 2. She totals. 3 + 2 = 5."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "She checks. She asked 6 neighbors and each gave one answer, but the total is 5. She adds again and still gets 5. So one piece is missing."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "She remembers that Mr. Park has a turtle. No group fits, so she starts a new group. Turtle: 1."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "She totals again. 3 + 2 + 1 = 6. Now the total matches."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: The check showed Nora that a piece was missing, and a new group gave it a place."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Facts you collect to answer a question"
+          },
+          {
+            "id": "o2",
+            "label": "A kind of computer"
+          },
+          {
+            "id": "o3",
+            "label": "A guess you make"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Nora wants to know which fruit the club likes best. How can she collect the data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Guess the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Look at one apple"
+          },
+          {
+            "id": "o3",
+            "label": "Ask each member"
+          }
+        ]
+      },
+      "hint": "Read idea 2 again."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Leo taps a counter button one time. What does the counter do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sorts the data"
+          },
+          {
+            "id": "o2",
+            "label": "Adds one"
+          },
+          {
+            "id": "o3",
+            "label": "Erases the count"
+          }
+        ]
+      },
+      "hint": "Read idea 3 again."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "What does sort mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To add numbers"
+          },
+          {
+            "id": "o2",
+            "label": "To measure with a tool"
+          },
+          {
+            "id": "o3",
+            "label": "To put things that are alike into groups"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What does total mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The smallest group"
+          },
+          {
+            "id": "o2",
+            "label": "The number in all"
+          },
+          {
+            "id": "o3",
+            "label": "The first answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which tool measures how warm it is?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A digital thermometer"
+          },
+          {
+            "id": "o2",
+            "label": "A counter button"
+          },
+          {
+            "id": "o3",
+            "label": "A table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose each one that is a way to collect data.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Count things"
+          },
+          {
+            "id": "o2",
+            "label": "Guess"
+          },
+          {
+            "id": "o3",
+            "label": "Ask people a question"
+          },
+          {
+            "id": "o4",
+            "label": "Make up numbers"
+          },
+          {
+            "id": "o5",
+            "label": "Measure with a tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Nora's table shows apple: 4, banana: 3 and grape: 1. What is the total?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "multi-field",
+      "prompt": "Number the data steps in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Sort the data into groups.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Ask one question.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Total the groups.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Collect the data and record each piece.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "When should you record a piece of data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The next day"
+          },
+          {
+            "id": "o2",
+            "label": "Right away"
+          },
+          {
+            "id": "o3",
+            "label": "After you total"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Nora asked 6 neighbors and each gave one answer. Her groups add up to 5 and her adding is right. What does the check show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One piece is missing"
+          },
+          {
+            "id": "o2",
+            "label": "The data is all there"
+          },
+          {
+            "id": "o3",
+            "label": "One piece was counted twice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Leo sorts birds into red and brown. A blue bird comes. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Skip the blue bird"
+          },
+          {
+            "id": "o2",
+            "label": "Count it as red"
+          },
+          {
+            "id": "o3",
+            "label": "Start a new group for blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Nora asks her friends, \"What pet would you like?\" Each friend gives one answer. She records each answer right away: dog, cat, dog, fish, cat, dog, dog. How many friends did she ask in all? Then sort the answers. Write each group and how many are in it.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Friends in all",
+        "writtenLabel": "Each group and how many are in it"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Now collect your own data. Pick one question you can answer by counting things you can see at home, such as \"What colors are the socks in my drawer?\" or \"What kinds of spoons are in the kitchen?\" Count at least six things. Make one mark for each thing as you count it. Then make a table with one row for each group. Write how many are in each group. Write the total. Last, count the things again with a grown-up. Does your total match? You may tell a helper what to write.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Try a different tool. Collect your data again with a tool you did not use before. You could ask a grown-up for a calculator to add your groups, or for a counter on a device to tap once for each thing. Or ask a new question and use a paper table from the start. Write the tool you used. Write your total. Was any step easier with the new tool?",
+      "data": {}
+    },
+    {
+      "id": "c-col-cars",
+      "type": "choose-one",
+      "prompt": "Ivy wants to know how many cars pass her window before dinner. How should she collect the data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tap a counter for each car"
+          },
+          {
+            "id": "o2",
+            "label": "Think of a big number"
+          },
+          {
+            "id": "o3",
+            "label": "Draw the car she likes best"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-col-snack",
+      "type": "choose-one",
+      "prompt": "Ben wants to know which snack his class would pick. What is a good way to collect that data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick the one he likes"
+          },
+          {
+            "id": "o2",
+            "label": "Ask his classmates the same thing"
+          },
+          {
+            "id": "o3",
+            "label": "Count the desks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-col-weigh",
+      "type": "choose-one",
+      "prompt": "Zoe wants to know how heavy each pumpkin is. Which tool collects that data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A wall clock"
+          },
+          {
+            "id": "o2",
+            "label": "A counter"
+          },
+          {
+            "id": "o3",
+            "label": "A digital scale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-col-form",
+      "type": "choose-one",
+      "prompt": "A zoo asks each visitor to tap a favorite animal on a tablet. What does the tablet do with each tap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Guesses what the next tap is"
+          },
+          {
+            "id": "o2",
+            "label": "Saves that tap"
+          },
+          {
+            "id": "o3",
+            "label": "Puts the visitors in one group"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sort-did",
+      "type": "choose-one",
+      "prompt": "Lena has a pile of buttons. She puts the round ones together and the square ones together. What did she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Measured them"
+          },
+          {
+            "id": "o2",
+            "label": "Sorted them"
+          },
+          {
+            "id": "o3",
+            "label": "Totaled them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sort-leaf",
+      "type": "choose-one",
+      "prompt": "Omar sorts leaves into pointed and smooth. He picks up a leaf with smooth edges. Where does it go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "With smooth leaves"
+          },
+          {
+            "id": "o2",
+            "label": "In a group by itself"
+          },
+          {
+            "id": "o3",
+            "label": "With pointed leaves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sort-new",
+      "type": "choose-one",
+      "prompt": "Kai sorts socks by color. He has a white group and a black group. Then he finds a green sock. What is the right move?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Start a new green group"
+          },
+          {
+            "id": "o2",
+            "label": "Hide the green sock"
+          },
+          {
+            "id": "o3",
+            "label": "Call it a white sock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sort-why",
+      "type": "choose-one",
+      "prompt": "How does sorting help before you total?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You can skip the pieces that are odd"
+          },
+          {
+            "id": "o2",
+            "label": "You get a total with no counting"
+          },
+          {
+            "id": "o3",
+            "label": "You count one pile and then the next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tot-trucks",
+      "type": "choose-one",
+      "prompt": "Mia counted three red trucks and four blue trucks and no others. How many trucks is that in all?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Twelve"
+          },
+          {
+            "id": "o2",
+            "label": "Seven"
+          },
+          {
+            "id": "o3",
+            "label": "Four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tot-means",
+      "type": "choose-one",
+      "prompt": "Sam finds the total of his data. What does the total tell him?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which group has the fewest"
+          },
+          {
+            "id": "o2",
+            "label": "Who asked each question"
+          },
+          {
+            "id": "o3",
+            "label": "How many there are together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tot-how",
+      "type": "choose-one",
+      "prompt": "A table shows two cats and five dogs and one bird. How do you find the total?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add the three numbers"
+          },
+          {
+            "id": "o2",
+            "label": "Take the biggest number"
+          },
+          {
+            "id": "o3",
+            "label": "Count the dogs again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tot-sheet",
+      "type": "choose-one",
+      "prompt": "A table on a computer has rows for pears and plums. It shows six pears and two plums. What total does the computer show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Eight"
+          },
+          {
+            "id": "o2",
+            "label": "Six"
+          },
+          {
+            "id": "o3",
+            "label": "Four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chk-when",
+      "type": "choose-one",
+      "prompt": "Ava counts dogs at the park. When should she record each dog?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After she gets home"
+          },
+          {
+            "id": "o2",
+            "label": "As soon as she sees it"
+          },
+          {
+            "id": "o3",
+            "label": "After the week ends"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chk-short",
+      "type": "choose-one",
+      "prompt": "Finn asked nine classmates a question and each gave one answer. His groups add up to eight and his adding is right. What does that tell Finn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One answer was left out"
+          },
+          {
+            "id": "o2",
+            "label": "One answer was counted twice"
+          },
+          {
+            "id": "o3",
+            "label": "Every answer is there"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chk-twice",
+      "type": "choose-one",
+      "prompt": "Max counted the same squirrel two times. What does that do to his total?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Makes it one too small"
+          },
+          {
+            "id": "o2",
+            "label": "Leaves it right"
+          },
+          {
+            "id": "o3",
+            "label": "Makes it one too big"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chk-keep",
+      "type": "choose-one",
+      "prompt": "Nia wants each group to have its own row. Where should she record her data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "In a long row"
+          },
+          {
+            "id": "o2",
+            "label": "In her head"
+          },
+          {
+            "id": "o3",
+            "label": "In a table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-tut",
+      "type": "choose-one",
+      "prompt": "Nora wants to know which fruit her club likes best. What is the first data step?",
+      "hint": "Before you collect anything, you need to know what you want to find out.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Guess the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Add the groups"
+          },
+          {
+            "id": "o3",
+            "label": "Ask one question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-col-1",
+      "type": "choose-one",
+      "prompt": "Rosa asks ten friends, \"What is your favorite color?\" What is that way to collect data called?",
+      "hint": "Rosa asks each friend the same thing. Think of the new word for that.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A total"
+          },
+          {
+            "id": "o2",
+            "label": "A survey"
+          },
+          {
+            "id": "o3",
+            "label": "A table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-col-2",
+      "type": "number-entry",
+      "prompt": "Dev's counter starts at 0. He taps its button one time for each bike that passes. He taps it 6 times. What number does the counter show?",
+      "hint": "The counter adds one for each tap.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "pyr-sort-1",
+      "type": "choose-one",
+      "prompt": "Tess sorts blocks by shape. She has a group of cubes and a group of balls. She picks up a cube. Where does it go?",
+      "hint": "Things that are alike go together.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "With the cubes"
+          },
+          {
+            "id": "o2",
+            "label": "With the balls"
+          },
+          {
+            "id": "o3",
+            "label": "In a new group"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-sort-2",
+      "type": "choose-one",
+      "prompt": "When you sort, how many groups does each piece of data go into?",
+      "hint": "A block cannot be in two places.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One group"
+          },
+          {
+            "id": "o2",
+            "label": "Two groups"
+          },
+          {
+            "id": "o3",
+            "label": "Every group"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-boss-1",
+      "type": "number-entry",
+      "prompt": "One counter shows 6 red birds. The other counter shows 3 brown birds. How many birds is that in all?",
+      "hint": "To total, add the two groups.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "pyr-boss-2",
+      "type": "choose-one",
+      "prompt": "Why should you record each piece of data right away?",
+      "hint": "Think about what can happen to data you keep only in your head.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It makes the total bigger"
+          },
+          {
+            "id": "o2",
+            "label": "It sorts the data for you"
+          },
+          {
+            "id": "o3",
+            "label": "If you wait, you may forget a piece"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-tot-1",
+      "type": "number-entry",
+      "prompt": "A table shows apple: 5 and pear: 4. What is the total?",
+      "hint": "Add the two numbers in the table.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "pyr-tot-2",
+      "type": "number-entry",
+      "prompt": "A table shows dog: 3, cat: 6 and fish: 1. What is the total?",
+      "hint": "Add all three numbers. You can add two first, then the last one.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "pyr-chk-1",
+      "type": "choose-one",
+      "prompt": "Gus asked 7 friends and each gave one answer. His groups add up to 7. What does the check show?",
+      "hint": "Compare the number of friends with the sum of the groups.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One piece is missing"
+          },
+          {
+            "id": "o2",
+            "label": "The total matches"
+          },
+          {
+            "id": "o3",
+            "label": "One piece was counted twice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-chk-2",
+      "type": "choose-one",
+      "prompt": "Ela asked 5 friends and each gave one answer. Her groups add up to 6 and her adding is right. What may have happened?",
+      "hint": "The sum is bigger than the number of friends.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A piece is missing"
+          },
+          {
+            "id": "o2",
+            "label": "Nothing is wrong"
+          },
+          {
+            "id": "o3",
+            "label": "A piece was counted twice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-bonus-1",
+      "type": "choose-one",
+      "prompt": "What is a survey?",
+      "hint": "It is a way to collect data from people.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Asking many people the same question"
+          },
+          {
+            "id": "o2",
+            "label": "A tool that measures"
+          },
+          {
+            "id": "o3",
+            "label": "The number in all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-bonus-2",
+      "type": "choose-one",
+      "prompt": "What is a table?",
+      "hint": "You write each group and its number in it.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A guess"
+          },
+          {
+            "id": "o2",
+            "label": "A tool that counts birds"
+          },
+          {
+            "id": "o3",
+            "label": "Rows that keep data in order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-bonus-3",
+      "type": "choose-one",
+      "prompt": "What does collect mean?",
+      "hint": "It is the second data step, after you ask your question.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To add numbers"
+          },
+          {
+            "id": "o2",
+            "label": "To put things in groups"
+          },
+          {
+            "id": "o3",
+            "label": "To gather things one at a time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-bonus-4",
+      "type": "choose-one",
+      "prompt": "Which of these can add your groups for you?",
+      "hint": "Think of a tool with number keys and a plus key.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A calculator"
+          },
+          {
+            "id": "o2",
+            "label": "A digital thermometer"
+          },
+          {
+            "id": "o3",
+            "label": "A pencil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyr-boss-3",
+      "type": "number-entry",
+      "prompt": "Nora asked her neighbors what pet they have. Each gave one answer, and every answer is in her table: dog: 4, cat: 3 and bird: 2. How many neighbors did she ask?",
+      "hint": "Each neighbor gave one answer, so add the three groups.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "pyr-boss-4",
+      "type": "choose-one",
+      "prompt": "Sam wants to collect data about his classmates. What should he do first?",
+      "hint": "Data about people belongs to them.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Collect all he can"
+          },
+          {
+            "id": "o2",
+            "label": "Ask them before he collects it"
+          },
+          {
+            "id": "o3",
+            "label": "Keep it a secret from them"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "collect": [
+      "c-col-cars",
+      "c-col-snack",
+      "c-col-weigh",
+      "c-col-form"
+    ],
+    "sort": [
+      "c-sort-did",
+      "c-sort-leaf",
+      "c-sort-new",
+      "c-sort-why"
+    ],
+    "total": [
+      "c-tot-trucks",
+      "c-tot-means",
+      "c-tot-how",
+      "c-tot-sheet"
+    ],
+    "record-and-check": [
+      "c-chk-when",
+      "c-chk-short",
+      "c-chk-twice",
+      "c-chk-keep"
+    ],
+    "pyramid-bonus": [
+      "pyr-bonus-1",
+      "pyr-bonus-2",
+      "pyr-bonus-3",
+      "pyr-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "pyramid-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "pyr-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pyr-col-1",
+              "pyr-col-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pyr-sort-1",
+              "pyr-sort-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "pyr-boss-1",
+              "pyr-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "pyramid-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pyr-tot-1",
+              "pyr-tot-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pyr-chk-1",
+              "pyr-chk-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "pyramid-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "pyr-boss-3",
+              "pyr-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "collect",
+          "count": 2
+        },
+        {
+          "pool": "sort",
+          "count": 2
+        },
+        {
+          "pool": "total",
+          "count": 2
+        },
+        {
+          "pool": "record-and-check",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "collect",
+          "count": 1
+        },
+        {
+          "pool": "sort",
+          "count": 1
+        },
+        {
+          "pool": "total",
+          "count": 1
+        },
+        {
+          "pool": "record-and-check",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,1110 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l08",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 8,
+  "title": "Around the Classroom: Shapes, Colors and the Calendar",
+  "skillId": "g2.spanish.nm.classroom_and_subject_information",
+  "standard": "spanish/WL.K12.NM.7.2",
+  "prerequisites": [
+    "spanish/WL.K12.NM.7.1"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": {
+    "bundleId": "hex-honeycomb-territory",
+    "version": 1,
+    "manifestSha256": "4c89325f71c48c907cff9f246103d26ed6ecf8c6dd66bf24a301ccaa08bd95c8",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip finds a picture calendar. Each day has a different art job. Which day needs a blue square?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Read a classroom calendar in Spanish. Match a shape, its color word and its day. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Make three cards from scrap paper or trace the picture rows.",
+          "A helper can describe the marks or make raised outlines. Read the labels even if you cannot see color."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "círculo",
+        "meaning": "circle, SEER-koo-loh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "cuadrado",
+        "meaning": "square, kwah-DRAH-doh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "triángulo",
+        "meaning": "triangle, tree-AHN-goo-loh"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "día",
+        "meaning": "day, DEE-ah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "This is Pip's art week. Each row shows a day, a shape and a Spanish color label. The marks themselves use plain ink."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "lunes  1   ●   rojo",
+          "martes  2   ■   azul",
+          "miércoles  3   ▲   verde"
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Lunes means Monday, martes Tuesday and miércoles Wednesday. Rojo is red, azul is blue and verde is green. ● stands for círculo. ■ stands for cuadrado. ▲ stands for triángulo. Use a round token, a square or a triangle if you like."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Find the blue square."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Look for ■ and azul together."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Follow that row back to martes."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Both clues point to Tuesday."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Find lunes."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Slide across the row to ●."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Read rojo. Say círculo rojo."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The words mean red circle."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A visitor needs a green triangle."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Find ▲ and check verde."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Show miércoles on the calendar."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The third row gives Wednesday."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which mark means círculo?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "●"
+          },
+          {
+            "id": "o2",
+            "label": "■"
+          },
+          {
+            "id": "o3",
+            "label": "▲"
+          }
+        ]
+      },
+      "hint": "Find the shape with no corners."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "The jar says azul. What color is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red"
+          },
+          {
+            "id": "o2",
+            "label": "green"
+          },
+          {
+            "id": "o3",
+            "label": "blue"
+          }
+        ]
+      },
+      "hint": "Read the paint labels."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which day of Pip's week is martes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Monday"
+          },
+          {
+            "id": "o2",
+            "label": "Tuesday"
+          },
+          {
+            "id": "o3",
+            "label": "Wednesday"
+          }
+        ]
+      },
+      "hint": "Look between Monday and Wednesday."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Find ▲ on Pip's calendar. What color belongs there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blue"
+          },
+          {
+            "id": "o2",
+            "label": "red"
+          },
+          {
+            "id": "o3",
+            "label": "green"
+          }
+        ]
+      },
+      "hint": "Slide to the word after the mark."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which Spanish name fits ■?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cuadrado"
+          },
+          {
+            "id": "o2",
+            "label": "círculo"
+          },
+          {
+            "id": "o3",
+            "label": "triángulo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A friend asks for verde. Which paint do you offer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "green"
+          },
+          {
+            "id": "o2",
+            "label": "blue"
+          },
+          {
+            "id": "o3",
+            "label": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Look at Pip's first week. Choose both true pairs.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "martes ▲"
+          },
+          {
+            "id": "o2",
+            "label": "miércoles ■"
+          },
+          {
+            "id": "o3",
+            "label": "lunes ●"
+          },
+          {
+            "id": "o4",
+            "label": "lunes ▲"
+          },
+          {
+            "id": "o5",
+            "label": "martes ■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which label is Wednesday?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lunes"
+          },
+          {
+            "id": "o2",
+            "label": "martes"
+          },
+          {
+            "id": "o3",
+            "label": "miércoles"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Find rojo in the first calendar. Which shape gets that color?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "square"
+          },
+          {
+            "id": "o2",
+            "label": "circle"
+          },
+          {
+            "id": "o3",
+            "label": "triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which card could mean green triangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "▲ verde"
+          },
+          {
+            "id": "o2",
+            "label": "▲ azul"
+          },
+          {
+            "id": "o3",
+            "label": "■ verde"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Why does ■ azul call for blue paint when the mark is black?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the ink sets the color"
+          },
+          {
+            "id": "o2",
+            "label": "the label sets the color"
+          },
+          {
+            "id": "o3",
+            "label": "all squares must be blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which school day comes just after lunes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "miércoles"
+          },
+          {
+            "id": "o2",
+            "label": "martes"
+          },
+          {
+            "id": "o3",
+            "label": "lunes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "For a new week Pip shows lunes ■ rojo, martes ▲ rojo, miércoles ● verde. How many red projects are there? Name both red shapes in Spanish.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Red projects",
+        "writtenLabel": "Shape names"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Use the new cards from your helper. Find the green circle, tell Monday's job and find the day for the red square. Show which clues you followed.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Trade the colors of two shapes in Pip's week. Tell how the labels change.",
+      "data": {}
+    },
+    {
+      "id": "c-corners",
+      "type": "choose-one",
+      "prompt": "The teacher holds up ▲. Pick its Spanish shape name.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "círculo"
+          },
+          {
+            "id": "o2",
+            "label": "triángulo"
+          },
+          {
+            "id": "o3",
+            "label": "cuadrado"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-round",
+      "type": "choose-one",
+      "prompt": "A box sticker says círculo verde. Which outline should be on the box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "●"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tile",
+      "type": "choose-one",
+      "prompt": "Choose a mark for a cuadrado rojo tile.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "●"
+          },
+          {
+            "id": "o2",
+            "label": "■"
+          },
+          {
+            "id": "o3",
+            "label": "▲"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-roll",
+      "type": "choose-one",
+      "prompt": "Pip traces a round lid. Which label fits the picture he makes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "triángulo"
+          },
+          {
+            "id": "o2",
+            "label": "cuadrado"
+          },
+          {
+            "id": "o3",
+            "label": "círculo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-red",
+      "type": "choose-one",
+      "prompt": "The new poster reads ▲ rojo. What shade goes inside the outline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red"
+          },
+          {
+            "id": "o2",
+            "label": "blue"
+          },
+          {
+            "id": "o3",
+            "label": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-green",
+      "type": "choose-one",
+      "prompt": "A student wants a green square. Which word should follow cuadrado?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rojo"
+          },
+          {
+            "id": "o2",
+            "label": "verde"
+          },
+          {
+            "id": "o3",
+            "label": "azul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sky",
+      "type": "choose-one",
+      "prompt": "Which sticker asks for blue, whatever the outline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "● rojo"
+          },
+          {
+            "id": "o2",
+            "label": "▲ verde"
+          },
+          {
+            "id": "o3",
+            "label": "■ azul"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ink",
+      "type": "choose-one",
+      "prompt": "Pip reads círculo rojo. Which clue gives the paint and not the shape?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "círculo"
+          },
+          {
+            "id": "o2",
+            "label": "both words"
+          },
+          {
+            "id": "o3",
+            "label": "rojo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-day",
+      "type": "choose-one",
+      "prompt": "A note says Art on lunes. What weekday should you visit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Monday"
+          },
+          {
+            "id": "o2",
+            "label": "Wednesday"
+          },
+          {
+            "id": "o3",
+            "label": "Tuesday"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-middle",
+      "type": "choose-one",
+      "prompt": "A strip shows lunes, a gap, then miércoles. Fill the missing school day.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lunes"
+          },
+          {
+            "id": "o2",
+            "label": "martes"
+          },
+          {
+            "id": "o3",
+            "label": "miércoles"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end",
+      "type": "choose-one",
+      "prompt": "Choose the weekday tag for a Wednesday drawing lesson.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "miércoles"
+          },
+          {
+            "id": "o2",
+            "label": "lunes"
+          },
+          {
+            "id": "o3",
+            "label": "martes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-early",
+      "type": "choose-one",
+      "prompt": "A class meets on martes and miércoles. Which meeting comes first in the same week?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both together"
+          },
+          {
+            "id": "o2",
+            "label": "Wednesday"
+          },
+          {
+            "id": "o3",
+            "label": "Tuesday"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "New chart. lunes ● verde. martes ■ rojo. Look for the square. What color will you use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blue"
+          },
+          {
+            "id": "o2",
+            "label": "green"
+          },
+          {
+            "id": "o3",
+            "label": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-chart",
+      "type": "choose-one",
+      "prompt": "A sign reads martes ▲ azul. What project should you bring on Tuesday?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blue circle"
+          },
+          {
+            "id": "o2",
+            "label": "blue triangle"
+          },
+          {
+            "id": "o3",
+            "label": "green triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "A board shows lunes ■ verde and miércoles ● azul. When will the class make circles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wednesday"
+          },
+          {
+            "id": "o2",
+            "label": "Tuesday"
+          },
+          {
+            "id": "o3",
+            "label": "Monday"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next",
+      "type": "choose-one",
+      "prompt": "Find the card that says to make a red circle on Tuesday.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "martes ● rojo"
+          },
+          {
+            "id": "o2",
+            "label": "lunes ● azul"
+          },
+          {
+            "id": "o3",
+            "label": "martes ■ rojo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-paint",
+      "type": "choose-one",
+      "prompt": "A new art card says “lunes, triángulo azul.” Which project goes on Monday?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A blue triangle"
+          },
+          {
+            "id": "o2",
+            "label": "A green triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A blue circle"
+          }
+        ]
+      },
+      "hint": "Check the shape word and then the color word."
+    },
+    {
+      "id": "play-day",
+      "type": "choose-one",
+      "prompt": "This week the class makes a circle on Tuesday. Which calendar note matches both clues?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lunes, círculo"
+          },
+          {
+            "id": "o2",
+            "label": "martes, círculo"
+          },
+          {
+            "id": "o3",
+            "label": "martes, cuadrado"
+          }
+        ]
+      },
+      "hint": "Point to a day word and a shape word in each note."
+    },
+    {
+      "id": "play-square",
+      "type": "choose-one",
+      "prompt": "A box of labels has “cuadrado verde” on it. Which card belongs inside?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A red square"
+          },
+          {
+            "id": "o2",
+            "label": "A green square"
+          },
+          {
+            "id": "o3",
+            "label": "A green circle"
+          }
+        ]
+      },
+      "hint": "Test each card against both Spanish words."
+    },
+    {
+      "id": "play-line",
+      "type": "choose-one",
+      "prompt": "Read a new plan. Lunes, círculo rojo. Martes, círculo verde. Miércoles, cuadrado verde. Which day has a green circle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Martes"
+          },
+          {
+            "id": "o2",
+            "label": "Lunes"
+          },
+          {
+            "id": "o3",
+            "label": "Miércoles"
+          }
+        ]
+      },
+      "hint": "Follow one row at a time and check both clues."
+    },
+    {
+      "id": "play-swap",
+      "type": "choose-one",
+      "prompt": "A note for Wednesday says “triángulo rojo.” The teacher changes only the color to blue. What should the shape and color label say now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "círculo azul"
+          },
+          {
+            "id": "o2",
+            "label": "triángulo verde"
+          },
+          {
+            "id": "o3",
+            "label": "triángulo azul"
+          }
+        ]
+      },
+      "hint": "Keep one word from the old label. Test the new color."
+    },
+    {
+      "id": "play-match",
+      "type": "choose-one",
+      "prompt": "Pip needs a red circle on Wednesday. Which card can go straight onto the calendar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "miércoles, círculo rojo"
+          },
+          {
+            "id": "o2",
+            "label": "miércoles, cuadrado rojo"
+          },
+          {
+            "id": "o3",
+            "label": "lunes, círculo rojo"
+          }
+        ]
+      },
+      "hint": "Say the day, the shape and the color as you check."
+    },
+    {
+      "id": "play-count",
+      "type": "choose-one",
+      "prompt": "This week, lunes has a cuadrado azul, martes has a triángulo azul and miércoles has a círculo verde. Which two days use blue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Martes and miércoles"
+          },
+          {
+            "id": "o2",
+            "label": "Lunes and miércoles"
+          },
+          {
+            "id": "o3",
+            "label": "Lunes and martes"
+          }
+        ]
+      },
+      "hint": "Pair each day with the project in the same spot."
+    },
+    {
+      "id": "play-repair",
+      "type": "choose-one",
+      "prompt": "The plan says “martes, cuadrado rojo.” Jo wrote “Tuesday, red triangle.” What needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Change Tuesday to Wednesday."
+          },
+          {
+            "id": "o2",
+            "label": "Change triangle to square."
+          },
+          {
+            "id": "o3",
+            "label": "Change red to green."
+          }
+        ]
+      },
+      "hint": "Check the day, then the shape, then the color."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "shapes": [
+      "c-corners",
+      "c-round",
+      "c-tile",
+      "c-roll"
+    ],
+    "colors": [
+      "c-red",
+      "c-green",
+      "c-sky",
+      "c-ink"
+    ],
+    "calendar": [
+      "c-day",
+      "c-middle",
+      "c-end",
+      "c-early"
+    ],
+    "display": [
+      "c-read",
+      "c-chart",
+      "c-two",
+      "c-next"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "the-art-calendar",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-paint"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-day",
+              "play-square",
+              "play-line"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-swap",
+              "play-match"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-count",
+              "play-repair"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "shapes",
+          "count": 2
+        },
+        {
+          "pool": "colors",
+          "count": 2
+        },
+        {
+          "pool": "calendar",
+          "count": 2
+        },
+        {
+          "pool": "display",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "shapes",
+          "count": 1
+        },
+        {
+          "pool": "colors",
+          "count": 1
+        },
+        {
+          "pool": "calendar",
+          "count": 1
+        },
+        {
+          "pool": "display",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

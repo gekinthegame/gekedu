@@ -23,9 +23,13 @@ export const TEST_LESSON = 'lesson-format-test';
 const SHA256 = /^[0-9a-f]{64}$/;
 const MAX_REASON = 200;
 const MAX_PROBLEMS_SHOWN = 5;
+const IMPORT_GROUP = 25;
 
 /** Base64 of bytes, and back. Every byte of a lesson's files is kept exactly. */
 export function toBase64(bytes) {
+  // Newer runtimes have this built in; it gives the same text many times faster (the start-up import
+  // of every lesson folder goes through here).
+  if (typeof bytes.toBase64 === 'function') return bytes.toBase64();
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(binary);
@@ -94,6 +98,27 @@ export async function importLessonDrafts(rawDb, config, checkedFolders, now) {
   const db = shared(rawDb);
   const problems = [];
   const seen = new Set();
+  // Writes are kept and sent IMPORT_GROUP lessons at a time: one commit for the group in place of one
+  // for each lesson, which is most of the time a first start spends in the database. Every statement
+  // is still guarded by its own lesson's change_id, and a lesson is looked up before its own writes
+  // are made, never after another folder's (`seen` refuses a second folder of the same version).
+  let waiting = [];
+  const send = async () => {
+    const group = waiting;
+    waiting = [];
+    if (group.length === 0) return;
+    try {
+      await db.batch(group.flat());
+    } catch {
+      // All-or-nothing took the whole group back. Send each lesson alone, as before grouping, so one
+      // lesson's failure is raised for that lesson and those before it are stored.
+      for (const writes of group) await db.batch(writes);
+    }
+  };
+  const write = async (writes) => {
+    waiting.push(writes);
+    if (waiting.length >= IMPORT_GROUP) await send();
+  };
   for (const checked of checkedFolders) {
     const why = await refusal(config, checked);
     if (why) { problems.push(`${checked.name}: ${why}`); continue; }
@@ -104,7 +129,7 @@ export async function importLessonDrafts(rawDb, config, checkedFolders, now) {
     const existing = await db.first('SELECT state, sha256, checker FROM library_lesson WHERE lesson_id = ? AND version = ?', lessonId, version);
     const changeId = randomToken(12);
     if (!existing) {
-      await db.batch([
+      await write([
         db.stmt(`INSERT INTO library_lesson (lesson_id, version, standard, title, state, sha256, checker, test_lesson, has_game, themed, sheet, notes, imported_at, change_id)
                    VALUES (?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           lessonId, version, head.standard, head.title, head.sha256, head.checker, head.test, head.game, head.themed, head.sheet, head.notes, now, changeId),
@@ -115,7 +140,7 @@ export async function importLessonDrafts(rawDb, config, checkedFolders, now) {
       // unchanged; what a released version was checked by is part of its record and stays
     } else if (existing.state === 'draft') {
       const event = existing.sha256 === head.sha256 ? 'rechecked' : 'draft_replaced';
-      await db.batch([
+      await write([
         db.stmt(`UPDATE library_lesson SET standard = ?, title = ?, sha256 = ?, checker = ?, test_lesson = ?, has_game = ?, themed = ?, sheet = ?, notes = ?, imported_at = ?, change_id = ?
                    WHERE lesson_id = ? AND version = ? AND state = 'draft'`,
           head.standard, head.title, head.sha256, head.checker, head.test, head.game, head.themed, head.sheet, head.notes, now, changeId, lessonId, version),
@@ -126,6 +151,7 @@ export async function importLessonDrafts(rawDb, config, checkedFolders, now) {
       problems.push(`${checked.name}: ${lessonId} version ${version} is already ${existing.state} and cannot change. Give the edited lesson a new version number.`);
     }
   }
+  await send();
   return problems;
 }
 
@@ -134,10 +160,22 @@ export async function importLessonDrafts(rawDb, config, checkedFolders, now) {
  * @returns {Promise<{ gameId: string, version: number, manifestSha256: string, itemTypes: string[], roles: string[] } | null>}
  */
 export async function pinOf(db, row) {
-  if (row.has_game !== 1) return null;
-  const file = await db.first("SELECT content FROM library_lesson_file WHERE lesson_id = ? AND version = ? AND path = 'lesson.json'", row.lesson_id, row.version);
-  const { bundleId, version, manifestSha256, itemTypes, roles } = JSON.parse(new TextDecoder().decode(fromBase64(file.content))).game;
-  return { gameId: bundleId, version, manifestSha256, itemTypes, roles };
+  return row.has_game === 1 ? pinIn(await lessonJsonOf(db, row)) : null;
+}
+const lessonJsonOf = async (db, row) => JSON.parse(new TextDecoder().decode(fromBase64((await db.first("SELECT content FROM library_lesson_file WHERE lesson_id = ? AND version = ? AND path = 'lesson.json'", row.lesson_id, row.version)).content)));
+const pinIn = ({ game: { bundleId, version, manifestSha256, itemTypes, roles } }) => ({ gameId: bundleId, version, manifestSha256, itemTypes, roles });
+
+/**
+ * A lesson's game pin and its practice stages in order, from one read of the lesson's own file.
+ * Each stage has its name and the parts its segments play. A check is never a stage. An adult's
+ * screen needs the names to play each stage before releasing or choosing a game.
+ * @returns {Promise<{ pin: object | null, stages: { name: string, roles: string[] }[] }>}
+ */
+export async function gamePartsOf(c, row) {
+  if (row.has_game !== 1) return { pin: null, stages: [] };
+  const json = await lessonJsonOf(shared(c.db), row);
+  // The lesson file keeps its stages and its checks apart; a segment that names no part plays "main".
+  return { pin: pinIn(json), stages: json.stages.map((stage) => ({ name: stage.name, roles: [...new Set(stage.segments.map((segment) => segment.role ?? 'main'))] })) };
 }
 
 /**
@@ -145,13 +183,14 @@ export async function pinOf(db, row) {
  * game is released with. A lesson that names a game waits for that exact game to be released and
  * played with this lesson (docs/LESSON_FORMAT_L5.md section 3).
  */
-async function releaseState(c, row) {
+async function releaseState(c, row, known) {
   const blockers = [];
   if (row.checker !== c.env.lessonChecker) blockers.push('recheck_needed');
   if (row.test_lesson === 1 && !c.config.allowTestPacks) blockers.push('test_lessons_not_allowed');
   // A pinned theme does not block: the import held the pin to the theme kit on this computer, and
   // this part draws nothing of a theme.
-  const pin = await pinOf(shared(c.db), row);
+  // `known` is the pin when the caller has already read it from this row's file.
+  const pin = known === undefined ? await pinOf(shared(c.db), row) : known;
   if (!pin) return { blockers, pin, preview: null };
   const pair = await pairing(shared(c.db), row, pin, pin);
   return { blockers: [...blockers, ...pair.blockers], pin, preview: pair.preview };
@@ -173,7 +212,12 @@ export function registerLessons({ route, OPERATOR }) {
   };
   const lessonRow = (c) => shared(c.db).first('SELECT * FROM library_lesson WHERE lesson_id = ? AND version = ?', c.params.lesson, version(c));
   const filesOf = (c, row) => shared(c.db).all('SELECT path, bytes, content FROM library_lesson_file WHERE lesson_id = ? AND version = ? ORDER BY path', row.lesson_id, row.version);
-  const forOperator = async (c, row) => ({ ...describeLesson(row), checker: row.checker, notes: JSON.parse(row.notes), blockers: row.state === 'draft' ? (await releaseState(c, row)).blockers : [] });
+  // `game` is the game version the lesson's own file names, or null: the operator's screens list a
+  // game's lessons by it. `stages` are that lesson's practice stages, each of which can be played.
+  const forOperator = async (c, row) => {
+    const { pin, stages } = await gamePartsOf(c, row);
+    return { ...describeLesson(row), checker: row.checker, notes: JSON.parse(row.notes), game: pin, stages, blockers: row.state === 'draft' ? (await releaseState(c, row, pin)).blockers : [] };
+  };
 
   // The library says nothing about any family.
   route('GET', '/api/operator/lessons', OPERATOR, async (c) => ({

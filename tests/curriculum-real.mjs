@@ -2,12 +2,17 @@
 // Check for lesson format part L4b (docs/LESSON_FORMAT_L4.md section 5, checks C2 and C3) against
 // the real lessons on this computer, without a browser. Every lesson folder the checker accepts is
 // imported into a database held in memory and released there, and a family asks for its curriculum.
+// A lesson with a game can only be released once its game is in the library, accepted by the current
+// game checker, and played through with that lesson. So the games on this computer are imported too,
+// and the test writes a play record for each pair into its own in-memory database. Those records are
+// test data: they stand for no real play, and nothing outside this process ever sees them.
 // The reply must list each of them once, at the grade, subject, map and place its own lesson.json
 // gives, in that order. It also reports how much the server did for the one request, here and for
 // a larger made-up catalogue. It changes nothing on this computer.
 //
 //   node tests/curriculum-real.mjs [<lessons folder>]
-//   (default folder: content/lessons; GEK_REAL_LESSONS names another)
+//   (default folder: content/lessons; GEK_REAL_LESSONS names another;
+//    games come from content/games, or the folder GEK_REAL_GAMES names)
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
@@ -15,7 +20,9 @@ import { memoryDatabase, config } from './helpers/direct.mjs';
 import { directFamily } from './helpers/lesson-family.mjs';
 import { importLessons, operatorOf, versioned } from './helpers/lesson-library.mjs';
 import { checkedLessonFolders } from '../tools/lib/lesson-folders.mjs';
+import { checkedGameFolders, GAMES_CHECKED_BY } from '../tools/lib/game-folders.mjs';
 import { importLessonDrafts } from '../api/src/lessons.js';
+import { importGameDrafts, recordCompletedPreview } from '../api/src/games.js';
 import { inOrder } from '../api/src/curriculum.js';
 import { ROOT } from './helpers/server.mjs';
 
@@ -41,13 +48,31 @@ async function counted(db, work) {
   }
 }
 
+/**
+ * Release every lesson through the operator's own routes, so every release check still applies.
+ * A lesson with a game first gets a test play record for the pair, and its game is released once.
+ */
 async function released(db, folders) {
   const desk = await operatorOf(db);
+  desk.env.gameChecker = GAMES_CHECKED_BY;
+  const gamesReleased = new Set();
   for (const folder of folders) {
-    const { lessonId, version } = folder.lesson;
-    const done = await desk.post(`/api/operator/lessons/${encodeURIComponent(lessonId)}/${version}/release`, { sha256: folder.identity });
+    const { lessonId, version, game } = folder.lesson;
+    if (game) {
+      const { bundleId: gameId, version: gameVersion, manifestSha256 } = game;
+      const play = await recordCompletedPreview(db, { madeBy: 'test-play-record', gameId, gameVersion, manifestSha256, lessonId, lessonVersion: version, lessonSha256: folder.identity, now: Date.now() });
+      assert.ok(play, `${lessonId} version ${version} names ${gameId} version ${gameVersion} ${String(manifestSha256).slice(0, 12)}, which is not among the games here`);
+      const pin = `${gameId}/${gameVersion}`;
+      if (!gamesReleased.has(pin)) {
+        const out = await desk.post(`/api/operator/games/${encodeURIComponent(gameId)}/${gameVersion}/release`, { manifestSha256, played: true });
+        assert.equal(out.status, 200, `game ${pin} could not be released here: ${JSON.stringify(out.json)}`);
+        gamesReleased.add(pin);
+      }
+    }
+    const done = await desk.post(`/api/operator/lessons/${encodeURIComponent(lessonId)}/${version}/release`, { sha256: folder.identity, ...(game ? { played: true } : {}) });
     assert.equal(done.status, 200, `${lessonId} version ${version} could not be released here: ${JSON.stringify(done.json)}`);
   }
+  return gamesReleased.size;
 }
 
 const measured = (what, { reply, statements, ms }) => say(`  ${what}: ${reply.json.lessons.length} lessons, ${reply.json.children.length} children, `
@@ -62,7 +87,13 @@ say(`Lessons: ${lessons}\n`);
 for (const problem of problems) say(`  note: not accepted, so not looked at here: ${String(problem).slice(0, 200)}`);
 const taken = accepted.filter((f) => !problems.some((p) => String(p).startsWith(`${f.name}:`)));
 assert.ok(taken.length > 0, 'the checker accepted no lesson in this folder');
-await released(db, taken);
+const games = path.resolve(process.env.GEK_REAL_GAMES ?? path.join(ROOT, 'content', 'games'));
+const gameProblems = await importGameDrafts(db, checkedGameFolders(games), Date.now());
+say(`Games: ${games}\n`);
+for (const problem of gameProblems) say(`  note: game not accepted: ${String(problem).slice(0, 200)}`);
+const withGame = taken.filter((f) => f.lesson.game).length;
+const gameCount = await released(db, taken);
+say(`  ${taken.length} lesson versions released in this test's own database: ${withGame} with a game (${gameCount} games, each pair given a test play record), ${taken.length - withGame} without\n`);
 const family = await directFamily(db, null, { children: ['Adabelle', 'Benedikt'], approve: false, bystander: false });
 
 const first = await counted(db, () => family.parent.get(VIEW));

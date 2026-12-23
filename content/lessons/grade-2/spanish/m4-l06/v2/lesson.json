@@ -1,0 +1,1109 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l06",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 6,
+  "title": "Products of Culture: Food, Clothing, Homes and Toys",
+  "skillId": "g2.spanish.nm.products_of_culture",
+  "standard": "spanish/WL.K12.NM.6.4",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": {
+    "bundleId": "memory-super-pairs",
+    "version": 1,
+    "manifestSha256": "6d372fef36f27c9f3021f7140ca7abc94741e821c7a44b49d609104d22669ffc",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila finds a label for a spinning toy on a card about a hat. Help her sort four cards from Peru."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Recognize four things people make and use. Match each Spanish label to a place, a use and a group. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Ask a helper to read the short cards with you.",
+          "Use words or point to a label. You need no real objects."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "el chullo",
+        "meaning": "a knit cap, el CHOO-yoh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el juane",
+        "meaning": "a food wrapped in a leaf, el HWAH-neh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "la casa",
+        "meaning": "the house, lah KAH-sah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "el trompo",
+        "meaning": "a spinning top, el TROHM-poh"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "People make things to meet needs, play and share traditions. These things can help us learn about a community. Here are four examples from Peru."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Taquile. On this island, knitters make a chullo with flaps that cover the ears. It is clothing.",
+          "San Martín. One kind of juane has rice wrapped in a leaf. It is food.",
+          "Uros floating islands. Some people build a casa with totora, a kind of reed. A house is a home.",
+          "Lima. A games program in this city announced a contest with the trompo. It is a toy that spins."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Each card gives one example. People in the same place may use different things. Toys like tops are found in many places."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "The first label says el trompo."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Imagine a top turning around."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Move the label to the Lima card."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. It describes a plaything."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A card tells about a home."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Find the reeds on the Uros card."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Match la casa."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The house gives shelter."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A leaf holds rice. Is the food a hat?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Look at the San Martín card."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Choose el juane."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. You eat the food inside the leaf."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which label belongs on the cap with ear flaps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el trompo"
+          },
+          {
+            "id": "o2",
+            "label": "el juane"
+          },
+          {
+            "id": "o3",
+            "label": "el chullo"
+          }
+        ]
+      },
+      "hint": "Check what knitters make on Taquile."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "On which card does a leaf wrap food?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lima"
+          },
+          {
+            "id": "o2",
+            "label": "San Martín"
+          },
+          {
+            "id": "o3",
+            "label": "Taquile"
+          }
+        ]
+      },
+      "hint": "Look for rice."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which word names the shelter made with reeds in one example?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "juane"
+          },
+          {
+            "id": "o2",
+            "label": "casa"
+          },
+          {
+            "id": "o3",
+            "label": "trompo"
+          }
+        ]
+      },
+      "hint": "Find the word for a home."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "How would you sort a trompo?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "food"
+          },
+          {
+            "id": "o2",
+            "label": "clothing"
+          },
+          {
+            "id": "o3",
+            "label": "toy"
+          }
+        ]
+      },
+      "hint": "Think about the contest."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which item could cover your ears?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "chullo"
+          },
+          {
+            "id": "o2",
+            "label": "juane"
+          },
+          {
+            "id": "o3",
+            "label": "trompo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "What do we learn about totora in this lesson?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is a reed."
+          },
+          {
+            "id": "o2",
+            "label": "It is a hat."
+          },
+          {
+            "id": "o3",
+            "label": "It is a toy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose both pairs that match the cards.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "San Martín and trompo"
+          },
+          {
+            "id": "o2",
+            "label": "Taquile and chullo"
+          },
+          {
+            "id": "o3",
+            "label": "Lima and casa"
+          },
+          {
+            "id": "o4",
+            "label": "San Martín and juane"
+          },
+          {
+            "id": "o5",
+            "label": "Uros islands and chullo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "The Lima label falls off. Which thing did that card describe?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a top"
+          },
+          {
+            "id": "o2",
+            "label": "a house"
+          },
+          {
+            "id": "o3",
+            "label": "a meal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which Spanish label matches something to eat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el juane"
+          },
+          {
+            "id": "o2",
+            "label": "el trompo"
+          },
+          {
+            "id": "o3",
+            "label": "la casa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Find the home card. Where does it take us?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lima"
+          },
+          {
+            "id": "o2",
+            "label": "San Martín"
+          },
+          {
+            "id": "o3",
+            "label": "Uros islands"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A museum needs a label for a piece of clothing. Which fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la casa"
+          },
+          {
+            "id": "o2",
+            "label": "el chullo"
+          },
+          {
+            "id": "o3",
+            "label": "el juane"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Can we tell that every home in Peru is made with totora?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, one card proves it."
+          },
+          {
+            "id": "o2",
+            "label": "No, we saw one example."
+          },
+          {
+            "id": "o3",
+            "label": "Yes, all four cards say so."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "1. El trompo. 2. La casa. 3. El juane. Which number names the toy? Tell what it does and where its card takes us.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Toy number",
+        "writtenLabel": "Use and place"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Pick a different Spanish label. Say or show what it names, how people use it and the place on its card.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "A friend thinks a spinning top can be used only in Lima. How would you answer?",
+      "data": {}
+    },
+    {
+      "id": "c-spin",
+      "type": "choose-one",
+      "prompt": "Find the city linked to a toy contest in Camila's set.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lima"
+          },
+          {
+            "id": "o2",
+            "label": "San Martín"
+          },
+          {
+            "id": "o3",
+            "label": "Taquile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reed",
+      "type": "choose-one",
+      "prompt": "A reporter wants to learn more about building with totora. Which example should she start with?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Uros islands"
+          },
+          {
+            "id": "o2",
+            "label": "Lima"
+          },
+          {
+            "id": "o3",
+            "label": "Taquile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-knit",
+      "type": "choose-one",
+      "prompt": "Who made the cap in our example?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cooks in San Martín"
+          },
+          {
+            "id": "o2",
+            "label": "players in Lima"
+          },
+          {
+            "id": "o3",
+            "label": "knitters on Taquile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rice",
+      "type": "choose-one",
+      "prompt": "You are making a sign about a leaf around a rice dish. Pick the place named for this dish.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Taquile"
+          },
+          {
+            "id": "o2",
+            "label": "San Martín"
+          },
+          {
+            "id": "o3",
+            "label": "Uros islands"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-meal",
+      "type": "choose-one",
+      "prompt": "A menu has space for one name from our set. Which fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "casa"
+          },
+          {
+            "id": "o2",
+            "label": "juane"
+          },
+          {
+            "id": "o3",
+            "label": "chullo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-head",
+      "type": "choose-one",
+      "prompt": "Choose a word for something knitted to wear on the head.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "trompo"
+          },
+          {
+            "id": "o2",
+            "label": "juane"
+          },
+          {
+            "id": "o3",
+            "label": "chullo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-play",
+      "type": "choose-one",
+      "prompt": "A toy box has a label in Spanish. It holds a top. What is the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el trompo"
+          },
+          {
+            "id": "o2",
+            "label": "el juane"
+          },
+          {
+            "id": "o3",
+            "label": "la casa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-home",
+      "type": "choose-one",
+      "prompt": "How can a writer label a house in Spanish?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el juane"
+          },
+          {
+            "id": "o2",
+            "label": "el chullo"
+          },
+          {
+            "id": "o3",
+            "label": "la casa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-shelf",
+      "type": "choose-one",
+      "prompt": "An album has a page marked la casa. What would you expect to find there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "homes"
+          },
+          {
+            "id": "o2",
+            "label": "food"
+          },
+          {
+            "id": "o3",
+            "label": "toys"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rack",
+      "type": "choose-one",
+      "prompt": "A shop keeps its chullos together. Under which heading would you look for one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "food"
+          },
+          {
+            "id": "o2",
+            "label": "clothes"
+          },
+          {
+            "id": "o3",
+            "label": "homes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-food",
+      "type": "choose-one",
+      "prompt": "A new card says el juane. Which group should the reader check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "shelter"
+          },
+          {
+            "id": "o2",
+            "label": "meals"
+          },
+          {
+            "id": "o3",
+            "label": "clothes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-turn",
+      "type": "choose-one",
+      "prompt": "Which section needs a picture of a trompo?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clothes"
+          },
+          {
+            "id": "o2",
+            "label": "homes"
+          },
+          {
+            "id": "o3",
+            "label": "toys"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-flap",
+      "type": "choose-one",
+      "prompt": "On Taquile, what part of the body do the flaps on our example cover?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hands"
+          },
+          {
+            "id": "o2",
+            "label": "ears"
+          },
+          {
+            "id": "o3",
+            "label": "feet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wrap",
+      "type": "choose-one",
+      "prompt": "Imagine opening the juane in our example. What would you unwrap to see the rice?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a leaf"
+          },
+          {
+            "id": "o2",
+            "label": "a cap"
+          },
+          {
+            "id": "o3",
+            "label": "a reed wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move",
+      "type": "choose-one",
+      "prompt": "What motion is a trompo designed to make when a player sets it going?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "spinning"
+          },
+          {
+            "id": "o2",
+            "label": "hopping"
+          },
+          {
+            "id": "o3",
+            "label": "flapping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-limit",
+      "type": "choose-one",
+      "prompt": "One group built with reeds. What is a fair claim about a home somewhere else?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It must use totora."
+          },
+          {
+            "id": "o2",
+            "label": "It has to float."
+          },
+          {
+            "id": "o3",
+            "label": "It may be different."
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-case",
+      "type": "choose-one",
+      "prompt": "A museum puts two pictures under “Things to wear or play with.” Which pair from the Peru cards belongs there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El juane and el trompo"
+          },
+          {
+            "id": "o2",
+            "label": "El chullo and la casa"
+          },
+          {
+            "id": "o3",
+            "label": "El chullo and el trompo"
+          }
+        ]
+      },
+      "hint": "Decide which two kinds of objects belong under the sign."
+    },
+    {
+      "id": "play-shelves",
+      "type": "choose-one",
+      "prompt": "A curator switches two cards. “El juane” now sits by a home, and “la casa” by a rice dish. What would fix both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave both labels in place."
+          },
+          {
+            "id": "o2",
+            "label": "Change both labels to el juane."
+          },
+          {
+            "id": "o3",
+            "label": "Swap the two labels."
+          }
+        ]
+      },
+      "hint": "Match one label to food and the other to a home."
+    },
+    {
+      "id": "play-materials",
+      "type": "choose-one",
+      "prompt": "A visitor sees the word totora on a card about a house. What did the builders in that example use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Knitted yarn"
+          },
+          {
+            "id": "o2",
+            "label": "Reeds"
+          },
+          {
+            "id": "o3",
+            "label": "Rice leaves"
+          }
+        ]
+      },
+      "hint": "Picture the material used for walls on the Uros card."
+    },
+    {
+      "id": "play-pairs",
+      "type": "choose-one",
+      "prompt": "Which caption keeps the place and object together as they appear on the lesson cards?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Taquile and el chullo"
+          },
+          {
+            "id": "o2",
+            "label": "Taquile and el juane"
+          },
+          {
+            "id": "o3",
+            "label": "Taquile and el trompo"
+          }
+        ]
+      },
+      "hint": "Check the place on each card as well as the object."
+    },
+    {
+      "id": "play-action",
+      "type": "choose-one",
+      "prompt": "A photographer takes a picture of el trompo in the Lima example. Which second picture would show how people use it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A knitter shaping ear flaps"
+          },
+          {
+            "id": "o2",
+            "label": "A player spinning the top"
+          },
+          {
+            "id": "o3",
+            "label": "A cook wrapping a rice dish"
+          }
+        ]
+      },
+      "hint": "Match what the object does with an action in the picture."
+    },
+    {
+      "id": "play-labels",
+      "type": "choose-one",
+      "prompt": "The words San Martín are visible on one card. All we can see on another is el chullo. Which groups fit in that order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food, then clothing"
+          },
+          {
+            "id": "o2",
+            "label": "Food, then toys"
+          },
+          {
+            "id": "o3",
+            "label": "Clothing, then food"
+          }
+        ]
+      },
+      "hint": "Find which card names that place. Then check the group for the other object."
+    },
+    {
+      "id": "play-careful",
+      "type": "choose-one",
+      "prompt": "A student spots a spinning top in a different country. What can the class still say about the Lima card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only Lima has spinning tops."
+          },
+          {
+            "id": "o2",
+            "label": "Every child in Lima plays with tops."
+          },
+          {
+            "id": "o3",
+            "label": "A Lima program announced a top contest."
+          }
+        ]
+      },
+      "hint": "What does one event tell us about a place?"
+    },
+    {
+      "id": "play-route",
+      "type": "choose-one",
+      "prompt": "A museum wants a picture of something worn and a different picture of something eaten. Which route would show both examples from the cards?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Taquile and San Martín"
+          },
+          {
+            "id": "o2",
+            "label": "Lima and the Uros islands"
+          },
+          {
+            "id": "o3",
+            "label": "San Martín and Lima"
+          }
+        ]
+      },
+      "hint": "Match each stop to the kind of object shown there."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "place": [
+      "c-spin",
+      "c-reed",
+      "c-knit",
+      "c-rice"
+    ],
+    "name": [
+      "c-meal",
+      "c-head",
+      "c-play",
+      "c-home"
+    ],
+    "group": [
+      "c-shelf",
+      "c-rack",
+      "c-food",
+      "c-turn"
+    ],
+    "use": [
+      "c-flap",
+      "c-wrap",
+      "c-move",
+      "c-limit"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "four-museum-cards",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-case"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-shelves",
+              "play-materials",
+              "play-pairs"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-action",
+              "play-labels"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-careful",
+              "play-route"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 2
+        },
+        {
+          "pool": "name",
+          "count": 2
+        },
+        {
+          "pool": "group",
+          "count": 2
+        },
+        {
+          "pool": "use",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 1
+        },
+        {
+          "pool": "name",
+          "count": 1
+        },
+        {
+          "pool": "group",
+          "count": 1
+        },
+        {
+          "pool": "use",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

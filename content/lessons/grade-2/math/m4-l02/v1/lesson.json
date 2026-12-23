@@ -1,0 +1,848 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m4-l02",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "map": 4,
+  "position": 2,
+  "title": "Canyon Cliff Sorter: Sorting Closed, Open, Curved & Straight-Sided Figures",
+  "skillId": "g2.math.gr.categorize_2d_figures",
+  "standard": "math/MA.2.GR.1.2",
+  "prerequisites": [
+    "math/MA.2.GR.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1",
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Deep in Dino Discovery Valley, Trixie the young triceratops finds figures scratched on the canyon cliffs. Your job is to sort them: closed or open, straight or curved, how many sides and vertices, and whether the sides are all the same length. This lesson needs no game or video. Everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can sort figures by their sides, vertices and edges, and tell whether they are closed or open, in math words and in everyday words."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "A side is a straight line. A vertex is where two sides meet.",
+          "Triangles, rectangles, squares, pentagons, hexagons and octagons."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "closed figure",
+        "meaning": "A figure that joins all the way around, with no gap."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "open figure",
+        "meaning": "A figure with a gap, where the ends do not meet."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "curved edge",
+        "meaning": "An edge that bends, like the edge of a plate. A curved edge is not a side."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "polygon",
+        "meaning": "A closed figure with only straight sides, like a triangle or a hexagon."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: a pencil, a ruler and paper. These pages have no drawn figures: each figure is told in words. On a screen, type or choose every answer in its box."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Sorting figures one rule at a time"
+      },
+      {
+        "id": "t-list",
+        "kind": "list",
+        "items": [
+          "Closed (no gap) or open (a gap)",
+          "Only straight sides, or a curved edge",
+          "How many sides and how many vertices",
+          "Sides all the same length, or long and short sides"
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A polygon is closed and has only straight sides. Check both rules."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A figure with a curved edge is not a polygon, even if it also has straight sides."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. A figure with only a curved edge, like a circle, has no sides and no vertices."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. \"More than 4\" does not count 4 itself: 5, 6 and 8 are more than 4."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. To sort a list, number the figures and check one rule at a time for each figure."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Example 1: Trixie has a closed figure with 3 straight sides; an open figure with 3 straight sides; a closed figure with 1 curved edge; and a figure with a gap and 1 curved edge. How many are closed?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Figures 1 and 3 are closed. Figure 2 is open, and a gap means open, so figure 4 is open too."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "So 2 are closed."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Example 2: Which are polygons? A closed figure with 5 straight sides; a closed figure with 2 straight sides and 1 curved edge; an open figure with 4 straight sides."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Figure 1 is closed with only straight sides: a polygon."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Figure 2 has a curved edge and figure 3 is open, so they are not polygons. 1 polygon."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Example 3: How many have more than 3 sides and all their sides the same length? A closed figure with 3 straight sides, all the same length; a closed figure with 4 straight sides, all the same length; a closed figure with 6 straight sides, 4 long and 2 short."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Figure 1 has exactly 3 sides, not more than 3."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Figure 3 has more than 3 sides, but long and short ones. Only figure 2 fits: the answer is 1."
+      },
+      {
+        "id": "w4-intro",
+        "kind": "text",
+        "text": "Example 4, on paper: make a sorting chart."
+      },
+      {
+        "id": "w4-s1",
+        "kind": "step",
+        "text": "Draw a line down the middle of the page. Write Polygons on one side and Not polygons on the other."
+      },
+      {
+        "id": "w4-s2",
+        "kind": "step",
+        "text": "With a ruler, draw a triangle on the Polygons side. Draw a circle and a figure with a gap on the other side."
+      },
+      {
+        "id": "w4-s3",
+        "kind": "step",
+        "text": "Under each figure, write closed or open, and straight or curved."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Trixie draws 3 straight sides with a ruler. The end of the last side does not meet the start of the first, so there is a gap. Which words tell about this figure?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a closed figure with only straight sides"
+          },
+          {
+            "id": "o2",
+            "label": "an open figure with only straight sides"
+          },
+          {
+            "id": "o3",
+            "label": "a closed figure with a curved edge"
+          }
+        ]
+      },
+      "hint": "A gap means the sides do not join all the way around."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Trixie sorts figures from a dig: a closed figure with 4 straight sides; an open figure with 1 curved edge; a closed figure with 1 curved edge; a figure with a gap and 3 straight sides. How many of them are closed?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "figures"
+      },
+      "hint": "Look for the words closed or no gap."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "Trixie finds figures on a canyon rock: a closed figure with 6 straight sides; a closed figure with 2 straight sides and 1 curved edge; an open figure with 5 straight sides; a figure with no gap and 3 straight sides. How many of them are polygons?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "polygons"
+      },
+      "hint": "Closed, only straight sides."
+    },
+    {
+      "id": "gp4",
+      "type": "number-entry",
+      "prompt": "Trixie sorts figures from a dino nest: a closed figure with 4 straight sides, all the same length; a closed figure with 4 straight sides, 2 long and 2 short; an open figure with 3 straight sides, all the same length; a closed figure with 3 straight sides, all the same length. How many of them are polygons with all their sides the same length?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "polygons"
+      },
+      "hint": "Check the lengths."
+    },
+    {
+      "id": "ip1",
+      "type": "multi-field",
+      "prompt": "A canyon rock has figures carved on it: a closed figure with 5 straight sides; an open figure with 2 straight sides and 1 curved edge; a closed figure with 1 curved edge; an open figure with 6 straight sides; a figure with no gap and 8 straight sides. How many of them are closed? How many of them have only straight sides?",
+      "data": {
+        "fields": [
+          {
+            "id": "closed",
+            "label": "Closed figures",
+            "kind": "number",
+            "maxDigits": 1,
+            "unit": "figures"
+          },
+          {
+            "id": "straight",
+            "label": "Only straight sides",
+            "kind": "number",
+            "maxDigits": 1,
+            "unit": "figures"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Trixie's sorting box is only for polygons with all their sides the same length. Which figure goes in the box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a closed figure with 4 straight sides, 2 long and 2 short"
+          },
+          {
+            "id": "o2",
+            "label": "an open figure with 4 straight sides, all the same length"
+          },
+          {
+            "id": "o3",
+            "label": "a closed figure with 4 straight sides, all the same length"
+          },
+          {
+            "id": "o4",
+            "label": "a closed figure with 1 curved edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Trixie finds figures on a fallen log: an open figure with 5 straight sides; a closed figure with 4 straight sides; a closed figure with 3 straight sides and 1 curved edge; a figure with no gap and 6 straight sides; a closed figure with 8 straight sides. How many of them are polygons with more than 4 vertices?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "polygons"
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Trixie traces around a dinosaur egg. The outline is a closed figure with 1 curved edge. How many vertices does it have?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "vertices"
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A figure has 4 straight sides, 2 long and 2 short. Its sides join all the way around, with no gap. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "polygons with all their sides the same length"
+          },
+          {
+            "id": "o2",
+            "label": "open figures"
+          },
+          {
+            "id": "o3",
+            "label": "figures with a curved edge"
+          },
+          {
+            "id": "o4",
+            "label": "polygons with sides that are not all the same length"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Trixie sorts tiles for a museum wall: a closed figure with 8 straight sides, all the same length; a closed figure with 5 straight sides, 4 long and 1 short; a closed figure with 3 straight sides, all the same length; a closed figure with 6 straight sides, all the same length; a closed figure with 4 straight sides, 2 long and 2 short. How many of them have more than 4 sides and all their sides the same length?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "figures"
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "Trixie finds figures in a canyon cave: an open figure with 3 straight sides; a closed figure with 1 curved edge; a figure with a gap and 1 curved edge; a closed figure with 5 straight sides; an open figure with 1 straight side and 1 curved edge. How many of them are open?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "figures"
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Rex says a closed figure with 1 straight side and 1 curved edge is a polygon, because it has a straight side. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rex is not right: a polygon has only straight sides."
+          },
+          {
+            "id": "o2",
+            "label": "Rex is right: it has a straight side."
+          },
+          {
+            "id": "o3",
+            "label": "Rex is right: it is closed."
+          },
+          {
+            "id": "o4",
+            "label": "Rex is not right: a polygon must be open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "On paper, use a ruler to draw a polygon with 4 sides all the same length and a polygon with 4 sides, 2 long and 2 short. Then draw an open figure with 3 straight sides, and a closed figure with 1 curved edge. Sort your 4 figures. How many of them are polygons? Tell how you sorted them.",
+      "data": {
+        "maxDigits": 1,
+        "unit": "polygons",
+        "valueLabel": "Polygons",
+        "writtenLabel": "How you sorted your figures. On a screen, type it here."
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: Find 4 things at home to sort, like a plate, a book, a door and a coat hanger. Write whether the outline of each is closed or open, and whether it has straight sides, curved edges or both. On a screen, type them in the box. On the printed page, write them on the lines.",
+      "data": {}
+    }
+  ],
+  "families": [
+    {
+      "id": "sort",
+      "type": "multi-field",
+      "prompt": "{lead}: {f1}; {f2}; {f3}; {f4}; {f5}. How many of them are closed? How many of them have only straight sides?",
+      "data": {
+        "fields": [
+          {
+            "id": "closed",
+            "label": "Closed figures",
+            "kind": "number",
+            "maxDigits": 1,
+            "unit": "figures"
+          },
+          {
+            "id": "straight",
+            "label": "Only straight sides",
+            "kind": "number",
+            "maxDigits": 1,
+            "unit": "figures"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "lead": "Trixie finds figures scratched on a canyon wall",
+            "f1": "a closed figure with 3 straight sides",
+            "f2": "an open figure with 4 straight sides",
+            "f3": "a closed figure with 1 curved edge",
+            "f4": "a closed figure with 1 straight side and 1 curved edge",
+            "f5": "a figure with a gap and 1 curved edge"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "lead": "Trixie finds figures pressed in the mud",
+            "f1": "a figure with no gap and 6 straight sides",
+            "f2": "a closed figure with 1 curved edge",
+            "f3": "a figure with a gap and 1 curved edge",
+            "f4": "an open figure with 2 straight sides and 1 curved edge",
+            "f5": "a closed figure with 2 straight sides and 1 curved edge"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "lead": "A cliff has figures carved in the rock",
+            "f1": "an open figure with 3 straight sides",
+            "f2": "a closed figure with 2 straight sides and 1 curved edge",
+            "f3": "a figure with no gap and 1 curved edge",
+            "f4": "a closed figure with 8 straight sides",
+            "f5": "a closed figure with 3 straight sides and 1 curved edge"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "lead": "Trixie sorts figures cut from clay",
+            "f1": "a closed figure with 4 straight sides",
+            "f2": "a figure with a gap and 3 straight sides",
+            "f3": "a closed figure with 1 curved edge",
+            "f4": "an open figure with 1 straight side and 1 curved edge",
+            "f5": "an open figure with 6 straight sides"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "lead": "A cave floor has figures drawn in the sand",
+            "f1": "a figure with no gap and 5 straight sides",
+            "f2": "a closed figure with 1 curved edge",
+            "f3": "a closed figure with 4 straight sides and 1 curved edge",
+            "f4": "an open figure with 2 straight sides",
+            "f5": "a closed figure with 3 straight sides"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "lead": "Trixie finds figures on old fossil shells",
+            "f1": "a closed figure with 1 curved edge",
+            "f2": "a closed figure with 8 straight sides",
+            "f3": "an open figure with 1 curved edge",
+            "f4": "a figure with a gap and 3 straight sides and 1 curved edge",
+            "f5": "an open figure with 1 curved edge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more-vertices",
+      "type": "number-entry",
+      "prompt": "{lead}: {f1}; {f2}; {f3}; {f4}; {f5}; {f6}. How many of them are polygons with more than {n} vertices?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "polygons"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "lead": "Trixie finds figures on a canyon path",
+            "f1": "an open figure with 6 straight sides",
+            "f2": "a figure with no gap and 4 straight sides",
+            "f3": "a closed figure with 5 straight sides and 1 curved edge",
+            "f4": "a closed figure with 5 straight sides",
+            "f5": "a figure with no gap and 8 straight sides",
+            "f6": "a closed figure with 6 straight sides",
+            "n": 4
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "lead": "A rock wall has figures painted on it",
+            "f1": "a figure with a gap and 4 straight sides",
+            "f2": "a closed figure with 3 straight sides",
+            "f3": "a closed figure with 4 straight sides and 1 curved edge",
+            "f4": "a closed figure with 6 straight sides",
+            "f5": "a closed figure with 1 curved edge",
+            "f6": "an open figure with 2 straight sides and 1 curved edge",
+            "n": 3
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "lead": "Trixie sorts figures cut from bark",
+            "f1": "an open figure with 8 straight sides",
+            "f2": "a closed figure with 5 straight sides",
+            "f3": "a figure with no gap and 6 straight sides and 1 curved edge",
+            "f4": "a closed figure with 3 straight sides",
+            "f5": "a closed figure with 1 curved edge",
+            "f6": "a closed figure with 4 straight sides",
+            "n": 5
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "lead": "A nest has figures pressed into its clay",
+            "f1": "a figure with a gap and 5 straight sides",
+            "f2": "a closed figure with 4 straight sides",
+            "f3": "a closed figure with 5 straight sides and 1 curved edge",
+            "f4": "a closed figure with 6 straight sides",
+            "f5": "a closed figure with 3 straight sides",
+            "f6": "a closed figure with 8 straight sides",
+            "n": 4
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "lead": "Trixie finds figures on a river stone",
+            "f1": "an open figure with 5 straight sides",
+            "f2": "a figure with no gap and 3 straight sides",
+            "f3": "a closed figure with 4 straight sides and 1 curved edge",
+            "f4": "a closed figure with 4 straight sides",
+            "f5": "a closed figure with 1 curved edge",
+            "f6": "an open figure with 2 straight sides and 1 curved edge",
+            "n": 3
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "lead": "A cliff ledge has figures scratched on it",
+            "f1": "a figure with a gap and 6 straight sides",
+            "f2": "a closed figure with 5 straight sides",
+            "f3": "a closed figure with 6 straight sides and 1 curved edge",
+            "f4": "a closed figure with 4 straight sides",
+            "f5": "an open figure with 1 curved edge",
+            "f6": "a closed figure with 3 straight sides",
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-length",
+      "type": "number-entry",
+      "prompt": "{lead}: {f1}; {f2}; {f3}; {f4}; {f5}; {f6}. How many of them are polygons with all their sides the same length?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "polygons"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "lead": "Trixie finds figures on a dino footprint trail",
+            "f1": "a closed figure with 3 straight sides, all the same length",
+            "f2": "a closed figure with 4 straight sides, 2 long and 2 short",
+            "f3": "an open figure with 4 straight sides, all the same length",
+            "f4": "a figure with no gap and 1 curved edge",
+            "f5": "a closed figure with 6 straight sides, all the same length",
+            "f6": "a closed figure with 5 straight sides, all the same length"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "lead": "A canyon sign has figures painted on it",
+            "f1": "a closed figure with 5 straight sides, 3 long and 2 short",
+            "f2": "an open figure with 3 straight sides, all the same length",
+            "f3": "a figure with no gap and 1 curved edge",
+            "f4": "a closed figure with 4 straight sides, all the same length",
+            "f5": "an open figure with 5 straight sides, 3 long and 2 short",
+            "f6": "a closed figure with 3 straight sides, 2 long and 1 short"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "lead": "Trixie sorts figures made of sticks",
+            "f1": "a closed figure with 4 straight sides, 2 long and 2 short",
+            "f2": "an open figure with 6 straight sides, all the same length",
+            "f3": "a closed figure with 1 curved edge",
+            "f4": "a closed figure with 3 straight sides, 2 long and 1 short",
+            "f5": "an open figure with 2 straight sides, all the same length",
+            "f6": "a figure with a gap and 1 curved edge"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "lead": "A cave roof has figures drawn on it",
+            "f1": "a closed figure with 8 straight sides, all the same length",
+            "f2": "a closed figure with 6 straight sides, 3 long and 3 short",
+            "f3": "an open figure with 5 straight sides, all the same length",
+            "f4": "a closed figure with 1 curved edge",
+            "f5": "a closed figure with 3 straight sides, all the same length",
+            "f6": "a figure with a gap and 1 curved edge"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "lead": "Trixie finds figures on a big flat rock",
+            "f1": "a closed figure with 3 straight sides, 2 long and 1 short",
+            "f2": "an open figure with 4 straight sides, all the same length",
+            "f3": "a figure with no gap and 1 curved edge",
+            "f4": "a closed figure with 5 straight sides, all the same length",
+            "f5": "an open figure with 1 curved edge",
+            "f6": "a closed figure with 4 straight sides, all the same length"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "lead": "A fossil bed has figures marked on it",
+            "f1": "a closed figure with 6 straight sides, 4 long and 2 short",
+            "f2": "an open figure with 3 straight sides, all the same length",
+            "f3": "a figure with no gap and 1 curved edge",
+            "f4": "a closed figure with 4 straight sides, all the same length",
+            "f5": "a closed figure with 8 straight sides, all the same length",
+            "f6": "a closed figure with 3 straight sides, all the same length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more-sides",
+      "type": "number-entry",
+      "prompt": "{lead}: {f1}; {f2}; {f3}; {f4}; {f5}. How many of them have more than {n} sides and all their sides the same length?",
+      "data": {
+        "maxDigits": 1,
+        "unit": "figures"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "lead": "Trixie finds tiles in a dino museum",
+            "f1": "a closed figure with 4 straight sides, all the same length",
+            "f2": "a closed figure with 6 straight sides, 3 long and 3 short",
+            "f3": "a closed figure with 5 straight sides, all the same length",
+            "f4": "a closed figure with 8 straight sides, all the same length",
+            "f5": "a closed figure with 3 straight sides, all the same length",
+            "n": 4
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "lead": "A canyon wall has tiles set in it",
+            "f1": "a closed figure with 3 straight sides, all the same length",
+            "f2": "a closed figure with 4 straight sides, 2 long and 2 short",
+            "f3": "a closed figure with 5 straight sides, all the same length",
+            "f4": "a closed figure with 3 straight sides, 2 long and 1 short",
+            "f5": "a closed figure with 6 straight sides, 4 long and 2 short",
+            "n": 3
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "lead": "Trixie sorts tiles from a dig site",
+            "f1": "a closed figure with 5 straight sides, all the same length",
+            "f2": "a closed figure with 8 straight sides, 4 long and 4 short",
+            "f3": "a closed figure with 6 straight sides, 4 long and 2 short",
+            "f4": "a closed figure with 4 straight sides, all the same length",
+            "f5": "a closed figure with 3 straight sides, all the same length",
+            "n": 5
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "lead": "A path has stepping stones with these outlines",
+            "f1": "a closed figure with 3 straight sides, all the same length",
+            "f2": "a closed figure with 4 straight sides, all the same length",
+            "f3": "a closed figure with 6 straight sides, all the same length",
+            "f4": "a closed figure with 8 straight sides, all the same length",
+            "f5": "a closed figure with 4 straight sides, 3 long and 1 short",
+            "n": 3
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "lead": "Trixie finds tiles on a cave floor",
+            "f1": "a closed figure with 4 straight sides, all the same length",
+            "f2": "a closed figure with 5 straight sides, 3 long and 2 short",
+            "f3": "a closed figure with 6 straight sides, all the same length",
+            "f4": "a closed figure with 8 straight sides, all the same length",
+            "f5": "a closed figure with 3 straight sides, 2 long and 1 short",
+            "n": 4
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "lead": "A museum shelf holds these tiles",
+            "f1": "a closed figure with 5 straight sides, all the same length",
+            "f2": "a closed figure with 8 straight sides, 5 long and 3 short",
+            "f3": "a closed figure with 5 straight sides, 3 long and 2 short",
+            "f4": "a closed figure with 3 straight sides, all the same length",
+            "f5": "a closed figure with 4 straight sides, 2 long and 2 short",
+            "n": 5
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "sort": [
+      "sort/r1",
+      "sort/r2",
+      "sort/r3",
+      "sort/r4",
+      "sort/r5",
+      "sort/r6"
+    ],
+    "vertices": [
+      "more-vertices/r1",
+      "more-vertices/r2",
+      "more-vertices/r3",
+      "more-vertices/r4",
+      "more-vertices/r5",
+      "more-vertices/r6"
+    ],
+    "same": [
+      "same-length/r1",
+      "same-length/r2",
+      "same-length/r3",
+      "same-length/r4",
+      "same-length/r5",
+      "same-length/r6"
+    ],
+    "sides": [
+      "more-sides/r1",
+      "more-sides/r2",
+      "more-sides/r3",
+      "more-sides/r4",
+      "more-sides/r5",
+      "more-sides/r6"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "sort",
+          "count": 2
+        },
+        {
+          "pool": "vertices",
+          "count": 2
+        },
+        {
+          "pool": "same",
+          "count": 2
+        },
+        {
+          "pool": "sides",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "sort",
+          "count": 2
+        },
+        {
+          "pool": "vertices",
+          "count": 2
+        },
+        {
+          "pool": "same",
+          "count": 1
+        },
+        {
+          "pool": "sides",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -10,6 +10,7 @@ const LESSON_PREFIX = 'gek_lesson_v1:';
 const OUTBOX_PREFIX = 'gek_outbox_v1:';
 const LEGACY_KEYS = ['gek_lesson_v1', 'gek_outbox_v1'];
 const PLAY_PREFIX = 'gek_play_ref_v1:parent:';
+const GAME_START_PREFIX = 'gek_game_start_v1:';
 
 function safeJson(raw) {
   try { return JSON.parse(raw); } catch { return null; }
@@ -62,6 +63,7 @@ export async function purgeDeletedChild({ familyId, childId, clearedLegacyOwner 
   const ownerKey = `${familyId}.${childId}`;
   still();
   removeExactKeys(localStorage, [`${LESSON_PREFIX}${ownerKey}`, `${OUTBOX_PREFIX}${ownerKey}`], warnings);
+  removeKeysBy(sessionStorage, (k) => k.startsWith(`${GAME_START_PREFIX}${ownerKey}:`), warnings);
   if (clearedLegacyOwner) removeExactKeys(localStorage, LEGACY_KEYS, warnings);
   clearIdentityIf((f, ch) => f === familyId && ch === childId, warnings);
   try {
@@ -87,7 +89,7 @@ export async function purgeDeletedFamily({ familyId, still = checkpoint() }) {
   still();
   const famPrefix = `${familyId}.`;
   removeKeysBy(localStorage, (k) => k.startsWith(`${LESSON_PREFIX}${famPrefix}`) || k.startsWith(`${OUTBOX_PREFIX}${famPrefix}`), warnings);
-  removeKeysBy(sessionStorage, (k) => k.startsWith(`${PLAY_PREFIX}${familyId}:`), warnings);
+  removeKeysBy(sessionStorage, (k) => k.startsWith(`${PLAY_PREFIX}${familyId}:`) || k.startsWith(`${GAME_START_PREFIX}${famPrefix}`), warnings);
   clearIdentityIf((f) => f === familyId, warnings);
   try {
     still();
@@ -117,6 +119,19 @@ function addLocalStorageRemovedChildren(familyId, live, removedChildren, warning
     }
     const id = rememberedIdentity();
     if (id && id.family === familyId && !live.has(id.child)) removedChildren.add(id.child);
+  } catch {
+    warnings.push('storage-unavailable');
+  }
+  try {
+    const startPrefix = `${GAME_START_PREFIX}${prefix}`;
+    for (let i = 0; i < sessionStorage.length; i += 1) {
+      const k = sessionStorage.key(i) ?? '';
+      if (!k.startsWith(startPrefix)) continue;
+      const rest = k.slice(startPrefix.length);
+      const colon = rest.indexOf(':');
+      const childId = colon === -1 ? '' : rest.slice(0, colon);
+      if (childId && !live.has(childId)) removedChildren.add(childId);
+    }
   } catch {
     warnings.push('storage-unavailable');
   }

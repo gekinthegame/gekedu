@@ -65,13 +65,95 @@ function buildQueries(q, s) {
     q.stmt('SELECT child_id, lesson_id, version, question_id, value, revision, saved_at FROM worksheet_draft WHERE family_id = @family AND value IS NOT NULL ORDER BY child_id, lesson_id, version, question_id'),
     q.stmt('SELECT id, child_id, day, kind, title, subject, minutes, readings, note, lesson_id, version, revision, created_at, changed_at FROM record_entry WHERE family_id = @family AND removed_at IS NULL ORDER BY day, created_at, id'),
     q.stmt('SELECT free_access, status, paid_until, ends_at FROM family_billing WHERE family_id = @family'),
+    q.stmt(
+      `SELECT s.id, s.child_id, s.lesson_id, s.lesson_version, s.stage_name, s.mode,
+              s.game_id, s.game_version, g.title AS game_title, g.state AS game_state,
+              s.theme_id, s.theme_version, s.finished, s.created_at, s.completed_at, s.ended_at
+         FROM child_game_sitting s
+         JOIN library_game g ON g.game_id = s.game_id AND g.version = s.game_version
+        WHERE s.family_id = @family ORDER BY s.child_id, s.created_at, s.id`,
+    ),
+    q.stmt(
+      `SELECT sitting_id, idx, item_id, identity, role, item_type, prompt, data_json, no_clock
+         FROM child_game_item
+        WHERE family_id = @family ORDER BY sitting_id, idx`,
+    ),
+    q.stmt(
+      `SELECT sitting_id, item_id, created_at
+         FROM child_game_hint
+        WHERE family_id = @family ORDER BY sitting_id, item_id`,
+    ),
+    q.stmt(
+      `SELECT id, sitting_id, item_id, try_number, value_json, correct, done, scored, assisted, worked_json, created_at
+         FROM child_game_try
+        WHERE family_id = @family ORDER BY sitting_id, item_id, try_number`,
+    ),
   ];
+}
+
+function shapeGameSittings(sitR, itemR, hintR, tryR) {
+  const hintsByKey = new Map(hintR.map((h) => [`${h.sitting_id}\0${h.item_id}`, h.created_at]));
+  const triesByKey = new Map();
+  for (const t of tryR) {
+    const k = `${t.sitting_id}\0${t.item_id}`;
+    if (!triesByKey.has(k)) triesByKey.set(k, []);
+    triesByKey.get(k).push({
+      id: t.id,
+      tryNumber: t.try_number,
+      value: tryJson(t.value_json),
+      correct: t.correct === 1,
+      done: t.done === 1,
+      scored: t.scored === 1,
+      assisted: t.assisted === 1,
+      worked: t.worked_json ? tryJson(t.worked_json) : null,
+      at: t.created_at,
+    });
+  }
+  const itemsBySitting = new Map();
+  for (const it of itemR) {
+    const k = `${it.sitting_id}\0${it.item_id}`;
+    if (!itemsBySitting.has(it.sitting_id)) itemsBySitting.set(it.sitting_id, []);
+    const hintAt = hintsByKey.get(k) ?? null;
+    itemsBySitting.get(it.sitting_id).push({
+      idx: it.idx,
+      itemId: it.item_id,
+      identity: it.identity,
+      role: it.role,
+      itemType: it.item_type,
+      prompt: it.prompt,
+      data: tryJson(it.data_json),
+      noClock: it.no_clock === 1,
+      hintUsed: hintAt !== null,
+      hintUsedAt: hintAt,
+      tries: triesByKey.get(k) ?? [],
+    });
+  }
+  return sitR.map((s) => ({
+    id: s.id,
+    childId: s.child_id,
+    lessonId: s.lesson_id,
+    lessonVersion: s.lesson_version,
+    stageName: s.stage_name,
+    mode: s.mode,
+    gameId: s.game_id,
+    gameVersion: s.game_version,
+    gameTitle: s.game_title,
+    gameWithdrawn: s.game_state === 'withdrawn',
+    themeId: s.theme_id,
+    themeVersion: s.theme_version,
+    finished: s.finished === 1,
+    createdAt: s.created_at,
+    completedAt: s.completed_at,
+    endedAt: s.ended_at,
+    items: itemsBySitting.get(s.id) ?? [],
+  }));
 }
 
 function shapeExport(c, results) {
   const [
     famR, zoneR, parR, keyCountR, devR, childR, packR, clR, cllR, appR,
     sessR, attR, swAppR, swRefR, mastR, mdayR, revR, actR, wtryR, wdraftR, recR, billR,
+    gsitR, gitemR, ghintR, gtryR,
   ] = results.map((r) => r.results);
   const family = famR[0];
   if (!family) throw new HttpError(404, 'not_found');
@@ -133,6 +215,7 @@ function shapeExport(c, results) {
       id: r.id, childId: r.child_id, day: r.day, kind: r.kind, title: r.title, subject: r.subject, minutes: r.minutes,
       readings: tryJson(r.readings), note: r.note, lessonId: r.lesson_id, version: r.version, revision: r.revision, createdAt: r.created_at, changedAt: r.changed_at,
     })),
+    gameSittings: shapeGameSittings(gsitR, gitemR, ghintR, gtryR),
     billing: {
       access: hasAccess(c, billingRow),
       freeAccess: billingRow?.free_access === 1,

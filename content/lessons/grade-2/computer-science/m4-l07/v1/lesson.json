@@ -1,0 +1,878 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l07",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 7,
+  "title": "What Does the Simulation Show?",
+  "skillId": "g2.computer-science.cc.simulation_concepts",
+  "standard": "computer-science/SC.2.CC.1.4",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Cosmo taps Next. A tiny seed on the screen grows a root. Tap again and a shoot pops up. Did a real seed grow that fast?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Run a simple simulation. Tell the idea it shows, use a clue and name one thing it leaves out. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use a pencil and a line on paper. A helper can move a mark or read each turn aloud.",
+          "Try the rules here. No live plant, animal or body test is needed."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Model",
+        "meaning": "A way to show an idea about a real thing or event."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Simulation",
+        "meaning": "A model you run by following rules to show what can happen."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Turn",
+        "meaning": "One step when you run the model."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Ask three questions. What does each mark stand for? What changes when I run the rule? What idea does the change show?"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Draw four spaces in order. Write Egg, Caterpillar, Chrysalis and Adult. Add an arrow from Adult back to Egg.",
+          "Place a mark at Egg. On each Next, move ahead one space in order. At Adult, the next step means a new egg laid by an adult female.",
+          "Run four turns. Say or point to the stage at the start and after each move. The changing spaces show a butterfly life cycle."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "The paper or screen is a tool. The idea is how one kind of animal changes as it grows. Each move stands for a change of stage. It does not tell how many days the stage takes."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "Try a second rule. A pretend shoot starts one square tall. Add one square on each of two turns. A taller stack shows growth. A real plant might grow more slowly or stay the same height for a time."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A rover picture blinks as a seed changes to a sprout. What is the big idea?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Look for what changes in the living thing. A root and shoot appear."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Name the idea. A seed begins to grow."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The blinking rover is decoration."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "An example screen shows heartbeats as taps. Pick Rest for three taps. Pick Running for five taps in the same amount of pretend time."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Compare the taps in equal times. The running setting has more."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Say what it models. A heart can beat faster during activity."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. These made-up taps show a change. They do not measure your heart."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A model runs from Egg to Adult in three taps. Does every butterfly grow up in three days?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Read the rule for a tap. It means a new stage."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Check for a time key. There is none."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. A stage change tells order. It cannot tell the exact time here."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "A paper model says to add a leaf each turn. What should you change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the number of leaves"
+          },
+          {
+            "id": "o2",
+            "label": "the page color"
+          },
+          {
+            "id": "o3",
+            "label": "the title"
+          }
+        ]
+      },
+      "hint": "Look for the action word."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "A tower stands for plant height. It gets taller each turn. What idea does it show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wind direction"
+          },
+          {
+            "id": "o2",
+            "label": "growth"
+          },
+          {
+            "id": "o3",
+            "label": "animal speed"
+          }
+        ]
+      },
+      "hint": "Ask what the height means."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "On the stage path, where does the mark go from Caterpillar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Adult"
+          },
+          {
+            "id": "o2",
+            "label": "Egg"
+          },
+          {
+            "id": "o3",
+            "label": "Chrysalis"
+          }
+        ]
+      },
+      "hint": "Follow the arrow one step."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "A child finishes a tree model in a minute. What is still unknown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "how long the child took"
+          },
+          {
+            "id": "o2",
+            "label": "whether the child finished"
+          },
+          {
+            "id": "o3",
+            "label": "how long a real tree takes to grow"
+          }
+        ]
+      },
+      "hint": "Separate the model clock from real time."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "A still drawing shows a tadpole. Which action turns it into a simple simulation of change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "draw a frame around it"
+          },
+          {
+            "id": "o2",
+            "label": "follow rules to add legs over turns"
+          },
+          {
+            "id": "o3",
+            "label": "give the paper a name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "An icon shows more beats during play than during rest in equal time. What does the icon model?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "how shoes change color"
+          },
+          {
+            "id": "o2",
+            "label": "how activity can change heartbeat speed"
+          },
+          {
+            "id": "o3",
+            "label": "how far a bird travels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick two changes that could show a bean growing.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the window moves"
+          },
+          {
+            "id": "o2",
+            "label": "the title flashes"
+          },
+          {
+            "id": "o3",
+            "label": "a shoot gets taller"
+          },
+          {
+            "id": "o4",
+            "label": "a leaf opens"
+          },
+          {
+            "id": "o5",
+            "label": "the cursor blinks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A screen goes from egg to larva to pupa to adult. Which title gives the idea?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Painting a Leaf"
+          },
+          {
+            "id": "o2",
+            "label": "How a Butterfly Changes"
+          },
+          {
+            "id": "o3",
+            "label": "Where Stars Shine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "In a model, an adult butterfly leads to an egg. What does that last arrow show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a new generation"
+          },
+          {
+            "id": "o2",
+            "label": "a smaller adult"
+          },
+          {
+            "id": "o3",
+            "label": "an adult turning young"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A flower model shows changes in height but lists no colors. Which question can it answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Was the bloom yellow?"
+          },
+          {
+            "id": "o2",
+            "label": "Was the pot blue?"
+          },
+          {
+            "id": "o3",
+            "label": "Did the stem get taller?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Cosmo wants to test a rule again fairly. Where should the mark begin?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one step from the end"
+          },
+          {
+            "id": "o2",
+            "label": "where it finished"
+          },
+          {
+            "id": "o3",
+            "label": "at the same start"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A cloud model adds one drop to a cup each tap. Does that tell when rain will fall on our street?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, the taps run a pretend rule."
+          },
+          {
+            "id": "o2",
+            "label": "Yes, a tap makes rain."
+          },
+          {
+            "id": "o3",
+            "label": "Yes, one tap means tomorrow."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "A model starts with two leaf marks. Each turn adds one more. Run three turns. How many marks are there at the end? Tell the counts in order and the idea they show.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Final leaf count",
+        "writtenLabel": "Counts and idea"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Make or direct the four-space butterfly path from the lesson. Run four turns from Egg. Give each stop. Name the big idea and a change that shows it. Explain the final arrow. Tell one thing the path cannot show.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "A friend says tapping faster makes a real plant grow faster. Show how to run the same paper rule at two speeds and explain what the result means.",
+      "data": {}
+    },
+    {
+      "id": "c-run",
+      "type": "choose-one",
+      "prompt": "Which activity runs a model of a rocket trip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fly a token along a route"
+          },
+          {
+            "id": "o2",
+            "label": "name the landing pad"
+          },
+          {
+            "id": "o3",
+            "label": "color the cabin door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rule",
+      "type": "choose-one",
+      "prompt": "A rule says double the two dots on a card once. What should the next card show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 marks"
+          },
+          {
+            "id": "o2",
+            "label": "4 marks"
+          },
+          {
+            "id": "o3",
+            "label": "3 marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sign",
+      "type": "choose-one",
+      "prompt": "A paper pond loses a water mark each sunny turn. Which idea does the rule show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "leaves changing color"
+          },
+          {
+            "id": "o2",
+            "label": "water rising"
+          },
+          {
+            "id": "o3",
+            "label": "water getting lower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock",
+      "type": "choose-one",
+      "prompt": "A model bus goes to the next stop at each bell. What does a bell mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a new paint job"
+          },
+          {
+            "id": "o2",
+            "label": "a move"
+          },
+          {
+            "id": "o3",
+            "label": "a new rider"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-green",
+      "type": "choose-one",
+      "prompt": "Little green bars stand for stem length. They go from short to tall. What do they model?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a plant drying up"
+          },
+          {
+            "id": "o2",
+            "label": "a plant growing"
+          },
+          {
+            "id": "o3",
+            "label": "a stem bending"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rest",
+      "type": "choose-one",
+      "prompt": "Two settings show taps for heartbeats. In the same time, jogging has more taps than sitting. What is the idea?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a faster heartbeat"
+          },
+          {
+            "id": "o2",
+            "label": "a longer track"
+          },
+          {
+            "id": "o3",
+            "label": "a growing shoe size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sprout",
+      "type": "choose-one",
+      "prompt": "A sprout gains a pair of leaves on each turn. What does the new pair help show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "plant growth"
+          },
+          {
+            "id": "o2",
+            "label": "rock color"
+          },
+          {
+            "id": "o3",
+            "label": "wind speed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-size",
+      "type": "choose-one",
+      "prompt": "A young fish outline takes up more spaces each week on the same grid. What changes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water depth"
+          },
+          {
+            "id": "o2",
+            "label": "scale color"
+          },
+          {
+            "id": "o3",
+            "label": "body size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-change",
+      "type": "choose-one",
+      "prompt": "A striped larva changes into a pupa on a screen. What is the model showing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a search for a nest"
+          },
+          {
+            "id": "o2",
+            "label": "growth and change"
+          },
+          {
+            "id": "o3",
+            "label": "heavier rainfall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-loop",
+      "type": "choose-one",
+      "prompt": "The last frame shows a butterfly laying eggs. Why point back to the first frame?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an adult shrinking"
+          },
+          {
+            "id": "o2",
+            "label": "the same egg again"
+          },
+          {
+            "id": "o3",
+            "label": "a new cycle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-show",
+      "type": "choose-one",
+      "prompt": "Which pair of frames helps show a butterfly changing form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pupa to butterfly"
+          },
+          {
+            "id": "o2",
+            "label": "flower to fruit"
+          },
+          {
+            "id": "o3",
+            "label": "cloud to rain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-stages",
+      "type": "choose-one",
+      "prompt": "A caterpillar model grows, forms a case and later has wings. Which question does it help explain?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does an adult eat?"
+          },
+          {
+            "id": "o2",
+            "label": "How does it grow up?"
+          },
+          {
+            "id": "o3",
+            "label": "Where does it fly in winter?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-days",
+      "type": "choose-one",
+      "prompt": "A mushroom gets taller at each click. There is no time key. Which detail is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "what a click does"
+          },
+          {
+            "id": "o2",
+            "label": "what got taller"
+          },
+          {
+            "id": "o3",
+            "label": "days it took"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-real",
+      "type": "choose-one",
+      "prompt": "If a class changes a rain model from light to heavy rain, what changes for sure?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rain at school"
+          },
+          {
+            "id": "o2",
+            "label": "rain in the model"
+          },
+          {
+            "id": "o3",
+            "label": "rain on the street"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-leave",
+      "type": "choose-one",
+      "prompt": "A model bus follows a route of named stops. The map has no distances. Which fact can you find?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stop order"
+          },
+          {
+            "id": "o2",
+            "label": "length of the road"
+          },
+          {
+            "id": "o3",
+            "label": "miles from town"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-dot",
+      "type": "choose-one",
+      "prompt": "A dot stands for a whale moving south. What can this moving dot show best?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "body weight"
+          },
+          {
+            "id": "o2",
+            "label": "age in years"
+          },
+          {
+            "id": "o3",
+            "label": "travel direction"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "steps": [
+      "c-run",
+      "c-rule",
+      "c-sign",
+      "c-clock"
+    ],
+    "growth": [
+      "c-green",
+      "c-rest",
+      "c-sprout",
+      "c-size"
+    ],
+    "cycle": [
+      "c-change",
+      "c-loop",
+      "c-show",
+      "c-stages"
+    ],
+    "limits": [
+      "c-days",
+      "c-real",
+      "c-leave",
+      "c-dot"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "steps",
+          "count": 2
+        },
+        {
+          "pool": "growth",
+          "count": 2
+        },
+        {
+          "pool": "cycle",
+          "count": 2
+        },
+        {
+          "pool": "limits",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "steps",
+          "count": 1
+        },
+        {
+          "pool": "growth",
+          "count": 1
+        },
+        {
+          "pool": "cycle",
+          "count": 1
+        },
+        {
+          "pool": "limits",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  },
+  "habits": [
+    "computer-science/SC.K12.CTR.2.1"
+  ]
+}

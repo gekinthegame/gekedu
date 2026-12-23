@@ -1,0 +1,968 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m3-l02",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 2,
+  "title": "Internet, Website or App? How They Differ",
+  "skillId": "g2.computer-science.cc.internet_websites_apps",
+  "standard": "computer-science/SC.2.CC.1.2",
+  "prerequisites": [
+    "computer-science/SC.2.CC.1.1"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The Magnifier Club has three words on the case board: Internet, website and online app. People mix them up all the time. Nora wants the club to know exactly what each one is, how each one works, and how they are alike and different. A detective who knows the difference can tell what is really going on behind the screen."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell what the Internet, a website and an online app are, how they work, and how they are alike and different."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A digital tool works on a device such as a computer, a tablet or a phone.",
+          "The Internet is many devices around the world joined together so they can send information to each other."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Internet",
+        "meaning": "Many devices around the world joined together so they can send information to each other."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Website",
+        "meaning": "A set of pages kept on another computer. You open them on your device."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Browser",
+        "meaning": "The program you use to open websites."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Online app",
+        "meaning": "A program that does a job and uses the Internet to do it."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Connected",
+        "meaning": "Joined to the Internet."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Address",
+        "meaning": "The name you type in a browser to go to a website."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Three Words, Three Jobs"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "This is the Magnifier Club's case board. Use it for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "The Internet: joins devices and carries information between them.",
+          "A website: pages kept on another computer. You open them in a browser.",
+          "An online app: a program that does a job and uses the Internet to do it."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The Internet is the connection. It joins devices around the world and carries information from one to another. You do not open the Internet or read it. Your device connects to it."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A website is a set of pages. The pages are kept on another computer that shares them. You open a website in a browser, often by typing its address. A library website, a zoo website and a school website are examples."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. An online app is a program made to do a job. A video call app lets you call. A weather app shows the weather. An online app uses the Internet to send and get what it needs. Not every app is online. A calculator app can add with no connection at all."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Here is how a website works. Your browser asks for a page. The request travels over the Internet to the computer that keeps the website. That computer sends the page back over the Internet. Your device shows it. This can happen in seconds."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. An online app works in much the same way. It sends a request over the Internet to another computer, and an answer comes back. A weather app asks for today's weather. A video call app sends your picture and sound and brings back your friend's."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. How they are alike. A website and an online app both open on a device. Both use the Internet. Both get information from other computers. Neither one can get anything new when the device is not connected."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. How they are different. The Internet is not a page and not a program. It is the connection that the other two use. A website is mostly pages to read and look at. An online app is a program for doing a job. Some things are a bit of both, and that is fine."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Think of a town. The Internet is like the roads. A website is like a place you visit, such as the library. An online app is like a helper who does one job for you: the helper takes your question along the roads and brings an answer back. With no roads, you cannot reach the library and the helper cannot go anywhere."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Which is it? Nora sees three things on the case board. One: pages about the town museum. Two: a program for video calls. Three: the thing that carries both of them to her tablet."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Pages about the museum are a website."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "A program that does a job, calling, and uses the Internet is an online app."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "The thing that carries pages and calls between devices is the Internet."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Nora asked what each one is. Pages are a website. A program for a job is an app. The connection is the Internet."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: How does the page get here? With Mom, Nora types the museum's address in a browser."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The browser asks for the museum's page."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The request travels over the Internet to the computer that keeps the museum's website."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "That computer sends the page back over the Internet."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "Nora's tablet shows the page."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: The museum keeps its page on its own computer. The Internet carries a copy to Nora's tablet. Nora can keep reading that copy. Getting the latest page from the museum takes a connection."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Alike and different. Nora compares the museum website with a video call app."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Alike: both open on her tablet."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Alike: both use the Internet, so neither gets anything new when the tablet is not connected."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Different: the website is pages to read and look at."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "Different: the app is a program for doing a job, making a call."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: To compare two things, find what is the same and then what is not the same."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which one is the connection that joins devices around the world?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A website"
+          },
+          {
+            "id": "o2",
+            "label": "The Internet"
+          },
+          {
+            "id": "o3",
+            "label": "An online app"
+          }
+        ]
+      },
+      "hint": "Read the case board."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Nora opens pages about dinosaurs in a browser. What is she looking at?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A website"
+          },
+          {
+            "id": "o2",
+            "label": "The Internet itself"
+          },
+          {
+            "id": "o3",
+            "label": "A calculator app"
+          }
+        ]
+      },
+      "hint": "Pages in a browser are a ..."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which one is a program that does a job and uses the Internet to do it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A browser address"
+          },
+          {
+            "id": "o2",
+            "label": "A paper book"
+          },
+          {
+            "id": "o3",
+            "label": "An online app"
+          }
+        ]
+      },
+      "hint": "Read the case board."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Nora's museum website and her video call app both need one thing to get anything new. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The Internet"
+          },
+          {
+            "id": "o2",
+            "label": "A pencil"
+          },
+          {
+            "id": "o3",
+            "label": "A stamp"
+          }
+        ]
+      },
+      "hint": "Read idea 6 again."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each sentence that is true about both websites and online apps.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They use the Internet."
+          },
+          {
+            "id": "o2",
+            "label": "They are made of paper."
+          },
+          {
+            "id": "o3",
+            "label": "They open on a device."
+          },
+          {
+            "id": "o4",
+            "label": "They get information from other computers."
+          },
+          {
+            "id": "o5",
+            "label": "They are the same thing as the Internet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Where are a website's pages kept?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Inside the keyboard"
+          },
+          {
+            "id": "o2",
+            "label": "On another computer that shares them"
+          },
+          {
+            "id": "o3",
+            "label": "In the browser's name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which program do you use to open a website?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A calculator"
+          },
+          {
+            "id": "o2",
+            "label": "A camera"
+          },
+          {
+            "id": "o3",
+            "label": "A browser"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Nora opens a website with Mom. Number the steps in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) The computer that keeps the website sends the page back.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Nora types the address in a browser.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) The page shows on Nora's screen.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) The request travels over the Internet.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Nora's tablet is not connected. Which of these can she still do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add two numbers on the calculator app"
+          },
+          {
+            "id": "o2",
+            "label": "Get a new story from the news site"
+          },
+          {
+            "id": "o3",
+            "label": "Start a live video call"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "In the town story, what is the Internet like?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The library"
+          },
+          {
+            "id": "o2",
+            "label": "The roads"
+          },
+          {
+            "id": "o3",
+            "label": "A helper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "How is a website different from an online app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A website is made of paper"
+          },
+          {
+            "id": "o2",
+            "label": "A website is mostly pages to read"
+          },
+          {
+            "id": "o3",
+            "label": "A website is the roads"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A friend says, \"The Internet is a website.\" What is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The friend is right"
+          },
+          {
+            "id": "o2",
+            "label": "The Internet is an app"
+          },
+          {
+            "id": "o3",
+            "label": "The Internet is the connection that websites use"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Nora wrote six cards: a weather website, the Internet, a video call app, a school website, a paper map and a library website. How many cards name a website? Then write one way a website and an online app are alike and one way they are different.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Cards that name a website",
+        "writtenLabel": "One way they are alike and one way they are different"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "With your grown-up, open one website and one online app. Write the name of each. Then write one thing that was the same and one thing that was different. If you cannot go online today, draw the town story and label the roads, a place and a helper. Or write what the roads, the place and the helper stand for.",
+      "data": {}
+    },
+    {
+      "id": "c-is-net",
+      "type": "choose-one",
+      "prompt": "Which one joins devices all over the world so they can pass information along?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A browser"
+          },
+          {
+            "id": "o2",
+            "label": "The Internet"
+          },
+          {
+            "id": "o3",
+            "label": "A website"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-is-site",
+      "type": "choose-one",
+      "prompt": "The city zoo keeps pages with its hours and animal photos for visitors to open. What are those pages?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The zoo's browser"
+          },
+          {
+            "id": "o2",
+            "label": "The zoo's Internet"
+          },
+          {
+            "id": "o3",
+            "label": "The zoo's website"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-is-app",
+      "type": "choose-one",
+      "prompt": "Dad's weather app fetches today's weather from another computer. His clock app tells the time with no connection. Which one is an online app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The weather app"
+          },
+          {
+            "id": "o2",
+            "label": "The clock app"
+          },
+          {
+            "id": "o3",
+            "label": "Neither app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-is-browser",
+      "type": "choose-one",
+      "prompt": "Kay taps a link to the town pool's page. One program asks for the page and shows it to her. Which one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The browser"
+          },
+          {
+            "id": "o2",
+            "label": "The pool's website"
+          },
+          {
+            "id": "o3",
+            "label": "The whole Internet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-how-ask",
+      "type": "choose-one",
+      "prompt": "What does a browser do when Mia opens a zoo page?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keeps the page for all visitors"
+          },
+          {
+            "id": "o2",
+            "label": "Asks for the page"
+          },
+          {
+            "id": "o3",
+            "label": "Joins computers around the world"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-how-travel",
+      "type": "choose-one",
+      "prompt": "Mia opens a page about frogs. How does it get from the zoo's computer to her tablet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The Internet carries it"
+          },
+          {
+            "id": "o2",
+            "label": "The Internet keeps it"
+          },
+          {
+            "id": "o3",
+            "label": "The browser carries it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-how-off",
+      "type": "choose-one",
+      "prompt": "Sam's tablet has no Internet connection. He asks his map app for a new map it has never seen. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The browser gets the map"
+          },
+          {
+            "id": "o2",
+            "label": "The app draws a new map by itself"
+          },
+          {
+            "id": "o3",
+            "label": "The app cannot get the map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-how-address",
+      "type": "choose-one",
+      "prompt": "With her dad, Lin types the aquarium's address in a browser. What is the address for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It joins the devices together"
+          },
+          {
+            "id": "o2",
+            "label": "It names the website to ask for"
+          },
+          {
+            "id": "o3",
+            "label": "It keeps the website for visitors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same-both",
+      "type": "choose-one",
+      "prompt": "A zoo website and a chat app look nothing alike. What is true of both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both are kinds of browsers"
+          },
+          {
+            "id": "o2",
+            "label": "Both use the Internet"
+          },
+          {
+            "id": "o3",
+            "label": "Both are the Internet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same-need",
+      "type": "choose-one",
+      "prompt": "At Ty's house a website and an online app both stop getting anything new on his tablet. What is most likely wrong?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The tablet has no address"
+          },
+          {
+            "id": "o2",
+            "label": "The tablet has lost its browser"
+          },
+          {
+            "id": "o3",
+            "label": "The tablet is not connected"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same-info",
+      "type": "choose-one",
+      "prompt": "A news website and a news app both show today's stories. Where do both get them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "From other computers"
+          },
+          {
+            "id": "o2",
+            "label": "From inside the tablet alone"
+          },
+          {
+            "id": "o3",
+            "label": "From the browser's address"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same-real",
+      "type": "choose-one",
+      "prompt": "Ana compares a library website with a weather app. Which likeness is real?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Each connects the world's devices"
+          },
+          {
+            "id": "o2",
+            "label": "Each is a program for opening pages"
+          },
+          {
+            "id": "o3",
+            "label": "Each gets information from another computer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-diff-true",
+      "type": "choose-one",
+      "prompt": "Which sentence is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A website carries the Internet"
+          },
+          {
+            "id": "o2",
+            "label": "The Internet is one big website"
+          },
+          {
+            "id": "o3",
+            "label": "The Internet carries a website's pages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-diff-each",
+      "type": "choose-one",
+      "prompt": "Eli has the art club's pages open and a calling app open. What job does each one do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pages show things to read and the app makes calls"
+          },
+          {
+            "id": "o2",
+            "label": "The pages and the app both join all the world's devices"
+          },
+          {
+            "id": "o3",
+            "label": "The pages make calls and the app shows things to read"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-diff-same",
+      "type": "choose-one",
+      "prompt": "Ben says the Internet and a website are the same thing. What should Ana tell him?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A website is the program that opens it"
+          },
+          {
+            "id": "o2",
+            "label": "A website is one place you reach with it"
+          },
+          {
+            "id": "o3",
+            "label": "A website is all of it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-diff-carry",
+      "type": "choose-one",
+      "prompt": "Dad reads the soccer club's pages. Then he talks to the coach in a calling app. What did the Internet do for Dad?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It made the call to the coach for him"
+          },
+          {
+            "id": "o2",
+            "label": "It showed the pages"
+          },
+          {
+            "id": "o3",
+            "label": "It carried the pages and the call"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "which-is-it": [
+      "c-is-net",
+      "c-is-site",
+      "c-is-app",
+      "c-is-browser"
+    ],
+    "how-it-works": [
+      "c-how-ask",
+      "c-how-travel",
+      "c-how-off",
+      "c-how-address"
+    ],
+    "alike": [
+      "c-same-both",
+      "c-same-need",
+      "c-same-info",
+      "c-same-real"
+    ],
+    "different": [
+      "c-diff-true",
+      "c-diff-each",
+      "c-diff-same",
+      "c-diff-carry"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "which-is-it",
+          "count": 2
+        },
+        {
+          "pool": "how-it-works",
+          "count": 2
+        },
+        {
+          "pool": "alike",
+          "count": 2
+        },
+        {
+          "pool": "different",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "which-is-it",
+          "count": 1
+        },
+        {
+          "pool": "how-it-works",
+          "count": 1
+        },
+        {
+          "pool": "alike",
+          "count": 1
+        },
+        {
+          "pool": "different",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

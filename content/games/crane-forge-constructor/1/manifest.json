@@ -1,0 +1,216 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "crane-forge-constructor",
+  "version": 1,
+  "title": "Skybridge Number Forge",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "itemTypes": [
+    "build-number",
+    "number-entry"
+  ],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "files": [
+    {
+      "path": "art/boss-hit.png",
+      "bytes": 212727,
+      "sha256": "f465da4d7cd06aecd25505ec17c2f5ea63b30eec66370e215252c6e8f029c2e0",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-idle.png",
+      "bytes": 249478,
+      "sha256": "0c1f347351143b0e176026243c5387e56b717b56f53305c56e60b0180d89c7e1",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-victory.png",
+      "bytes": 272131,
+      "sha256": "d7b88b35f09139a923419e8c0d2e350c40aa7108b1d63affb8d80ec82722e50d",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-dash.png",
+      "bytes": 174357,
+      "sha256": "5855fe2942d3b5f67f29bc5a6960a5a2ecbc90afd212860f672670e02270fc20",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/hq-leo-cheer.png",
+      "bytes": 99312,
+      "sha256": "9ead1bbb908730cc5f59decc13ecd5d2ff0d3bceb6a81ab1a3c9875ddfd73801",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/hq-leo-talk.png",
+      "bytes": 95852,
+      "sha256": "6d7169adb93a0dc49d8eada432e41bb94c5a2a5e6e3b13e5cad4d833cfb2d530",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/minion-cloud-1.png",
+      "bytes": 80037,
+      "sha256": "f8dade70900cf801249a67af1bd063001a63357fd9326daf3d77bf15c2ed24d0",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/minion-cloud-10.png",
+      "bytes": 80191,
+      "sha256": "590a043e93c9d34cf4d1225fbdcf974167baa85421ba2b577550efec1d1d5564",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/minion-cloud-100.png",
+      "bytes": 79907,
+      "sha256": "03392475dbf68a3c80ce7b0f8f24cec9e84556d59ef873bcd41b016f6fa3f0d2",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/minion-cloud-split.png",
+      "bytes": 80654,
+      "sha256": "5d695fdcea98fa4aac423184f1c64076460ee9c9b285d655dd4c25716b51512d",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/nova-run-1.png",
+      "bytes": 49910,
+      "sha256": "e5921296bcfe213c915342877808daaa71ba5dc934c8fa5bf0e1f5db215d29fe",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/nova-run-2.png",
+      "bytes": 47912,
+      "sha256": "d10cba9bd23417953b6d285b87c4955f9c877fef02f728bed6ac2de9f48f000a",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/nova-run-3.png",
+      "bytes": 48593,
+      "sha256": "cf4ff8599f87ef09c863b0b82f6a7734c582e44129f9d221db125a92a1ba136a",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/nova-run-4.png",
+      "bytes": 47051,
+      "sha256": "b445a4ee6d15b95dc71981ae7dfa57a12108bb1434e55d3723f50f49f0f26e8e",
+      "type": "image/png",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-1.webp",
+      "bytes": 69202,
+      "sha256": "1ce412969a89d5fd8b3bb929f539149210e1ba4354868d701bb102eb83526fab",
+      "type": "image/webp",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-2.webp",
+      "bytes": 46446,
+      "sha256": "8097a05d1726e67cdd8479a13e7b93188c9aae5b18f905eee99b850068efc7d5",
+      "type": "image/webp",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-3-boss.webp",
+      "bytes": 69502,
+      "sha256": "6d1a49198000a093f599bc565acac80fcd255ed47c228167c598ffe7961023f0",
+      "type": "image/webp",
+      "origin": "project-owned Skybridge art created by AG for GEK Education, 2026-11/12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 2573,
+      "sha256": "6c06572b0529913d254c1cd95e13fc84b687db8b6b8823c0d025a5adb4f418ef",
+      "type": "text/javascript",
+      "origin": "written new by AG for GEK Education L5 contract, 2026-12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 4359,
+      "sha256": "4ed242844a6e1c9d186e3bfe1da34d75068205dd9785e624f20bd016d4d0ae34",
+      "type": "text/javascript",
+      "origin": "written new by AG for GEK Education L5 contract, 2026-12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 4493,
+      "sha256": "d24c254d798b11d6bdaa3931652bf35a734bdb48b1eef3bfa35eaf3c633f54bb",
+      "type": "text/css",
+      "origin": "written new by AG for GEK Education L5 contract, 2026-12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.js",
+      "bytes": 18764,
+      "sha256": "7f83da21f8960c5bc4bf88808cc2a80dccfcab4e4ce73a3860a1529a1c3114b5",
+      "type": "text/javascript",
+      "origin": "written new by AG for GEK Education L5 contract, 2026-12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1918,
+      "sha256": "c9f8e4a16ef86f4dd13ed7b133bc590363ce3c2ae2ec7b60cbce8c8fa069d463",
+      "type": "text/html",
+      "origin": "written new by AG for GEK Education L5 contract, 2026-12",
+      "licence": "project-owned"
+    },
+    {
+      "path": "renderer.js",
+      "bytes": 10976,
+      "sha256": "b2d6a2c71504d6e519d53a0390b2e7cd34cbf368825741b0b23dcb8196c3fdbc",
+      "type": "text/javascript",
+      "origin": "written new by AG for GEK Education L5 contract, 2026-12",
+      "licence": "project-owned"
+    }
+  ]
+}

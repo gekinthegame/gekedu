@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l02",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 2,
+  "title": "Read the Sign: Simple Written Announcements",
+  "skillId": "g2.spanish.nm.read_simple_written_announcements",
+  "standard": "spanish/WL.K12.NM.2.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.3",
+    "spanish/WL.K12.NM.2.1"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila finds two club notices. She wants music today and art tomorrow. Do the signs match her plan?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Read a short Spanish sign with a helper. Find the activity, place and time. Point to the words that helped. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use a blank card to show one row at a time.",
+          "A helper can point to a line or offer picture clues. Keep the Spanish notice in front of you."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "música",
+        "meaning": "music, MOO-see-kah"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "arte",
+        "meaning": "art, AHR-teh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "aula",
+        "meaning": "classroom, OW-lah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "patio",
+        "meaning": "courtyard, PAH-tyoh"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "The dots separate clues on the same school notice. Start with the activity. Then check where and when."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Sign A. Música • Patio • Hoy a las dos",
+          "Sign B. Arte • Aula • Mañana a las tres",
+          "Hoy means today. Mañana here means tomorrow. A las dos means at two. A las tres means at three."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "A sign may give only some clues. If an hour is missing, say so. Never borrow a time from another sign."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Where is music?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Find Música on A."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Follow the same row to Patio."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The meeting is in the courtyard."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "When is art?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Find Arte on B and slide right."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Read Mañana a las tres."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. It is tomorrow at three."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Try a third card. Arte • Patio."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Find what to do and where."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Ask for the day and hour."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Both time clues are missing."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which word on A announces music?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Música"
+          },
+          {
+            "id": "o2",
+            "label": "Patio"
+          },
+          {
+            "id": "o3",
+            "label": "Hoy"
+          }
+        ]
+      },
+      "hint": "Check the heading."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Where does Aula send you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "courtyard"
+          },
+          {
+            "id": "o2",
+            "label": "classroom"
+          },
+          {
+            "id": "o3",
+            "label": "river"
+          }
+        ]
+      },
+      "hint": "Use the list."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A las dos tells what hour?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two"
+          },
+          {
+            "id": "o2",
+            "label": "three"
+          },
+          {
+            "id": "o3",
+            "label": "four"
+          }
+        ]
+      },
+      "hint": "Look after las."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which day is Mañana on the art sign?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "today"
+          },
+          {
+            "id": "o2",
+            "label": "tomorrow"
+          },
+          {
+            "id": "o3",
+            "label": "yesterday"
+          }
+        ]
+      },
+      "hint": "Check the time clues."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "On sign A, which word tells where to go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Música"
+          },
+          {
+            "id": "o2",
+            "label": "Hoy"
+          },
+          {
+            "id": "o3",
+            "label": "Patio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "What happens at three on sign B?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "reading"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick the two parts that give a day on these notices.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Aula"
+          },
+          {
+            "id": "o2",
+            "label": "Hoy"
+          },
+          {
+            "id": "o3",
+            "label": "Música"
+          },
+          {
+            "id": "o4",
+            "label": "Mañana"
+          },
+          {
+            "id": "o5",
+            "label": "Arte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Arte • Patio • Hoy. What will happen in the courtyard?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "a game"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A helper points to a las tres. What time can you report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one"
+          },
+          {
+            "id": "o2",
+            "label": "three"
+          },
+          {
+            "id": "o3",
+            "label": "two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which sign has an activity but no place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Arte • Aula"
+          },
+          {
+            "id": "o2",
+            "label": "Música • Patio"
+          },
+          {
+            "id": "o3",
+            "label": "Música • Hoy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The card says Aula • Hoy a las dos. What detail do you still need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "activity"
+          },
+          {
+            "id": "o2",
+            "label": "day"
+          },
+          {
+            "id": "o3",
+            "label": "hour"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Where can you look if you mix up two signs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one row at a time"
+          },
+          {
+            "id": "o2",
+            "label": "only the dots"
+          },
+          {
+            "id": "o3",
+            "label": "the back of the paper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Read Música • Aula • Hoy a las tres. What number shows the hour? Name the activity and place and explain a clue.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Hour",
+        "writtenLabel": "What and where"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Read your helper's three new signs. Find the courtyard event today, tell when classroom music happens and show what the last sign leaves out.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make a notice that leaves out the day. Ask someone to find the gap. Add a day to fix it.",
+      "data": {}
+    },
+    {
+      "id": "c-room",
+      "type": "choose-one",
+      "prompt": "A helper marks the middle word in Arte • Aula • Hoy. Pick its meaning.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a courtyard"
+          },
+          {
+            "id": "o2",
+            "label": "a classroom"
+          },
+          {
+            "id": "o3",
+            "label": "a library"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-out",
+      "type": "choose-one",
+      "prompt": "Which label would lead Camila to the courtyard for a drawing lesson?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Arte"
+          },
+          {
+            "id": "o2",
+            "label": "Aula"
+          },
+          {
+            "id": "o3",
+            "label": "Patio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move",
+      "type": "choose-one",
+      "prompt": "A notice changes from Patio to Aula. What has changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "activity"
+          },
+          {
+            "id": "o2",
+            "label": "place"
+          },
+          {
+            "id": "o3",
+            "label": "day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-where",
+      "type": "choose-one",
+      "prompt": "Pip reads Música • Patio • Mañana. Where will the club meet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "courtyard"
+          },
+          {
+            "id": "o2",
+            "label": "playroom"
+          },
+          {
+            "id": "o3",
+            "label": "classroom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-later",
+      "type": "choose-one",
+      "prompt": "On a card headed Música the next line says Mañana. Which day should you mark?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day before"
+          },
+          {
+            "id": "o2",
+            "label": "the next day"
+          },
+          {
+            "id": "o3",
+            "label": "the same day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "Which Spanish ending gives a meeting time of two o'clock?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a las dos"
+          },
+          {
+            "id": "o2",
+            "label": "a las tres"
+          },
+          {
+            "id": "o3",
+            "label": "mañana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock",
+      "type": "choose-one",
+      "prompt": "Find the hour in Hoy a las tres on a new classroom card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-today",
+      "type": "choose-one",
+      "prompt": "The calendar has a pin for the present day. Choose the word for that pin.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "patio"
+          },
+          {
+            "id": "o2",
+            "label": "mañana"
+          },
+          {
+            "id": "o3",
+            "label": "hoy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-song",
+      "type": "choose-one",
+      "prompt": "A student wants a club about songs. Which Spanish heading fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Aula"
+          },
+          {
+            "id": "o2",
+            "label": "Música"
+          },
+          {
+            "id": "o3",
+            "label": "Arte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-paint",
+      "type": "choose-one",
+      "prompt": "Read Arte • Aula • Mañana. What activity should you prepare for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "reading"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same",
+      "type": "choose-one",
+      "prompt": "Música • Patio and Música • Aula appear on separate cards. What do they share?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a printed hour"
+          },
+          {
+            "id": "o2",
+            "label": "a location"
+          },
+          {
+            "id": "o3",
+            "label": "an activity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-job",
+      "type": "choose-one",
+      "prompt": "The heading Arte changes to Música. Which supplies better fit the new club?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "drum"
+          },
+          {
+            "id": "o2",
+            "label": "paper"
+          },
+          {
+            "id": "o3",
+            "label": "paint"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pair",
+      "type": "choose-one",
+      "prompt": "A card must announce classroom art. Which two labels fit together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Arte • Aula"
+          },
+          {
+            "id": "o2",
+            "label": "Música • Patio"
+          },
+          {
+            "id": "o3",
+            "label": "Arte • Patio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-time",
+      "type": "choose-one",
+      "prompt": "Read Música • Patio • Hoy. What could a helper ask for that the sign cannot tell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the time of day"
+          },
+          {
+            "id": "o2",
+            "label": "the location"
+          },
+          {
+            "id": "o3",
+            "label": "the activity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-check",
+      "type": "choose-one",
+      "prompt": "Your friend says a card promises courtyard music tomorrow. It reads Música • Patio • Hoy. What needs fixing in the retell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "place"
+          },
+          {
+            "id": "o2",
+            "label": "event"
+          },
+          {
+            "id": "o3",
+            "label": "day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-find",
+      "type": "choose-one",
+      "prompt": "Compare the flyers. First flyer, Arte • Hoy. Second flyer, Arte • Mañana. A painter wants a class on the next day. Choose a flyer.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the first"
+          },
+          {
+            "id": "o2",
+            "label": "the second"
+          },
+          {
+            "id": "o3",
+            "label": "both"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "place": [
+      "c-room",
+      "c-out",
+      "c-move",
+      "c-where"
+    ],
+    "time": [
+      "c-later",
+      "c-two",
+      "c-clock",
+      "c-today"
+    ],
+    "action": [
+      "c-song",
+      "c-paint",
+      "c-same",
+      "c-job"
+    ],
+    "match": [
+      "c-pair",
+      "c-time",
+      "c-check",
+      "c-find"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 2
+        },
+        {
+          "pool": "time",
+          "count": 2
+        },
+        {
+          "pool": "action",
+          "count": 2
+        },
+        {
+          "pool": "match",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 1
+        },
+        {
+          "pool": "time",
+          "count": 1
+        },
+        {
+          "pool": "action",
+          "count": 1
+        },
+        {
+          "pool": "match",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

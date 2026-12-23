@@ -1,0 +1,956 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m4-l06",
+  "version": 2,
+  "grade": 2,
+  "subject": "math",
+  "map": 4,
+  "position": 6,
+  "title": "Hatchling Fence Builders: Counting Unit Segments Around a Boundary",
+  "skillId": "g2.math.gr.perimeter_unit_segments",
+  "standard": "math/MA.2.GR.2.1",
+  "prerequisites": [
+    "math/MA.2.GR.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1",
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": {
+    "bundleId": "number-chain-snake",
+    "version": 1,
+    "manifestSha256": "86a69e2692f7ba708526085f44104fe032c3b9d1d5497d37129ea91949e701ab",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Trixie the young triceratops builds fences for the hatchlings of Dino Discovery Valley, so they stay safe in their pens. Your job is to find how many sticks go all the way around. This lesson needs no game or video. Everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find the perimeter of a rectangle by counting the unit sides all the way around, with no gaps and no overlaps."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "A rectangle has 4 sides, and all 4 corners are square corners.",
+          "The opposite sides of a rectangle are the same length."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "perimeter",
+        "meaning": "The distance all the way around the outside of a figure."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "unit side",
+        "meaning": "One side of one square, or one stick. Each unit side is the same length."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "no gaps and no overlaps",
+        "meaning": "Each stick starts where the last one ends. None is missed and none lies on another."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: a pencil, a crayon, squared paper, plain paper and a box of same-size paper clips. These pages have no drawn figures: each pen and frame is told in words and numbers. On a screen, type or choose every answer in its box."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Perimeter"
+      },
+      {
+        "id": "t-list",
+        "kind": "list",
+        "items": [
+          "Perimeter is measured all the way around the outside edge.",
+          "A pen of squares: each side of a square is 1 stick long.",
+          "A real thing, like a photo frame or a desk top, has a perimeter too."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Lay the units end to end along the edge: no gaps and no overlaps. Each stick starts where the last one ends."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Count every side: the top, the right, the bottom and the left. Start at one corner and stop when you get back to it."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. In a rectangle the bottom matches the top and the right side matches the left side. So the top and the left side tell you all four sides."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Count the sticks around, not the squares inside. A corner square touches two sides, but each side of it is its own stick."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. To finish a fence, find the whole perimeter first, then take away the sticks already laid."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Example 1: A pen is 2 rows of 4 squares. How many sticks go all the way around?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The top has 4 sticks and the bottom has 4. The right side has 2 and the left side has 2."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "4 + 2 + 4 + 2 = 12, so 12 sticks go all the way around."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Example 2: 5 sticks fit along the top of a photo frame and 3 along the left side. How many sticks go all the way around?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The bottom matches the top: 5 sticks. The right side matches the left side: 3 sticks."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "5 + 3 + 5 + 3 = 16, so 16 sticks go all the way around the frame."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Example 3: Trixie is fencing a pen of 3 rows of 5 squares and has laid 9 sticks. How many more are needed?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "All the way around: 5 + 3 + 5 + 3 = 16 sticks."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "16 - 9 = 7, so Trixie needs 7 more sticks."
+      },
+      {
+        "id": "w4-intro",
+        "kind": "text",
+        "text": "Example 4, on paper: draw a rectangle along the lines of squared paper, 4 squares across and 2 squares down."
+      },
+      {
+        "id": "w4-s1",
+        "kind": "step",
+        "text": "Put your pencil on one corner. Trace each unit side around the outside with a crayon and make a tick on it."
+      },
+      {
+        "id": "w4-s2",
+        "kind": "step",
+        "text": "Stop when you get back to the corner where you started. Count the ticks: 12 unit sides."
+      },
+      {
+        "id": "w5-intro",
+        "kind": "text",
+        "text": "Example 5: A pen is 2 rows of 5 squares. Is the number of squares the same as the number of sticks around?"
+      },
+      {
+        "id": "w5-s1",
+        "kind": "step",
+        "text": "Inside there are 5 + 5 = 10 squares."
+      },
+      {
+        "id": "w5-s2",
+        "kind": "step",
+        "text": "Around the outside: 5 + 2 + 5 + 2 = 14 sticks. The squares inside and the sticks around are different counts."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Trixie wants to know the perimeter of a hatchling pen. What is the perimeter?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the number of squares inside the figure"
+          },
+          {
+            "id": "o2",
+            "label": "the distance all the way around the outside"
+          },
+          {
+            "id": "o3",
+            "label": "the length of the longest side"
+          },
+          {
+            "id": "o4",
+            "label": "the number of corners the figure has"
+          }
+        ]
+      },
+      "hint": "Perimeter is how far it is all the way around the outside edge, not what is inside."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen for a hatchling out of 2 rows of 3 squares. Each side of a square is 1 stick long. Trixie lays sticks end to end all the way around the outside of the pen, with no gaps and no overlaps. How many sticks does Trixie use?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      },
+      "hint": "Count the top, the right, the bottom and the left."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Trixie lays sticks around a photo frame. At one corner Trixie leaves a gap, and on the top two sticks lie on top of each other. Is the number of sticks the perimeter of the frame?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes: every stick on the frame counts."
+          },
+          {
+            "id": "o2",
+            "label": "Yes: a gap or an overlap is too small to matter."
+          },
+          {
+            "id": "o3",
+            "label": "No: the frame needs more corners first."
+          },
+          {
+            "id": "o4",
+            "label": "No: the sticks must meet end to end, no gaps or overlaps."
+          }
+        ]
+      },
+      "hint": "Look at the gap and the overlap."
+    },
+    {
+      "id": "gp4",
+      "type": "number-entry",
+      "prompt": "Trixie lays sticks around the edge of a photo frame that is a rectangle, end to end with no gaps and no overlaps. 5 sticks fit along the top and 2 along the left side. How many sticks go all the way around the frame?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      },
+      "hint": "Opposite sides match."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen for a hatchling out of 4 rows of 5 squares. Each side of a square is 1 stick long. Trixie lays sticks end to end all the way around the outside of the pen, with no gaps and no overlaps. How many sticks does Trixie use?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Trixie is fencing a pen of 2 rows of 6 squares. Each side of a square is 1 stick long. Trixie has already laid 7 sticks end to end around the outside. How many more sticks does Trixie need to go all the way around?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Rex looks at a pen of 3 rows of 4 squares. Rex says the fence around it takes 12 sticks, because the pen has 12 squares. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rex is not right: going around takes 14 sticks."
+          },
+          {
+            "id": "o2",
+            "label": "Rex is right: count the squares inside."
+          },
+          {
+            "id": "o3",
+            "label": "Rex is not right: it takes 7 sticks."
+          },
+          {
+            "id": "o4",
+            "label": "Rex is not right: it takes 24 sticks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Trixie lays sticks around the edge of a desk top that is a rectangle, end to end with no gaps and no overlaps. 8 sticks fit along the front and 4 along the left side. How many sticks go all the way around the desk top?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen for a hatchling out of 3 rows of 3 squares. Each side of a square is 1 stick long. Trixie lays sticks end to end all the way around the outside of the pen, with no gaps and no overlaps. How many sticks does Trixie use?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Every one of these pens holds 12 squares. Which pen needs the most sticks to go all the way around?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 rows of 4 squares"
+          },
+          {
+            "id": "o2",
+            "label": "4 rows of 3 squares"
+          },
+          {
+            "id": "o3",
+            "label": "1 row of 12 squares"
+          },
+          {
+            "id": "o4",
+            "label": "2 rows of 6 squares"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "A photo frame is a rectangle: 6 sticks fit along the top and 3 along the left side. Trixie has already laid 10 sticks end to end around it. How many more sticks does Trixie need to go all the way around?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "The fence all the way around a pen takes 18 sticks. 6 sticks fit along the top. How many sticks fit along the left side?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "On squared paper, draw a rectangle along the lines, 6 squares across and 2 squares down. Trace each unit side around the outside with a crayon, and make a tick on each one as you count it. How many unit sides go all the way around? Tell how you counted so that you did not miss a side or count one twice.",
+      "data": {
+        "maxDigits": 2,
+        "unit": "unit sides",
+        "valueLabel": "Unit sides all the way around",
+        "writtenLabel": "How you counted. On a screen, type it here."
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "With a grown-up: your grown-up draws a rectangle on plain paper that is exactly 4 paper clips across and 3 paper clips down, and takes the clips away. Lay same-size paper clips end to end along each side in turn, from corner to corner, with no gaps and no overlaps. Count the clips on each side, then add the four sides to find the perimeter in paper clips. Does the top match the bottom? Does the left side match the right side? On a screen, type the four sides, the perimeter and both answers in the box. On the printed page, write them on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: On squared paper, draw two different rectangles along the lines that each hold 12 squares. Find the perimeter of each in unit sides. Which one needs more sticks to fence? On a screen, type them in the box. On the printed page, write them on the lines.",
+      "data": {}
+    },
+    {
+      "id": "fence-tut",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 1 row of 4 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Count the top, the right side, the bottom and the left side.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "pen-3-5",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 3 rows of 5 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Opposite sides match. Add all four sides.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "table-2-10",
+      "type": "number-entry",
+      "prompt": "Trixie lays sticks around a table top that is a rectangle, 10 sticks long and 2 sticks wide. How many sticks does she use?",
+      "hint": "Add the long side twice and the short side twice.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "what-perimeter",
+      "type": "choose-one",
+      "prompt": "Trixie walks along the fence of a pen, all the way around. What has she measured?",
+      "hint": "Think about walking all the way around.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The squares inside the pen"
+          },
+          {
+            "id": "o2",
+            "label": "The longest side only"
+          },
+          {
+            "id": "o3",
+            "label": "The perimeter of the pen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-1-6",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 1 row of 6 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Even one row has a top, a bottom and two ends.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-pen-5-8",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 5 rows of 8 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Add the long side twice and the short side twice.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-opposite",
+      "type": "choose-one",
+      "prompt": "A rectangle pen is 7 sticks across the top. How many sticks are across the bottom?",
+      "hint": "Opposite sides of a rectangle are the same length.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-1-5",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 1 row of 5 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Even one row has a top, a bottom and two ends.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "no-gaps",
+      "type": "choose-one",
+      "prompt": "Trixie lays sticks around a pen. Which way is right?",
+      "hint": "No stick is missed and none is laid twice.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave a gap at each corner"
+          },
+          {
+            "id": "o2",
+            "label": "Start each stick where the last one ends"
+          },
+          {
+            "id": "o3",
+            "label": "Lay two sticks on top of each other"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-1-10",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 1 row of 10 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Add the top, a side, the bottom and the other side.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "frame-8-1",
+      "type": "number-entry",
+      "prompt": "A photo frame is a rectangle 8 sticks across and 1 stick tall. How many sticks go all the way around?",
+      "hint": "Add the top, the bottom and both sides.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-pen-4-4",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 4 rows of 4 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "All four sides are the same length.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-frame",
+      "type": "number-entry",
+      "prompt": "A photo frame is a rectangle 7 sticks across and 1 stick tall. How many sticks go all the way around?",
+      "hint": "Add the top, the bottom and both sides.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "bonus-inside",
+      "type": "choose-one",
+      "prompt": "Rex counts the squares inside a pen to find its perimeter. Is that right?",
+      "hint": "What does perimeter measure?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes"
+          },
+          {
+            "id": "o2",
+            "label": "No, count the sticks around the outside"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, but only the corner squares"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-table-2-11",
+      "type": "number-entry",
+      "prompt": "Trixie lays sticks around a table top 11 sticks long and 2 sticks wide. How many sticks does she use?",
+      "hint": "Add the long side twice and the short side twice.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-finish",
+      "type": "number-entry",
+      "prompt": "Trixie is fencing a pen of 1 row of 8 squares. She has laid 11 sticks. How many more sticks does she need?",
+      "hint": "Find how many sticks go all the way around, then take away what is laid.",
+      "data": {
+        "maxDigits": 1
+      }
+    },
+    {
+      "id": "boss-pen-1-9",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen out of 1 row of 9 squares. Each side of a square is 1 stick. How many sticks go all the way around?",
+      "hint": "Add all four sides.",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "pens",
+      "type": "number-entry",
+      "prompt": "Trixie builds a pen for a hatchling out of {rows} rows of {across} squares. Each side of a square is 1 stick long. Trixie lays sticks end to end all the way around the outside of the pen, with no gaps and no overlaps. How many sticks does Trixie use?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "rows": 6,
+            "across": 10
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "rows": 10,
+            "across": 3
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "rows": 7,
+            "across": 8
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "rows": 8,
+            "across": 2
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "rows": 6,
+            "across": 8
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "rows": 8,
+            "across": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "type": "number-entry",
+      "prompt": "Trixie is fencing a pen of {rows} rows of {across} squares. Each side of a square is 1 stick long. Trixie has already laid {laid} sticks end to end around the outside. How many more sticks does Trixie need to go all the way around?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "rows": 10,
+            "across": 4,
+            "laid": 19
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "rows": 5,
+            "across": 7,
+            "laid": 16
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "rows": 7,
+            "across": 4,
+            "laid": 15
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "rows": 5,
+            "across": 10,
+            "laid": 19
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "rows": 6,
+            "across": 4,
+            "laid": 5
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "rows": 4,
+            "across": 9,
+            "laid": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "number-entry",
+      "prompt": "Trixie lays sticks around the edge of a table top that is a rectangle, end to end with no gaps and no overlaps. {top} sticks fit along the top and {side} along the left side. How many sticks go all the way around the table top?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "sticks"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "top": 6,
+            "side": 5
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "top": 2,
+            "side": 7
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "top": 7,
+            "side": 6
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "top": 3,
+            "side": 9
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "top": 7,
+            "side": 3
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "top": 6,
+            "side": 9
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "pens": [
+      "pens/r1",
+      "pens/r2",
+      "pens/r3",
+      "pens/r4",
+      "pens/r5",
+      "pens/r6"
+    ],
+    "finish": [
+      "finish/r1",
+      "finish/r2",
+      "finish/r3",
+      "finish/r4",
+      "finish/r5",
+      "finish/r6"
+    ],
+    "tables": [
+      "tables/r1",
+      "tables/r2",
+      "tables/r3",
+      "tables/r4",
+      "tables/r5",
+      "tables/r6"
+    ],
+    "fence-bonus": [
+      "bonus-pen-4-4",
+      "bonus-frame",
+      "bonus-inside",
+      "bonus-table-2-11"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "fence-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "fence-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pen-3-5",
+              "table-2-10"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "what-perimeter",
+              "pen-1-6"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-pen-5-8",
+              "boss-opposite"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "fence-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pen-1-5",
+              "no-gaps"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pen-1-10",
+              "frame-8-1"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "fence-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-finish",
+              "boss-pen-1-9"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "pens",
+          "count": 3
+        },
+        {
+          "pool": "finish",
+          "count": 3
+        },
+        {
+          "pool": "tables",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "pens",
+          "count": 2
+        },
+        {
+          "pool": "finish",
+          "count": 2
+        },
+        {
+          "pool": "tables",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

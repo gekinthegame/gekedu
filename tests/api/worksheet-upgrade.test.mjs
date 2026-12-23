@@ -8,7 +8,7 @@ import { cpSync, mkdtempSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { ROOT, runServer, OPERATOR_CODE, sleep } from '../helpers/server.mjs';
+import { ROOT, runServer, OPERATOR_CODE, sleep, withStartSlot } from '../helpers/server.mjs';
 import { beforeSessionActive, directFamily } from '../helpers/lesson-family.mjs';
 import { seedLibrary } from '../helpers/direct.mjs';
 import { operatorOf, releasedLesson } from '../helpers/lesson-library.mjs';
@@ -20,7 +20,7 @@ const NEW_TABLES = ['child_library_lesson', 'worksheet_try', 'worksheet_draft'];
 // From the payments migration, which has its own upgrade check (tests/unit/billing.test.mjs).
 const BILLING_TABLES = ['family_billing', 'billing_notice'];
 // From the games migration (tests/unit/games.test.mjs, G15).
-const GAME_TABLES = ['library_game', 'library_game_content', 'library_game_file', 'library_game_preview', 'library_game_event', 'library_lesson_game', 'child_lesson_game', 'game_draft_pass', 'game_preview_sitting', 'game_preview_item', 'game_preview_try', 'game_preview_hint'];
+const GAME_TABLES = ['library_game', 'library_game_content', 'library_game_file', 'library_game_preview', 'library_game_event', 'library_lesson_game', 'child_lesson_game', 'game_draft_pass', 'game_preview_sitting', 'game_preview_item', 'game_preview_try', 'game_preview_hint', 'child_game_sitting', 'child_game_start_key', 'child_game_item', 'child_game_hint', 'child_game_try', 'child_game_resume_pass'];
 function readDatabase(file, read) {
   const db = new DatabaseSync(file, { readOnly: true });
   try { return read((sql, ...args) => db.prepare(sql).all(...args).map((r) => ({ ...r }))); } finally { db.close(); }
@@ -29,13 +29,13 @@ const tableNames = (file) => readDatabase(file, (all) => all("SELECT name FROM s
 const colsOf = (file, tables) => readDatabase(file, (all) => Object.fromEntries(tables.map((t) => [t, all(`PRAGMA table_info("${t}")`).map((c) => `"${c.name}"`).join(', ')])));
 /** Every row of every earlier table (sign-in sessions and one-time codes come and go at start-up). */
 const earlierRows = (file, tables, cols) => readDatabase(file, (all) => JSON.stringify(tables.filter((t) => !['session', 'challenge', 'schema_migration', 'operator_setup_code'].includes(t)).map((t) => [t, all(`SELECT ${cols[t]} FROM "${t}" ORDER BY rowid`)])));
-const startAndExit = (args, env = {}) => new Promise((resolve) => {
+const startAndExit = (args, env = {}) => withStartSlot(() => new Promise((resolve) => {
   const child = spawn(process.execPath, [path.join(ROOT, 'tools', 'dev-server.mjs'), ...args], { cwd: ROOT, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, ...env } });
   let output = '';
   child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
   child.stderr.on('data', (c) => { output += c; });
   child.on('exit', (code) => resolve({ code, output }));
-});
+}));
 
 /** A data folder holding a database as it stood before 0009: a family with some learning, and a released TEST lesson. */
 async function installationBefore0009() {
@@ -79,7 +79,7 @@ test('W8, A12: the upgrade adds the tables for children\'s lessons and their wor
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql']);
+      assert.deepEqual(server.migrationsApplied, [MIGRATION, '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       for (let i = 0; i < 40 && !server.output().includes('give a lesson'); i += 1) await sleep(50);
       assert.match(server.output(), /A parent can now give a lesson in the new format to a child\. Nothing a family has was changed\./);

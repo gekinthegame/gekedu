@@ -1,0 +1,878 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l04",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 4,
+  "title": "Story in Pictures: Drawing What Happened",
+  "skillId": "g2.spanish.nm.draw_story_sequence",
+  "standard": "spanish/WL.K12.NM.5.7",
+  "prerequisites": [
+    "spanish/WL.K12.NM.2.2"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip made a tiny comic. Then the pictures fell out. In the mixed-up comic a bird takes a nap before it even finds a nest! Can you put the story back together?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Draw a short Spanish story in order. Help the reader with one Spanish word or phrase for each picture. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Fold scrap paper into three or four parts. Or use one small sheet for each picture. Number the spaces.",
+          "Draw simple shapes. You can use raised lines or tell a helper exactly what marks to make and where to put them."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "primero",
+        "meaning": "first, pree-MEH-roh"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "luego",
+        "meaning": "then, LWEH-goh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "al final",
+        "meaning": "at the end, ahl fee-NAHL"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "el nido",
+        "meaning": "the nest, el NEE-doh"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Read Pip's comic text. Primero, el pájaro busca el nido. Luego, el pájaro ve el nido. Al final, el pájaro duerme en el nido."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "El pájaro is the bird. Busca means looks for. Ve means sees. Duerme means sleeps. En means in or on.",
+          "More words for new stories. El gato is the cat. La rana is the frog. Salta means jumps. Canta means sings. Corre means runs. La roca is the rock.",
+          "Choose a caption that fits each scene. A caption can be just the Spanish action word. You can copy it from the story or tell a helper which word to write."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Show the start, a change and an ending. If the story has four events, give both middle events a space. Use arrows or numbers so someone else can follow."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "What belongs in Pip's first box?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Read the part with primero."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Show a bird looking around. Add busca."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The bird has no nest in sight yet."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Show the change in the next box."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Read the part with luego."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Draw the bird facing a nest. Label it ve el nido."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The reader can see what the bird found."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "What is different at the end?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Read after al final."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Put the bird in the nest with closed eyes. Add duerme."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The last picture shows the result of the search."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which words put an event at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "primero"
+          },
+          {
+            "id": "o2",
+            "label": "luego"
+          },
+          {
+            "id": "o3",
+            "label": "al final"
+          }
+        ]
+      },
+      "hint": "Find first in the word list."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Busca, ve, duerme. Which word goes in box two?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "duerme"
+          },
+          {
+            "id": "o2",
+            "label": "ve"
+          },
+          {
+            "id": "o3",
+            "label": "busca"
+          }
+        ]
+      },
+      "hint": "Read from left to right."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Al final, la rana salta. Which picture closes the story?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a singing frog"
+          },
+          {
+            "id": "o2",
+            "label": "a jumping frog"
+          },
+          {
+            "id": "o3",
+            "label": "a running cat"
+          }
+        ]
+      },
+      "hint": "Look after al final."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "A bird sleeps. Which caption fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "canta"
+          },
+          {
+            "id": "o2",
+            "label": "corre"
+          },
+          {
+            "id": "o3",
+            "label": "duerme"
+          }
+        ]
+      },
+      "hint": "Check the words in Pip's comic."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Primero, el gato corre. Luego, el gato duerme. What do you draw before the nap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a cat singing"
+          },
+          {
+            "id": "o2",
+            "label": "a cat running"
+          },
+          {
+            "id": "o3",
+            "label": "a frog jumping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "La rana salta. La rana canta. La rana duerme. What happens between jumping and sleeping?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "running"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "looking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick both captions that fit a picture of a bird singing.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "canta"
+          },
+          {
+            "id": "o2",
+            "label": "el gato canta"
+          },
+          {
+            "id": "o3",
+            "label": "el pájaro duerme"
+          },
+          {
+            "id": "o4",
+            "label": "el pájaro canta"
+          },
+          {
+            "id": "o5",
+            "label": "la rana salta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "At the end you read El gato ve la roca. What should the cat face in the last drawing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a rock"
+          },
+          {
+            "id": "o2",
+            "label": "a nest"
+          },
+          {
+            "id": "o3",
+            "label": "another cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Why put numbers on separate picture cards?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "to count the colors"
+          },
+          {
+            "id": "o2",
+            "label": "to choose an animal"
+          },
+          {
+            "id": "o3",
+            "label": "to show the order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A scene shows a frog jumping. Which Spanish word describes that action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "busca"
+          },
+          {
+            "id": "o2",
+            "label": "duerme"
+          },
+          {
+            "id": "o3",
+            "label": "salta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Corre, salta, canta, duerme. Which caption comes just before sleep?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "corre"
+          },
+          {
+            "id": "o2",
+            "label": "salta"
+          },
+          {
+            "id": "o3",
+            "label": "canta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Your last card shows a cat asleep but the text ends El gato corre. What should change to match the text?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "draw the cat running"
+          },
+          {
+            "id": "o2",
+            "label": "draw another bed"
+          },
+          {
+            "id": "o3",
+            "label": "add a singing bird"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "El pájaro busca el nido. El pájaro canta. El pájaro duerme. Give each sentence one box. How many boxes do you need? Give a Spanish caption for the middle one and describe your drawing.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Boxes",
+        "writtenLabel": "Middle caption and picture"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Ask for the new frog story. On separate paper draw three or four pictures to match your version. Label each with a Spanish word or phrase. Show how to read them in order.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Swap the first and last pictures of your comic. Show a reader what went wrong. Put them back and tell why.",
+      "data": {}
+    },
+    {
+      "id": "c-wake",
+      "type": "choose-one",
+      "prompt": "Primero, el gato canta. Luego, el gato corre. Which sketch opens this comic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a singing cat"
+          },
+          {
+            "id": "o2",
+            "label": "a singing frog"
+          },
+          {
+            "id": "o3",
+            "label": "a running frog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-label",
+      "type": "choose-one",
+      "prompt": "Pip has a stack of pictures. Which signal on a card means to read it before the others?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "luego"
+          },
+          {
+            "id": "o2",
+            "label": "al final"
+          },
+          {
+            "id": "o3",
+            "label": "primero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-starts",
+      "type": "choose-one",
+      "prompt": "A child reads La rana duerme. La rana salta. What should the frog be doing in frame one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "sleeping"
+          },
+          {
+            "id": "o3",
+            "label": "jumping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-choice",
+      "type": "choose-one",
+      "prompt": "The comic begins El pájaro canta. What could you add to the opening drawing to make the action clear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music notes"
+          },
+          {
+            "id": "o2",
+            "label": "a bed for a nap"
+          },
+          {
+            "id": "o3",
+            "label": "a race track"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-between",
+      "type": "choose-one",
+      "prompt": "El gato duerme. Luego, el gato salta. Al final, el gato canta. Which action belongs between the other two?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a song"
+          },
+          {
+            "id": "o2",
+            "label": "a nap"
+          },
+          {
+            "id": "o3",
+            "label": "a jump"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-steps",
+      "type": "choose-one",
+      "prompt": "The pictures follow ve, corre, salta. Pip has drawn seeing and jumping. What picture fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "running"
+          },
+          {
+            "id": "o3",
+            "label": "sleeping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "A comic says El gato canta. El gato salta. El gato corre. El gato duerme. What do panels two and three show in order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jump then run"
+          },
+          {
+            "id": "o2",
+            "label": "run then jump"
+          },
+          {
+            "id": "o3",
+            "label": "sing then sleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fix",
+      "type": "choose-one",
+      "prompt": "El pájaro busca la roca. Luego, el pájaro ve la roca. El pájaro canta. Which drawing belongs just after the search?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bird singing"
+          },
+          {
+            "id": "o2",
+            "label": "bird sleeping"
+          },
+          {
+            "id": "o3",
+            "label": "bird spotting a rock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end",
+      "type": "choose-one",
+      "prompt": "A tale ends with Al final, el gato salta. How should Pip show the last action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cat singing"
+          },
+          {
+            "id": "o2",
+            "label": "cat in the air"
+          },
+          {
+            "id": "o3",
+            "label": "cat asleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-nap",
+      "type": "choose-one",
+      "prompt": "La rana corre. Luego, la rana canta. Al final, la rana duerme. Which word labels the closing image?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "corre"
+          },
+          {
+            "id": "o2",
+            "label": "canta"
+          },
+          {
+            "id": "o3",
+            "label": "duerme"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rock",
+      "type": "choose-one",
+      "prompt": "Read the closing line, El pájaro canta en la roca. Where should the singing bird be?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in a tree"
+          },
+          {
+            "id": "o2",
+            "label": "on a rock"
+          },
+          {
+            "id": "o3",
+            "label": "in a nest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-stop",
+      "type": "choose-one",
+      "prompt": "Your first pictures show the actions duerme and corre. The text continues Al final, el gato ve el nido. Which drawing completes it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cat noticing a nest"
+          },
+          {
+            "id": "o2",
+            "label": "bird starting a race"
+          },
+          {
+            "id": "o3",
+            "label": "cat taking a nap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-name",
+      "type": "choose-one",
+      "prompt": "A runner in your comic is a frog. Which short line would fit under this picture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El gato corre."
+          },
+          {
+            "id": "o2",
+            "label": "La rana canta."
+          },
+          {
+            "id": "o3",
+            "label": "La rana corre."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-short",
+      "type": "choose-one",
+      "prompt": "The sketch shows a search for a missing nest. Which single word tells the search action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ve"
+          },
+          {
+            "id": "o2",
+            "label": "busca"
+          },
+          {
+            "id": "o3",
+            "label": "salta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-music",
+      "type": "choose-one",
+      "prompt": "Your caption reads El gato canta. What does a listener need to recognize in the drawing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a bird making music"
+          },
+          {
+            "id": "o2",
+            "label": "a cat watching a bird"
+          },
+          {
+            "id": "o3",
+            "label": "a cat making music"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-review",
+      "type": "choose-one",
+      "prompt": "The caption says salta but the picture shows a nap. Keep the nap. Pick a new word to fit it.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "duerme"
+          },
+          {
+            "id": "o2",
+            "label": "corre"
+          },
+          {
+            "id": "o3",
+            "label": "busca"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "first": [
+      "c-wake",
+      "c-label",
+      "c-starts",
+      "c-choice"
+    ],
+    "middle": [
+      "c-between",
+      "c-steps",
+      "c-two",
+      "c-fix"
+    ],
+    "last": [
+      "c-end",
+      "c-nap",
+      "c-rock",
+      "c-stop"
+    ],
+    "captions": [
+      "c-name",
+      "c-short",
+      "c-music",
+      "c-review"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "first",
+          "count": 2
+        },
+        {
+          "pool": "middle",
+          "count": 2
+        },
+        {
+          "pool": "last",
+          "count": 2
+        },
+        {
+          "pool": "captions",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "first",
+          "count": 1
+        },
+        {
+          "pool": "middle",
+          "count": 1
+        },
+        {
+          "pool": "last",
+          "count": 1
+        },
+        {
+          "pool": "captions",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,880 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l05",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 5,
+  "title": "Lo que aprendí: What I Learned",
+  "skillId": "g2.spanish.nm.write_about_experiences",
+  "standard": "spanish/WL.K12.NM.5.5",
+  "prerequisites": [
+    "spanish/WL.K12.NM.5.1"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila has two scraps of paper. One says sol. The other has a drawing of the sun. What did she do first? Only Camila can tell us."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Write two or three sentences in Spanish about something you really did or learned. Put your memories in order. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Think of a lesson you remember. You may use a tiny activity from this page instead.",
+          "Use paper, a keyboard or a helper who writes the exact words you choose. Keep it about schoolwork."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Leí",
+        "meaning": "I read in the past, leh-EE"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Dibujé",
+        "meaning": "I drew, dee-boo-HEH"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Aprendí",
+        "meaning": "I learned, ah-prehn-DEE"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Después",
+        "meaning": "afterward, dehs-PWEHS"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Try an activity first. Read a word and draw what it means. Or listen to it and repeat it. Remember what you actually did."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Sol means sun. Luna means moon. Casa means house.",
+          "Leí una palabra. I read a word. Escuché una palabra. I listened to a word. Repetí la palabra. I repeated the word.",
+          "For a drawing, add el sol, la luna or una casa after Dibujé. For learning, add la palabra and the word after Aprendí.",
+          "Start with what happened first. Use Después before the next action. Keep the accent marks.",
+          "En papel means on paper. Add it if you used paper."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Use the examples to help you write. Choose your own true facts. If you already knew a word, tell how you used it instead of saying you learned it today."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Camila read the word before drawing."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Pick Leí for the first action."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Write Leí una palabra."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. She tells what she did earlier."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Next she drew the sun."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Use Después and dibujé."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Write Después dibujé el sol."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Now we know the drawing came second."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Her friend heard a new word for house."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Choose the word casa."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Write Aprendí la palabra casa."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The sentence tells exactly what the friend learned."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which word begins a sentence about a picture I drew?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Aprendí"
+          },
+          {
+            "id": "o2",
+            "label": "Leí"
+          },
+          {
+            "id": "o3",
+            "label": "Dibujé"
+          }
+        ]
+      },
+      "hint": "Think about making a picture."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Camila read a word. Which line reports that action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leí una palabra."
+          },
+          {
+            "id": "o2",
+            "label": "Repetí la palabra."
+          },
+          {
+            "id": "o3",
+            "label": "Dibujé el sol."
+          }
+        ]
+      },
+      "hint": "Use the past action list."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which line says what came next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dibujé la luna."
+          },
+          {
+            "id": "o2",
+            "label": "Leí una palabra."
+          },
+          {
+            "id": "o3",
+            "label": "Después dibujé la luna."
+          }
+        ]
+      },
+      "hint": "Find a word about order."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "You knew sol last week. Today you read it again. What can you say for sure about today?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I read a word."
+          },
+          {
+            "id": "o2",
+            "label": "I drew a house."
+          },
+          {
+            "id": "o3",
+            "label": "I learned a new word."
+          }
+        ]
+      },
+      "hint": "Look for what actually happened."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Finish Dibujé with the words for the moon.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el sol"
+          },
+          {
+            "id": "o2",
+            "label": "una casa"
+          },
+          {
+            "id": "o3",
+            "label": "la luna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "You listened to your helper say a word. Choose that action.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dibujé una casa."
+          },
+          {
+            "id": "o2",
+            "label": "Escuché una palabra."
+          },
+          {
+            "id": "o3",
+            "label": "Leí una palabra."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose both lines about making pictures.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leí una palabra."
+          },
+          {
+            "id": "o2",
+            "label": "Dibujé el sol."
+          },
+          {
+            "id": "o3",
+            "label": "Repetí la palabra."
+          },
+          {
+            "id": "o4",
+            "label": "Dibujé una casa."
+          },
+          {
+            "id": "o5",
+            "label": "Aprendí la palabra luna."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "You said the word again. Find the past action.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Escuché"
+          },
+          {
+            "id": "o2",
+            "label": "Repetí"
+          },
+          {
+            "id": "o3",
+            "label": "Aprendí"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Read Dibujé una casa. Después leí una palabra. What came first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "drawing"
+          },
+          {
+            "id": "o3",
+            "label": "listening"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which ending completes Aprendí la palabra with the word for sun?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sol"
+          },
+          {
+            "id": "o2",
+            "label": "luna"
+          },
+          {
+            "id": "o3",
+            "label": "casa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which line says that a word was new to the writer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Aprendí la palabra luna."
+          },
+          {
+            "id": "o2",
+            "label": "Leí una palabra."
+          },
+          {
+            "id": "o3",
+            "label": "Dibujé la luna."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Camila only heard a word and repeated it. Which extra claim should she leave out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Escuché una palabra."
+          },
+          {
+            "id": "o2",
+            "label": "Dibujé una casa."
+          },
+          {
+            "id": "o3",
+            "label": "Repetí la palabra."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Read Leí una palabra. Después dibujé una casa. Which step number was drawing? Change the last sentence so the drawing is a moon on paper.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Drawing step",
+        "writtenLabel": "New sentence"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Write two or three Spanish sentences about something you really did or learned. Check the order with a helper and try a second version.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Write about another true moment. Add a detail that will help a reader remember it.",
+      "data": {}
+    },
+    {
+      "id": "c-voice",
+      "type": "choose-one",
+      "prompt": "You echoed a word aloud in class. Which Spanish verb tells what you did?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leí"
+          },
+          {
+            "id": "o2",
+            "label": "Repetí"
+          },
+          {
+            "id": "o3",
+            "label": "Dibujé"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-listen",
+      "type": "choose-one",
+      "prompt": "A helper spoke while you listened quietly. Pick the action that fits your role.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Escuché"
+          },
+          {
+            "id": "o2",
+            "label": "Leí"
+          },
+          {
+            "id": "o3",
+            "label": "Aprendí"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-house",
+      "type": "choose-one",
+      "prompt": "After sketching a house, which two words can follow Dibujé?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "una palabra"
+          },
+          {
+            "id": "o2",
+            "label": "una casa"
+          },
+          {
+            "id": "o3",
+            "label": "la luna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "You read a sign silently. What is the best first word to describe that action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dibujé"
+          },
+          {
+            "id": "o2",
+            "label": "Después"
+          },
+          {
+            "id": "o3",
+            "label": "Leí"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-what",
+      "type": "choose-one",
+      "prompt": "Camila records Aprendí la palabra sol in her notebook. Which picture would help her remember that last word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "house"
+          },
+          {
+            "id": "o2",
+            "label": "moon"
+          },
+          {
+            "id": "o3",
+            "label": "sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-heard",
+      "type": "choose-one",
+      "prompt": "What did a classmate do if the note begins Escuché?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "listened"
+          },
+          {
+            "id": "o2",
+            "label": "learned"
+          },
+          {
+            "id": "o3",
+            "label": "read"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-mark",
+      "type": "choose-one",
+      "prompt": "Find the past word for I read with the accent in the right place.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lei"
+          },
+          {
+            "id": "o2",
+            "label": "Léi"
+          },
+          {
+            "id": "o3",
+            "label": "Leí"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-learn",
+      "type": "choose-one",
+      "prompt": "Choose the opening that tells about learning a word for the first time.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Después"
+          },
+          {
+            "id": "o2",
+            "label": "Aprendí"
+          },
+          {
+            "id": "o3",
+            "label": "Leí"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link",
+      "type": "choose-one",
+      "prompt": "Which Spanish word can join the story to its later step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dibujé"
+          },
+          {
+            "id": "o2",
+            "label": "Después"
+          },
+          {
+            "id": "o3",
+            "label": "Escuché"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ear",
+      "type": "choose-one",
+      "prompt": "Read Escuché una palabra. Después dibujé el sol. What happened before the sketch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "repeating"
+          },
+          {
+            "id": "o3",
+            "label": "listening"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last",
+      "type": "choose-one",
+      "prompt": "Read the final line Después repetí la palabra. How did the story end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "repeating"
+          },
+          {
+            "id": "o2",
+            "label": "drawing"
+          },
+          {
+            "id": "o3",
+            "label": "listening"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap",
+      "type": "choose-one",
+      "prompt": "A writer drew first and read next. Which word follows Después in the second sentence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "leí"
+          },
+          {
+            "id": "o2",
+            "label": "escuché"
+          },
+          {
+            "id": "o3",
+            "label": "dibujé"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-real",
+      "type": "choose-one",
+      "prompt": "A student already knew casa and only read it today. Which note gives just the event observed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Escuché la palabra casa."
+          },
+          {
+            "id": "o2",
+            "label": "Dibujé el sol."
+          },
+          {
+            "id": "o3",
+            "label": "Leí la palabra casa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match",
+      "type": "choose-one",
+      "prompt": "A writer sketched the moon but wrote Dibujé el sol. What belongs after the verb instead?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "una casa"
+          },
+          {
+            "id": "o2",
+            "label": "la palabra"
+          },
+          {
+            "id": "o3",
+            "label": "la luna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-edit",
+      "type": "choose-one",
+      "prompt": "A child invents a trip for a report about yesterday's real lesson. What should replace the trip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a real memory"
+          },
+          {
+            "id": "o2",
+            "label": "a future plan"
+          },
+          {
+            "id": "o3",
+            "label": "a new fantasy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both",
+      "type": "choose-one",
+      "prompt": "A reader sees Leí una palabra. What question would help the writer name exactly what was read?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What color?"
+          },
+          {
+            "id": "o2",
+            "label": "Which word?"
+          },
+          {
+            "id": "o3",
+            "label": "Which crayon?"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "action": [
+      "c-voice",
+      "c-listen",
+      "c-house",
+      "c-read"
+    ],
+    "past": [
+      "c-what",
+      "c-heard",
+      "c-mark",
+      "c-learn"
+    ],
+    "order": [
+      "c-link",
+      "c-ear",
+      "c-last",
+      "c-swap"
+    ],
+    "account": [
+      "c-real",
+      "c-match",
+      "c-edit",
+      "c-both"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "action",
+          "count": 2
+        },
+        {
+          "pool": "past",
+          "count": 2
+        },
+        {
+          "pool": "order",
+          "count": 2
+        },
+        {
+          "pool": "account",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "action",
+          "count": 1
+        },
+        {
+          "pool": "past",
+          "count": 1
+        },
+        {
+          "pool": "order",
+          "count": 1
+        },
+        {
+          "pool": "account",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

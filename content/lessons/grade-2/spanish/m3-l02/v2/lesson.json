@@ -1,0 +1,1109 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m3-l02",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 3,
+  "position": 2,
+  "title": "Canciones y rimas: Songs, Rhymes and Read-Alouds",
+  "skillId": "g2.spanish.nm.understand_rhymes_songs_stories",
+  "standard": "spanish/WL.K12.NM.1.5",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": {
+    "bundleId": "rhythm-beat-tapper",
+    "version": 1,
+    "manifestSha256": "616d1305a4eed548f554f779d6067bf2f3fcb88290806b0c1ba9783b35994f26",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Pip hears a little voice by the pond. Is it singing, jumping or taking a nap? Listen for clues in four kinds of Spanish messages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Show what a rhyme, a song, a poem and a story mean. Listen for who is there and what changes. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Try the short lines on the page. Later a Spanish speaker will share four new pieces without showing you the words.",
+          "You can answer with words, actions, a picture or a pointer. You do not have to sing or jump."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "la rana",
+        "meaning": "the frog, lah RAH-nah"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el gato",
+        "meaning": "the cat, el GAH-toh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "el pato",
+        "meaning": "the duck, el PAH-toh"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "la luna",
+        "meaning": "the moon, lah LOO-nah"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Canta means sings. Salta means jumps. Duerme means sleeps. Nada means swims. Ahora means now. Listen to a whole line before you act."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Rhyme. Salta el gato, salta el pato. Gato and pato have the same ending sound. Who jumps? Both animals do.",
+          "Song. Canta, canta, rana. Canta, canta, rana. Use a tune with two notes. It asks the frog to sing.",
+          "Poem. La luna brilla. La rana duerme. Brilla means shines. Picture the moon shining while the frog sleeps.",
+          "Story. El pato nada. Ahora el pato duerme. The duck swims. Now the duck sleeps."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Names can come before or after actions. In a song, Canta, pato asks the duck to sing. El pato canta tells us the duck sings."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A rhyme ends with pato. Find a rhyme for it."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Try gato. Listen for AH-toh."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Picture a cat and a duck."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. They sound alike at the end but mean different things."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A singer repeats Nada, nada, pato."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Listen for the animal."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Show a duck swimming."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The repeated word gives the action."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "El gato canta. Ahora duerme."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Find the first action. Singing comes first."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Show a sleeping cat next."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Ahora changes the action without naming the cat again."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which word rhymes with gato?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rana"
+          },
+          {
+            "id": "o2",
+            "label": "luna"
+          },
+          {
+            "id": "o3",
+            "label": "pato"
+          }
+        ]
+      },
+      "hint": "Listen to the ends."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Canta, canta, pato. Who is asked to sing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the frog"
+          },
+          {
+            "id": "o3",
+            "label": "the duck"
+          }
+        ]
+      },
+      "hint": "Listen after the repeated words."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Picture La luna brilla. What shines?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a frog"
+          },
+          {
+            "id": "o2",
+            "label": "the moon"
+          },
+          {
+            "id": "o3",
+            "label": "a duck"
+          }
+        ]
+      },
+      "hint": "Find the sky word."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "La rana canta. Ahora la rana duerme. What happens last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sleeping"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "swimming"
+          }
+        ]
+      },
+      "hint": "Check the second action."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Nada el gato, nada el pato. Which action do they share?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jumping"
+          },
+          {
+            "id": "o2",
+            "label": "swimming"
+          },
+          {
+            "id": "o3",
+            "label": "singing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Salta, salta, gato. How could you show the meaning with a toy?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "make a duck jump"
+          },
+          {
+            "id": "o2",
+            "label": "make a cat sleep"
+          },
+          {
+            "id": "o3",
+            "label": "make a cat jump"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "El pato canta. La rana salta. Pick both images from these lines.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a singing frog"
+          },
+          {
+            "id": "o2",
+            "label": "a singing duck"
+          },
+          {
+            "id": "o3",
+            "label": "a sleeping cat"
+          },
+          {
+            "id": "o4",
+            "label": "a jumping frog"
+          },
+          {
+            "id": "o5",
+            "label": "a jumping duck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "El gato duerme. Ahora nada. What is the ending?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a sleeping cat"
+          },
+          {
+            "id": "o2",
+            "label": "a swimming cat"
+          },
+          {
+            "id": "o3",
+            "label": "a swimming frog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which two animal names have matching ending sounds?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rana and pato"
+          },
+          {
+            "id": "o2",
+            "label": "gato and pato"
+          },
+          {
+            "id": "o3",
+            "label": "gato and rana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which line asks a frog to swim?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nada, rana."
+          },
+          {
+            "id": "o2",
+            "label": "Canta, rana."
+          },
+          {
+            "id": "o3",
+            "label": "Nada, gato."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "La luna brilla. El pato duerme. What is the duck doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "jumping"
+          },
+          {
+            "id": "o3",
+            "label": "sleeping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "El pato salta. Ahora canta. What came before singing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jumping"
+          },
+          {
+            "id": "o2",
+            "label": "swimming"
+          },
+          {
+            "id": "o3",
+            "label": "sleeping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Canta el gato, canta el pato. La rana duerme. How many animals are singing? Name them and say which word helped.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Singers",
+        "writtenLabel": "Animals and clue"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Put the practice page away. Listen to a rhyme, a sung tune, a poem and a story from your partner. Show what each one means. What changed in the story?",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Change one action in a short song from practice. Sing it or ask someone to sing it. Tell what changed.",
+      "data": {}
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "Salta la rana por la mañana. Mañana here means morning. How does the frog move?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "it sings"
+          },
+          {
+            "id": "o2",
+            "label": "it swims"
+          },
+          {
+            "id": "o3",
+            "label": "it jumps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ends",
+      "type": "choose-one",
+      "prompt": "A line about two animals ends in el gato. Pick the next ending that rhymes with it.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "luna"
+          },
+          {
+            "id": "o2",
+            "label": "rana"
+          },
+          {
+            "id": "o3",
+            "label": "pato"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pair",
+      "type": "choose-one",
+      "prompt": "A poet says Salta el pato, canta el gato. What do you imagine the second animal doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "swimming"
+          },
+          {
+            "id": "o3",
+            "label": "jumping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-verse",
+      "type": "choose-one",
+      "prompt": "Pip hears Duerme el gato, nada el pato. Who is in the water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the duck"
+          },
+          {
+            "id": "o3",
+            "label": "both for sure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-notes",
+      "type": "choose-one",
+      "prompt": "A tune starts Canta, canta, gato. What should Pip show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a singing frog"
+          },
+          {
+            "id": "o2",
+            "label": "a jumping cat"
+          },
+          {
+            "id": "o3",
+            "label": "a singing cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-beat",
+      "type": "choose-one",
+      "prompt": "Three friends hear Nada, nada, rana. Which toy should move through the pretend pond?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the frog"
+          },
+          {
+            "id": "o2",
+            "label": "the duck"
+          },
+          {
+            "id": "o3",
+            "label": "the cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-shift",
+      "type": "choose-one",
+      "prompt": "You hear Salta, pato and then Duerme, pato. What changes with the tune?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the number of ducks"
+          },
+          {
+            "id": "o2",
+            "label": "the action"
+          },
+          {
+            "id": "o3",
+            "label": "the animal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-word",
+      "type": "choose-one",
+      "prompt": "To ask a cat to swim, how would you finish the song Nada, nada, ___?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "gato"
+          },
+          {
+            "id": "o2",
+            "label": "rana"
+          },
+          {
+            "id": "o3",
+            "label": "pato"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sky",
+      "type": "choose-one",
+      "prompt": "Pip draws a shining moon for a poem. What word told him it was shining?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "brilla"
+          },
+          {
+            "id": "o2",
+            "label": "luna"
+          },
+          {
+            "id": "o3",
+            "label": "duerme"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-image",
+      "type": "choose-one",
+      "prompt": "La rana canta. La luna brilla. What sound could you add to this poem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a singing cat"
+          },
+          {
+            "id": "o2",
+            "label": "a singing frog"
+          },
+          {
+            "id": "o3",
+            "label": "a singing duck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sleep",
+      "type": "choose-one",
+      "prompt": "El gato duerme. El pato salta. Who would you draw with closed eyes to show sleep?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pato"
+          },
+          {
+            "id": "o2",
+            "label": "rana"
+          },
+          {
+            "id": "o3",
+            "label": "gato"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-draw",
+      "type": "choose-one",
+      "prompt": "A poem has a swimming duck under a bright moon. Which words describe that duck?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "La rana salta."
+          },
+          {
+            "id": "o2",
+            "label": "El pato nada."
+          },
+          {
+            "id": "o3",
+            "label": "La rana nada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-then",
+      "type": "choose-one",
+      "prompt": "The tale says La rana salta. Ahora nada. How does it end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a frog swims"
+          },
+          {
+            "id": "o2",
+            "label": "a cat sings"
+          },
+          {
+            "id": "o3",
+            "label": "a duck swims"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-start",
+      "type": "choose-one",
+      "prompt": "A reader says El pato duerme. Ahora el pato nada. Which event opens the tale?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "swimming"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "sleeping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same",
+      "type": "choose-one",
+      "prompt": "El gato salta. Ahora canta. Who sings at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the duck"
+          },
+          {
+            "id": "o2",
+            "label": "the frog"
+          },
+          {
+            "id": "o3",
+            "label": "the cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-timeline",
+      "type": "choose-one",
+      "prompt": "A story has the words nada, duerme and ahora. Which clue can help you spot a new moment?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "duerme"
+          },
+          {
+            "id": "o2",
+            "label": "ahora"
+          },
+          {
+            "id": "o3",
+            "label": "nada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-little-splash",
+      "type": "choose-one",
+      "prompt": "Read the short line “Nada la rana.” Which toy should you move through the water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the cat"
+          },
+          {
+            "id": "o2",
+            "label": "the frog"
+          },
+          {
+            "id": "o3",
+            "label": "the duck"
+          }
+        ]
+      },
+      "hint": "Find the animal name after the action."
+    },
+    {
+      "id": "play-two-notes",
+      "type": "choose-one",
+      "prompt": "A puppet sings “Salta, salta, rana.” What is the puppet asking the frog to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jump"
+          },
+          {
+            "id": "o2",
+            "label": "swim"
+          },
+          {
+            "id": "o3",
+            "label": "sing"
+          }
+        ]
+      },
+      "hint": "The tune repeats the same action word twice."
+    },
+    {
+      "id": "play-night-poem",
+      "type": "choose-one",
+      "prompt": "“La luna brilla. El gato duerme.” What fits this little poem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a sleeping cat in moonlight"
+          },
+          {
+            "id": "o2",
+            "label": "a sleeping duck in moonlight"
+          },
+          {
+            "id": "o3",
+            "label": "a singing cat in moonlight"
+          }
+        ]
+      },
+      "hint": "Check who is there and what that animal does."
+    },
+    {
+      "id": "play-shared-ending",
+      "type": "choose-one",
+      "prompt": "“Duerme el pato. Salta el gato.” The last words rhyme. Which part sounds the same at the end of both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ana"
+          },
+          {
+            "id": "o2",
+            "label": "una"
+          },
+          {
+            "id": "o3",
+            "label": "ato"
+          }
+        ]
+      },
+      "hint": "Say the two animal names slowly. Listen past the first sound."
+    },
+    {
+      "id": "play-curtain-call",
+      "type": "choose-one",
+      "prompt": "The duck needs a cue to sing. Which line asks the duck to start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El pato canta."
+          },
+          {
+            "id": "o2",
+            "label": "Canta, pato."
+          },
+          {
+            "id": "o3",
+            "label": "Canta, gato."
+          }
+        ]
+      },
+      "hint": "Find the words spoken to the duck, asking for a song."
+    },
+    {
+      "id": "play-story-order",
+      "type": "choose-one",
+      "prompt": "“La rana duerme. Ahora la rana salta.” Which two moves show this story in order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jump, then sleep"
+          },
+          {
+            "id": "o2",
+            "label": "sleep, then swim"
+          },
+          {
+            "id": "o3",
+            "label": "sleep, then jump"
+          }
+        ]
+      },
+      "hint": "Look for the action after Ahora. Which action came before it?"
+    },
+    {
+      "id": "play-same-action",
+      "type": "choose-one",
+      "prompt": "“Canta la rana. El pato nada. El gato canta.” Which two animals could be in a singing group together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the frog and the duck"
+          },
+          {
+            "id": "o2",
+            "label": "the cat and the duck"
+          },
+          {
+            "id": "o3",
+            "label": "the frog and the cat"
+          }
+        ]
+      },
+      "hint": "Look for canta on either side of each animal name."
+    },
+    {
+      "id": "play-pond-finale",
+      "type": "choose-one",
+      "prompt": "“El gato nada. El pato canta. Ahora el gato duerme.” What changes for the cat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It goes from singing to swimming."
+          },
+          {
+            "id": "o2",
+            "label": "It goes from swimming to sleeping."
+          },
+          {
+            "id": "o3",
+            "label": "It goes from sleeping to singing."
+          }
+        ]
+      },
+      "hint": "Follow el gato across the first and last lines."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "rhyme": [
+      "c-two",
+      "c-ends",
+      "c-pair",
+      "c-verse"
+    ],
+    "song": [
+      "c-notes",
+      "c-beat",
+      "c-shift",
+      "c-word"
+    ],
+    "poem": [
+      "c-sky",
+      "c-image",
+      "c-sleep",
+      "c-draw"
+    ],
+    "story": [
+      "c-then",
+      "c-start",
+      "c-same",
+      "c-timeline"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "moonlit-pond",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-little-splash"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-two-notes",
+              "play-night-poem",
+              "play-shared-ending"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-curtain-call",
+              "play-story-order"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-same-action",
+              "play-pond-finale"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "rhyme",
+          "count": 2
+        },
+        {
+          "pool": "song",
+          "count": 2
+        },
+        {
+          "pool": "poem",
+          "count": 2
+        },
+        {
+          "pool": "story",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "rhyme",
+          "count": 1
+        },
+        {
+          "pool": "song",
+          "count": 1
+        },
+        {
+          "pool": "poem",
+          "count": 1
+        },
+        {
+          "pool": "story",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

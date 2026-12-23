@@ -326,3 +326,10 @@ svg.figure-drawing .one { fill: var(--sun); }
 .print-choice[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
 .print-holder { margin: 0.75rem 0 2rem; }
 .print-frame { display: block; width: 100%; max-width: 8.5in; min-height: 20rem; margin: 0 auto; border: 1px solid var(--line); background: #FFFFFF; }
+
+/* Games under a lesson: each stage's play links and each child's saved game take a line of their own
+   and wrap, so a version number is never pushed off a narrow screen. */
+ul.list li > ul.game-stages, ul.list li > .child-game, #lesson-game-pin > ul.game-stages { flex: 1 1 100%; min-width: 0; }
+.game-saved, .game-newer { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.game-newer { font-weight: 600; }
+.child-game select { max-width: 100%; min-width: 0; }

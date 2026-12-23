@@ -1,0 +1,973 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l04",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 4,
+  "title": "Mission Plan: A Story, Step by Step",
+  "skillId": "g2.computer-science.pe.plan_a_story",
+  "standard": "computer-science/SC.2.PE.3.2",
+  "prerequisites": [
+    "computer-science/SC.2.PE.3.1"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Cosmo wants to tell the Starhop Explorers a story about his rover. Before he writes one word, he makes a plan. A plan for a story works like a plan for code: steps in order."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can make a step-by-step plan for a story before I write it or tell it."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You know that steps in code run in order.",
+          "You can find the part that repeats in a pattern."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Plan",
+        "meaning": "Steps you draw or write before you make something."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Storyboard",
+        "meaning": "A row of boxes that shows a story in order."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Character",
+        "meaning": "A person or animal in a story."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Setting",
+        "meaning": "Where and when a story happens."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Problem",
+        "meaning": "What goes wrong in the story."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Algorithm",
+        "meaning": "Steps in order that someone can follow."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil and paper. A grown-up or a friend to hear your plan. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Cosmo's Story Plan"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are Cosmo's rules for planning a story. Use them for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Plan first. Write the story after.",
+          "Box 1 is the beginning: who is in the story and where they are.",
+          "The middle boxes show the problem and what the characters try.",
+          "The last box is the end: how the problem is solved.",
+          "Follow the boxes in order, like the steps of an algorithm.",
+          "Check the plan. Fix it before you write."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A plan is a set of steps you draw or write before you make something. A builder plans a house. A coder plans code. A writer can plan a story."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A storyboard is a plan for a story. It is a row of boxes. In each box you make a quick drawing and write a few words. Arrows show which box comes next."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Box 1 is the beginning. It shows the characters and the setting: who is in the story and where they are."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. The middle boxes show the problem and what the characters try."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. The last box is the end. It shows how the problem is solved."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A story plan is like an algorithm. An algorithm is steps in order that someone can follow. To write the story, follow the boxes one by one. A friend could follow your plan and tell the same story."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Check the plan before you write. Is a box missing? Is a box in the wrong place? Fixing a plan is quick. Fixing a whole story takes much longer."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Cosmo makes a storyboard with four boxes for his story, The Stuck Rover."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Box 1, the beginning: Cosmo and his rover Bolt land on the moon."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Box 2, the problem: Bolt rolls into a deep crater and cannot get out."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Box 3, what Cosmo tries: Cosmo stacks moon rocks to make a ramp."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "Box 4, the end: Bolt drives up the ramp. The two friends cheer."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Each box holds one step of the story, and the boxes go in order from the beginning to the end."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Cosmo checks a plan. His friend Luma drew these boxes: a cat sits by a tall tree; a girl gets a ladder; the cat is stuck high in the tree; the cat is safe on the ground."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Cosmo reads the boxes in order."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "He finds a box in the wrong place. The girl gets a ladder before the cat is stuck."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "He swaps the second box and the third box. Now the problem comes before the ladder."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "He reads the plan again in order. Now it makes sense."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: A plan is followed in order, so each box must be in the right place."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Cosmo turns his plan for The Stuck Rover into a story."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "He looks at Box 1 and writes: One bright morning Cosmo and Bolt landed on the moon."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "He looks at Box 2 and writes: Bolt rolled into a deep crater. Its wheels spun, but it could not climb out."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "He goes on to Box 3 and then Box 4, and writes a sentence or two for each."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Cosmo follows the plan one box after another, the way a rover follows code one block after another."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a storyboard?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A finished book"
+          },
+          {
+            "id": "o2",
+            "label": "A row of boxes that shows a story in order"
+          },
+          {
+            "id": "o3",
+            "label": "A list of spelling words"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "What does Box 1 of a storyboard show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Who is in the story and where they are"
+          },
+          {
+            "id": "o2",
+            "label": "How the problem is solved"
+          },
+          {
+            "id": "o3",
+            "label": "The name of the writer"
+          }
+        ]
+      },
+      "hint": "Look at Cosmo's Story Plan."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "In The Stuck Rover, which box shows the problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Box 1"
+          },
+          {
+            "id": "o2",
+            "label": "Box 4"
+          },
+          {
+            "id": "o3",
+            "label": "Box 2"
+          }
+        ]
+      },
+      "hint": "Read Worked Example 1 again."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "When does Cosmo make his plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After the story is done"
+          },
+          {
+            "id": "o2",
+            "label": "Before he writes the story"
+          },
+          {
+            "id": "o3",
+            "label": "While he reads the story aloud"
+          }
+        ]
+      },
+      "hint": "Read idea 1 again."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What does the last box of a storyboard show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How the problem is solved"
+          },
+          {
+            "id": "o2",
+            "label": "Where the story begins"
+          },
+          {
+            "id": "o3",
+            "label": "A new problem"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-many",
+      "prompt": "Choose each thing that belongs in a story plan.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The characters"
+          },
+          {
+            "id": "o2",
+            "label": "The price of the pencil"
+          },
+          {
+            "id": "o3",
+            "label": "The problem"
+          },
+          {
+            "id": "o4",
+            "label": "How the story ends"
+          },
+          {
+            "id": "o5",
+            "label": "The writer's shoe size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "multi-field",
+      "prompt": "Number these boxes to put the story plan in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) A boy fixes the kite with tape",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) A boy takes his kite to the park",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) The kite flies high",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) The kite rips on a branch",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "How is a story plan like an algorithm?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both are steps in order"
+          },
+          {
+            "id": "o2",
+            "label": "Both need a rover"
+          },
+          {
+            "id": "o3",
+            "label": "Both are songs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Luma's plan has a beginning box and an end box. Nothing goes wrong in between. Which box should she add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A box with her name"
+          },
+          {
+            "id": "o2",
+            "label": "A box that shows the problem"
+          },
+          {
+            "id": "o3",
+            "label": "A second end box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Cosmo finds a box in the wrong place in his plan. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Start the story anyway"
+          },
+          {
+            "id": "o2",
+            "label": "Throw the plan away"
+          },
+          {
+            "id": "o3",
+            "label": "Move the box and read the plan again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Cosmo is ready to write. He has just written about Box 2. Which box does he look at next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Box 1"
+          },
+          {
+            "id": "o2",
+            "label": "Box 3"
+          },
+          {
+            "id": "o3",
+            "label": "Box 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Why is it good to fix a plan before you write the story?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fixing a plan is quick"
+          },
+          {
+            "id": "o2",
+            "label": "Plans cannot be changed later"
+          },
+          {
+            "id": "o3",
+            "label": "Stories have no order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Luma plans a story about a lost star puppy. Her storyboard has a box for the beginning, three boxes for the middle and a box for the end. How many boxes does her storyboard have? Then write what the last box could show, and why it goes last.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Boxes in the storyboard",
+        "writtenLabel": "What the last box could show, and why it goes last"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Now plan your own story. Fold a paper to make four boxes, or draw four boxes in a row. Box 1: draw who is in your story and where they are. Box 2: draw the problem. Box 3: draw what the characters try. Box 4: draw how the problem is solved. Write a few words in each box, or tell a helper what to write. Draw arrows from box to box. Then give your plan to a grown-up or a friend. Ask them to tell your story back to you using only the boxes. Did they tell the story you planned? Fix a box if you need to. Write which box you fixed or checked.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Follow your plan and write or tell your whole story, one box at a time. Then add a fifth box to your plan for something new that happens. Where does the new box go? Tell why.",
+      "data": {}
+    },
+    {
+      "id": "c-pl-when",
+      "type": "choose-one",
+      "prompt": "Ava wants to tell a story about a dragon. When should she make her storyboard?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After the whole story is told"
+          },
+          {
+            "id": "o2",
+            "label": "Before she tells the story"
+          },
+          {
+            "id": "o3",
+            "label": "During the last sentence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pl-what",
+      "type": "choose-one",
+      "prompt": "Ben draws a row of boxes with arrows to get ready for his story. What has Ben made?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A puzzle"
+          },
+          {
+            "id": "o2",
+            "label": "A poem"
+          },
+          {
+            "id": "o3",
+            "label": "A plan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pl-box",
+      "type": "choose-one",
+      "prompt": "What goes in one box of a storyboard?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A drawing and a few words"
+          },
+          {
+            "id": "o2",
+            "label": "A whole page of math facts"
+          },
+          {
+            "id": "o3",
+            "label": "The whole story in tiny print"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pl-arrow",
+      "type": "choose-one",
+      "prompt": "Zoe draws arrows between the boxes of her storyboard. What do the arrows show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which box to erase"
+          },
+          {
+            "id": "o2",
+            "label": "Which box comes next"
+          },
+          {
+            "id": "o3",
+            "label": "Which box is best"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-st-first",
+      "type": "choose-one",
+      "prompt": "Mia plans a story about a fox in a snowy forest. What belongs in her first box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The fox solving a hard problem"
+          },
+          {
+            "id": "o2",
+            "label": "The fox in the snowy forest"
+          },
+          {
+            "id": "o3",
+            "label": "The fox safe in its den at the end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-st-problem",
+      "type": "choose-one",
+      "prompt": "Omar's story is about a baker. Which box idea shows a problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The oven breaks"
+          },
+          {
+            "id": "o2",
+            "label": "The baker smiles"
+          },
+          {
+            "id": "o3",
+            "label": "The sun comes up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-st-last",
+      "type": "choose-one",
+      "prompt": "Eli's story is about a boat with a hole in it. What belongs in his last box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Water starts coming in"
+          },
+          {
+            "id": "o2",
+            "label": "Eli picks a boat to sail"
+          },
+          {
+            "id": "o3",
+            "label": "The patched boat floats again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-st-setting",
+      "type": "choose-one",
+      "prompt": "Lena writes in a box: on a windy beach at night. Which part of the story is that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The problem"
+          },
+          {
+            "id": "o2",
+            "label": "The character"
+          },
+          {
+            "id": "o3",
+            "label": "The setting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-next",
+      "type": "choose-one",
+      "prompt": "Kai's boxes are: a hen finds a seed; the seed will not sprout; the hen waters it. What could the next box show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The seed sends up a sprout"
+          },
+          {
+            "id": "o2",
+            "label": "The hen finds the seed"
+          },
+          {
+            "id": "o3",
+            "label": "The hen takes a nap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-swap",
+      "type": "choose-one",
+      "prompt": "Sam's boxes are: a girl wins the race; a girl ties her shoes; a girl hears the word Go. Which box is in the wrong place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The girl hears the word Go"
+          },
+          {
+            "id": "o2",
+            "label": "The girl wins the race"
+          },
+          {
+            "id": "o3",
+            "label": "The girl ties her shoes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-follow",
+      "type": "choose-one",
+      "prompt": "Ivy is writing from her plan. She just wrote about her third box. What does she do now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Skip to a new plan"
+          },
+          {
+            "id": "o2",
+            "label": "Go on to the fourth box"
+          },
+          {
+            "id": "o3",
+            "label": "Go back to the first box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-middle",
+      "type": "choose-one",
+      "prompt": "Finn's plan has two boxes: a bear wakes up hungry; the bear eats a big lunch. What could a middle box show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The bear looks for food"
+          },
+          {
+            "id": "o2",
+            "label": "The bear wakes up again"
+          },
+          {
+            "id": "o3",
+            "label": "The bear goes back to sleep full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-al-like",
+      "type": "choose-one",
+      "prompt": "Nell's dad writes code. He says her storyboard reminds him of an algorithm. What do the two share?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Steps to follow in order"
+          },
+          {
+            "id": "o2",
+            "label": "A robot that made them"
+          },
+          {
+            "id": "o3",
+            "label": "Characters in the beginning and the end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-al-friend",
+      "type": "choose-one",
+      "prompt": "Ray gives his plan to a friend. The friend tells the same story Ray had in mind. What does that show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The boxes need paint"
+          },
+          {
+            "id": "o2",
+            "label": "The friend guessed well"
+          },
+          {
+            "id": "o3",
+            "label": "Others can read his boxes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-al-fix",
+      "type": "choose-one",
+      "prompt": "Tam reads her plan and sees that the problem is never solved. What is her best next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Draw the first box again"
+          },
+          {
+            "id": "o2",
+            "label": "Add an end where the problem is solved"
+          },
+          {
+            "id": "o3",
+            "label": "Write the story as it is"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-al-check",
+      "type": "choose-one",
+      "prompt": "Why does Jo read her plan in order before she writes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To write the end of the story first"
+          },
+          {
+            "id": "o2",
+            "label": "To pick a box to color"
+          },
+          {
+            "id": "o3",
+            "label": "To find a box to fix"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "plan": [
+      "c-pl-when",
+      "c-pl-what",
+      "c-pl-box",
+      "c-pl-arrow"
+    ],
+    "story-parts": [
+      "c-st-first",
+      "c-st-problem",
+      "c-st-last",
+      "c-st-setting"
+    ],
+    "order": [
+      "c-or-next",
+      "c-or-swap",
+      "c-or-follow",
+      "c-or-middle"
+    ],
+    "algorithm": [
+      "c-al-like",
+      "c-al-friend",
+      "c-al-fix",
+      "c-al-check"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "plan",
+          "count": 2
+        },
+        {
+          "pool": "story-parts",
+          "count": 2
+        },
+        {
+          "pool": "order",
+          "count": 2
+        },
+        {
+          "pool": "algorithm",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "plan",
+          "count": 1
+        },
+        {
+          "pool": "story-parts",
+          "count": 1
+        },
+        {
+          "pool": "order",
+          "count": 1
+        },
+        {
+          "pool": "algorithm",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

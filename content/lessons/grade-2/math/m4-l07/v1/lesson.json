@@ -1,0 +1,664 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m4-l07",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "map": 4,
+  "position": 7,
+  "title": "Grand Valley Perimeter Trail: Adding Side Lengths Around Polygons",
+  "skillId": "g2.math.gr.polygon_perimeter",
+  "standard": "math/MA.2.GR.2.2",
+  "prerequisites": [
+    "math/MA.2.GR.2.1",
+    "math/MA.2.NSO.2.3"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.3.1",
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Trixie the young triceratops walks the trails of Grand Valley, where nests, ponds and gardens come in many shapes. Your job is to find how far it is all the way around each one. This lesson needs no game or video. Everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find the perimeter of a triangle, a rectangle, a square or a pentagon by adding the lengths of all its sides, and give the answer with its unit."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "Perimeter is the distance all the way around the outside of a figure.",
+          "I can add numbers in any order and get the same total."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "perimeter",
+        "meaning": "The total length of all the sides of a figure: the distance all the way around."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "side length",
+        "meaning": "How long one side is, with its unit, such as 5 feet or 6 centimeters."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "unit",
+        "meaning": "What a length is measured in: inches, feet, yards, centimeters or meters."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: a pencil, paper and a ruler marked in inches. These pages have no drawn figures: each shape is told in words with its side lengths. On a screen, type or choose every answer in its box."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Adding side lengths"
+      },
+      {
+        "id": "t-list",
+        "kind": "list",
+        "items": [
+          "A triangle has 3 sides.",
+          "A square and a rectangle each have 4 sides.",
+          "A pentagon has 5 sides."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The perimeter of a polygon is the total length of all its sides. Add every side once."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Know how many sides to add before you start, so you do not miss a side or add one twice."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. You can add the sides in any order: the total is the same. Look for two sides that make a ten."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Sides with the same length still each count. A square has 4 sides of the same length. In a rectangle the opposite sides match."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Give the unit. If the sides are in feet, the perimeter is in feet."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Example 1: A triangle has sides of 5 centimeters, 7 centimeters and 9 centimeters. What is its perimeter?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "A triangle has 3 sides. Add all three: 5 + 7 + 9 = 21."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "The sides are in centimeters, so the perimeter is 21 centimeters."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Example 2: A pentagon has sides of 4 meters, 6 meters, 3 meters, 7 meters and 5 meters. What is its perimeter?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Look for tens: 4 + 6 = 10 and 3 + 7 = 10."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Then 10 + 10 + 5 = 25. The perimeter is 25 meters."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Example 3: A square tile has each side 9 inches long. What is its perimeter?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "A square has 4 sides of the same length."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "9 + 9 + 9 + 9 = 36, so the perimeter is 36 inches."
+      },
+      {
+        "id": "w4-intro",
+        "kind": "text",
+        "text": "Example 4: A rectangle is 8 feet long and 3 feet wide. What is its perimeter?"
+      },
+      {
+        "id": "w4-s1",
+        "kind": "step",
+        "text": "The opposite sides match, so the sides are 8, 3, 8 and 3 feet."
+      },
+      {
+        "id": "w4-s2",
+        "kind": "step",
+        "text": "8 + 3 + 8 + 3 = 22, so the perimeter is 22 feet."
+      },
+      {
+        "id": "w5-intro",
+        "kind": "text",
+        "text": "Example 5: A triangle has sides of 4 inches, 7 inches and 5 inches. Does the order of adding matter?"
+      },
+      {
+        "id": "w5-s1",
+        "kind": "step",
+        "text": "4 + 7 + 5 = 16, and 5 + 4 + 7 = 16."
+      },
+      {
+        "id": "w5-s2",
+        "kind": "step",
+        "text": "The same sides give the same total in any order. The perimeter is 16 inches."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Trixie wants to know the perimeter of a polygon. What is the perimeter?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the length of its longest side"
+          },
+          {
+            "id": "o2",
+            "label": "the number of sides it has"
+          },
+          {
+            "id": "o3",
+            "label": "the total length of all its sides"
+          },
+          {
+            "id": "o4",
+            "label": "the number of its corners"
+          }
+        ]
+      },
+      "hint": "The perimeter goes all the way around the outside, so it uses every side, not just one."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "A leaf is shaped like a triangle with sides of 4 centimeters, 5 centimeters and 6 centimeters. What is its perimeter?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "centimeters"
+      },
+      "hint": "Add all three sides, one at a time."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Rex adds the sides of a triangle as 6 + 9 + 4. Mia adds the same sides as 4 + 6 + 9. Who finds the perimeter?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both: adding in any order gives the same total."
+          },
+          {
+            "id": "o2",
+            "label": "Only Rex: add the sides in the order they are told."
+          },
+          {
+            "id": "o3",
+            "label": "Only Mia: always start with the smallest side."
+          },
+          {
+            "id": "o4",
+            "label": "Neither: a triangle needs 4 sides."
+          }
+        ]
+      },
+      "hint": "Do both totals match?"
+    },
+    {
+      "id": "gp4",
+      "type": "number-entry",
+      "prompt": "A square stepping stone has each side 6 inches long. What is its perimeter?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "inches"
+      },
+      "hint": "Four sides match."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "A dino pond is a pentagon. Its sides are 2 meters, 3 meters, 4 meters, 5 meters and 6 meters long. What is the perimeter of the pond?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "meters"
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "The lid of a nest box is a rectangle 9 inches long and 4 inches wide. What is its perimeter?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "inches"
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which of these garden beds needs the most fence to go all the way around?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a triangle with sides of 9, 9 and 9 feet"
+          },
+          {
+            "id": "o2",
+            "label": "a pentagon with each side 5 feet long"
+          },
+          {
+            "id": "o3",
+            "label": "a rectangle 8 feet long and 5 feet wide"
+          },
+          {
+            "id": "o4",
+            "label": "a square with each side 7 feet long"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Trixie finds a dino nest shaped like a triangle. Its sides are 8 feet, 8 feet and 5 feet long. What is the perimeter of the nest?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "feet"
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "A triangle has a perimeter of 20 inches. Two of its sides are 6 inches and 9 inches long. How long is the third side?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "inches"
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "The sides of a garden are 4 meters, 6 meters, 4 meters and 6 meters long. Which is its perimeter, with the right unit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "20"
+          },
+          {
+            "id": "o2",
+            "label": "20 meters"
+          },
+          {
+            "id": "o3",
+            "label": "20 feet"
+          },
+          {
+            "id": "o4",
+            "label": "20 sides"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "A trail marker is a pentagon with each side 8 centimeters long. What is its perimeter?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "centimeters"
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "Trixie walks around a field shaped like a triangle. Its sides are 15 meters, 25 meters and 30 meters long. How far does Trixie walk to go all the way around once?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "meters"
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Trixie has a garden shaped like a pentagon. Its sides are 7 meters, 3 meters, 8 meters, 7 meters and 2 meters long. Find its perimeter. Then add the same sides in a different order that makes a ten first. Tell why both orders give the same total.",
+      "data": {
+        "maxDigits": 2,
+        "unit": "meters",
+        "valueLabel": "Perimeter of the garden",
+        "writtenLabel": "Your other order, and why the totals match. On a screen, type it here."
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "With a grown-up: your grown-up draws a triangle with a square corner. The two sides that meet at the square corner measure 3 inches and 4 inches. Measure each of the three sides with a ruler to the nearest inch, starting at the 0 mark. Write each length with its unit, then add the three sides to find the perimeter in inches. On a screen, type the three lengths and the perimeter in the box. On the printed page, write them on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: Find something small at home shaped like a rectangle, such as a book, with every side from 1 to 25 inches long. If nothing fits, use a sheet of paper. Measure each of its four sides with a ruler to the nearest inch. Write each length with its unit, then add the four sides to find its perimeter. On a screen, type them in the box. On the printed page, write them on the lines.",
+      "data": {}
+    }
+  ],
+  "families": [
+    {
+      "id": "triangles",
+      "type": "number-entry",
+      "prompt": "Trixie finds a dino nest shaped like a triangle. Its sides are {a} feet, {b} feet and {c} feet long. What is the perimeter of the nest?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "feet"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 7,
+            "b": 5,
+            "c": 11
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 6,
+            "b": 18,
+            "c": 17
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 18,
+            "b": 15,
+            "c": 9
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 15,
+            "b": 16,
+            "c": 3
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 17,
+            "b": 11,
+            "c": 10
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 15,
+            "b": 9,
+            "c": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "trails",
+      "type": "number-entry",
+      "prompt": "The Grand Valley trail is a pentagon. Its five sides are {a} meters, {b} meters, {c} meters, {d} meters and {e} meters long. Trixie walks all the way around once. How many meters does Trixie walk?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "meters"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 9,
+            "b": 9,
+            "c": 10,
+            "d": 5,
+            "e": 7
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 5,
+            "b": 12,
+            "c": 5,
+            "d": 14,
+            "e": 9
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 6,
+            "b": 6,
+            "c": 11,
+            "d": 9,
+            "e": 10
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 2,
+            "b": 9,
+            "c": 2,
+            "d": 6,
+            "e": 13
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 4,
+            "b": 4,
+            "c": 10,
+            "d": 5,
+            "e": 2
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 8,
+            "b": 10,
+            "c": 7,
+            "d": 11,
+            "e": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "squares",
+      "type": "number-entry",
+      "prompt": "Trixie fences a square garden. Each side of the garden is {s} yards long. How many yards of fence go all the way around?",
+      "data": {
+        "maxDigits": 2,
+        "unit": "yards"
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "s": 15
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "s": 10
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "s": 13
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "s": 12
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "s": 5
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "s": 8
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "triangles": [
+      "triangles/r1",
+      "triangles/r2",
+      "triangles/r3",
+      "triangles/r4",
+      "triangles/r5",
+      "triangles/r6"
+    ],
+    "trails": [
+      "trails/r1",
+      "trails/r2",
+      "trails/r3",
+      "trails/r4",
+      "trails/r5",
+      "trails/r6"
+    ],
+    "squares": [
+      "squares/r1",
+      "squares/r2",
+      "squares/r3",
+      "squares/r4",
+      "squares/r5",
+      "squares/r6"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "triangles",
+          "count": 3
+        },
+        {
+          "pool": "trails",
+          "count": 3
+        },
+        {
+          "pool": "squares",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "triangles",
+          "count": 2
+        },
+        {
+          "pool": "trails",
+          "count": 2
+        },
+        {
+          "pool": "squares",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

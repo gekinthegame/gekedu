@@ -1,0 +1,890 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m2-l03",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 2,
+  "position": 3,
+  "title": "Me gusta, no me gusta",
+  "skillId": "g2.spanish.nm.express_likes_dislikes",
+  "standard": "spanish/WL.K12.NM.4.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.3.3"
+  ],
+  "theme": {
+    "themeId": "culture-spain",
+    "version": 1,
+    "manifestSha256": "a56353b895937d911e8367a50a74a176a3f58c5ac763ac5186fde58f5285f5cd"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Lucía is planning a free afternoon. She likes drawing but would rather skip running. What activities would make your list?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Give a short Spanish talk with three different likes and two different dislikes. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Choose five different actions. You can use a character to practice.",
+          "Make two spaces for likes and dislikes. Use simple pictures as memory clues."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Me gusta",
+        "meaning": "I like. Say meh GOOS-tah."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "No me gusta",
+        "meaning": "I do not like. Say noh meh GOOS-tah."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "leer",
+        "meaning": "To read. Say leh-EHR."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "nadar",
+        "meaning": "To swim. Say nah-DAHR."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "saltar",
+        "meaning": "To jump. Say sahl-TAHR."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "jugar",
+        "meaning": "To play. Say hoo-GAHR."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Use one action per sentence. Begin with Me gusta if you like it. Add No at the very start to say you do not like it."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Me gusta leer. I like to read. No me gusta nadar. I do not like to swim.",
+          "You can also use cantar to sing, bailar to dance, correr to run and dibujar to draw.",
+          "Sketch each choice. Place it in your like or dislike space. Say the matching line in Spanish. Check each picture once."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "People can feel differently about the same thing. Speak for yourself. You can leave out anything you do not want to discuss. If you feel unsure, choose another activity."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Lucía enjoys jumping. Which starter fits?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Use Me gusta for a like."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Add saltar. Me gusta saltar."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The whole line names an action she enjoys."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "A pretend cat dislikes swimming."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Start with No me gusta."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Add nadar. No me gusta nadar."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. No changes the meaning of the whole sentence."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A practice list has singing twice among three likes."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Find both song pictures. They show the same action."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Swap one for a different real like and say that line again."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Three different choices tell the listener more."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Choose the starter for I like to read.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta"
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta"
+          },
+          {
+            "id": "o3",
+            "label": "Te gusta"
+          }
+        ]
+      },
+      "hint": "Think of the positive line."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "A character says No me gusta cantar. What feeling goes with singing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "like"
+          },
+          {
+            "id": "o2",
+            "label": "a question"
+          },
+          {
+            "id": "o3",
+            "label": "dislike"
+          }
+        ]
+      },
+      "hint": "Notice the first word."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which activity is saltar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "swimming"
+          },
+          {
+            "id": "o2",
+            "label": "jumping"
+          },
+          {
+            "id": "o3",
+            "label": "reading"
+          }
+        ]
+      },
+      "hint": "Think of going up and landing."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "One speaker gives three likes but repeats dancing. What needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "say dancing again"
+          },
+          {
+            "id": "o2",
+            "label": "say the same thing louder"
+          },
+          {
+            "id": "o3",
+            "label": "choose a different third action"
+          }
+        ]
+      },
+      "hint": "Check the picture list for a match."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Me gusta jugar. What is the speaker glad to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "play"
+          },
+          {
+            "id": "o2",
+            "label": "sleep"
+          },
+          {
+            "id": "o3",
+            "label": "read"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Choose the line for I do not like to read.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta leer."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta leer."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta nadar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick two statements of likes.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta jugar."
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta nadar?"
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta bailar."
+          },
+          {
+            "id": "o4",
+            "label": "Me gusta correr."
+          },
+          {
+            "id": "o5",
+            "label": "No me gusta leer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which word in Me gusta nadar means swim?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nadar"
+          },
+          {
+            "id": "o2",
+            "label": "gusta"
+          },
+          {
+            "id": "o3",
+            "label": "me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "To turn a dislike into a like in No me gusta dibujar, which word comes out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "me"
+          },
+          {
+            "id": "o2",
+            "label": "dibujar"
+          },
+          {
+            "id": "o3",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Complete Me gusta ___ to say you like to sing.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bailar"
+          },
+          {
+            "id": "o2",
+            "label": "saltar"
+          },
+          {
+            "id": "o3",
+            "label": "cantar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Your partner likes running. You do not. What can you say about yourself?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta correr."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta correr."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta correr?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A listener missed the action after No me gusta. What can you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "change the subject"
+          },
+          {
+            "id": "o2",
+            "label": "repeat the whole line clearly"
+          },
+          {
+            "id": "o3",
+            "label": "point to every picture at once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "A puppet says Me gusta bailar. No me gusta saltar. Me gusta leer. Me gusta cantar. No me gusta correr. How many different actions does it name in all? Sort the actions into likes and dislikes.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "All actions",
+        "writtenLabel": "Two lists"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Make a picture plan for your own talk. Tell a family listener three different things you like and two different things you dislike in Spanish. Use Me gusta and No me gusta. Ask what the listener heard. Give a pretend example on the page.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Change one dislike in a puppet's talk to a like. Give both lines and explain the difference.",
+      "data": {}
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "A puppet enjoys books. Which line tells that it likes reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta leer."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta nadar."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta jugar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-song",
+      "type": "choose-one",
+      "prompt": "A puppet posts a note saying Me gusta cantar. Which action does the puppet enjoy?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dancing"
+          },
+          {
+            "id": "o2",
+            "label": "reading"
+          },
+          {
+            "id": "o3",
+            "label": "singing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-me",
+      "type": "choose-one",
+      "prompt": "A speaker gives a personal like in Spanish. Which first word helps say it is mine in ___ gusta saltar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No"
+          },
+          {
+            "id": "o2",
+            "label": "Me"
+          },
+          {
+            "id": "o3",
+            "label": "Te"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-join",
+      "type": "choose-one",
+      "prompt": "Which short message would go in a box for things the character enjoys?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta bailar."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta jugar."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta leer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-neg",
+      "type": "choose-one",
+      "prompt": "A child wants to give a dislike. What goes at the beginning of me gusta jugar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me"
+          },
+          {
+            "id": "o2",
+            "label": "Yo"
+          },
+          {
+            "id": "o3",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-skip",
+      "type": "choose-one",
+      "prompt": "A bear does not enjoy dancing. Pick the matching line.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta nadar."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta saltar."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta bailar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-water",
+      "type": "choose-one",
+      "prompt": "A storybook character says No me gusta nadar. Which activity should the artist draw in the dislikes column?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "singing"
+          },
+          {
+            "id": "o2",
+            "label": "swimming"
+          },
+          {
+            "id": "o3",
+            "label": "jumping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same",
+      "type": "choose-one",
+      "prompt": "What idea connects No me gusta leer and No me gusta jugar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two dislikes"
+          },
+          {
+            "id": "o2",
+            "label": "two questions"
+          },
+          {
+            "id": "o3",
+            "label": "two likes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-game",
+      "type": "choose-one",
+      "prompt": "Which action word finishes a sentence about playing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jugar"
+          },
+          {
+            "id": "o2",
+            "label": "leer"
+          },
+          {
+            "id": "o3",
+            "label": "cantar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-art",
+      "type": "choose-one",
+      "prompt": "Me gusta dibujar. Which object would help remember that action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a swimming pool"
+          },
+          {
+            "id": "o2",
+            "label": "a sketchpad"
+          },
+          {
+            "id": "o3",
+            "label": "a song sheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-run",
+      "type": "choose-one",
+      "prompt": "The picture shows a runner in a race. Which Spanish word names that action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "jugar"
+          },
+          {
+            "id": "o2",
+            "label": "correr"
+          },
+          {
+            "id": "o3",
+            "label": "cantar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-jump",
+      "type": "choose-one",
+      "prompt": "A rabbit on a card likes jumping. Which phrase matches that action and feeling?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta nadar."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta cantar."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta saltar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-count",
+      "type": "choose-one",
+      "prompt": "A pretend talk mentions two different likes. The goal is three. What is left to add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a new like"
+          },
+          {
+            "id": "o2",
+            "label": "a new dislike"
+          },
+          {
+            "id": "o3",
+            "label": "a repeated like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-swap",
+      "type": "choose-one",
+      "prompt": "How can a speaker make the opposite of Me gusta correr while keeping the same action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta leer."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta correr."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta jugar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clear",
+      "type": "choose-one",
+      "prompt": "A partner heard nadar but missed the beginning. Which idea is uncertain?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "which action was named"
+          },
+          {
+            "id": "o2",
+            "label": "whether the word meant swim"
+          },
+          {
+            "id": "o3",
+            "label": "the feeling about swimming"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-mix",
+      "type": "choose-one",
+      "prompt": "A puppet says Me gusta jugar. No me gusta cantar. Which list fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "play yes, sing no"
+          },
+          {
+            "id": "o2",
+            "label": "play no, sing yes"
+          },
+          {
+            "id": "o3",
+            "label": "play yes, sing yes"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "positive": [
+      "c-read",
+      "c-song",
+      "c-me",
+      "c-join"
+    ],
+    "negative": [
+      "c-neg",
+      "c-skip",
+      "c-water",
+      "c-same"
+    ],
+    "activity": [
+      "c-game",
+      "c-art",
+      "c-run",
+      "c-jump"
+    ],
+    "clarity": [
+      "c-count",
+      "c-swap",
+      "c-clear",
+      "c-mix"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "positive",
+          "count": 2
+        },
+        {
+          "pool": "negative",
+          "count": 2
+        },
+        {
+          "pool": "activity",
+          "count": 2
+        },
+        {
+          "pool": "clarity",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "positive",
+          "count": 1
+        },
+        {
+          "pool": "negative",
+          "count": 1
+        },
+        {
+          "pool": "activity",
+          "count": 1
+        },
+        {
+          "pool": "clarity",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -226,8 +226,53 @@ function lessonCard(home, lesson) {
     more.length ? h('div', { class: 'lesson-more' }, more) : null);
 }
 
-/** A lesson in the new format that this child was given: for now, a worksheet to open and read. */
+function gameStartKey(who, lessonId, version, stage, mode = 'fast') {
+  const key = `gek_game_start_v1:${who}:${lessonId}.${version}:${stage}:${mode}`;
+  try {
+    const existing = sessionStorage.getItem(key);
+    if (existing) return existing;
+    const made = uuid();
+    sessionStorage.setItem(key, made);
+    return made;
+  } catch {
+    return uuid();
+  }
+}
+
+function clearGameStartKey(who, lessonId, version, stage, mode = 'fast') {
+  try { sessionStorage.removeItem(`gek_game_start_v1:${who}:${lessonId}.${version}:${stage}:${mode}`); } catch { /* ignore */ }
+}
+
+async function openGameStage(sheet, stageName, mode = 'fast') {
+  const who = `${identity().family}.${identity().child}`;
+  const startKey = gameStartKey(who, sheet.lessonId, sheet.version, stageName, mode);
+  const res = await api(
+    'POST',
+    `/api/student/worksheets/${encodeURIComponent(sheet.lessonId)}/${sheet.version}/game-sittings`,
+    { stage: stageName, mode, startKey },
+  );
+  clearGameStartKey(who, sheet.lessonId, sheet.version, stageName, mode);
+  location.href = `/play.html?role=student&sitting=${encodeURIComponent(res.sitting.id)}`;
+}
+
+/** A lesson in the new format that this child was given: worksheet, print, and any offered/open game stages. */
 function worksheetCard(render, error, sheet) {
+  const openGameButtons = (sheet.openSittings ?? []).map((s) => h('button', {
+    class: 'plain game-continue',
+    'data-sitting': s.id,
+    'data-stage': s.stageName,
+    onclick: () => { supersede(); location.href = `/play.html?role=student&sitting=${encodeURIComponent(s.id)}`; },
+  }, `Continue ${s.stageName} (${s.done}/${s.total})`));
+  const openStages = new Set((sheet.openSittings ?? []).map((s) => s.stageName));
+  const playButtons = sheet.currentGame?.available
+    ? (sheet.currentGame.stages ?? [])
+      .filter((stageName) => !openStages.has(stageName))
+      .map((stageName) => h('button', {
+        class: 'plain game-play',
+        'data-stage': stageName,
+        onclick: (e) => { supersede(); return act(e.currentTarget, error, () => openGameStage(sheet, stageName)); },
+      }, `Play ${stageName}`))
+    : [];
   return h('section', { class: 'card worksheet-card', 'data-lesson': sheet.lessonId, 'data-version': String(sheet.version) },
     h('h2', {}, sheet.title),
     // From this tap on, a worksheet asked for earlier is out of date: its slower reply must not
@@ -235,7 +280,21 @@ function worksheetCard(render, error, sheet) {
     h('div', { class: 'row' },
       h('button', { class: 'worksheet-open', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => worksheetScreen(render, sheet)); } }, 'Open the worksheet'),
       // The sheet on paper, as its author laid it out. The server sends a child the student sheet only (docs/LESSON_FORMAT_L4.md).
-      h('button', { class: 'plain worksheet-print', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => printScreen(`/api/student/worksheets/${encodeURIComponent(sheet.lessonId)}/${sheet.version}/print`, render)); } }, 'Print it')));
+      h('button', { class: 'plain worksheet-print', onclick: (e) => { supersede(); return act(e.currentTarget, error, () => printScreen(`/api/student/worksheets/${encodeURIComponent(sheet.lessonId)}/${sheet.version}/print`, render)); } }, 'Print it'),
+      ...openGameButtons,
+      ...playButtons));
+}
+
+function resumableGameCard(item) {
+  return h('section', { class: 'card resumable-game-card', 'data-sitting': item.id, 'data-lesson': item.lessonId },
+    h('h2', {}, item.lessonTitle),
+    h('p', {}, `Unfinished game: ${item.stageName} (${item.done}/${item.total}).`),
+    h('div', { class: 'row' },
+      h('button', {
+        class: 'plain game-continue',
+        'data-sitting': item.id,
+        onclick: () => { supersede(); location.href = `/play.html?role=student&sitting=${encodeURIComponent(item.id)}`; },
+      }, 'Continue game')));
 }
 
 export async function studentHome(render, { offline = false } = {}) {
@@ -259,7 +318,9 @@ export async function studentHome(render, { offline = false } = {}) {
     return offlineHome(render, saved, kept);
   }
 
-  const [me, todayData, { worksheets }] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today'), api('GET', '/api/student/worksheets')]);
+  const [me, todayData, worksheetData] = await Promise.all([api('GET', '/api/student/me'), api('GET', '/api/student/today'), api('GET', '/api/student/worksheets')]);
+  const worksheets = worksheetData.worksheets ?? [];
+  const resumableGames = worksheetData.resumableGames ?? [];
   still();
   // Work kept here from before each child had their own storage belongs to one child only.
   if (me.adoptsLegacyWork) {
@@ -280,8 +341,9 @@ export async function studentHome(render, { offline = false } = {}) {
     h('h1', { id: 'student-hello' }, `Hello, ${me.displayName}!`),
     storageBroken ? h('p', { class: 'error', id: 'storage-warning', role: 'alert' }, 'This computer cannot keep work safe while the internet is off. Tell your grown-up.') : null,
     waitingNote(queue.waiting, sync.reason), queueNotes(queue),
-    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error, queue }, lesson)) : worksheets.length ? null : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
+    todayData.lessons.length ? todayData.lessons.map((lesson) => lessonCard({ render, error, queue }, lesson)) : (worksheets.length || resumableGames.length) ? null : h('p', { id: 'no-lessons' }, 'Your lessons are coming soon.'),
     worksheets.map((sheet) => worksheetCard(render, error, sheet)),
+    resumableGames.length ? h('div', { id: 'resumable-games' }, h('h2', {}, 'Games in progress'), resumableGames.map(resumableGameCard)) : null,
     error,
     h('button', { class: 'plain', id: 'student-logout', onclick: (e) => act(e.currentTarget, error, () => signOut(render, error)) }, "I'm done"),
   ));

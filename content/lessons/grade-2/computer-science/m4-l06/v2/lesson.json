@@ -1,0 +1,1284 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l06",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 6,
+  "title": "Show the Data: Tables, Pictographs and Bar Graphs",
+  "skillId": "g2.computer-science.pe.data_visualizations",
+  "standard": "computer-science/SC.2.PE.2.3",
+  "prerequisites": [
+    "computer-science/SC.2.PE.2.2"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": {
+    "bundleId": "hexa-column-stacker",
+    "version": 1,
+    "manifestSha256": "2428a569891245d3a9d7777a4b862b8bf2e88d2cfb91455db7ca911ec9954f1e",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Cosmo has a count of signals from the Starhop crew. The captain wants the exact counts. The pilot wants to see at a glance who sent more. Can you show the same data three ways?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Make a table, a pictograph and a bar graph. Check that each tells the same story. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use grid paper or draw equal boxes. Ask for a helper to draw or mark as you direct.",
+          "Give each display a title and name each group. Use words as well as any colors."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Table",
+        "meaning": "Rows and columns that line up facts."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Pictograph",
+        "meaning": "A display that uses pictures to show counts."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Key",
+        "meaning": "A note telling the value of one picture."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Bar graph",
+        "meaning": "Bars with lengths or heights that show amounts."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Scale",
+        "meaning": "The numbers and equal steps used to read a graph."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Try this with Cosmo. Title each display Signals Today. The Sun team sent 3 signals. The Moon team sent 1."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Table. Head two columns Team and Signals. Write Sun beside 3 in one row. Write Moon beside 1 in the next.",
+          "Pictograph. Draw one dot for one signal. Write that key. Make a Sun row with three dots. Draw one on the Moon row. Line up the first dots.",
+          "Bar graph. Draw a line from left to right. Mark 0, 1, 2 and 3 at equal spaces. Label it Signals. Above it draw two rows named Sun and Moon.",
+          "Draw bars of equal thickness from the same zero. End Sun at 3 and Moon at 1. Each space shows one signal. Count spaces, not lines."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Read each row back to a partner. Point to where the same count appears on all three displays. An empty group still needs its name and a zero count."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A box holds two nuts and four bolts. How can we show that in a table?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Title it Parts. Write Part and Count above the columns."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Pair Nuts with 2. Pair Bolts with 4."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. Row labels tell which number goes with which part."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Make a picture row for five boots. One circle means one boot."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Write the key and the name Boots."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Draw five equal circles. Touch each once as you count back."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. The key connects the marks to what was counted."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "A bar should show four lights. A friend starts at 1 and stops at 4."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Count the spaces. There are three."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Draw from 0 to 4. Now four equal spaces are filled."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. A common start makes lengths fair to compare."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "A table shows crates by size. Which two headers fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Crates and Crates"
+          },
+          {
+            "id": "o2",
+            "label": "Size and Crates"
+          },
+          {
+            "id": "o3",
+            "label": "Size and Size"
+          }
+        ]
+      },
+      "hint": "Find a name for each kind of fact."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "One star stands for one flight. How many stars show three flights?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      },
+      "hint": "Tap once for each flight."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Bars show how many flags are in each bin. Where should both begin?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at one"
+          },
+          {
+            "id": "o2",
+            "label": "at zero"
+          },
+          {
+            "id": "o3",
+            "label": "at the biggest count"
+          }
+        ]
+      },
+      "hint": "Start before counting the first flag."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "The table lists two tents. The key is one dot per tent. A row shows three dots. What fixes it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "add a dot"
+          },
+          {
+            "id": "o2",
+            "label": "move the row up"
+          },
+          {
+            "id": "o3",
+            "label": "erase a dot"
+          }
+        ]
+      },
+      "hint": "Touch each mark and compare with two."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which row fits a table headed Tool and Number if there are five drills?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 beside Drills"
+          },
+          {
+            "id": "o2",
+            "label": "Drills beside Tools"
+          },
+          {
+            "id": "o3",
+            "label": "Drills beside 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A crew counted boots. The boot row is blank. The count was zero. What should stay?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the label Boots and a zero note"
+          },
+          {
+            "id": "o2",
+            "label": "one boot mark"
+          },
+          {
+            "id": "o3",
+            "label": "a row named One"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick two things to add to bare picture rows so a reader knows the groups and the value of a mark.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "group names"
+          },
+          {
+            "id": "o2",
+            "label": "a frame"
+          },
+          {
+            "id": "o3",
+            "label": "a color border"
+          },
+          {
+            "id": "o4",
+            "label": "a picture key"
+          },
+          {
+            "id": "o5",
+            "label": "a team cheer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Choose an even scale that counts by ones for bars up to four.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "0, 1, 3, 4"
+          },
+          {
+            "id": "o2",
+            "label": "0, 1, 2, 3, 4"
+          },
+          {
+            "id": "o3",
+            "label": "1, 2, 4, 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "There are five red and two gray rocks. What should the gray bar do on a scale of ones?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "end at 5"
+          },
+          {
+            "id": "o2",
+            "label": "end at 2"
+          },
+          {
+            "id": "o3",
+            "label": "end at 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A graph has three bars but no group names. What is hard to tell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "how many bars there are"
+          },
+          {
+            "id": "o2",
+            "label": "whether there are bars"
+          },
+          {
+            "id": "o3",
+            "label": "which bar belongs to which team"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A row has four moons. Its key says one moon means one stop. Which table count agrees?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A box has one map and three hats. A table shows three maps and one hat. Why does checking just the total fail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both totals are four."
+          },
+          {
+            "id": "o2",
+            "label": "The box has five items."
+          },
+          {
+            "id": "o3",
+            "label": "Both rows are right."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Star pickups in order were Fox, Owl, Fox, Bee, Bee, Fox. How many pickups did Fox make? Make a table titled Star Pickups. Give it headings and a row for each team. Tell how you checked the total.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Fox pickups",
+        "writtenLabel": "Table and total check"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "On paper turn the same list into a pictograph and a bar graph. Give both titles and team labels. Write a key for one pickup per picture. Mark the number scale by ones from zero. Show a team that matches on all three displays. Draw or direct a helper.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "A different chart has a key of two bags for one triangle. Draw a row for six bags. Tell or point out what one mark means.",
+      "data": {}
+    },
+    {
+      "id": "c-entry",
+      "type": "choose-one",
+      "prompt": "A chart has columns Animal and Count. The keeper saw six owls. What belongs in one row?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owls then 6"
+          },
+          {
+            "id": "o2",
+            "label": "Owls then 5"
+          },
+          {
+            "id": "o3",
+            "label": "6 then Owls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally",
+      "type": "choose-one",
+      "prompt": "A log lists van, bus, bus, van, bus. What goes beside Bus in a count table?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-missing",
+      "type": "choose-one",
+      "prompt": "A class counts four peas and two beans. The pea row is done. What row completes the table?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four beans"
+          },
+          {
+            "id": "o2",
+            "label": "two beans"
+          },
+          {
+            "id": "o3",
+            "label": "six peas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-heads",
+      "type": "choose-one",
+      "prompt": "A table lists the number of books on each shelf. Choose its headings.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shelf and Books"
+          },
+          {
+            "id": "o2",
+            "label": "Title and Pages"
+          },
+          {
+            "id": "o3",
+            "label": "Date and Color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-suns",
+      "type": "choose-one",
+      "prompt": "Use a sun for each bright day. How should a child show five bright days?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 marks"
+          },
+          {
+            "id": "o2",
+            "label": "5 marks"
+          },
+          {
+            "id": "o3",
+            "label": "6 marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-key",
+      "type": "choose-one",
+      "prompt": "A picture graph uses one paw per dog. Which note belongs below it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one paw for two dogs"
+          },
+          {
+            "id": "o2",
+            "label": "one paw for one dog"
+          },
+          {
+            "id": "o3",
+            "label": "one paw for three dogs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-count",
+      "type": "choose-one",
+      "prompt": "A row has two bells and must show five calls. One bell means one call. What should you add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two bells"
+          },
+          {
+            "id": "o2",
+            "label": "five bells"
+          },
+          {
+            "id": "o3",
+            "label": "three bells"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-label",
+      "type": "choose-one",
+      "prompt": "A picture row shows four rides on a train. The key is done. What name goes beside this row to tell the kind of ride?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Train rides"
+          },
+          {
+            "id": "o2",
+            "label": "Four rides"
+          },
+          {
+            "id": "o3",
+            "label": "Total rides"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-zero",
+      "type": "choose-one",
+      "prompt": "The lower bar runs from 0 to 6. Where should the upper bar begin to compare counts fairly?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at 0"
+          },
+          {
+            "id": "o2",
+            "label": "at 1"
+          },
+          {
+            "id": "o3",
+            "label": "at 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-units",
+      "type": "choose-one",
+      "prompt": "A bar graph counts by ones. Five toys are sold. How many equal spaces should that bar cover?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-scale",
+      "type": "choose-one",
+      "prompt": "Numbers on a bar scale are 0, 1, 2, 3. Where should 4 go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one space farther"
+          },
+          {
+            "id": "o2",
+            "label": "on the same mark"
+          },
+          {
+            "id": "o3",
+            "label": "two spaces farther"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fix",
+      "type": "choose-one",
+      "prompt": "One square stands for one shell. A bar shows six squares for four shells. How should it change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "add two squares"
+          },
+          {
+            "id": "o2",
+            "label": "erase four squares"
+          },
+          {
+            "id": "o3",
+            "label": "remove two squares"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-trace",
+      "type": "choose-one",
+      "prompt": "The log says 3 pears. A display uses one dot per pear and a bar from zero in ones. Which pair matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 dots and a bar to 2"
+          },
+          {
+            "id": "o2",
+            "label": "3 dots and a bar to 3"
+          },
+          {
+            "id": "o3",
+            "label": "2 dots and a bar to 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-flip",
+      "type": "choose-one",
+      "prompt": "A table shows dogs 5 and cats 2. Bars marked in ones from zero show cats 5 and dogs 2. What repairs the graph?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "switch the group names"
+          },
+          {
+            "id": "o2",
+            "label": "write the sum"
+          },
+          {
+            "id": "o3",
+            "label": "draw a border"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-none",
+      "type": "choose-one",
+      "prompt": "A team scores zero points. Each star means a point. What agrees with the score?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one star by its name"
+          },
+          {
+            "id": "o2",
+            "label": "two stars by its name"
+          },
+          {
+            "id": "o3",
+            "label": "zero stars by its name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sum",
+      "type": "choose-one",
+      "prompt": "A picture chart has two dots for May and four for June. A dot means a trip. What total fits in a table?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-tut",
+      "type": "choose-one",
+      "prompt": "What is a table?",
+      "hint": "It has headings above its columns.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rows and columns that line up facts"
+          },
+          {
+            "id": "o2",
+            "label": "A row of bars"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-tab-1",
+      "type": "number-entry",
+      "prompt": "The Sun team sent 3 signals. In the table, what number goes beside Sun?",
+      "hint": "A table pairs each group with its count.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "graph-tab-2",
+      "type": "number-entry",
+      "prompt": "A box holds two nuts and four bolts. In the Parts table, what number is paired with Bolts?",
+      "hint": "Find the count for bolts, not for nuts.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "graph-pic-1",
+      "type": "number-entry",
+      "prompt": "One dot means one signal. The Moon team sent 1 signal. How many dots are in the Moon row?",
+      "hint": "Draw a dot for each signal.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "graph-pic-2",
+      "type": "choose-one",
+      "prompt": "In a pictograph, what tells the value of one picture?",
+      "hint": "It is a short note beside the pictures.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The title"
+          },
+          {
+            "id": "o2",
+            "label": "The key"
+          },
+          {
+            "id": "o3",
+            "label": "The bar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-boss-1",
+      "type": "number-entry",
+      "prompt": "The Sun team sent 3 signals. The Moon team sent 1. How many signals is that in all?",
+      "hint": "Add the two counts.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "graph-boss-2",
+      "type": "number-entry",
+      "prompt": "A bar should show four lights. A friend draws it from 1 to 4. How many spaces does that bar fill?",
+      "hint": "Count spaces, not lines.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "graph-bar-1",
+      "type": "choose-one",
+      "prompt": "You read a bar on a bar graph. What do you count?",
+      "hint": "Each one shows one signal.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lines"
+          },
+          {
+            "id": "o2",
+            "label": "Colors"
+          },
+          {
+            "id": "o3",
+            "label": "Spaces"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-bar-2",
+      "type": "choose-one",
+      "prompt": "The marks on the bar graph's line are 0, 1, 2 and 3. How are they spaced?",
+      "hint": "Every step on a scale is the same size.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Closer and closer"
+          },
+          {
+            "id": "o2",
+            "label": "At equal spaces"
+          },
+          {
+            "id": "o3",
+            "label": "Any way you like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-same-1",
+      "type": "choose-one",
+      "prompt": "A table, a pictograph and a bar graph show the same data. Is the count for Sun the same on all three?",
+      "hint": "Each display tells the same story.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, each is different"
+          },
+          {
+            "id": "o2",
+            "label": "Only on two of them"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, the same count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-same-2",
+      "type": "choose-one",
+      "prompt": "The Moon team sent 1 signal. On the bar graph, where does the Moon bar end?",
+      "hint": "The bar ends at the team's count.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "At 3"
+          },
+          {
+            "id": "o2",
+            "label": "At 1"
+          },
+          {
+            "id": "o3",
+            "label": "At 0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-bonus-1",
+      "type": "choose-one",
+      "prompt": "What is a pictograph?",
+      "hint": "Dots, stars or circles can stand for things.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A display that uses pictures to show counts"
+          },
+          {
+            "id": "o2",
+            "label": "A list of words"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of rover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-bonus-2",
+      "type": "choose-one",
+      "prompt": "What is a bar graph?",
+      "hint": "A longer one means more.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A row of dots"
+          },
+          {
+            "id": "o2",
+            "label": "Bars with lengths or heights that show amounts"
+          },
+          {
+            "id": "o3",
+            "label": "A table of names"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is a scale?",
+      "hint": "On Cosmo's graph it reads 0, 1, 2, 3.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A group name"
+          },
+          {
+            "id": "o2",
+            "label": "A title"
+          },
+          {
+            "id": "o3",
+            "label": "The numbers and equal steps used to read a graph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-bonus-4",
+      "type": "choose-one",
+      "prompt": "What is a key?",
+      "hint": "A pictograph needs one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A bar"
+          },
+          {
+            "id": "o2",
+            "label": "A column"
+          },
+          {
+            "id": "o3",
+            "label": "A note telling the value of one picture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph-boss-3",
+      "type": "number-entry",
+      "prompt": "Make a picture row for five boots. One circle means one boot. How many circles do you draw?",
+      "hint": "Touch each circle once as you count back.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "graph-boss-4",
+      "type": "choose-one",
+      "prompt": "What does every display need so a reader knows what it is about?",
+      "hint": "Cosmo's displays all say Signals Today.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A title and group names"
+          },
+          {
+            "id": "o2",
+            "label": "A secret code"
+          },
+          {
+            "id": "o3",
+            "label": "Ten colors"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "table": [
+      "c-entry",
+      "c-tally",
+      "c-missing",
+      "c-heads"
+    ],
+    "pictures": [
+      "c-suns",
+      "c-key",
+      "c-count",
+      "c-label"
+    ],
+    "bars": [
+      "c-zero",
+      "c-units",
+      "c-scale",
+      "c-fix"
+    ],
+    "match": [
+      "c-trace",
+      "c-flip",
+      "c-none",
+      "c-sum"
+    ],
+    "graph-bonus": [
+      "graph-bonus-1",
+      "graph-bonus-2",
+      "graph-bonus-3",
+      "graph-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "graph-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "graph-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "graph-tab-1",
+              "graph-tab-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "graph-pic-1",
+              "graph-pic-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "graph-boss-1",
+              "graph-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "graph-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "graph-bar-1",
+              "graph-bar-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "graph-same-1",
+              "graph-same-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "graph-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "graph-boss-3",
+              "graph-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "table",
+          "count": 2
+        },
+        {
+          "pool": "pictures",
+          "count": 2
+        },
+        {
+          "pool": "bars",
+          "count": 2
+        },
+        {
+          "pool": "match",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "table",
+          "count": 1
+        },
+        {
+          "pool": "pictures",
+          "count": 1
+        },
+        {
+          "pool": "bars",
+          "count": 1
+        },
+        {
+          "pool": "match",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  },
+  "habits": [
+    "computer-science/SC.K12.CTR.6.1"
+  ]
+}

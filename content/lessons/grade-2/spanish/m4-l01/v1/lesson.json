@@ -1,0 +1,876 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 1,
+  "title": "Anuncios: Understanding Simple Messages",
+  "skillId": "g2.spanish.nm.understand_messages_announcements",
+  "standard": "spanish/WL.K12.NM.1.3",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila hears two club messages. One tells where. The other tells when. Can she put them together?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Listen to a short Spanish message. Show the place, time or action it gives and what you would do next. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Practice on the page. Then put the words away for a listening turn.",
+          "Use pretend club places. You can answer by pointing, signing, speaking or choosing an object."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "la biblioteca",
+        "meaning": "the library, lah bee-blee-oh-TEH-kah"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el patio",
+        "meaning": "the courtyard, el PAH-tyoh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "ahora",
+        "meaning": "now, ah-OH-rah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "después",
+        "meaning": "later, dehs-PWEHS"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Listen for a place, a time or something to do. Some messages give just one clue."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "En la biblioteca means in the library. En el patio means in the courtyard.",
+          "Hoy means today. Mañana can mean tomorrow. Here the day messages use mañana by itself for tomorrow.",
+          "Trae un libro means bring a book. Trae agua means bring water. Vamos al patio means let's go to the courtyard."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Lectura en la biblioteca means reading in the library. Listen for lectura to find the activity and biblioteca to find where."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A voice says Ahora, al patio."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Catch ahora first."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Point to the courtyard and show now."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. You are invited to go to the courtyard right away."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Camila hears Mañana, trae un libro."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Find the time and the object."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Set a book by a pretend tomorrow card."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Mañana tells when to bring it."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "You hear Lectura en el patio."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Must every story happen in a library?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Show the courtyard instead."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The message says where the reading will be."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "En el patio names which place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "courtyard"
+          },
+          {
+            "id": "o2",
+            "label": "library"
+          },
+          {
+            "id": "o3",
+            "label": "house"
+          }
+        ]
+      },
+      "hint": "Listen for the last word."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which time means now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "después"
+          },
+          {
+            "id": "o2",
+            "label": "ahora"
+          },
+          {
+            "id": "o3",
+            "label": "mañana"
+          }
+        ]
+      },
+      "hint": "Think right away."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "What do you need for Trae un libro?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water"
+          },
+          {
+            "id": "o2",
+            "label": "a ball"
+          },
+          {
+            "id": "o3",
+            "label": "a book"
+          }
+        ]
+      },
+      "hint": "Listen after trae."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which word in Lectura en la biblioteca tells what will happen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "biblioteca"
+          },
+          {
+            "id": "o2",
+            "label": "en"
+          },
+          {
+            "id": "o3",
+            "label": "lectura"
+          }
+        ]
+      },
+      "hint": "Look for the activity."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "When do you act if the only time clue is hoy?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "today"
+          },
+          {
+            "id": "o2",
+            "label": "tomorrow"
+          },
+          {
+            "id": "o3",
+            "label": "next week"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "The speaker says Trae agua. What will you bring?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water"
+          },
+          {
+            "id": "o2",
+            "label": "a story"
+          },
+          {
+            "id": "o3",
+            "label": "a toy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose both messages that mention the library.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ahora, a la biblioteca."
+          },
+          {
+            "id": "o2",
+            "label": "Trae un libro."
+          },
+          {
+            "id": "o3",
+            "label": "Lectura en el patio."
+          },
+          {
+            "id": "o4",
+            "label": "Después, a la biblioteca."
+          },
+          {
+            "id": "o5",
+            "label": "Trae agua."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which clue lets you wait until later?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ahora"
+          },
+          {
+            "id": "o2",
+            "label": "patio"
+          },
+          {
+            "id": "o3",
+            "label": "después"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Vamos al patio. What are you invited to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bring water"
+          },
+          {
+            "id": "o2",
+            "label": "go to the courtyard"
+          },
+          {
+            "id": "o3",
+            "label": "read at home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Hoy, lectura. Which two clues did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "now and a book"
+          },
+          {
+            "id": "o2",
+            "label": "today and reading"
+          },
+          {
+            "id": "o3",
+            "label": "later and water"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "What should you do if you missed the place in a club message?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ask to hear it again"
+          },
+          {
+            "id": "o2",
+            "label": "guess from the activity"
+          },
+          {
+            "id": "o3",
+            "label": "pick the closest room"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A friend says mañana means today in Mañana, trae agua. What would you change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water to a book"
+          },
+          {
+            "id": "o2",
+            "label": "today to tomorrow"
+          },
+          {
+            "id": "o3",
+            "label": "bring to read"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Trae agua. Lectura en el patio. Trae un libro. How many of these messages ask you to bring something? Tell what to bring and name the word for bring.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Messages",
+        "writtenLabel": "Action and objects"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Hide the page. Listen to your partner's four club messages. Show when and what to do for each one. Which two give places?",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Keep a club activity the same but change the time word. Explain the new plan.",
+      "data": {}
+    },
+    {
+      "id": "c-books",
+      "type": "choose-one",
+      "prompt": "Which place does a club leader name by saying biblioteca?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "garden"
+          },
+          {
+            "id": "o2",
+            "label": "library"
+          },
+          {
+            "id": "o3",
+            "label": "courtyard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-yard",
+      "type": "choose-one",
+      "prompt": "The word patio comes over the speaker. Which picture should you touch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a library"
+          },
+          {
+            "id": "o2",
+            "label": "a pond"
+          },
+          {
+            "id": "o3",
+            "label": "a courtyard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-route",
+      "type": "choose-one",
+      "prompt": "A message sends you to la biblioteca. Which part of the notice have you understood?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day"
+          },
+          {
+            "id": "o2",
+            "label": "the task"
+          },
+          {
+            "id": "o3",
+            "label": "the place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-choice",
+      "type": "choose-one",
+      "prompt": "Choose the line that names the courtyard as the spot for a later activity.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Después, en el patio."
+          },
+          {
+            "id": "o2",
+            "label": "Ahora, en la biblioteca."
+          },
+          {
+            "id": "o3",
+            "label": "Después, en la biblioteca."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-date",
+      "type": "choose-one",
+      "prompt": "The voice gives just one day clue, mañana. Which day fits this club plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "yesterday"
+          },
+          {
+            "id": "o2",
+            "label": "today"
+          },
+          {
+            "id": "o3",
+            "label": "tomorrow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-urgent",
+      "type": "choose-one",
+      "prompt": "A listener starts right away after hearing a Spanish time word. Which one fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ahora"
+          },
+          {
+            "id": "o2",
+            "label": "después"
+          },
+          {
+            "id": "o3",
+            "label": "hoy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-today",
+      "type": "choose-one",
+      "prompt": "Pip hears a reminder for this very day. What Spanish word expresses that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hoy"
+          },
+          {
+            "id": "o2",
+            "label": "después"
+          },
+          {
+            "id": "o3",
+            "label": "mañana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-later",
+      "type": "choose-one",
+      "prompt": "The first group goes ahora. Your group goes después. Which group waits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the first group"
+          },
+          {
+            "id": "o2",
+            "label": "your group"
+          },
+          {
+            "id": "o3",
+            "label": "neither group"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-verb",
+      "type": "choose-one",
+      "prompt": "A message starts Trae. What might the listener need to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sing a song"
+          },
+          {
+            "id": "o2",
+            "label": "draw a circle"
+          },
+          {
+            "id": "o3",
+            "label": "carry an item over"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-water",
+      "type": "choose-one",
+      "prompt": "Which object helps you follow an instruction to bring agua?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a game board"
+          },
+          {
+            "id": "o2",
+            "label": "a water bottle"
+          },
+          {
+            "id": "o3",
+            "label": "a library card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "A teacher announces lectura. Which club activity is coming up?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "painting"
+          },
+          {
+            "id": "o3",
+            "label": "jumping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pack",
+      "type": "choose-one",
+      "prompt": "The last word of a request is libro. What belongs in the bag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water"
+          },
+          {
+            "id": "o2",
+            "label": "a ball"
+          },
+          {
+            "id": "o3",
+            "label": "a book"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-two",
+      "type": "choose-one",
+      "prompt": "Camila hears Después, trae agua. What plan fits both clues?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bring water later"
+          },
+          {
+            "id": "o2",
+            "label": "bring water now"
+          },
+          {
+            "id": "o3",
+            "label": "take a book later"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-mix",
+      "type": "choose-one",
+      "prompt": "A reader reports Hoy, lectura en el patio. Which detail is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the place"
+          },
+          {
+            "id": "o2",
+            "label": "the exact hour"
+          },
+          {
+            "id": "o3",
+            "label": "the activity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-switch",
+      "type": "choose-one",
+      "prompt": "The speaker corrects patio to biblioteca. What part of the plan changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "day"
+          },
+          {
+            "id": "o2",
+            "label": "object to bring"
+          },
+          {
+            "id": "o3",
+            "label": "location"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-listen",
+      "type": "choose-one",
+      "prompt": "Mañana, en la biblioteca. Which pair should Camila remember?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "today and library"
+          },
+          {
+            "id": "o2",
+            "label": "tomorrow and library"
+          },
+          {
+            "id": "o3",
+            "label": "tomorrow and courtyard"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "place": [
+      "c-books",
+      "c-yard",
+      "c-route",
+      "c-choice"
+    ],
+    "time": [
+      "c-date",
+      "c-urgent",
+      "c-today",
+      "c-later"
+    ],
+    "action": [
+      "c-verb",
+      "c-water",
+      "c-read",
+      "c-pack"
+    ],
+    "purpose": [
+      "c-two",
+      "c-mix",
+      "c-switch",
+      "c-listen"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 2
+        },
+        {
+          "pool": "time",
+          "count": 2
+        },
+        {
+          "pool": "action",
+          "count": 2
+        },
+        {
+          "pool": "purpose",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 1
+        },
+        {
+          "pool": "time",
+          "count": 1
+        },
+        {
+          "pool": "action",
+          "count": 1
+        },
+        {
+          "pool": "purpose",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

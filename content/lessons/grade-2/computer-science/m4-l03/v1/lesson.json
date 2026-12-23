@@ -1,0 +1,981 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l03",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 3,
+  "title": "If This, Then That: Conditions in Code",
+  "skillId": "g2.computer-science.pe.conditional_logic",
+  "standard": "computer-science/SC.2.PE.3.3",
+  "prerequisites": [
+    "computer-science/SC.2.PE.1.1"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Cosmo's rover is far away on the moon. Cosmo cannot see every rock in its path. So he gives the rover rules that let it choose for itself: if there is a rock ahead, then turn. The Starhop Explorers call these if-then rules."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can use an if-then rule. I check if something is true, and then I do the action or skip it."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can build a code segment from Move and Turn blocks.",
+          "You know that blocks run in order from top to bottom."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Condition",
+        "meaning": "Something that is true or false right now."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "True",
+        "meaning": "It is so right now."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "False",
+        "meaning": "It is not so right now."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "If-then rule",
+        "meaning": "A rule that says: if the condition is true, then do the action."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Action",
+        "meaning": "What the rule tells you to do."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "While block",
+        "meaning": "A block that repeats the action as long as the condition is true."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. A grown-up or a friend for the rule game. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Cosmo's If-Then Rules"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are Cosmo's rules for conditions. Use them for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A condition is true or false right now.",
+          "If the condition is true, then do the action.",
+          "If the condition is false, skip the action and go on.",
+          "Check the condition first. Then act.",
+          "A While block keeps going as long as its condition is true."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A condition is something that is true or false right now. \"It is raining\" is a condition. Look out the window and you can tell if it is true or false."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. An if-then rule has two parts. The condition comes after \"if\". The action comes after \"then\". In \"If it is raining, then recess is inside\" the condition is \"it is raining\" and the action is \"recess is inside\"."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Check the condition first. If it is true, do the action."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. If the condition is false, skip the action. The rule does not tell you to do it. Go on to what comes next."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. A condition can change. It may be false now and true later. So check it each time you come to the rule."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Code has if-then rules too. An If block holds a condition and an action: If rock ahead, then Turn right. The rover checks for a rock. Then it turns, or it skips the turn. The action can be any block."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. A While block repeats. While the path is clear, Move 1. The rover checks the condition, moves one step and checks again. It stops when the condition is false."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. An If block checks one time. A While block checks again and again."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: An if-then rule at school. The rule is: If it is raining, then recess is inside."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "On Monday Cosmo checks the condition. It is raining. The condition is true."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "He does the action. Recess is inside."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "On Tuesday he checks again. It is not raining. The condition is false."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "He skips the action. The rule does not send the class inside on Tuesday."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: The action belongs to the condition. It happens on the days the condition is true."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: An If block. The rover's code is Move 2, then If rock ahead, then Turn right, then Move 1."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The rover runs Move 2. It goes 2 steps."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "It comes to the If block. It checks: is a rock ahead? Yes. The condition is true."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "It does the action. It turns right."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "It runs the last block, Move 1. It moves one step to the right, away from the rock."
+      },
+      {
+        "id": "w2-s5",
+        "kind": "step",
+        "text": "On a day with no rock, the rover checks and finds the condition false. It skips Turn right and runs Move 1 straight ahead."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: The same code does the right thing on both days, because the rover checks before it acts."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: A While block. The code is: While the path is clear, Move 1. A wall stands right after the third tile."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "The rover checks. The path is clear. It moves 1 step."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "It checks again. Clear. It moves 1 step. It checks again. Clear. It moves 1 step."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "It checks again. The wall is ahead. The path is not clear. The condition is false."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "The While block stops. The rover went 3 steps and did not hit the wall."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: The rover checks before each step, so it stops as soon as the condition is false."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a condition?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A block that moves the rover"
+          },
+          {
+            "id": "o2",
+            "label": "Something that is true or false right now"
+          },
+          {
+            "id": "o3",
+            "label": "The end of the code"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "The rule is: If it is raining, then recess is inside. It is raining. Where is recess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "In the classroom"
+          },
+          {
+            "id": "o2",
+            "label": "On the playground"
+          },
+          {
+            "id": "o3",
+            "label": "On the roof"
+          }
+        ]
+      },
+      "hint": "Is the condition true or false?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "The rule is: If it is raining, then recess is inside. The sun is out and the sky is dry. Does the rule send the class inside?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, for a short time"
+          },
+          {
+            "id": "o3",
+            "label": "No"
+          }
+        ]
+      },
+      "hint": "Read idea 4 again."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "The code says: If rock ahead, then Turn right. A rock is ahead. What does the rover do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Moves ahead"
+          },
+          {
+            "id": "o2",
+            "label": "Turns right"
+          },
+          {
+            "id": "o3",
+            "label": "Turns left"
+          }
+        ]
+      },
+      "hint": "Read idea 6 again."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "The rule is: If the door is open, then close it. Which part is the action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Opening the door"
+          },
+          {
+            "id": "o2",
+            "label": "Closing the door"
+          },
+          {
+            "id": "o3",
+            "label": "Looking at the door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-many",
+      "prompt": "Choose each one that is a condition. A condition can be true or false.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The path is clear"
+          },
+          {
+            "id": "o2",
+            "label": "Turn right"
+          },
+          {
+            "id": "o3",
+            "label": "A rock is ahead"
+          },
+          {
+            "id": "o4",
+            "label": "Move 2"
+          },
+          {
+            "id": "o5",
+            "label": "It is raining"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "The code says: If rock ahead, then Turn left. The ground ahead is empty. What does the rover do with the Turn left block?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Runs it"
+          },
+          {
+            "id": "o2",
+            "label": "Runs it later"
+          },
+          {
+            "id": "o3",
+            "label": "Skips it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "The rover comes to an If block. Number what happens in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Does the action if the condition is true",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Checks the condition",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Goes on to the block below",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "The code says: While the path is clear, Move 1. The path is clear for two steps, and then there is a rock. How many steps does the rover go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "When does a While block stop repeating?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "When its condition is false"
+          },
+          {
+            "id": "o2",
+            "label": "After one time"
+          },
+          {
+            "id": "o3",
+            "label": "When the rover is tired"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The rule is: If you finish your book, then pick a new one. Tam has one sentence left to read. Does this rule tell Tam to pick a new book now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, right away"
+          },
+          {
+            "id": "o2",
+            "label": "Not yet"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, two of them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Cosmo wants the rover to stop when a crater is ahead. Which rule fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "If crater ahead, then Move 3"
+          },
+          {
+            "id": "o2",
+            "label": "If path clear, then Stop"
+          },
+          {
+            "id": "o3",
+            "label": "If crater ahead, then Stop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Cosmo's helper bot loads the ship. Its rule is: If a box is red, then put it on the ship. The boxes come in this order: red, blue, red, red, green, red, blue. How many boxes does the bot put on the ship? Then write what the bot does with a blue box, and why.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Boxes on the ship",
+        "writtenLabel": "What the bot does with a blue box, and why"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Now play the rule game with a grown-up or a friend. Make up two if-then rules, such as \"If I clap, then you jump.\" Pick actions you can both do. A seated action or a signal is fine. Test your partner: some of the time do the thing in your rule, and some of the time do something else. Then swap, and your partner tests you the same way. Last, try a while rule: \"While I hum, march. Stop when I stop.\" Write one of your rules. Draw a line under the condition and circle the action. You may tell a helper what to write.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Write code for a robot pet. Write two If rules and one While rule for it. Each rule needs a condition and an action. Then pick one rule and tell what the pet does when the condition is false.",
+      "data": {}
+    },
+    {
+      "id": "c-cd-part",
+      "type": "choose-one",
+      "prompt": "Ava's rule is: If the bell rings, then line up. Which part is the condition?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The bell is ringing"
+          },
+          {
+            "id": "o2",
+            "label": "Children are lining up"
+          },
+          {
+            "id": "o3",
+            "label": "Ava is the leader"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cd-action",
+      "type": "choose-one",
+      "prompt": "Ben's rule is: If the light is red, then stop. Which part is the action?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A green light"
+          },
+          {
+            "id": "o2",
+            "label": "Stopping"
+          },
+          {
+            "id": "o3",
+            "label": "A red light"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cd-true",
+      "type": "choose-one",
+      "prompt": "Zoe's rule begins: If the gate is open. Zoe looks and sees that the gate is shut. What should she say about her condition?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is both"
+          },
+          {
+            "id": "o2",
+            "label": "It is true"
+          },
+          {
+            "id": "o3",
+            "label": "It is false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cd-change",
+      "type": "choose-one",
+      "prompt": "Mia checks the condition \"it is dark outside\" at noon and again at night. What might she find?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rule breaks"
+          },
+          {
+            "id": "o2",
+            "label": "The answer can change"
+          },
+          {
+            "id": "o3",
+            "label": "It stays the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-if-snow",
+      "type": "choose-one",
+      "prompt": "The rule is: If it is snowing, then wear boots. Omar sees snow falling. What should Omar do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put on his boots"
+          },
+          {
+            "id": "o2",
+            "label": "Put on his thin sandals"
+          },
+          {
+            "id": "o3",
+            "label": "Wait for the snow to stop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-if-cup",
+      "type": "choose-one",
+      "prompt": "The rule is: If the cup is empty, then fill it. Eli's cup is full. What does Eli do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fill the cup once more"
+          },
+          {
+            "id": "o2",
+            "label": "Leave the cup alone"
+          },
+          {
+            "id": "o3",
+            "label": "Pour the cup out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-if-porch",
+      "type": "choose-one",
+      "prompt": "Lena wants help seeing her porch steps at night. Which rule does that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "If it is dark then turn the light off"
+          },
+          {
+            "id": "o2",
+            "label": "If it is dark then turn the light on"
+          },
+          {
+            "id": "o3",
+            "label": "If it is light then turn the light on"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-if-dog",
+      "type": "choose-one",
+      "prompt": "The rule is: If the dog sits, then give a treat. What must the dog do to get a treat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Beg"
+          },
+          {
+            "id": "o2",
+            "label": "Jump up high"
+          },
+          {
+            "id": "o3",
+            "label": "Sit down"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ib-crater",
+      "type": "choose-one",
+      "prompt": "Kai's rover comes to this block: If crater ahead, then Turn left. A crater is ahead. Which way does the rover face next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Straight on"
+          },
+          {
+            "id": "o2",
+            "label": "Toward its left"
+          },
+          {
+            "id": "o3",
+            "label": "Toward its right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ib-ice",
+      "type": "choose-one",
+      "prompt": "Sam's rover comes to this block: If ice ahead, then Turn right. The tile just ahead is dry and clear. What happens to the Turn right block?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rover runs it once"
+          },
+          {
+            "id": "o2",
+            "label": "The rover runs it twice"
+          },
+          {
+            "id": "o3",
+            "label": "The rover skips that block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ib-first",
+      "type": "choose-one",
+      "prompt": "Ray's rover reaches an If block. What is its first job there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To check the condition"
+          },
+          {
+            "id": "o2",
+            "label": "To end the code"
+          },
+          {
+            "id": "o3",
+            "label": "To do the action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ib-build",
+      "type": "choose-one",
+      "prompt": "Ivy wants the rover to turn left when it finds ice ahead. Which If block should she build?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "If Turn left then ice ahead"
+          },
+          {
+            "id": "o2",
+            "label": "If rock ahead then Turn left"
+          },
+          {
+            "id": "o3",
+            "label": "If ice ahead then Turn left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wh-stop",
+      "type": "choose-one",
+      "prompt": "Finn's code is: While the path is clear, Move 1. When does the rover stop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "When the path is blocked"
+          },
+          {
+            "id": "o2",
+            "label": "After its very first step"
+          },
+          {
+            "id": "o3",
+            "label": "When the code is typed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wh-count",
+      "type": "choose-one",
+      "prompt": "Nell's rover runs a While block. It says to Move 1 as long as the path is clear. A big rock sits just past the fourth tile. How far does the rover go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One step"
+          },
+          {
+            "id": "o2",
+            "label": "Five steps"
+          },
+          {
+            "id": "o3",
+            "label": "Four steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wh-diff",
+      "type": "choose-one",
+      "prompt": "Finn swaps his If block for a While block with the same condition. What is new about how the rover checks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It checks again and again"
+          },
+          {
+            "id": "o2",
+            "label": "It checks one time and stops"
+          },
+          {
+            "id": "o3",
+            "label": "It checks after the code ends"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-wh-red",
+      "type": "choose-one",
+      "prompt": "Ray's code is: While the light is green, Move 1. The light is red at the start. What does the rover do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It moves until night"
+          },
+          {
+            "id": "o2",
+            "label": "It stays in place"
+          },
+          {
+            "id": "o3",
+            "label": "It moves one step"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "condition": [
+      "c-cd-part",
+      "c-cd-action",
+      "c-cd-true",
+      "c-cd-change"
+    ],
+    "if-then": [
+      "c-if-snow",
+      "c-if-cup",
+      "c-if-porch",
+      "c-if-dog"
+    ],
+    "if-block": [
+      "c-ib-crater",
+      "c-ib-ice",
+      "c-ib-first",
+      "c-ib-build"
+    ],
+    "while": [
+      "c-wh-stop",
+      "c-wh-count",
+      "c-wh-diff",
+      "c-wh-red"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "condition",
+          "count": 2
+        },
+        {
+          "pool": "if-then",
+          "count": 2
+        },
+        {
+          "pool": "if-block",
+          "count": 2
+        },
+        {
+          "pool": "while",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "condition",
+          "count": 1
+        },
+        {
+          "pool": "if-then",
+          "count": 1
+        },
+        {
+          "pool": "if-block",
+          "count": 1
+        },
+        {
+          "pool": "while",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

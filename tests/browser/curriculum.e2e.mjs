@@ -54,7 +54,7 @@ try {
   const context = async () => (await cdp.send('Target.createBrowserContext')).browserContextId;
   const operator = await openPage('operator', await context());
   const homeContext = await context();
-  const home = await openPage('family', homeContext);
+  let home;   // the family's tab; opened when they sign up (see there)
   let kids;
 
   const operatorDoes = async (name, button, after) => {
@@ -81,6 +81,9 @@ try {
 
   await step('C7 the released lessons stand under their subject and map in order, each with its place; a place not released is said in one line', async () => {
     await operatorOpensSignup(operator, server);
+    // Opened only now, after the operator's own passkey steps. Opened before them, Chrome at times refused
+    // this tab's passkey for lack of focus (the same was found in library.e2e.mjs).
+    home = await openPage('family', homeContext);
     await familySignsUp(home, server, 'Adabelle', PICTURES);
     await parentHome();
     assert.match(await home.text('#no-lesson-library'), /None yet/);

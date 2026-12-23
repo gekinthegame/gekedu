@@ -1,0 +1,1801 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/ela/m4-l02",
+  "version": 2,
+  "grade": 2,
+  "subject": "ela",
+  "map": 4,
+  "position": 2,
+  "title": "Lanternkeep Debates: Writing an Opinion with Reasons",
+  "skillId": "g2.ela.c.write_opinions",
+  "standard": "ela/ELA.2.C.1.3",
+  "prerequisites": [
+    "ela/ELA.2.R.2.4"
+  ],
+  "theme": {
+    "themeId": "medieval-times",
+    "version": 1,
+    "manifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee"
+  },
+  "game": {
+    "bundleId": "dual-switch-puzzle-temple",
+    "version": 1,
+    "manifestSha256": "5462087f7245e209c499043866008f5ebe6bf9bb21fe2d2693350a35e60a57f6",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "debate",
+        "kind": "text",
+        "text": "The builders at Lanternkeep have a friendly debate. Should they take a wagon or a boat to the fair? Rowan wants each builder to write a short note. A good note helps readers see why the writer chose that plan."
+      },
+      {
+        "id": "goal",
+        "kind": "text",
+        "text": "I can write my opinion, give two different reasons with details from a source, link my ideas and write an ending."
+      },
+      {
+        "id": "tools",
+        "kind": "text",
+        "text": "Use these pages, a pencil and extra paper if you need it. On a screen, type in the boxes. A grown-up will help you choose a source and read your work. No game is needed."
+      },
+      {
+        "id": "opinion",
+        "kind": "vocabulary",
+        "term": "Opinion",
+        "meaning": "What you think about a topic or a book."
+      },
+      {
+        "id": "reason",
+        "kind": "vocabulary",
+        "term": "Reason",
+        "meaning": "Why you think so."
+      },
+      {
+        "id": "source",
+        "kind": "vocabulary",
+        "term": "Source",
+        "meaning": "A place to get information, like a book or a report. A detail is one small piece of that information."
+      }
+    ],
+    "teach": [
+      {
+        "id": "why",
+        "kind": "text",
+        "text": "First read the source. Find two details that help your choice in different ways. A detail tells what the source says. A reason tells why that matters for your opinion."
+      },
+      {
+        "id": "order",
+        "kind": "list",
+        "items": [
+          "Open your note with your opinion. Tell the reader what you think.",
+          "Use First to introduce your points. Give one reason and tell a detail from your source that backs it up.",
+          "Use Also to add more support. Give a different reason and a detail for that reason too.",
+          "Finish your writing. Tell the reader your choice again in a new way."
+        ]
+      },
+      {
+        "id": "links",
+        "kind": "vocabulary",
+        "term": "Transitions",
+        "meaning": "Words that help readers move from one idea to the next. First starts a list. Also adds to it."
+      },
+      {
+        "id": "close",
+        "kind": "vocabulary",
+        "term": "Conclusion",
+        "meaning": "The ending that brings your reader back to your opinion."
+      },
+      {
+        "id": "comma",
+        "kind": "text",
+        "text": "In the example, First and Also each have a comma after them. The words That is why lead into the conclusion. You can use other words that do the same jobs."
+      }
+    ],
+    "worked": [
+      {
+        "id": "report",
+        "kind": "text",
+        "text": "Source • The Fair Trip Report"
+      },
+      {
+        "id": "trip",
+        "kind": "text",
+        "text": "The boat has six seats for the six builders. The boat trip takes ten minutes. The wagon has a cover that keeps rain out. It can stop at each builder's door."
+      },
+      {
+        "id": "plan",
+        "kind": "text",
+        "text": "Rowan picks the boat. A seat for each person means a comfortable ride. Ten minutes means a quick trip. Saying fast and quick would give the same reason twice."
+      },
+      {
+        "id": "sample",
+        "kind": "text",
+        "text": "Rowan writes, “I think we should take the boat. First, everyone can sit in comfort. The Fair Trip Report says there are six seats for six builders. Also, the trip is quick. The report says it takes ten minutes. That is why I vote for a trip by water.”"
+      },
+      {
+        "id": "second",
+        "kind": "text",
+        "text": "You could choose the wagon. Its cover helps you stay dry. A stop at each door makes it easy to get on near home. Use the details that fit your own choice."
+      },
+      {
+        "id": "swap",
+        "kind": "text",
+        "text": "Your turn • The Book Swap Report"
+      },
+      {
+        "id": "choice",
+        "kind": "text",
+        "text": "Where should we trade books? The yard has eight tables to spread books out. Its wide gate lets carts roll in. The hall has a roof that keeps the books dry. Lamps light the hall after sunset."
+      },
+      {
+        "id": "write",
+        "kind": "text",
+        "text": "A grown-up can choose this report or a different book or short text with you. Keep your source open. Read your four Apply answers in order as one note. Write in complete sentences. Continue on paper if you need more space."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Read Rowan's note again. Which sentence gives the opinion at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I think we should take the boat."
+          },
+          {
+            "id": "o2",
+            "label": "The boat trip takes ten minutes."
+          },
+          {
+            "id": "o3",
+            "label": "The wagon has a cover."
+          },
+          {
+            "id": "o4",
+            "label": "There are six builders."
+          }
+        ]
+      },
+      "hint": "Look for what Rowan thinks the group should do."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which detail from the report backs Rowan's reason that everyone can sit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The wagon stops at each door."
+          },
+          {
+            "id": "o2",
+            "label": "The wagon keeps rain out."
+          },
+          {
+            "id": "o3",
+            "label": "The boat has six seats for six people."
+          },
+          {
+            "id": "o4",
+            "label": "The ride by water takes ten minutes."
+          }
+        ]
+      },
+      "hint": "Count the people and the places to sit."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "In Rowan's note, which word helps add the reason about speed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "First"
+          },
+          {
+            "id": "o2",
+            "label": "Also"
+          },
+          {
+            "id": "o3",
+            "label": "Everyone"
+          },
+          {
+            "id": "o4",
+            "label": "minutes"
+          }
+        ]
+      },
+      "hint": "Find where the next reason begins."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which ending brings Rowan's reader back to the opinion?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The wagon can stop at a door."
+          },
+          {
+            "id": "o2",
+            "label": "Who is going to the fair?"
+          },
+          {
+            "id": "o3",
+            "label": "I saw six builders."
+          },
+          {
+            "id": "o4",
+            "label": "That is why I vote for a trip by water."
+          }
+        ]
+      },
+      "hint": "Think about the job of a conclusion."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Read this source. “The park has a slide and two swings. Grass grows beside the slide.” Which sentence tells what a writer thinks is best?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The park has a slide."
+          },
+          {
+            "id": "o2",
+            "label": "The park is the best place to play."
+          },
+          {
+            "id": "o3",
+            "label": "Grass grows in the park."
+          },
+          {
+            "id": "o4",
+            "label": "The park has two swings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A report says, “The town well is ten steps from our door. It has a new bucket.” I want to say the well is close to home. Which detail should I use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The bucket is new."
+          },
+          {
+            "id": "o2",
+            "label": "The well is deep."
+          },
+          {
+            "id": "o3",
+            "label": "The bucket is light."
+          },
+          {
+            "id": "o4",
+            "label": "The walk is ten steps."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "A sign says, “Our art tent has room for twenty painters. Its roof blocks rain. The play tent has soft mats and toy boats.” I choose the art tent for a big group on a wet day. Which two sign details support my choice? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is room for twenty painters."
+          },
+          {
+            "id": "o2",
+            "label": "The roof keeps out rain."
+          },
+          {
+            "id": "o3",
+            "label": "There are toy boats."
+          },
+          {
+            "id": "o4",
+            "label": "There are soft mats."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "I like my shawl because it is warm. Which reason adds a different idea?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It keeps out the cold."
+          },
+          {
+            "id": "o2",
+            "label": "It keeps me warm in winter."
+          },
+          {
+            "id": "o3",
+            "label": "It is easy to fold up."
+          },
+          {
+            "id": "o4",
+            "label": "It helps me stay warm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "My note starts, “I think we should grow beans.” Which words introduce the first reason in a list?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "First, we can eat them."
+          },
+          {
+            "id": "o2",
+            "label": "That is my final choice."
+          },
+          {
+            "id": "o3",
+            "label": "What do you think?"
+          },
+          {
+            "id": "o4",
+            "label": "In the end, I pick beans."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "My draft says, “We should walk to the pond. First, the walk is a short distance.” Which line adds a different reason with a transition?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I think we should walk."
+          },
+          {
+            "id": "o2",
+            "label": "Also, we can see birds along the way."
+          },
+          {
+            "id": "o3",
+            "label": "That is why I choose to walk."
+          },
+          {
+            "id": "o4",
+            "label": "Also, we do not have far to go."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A book says, “The hill trail has three places to sit.” Which line reports the detail accurately?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The book says there are three long trails."
+          },
+          {
+            "id": "o2",
+            "label": "The book says there is one seat."
+          },
+          {
+            "id": "o3",
+            "label": "The book says the hill has three trees."
+          },
+          {
+            "id": "o4",
+            "label": "The book tells of three spots to rest on the trail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "My draft says, “The puppet tale is my favorite. First, the jokes made me laugh. Also, the lost pup found a friend.” Which sentence finishes the draft by restating the opinion?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I want a new pet."
+          },
+          {
+            "id": "o2",
+            "label": "The pup met a friend."
+          },
+          {
+            "id": "o3",
+            "label": "For those reasons, I like this tale best."
+          },
+          {
+            "id": "o4",
+            "label": "When does the next show start?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Choose a source with a grown-up. Use The Book Swap Report above or another text you both pick. Write the name of your source. Start your note with your opinion about the topic or book. If you use the report, choose the yard or the hall.",
+      "data": {}
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Write your first reason for your opinion. Start with a transition like First. Include one detail from the source. Show how it helps your reason. You can use one or more complete sentences.",
+      "data": {}
+    },
+    {
+      "id": "ae3",
+      "type": "written",
+      "prompt": "Add a different reason. Use a transition like Also. Give a new detail from the same source and show why it helps. Write one or more complete sentences.",
+      "data": {}
+    },
+    {
+      "id": "ae4",
+      "type": "written",
+      "prompt": "Finish your note with a conclusion. Say your opinion again in a new way. Read the four parts together. Point to both details in the source and check that each one fits its reason.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge. Think of another opinion about your topic or book. Write one sentence giving that opinion. In a second sentence, use one detail from the same source to support it.",
+      "data": {}
+    },
+    {
+      "id": "c-view-soup",
+      "type": "choose-one",
+      "prompt": "Read my notes. “Mel made twenty meals by noon. Liza made ten by noon. Sonia made twenty at sunset. Martin made ten at sunset. I want to feed twenty people and serve lunch at noon.” Which opening opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I vote for Sonia."
+          },
+          {
+            "id": "o2",
+            "label": "I vote for Martin."
+          },
+          {
+            "id": "o3",
+            "label": "I vote for Mel."
+          },
+          {
+            "id": "o4",
+            "label": "I vote for Liza."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-map",
+      "type": "choose-one",
+      "prompt": "Read my notes. “Al drew the pond alone. May drew the pond and the gate. Sally drew the gate alone. Oliver drew the garden and the gate. I need a map that shows our way in and our picnic spot by the pond.” Which closing opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "So I choose Al."
+          },
+          {
+            "id": "o2",
+            "label": "So I choose Oliver."
+          },
+          {
+            "id": "o3",
+            "label": "So I choose Sally."
+          },
+          {
+            "id": "o4",
+            "label": "So I choose May."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-song",
+      "type": "choose-one",
+      "prompt": "Read my notes. “Lee knew the words but sang too softly to hear. Jo sang loudly but mixed up the words. Peter sang softly and missed a line. Mina sang every word right in a strong voice. I want a strong voice and the right words.” Which opening opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I vote for Jo."
+          },
+          {
+            "id": "o2",
+            "label": "I vote for Mina."
+          },
+          {
+            "id": "o3",
+            "label": "I vote for Lee."
+          },
+          {
+            "id": "o4",
+            "label": "I vote for Peter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-boat",
+      "type": "choose-one",
+      "prompt": "Read my notes. “The boat Oak has a cover and two seats. Star has a cover and four seats. Breeze has five seats and a cover. Cloud has five seats without a cover. I want a boat for five friends and a cover for rain.” Which closing opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "So I choose Star."
+          },
+          {
+            "id": "o2",
+            "label": "So I choose Oak."
+          },
+          {
+            "id": "o3",
+            "label": "So I choose Breeze."
+          },
+          {
+            "id": "o4",
+            "label": "So I choose Cloud."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-stage",
+      "type": "choose-one",
+      "prompt": "Read my notes. “Bo planned seats with a good view up many steps. Kit put seats behind posts on flat ground. Ralph planned seats with a clear view up six steps. Anya planned a clear view with no steps. I want to see the stage and reach my seat without stairs.” Which opening opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I vote for Anya."
+          },
+          {
+            "id": "o2",
+            "label": "I vote for Bo."
+          },
+          {
+            "id": "o3",
+            "label": "I vote for Kit."
+          },
+          {
+            "id": "o4",
+            "label": "I vote for Ralph."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-poster",
+      "type": "choose-one",
+      "prompt": "Read my notes. “Robin put the day and time on a poster. Li gave just the day. Mia gave the day and the place. Noah gave only the time. I want a poster that tells us which day to come and when to arrive.” Which closing opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "So I choose Mia."
+          },
+          {
+            "id": "o2",
+            "label": "So I choose Robin."
+          },
+          {
+            "id": "o3",
+            "label": "So I choose Noah."
+          },
+          {
+            "id": "o4",
+            "label": "So I choose Li."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-guide",
+      "type": "choose-one",
+      "prompt": "Read my notes. “Nadia found the trail but could not read the map. Violet found the trail but left the map unread. Bea found the trail after reading the map. Otto read the map but missed the trail. I want a guide who read the map and found the trail.” Which opening opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I vote for Violet."
+          },
+          {
+            "id": "o2",
+            "label": "I vote for Nadia."
+          },
+          {
+            "id": "o3",
+            "label": "I vote for Otto."
+          },
+          {
+            "id": "o4",
+            "label": "I vote for Bea."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-view-box",
+      "type": "choose-one",
+      "prompt": "Read my notes. “The box called River held the prize but let in water. Fern held the prize and kept it dry. Oak kept rain out but was too small. Meadow had room but leaked. I want room for the prize and a way to keep rain out.” Which closing opinion fits both goals?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "So I choose Fern."
+          },
+          {
+            "id": "o2",
+            "label": "So I choose Meadow."
+          },
+          {
+            "id": "o3",
+            "label": "So I choose Oak."
+          },
+          {
+            "id": "o4",
+            "label": "So I choose River."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-drum",
+      "type": "choose-one",
+      "prompt": "My draft says, “The big drum is best because we can hear it from far away.” Here is the report about the big drum. Distant farmers heard it. Strong builders carried it. One child tested it. New paint covered it. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Distant farmers heard it."
+          },
+          {
+            "id": "o2",
+            "label": "Strong builders carried it."
+          },
+          {
+            "id": "o3",
+            "label": "One child tested it."
+          },
+          {
+            "id": "o4",
+            "label": "New paint covered it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-rug",
+      "type": "choose-one",
+      "prompt": "My draft says, “I like the rug because our whole class of ten can fit.” Here is the report about sitting on our class rug. Two edges curled up. Several threads came loose. Four corners looked spotless. Ten pupils sat together. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two edges curled up."
+          },
+          {
+            "id": "o2",
+            "label": "Several threads came loose."
+          },
+          {
+            "id": "o3",
+            "label": "Four corners looked spotless."
+          },
+          {
+            "id": "o4",
+            "label": "Ten pupils sat together."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-gate",
+      "type": "choose-one",
+      "prompt": "My draft says, “We should fix the gate because it gets stuck.” Here is the report about the gate. The post looks sturdy. A stone blocks it. The path runs north. A bird sits nearby. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The post looks sturdy."
+          },
+          {
+            "id": "o2",
+            "label": "A stone blocks it."
+          },
+          {
+            "id": "o3",
+            "label": "The path runs north."
+          },
+          {
+            "id": "o4",
+            "label": "A bird sits nearby."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-coat",
+      "type": "choose-one",
+      "prompt": "My draft says, “I like this coat because it keeps rain out.” Here is the report about wearing a coat in the rain. The big pocket held pencils. The dark buttons felt smooth. My shirt stayed dry underneath. The long sleeves covered wrists. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The big pocket held pencils."
+          },
+          {
+            "id": "o2",
+            "label": "The dark buttons felt smooth."
+          },
+          {
+            "id": "o3",
+            "label": "My shirt stayed dry underneath."
+          },
+          {
+            "id": "o4",
+            "label": "The long sleeves covered wrists."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-stool",
+      "type": "choose-one",
+      "prompt": "My draft says, “I want a taller stool because our shelf is too high.” Here is the report about standing on a stool. Nobody reached the shelf. Tools covered the floor. Carpenters opened both doors. Somebody painted its legs. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nobody reached the shelf."
+          },
+          {
+            "id": "o2",
+            "label": "Tools covered the floor."
+          },
+          {
+            "id": "o3",
+            "label": "Carpenters opened both doors."
+          },
+          {
+            "id": "o4",
+            "label": "Somebody painted its legs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-pen",
+      "type": "choose-one",
+      "prompt": "My draft says, “I prefer this pen because it makes neat marks.” Here is the report about the pen. The handle felt smooth. The letters looked clear. The ink was black. The tip lasted months. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The handle felt smooth."
+          },
+          {
+            "id": "o2",
+            "label": "The letters looked clear."
+          },
+          {
+            "id": "o3",
+            "label": "The ink was black."
+          },
+          {
+            "id": "o4",
+            "label": "The tip lasted months."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-bag",
+      "type": "choose-one",
+      "prompt": "My draft says, “I like this bag because it holds a lot.” Here is the report about the bag. Six buttons shut it. Tiny flowers cover it. Twelve books fit inside. Two straps feel soft. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Six buttons shut it."
+          },
+          {
+            "id": "o2",
+            "label": "Tiny flowers cover it."
+          },
+          {
+            "id": "o3",
+            "label": "Twelve books fit inside."
+          },
+          {
+            "id": "o4",
+            "label": "Two straps feel soft."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-reason-raft",
+      "type": "choose-one",
+      "prompt": "My draft says, “I like this raft because it can hold a heavy load.” Here is the report about the raft. It had wooden paddles. It passed several ducks. It passed pine trees. It carried six logs. Which sentence in the report backs my reason?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It had wooden paddles."
+          },
+          {
+            "id": "o2",
+            "label": "It passed several ducks."
+          },
+          {
+            "id": "o3",
+            "label": "It passed pine trees."
+          },
+          {
+            "id": "o4",
+            "label": "It carried six logs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-orchard",
+      "type": "choose-one",
+      "prompt": "My paragraph will give two reasons to grow fruit. I begin, “I think we should plant a pear tree.” What job does that sentence do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open your note."
+          },
+          {
+            "id": "o2",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o3",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o4",
+            "label": "Add more support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-kites",
+      "type": "choose-one",
+      "prompt": "My opening says I like kite day best. My next line is “First, we can make our own toys.” What job does First help me do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o2",
+            "label": "Open your note."
+          },
+          {
+            "id": "o3",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o4",
+            "label": "Add more support."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-picnic",
+      "type": "choose-one",
+      "prompt": "I have said why lunch by the lake is fun. I add, “Also, we can watch the boats.” What job does Also help me do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o2",
+            "label": "Add more support."
+          },
+          {
+            "id": "o3",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o4",
+            "label": "Open your note."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-tale",
+      "type": "choose-one",
+      "prompt": "I gave two reasons for liking the story. My last line is “That is why this book is my favorite.” What job does that line do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add more support."
+          },
+          {
+            "id": "o2",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o3",
+            "label": "Open your note."
+          },
+          {
+            "id": "o4",
+            "label": "Finish your writing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-mural",
+      "type": "choose-one",
+      "prompt": "I have written about the colors and shapes in the picture. I end with “For those reasons, I choose this painting.” What job do those words do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o2",
+            "label": "Open your note."
+          },
+          {
+            "id": "o3",
+            "label": "Add more support."
+          },
+          {
+            "id": "o4",
+            "label": "Introduce your points."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-clay",
+      "type": "choose-one",
+      "prompt": "I have already given one reason to use clay. I write, “Another reason is that we can shape it by hand.” What job does the new line do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o2",
+            "label": "Add more support."
+          },
+          {
+            "id": "o3",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o4",
+            "label": "Open your note."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-lantern",
+      "type": "choose-one",
+      "prompt": "I want to tell the town which light I prefer. My opening is “We should use a lantern.” What job does that sentence do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o2",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o3",
+            "label": "Add more support."
+          },
+          {
+            "id": "o4",
+            "label": "Open your note."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-link-game",
+      "type": "choose-one",
+      "prompt": "I have just named my favorite game. I start my list with “To begin, anyone can play.” What job do the words To begin help me do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add more support."
+          },
+          {
+            "id": "o2",
+            "label": "Finish your writing."
+          },
+          {
+            "id": "o3",
+            "label": "Introduce your points."
+          },
+          {
+            "id": "o4",
+            "label": "Open your note."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-bridge",
+      "type": "choose-many",
+      "prompt": "Read the report about the north bridge. “The lane fits wide farm carts. The rails show freshly painted flowers. The posts feature neat carved tops. The walkway holds big crowds safely.” I want to write, “I favor the north bridge because it gives a crowd plenty of room.” Which two details support my opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The lane fits wide farm carts."
+          },
+          {
+            "id": "o2",
+            "label": "The rails show freshly painted flowers."
+          },
+          {
+            "id": "o3",
+            "label": "The posts feature neat carved tops."
+          },
+          {
+            "id": "o4",
+            "label": "The walkway holds big crowds safely."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-shed",
+      "type": "choose-many",
+      "prompt": "Read the report about the garden shed. “Its roof stops rain. Its walls block spray. Its shelves hold shovels. Its hooks carry baskets.” I want to write, “I prefer the garden shed for keeping tools dry.” Which two details support my opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Its roof stops rain."
+          },
+          {
+            "id": "o2",
+            "label": "Its walls block spray."
+          },
+          {
+            "id": "o3",
+            "label": "Its shelves hold shovels."
+          },
+          {
+            "id": "o4",
+            "label": "Its hooks carry baskets."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-bread",
+      "type": "choose-many",
+      "prompt": "Read the report about a decorated loaf of bread. “We see star shapes. We taste sugary jam. We notice rich honey. We spot pretty patterns.” I want to write, “I want this loaf because it is sweet.” Which two details support my opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We see star shapes."
+          },
+          {
+            "id": "o2",
+            "label": "We taste sugary jam."
+          },
+          {
+            "id": "o3",
+            "label": "We notice rich honey."
+          },
+          {
+            "id": "o4",
+            "label": "We spot pretty patterns."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-inn",
+      "type": "choose-many",
+      "prompt": "Read the report about the inn. “The inn has ten clocks. The inn hangs forty flags. The inn seats forty guests. The inn has ten rooms.” I want to write, “I think this inn can welcome large groups.” Which two details support my opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The inn has ten clocks."
+          },
+          {
+            "id": "o2",
+            "label": "The inn hangs forty flags."
+          },
+          {
+            "id": "o3",
+            "label": "The inn seats forty guests."
+          },
+          {
+            "id": "o4",
+            "label": "The inn has ten rooms."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-boots",
+      "type": "choose-many",
+      "prompt": "Read the report about the winter boots. “They fasten with snaps. They contain thick wool. They use long laces. They block freezing winds.” I want to write, “I like these boots because they will keep me warm.” Which two details support my opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They fasten with snaps."
+          },
+          {
+            "id": "o2",
+            "label": "They contain thick wool."
+          },
+          {
+            "id": "o3",
+            "label": "They use long laces."
+          },
+          {
+            "id": "o4",
+            "label": "They block freezing winds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-proof-cargo",
+      "type": "choose-many",
+      "prompt": "Read the report about the ship. “It takes six crates. It beats nine rivals. It carries nine barrels. It wins six races.” I want to write, “I would choose this ship for hauling lots of goods.” Which two details support my opinion? Pick both.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It takes six crates."
+          },
+          {
+            "id": "o2",
+            "label": "It beats nine rivals."
+          },
+          {
+            "id": "o3",
+            "label": "It carries nine barrels."
+          },
+          {
+            "id": "o4",
+            "label": "It wins six races."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-tut",
+      "type": "choose-one",
+      "prompt": "What is a reason?",
+      "hint": "It answers the question why.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The name of a book"
+          },
+          {
+            "id": "o2",
+            "label": "Why you think so"
+          },
+          {
+            "id": "o3",
+            "label": "The last word in a note"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-open-1",
+      "type": "choose-one",
+      "prompt": "How should an opinion note open?",
+      "hint": "Tell the reader what you think.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "With your opinion"
+          },
+          {
+            "id": "o2",
+            "label": "With a joke"
+          },
+          {
+            "id": "o3",
+            "label": "With a list of names"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-open-2",
+      "type": "choose-one",
+      "prompt": "Which sentence gives an opinion?",
+      "hint": "Look for what someone thinks is best.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I think we should meet in the barn."
+          },
+          {
+            "id": "o2",
+            "label": "The barn holds forty chairs."
+          },
+          {
+            "id": "o3",
+            "label": "The loft has a tall window."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-det-1",
+      "type": "choose-one",
+      "prompt": "Source: The barn has a wide door. The barn holds forty chairs. The loft has a tall window. The loft holds ten chairs. I want to say the barn has room for a big crowd. Which detail should I use?",
+      "hint": "A crowd needs places to sit.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The loft has a tall window."
+          },
+          {
+            "id": "o2",
+            "label": "The barn has a wide door."
+          },
+          {
+            "id": "o3",
+            "label": "The barn holds forty chairs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-det-2",
+      "type": "choose-one",
+      "prompt": "Source: The barn has a wide door. The barn holds forty chairs. The loft has a tall window. The loft holds ten chairs. I want to say the loft is bright. Which detail should I use?",
+      "hint": "Think about where light comes in.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The loft holds ten chairs."
+          },
+          {
+            "id": "o2",
+            "label": "The loft has a tall window."
+          },
+          {
+            "id": "o3",
+            "label": "The barn has a wide door."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-boss-1",
+      "type": "choose-one",
+      "prompt": "My note says: “I think we should plant corn. First, it grows tall.” Which line adds a different reason?",
+      "hint": "Do not give the same reason twice.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Also, it is tall."
+          },
+          {
+            "id": "o2",
+            "label": "Also, we can pop it for a treat."
+          },
+          {
+            "id": "o3",
+            "label": "First, it grows high."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-boss-2",
+      "type": "choose-one",
+      "prompt": "My note says: “The red sled is best. First, it is fast. Also, it fits two riders.” Which ending restates the opinion?",
+      "hint": "The ending comes back to the opinion.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sleds need snow."
+          },
+          {
+            "id": "o2",
+            "label": "First, it is fast."
+          },
+          {
+            "id": "o3",
+            "label": "That is why I pick the red sled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-word-1",
+      "type": "choose-one",
+      "prompt": "Which word starts a list of reasons?",
+      "hint": "It comes before every other reason.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Also"
+          },
+          {
+            "id": "o2",
+            "label": "First"
+          },
+          {
+            "id": "o3",
+            "label": "End"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-word-2",
+      "type": "choose-one",
+      "prompt": "Which word adds one more reason?",
+      "hint": "It means one more.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "First"
+          },
+          {
+            "id": "o2",
+            "label": "Never"
+          },
+          {
+            "id": "o3",
+            "label": "Also"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-what-1",
+      "type": "choose-one",
+      "prompt": "What is a source?",
+      "hint": "A book or a report can be one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The end of a note"
+          },
+          {
+            "id": "o2",
+            "label": "A word that adds a reason"
+          },
+          {
+            "id": "o3",
+            "label": "A place to get information"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-what-2",
+      "type": "choose-one",
+      "prompt": "What does a conclusion do?",
+      "hint": "It is the ending of the note.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It brings the reader back to your opinion."
+          },
+          {
+            "id": "o2",
+            "label": "It starts the list of reasons."
+          },
+          {
+            "id": "o3",
+            "label": "It names the source."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-bonus-1",
+      "type": "number-entry",
+      "prompt": "How many different reasons does this lesson ask you to give in your note?",
+      "hint": "Think back to Rowan’s note in the lesson.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "temple-bonus-2",
+      "type": "choose-one",
+      "prompt": "In the note, what mark comes right after the word First?",
+      "hint": "It is a small mark that makes a short pause.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A period"
+          },
+          {
+            "id": "o2",
+            "label": "A question mark"
+          },
+          {
+            "id": "o3",
+            "label": "A comma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-bonus-3",
+      "type": "choose-one",
+      "prompt": "I like my scarf because it is warm. Which line gives the same reason twice?",
+      "hint": "Find the choice that means warm.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It keeps out the cold."
+          },
+          {
+            "id": "o2",
+            "label": "It has deep pockets."
+          },
+          {
+            "id": "o3",
+            "label": "It is easy to wash."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-bonus-4",
+      "type": "choose-one",
+      "prompt": "Which words can lead into a conclusion?",
+      "hint": "They come at the end of the note.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That is why"
+          },
+          {
+            "id": "o2",
+            "label": "First,"
+          },
+          {
+            "id": "o3",
+            "label": "Also,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-boss-3",
+      "type": "choose-one",
+      "prompt": "A report says: “The mill path has five lamps.” Which line reports the detail correctly?",
+      "hint": "Match the number in the report.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The report says the path has fifty lamps."
+          },
+          {
+            "id": "o2",
+            "label": "The report says the path has five lamps."
+          },
+          {
+            "id": "o3",
+            "label": "The report says the path has no lamps."
+          }
+        ]
+      }
+    },
+    {
+      "id": "temple-boss-4",
+      "type": "choose-one",
+      "prompt": "A report says: “No boats pass the cove.” Which note has an opinion, a reason and a detail from the report?",
+      "hint": "Look for all three parts.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I pick the cove. It is quiet. The report says no boats pass."
+          },
+          {
+            "id": "o2",
+            "label": "The cove is nice. The cove is nice."
+          },
+          {
+            "id": "o3",
+            "label": "The report says no boats pass the cove."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "view": [
+      "c-view-soup",
+      "c-view-map",
+      "c-view-song",
+      "c-view-boat",
+      "c-view-stage",
+      "c-view-poster",
+      "c-view-guide",
+      "c-view-box"
+    ],
+    "reason": [
+      "c-reason-drum",
+      "c-reason-rug",
+      "c-reason-gate",
+      "c-reason-coat",
+      "c-reason-stool",
+      "c-reason-pen",
+      "c-reason-bag",
+      "c-reason-raft"
+    ],
+    "link": [
+      "c-link-orchard",
+      "c-link-kites",
+      "c-link-picnic",
+      "c-link-tale",
+      "c-link-mural",
+      "c-link-clay",
+      "c-link-lantern",
+      "c-link-game"
+    ],
+    "proof": [
+      "c-proof-bridge",
+      "c-proof-shed",
+      "c-proof-bread",
+      "c-proof-inn",
+      "c-proof-boots",
+      "c-proof-cargo"
+    ],
+    "temple-bonus": [
+      "temple-bonus-1",
+      "temple-bonus-2",
+      "temple-bonus-3",
+      "temple-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2",
+      "ae3",
+      "ae4"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "temple-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "temple-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "temple-open-1",
+              "temple-open-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "temple-det-1",
+              "temple-det-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "temple-boss-1",
+              "temple-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "temple-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "temple-word-1",
+              "temple-word-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "temple-what-1",
+              "temple-what-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "temple-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "temple-boss-3",
+              "temple-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "view",
+          "count": 2
+        },
+        {
+          "pool": "reason",
+          "count": 2
+        },
+        {
+          "pool": "link",
+          "count": 2
+        },
+        {
+          "pool": "proof",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "view",
+          "count": 1
+        },
+        {
+          "pool": "reason",
+          "count": 1
+        },
+        {
+          "pool": "link",
+          "count": 1
+        },
+        {
+          "pool": "proof",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

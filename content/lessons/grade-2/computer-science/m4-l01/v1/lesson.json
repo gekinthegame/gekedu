@@ -1,0 +1,964 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 1,
+  "title": "Star Path Code: Building Steps Without Typing Code",
+  "skillId": "g2.computer-science.pe.block_code_segments",
+  "standard": "computer-science/SC.2.PE.1.1",
+  "prerequisites": [],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Welcome to the Starhop Explorers. Cosmo has a small rover on a far moon. The rover cannot think. It waits for instructions. Cosmo cannot shout across space, so he sends the rover code. He does not type a word of it. He builds it from blocks."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can build a code segment from blocks to move a rover along a path."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count steps.",
+          "You know your left from your right."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Code",
+        "meaning": "Instructions that a computer can follow."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Block",
+        "meaning": "One instruction that you pick and snap to others. You do not type it."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Code segment",
+        "meaning": "A few blocks in order that do one job."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Run",
+        "meaning": "To make a computer follow the code."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Trace",
+        "meaning": "To follow the code step by step yourself, to see what it will do."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Rover",
+        "meaning": "A small machine on wheels that explores."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. Paper and scissors for five cards. A small toy and a cup. Floor space of about four steps each way. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Cosmo's Block Rules"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are the rules for the rover's blocks. Use them for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A block is one instruction. The rover does what it says.",
+          "A Move block has a number. Move 3 means go 3 steps the way the rover faces. Each step is the same size.",
+          "A Turn block says left or right. The rover stays on its spot and makes a quarter turn.",
+          "Blocks run in order from top to bottom, one at a time.",
+          "Trace your code before you run it."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Code is instructions that a computer can follow. The rover has a small computer inside. It does what the code says, in order, and nothing else."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Some code is typed in words. Cosmo's code is not. He picks a block and snaps it under the block before. People build with blocks on a screen. You can build with blocks on paper too."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. A Move block has a number. Move 3 tells the rover to go 3 steps the way it faces. Each step is the same size."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. A Turn block says left or right. The rover stays on its spot and makes a quarter turn, like the corner of a square. After Turn right it faces the side that was on its right. A turn is not a step."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Blocks run from top to bottom, one at a time. Put the same blocks in a different order and the rover may end in a different place."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A code segment is a few blocks in order that do one job, such as \"get to the star\"."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. To build a code segment, say the path in words first. Pick one block for each part. Snap the blocks in order."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Then trace it. Follow each block with your finger and see where the rover ends. If it ends in the wrong place, the mistake is in the code. Find the block and fix it."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: One block. A star is 4 steps straight ahead of the rover."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Cosmo says the path in words: go 4 steps ahead."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "He picks one block: Move 4."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "He traces it. The rover goes 1, 2, 3, 4 steps and stops on the star."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: The number in the Move block matches the number of steps to the star."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: A code segment. A moon rock is 2 steps ahead and then 3 steps to the right."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Cosmo says the path in words: go 2 steps, turn right, go 3 steps."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "He picks a block for each part and snaps them in order. On top: Move 2. Next: Turn right. Last: Move 3."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "He traces it. The rover goes 2 steps. It turns right on its spot. It goes 3 steps and stops on the moon rock."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Each part of the path has its own block, and the blocks are in the same order as the path."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Find and fix. A fuel can is 3 steps ahead and then 1 step to the right. Cosmo's code is Move 3, Turn left, Move 1."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Cosmo traces his code. The rover goes 3 steps. It turns left. It goes 1 step."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "The rover ends on the left side. The fuel can is on the right side."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "The rover did what the code said. The mistake is in the code. Cosmo finds it: the Turn block."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "He changes Turn left to Turn right and traces again. Now the rover stops on the fuel can."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Tracing showed Cosmo the mistake before the rover ever moved."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a block?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A word you type"
+          },
+          {
+            "id": "o2",
+            "label": "One instruction that you pick and snap to others"
+          },
+          {
+            "id": "o3",
+            "label": "A step the rover skips"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "A star is 5 steps straight ahead of the rover. Which block gets the rover there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Move 5"
+          },
+          {
+            "id": "o2",
+            "label": "Turn right"
+          },
+          {
+            "id": "o3",
+            "label": "Move 2"
+          }
+        ]
+      },
+      "hint": "Read idea 3 again."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "What does a Turn right block do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It moves the rover one step to the right"
+          },
+          {
+            "id": "o2",
+            "label": "It makes the rover go faster"
+          },
+          {
+            "id": "o3",
+            "label": "It makes the rover face to its right"
+          }
+        ]
+      },
+      "hint": "Read idea 4 again."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "In what order do blocks run?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "From top to bottom"
+          },
+          {
+            "id": "o2",
+            "label": "From bottom to top"
+          },
+          {
+            "id": "o3",
+            "label": "All at the same time"
+          }
+        ]
+      },
+      "hint": "Read the chart."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What is a code segment?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One typed word"
+          },
+          {
+            "id": "o2",
+            "label": "A picture of a rover"
+          },
+          {
+            "id": "o3",
+            "label": "A few blocks in order that do one job"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "The rover runs Move 2 and then Move 1. How many steps does it go in all?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose each sentence about blocks that is true.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You snap blocks together"
+          },
+          {
+            "id": "o2",
+            "label": "You must type each block"
+          },
+          {
+            "id": "o3",
+            "label": "Blocks run in order"
+          },
+          {
+            "id": "o4",
+            "label": "A Turn block moves the rover one step"
+          },
+          {
+            "id": "o5",
+            "label": "A Move block has a number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A rock is 1 step ahead and then 2 steps to the left. Cosmo builds a segment of three blocks. Which block goes in the middle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Turn left"
+          },
+          {
+            "id": "o2",
+            "label": "Move 2"
+          },
+          {
+            "id": "o3",
+            "label": "Move 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "multi-field",
+      "prompt": "A crater is 5 steps ahead and then 4 steps to the right. Number the blocks in order from top to bottom.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Move 4",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Move 5",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Turn right",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Cosmo traces his code with a finger before the rover runs it. Why?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To make the rover faster"
+          },
+          {
+            "id": "o2",
+            "label": "To add more blocks"
+          },
+          {
+            "id": "o3",
+            "label": "To see where the rover will end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The rover turned left, but the star was on the right. Which block should Cosmo fix?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The Move block"
+          },
+          {
+            "id": "o2",
+            "label": "The Turn block"
+          },
+          {
+            "id": "o3",
+            "label": "No block at all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Does Cosmo have to type words to build his code?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, he picks and snaps blocks"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, every block is typed"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, but only the numbers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Cosmo's rover must reach the space station. The station is two steps straight ahead and then four steps to the left. Build the code segment with as few blocks as you can. How many blocks do you use? Then write your blocks in order from top to bottom, and trace them.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Blocks in my code segment",
+        "writtenLabel": "My blocks in order, top to bottom"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Now build real code with paper blocks. Make five cards: Move 1, Move 2, Move 3, Turn left, Turn right. Mark a start spot. Put a toy on it, facing straight ahead. One step is one floor tile or one of your shoes. A turn is a quarter turn. A grown-up puts a cup at a place from the parent guide. Build a segment that takes the toy to the cup. Trace it. Then run it one card at a time while the grown-up watches. If the toy ends in the wrong place, fix the card and run it all again from the start spot. Write your blocks in order. A helper may write for you.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Try a path with two turns. Use all five cards. Ask a grown-up to put the cup 4 steps ahead of the start spot and 2 steps to the right. Build a segment that takes the toy to the cup and leaves it facing the same way it started. Trace it and run it. Write your blocks in order. Or, if a grown-up says yes, build the same segment in a block coding app and tell what your blocks did.",
+      "data": {}
+    },
+    {
+      "id": "c-bl-move",
+      "type": "choose-one",
+      "prompt": "Ava snaps in a Move 4 block and runs it. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rover rolls back 4 steps"
+          },
+          {
+            "id": "o2",
+            "label": "The rover turns around 4 times"
+          },
+          {
+            "id": "o3",
+            "label": "The rover rolls ahead 4 steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bl-turn",
+      "type": "choose-one",
+      "prompt": "Ben's rover runs the block Turn left. Where is the rover afterward?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On the same spot but turned left"
+          },
+          {
+            "id": "o2",
+            "label": "On the next spot to its left"
+          },
+          {
+            "id": "o3",
+            "label": "On the spot behind it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bl-type",
+      "type": "choose-one",
+      "prompt": "Zoe builds code by dragging blocks on a tablet. What does she not have to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Type the code in words"
+          },
+          {
+            "id": "o2",
+            "label": "Choose a number for Move"
+          },
+          {
+            "id": "o3",
+            "label": "Put the blocks in order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bl-what",
+      "type": "choose-one",
+      "prompt": "What is each block in a code segment?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One whole program of blocks"
+          },
+          {
+            "id": "o2",
+            "label": "One instruction"
+          },
+          {
+            "id": "o3",
+            "label": "One rover on the moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-first",
+      "type": "choose-one",
+      "prompt": "Ray builds a segment of five blocks and runs it. Which block does the rover follow first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The block with the biggest number"
+          },
+          {
+            "id": "o2",
+            "label": "The bottom block"
+          },
+          {
+            "id": "o3",
+            "label": "The top block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-swap",
+      "type": "choose-one",
+      "prompt": "Eli swaps the top block and the bottom block of his segment. What can happen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rover runs both blocks at once"
+          },
+          {
+            "id": "o2",
+            "label": "The rover may stop somewhere else"
+          },
+          {
+            "id": "o3",
+            "label": "The blocks turn into words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-last",
+      "type": "choose-one",
+      "prompt": "Mia's segment has Turn left on top and Move 3 under it. What does the rover do last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Goes 3 steps forward"
+          },
+          {
+            "id": "o2",
+            "label": "Goes back 3 steps"
+          },
+          {
+            "id": "o3",
+            "label": "Turns left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-or-under",
+      "type": "choose-one",
+      "prompt": "Omar snaps a new block under the last block of his segment. When does the new block run?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After the blocks above it have run"
+          },
+          {
+            "id": "o2",
+            "label": "Only when he types it"
+          },
+          {
+            "id": "o3",
+            "label": "Before the blocks above it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bd-flag",
+      "type": "choose-one",
+      "prompt": "Nell's rover faces a flag that is six steps away. Which single block should Nell pick?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Move 3"
+          },
+          {
+            "id": "o2",
+            "label": "Turn left"
+          },
+          {
+            "id": "o3",
+            "label": "Move 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bd-comet",
+      "type": "choose-one",
+      "prompt": "A comet rock is 1 step ahead and then 4 steps to the right. Which segment gets the rover there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Move 1 then Turn left then Move 4"
+          },
+          {
+            "id": "o2",
+            "label": "Move 1 then Turn right then Move 4"
+          },
+          {
+            "id": "o3",
+            "label": "Move 4 then Turn right then Move 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bd-tank",
+      "type": "choose-one",
+      "prompt": "A water tank is 2 steps to the rover's left. Nothing is ahead. Which block must come first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Turn right"
+          },
+          {
+            "id": "o2",
+            "label": "Turn left"
+          },
+          {
+            "id": "o3",
+            "label": "Move 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-bd-count",
+      "type": "choose-one",
+      "prompt": "Lena's path is 3 steps ahead and then a right turn and then 3 more steps. What is the smallest number of blocks she can use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Six"
+          },
+          {
+            "id": "o2",
+            "label": "Two"
+          },
+          {
+            "id": "o3",
+            "label": "Three"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fx-trace",
+      "type": "choose-one",
+      "prompt": "Kai follows each block with his finger before the rover runs. What is Kai doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Erasing his blocks"
+          },
+          {
+            "id": "o2",
+            "label": "Tracing his code"
+          },
+          {
+            "id": "o3",
+            "label": "Typing his code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fx-short",
+      "type": "choose-one",
+      "prompt": "Sam's rover stops 1 step before the star. His one block says Move 3. Which fix works?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add a Turn left block"
+          },
+          {
+            "id": "o2",
+            "label": "Change it to Move 2"
+          },
+          {
+            "id": "o3",
+            "label": "Change it to Move 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fx-side",
+      "type": "choose-one",
+      "prompt": "Ivy's rover goes the right number of steps but ends on the wrong side after it turns. Which block should Ivy look at?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The Turn block in the middle"
+          },
+          {
+            "id": "o2",
+            "label": "The bottom Move block"
+          },
+          {
+            "id": "o3",
+            "label": "The top Move block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fx-where",
+      "type": "choose-one",
+      "prompt": "Finn's code sends the rover into a big rock. The rover did just what the code said. Where is the mistake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "In the rover's wheels"
+          },
+          {
+            "id": "o2",
+            "label": "In Finn's blocks"
+          },
+          {
+            "id": "o3",
+            "label": "In the big gray rock"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "blocks": [
+      "c-bl-move",
+      "c-bl-turn",
+      "c-bl-type",
+      "c-bl-what"
+    ],
+    "order": [
+      "c-or-first",
+      "c-or-swap",
+      "c-or-last",
+      "c-or-under"
+    ],
+    "build": [
+      "c-bd-flag",
+      "c-bd-comet",
+      "c-bd-tank",
+      "c-bd-count"
+    ],
+    "trace-and-fix": [
+      "c-fx-trace",
+      "c-fx-short",
+      "c-fx-side",
+      "c-fx-where"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "blocks",
+          "count": 2
+        },
+        {
+          "pool": "order",
+          "count": 2
+        },
+        {
+          "pool": "build",
+          "count": 2
+        },
+        {
+          "pool": "trace-and-fix",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "blocks",
+          "count": 1
+        },
+        {
+          "pool": "order",
+          "count": 1
+        },
+        {
+          "pool": "build",
+          "count": 1
+        },
+        {
+          "pool": "trace-and-fix",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

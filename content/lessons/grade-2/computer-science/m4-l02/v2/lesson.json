@@ -1,0 +1,1390 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m4-l02",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 2,
+  "title": "Repeat It: Patterns That Solve Problems",
+  "skillId": "g2.computer-science.pe.repeatable_patterns",
+  "standard": "computer-science/SC.2.PE.3.1",
+  "prerequisites": [
+    "computer-science/SC.2.PE.1.1"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": {
+    "bundleId": "tripeaks-step-chain",
+    "version": 1,
+    "manifestSha256": "9f02bbaa75e86cfe525237a62baac080b4b7b06b78c8a70313d8a69ae4b69aa5",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The Starhop Explorers are building a landing strip on the moon. Ships land in the dark, so Cosmo sets out lights. He does not choose each light one by one. He makes a pattern and repeats it."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can make a pattern that repeats and use it to solve a problem."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can build a code segment from Move and Turn blocks.",
+          "You know that blocks run in order from top to bottom."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Pattern",
+        "meaning": "Things that repeat in the same order."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Repeating part",
+        "meaning": "The part of a pattern that comes again and again."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Repeat",
+        "meaning": "To do the same thing again."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Repeat block",
+        "meaning": "A block that runs the blocks inside it again and again."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Problem",
+        "meaning": "Something you need to work out or fix."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil. Small things in two or three colors or kinds, such as bricks, beads, buttons or crayons. A device is not needed for this lesson."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Cosmo's Pattern Rules"
+      },
+      {
+        "id": "t-key",
+        "kind": "text",
+        "text": "These are Cosmo's rules for patterns. Use them for every question in this lesson."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A pattern repeats in the same order.",
+          "Find the repeating part. It ends where the pattern starts over.",
+          "The repeating part tells you what comes next.",
+          "To make a pattern, choose a repeating part and repeat it.",
+          "In code, a Repeat block repeats the blocks inside it."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A pattern is made of things that repeat in the same order. Red, blue, red, blue, red, blue is a pattern."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. The repeating part is the part that comes again and again. In red, blue, red, blue the repeating part is red, blue."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. To find the repeating part, start at the beginning. Look for the place where the pattern starts over. The repeating part ends just before that place."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. When you know the repeating part, you know what comes next. You can keep the pattern going as long as you need."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. You can make a pattern out of colors, shapes, letters, numbers, sounds or moves. You can make one with things on a table or with keys on a keyboard."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A pattern can solve a problem. First say the problem. Choose a repeating part that fits it. Repeat the part. Then check that the problem is solved."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Code can repeat too. A Repeat block has a number. It runs the blocks inside it that many times. Repeat 3 with Move 1 inside moves the rover 3 steps."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. A Repeat block makes code shorter. You build the repeating part once and let the block repeat it."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Find the part and say what comes next. The landing lights go red, blue, blue, red, blue, blue, red. One more light is needed."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Cosmo starts at the beginning: red, blue, blue."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "The next light is red again. The pattern starts over there."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "The repeating part is red, blue, blue."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "The last light so far is red. That is the start of the part. So blue comes next."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: The repeating part is the same each time, so it tells you what comes next."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Make a pattern to solve a problem. Cosmo has six posts for a fence. Some are gold and some are silver. Posts of the same color must not stand side by side."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "He says the problem: no two posts side by side may match."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "He chooses a repeating part that fits: gold, silver."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "He repeats the part until he has six posts: gold, silver, gold, silver, gold, silver."
+      },
+      {
+        "id": "w2-s4",
+        "kind": "step",
+        "text": "He checks. He looks at each pair of posts side by side. No pair matches. The problem is solved."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: In the part gold, silver the colors differ. When the part starts over, silver meets gold, so those differ too."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: A pattern in code. The rover must drive around a square crater. Each side is 2 steps long."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Cosmo writes the path block by block: Move 2, Turn right, Move 2, Turn right, Move 2, Turn right, Move 2, Turn right. That is eight blocks."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "He sees a pattern. The repeating part is Move 2, Turn right."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "A square has four sides, so the part repeats four times."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "He builds a Repeat block with the number 4. He puts Move 2 and Turn right inside it."
+      },
+      {
+        "id": "w3-s5",
+        "kind": "step",
+        "text": "He traces it. The rover drives the four sides and ends where it started."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: The Repeat block runs the two blocks inside it four times, which is the same as the eight blocks in a row."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a pattern?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Things that repeat in the same order"
+          },
+          {
+            "id": "o2",
+            "label": "A list with no order"
+          },
+          {
+            "id": "o3",
+            "label": "One block by itself"
+          }
+        ]
+      },
+      "hint": "Read the new words."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "The lights go red, blue, red, blue, red, blue. What is the repeating part?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red red"
+          },
+          {
+            "id": "o2",
+            "label": "red blue"
+          },
+          {
+            "id": "o3",
+            "label": "blue blue blue"
+          }
+        ]
+      },
+      "hint": "Read idea 3 again."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Stars are painted big, small, small, big, small, small, big. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a big star"
+          },
+          {
+            "id": "o2",
+            "label": "a tiny star"
+          },
+          {
+            "id": "o3",
+            "label": "a small star"
+          }
+        ]
+      },
+      "hint": "Find the repeating part first."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "The code says Repeat 2 with Move 2 inside. How many steps does the rover go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      },
+      "hint": "Read idea 7 again."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each row that is a pattern that repeats.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun, moon, sun, moon, sun, moon"
+          },
+          {
+            "id": "o2",
+            "label": "up, up, down, up, up, down"
+          },
+          {
+            "id": "o3",
+            "label": "red, blue, green, pink, gold, white"
+          },
+          {
+            "id": "o4",
+            "label": "A, B, A, B, A, B"
+          },
+          {
+            "id": "o5",
+            "label": "clap, hop, spin, tap, jump, sit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Tiles go star, star, moon, star, star, moon. How many tiles are in the repeating part?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Cosmo wants a path where no two tiles side by side match. He has gray tiles and gold tiles. Which row solves the problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "gray gray gold gold"
+          },
+          {
+            "id": "o2",
+            "label": "gray gold gray gold"
+          },
+          {
+            "id": "o3",
+            "label": "gold gold gold gray"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Cosmo makes a pattern to solve a problem. Number the steps in order.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Repeat the part",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Choose a repeating part that fits",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Say the problem",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Check that the problem is solved",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "The rover must go around a square rock. Which code does it with the fewest blocks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Eight blocks in a row"
+          },
+          {
+            "id": "o2",
+            "label": "A Repeat block with Move and Turn inside"
+          },
+          {
+            "id": "o3",
+            "label": "One Move block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A song goes la, la, dee, la, la, dee, la, la. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dee comes next"
+          },
+          {
+            "id": "o2",
+            "label": "la comes next"
+          },
+          {
+            "id": "o3",
+            "label": "doo comes next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Cosmo changes the number on a Repeat block from 2 to 5. Move 1 is inside. What changes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rover goes more steps"
+          },
+          {
+            "id": "o2",
+            "label": "The rover turns around"
+          },
+          {
+            "id": "o3",
+            "label": "The rover goes fewer steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Why does a pattern help you solve a problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It changes each time"
+          },
+          {
+            "id": "o2",
+            "label": "It has no parts"
+          },
+          {
+            "id": "o3",
+            "label": "You know what comes next"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Cosmo plants moon flowers in a row to mark the path home. Ships must see a red flower first and then two yellow flowers, again and again. He plants nine flowers. How many of the nine flowers are red? Then write all nine flowers in order.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Red flowers",
+        "writtenLabel": "The nine flowers in order"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Now make your own pattern to solve a problem. Pick one problem. You could make a border for a card that looks the same all the way around. You could line up toys so that two of the same kind do not sit side by side. You could make a secret knock that a helper can learn. Choose a repeating part with two or three things in it. Repeat it at least three times with real things, or with claps and taps. Then ask a grown-up to add what comes next. Write your problem and your repeating part. You may tell a helper what to write.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make a letter pattern. Choose two or three letters for your repeating part, such as A A B. Write the part five times in a row. Or, if a grown-up says yes, type it on a keyboard. Then write what the twentieth letter would be if you kept going, and tell how you know.",
+      "data": {}
+    },
+    {
+      "id": "c-pt-lights",
+      "type": "choose-one",
+      "prompt": "Ava hangs lanterns in a row: green, pink, green, pink, green, pink. Which part does she keep using?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "green pink"
+          },
+          {
+            "id": "o2",
+            "label": "pink green pink"
+          },
+          {
+            "id": "o3",
+            "label": "green green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pt-drum",
+      "type": "choose-one",
+      "prompt": "Ben taps loud, soft, soft, loud, soft, soft. How many taps are in the repeating part?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Six taps"
+          },
+          {
+            "id": "o2",
+            "label": "Three taps"
+          },
+          {
+            "id": "o3",
+            "label": "Twelve taps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pt-name",
+      "type": "choose-one",
+      "prompt": "Kai claps a pattern and wants to teach it to Sam. What is the smallest piece Sam must learn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The repeating part"
+          },
+          {
+            "id": "o2",
+            "label": "The loudest clap of them"
+          },
+          {
+            "id": "o3",
+            "label": "Each clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pt-letters",
+      "type": "choose-one",
+      "prompt": "Zoe types A, B, C, A, B, C, A, B, C. Where does her pattern start over for the first time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "At the third B"
+          },
+          {
+            "id": "o2",
+            "label": "At the first C"
+          },
+          {
+            "id": "o3",
+            "label": "At the second A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-nx-flags",
+      "type": "choose-one",
+      "prompt": "Flags hang in the order star, moon, star, moon, star. Which flag comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A moon flag"
+          },
+          {
+            "id": "o2",
+            "label": "A sun flag"
+          },
+          {
+            "id": "o3",
+            "label": "A star flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-nx-beads",
+      "type": "choose-one",
+      "prompt": "Mia strings beads red, red, white, red, red, white, red. What are the next two beads?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "white then red"
+          },
+          {
+            "id": "o2",
+            "label": "white then white"
+          },
+          {
+            "id": "o3",
+            "label": "red then white"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-nx-dance",
+      "type": "choose-one",
+      "prompt": "Omar's dance goes hop, clap, spin, hop, clap, spin, hop, clap. Which move comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a clap"
+          },
+          {
+            "id": "o2",
+            "label": "a hop"
+          },
+          {
+            "id": "o3",
+            "label": "a spin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-nx-shells",
+      "type": "choose-one",
+      "prompt": "Eli lines up shells big, small, big, small, big, small and keeps going. What size is the eighth shell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a big shell"
+          },
+          {
+            "id": "o2",
+            "label": "a small shell"
+          },
+          {
+            "id": "o3",
+            "label": "a flat shell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sv-cups",
+      "type": "choose-one",
+      "prompt": "Lena sets out cups to help her count by threes. She wants a blue cup at each third place and white cups at the other places. Which row solves her problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "white white blue white white blue"
+          },
+          {
+            "id": "o2",
+            "label": "white white white white blue white"
+          },
+          {
+            "id": "o3",
+            "label": "blue white blue white blue white"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sv-knock",
+      "type": "choose-one",
+      "prompt": "Kai wants a secret knock that his sister can learn and do the same way. Which knock should he use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A new set of knocks each day"
+          },
+          {
+            "id": "o2",
+            "label": "As many knocks as he likes"
+          },
+          {
+            "id": "o3",
+            "label": "Knock knock tap each time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sv-why",
+      "type": "choose-one",
+      "prompt": "Sam lays stones in a pattern for his friends to follow in the dark. How does the pattern help them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They can walk around the stones"
+          },
+          {
+            "id": "o2",
+            "label": "They can tell what comes next"
+          },
+          {
+            "id": "o3",
+            "label": "They can make up a new path"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sv-first",
+      "type": "choose-one",
+      "prompt": "Ivy will make a pattern of tiles to solve a problem. What should she do first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Repeat a part ten times over"
+          },
+          {
+            "id": "o2",
+            "label": "Name the problem"
+          },
+          {
+            "id": "o3",
+            "label": "Measure the floor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rp-does",
+      "type": "choose-one",
+      "prompt": "Ava snaps a Turn right block inside a Repeat block set to 4. What does the rover do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Turns right one time"
+          },
+          {
+            "id": "o2",
+            "label": "Turns right four times"
+          },
+          {
+            "id": "o3",
+            "label": "Goes four steps ahead"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rp-count",
+      "type": "choose-one",
+      "prompt": "Finn sets a Repeat block to 3 and snaps Move 2 inside it. How far does the rover roll?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Three steps"
+          },
+          {
+            "id": "o2",
+            "label": "Five steps"
+          },
+          {
+            "id": "o3",
+            "label": "Six steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rp-tri",
+      "type": "choose-one",
+      "prompt": "Nell's rover climbs a hill shaped like 5 stairs. Each stair is Move 1, Turn left, Move 1, Turn right. How many times must the Repeat block run?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Five"
+          },
+          {
+            "id": "o2",
+            "label": "Ten"
+          },
+          {
+            "id": "o3",
+            "label": "Two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-rp-short",
+      "type": "choose-one",
+      "prompt": "Ray snapped Move 1 then Turn left into his code six times which made twelve blocks. How can he make the code shorter?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Use a Repeat block"
+          },
+          {
+            "id": "o2",
+            "label": "Take out the Turn left blocks"
+          },
+          {
+            "id": "o3",
+            "label": "Snap the twelve blocks in a new order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-tut",
+      "type": "choose-one",
+      "prompt": "Bells ring ding, dong, ding, dong, ding, dong. What is the repeating part?",
+      "hint": "Find the smallest part that says itself over and over.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ding, ding"
+          },
+          {
+            "id": "o2",
+            "label": "ding, dong"
+          },
+          {
+            "id": "o3",
+            "label": "dong, ding, dong"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-part-1",
+      "type": "number-entry",
+      "prompt": "Rocks are set gray, gray, white, gray, gray, white. How many rocks are in the repeating part?",
+      "hint": "Count the rocks until the colors start over.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "step-part-2",
+      "type": "choose-one",
+      "prompt": "Jo paints dot, stripe, stripe, dot, stripe, stripe. Where does the repeating part end?",
+      "hint": "Look for the place where the first shape comes back.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Just before the pattern starts over"
+          },
+          {
+            "id": "o2",
+            "label": "At the very last shape"
+          },
+          {
+            "id": "o3",
+            "label": "After the first shape"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-next-1",
+      "type": "choose-one",
+      "prompt": "Flags go up, down, down, up, down, down, up. What comes next?",
+      "hint": "The part is three flags long. Say the pattern out loud and keep going.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An up flag"
+          },
+          {
+            "id": "o2",
+            "label": "A down flag"
+          },
+          {
+            "id": "o3",
+            "label": "A flat flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-next-2",
+      "type": "choose-one",
+      "prompt": "Lights blink long, short, long, short, long. What comes next?",
+      "hint": "The blinks take turns.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A long blink"
+          },
+          {
+            "id": "o2",
+            "label": "No blink"
+          },
+          {
+            "id": "o3",
+            "label": "A short blink"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-boss-1",
+      "type": "number-entry",
+      "prompt": "Cosmo sets cones orange, white, orange, white and keeps the pattern going until he has 8 cones. How many of the 8 cones are orange?",
+      "hint": "Write the cones in order and count the orange ones.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "step-boss-2",
+      "type": "choose-one",
+      "prompt": "Beads go blue, blue, green, blue, blue, green, blue, blue. What are the next two beads?",
+      "hint": "The repeating part is three beads long. Find where the last part stops.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "green then blue"
+          },
+          {
+            "id": "o2",
+            "label": "blue then green"
+          },
+          {
+            "id": "o3",
+            "label": "green then green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-solve-1",
+      "type": "choose-one",
+      "prompt": "Tam has red chairs and blue chairs. No two chairs side by side may match. Which repeating part fits the problem?",
+      "hint": "Side by side, the two chairs must be different.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red, red"
+          },
+          {
+            "id": "o2",
+            "label": "red, blue"
+          },
+          {
+            "id": "o3",
+            "label": "blue, blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-solve-2",
+      "type": "choose-one",
+      "prompt": "Cosmo said the problem, chose a repeating part and repeated it. What does he do last?",
+      "hint": "The last step makes sure the plan worked.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check that the problem is solved"
+          },
+          {
+            "id": "o2",
+            "label": "Choose a new part"
+          },
+          {
+            "id": "o3",
+            "label": "Say the problem again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-code-1",
+      "type": "number-entry",
+      "prompt": "The code says Repeat 4 with Move 1 inside. How many steps does the rover go?",
+      "hint": "Move 1 runs once for each repeat.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "step-code-2",
+      "type": "number-entry",
+      "prompt": "The code says Repeat 3 with Move 3 inside. How many steps does the rover go?",
+      "hint": "Add 3 for each time the block repeats.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "step-bonus-1",
+      "type": "choose-one",
+      "prompt": "What does repeat mean?",
+      "hint": "Think of a song that plays one more time.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To do the same thing again"
+          },
+          {
+            "id": "o2",
+            "label": "To stop"
+          },
+          {
+            "id": "o3",
+            "label": "To go backward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-bonus-2",
+      "type": "choose-one",
+      "prompt": "What does a Repeat block do?",
+      "hint": "Its name tells you what it does to the blocks inside.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Turns the rover off"
+          },
+          {
+            "id": "o2",
+            "label": "Runs one block one time"
+          },
+          {
+            "id": "o3",
+            "label": "Runs the blocks inside it again and again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is a problem?",
+      "hint": "It is something you solve.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pattern of colors"
+          },
+          {
+            "id": "o2",
+            "label": "Something you need to work out or fix"
+          },
+          {
+            "id": "o3",
+            "label": "A block of code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-bonus-4",
+      "type": "choose-one",
+      "prompt": "Which of these can you make a pattern with?",
+      "hint": "Bells, flags and beads all made patterns.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only colors"
+          },
+          {
+            "id": "o2",
+            "label": "Only numbers"
+          },
+          {
+            "id": "o3",
+            "label": "Colors, shapes, sounds or moves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "step-boss-3",
+      "type": "number-entry",
+      "prompt": "The rover must drive the four sides of a square field. The repeating part is Move 3, Turn left. What number goes on the Repeat block?",
+      "hint": "Count the sides of a square.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "step-boss-4",
+      "type": "choose-one",
+      "prompt": "Why does a Repeat block make code shorter?",
+      "hint": "Think about how many times you build the part inside the block.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It makes the rover go faster"
+          },
+          {
+            "id": "o2",
+            "label": "You build the repeating part only once"
+          },
+          {
+            "id": "o3",
+            "label": "It takes out the Turn blocks"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "find-the-part": [
+      "c-pt-lights",
+      "c-pt-drum",
+      "c-pt-name",
+      "c-pt-letters"
+    ],
+    "what-comes-next": [
+      "c-nx-flags",
+      "c-nx-beads",
+      "c-nx-dance",
+      "c-nx-shells"
+    ],
+    "solve-a-problem": [
+      "c-sv-cups",
+      "c-sv-knock",
+      "c-sv-why",
+      "c-sv-first"
+    ],
+    "repeat-in-code": [
+      "c-rp-does",
+      "c-rp-count",
+      "c-rp-tri",
+      "c-rp-short"
+    ],
+    "climb-bonus": [
+      "step-bonus-1",
+      "step-bonus-2",
+      "step-bonus-3",
+      "step-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "climb-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "step-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "step-part-1",
+              "step-part-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "step-next-1",
+              "step-next-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "step-boss-1",
+              "step-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "climb-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "step-solve-1",
+              "step-solve-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "step-code-1",
+              "step-code-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "climb-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "step-boss-3",
+              "step-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "find-the-part",
+          "count": 2
+        },
+        {
+          "pool": "what-comes-next",
+          "count": 2
+        },
+        {
+          "pool": "solve-a-problem",
+          "count": 2
+        },
+        {
+          "pool": "repeat-in-code",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "find-the-part",
+          "count": 1
+        },
+        {
+          "pool": "what-comes-next",
+          "count": 1
+        },
+        {
+          "pool": "solve-a-problem",
+          "count": 1
+        },
+        {
+          "pool": "repeat-in-code",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

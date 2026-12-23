@@ -133,7 +133,7 @@ test("work kept from before the upgrade goes to the upgraded family's own first 
     assert.equal(rows(db, 'SELECT id FROM child ORDER BY created_at, rowid LIMIT 1')[0].id, bystanderChild, 'the oldest child of all belongs to the other family');
     // Family A is the one that was here before families existed, then 0016 pins its legacy owner.
     db.sqlite.prepare("UPDATE family SET origin = 'migrated' WHERE id = ?").run(A.familyId);
-    assert.deepEqual(migrate(db, dir).applied, ['0016_data_safety.sql']);
+    assert.deepEqual(migrate(db, dir).applied, ['0016_data_safety.sql', '0017_child_game_sittings.sql']);
     const me = (await A.student.get('/api/student/me')).json;
     assert.equal(me.child, A.children[0]);
     assert.equal(me.adoptsLegacyWork, true);

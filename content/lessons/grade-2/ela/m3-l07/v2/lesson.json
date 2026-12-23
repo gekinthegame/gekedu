@@ -1,0 +1,1584 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/ela/m3-l07",
+  "version": 2,
+  "grade": 2,
+  "subject": "ela",
+  "map": 3,
+  "position": 7,
+  "title": "My Animal Report: Writing to Inform",
+  "skillId": "g2.ela.c.write_expository",
+  "standard": "ela/ELA.2.C.1.4",
+  "prerequisites": [
+    "ela/ELA.2.C.4.1",
+    "ela/ELA.2.R.2.2"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": {
+    "bundleId": "skybridge-drone-drop",
+    "version": 1,
+    "manifestSha256": "8ed7650454c944bd8c8f39dfffd3c668419d269e3df9f4ad976ae6c75e3de597",
+    "itemTypes": [
+      "build-number",
+      "number-entry",
+      "choose-one"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Pip’s visitors keep asking about life at the springs. Write a short report so a new visitor can learn from you. You need no game."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can open with my topic, teach two facts from a source, link my ideas and wrap them up."
+      },
+      {
+        "id": "goal-3",
+        "kind": "text",
+        "text": "Think back to finding useful notes. Each one should help your reader learn about the same topic."
+      },
+      {
+        "id": "goal-4",
+        "kind": "vocabulary",
+        "term": "Report",
+        "meaning": "A piece of writing that teaches about a topic."
+      },
+      {
+        "id": "goal-5",
+        "kind": "vocabulary",
+        "term": "Introduction",
+        "meaning": "The beginning that tells readers what they will learn about."
+      },
+      {
+        "id": "goal-6",
+        "kind": "vocabulary",
+        "term": "Transition",
+        "meaning": "A word or phrase that connects ideas."
+      },
+      {
+        "id": "goal-7",
+        "kind": "vocabulary",
+        "term": "Conclusion",
+        "meaning": "An ending that brings the main idea back to the reader."
+      },
+      {
+        "id": "goal-8",
+        "kind": "text",
+        "text": "Use a pencil or type. Have your grown-up ready to read your report. You can use the source on this page."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Pick one small topic. Read a source, such as a field guide. Jot down two facts that fit. Point to the words that support each fact before you write."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Open with a complete sentence that names the topic. Say what readers will learn. Save your favorite details for the middle."
+      },
+      {
+        "id": "teach-3",
+        "kind": "text",
+        "text": "Write the facts in your own words. For example and for instance introduce an example. Also and in addition add a fact. But, however and in contrast signal a difference. First and after that put steps in order. Read both sides of a link to see if it fits."
+      },
+      {
+        "id": "teach-4",
+        "kind": "text",
+        "text": "Finish by pulling the facts together. Leave out a new fact or a new topic. Reread your report. Can a reader tell what the facts show?"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "text",
+        "text": "Pip reads a practice log called Morning Watch. It says, “A frog hid out of sight under a leaf at eight. At nine it hid out of sight between two stones. The leaf was green.”"
+      },
+      {
+        "id": "worked-2",
+        "kind": "text",
+        "text": "Pip picks the frog’s hiding spots as his topic. He writes leaf and stones. He skips green because he is writing about places, not colors."
+      },
+      {
+        "id": "worked-3",
+        "kind": "text",
+        "text": "Read Pip’s report. “A frog used two hiding spots this morning. For example, it hid under a leaf. It also hid between two stones. Both spots kept the frog out of sight.”"
+      },
+      {
+        "id": "worked-4",
+        "kind": "text",
+        "text": "The first sentence gives the topic. For example points to a place. Also adds the other place. The last line tells how the places are alike."
+      },
+      {
+        "id": "worked-5",
+        "kind": "text",
+        "text": "Try a change. Pip nearly ended with “I like turtles.” That switches animals. He kept the ending about hiding because it fits both facts."
+      },
+      {
+        "id": "worked-6",
+        "kind": "text",
+        "text": "Your source for the report • A Day by the Spring. These practice notes describe one duck. In the morning the duck used its feet to paddle across the spring. At noon it walked up the bank on those same feet. On the bank it picked up a seed with its bill."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "A source tells how a bird builds a nest. Which beginning tells readers what they will learn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Birds are my favorite."
+          },
+          {
+            "id": "o2",
+            "label": "Here is how a bird builds a nest."
+          },
+          {
+            "id": "o3",
+            "label": "Those steps finish the nest."
+          }
+        ]
+      },
+      "hint": "Look for the topic and a promise to teach."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-many",
+      "prompt": "A log says a bird gathered sticks and grass. Pick two facts for the middle.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The bird found sticks."
+          },
+          {
+            "id": "o2",
+            "label": "It used only sand."
+          },
+          {
+            "id": "o3",
+            "label": "It gathered grass."
+          },
+          {
+            "id": "o4",
+            "label": "It picked up wool."
+          }
+        ]
+      },
+      "hint": "Point to each material in the log."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "The nest has sticks. It ___ has grass. Which word adds a fact?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "never"
+          },
+          {
+            "id": "o2",
+            "label": "instead"
+          },
+          {
+            "id": "o3",
+            "label": "also"
+          }
+        ]
+      },
+      "hint": "Add one more."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "A report describes a soft lining and strong walls. Which ending brings the two ideas together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The lining and walls make a good home."
+          },
+          {
+            "id": "o2",
+            "label": "I see a cloud."
+          },
+          {
+            "id": "o3",
+            "label": "One more bird landed."
+          }
+        ]
+      },
+      "hint": "Both parts."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Your report will teach how a fish moves. Pick an introduction.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I love blue."
+          },
+          {
+            "id": "o2",
+            "label": "A fish uses its body to travel."
+          },
+          {
+            "id": "o3",
+            "label": "So that was the trip."
+          },
+          {
+            "id": "o4",
+            "label": "Fish need food."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-many",
+      "prompt": "A sign says a fish fans its fins and swings its tail. Pick both supported facts.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It moves its tail."
+          },
+          {
+            "id": "o2",
+            "label": "It uses its wings."
+          },
+          {
+            "id": "o3",
+            "label": "It rests all day."
+          },
+          {
+            "id": "o4",
+            "label": "It fans its fins."
+          },
+          {
+            "id": "o5",
+            "label": "It eats flies."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which line is an opinion?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A fin bent."
+          },
+          {
+            "id": "o2",
+            "label": "The fish turned."
+          },
+          {
+            "id": "o3",
+            "label": "A tail moved."
+          },
+          {
+            "id": "o4",
+            "label": "That fish is the prettiest."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A duck walks on land, ___ it swims in water. Pick a word that signals a difference.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "also"
+          },
+          {
+            "id": "o2",
+            "label": "because"
+          },
+          {
+            "id": "o3",
+            "label": "but"
+          },
+          {
+            "id": "o4",
+            "label": "before"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which phrase can introduce a sample food after “Birds eat different things”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "At last"
+          },
+          {
+            "id": "o2",
+            "label": "For example"
+          },
+          {
+            "id": "o3",
+            "label": "In the end"
+          },
+          {
+            "id": "o4",
+            "label": "Instead of food"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A book says a young bird waited while a parent brought food. Which note keeps that meaning?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A parent brought food while its young bird waited."
+          },
+          {
+            "id": "o2",
+            "label": "The young bird fed its parent."
+          },
+          {
+            "id": "o3",
+            "label": "Both birds went hunting."
+          },
+          {
+            "id": "o4",
+            "label": "Neither bird ate food."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Your report describes places rabbits hide. Which fact should you leave out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One hid in grass."
+          },
+          {
+            "id": "o2",
+            "label": "One hid in a hole."
+          },
+          {
+            "id": "o3",
+            "label": "One had gray fur."
+          },
+          {
+            "id": "o4",
+            "label": "One hid by a rock."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A report shows how a bird used its bill to gather grass and pick up seeds. Choose a conclusion.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How do birds use bills?"
+          },
+          {
+            "id": "o2",
+            "label": "A bird lives near me."
+          },
+          {
+            "id": "o3",
+            "label": "Its feet are small."
+          },
+          {
+            "id": "o4",
+            "label": "One bill did two jobs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Write an animal report. Use A Day by the Spring above or another animal source your grown-up chooses. Write your source name and two short notes on one topic here. Write on the lines or type in each box.",
+      "data": {}
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Write your introduction. In one sentence, tell the reader what you will explain about this animal.",
+      "data": {}
+    },
+    {
+      "id": "ae3",
+      "type": "written",
+      "prompt": "Write the middle of your report. Give two facts from your source in your own words. Use two linking words or phrases to guide your reader.",
+      "data": {}
+    },
+    {
+      "id": "ae4",
+      "type": "written",
+      "prompt": "Finish your report. Write a sentence that pulls your facts together. Read the whole piece with your grown-up and fix anything that does not fit.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge. Give your report a title. Why does it fit?",
+      "data": {}
+    },
+    {
+      "id": "c-facts-1",
+      "type": "choose-many",
+      "prompt": "A log says a turtle sat on sand, then slid into the lake. Pick both facts it gives.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It swam back to the sandy shore."
+          },
+          {
+            "id": "o2",
+            "label": "It sank."
+          },
+          {
+            "id": "o3",
+            "label": "It slept."
+          },
+          {
+            "id": "o4",
+            "label": "It went into the water."
+          },
+          {
+            "id": "o5",
+            "label": "The turtle sat on sand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-2",
+      "type": "choose-many",
+      "prompt": "A note says three ducks swam under a bridge. Pick two supported details.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There were three boats nearby."
+          },
+          {
+            "id": "o2",
+            "label": "The birds passed below a bridge."
+          },
+          {
+            "id": "o3",
+            "label": "There were three ducks."
+          },
+          {
+            "id": "o4",
+            "label": "Two ducks left."
+          },
+          {
+            "id": "o5",
+            "label": "The water was cold."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-3",
+      "type": "choose-many",
+      "prompt": "A chart lists a fox’s meals as a mouse and berries. Pick two facts about the meals.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The fox ate fruit."
+          },
+          {
+            "id": "o2",
+            "label": "A mouse was food."
+          },
+          {
+            "id": "o3",
+            "label": "The fox ate berries only at night."
+          },
+          {
+            "id": "o4",
+            "label": "It ate leaves."
+          },
+          {
+            "id": "o5",
+            "label": "The fox skipped dinner."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-4",
+      "type": "choose-many",
+      "prompt": "At noon a bird took a blue thread to a nest. Pick two details from the note.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was night."
+          },
+          {
+            "id": "o2",
+            "label": "A chick found it."
+          },
+          {
+            "id": "o3",
+            "label": "It went to the nest."
+          },
+          {
+            "id": "o4",
+            "label": "The thread was blue."
+          },
+          {
+            "id": "o5",
+            "label": "The nest fell at noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-5",
+      "type": "choose-many",
+      "prompt": "An observer saw a beetle on a stem. It opened its wings. Choose two facts from this record.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The stem was green."
+          },
+          {
+            "id": "o2",
+            "label": "Its wings opened."
+          },
+          {
+            "id": "o3",
+            "label": "The beetle flew off the stem."
+          },
+          {
+            "id": "o4",
+            "label": "It landed in a pond."
+          },
+          {
+            "id": "o5",
+            "label": "The beetle was on a plant part."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-6",
+      "type": "choose-many",
+      "prompt": "A log says a rabbit paused, then hopped past a fern. Pick two facts you can report.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The rabbit paused by a pond."
+          },
+          {
+            "id": "o2",
+            "label": "The rabbit stopped briefly."
+          },
+          {
+            "id": "o3",
+            "label": "The rabbit hopped over a log by the fern."
+          },
+          {
+            "id": "o4",
+            "label": "It ate the fern."
+          },
+          {
+            "id": "o5",
+            "label": "It passed a fern."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-7",
+      "type": "choose-many",
+      "prompt": "A sign reports two herons stood beside a pool. Choose the two supported facts.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pair of herons stood there."
+          },
+          {
+            "id": "o2",
+            "label": "Three birds stood at the pool."
+          },
+          {
+            "id": "o3",
+            "label": "The pool was deep."
+          },
+          {
+            "id": "o4",
+            "label": "The birds caught fish."
+          },
+          {
+            "id": "o5",
+            "label": "Both stood by water."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-8",
+      "type": "choose-many",
+      "prompt": "A report says a snail left a trail across a tile. Which two notes fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The snail crossed a tile."
+          },
+          {
+            "id": "o2",
+            "label": "The tile split after a snail went across it."
+          },
+          {
+            "id": "o3",
+            "label": "The snail ate a leaf."
+          },
+          {
+            "id": "o4",
+            "label": "Rain fell across the whole path."
+          },
+          {
+            "id": "o5",
+            "label": "There was a trail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-9",
+      "type": "choose-many",
+      "prompt": "A park record says one owl called twice from a pine. Choose two facts.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two calls sounded."
+          },
+          {
+            "id": "o2",
+            "label": "One owl was heard."
+          },
+          {
+            "id": "o3",
+            "label": "The owl called from a roof."
+          },
+          {
+            "id": "o4",
+            "label": "A pair of owls called."
+          },
+          {
+            "id": "o5",
+            "label": "The owl left its tree."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-facts-10",
+      "type": "choose-many",
+      "prompt": "A diary says a squirrel dug in soil and buried a nut. Pick two details to keep.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The squirrel dug up a nut."
+          },
+          {
+            "id": "o2",
+            "label": "It dug in dirt."
+          },
+          {
+            "id": "o3",
+            "label": "It hid a nut."
+          },
+          {
+            "id": "o4",
+            "label": "The squirrel ate a nut."
+          },
+          {
+            "id": "o5",
+            "label": "It dug in deep snow."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-1",
+      "type": "choose-many",
+      "prompt": "Pick two openings for a report about ways birds get food.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Here are some bird colors."
+          },
+          {
+            "id": "o2",
+            "label": "Birds find meals in several ways."
+          },
+          {
+            "id": "o3",
+            "label": "This is the end of my report on how birds sing."
+          },
+          {
+            "id": "o4",
+            "label": "How do birds get a meal?"
+          },
+          {
+            "id": "o5",
+            "label": "I wish I had wings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-2",
+      "type": "choose-many",
+      "prompt": "A report tells how a chick grew larger and then flew from a branch to a fence. Pick two endings that bring these facts together.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The chick grew into a flying bird."
+          },
+          {
+            "id": "o2",
+            "label": "Now let us learn about rabbits."
+          },
+          {
+            "id": "o3",
+            "label": "Where does a chick live?"
+          },
+          {
+            "id": "o4",
+            "label": "Growing and flying changed this chick."
+          },
+          {
+            "id": "o5",
+            "label": "The chick has two tiny, bright black eyes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-3",
+      "type": "choose-many",
+      "prompt": "Which two transitions add another fact about bats?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "also"
+          },
+          {
+            "id": "o2",
+            "label": "in addition"
+          },
+          {
+            "id": "o3",
+            "label": "although"
+          },
+          {
+            "id": "o4",
+            "label": "because"
+          },
+          {
+            "id": "o5",
+            "label": "instead of"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-4",
+      "type": "choose-many",
+      "prompt": "Which two phrases signal that a writer will give an example?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On the other hand"
+          },
+          {
+            "id": "o2",
+            "label": "Because of that"
+          },
+          {
+            "id": "o3",
+            "label": "In the end"
+          },
+          {
+            "id": "o4",
+            "label": "For example"
+          },
+          {
+            "id": "o5",
+            "label": "For instance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-5",
+      "type": "choose-many",
+      "prompt": "Choose both sentences that belong in the middle of a report on fish colors.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One fish had gold stripes."
+          },
+          {
+            "id": "o2",
+            "label": "The fish hid behind a rock."
+          },
+          {
+            "id": "o3",
+            "label": "Another had a red tail."
+          },
+          {
+            "id": "o4",
+            "label": "A fin moved back and forth."
+          },
+          {
+            "id": "o5",
+            "label": "The fish ate a small worm by a stone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-6",
+      "type": "choose-many",
+      "prompt": "An opening promises facts about tracks. Pick two details that keep that promise.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A windy day began in the forest."
+          },
+          {
+            "id": "o2",
+            "label": "The trail of prints curved."
+          },
+          {
+            "id": "o3",
+            "label": "The marks had four toes each."
+          },
+          {
+            "id": "o4",
+            "label": "The animal ate leaves."
+          },
+          {
+            "id": "o5",
+            "label": "The tree lost its bark."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-7",
+      "type": "choose-many",
+      "prompt": "Pick two words or phrases that show a difference between day and night animals.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "For example"
+          },
+          {
+            "id": "o2",
+            "label": "However"
+          },
+          {
+            "id": "o3",
+            "label": "At first"
+          },
+          {
+            "id": "o4",
+            "label": "In contrast"
+          },
+          {
+            "id": "o5",
+            "label": "Also"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-8",
+      "type": "choose-many",
+      "prompt": "Which two openings focus on a report about animal homes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rain fell until dark."
+          },
+          {
+            "id": "o2",
+            "label": "Here is how eggs hatch."
+          },
+          {
+            "id": "o3",
+            "label": "I like cats much more than dogs."
+          },
+          {
+            "id": "o4",
+            "label": "Where do animals live?"
+          },
+          {
+            "id": "o5",
+            "label": "Animals use many kinds of shelter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-9",
+      "type": "choose-many",
+      "prompt": "A report tells how claws help a cat climb and grip a toy. Pick two endings that sum it up.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What other animals have claws like a cat?"
+          },
+          {
+            "id": "o2",
+            "label": "Some cats have green eyes."
+          },
+          {
+            "id": "o3",
+            "label": "Claws help in more than one way."
+          },
+          {
+            "id": "o4",
+            "label": "Both jobs use the cat’s claws."
+          },
+          {
+            "id": "o5",
+            "label": "Next we will look at how a cat uses its eyes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-craft-10",
+      "type": "choose-many",
+      "prompt": "Pick two transitions for telling steps in the order they happen.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After that"
+          },
+          {
+            "id": "o2",
+            "label": "In contrast"
+          },
+          {
+            "id": "o3",
+            "label": "For instance"
+          },
+          {
+            "id": "o4",
+            "label": "First"
+          },
+          {
+            "id": "o5",
+            "label": "However"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-tut",
+      "type": "choose-one",
+      "prompt": "What is a report?",
+      "hint": "Pip wrote one about a frog.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up story about a dragon"
+          },
+          {
+            "id": "o2",
+            "label": "A piece of writing that teaches about a topic"
+          },
+          {
+            "id": "o3",
+            "label": "A list of names"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-intro-1",
+      "type": "choose-one",
+      "prompt": "What does an introduction do?",
+      "hint": "It comes at the beginning.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It tells readers what they will learn about."
+          },
+          {
+            "id": "o2",
+            "label": "It ends the report."
+          },
+          {
+            "id": "o3",
+            "label": "It lists every fact."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-intro-2",
+      "type": "choose-one",
+      "prompt": "Your report will teach where a crab hides. Which is a good introduction?",
+      "hint": "It names the topic of the report.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A crab has places to hide."
+          },
+          {
+            "id": "o2",
+            "label": "I like the beach."
+          },
+          {
+            "id": "o3",
+            "label": "Crabs are red."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-fact-1",
+      "type": "choose-one",
+      "prompt": "A guide says: “A crab dug a hole in wet sand.” Which fact does the guide support?",
+      "hint": "Read the guide's sentence again, slowly.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The crab ate a fish."
+          },
+          {
+            "id": "o2",
+            "label": "The crab slept all day."
+          },
+          {
+            "id": "o3",
+            "label": "The crab dug in wet sand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-fact-2",
+      "type": "choose-one",
+      "prompt": "You are writing about where a crab hides. Your notes say: under a rock; in a hole; has ten legs. Which note do you skip?",
+      "hint": "You are writing about places.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "has ten legs"
+          },
+          {
+            "id": "o2",
+            "label": "under a rock"
+          },
+          {
+            "id": "o3",
+            "label": "in a hole"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-boss-1",
+      "type": "choose-one",
+      "prompt": "A snail is slow, ___ a hare is fast. Which word fits the gap to show a difference?",
+      "hint": "Slow and fast: are they alike or not alike?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "first"
+          },
+          {
+            "id": "o2",
+            "label": "for example"
+          },
+          {
+            "id": "o3",
+            "label": "but"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-boss-2",
+      "type": "choose-one",
+      "prompt": "A report tells that a crab hid under a rock and in a hole. Which ending pulls the facts together?",
+      "hint": "A good ending fits every fact in the report.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "I like turtles."
+          },
+          {
+            "id": "o2",
+            "label": "The crab used two hiding spots."
+          },
+          {
+            "id": "o3",
+            "label": "Crabs have claws."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-what-1",
+      "type": "choose-one",
+      "prompt": "What is a transition?",
+      "hint": "But and for example are two of them.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The title of a report"
+          },
+          {
+            "id": "o2",
+            "label": "A word or phrase that connects ideas"
+          },
+          {
+            "id": "o3",
+            "label": "A fact about an animal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-what-2",
+      "type": "choose-one",
+      "prompt": "What is a conclusion?",
+      "hint": "It is the last job a report does.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The first sentence"
+          },
+          {
+            "id": "o2",
+            "label": "A note from a source"
+          },
+          {
+            "id": "o3",
+            "label": "An ending that brings the main idea back to the reader"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-own-1",
+      "type": "choose-one",
+      "prompt": "How should you write the facts from your source?",
+      "hint": "Think how you tell a friend what a book said.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "In your own words"
+          },
+          {
+            "id": "o2",
+            "label": "Copy every line"
+          },
+          {
+            "id": "o3",
+            "label": "Leave them all out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-end-1",
+      "type": "choose-one",
+      "prompt": "What should you leave out of your ending?",
+      "hint": "Think why I like turtles was a poor ending.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Your main idea"
+          },
+          {
+            "id": "o2",
+            "label": "A full stop"
+          },
+          {
+            "id": "o3",
+            "label": "A new fact or a new topic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-1",
+      "type": "number-entry",
+      "prompt": "How many facts from a source does this lesson ask you to teach in your report?",
+      "hint": "Think of the facts in the middle of Pip's report.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "drone-bonus-2",
+      "type": "choose-one",
+      "prompt": "Pip nearly ended a frog report with “I like turtles.” Why is that a poor ending?",
+      "hint": "The report is about a frog.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is too long."
+          },
+          {
+            "id": "o2",
+            "label": "It has a hard word."
+          },
+          {
+            "id": "o3",
+            "label": "It switches animals."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-3",
+      "type": "choose-one",
+      "prompt": "Before you write a fact, what should you point to?",
+      "hint": "The fact must be in the source.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The cover of the book"
+          },
+          {
+            "id": "o2",
+            "label": "The words in the source that support it"
+          },
+          {
+            "id": "o3",
+            "label": "Your favorite color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-bonus-4",
+      "type": "choose-one",
+      "prompt": "How can you check that a linking word fits?",
+      "hint": "Think how you chose but for the snail and the hare.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Count its letters"
+          },
+          {
+            "id": "o2",
+            "label": "Say it loudly"
+          },
+          {
+            "id": "o3",
+            "label": "Read both sides of the link"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-boss-3",
+      "type": "choose-one",
+      "prompt": "Which line is a complete opening sentence that names the topic?",
+      "hint": "Look for a whole thought that names the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Seal flippers."
+          },
+          {
+            "id": "o2",
+            "label": "A seal uses its flippers in two ways."
+          },
+          {
+            "id": "o3",
+            "label": "Flippers and more flippers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drone-boss-4",
+      "type": "choose-one",
+      "prompt": "Which sentence belongs in the middle of a report on what goats eat?",
+      "hint": "The middle is where the facts go.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Goats eat hay."
+          },
+          {
+            "id": "o2",
+            "label": "Here is what goats eat."
+          },
+          {
+            "id": "o3",
+            "label": "That is what goats eat."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "facts": [
+      "c-facts-1",
+      "c-facts-2",
+      "c-facts-3",
+      "c-facts-4",
+      "c-facts-5",
+      "c-facts-6",
+      "c-facts-7",
+      "c-facts-8",
+      "c-facts-9",
+      "c-facts-10"
+    ],
+    "craft": [
+      "c-craft-1",
+      "c-craft-2",
+      "c-craft-3",
+      "c-craft-4",
+      "c-craft-5",
+      "c-craft-6",
+      "c-craft-7",
+      "c-craft-8",
+      "c-craft-9",
+      "c-craft-10"
+    ],
+    "drone-bonus": [
+      "drone-bonus-1",
+      "drone-bonus-2",
+      "drone-bonus-3",
+      "drone-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2",
+      "ae3",
+      "ae4"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "drop-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "drone-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-intro-1",
+              "drone-intro-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-fact-1",
+              "drone-fact-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "drone-boss-1",
+              "drone-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "drop-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-what-1",
+              "drone-what-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "drone-own-1",
+              "drone-end-1"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "drone-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "drone-boss-3",
+              "drone-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "facts",
+          "count": 4
+        },
+        {
+          "pool": "craft",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "facts",
+          "count": 3
+        },
+        {
+          "pool": "craft",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

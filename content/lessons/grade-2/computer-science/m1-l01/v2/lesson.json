@@ -1,0 +1,1401 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m1-l01",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 1,
+  "title": "Sprocket Lab Parts: What Is Hardware?",
+  "skillId": "g2.computer-science.co.hardware_characteristics",
+  "standard": "computer-science/SC.2.CO.1.1",
+  "prerequisites": [],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "carrom-puck-striker",
+    "version": 1,
+    "manifestSha256": "9f869c6cfcdcb0896bf6abc560f2ab4d76e67fd1437e2113c14b9d5debf2d4da",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beep-boop! Welcome to Sprocket Lab, where Beeper the robot helper builds and tests machines. The lab has a computer, a tablet and a printer. Beeper wants to know what every part is and what it does. You do not need to play any game for this lesson. At the end, you will try it for real: with a grown-up beside you, you will use a computer, laptop or tablet to find and open a program."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell what hardware is, sort hardware into input devices and output devices, and say what a part does. With a grown-up watching, I can use a mouse, keyboard or touch screen to find, navigate to and launch a program on a real computer or tablet."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "A computer is a machine that follows instructions. Laptops, tablets and phones are computers too.",
+          "You may have seen people use computers at home, at school or at the library."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Hardware",
+        "meaning": "The physical parts of a computer: the parts you can see and touch, and the parts hidden inside it."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Input device",
+        "meaning": "Hardware that sends information into the computer, such as a keyboard or a mouse."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Output device",
+        "meaning": "Hardware that shows or plays information coming out of the computer, such as a monitor or speakers."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Program",
+        "meaning": "Instructions that tell a computer what to do. A game or a drawing app is a program."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Icon",
+        "meaning": "A small picture on the screen that stands for a program."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Pointer",
+        "meaning": "The small arrow on the screen that moves when you move the mouse."
+      },
+      {
+        "id": "g-word7",
+        "kind": "vocabulary",
+        "term": "Navigate",
+        "meaning": "To move around the screen to find what you want."
+      },
+      {
+        "id": "g-word8",
+        "kind": "vocabulary",
+        "term": "Launch",
+        "meaning": "To start a program so that it opens."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil and a grown-up. For the device mission, you also need a computer, laptop or tablet that your grown-up chooses, at home, at a library or at school. If none is available, your grown-up will walk you through the steps instead."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Hardware: The Parts of a Computer You Can Touch"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Hardware is real and physical. A keyboard, a mouse, a monitor, speakers and a printer are all hardware. You can see them and touch them. They have a size and a shape, and they can break if they fall. Some hardware is hidden inside the computer, like the battery and the chips that do the computer's work. Hidden parts are hardware too."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A program is not hardware. A game, a drawing app or a video runs on the computer. You can see it on the screen, but you cannot hold it in your hand. The screen is hardware. The game on the screen is not. (Programs are also called software. You will learn more about software in another lesson.)"
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Input devices send information in. When you press a key on the keyboard, move or click the mouse, or tap a touch screen, you give the computer information. The information goes in."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Output devices send information out to you. The monitor (the computer's screen) shows words and pictures. Speakers play sounds. A printer puts words and pictures on paper. The information comes out."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. A touch screen does both jobs. When you tap it, it is an input device. When it shows you pictures, it is an output device."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Input (goes in): keyboard, mouse, touch screen when you tap it.",
+          "Output (comes out): monitor, speakers, printer, touch screen when it shows pictures."
+        ]
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Use hardware to find, navigate and launch a program. Find the program's icon on the screen. Navigate to it: with a mouse, slide the mouse to move the pointer; on a tablet, swipe with your finger to see more icons. Launch it: click the icon with the mouse, or tap it on a touch screen, and the program opens."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Is it hardware? Beeper finds a mouse on the desk and a drawing app on the screen."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Ask: can I touch it? I can pick up the mouse. I can see the drawing app, but I cannot pick it up."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Ask: is it a part of a computer? The mouse connects to the computer, with a wire or without one."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "So the mouse is hardware. The drawing app is a program, not hardware."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: Hardware is a part of a computer that you can touch. Something you only see on the screen is not hardware, but the screen itself is."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Input or output? Beeper looks at the keyboard and the speakers."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Ask: does the information go into the computer, or does it come out to me?"
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Keyboard: when I press the B key, the letter B goes into the computer. The keyboard is an input device."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Speakers: the computer sends music out to my ears. Speakers are output devices."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: Input goes in from you. Output comes out to you."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Find and launch a program. Beeper wants to open the drawing program on the lab computer."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Find: look at the monitor for the drawing program's icon."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Navigate: slide the mouse until the pointer is on the icon."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Launch: click the mouse button. On many computers you click two times quickly. This is called a double-click."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "The drawing program opens, and the monitor shows it."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: The mouse, an input device, tells the computer what you want. The monitor, an output device, shows you what happened."
+      },
+      {
+        "id": "w3-alt",
+        "kind": "text",
+        "text": "Another way, on a tablet: find the icon, swipe to see more icons if you need to, then tap the icon once with your finger."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which one is hardware?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A drawing app"
+          },
+          {
+            "id": "o2",
+            "label": "A printer"
+          },
+          {
+            "id": "o3",
+            "label": "A video of a cat dancing"
+          }
+        ]
+      },
+      "hint": "Hardware is a part of a computer that you can touch. Which one could you pick up with your hands?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Beeper clicks the mouse button to choose a color. What kind of hardware is the mouse?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An output device"
+          },
+          {
+            "id": "o2",
+            "label": "Not hardware"
+          },
+          {
+            "id": "o3",
+            "label": "An input device"
+          }
+        ]
+      },
+      "hint": "Does the click go into the computer, or come out to you?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "The lab computer plays a song. Which part lets Beeper hear it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The speakers"
+          },
+          {
+            "id": "o2",
+            "label": "The mouse"
+          },
+          {
+            "id": "o3",
+            "label": "The keyboard"
+          }
+        ]
+      },
+      "hint": "Which part makes sound?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Beeper sees the icon for a puzzle program on the monitor. How can Beeper open it with the mouse?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Click on an empty part of the screen"
+          },
+          {
+            "id": "o2",
+            "label": "Move the pointer onto the icon, then click it"
+          },
+          {
+            "id": "o3",
+            "label": "Turn the monitor around"
+          }
+        ]
+      },
+      "hint": "Point, then click."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each one that is hardware.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A microphone"
+          },
+          {
+            "id": "o2",
+            "label": "A game app"
+          },
+          {
+            "id": "o3",
+            "label": "A tablet's battery"
+          },
+          {
+            "id": "o4",
+            "label": "A song you hear"
+          },
+          {
+            "id": "o5",
+            "label": "A computer screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A microphone picks up your voice so the computer can record it. What kind of hardware is a microphone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An output device"
+          },
+          {
+            "id": "o2",
+            "label": "An input device"
+          },
+          {
+            "id": "o3",
+            "label": "Not hardware"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Sam drew a robot on the computer. He wants a copy on paper to hang on the wall. Which hardware does that job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The speakers"
+          },
+          {
+            "id": "o2",
+            "label": "The mouse"
+          },
+          {
+            "id": "o3",
+            "label": "The printer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Beeper wants to open the music program on the lab computer. Number the steps in the order Beeper does them.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Click the music program's icon.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Find the music program's icon on the monitor.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) The music program opens on the monitor.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Slide the mouse until the pointer is on the icon.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which part is both an input device and an output device?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The keyboard"
+          },
+          {
+            "id": "o2",
+            "label": "The speakers"
+          },
+          {
+            "id": "o3",
+            "label": "The printer"
+          },
+          {
+            "id": "o4",
+            "label": "The touch screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Ana wants to open a game on a tablet. Its icon is not on the first page of icons. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Swipe across the screen to see more icons"
+          },
+          {
+            "id": "o2",
+            "label": "Turn the tablet off"
+          },
+          {
+            "id": "o3",
+            "label": "Tap the clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Beeper says, \"The cartoon video on the screen is hardware, because I can see it.\" Is Beeper right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Anything you can see on a screen is hardware."
+          },
+          {
+            "id": "o2",
+            "label": "No. The video is not hardware, but the screen is."
+          },
+          {
+            "id": "o3",
+            "label": "No. The screen and the video are both not hardware."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Ravi slides the mouse to the left on the desk. What happens on the monitor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The printer starts printing"
+          },
+          {
+            "id": "o2",
+            "label": "The sound gets louder"
+          },
+          {
+            "id": "o3",
+            "label": "The pointer moves to the left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Beeper's lab computer has these parts: a keyboard, a mouse, a monitor, a microphone, a printer and speakers. How many of these parts are input devices? Then explain how you can tell whether a part is an input device or an output device. Use one part as an example.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Number of input devices",
+        "writtenLabel": "How I can tell input from output, with one example"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Invent a new piece of hardware for Sprocket Lab. Give it a name. Tell what job it does, and tell whether it is an input device, an output device or both.",
+      "data": {}
+    },
+    {
+      "id": "c-hw-cable",
+      "type": "choose-one",
+      "prompt": "Mo is packing a bag for a trip. Which of these is a piece of hardware he can put in the bag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spelling app"
+          },
+          {
+            "id": "o2",
+            "label": "A photo saved on his tablet"
+          },
+          {
+            "id": "o3",
+            "label": "A charging cable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-hw-fan",
+      "type": "choose-one",
+      "prompt": "Inside many desktop computers there is a small fan that keeps the parts cool. You cannot see it from outside. Is the fan hardware?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, because hardware must be on the outside"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, because it is a real part of the computer"
+          },
+          {
+            "id": "o3",
+            "label": "No, because it is a program"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-hw-key",
+      "type": "choose-one",
+      "prompt": "One key came off Grandpa's old keyboard. Which sentence is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A piece of hardware broke"
+          },
+          {
+            "id": "o2",
+            "label": "A program came off"
+          },
+          {
+            "id": "o3",
+            "label": "Hardware can never break"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-hw-typed",
+      "type": "choose-one",
+      "prompt": "Which of these is NOT hardware?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A webcam"
+          },
+          {
+            "id": "o2",
+            "label": "The story Mia typed, shown on the screen"
+          },
+          {
+            "id": "o3",
+            "label": "A computer mouse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-io-scanner",
+      "type": "choose-one",
+      "prompt": "A scanner copies a paper drawing into the computer. Then you can see the drawing on the screen. What kind of hardware is the scanner?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An input device"
+          },
+          {
+            "id": "o2",
+            "label": "Not hardware"
+          },
+          {
+            "id": "o3",
+            "label": "An output device"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-io-controller",
+      "type": "choose-one",
+      "prompt": "A game controller has buttons. You press them to make a character jump in a game. What kind of hardware is the game controller?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Not hardware"
+          },
+          {
+            "id": "o2",
+            "label": "An output device"
+          },
+          {
+            "id": "o3",
+            "label": "An input device"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-io-projector",
+      "type": "choose-one",
+      "prompt": "A projector shows the computer's pictures big on a wall, so a whole class can see them. What kind of hardware is the projector?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An output device"
+          },
+          {
+            "id": "o2",
+            "label": "An input device"
+          },
+          {
+            "id": "o3",
+            "label": "Not hardware"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-io-3d",
+      "type": "choose-one",
+      "prompt": "A 3D printer makes a small plastic toy from a design on the computer. What kind of hardware is the 3D printer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An input device"
+          },
+          {
+            "id": "o2",
+            "label": "An output device"
+          },
+          {
+            "id": "o3",
+            "label": "Not hardware"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-job-camera",
+      "type": "choose-one",
+      "prompt": "Beeper wants to take a photo of a new invention with the tablet. Which part of the tablet does that job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The speakers"
+          },
+          {
+            "id": "o2",
+            "label": "The microphone"
+          },
+          {
+            "id": "o3",
+            "label": "The camera"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-job-headphones",
+      "type": "choose-one",
+      "prompt": "Ben wants to listen to a story on the tablet without waking his baby sister. Which hardware should he use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Headphones"
+          },
+          {
+            "id": "o2",
+            "label": "A printer"
+          },
+          {
+            "id": "o3",
+            "label": "A keyboard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-job-battery",
+      "type": "choose-one",
+      "prompt": "Which part keeps a tablet working when it is not plugged in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The screen"
+          },
+          {
+            "id": "o2",
+            "label": "The battery"
+          },
+          {
+            "id": "o3",
+            "label": "The speakers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-job-power",
+      "type": "choose-one",
+      "prompt": "Which part do you press to turn on a laptop that is off?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The speakers"
+          },
+          {
+            "id": "o2",
+            "label": "The charging cable"
+          },
+          {
+            "id": "o3",
+            "label": "The power button"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-use-touchpad",
+      "type": "choose-one",
+      "prompt": "Ella's laptop has no mouse. Below the keys there is a flat touchpad. How can she open the drawing app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Move the pointer with the touchpad, then click the icon"
+          },
+          {
+            "id": "o2",
+            "label": "Tap the speakers two times"
+          },
+          {
+            "id": "o3",
+            "label": "Close the laptop and open it again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-use-arrow",
+      "type": "choose-one",
+      "prompt": "On Kai's computer, the arrow keys move a box from one program to the next in a list. The program Kai wants is just below the box. Which key should he press?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The up arrow key"
+          },
+          {
+            "id": "o2",
+            "label": "The down arrow key"
+          },
+          {
+            "id": "o3",
+            "label": "The space bar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-use-scroll",
+      "type": "choose-one",
+      "prompt": "Nia is reading a long page about robots. She wants to see the part lower on the page. Which hardware can help her scroll down?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The wheel on the mouse"
+          },
+          {
+            "id": "o2",
+            "label": "The printer"
+          },
+          {
+            "id": "o3",
+            "label": "The speakers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-use-remote",
+      "type": "choose-one",
+      "prompt": "A smart TV has apps, like a small computer. Which hardware can you use to move from one app icon to the next from across the room?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The TV's power cord"
+          },
+          {
+            "id": "o2",
+            "label": "The arrow buttons on the remote control"
+          },
+          {
+            "id": "o3",
+            "label": "The TV's speakers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-tut",
+      "type": "choose-one",
+      "prompt": "Beeper holds a keyboard in both hands. Is the keyboard hardware?",
+      "hint": "Can Beeper touch it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, it is a part you can touch"
+          },
+          {
+            "id": "o2",
+            "label": "No, it is a program"
+          },
+          {
+            "id": "o3",
+            "label": "No, it is an icon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-hw-1",
+      "type": "choose-one",
+      "prompt": "Which one is a program, not hardware?",
+      "hint": "Which one can you not hold in your hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A monitor"
+          },
+          {
+            "id": "o2",
+            "label": "A drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "A mouse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-hw-2",
+      "type": "number-entry",
+      "prompt": "Beeper sees a mouse, a game on the screen, a printer and speakers. How many of the four are hardware?",
+      "hint": "Count the parts you can touch. A game is a program.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "puck-io-1",
+      "type": "choose-one",
+      "prompt": "A monitor shows words and pictures. What kind of hardware is it?",
+      "hint": "Does the information go into the computer or come out to you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An input device"
+          },
+          {
+            "id": "o2",
+            "label": "An output device"
+          },
+          {
+            "id": "o3",
+            "label": "A program"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-io-2",
+      "type": "choose-one",
+      "prompt": "When does a touch screen work as an input device?",
+      "hint": "Input goes into the computer.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "When you tap it"
+          },
+          {
+            "id": "o2",
+            "label": "When it shows you pictures"
+          },
+          {
+            "id": "o3",
+            "label": "When it is turned off"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-boss-1",
+      "type": "number-entry",
+      "prompt": "A lab desk has a keyboard, a mouse, a monitor and speakers. How many of them are input devices?",
+      "hint": "Input devices send information into the computer. Which ones do you press or move?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "puck-boss-2",
+      "type": "choose-one",
+      "prompt": "Speakers play a song. Which way does the information go?",
+      "hint": "You hear the song with your ears.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Into the computer"
+          },
+          {
+            "id": "o2",
+            "label": "Out to you"
+          },
+          {
+            "id": "o3",
+            "label": "It does not move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-nav-1",
+      "type": "choose-one",
+      "prompt": "What is the small arrow on the screen that moves when you move the mouse?",
+      "hint": "It points at things on the screen.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pointer"
+          },
+          {
+            "id": "o2",
+            "label": "The icon"
+          },
+          {
+            "id": "o3",
+            "label": "The printer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-nav-2",
+      "type": "choose-one",
+      "prompt": "On a tablet, how do you launch a program?",
+      "hint": "Think about how your finger can select a picture on the screen.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shake the tablet"
+          },
+          {
+            "id": "o2",
+            "label": "Swipe its icon off the screen"
+          },
+          {
+            "id": "o3",
+            "label": "Tap its icon once with your finger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-job-1",
+      "type": "choose-one",
+      "prompt": "A printer puts a picture on paper. What kind of hardware is a printer?",
+      "hint": "The picture comes out of the computer onto paper.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An output device"
+          },
+          {
+            "id": "o2",
+            "label": "An input device"
+          },
+          {
+            "id": "o3",
+            "label": "It is not hardware"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-job-2",
+      "type": "choose-one",
+      "prompt": "Find, navigate, launch. What does Beeper do in the navigate step with a mouse?",
+      "hint": "To navigate is to move around the screen.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look at the monitor for the icon"
+          },
+          {
+            "id": "o2",
+            "label": "Click the mouse button"
+          },
+          {
+            "id": "o3",
+            "label": "Slide the mouse until the pointer is on the icon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-bonus-1",
+      "type": "choose-one",
+      "prompt": "What is an icon?",
+      "hint": "You click or tap it to open a program.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A part inside the computer"
+          },
+          {
+            "id": "o2",
+            "label": "A small picture that stands for a program"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of cable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-bonus-2",
+      "type": "choose-one",
+      "prompt": "What does launch mean?",
+      "hint": "It is what happens when you tap an icon.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To turn the computer off"
+          },
+          {
+            "id": "o2",
+            "label": "To clean the screen"
+          },
+          {
+            "id": "o3",
+            "label": "To start a program so that it opens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is a program?",
+      "hint": "A game and a drawing app are two of them. You cannot hold one.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Instructions that tell a computer what to do"
+          },
+          {
+            "id": "o2",
+            "label": "A part you can hold in your hand"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-bonus-4",
+      "type": "choose-one",
+      "prompt": "What does navigate mean?",
+      "hint": "It is the step between find and launch.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To print a picture"
+          },
+          {
+            "id": "o2",
+            "label": "To move around the screen to find what you want"
+          },
+          {
+            "id": "o3",
+            "label": "To type a letter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puck-boss-3",
+      "type": "number-entry",
+      "prompt": "Beeper double-clicks an icon to open a program. How many quick clicks does Beeper make?",
+      "hint": "Think of what double means, as in a double scoop.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "puck-boss-4",
+      "type": "choose-one",
+      "prompt": "Beeper clicks an icon with the mouse, and the monitor shows the program. Which one is the output device?",
+      "hint": "An output device shows or plays something for you.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The mouse"
+          },
+          {
+            "id": "o2",
+            "label": "The icon"
+          },
+          {
+            "id": "o3",
+            "label": "The monitor"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "hardware": [
+      "c-hw-cable",
+      "c-hw-fan",
+      "c-hw-key",
+      "c-hw-typed"
+    ],
+    "input-output": [
+      "c-io-scanner",
+      "c-io-controller",
+      "c-io-projector",
+      "c-io-3d"
+    ],
+    "jobs": [
+      "c-job-camera",
+      "c-job-headphones",
+      "c-job-battery",
+      "c-job-power"
+    ],
+    "using": [
+      "c-use-touchpad",
+      "c-use-arrow",
+      "c-use-scroll",
+      "c-use-remote"
+    ],
+    "puck-bonus": [
+      "puck-bonus-1",
+      "puck-bonus-2",
+      "puck-bonus-3",
+      "puck-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "puck-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "puck-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "puck-hw-1",
+              "puck-hw-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "puck-io-1",
+              "puck-io-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "puck-boss-1",
+              "puck-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "puck-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "puck-nav-1",
+              "puck-nav-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "puck-job-1",
+              "puck-job-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "puck-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "puck-boss-3",
+              "puck-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "hardware",
+          "count": 2
+        },
+        {
+          "pool": "input-output",
+          "count": 2
+        },
+        {
+          "pool": "jobs",
+          "count": 2
+        },
+        {
+          "pool": "using",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "hardware",
+          "count": 1
+        },
+        {
+          "pool": "input-output",
+          "count": 1
+        },
+        {
+          "pool": "jobs",
+          "count": 1
+        },
+        {
+          "pool": "using",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

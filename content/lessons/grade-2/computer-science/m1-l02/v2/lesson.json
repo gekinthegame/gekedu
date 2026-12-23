@@ -1,0 +1,1433 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/computer-science/m1-l02",
+  "version": 2,
+  "grade": 2,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 2,
+  "title": "Handle with Care: Looking After Devices",
+  "skillId": "g2.computer-science.co.handle_devices_properly",
+  "standard": "computer-science/SC.2.CO.1.2",
+  "prerequisites": [
+    "computer-science/SC.2.CO.1.1"
+  ],
+  "habits": [
+    "computer-science/SC.K12.CTR.3.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "sky-tile-stepping-obby",
+    "version": 1,
+    "manifestSha256": "2b49f071b1be6154356e1095b34b2965e934cb12026417d6dc3a5f0c3be8c360",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beep-boop! Beeper the robot helper looks after every machine in Sprocket Lab. A laptop or a tablet is hardware, and hardware can break. Beeper wants you to learn how to handle a device so it stays safe and keeps working. You do not need to play any game for this lesson. At the end, you will show a grown-up, with a real device, how you carry it, use it and put it away."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell how to carry, use, charge and put away a computer or tablet with care, and what to keep away from it. With a grown-up watching, I can show each step with a real device."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "Hardware is the parts of a computer that you can touch. A laptop, a tablet, a keyboard, a mouse and a charging cable are all hardware.",
+          "Hardware has a size and a shape, and it can break if it falls."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Device",
+        "meaning": "A computer you can use, such as a laptop, a tablet or a phone."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Handle",
+        "meaning": "To hold, carry and use something with your hands."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Charge",
+        "meaning": "To fill a device's battery with power through its charging cable."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Plug",
+        "meaning": "The hard end of a cable. It fits into the device or into the wall."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Lid",
+        "meaning": "The top half of a laptop. It holds the screen and folds down to close."
+      },
+      {
+        "id": "g-word6",
+        "kind": "vocabulary",
+        "term": "Shut down",
+        "meaning": "To turn a device off the right way, so it can finish its work first."
+      },
+      {
+        "id": "g-word7",
+        "kind": "vocabulary",
+        "term": "Magnet",
+        "meaning": "Something that pulls some metals toward it, such as a magnet on a refrigerator door."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: A pencil and a grown-up. For the device mission, you also need a laptop or tablet that your grown-up chooses, at home, at a library or at school. If none is available, your grown-up will have you practice with a big book instead."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Six Ways to Take Care of a Device"
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Get ready first. Wash and dry your hands. Sticky or wet fingers leave a mess on the screen and the keys. Put food and drinks on another table, far from the device. Water, juice and crumbs can get inside and break the hidden parts. Keep magnets away too. A magnet close to a laptop can make its screen go dark when you do not expect it, and it may harm other parts."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Carry it with two hands. Close a laptop before you carry it. Close a tablet's cover, if it has one. Hold the device flat against your body with both hands. Walk. Do not run. Carry only the device, with nothing else in your hands. Never lift a laptop by its screen. On stairs, ask a grown-up to carry it, so you have a hand for the rail."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Give it a safe spot. Set the device down gently on a flat table, away from the edge. Do not leave it on the floor, on a chair or on a bed, where someone could step on it or sit on it. Keep it out of the hot sun too. Heat is bad for a device."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Use gentle fingers. Tap the screen and press the keys softly. Banging does not make a computer go faster. Keep pencils, toys and other things off the screen and the keys."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Take care of the cable. To take a cable out, hold the hard plug and pull it straight out. Do not pull on the cord. Keep the cord where nobody will trip on it. A grown-up puts plugs into the wall and takes them out."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Finish the right way. When you are done, shut the device down or put it to sleep the way your grown-up shows you. Look at the keys before you close a laptop: nothing should be on them. Close the lid slowly with two hands. Then put the device back in its safe place."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Do: clean, dry hands; two hands to carry; a flat table; gentle taps; hold the plug; shut down, then close.",
+          "Do not: eat or drink near it; put a magnet on it or near it; run with it; lift it by the screen; pull the cord; slam the lid."
+        ]
+      },
+      {
+        "id": "t-help",
+        "kind": "text",
+        "text": "If something goes wrong, stop and tell a grown-up right away. A spill, a drop or a crack is not a secret to keep. Telling fast helps the grown-up fix it and keeps you safe."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Moving the lab laptop. Beeper needs to take the open laptop from the workbench to the big table."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Get it ready: check that nothing is on the keys. Close the lid slowly with two hands."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Take out the charging cable. Hold the plug and pull it straight out."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Pick the laptop up with two hands and hold it flat against your body."
+      },
+      {
+        "id": "w1-s4",
+        "kind": "step",
+        "text": "Walk to the big table. Set the laptop down gently, away from the edge."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: A closed laptop held with two hands is hard to drop. Walking keeps you from tripping. A spot away from the edge keeps the laptop from being knocked off."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Snack time. Beeper's friend Ana is drawing on the tablet. Her snack and her juice are ready."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Ask: can food or a drink get on the device? Yes, if they are next to it."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Choose: finish with the tablet first, or put it away, and then eat at another table."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "After the snack, wash and dry your hands before you touch the tablet again."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: A spill cannot reach a device that is far away. Clean, dry hands keep the screen clear and the inside parts dry."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: All done. Beeper has finished typing on the lab laptop."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Shut the laptop down the way the grown-up showed: choose Shut down on the screen and wait."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Look at the keys. A pencil is lying on them. Take the pencil off."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Close the lid slowly with two hands."
+      },
+      {
+        "id": "w3-s4",
+        "kind": "step",
+        "text": "Carry the laptop with two hands to its shelf."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: Shutting down lets the computer finish its work. A pencil left on the keys can crack the screen when the lid closes."
+      },
+      {
+        "id": "w3-alt",
+        "kind": "text",
+        "text": "Another way, on a tablet: press the button on the side one time to put the screen to sleep, close its cover if it has one, and put the tablet on its shelf."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Beeper is going to use the lab tablet. What should Beeper have first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bring a snack to eat next to the tablet"
+          },
+          {
+            "id": "o2",
+            "label": "Clean and dry hands"
+          },
+          {
+            "id": "o3",
+            "label": "Shake the tablet to wake it up"
+          }
+        ]
+      },
+      "hint": "Sticky or wet fingers are bad for a screen. What fixes that before you start?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which is the safe way to carry a laptop across the room?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Closed, with two hands, walking"
+          },
+          {
+            "id": "o2",
+            "label": "Open, held by the screen"
+          },
+          {
+            "id": "o3",
+            "label": "Under one arm, running"
+          }
+        ]
+      },
+      "hint": "How many hands? Walk or run?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Ana has a cup of juice. She wants to play on the tablet. Where should the cup go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Next to the tablet, so it is close to her"
+          },
+          {
+            "id": "o2",
+            "label": "On top of the tablet"
+          },
+          {
+            "id": "o3",
+            "label": "On another table, far away"
+          }
+        ]
+      },
+      "hint": "Where can a spill not reach the tablet?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "The charging cable is in the side of the laptop. How do you take it out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pull hard on the cord"
+          },
+          {
+            "id": "o2",
+            "label": "Hold the plug and pull it straight out"
+          },
+          {
+            "id": "o3",
+            "label": "Walk away with the laptop until it pops out"
+          }
+        ]
+      },
+      "hint": "Hold the hard end."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-many",
+      "prompt": "Choose each one that takes good care of a device.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Washing and drying your hands first"
+          },
+          {
+            "id": "o2",
+            "label": "Eating chips over the keyboard"
+          },
+          {
+            "id": "o3",
+            "label": "Carrying it with two hands"
+          },
+          {
+            "id": "o4",
+            "label": "Setting it on a flat table away from the edge"
+          },
+          {
+            "id": "o5",
+            "label": "Slamming the lid shut"
+          },
+          {
+            "id": "o6",
+            "label": "Keeping magnets away from it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Sam wants to move an open laptop to another desk. What should he do before he picks it up?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Close the lid"
+          },
+          {
+            "id": "o2",
+            "label": "Turn the sound up"
+          },
+          {
+            "id": "o3",
+            "label": "Put a book on the keys"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Where is the safest place to leave a tablet when you are done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On the floor by the door"
+          },
+          {
+            "id": "o2",
+            "label": "On a chair"
+          },
+          {
+            "id": "o3",
+            "label": "On its shelf or a flat table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "multi-field",
+      "prompt": "Beeper is done with the lab laptop. Number the steps in the order Beeper does them.",
+      "data": {
+        "fields": [
+          {
+            "id": "a",
+            "label": "(a) Close the lid slowly with two hands.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "b",
+            "label": "(b) Shut down the laptop.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "c",
+            "label": "(c) Carry the laptop to its shelf with two hands.",
+            "kind": "number",
+            "maxDigits": 1
+          },
+          {
+            "id": "d",
+            "label": "(d) Check that nothing is on the keys.",
+            "kind": "number",
+            "maxDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Ravi presses a key, and the laptop is slow. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bang on the keys until it goes faster"
+          },
+          {
+            "id": "o2",
+            "label": "Wait, then ask a grown-up"
+          },
+          {
+            "id": "o3",
+            "label": "Shake the laptop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Mia spills a little water on the table next to a tablet. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell a grown-up right away"
+          },
+          {
+            "id": "o2",
+            "label": "Keep playing and hope it dries"
+          },
+          {
+            "id": "o3",
+            "label": "Hide the tablet under a pillow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Beeper says, \"I can carry the laptop by its screen. The screen is like a handle.\" Is Beeper right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. The screen is the strongest part."
+          },
+          {
+            "id": "o2",
+            "label": "Yes, if Beeper runs fast."
+          },
+          {
+            "id": "o3",
+            "label": "No. Close the laptop and hold it with two hands."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Kai has a strong magnet toy. Where should it stay while he uses the laptop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On the laptop's lid, so he can find it"
+          },
+          {
+            "id": "o2",
+            "label": "Far from the laptop"
+          },
+          {
+            "id": "o3",
+            "label": "Stuck to the side of the screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Beeper watches five friends in the lab. Sam carries the laptop with two hands. Ana puts her juice next to the keyboard. Ravi pulls the charging cable out by the cord. Mia dries her hands before she uses the tablet. Kai closes the laptop lid on top of a pencil. How many of the five friends are taking good care of a device? Then pick one friend who is not. Explain what could go wrong and what that friend should do.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Number of friends taking good care",
+        "writtenLabel": "What could go wrong for one friend, and what to do"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make a sign for Sprocket Lab with three rules for taking care of devices. Write each rule in your own words. For one rule, tell why it matters.",
+      "data": {}
+    },
+    {
+      "id": "c-carry-stairs",
+      "type": "choose-one",
+      "prompt": "Leo wants to take the family laptop up the stairs to his room. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask a grown-up to carry it, and hold the rail"
+          },
+          {
+            "id": "o2",
+            "label": "Carry it on his head, with no hands"
+          },
+          {
+            "id": "o3",
+            "label": "Run up fast so the trip is short"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-carry-stack",
+      "type": "choose-one",
+      "prompt": "Nia wants to carry a laptop, a cup of water and a stack of books in one trip. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put the cup on the closed laptop, then lift both"
+          },
+          {
+            "id": "o2",
+            "label": "Carry only the laptop first with two hands"
+          },
+          {
+            "id": "o3",
+            "label": "Hold the laptop under her chin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-carry-pass",
+      "type": "choose-one",
+      "prompt": "Ben is handing a tablet to his sister. When should he let go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "When he is tired of holding it"
+          },
+          {
+            "id": "o2",
+            "label": "When she holds it with two hands, and not before"
+          },
+          {
+            "id": "o3",
+            "label": "As soon as she reaches out for it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-carry-bag",
+      "type": "choose-one",
+      "prompt": "Grandma keeps her laptop in a soft padded case. Why is it good to put the laptop in the case before a car ride?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The case makes the laptop work much faster"
+          },
+          {
+            "id": "o2",
+            "label": "The case charges the battery, like a plug"
+          },
+          {
+            "id": "o3",
+            "label": "The padding protects it from bumps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-away-popcorn",
+      "type": "choose-one",
+      "prompt": "It is movie night. Zoe wants to watch on the tablet and eat popcorn. What takes good care of the tablet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wipe her buttery fingers on the screen"
+          },
+          {
+            "id": "o2",
+            "label": "Hold the bowl right over the tablet"
+          },
+          {
+            "id": "o3",
+            "label": "Keep the bowl away, and wipe her hands first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-away-sink",
+      "type": "choose-one",
+      "prompt": "Omar's hands are still wet from the sink. He wants to type on the laptop. What should he do first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Type faster so that the keys get dry"
+          },
+          {
+            "id": "o2",
+            "label": "Dry his hands all the way"
+          },
+          {
+            "id": "o3",
+            "label": "Shake the water off, right over the keys"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-away-rain",
+      "type": "choose-one",
+      "prompt": "Lily is using a tablet outside. It starts to rain. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep playing in the rain, because rain is only water"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it out on the wet grass by the swings"
+          },
+          {
+            "id": "o3",
+            "label": "Take the tablet inside to a dry place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-away-clip",
+      "type": "choose-one",
+      "prompt": "A magnet clip holds Pia's drawings together. She wants to rest the stack on the closed laptop. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put the stack down away from the laptop"
+          },
+          {
+            "id": "o2",
+            "label": "Stick the clip to the laptop's screen"
+          },
+          {
+            "id": "o3",
+            "label": "Rest the stack on the laptop, clip side down"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cable-hang",
+      "type": "choose-one",
+      "prompt": "Ida picks up her tablet by its charging cable and lets the tablet hang. Why is that a problem?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It is fine if she walks slowly"
+          },
+          {
+            "id": "o2",
+            "label": "The tablet will charge too slowly"
+          },
+          {
+            "id": "o3",
+            "label": "The tablet can fall, and the cable can break"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cable-wall",
+      "type": "choose-one",
+      "prompt": "The charger needs to go into the wall. Who should plug it into the wall?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Anybody at all who can reach the outlet"
+          },
+          {
+            "id": "o2",
+            "label": "A grown-up in the family"
+          },
+          {
+            "id": "o3",
+            "label": "The youngest child, because small hands fit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cable-frayed",
+      "type": "choose-one",
+      "prompt": "Theo sees that a charging cord is torn, and wires are showing. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave it alone, and tell a grown-up"
+          },
+          {
+            "id": "o2",
+            "label": "Keep using it, but gently"
+          },
+          {
+            "id": "o3",
+            "label": "Wrap tape around it, then plug it in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cable-fit",
+      "type": "choose-one",
+      "prompt": "Ada pushes a plug into her tablet. It does not go in. What should she do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Push as hard as she can until it goes in"
+          },
+          {
+            "id": "o2",
+            "label": "Stop pushing and ask a grown-up to take a look at the plug"
+          },
+          {
+            "id": "o3",
+            "label": "Tap the plug with a toy to knock it in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-toy",
+      "type": "choose-one",
+      "prompt": "Max is ready to close his laptop. A small toy car is sitting on the keys. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Push the lid down harder, until it shuts"
+          },
+          {
+            "id": "o2",
+            "label": "Take the toy car off the keys"
+          },
+          {
+            "id": "o3",
+            "label": "Close the lid on top of the toy car"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-saving",
+      "type": "choose-one",
+      "prompt": "Eli's picture is still saving on the family computer. He wants to turn the computer off. What should he do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wait until it has saved, then shut it down"
+          },
+          {
+            "id": "o2",
+            "label": "Pull the plug out of the wall"
+          },
+          {
+            "id": "o3",
+            "label": "Hold the power button until it goes dark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-sun",
+      "type": "choose-one",
+      "prompt": "Where should Ivy leave the tablet when she is done at the park?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "In its bag, in the shade"
+          },
+          {
+            "id": "o2",
+            "label": "On the slide, where everyone can see it"
+          },
+          {
+            "id": "o3",
+            "label": "On the hot car seat, in the bright sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end-couch",
+      "type": "choose-one",
+      "prompt": "Noah is done reading on a tablet. He is sitting on the couch. What should he do with the tablet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave it under a couch pillow"
+          },
+          {
+            "id": "o2",
+            "label": "Put it back on its shelf or table"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it down on the floor, right by his feet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-tut",
+      "type": "number-entry",
+      "prompt": "Beeper will carry a laptop across the lab. How many hands should Beeper use?",
+      "hint": "One hand can slip.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "tile-ready-1",
+      "type": "choose-one",
+      "prompt": "Why should food and drinks stay far from a device?",
+      "hint": "Think about what happens when a cup tips over.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food makes a device slow"
+          },
+          {
+            "id": "o2",
+            "label": "Spills and crumbs can get inside it"
+          },
+          {
+            "id": "o3",
+            "label": "A device needs the whole table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-ready-2",
+      "type": "choose-one",
+      "prompt": "Which of these should stay away from a device?",
+      "hint": "Two of these are good for a device.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A magnet"
+          },
+          {
+            "id": "o2",
+            "label": "Clean, dry hands"
+          },
+          {
+            "id": "o3",
+            "label": "A flat table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-carry-1",
+      "type": "choose-one",
+      "prompt": "You are carrying a tablet across the room. How should you move?",
+      "hint": "Go slowly so you do not trip.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Walk"
+          },
+          {
+            "id": "o2",
+            "label": "Run fast"
+          },
+          {
+            "id": "o3",
+            "label": "Hop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-carry-2",
+      "type": "choose-one",
+      "prompt": "What is the right way to hold a device you carry?",
+      "hint": "Hold it close, and never by a thin or breakable part.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "By its screen"
+          },
+          {
+            "id": "o2",
+            "label": "By its charging cable"
+          },
+          {
+            "id": "o3",
+            "label": "Flat against your body with both hands"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-1",
+      "type": "choose-one",
+      "prompt": "Where on a table should a device sit?",
+      "hint": "Think about where it cannot fall off.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Right at the edge"
+          },
+          {
+            "id": "o2",
+            "label": "Half off the table"
+          },
+          {
+            "id": "o3",
+            "label": "Away from the edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-2",
+      "type": "choose-one",
+      "prompt": "Why is the hot sun a bad spot for a device?",
+      "hint": "The sun makes things hot.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heat is bad for a device"
+          },
+          {
+            "id": "o2",
+            "label": "The sun charges it too fast"
+          },
+          {
+            "id": "o3",
+            "label": "The sun makes the keys loud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-use-1",
+      "type": "choose-one",
+      "prompt": "Jo bangs on the keys to make the computer go faster. Does that work?",
+      "hint": "Keys work with a soft press.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, a little"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, every time"
+          },
+          {
+            "id": "o3",
+            "label": "No, banging does not help"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-use-2",
+      "type": "choose-one",
+      "prompt": "How should you tap a screen?",
+      "hint": "A screen is glass.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Softly"
+          },
+          {
+            "id": "o2",
+            "label": "As hard as you can"
+          },
+          {
+            "id": "o3",
+            "label": "With a pencil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-end-1",
+      "type": "choose-one",
+      "prompt": "Beeper is done typing on the laptop. What comes first?",
+      "hint": "The laptop is still on.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Close the lid"
+          },
+          {
+            "id": "o2",
+            "label": "Shut the laptop down"
+          },
+          {
+            "id": "o3",
+            "label": "Carry it to its shelf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-end-2",
+      "type": "choose-one",
+      "prompt": "How should you close a laptop lid?",
+      "hint": "Be gentle with the lid.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fast, with one finger"
+          },
+          {
+            "id": "o2",
+            "label": "With a hard push"
+          },
+          {
+            "id": "o3",
+            "label": "Slowly, with two hands"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-1",
+      "type": "choose-one",
+      "prompt": "What does charge mean?",
+      "hint": "You do it with a cable when the battery is low.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To fill a device's battery with power"
+          },
+          {
+            "id": "o2",
+            "label": "To carry a device"
+          },
+          {
+            "id": "o3",
+            "label": "To clean a device"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-2",
+      "type": "choose-one",
+      "prompt": "What is a plug?",
+      "hint": "It goes into the wall or into the device.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The top half of a laptop"
+          },
+          {
+            "id": "o2",
+            "label": "The hard end of a cable"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-3",
+      "type": "choose-one",
+      "prompt": "What is the lid of a laptop?",
+      "hint": "You open it to see the screen.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Its charging cable"
+          },
+          {
+            "id": "o2",
+            "label": "Its keys"
+          },
+          {
+            "id": "o3",
+            "label": "The top half, which holds the screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-bonus-4",
+      "type": "choose-one",
+      "prompt": "What does shut down mean?",
+      "hint": "You do it when you are done with a device.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To carry a device"
+          },
+          {
+            "id": "o2",
+            "label": "To turn a device off the right way"
+          },
+          {
+            "id": "o3",
+            "label": "To make the screen bright"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-3",
+      "type": "choose-one",
+      "prompt": "A pencil is lying on the keys of a laptop. What can happen if the lid closes on it?",
+      "hint": "The lid holds the screen, and a pencil is hard.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The screen can crack"
+          },
+          {
+            "id": "o2",
+            "label": "The pencil gets sharper"
+          },
+          {
+            "id": "o3",
+            "label": "Nothing at all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tile-boss-4",
+      "type": "choose-one",
+      "prompt": "Tia drops a tablet and sees a crack in it. What should she do?",
+      "hint": "A cracked device needs help from someone older.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hide the tablet"
+          },
+          {
+            "id": "o2",
+            "label": "Tell a grown-up right away"
+          },
+          {
+            "id": "o3",
+            "label": "Keep on using it"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "carrying": [
+      "c-carry-stairs",
+      "c-carry-stack",
+      "c-carry-pass",
+      "c-carry-bag"
+    ],
+    "keep-away": [
+      "c-away-popcorn",
+      "c-away-sink",
+      "c-away-rain",
+      "c-away-clip"
+    ],
+    "cables": [
+      "c-cable-hang",
+      "c-cable-wall",
+      "c-cable-frayed",
+      "c-cable-fit"
+    ],
+    "finishing": [
+      "c-end-toy",
+      "c-end-saving",
+      "c-end-sun",
+      "c-end-couch"
+    ],
+    "tile-bonus": [
+      "tile-bonus-1",
+      "tile-bonus-2",
+      "tile-bonus-3",
+      "tile-bonus-4"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "tile-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "tile-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-ready-1",
+              "tile-ready-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-carry-1",
+              "tile-carry-2"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "tile-boss-1",
+              "tile-boss-2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tile-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-use-1",
+              "tile-use-2"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tile-end-1",
+              "tile-end-2"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "tile-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "tile-boss-3",
+              "tile-boss-4"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "carrying",
+          "count": 2
+        },
+        {
+          "pool": "keep-away",
+          "count": 2
+        },
+        {
+          "pool": "cables",
+          "count": 2
+        },
+        {
+          "pool": "finishing",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "carrying",
+          "count": 1
+        },
+        {
+          "pool": "keep-away",
+          "count": 1
+        },
+        {
+          "pool": "cables",
+          "count": 1
+        },
+        {
+          "pool": "finishing",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

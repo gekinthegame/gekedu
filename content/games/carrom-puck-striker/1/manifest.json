@@ -1,0 +1,152 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "carrom-puck-striker",
+  "version": 1,
+  "title": "Carrom Puck Striker",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "itemTypes": [
+    "choose-one",
+    "number-entry"
+  ],
+  "files": [
+    {
+      "path": "art/boss-hit.png",
+      "bytes": 326343,
+      "sha256": "e516f8f981649e56dd00fcb8746e4e721c97a9892d4a53b00141471767ad8cca",
+      "type": "image/png",
+      "origin": "GEK assets/games/animals/v1/boss-hit.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-idle.png",
+      "bytes": 332754,
+      "sha256": "eb63d2dec95d741b248a9ab14187e4248c2ecc4aa03f9a2d9e773562c2c26642",
+      "type": "image/png",
+      "origin": "GEK assets/games/animals/v1/boss-idle.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-victory.png",
+      "bytes": 330238,
+      "sha256": "3771edde6d7ac456016ed98605971ae4b17586b9204a38d1515849fc2534887b",
+      "type": "image/png",
+      "origin": "GEK assets/games/animals/v1/boss-victory.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-dash.png",
+      "bytes": 161787,
+      "sha256": "f5554d9a0fbaf8271f68001994af205d319811143e1e123c544771e31e3a58b5",
+      "type": "image/png",
+      "origin": "GEK assets/games/animals/v1/guide-dash.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-1.png",
+      "bytes": 198376,
+      "sha256": "42591b58325ab586e158638396c57b7b37c6d58629fbac3b3589348f92b11c41",
+      "type": "image/png",
+      "origin": "GEK assets/games/animals/v1/guide-move-1.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-2.png",
+      "bytes": 182400,
+      "sha256": "b1f969624af50b4461da7e6d624953284ee9e688289397ba1cdb440a1dab7b39",
+      "type": "image/png",
+      "origin": "GEK assets/games/animals/v1/guide-move-2.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-1.webp",
+      "bytes": 208640,
+      "sha256": "cc8b271506520851eaea1c492a8ff2f959dfcf6c7d64a7c5794ec59e27c2fd2d",
+      "type": "image/webp",
+      "origin": "GEK assets/games/animals/v1/stage-1.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-2.webp",
+      "bytes": 202188,
+      "sha256": "7e8b177984d4754f46ec6736dbdc9458d234e85d164809ce4ca72596b6d70147",
+      "type": "image/webp",
+      "origin": "GEK assets/games/animals/v1/stage-2.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-3-boss.webp",
+      "bytes": 272872,
+      "sha256": "ba80a9f4c10d50a71414f42b6de61a9c5682f6c4c53eb6328e75def10d1dbd74",
+      "type": "image/webp",
+      "origin": "GEK assets/games/animals/v1/stage-3-boss.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 8117,
+      "sha256": "696ddc1500dd092285f0a1aebf71f3b2bca4cf2713d708f2b9f66fa09e2a29f8",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 5030,
+      "sha256": "a46cf5262612a49313db208857e3751ad223a6c2aeb8c80bcfdc9b097dd5c693",
+      "type": "text/css",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "host.js",
+      "bytes": 8456,
+      "sha256": "cb6430a53e6668f336db4ddbbd140f1eeebf2c581538417fd30b0066459ee367",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2136,
+      "sha256": "9f634bb7f63678bb6a476546c4d330e34b648c68cb20e2019b4f14f38cef11e1",
+      "type": "text/html",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "paint.js",
+      "bytes": 6077,
+      "sha256": "4241ad0b1b9e54de97c95f1e7cdd2dfcd5ac478709f89e4bbad0341bd20e7744",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "play.js",
+      "bytes": 5205,
+      "sha256": "ffba67d8ad35bdf56cad44f336ef38e0fe2c7d87e7073d4272a823216422dc3e",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l04",
+  "version": 1,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 4,
+  "title": "Write What I Know",
+  "skillId": "g2.spanish.nm.write_basic_information",
+  "standard": "spanish/WL.K12.NM.5.1",
+  "prerequisites": [
+    "spanish/WL.K12.NM.5.3"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila wants a friend to find one toy car in a box. There are three cars. How can a few words help?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Write a small information card in Spanish. Name a familiar object. Add its color and one more detail. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Choose an object you know or use a picture described to you.",
+          "Use paper, a keyboard or word cards. Leave out names and private details."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Es",
+        "meaning": "It is, ehs"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "un carrito",
+        "meaning": "a little car or toy car, oon kah-RREE-toh"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "un libro",
+        "meaning": "a book, oon LEE-broh"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "un lápiz",
+        "meaning": "a pencil, oon LAH-pees"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Start with Es un and an object word. Then use Es again to add a fact. Use the words that match your object."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Colors. Azul means blue. Verde means green.",
+          "Size. Grande means big. Pequeño means small for these three objects.",
+          "Give each fact a sentence. Start with a capital. End with a period.",
+          "You can also name the item again. El libro es azul means the book is blue."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Read your lines to a helper. If two objects still fit, add a detail that tells them apart. Check your facts."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Look at a toy car."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Choose carrito as the topic."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Write Es un carrito."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The first line gives its name."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "The toy car is green."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Choose verde from the color words."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Add Es verde."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. That rules out a blue car."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Two green cars remain. Yours is the smaller one."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Use pequeño to tell the size."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Add Es pequeño."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Now a friend can pick the small green car."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "The topic is something to read. Which opening fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es un libro."
+          },
+          {
+            "id": "o2",
+            "label": "Es un carrito."
+          },
+          {
+            "id": "o3",
+            "label": "Es un lápiz."
+          }
+        ]
+      },
+      "hint": "Look for the word for book."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Add a color line for a blue pencil.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es azul."
+          },
+          {
+            "id": "o2",
+            "label": "Es grande."
+          },
+          {
+            "id": "o3",
+            "label": "Es verde."
+          }
+        ]
+      },
+      "hint": "Check the color words."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A toy fits in a tiny box. Which word tells that it is small?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "grande"
+          },
+          {
+            "id": "o2",
+            "label": "pequeño"
+          },
+          {
+            "id": "o3",
+            "label": "verde"
+          }
+        ]
+      },
+      "hint": "Think about size rather than color."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Read Es un libro. Es grande. Which fact would tell whether the book is blue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "its size"
+          },
+          {
+            "id": "o2",
+            "label": "its color"
+          },
+          {
+            "id": "o3",
+            "label": "its name"
+          }
+        ]
+      },
+      "hint": "Check what the second sentence tells."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Start a card for something Camila uses to write.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es un lápiz."
+          },
+          {
+            "id": "o2",
+            "label": "Es un libro."
+          },
+          {
+            "id": "o3",
+            "label": "Es un carrito."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "You read Es verde. Which word describes this fact in English?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "green"
+          },
+          {
+            "id": "o2",
+            "label": "small"
+          },
+          {
+            "id": "o3",
+            "label": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose both true lines for a large blue toy car.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es pequeño."
+          },
+          {
+            "id": "o2",
+            "label": "Es grande."
+          },
+          {
+            "id": "o3",
+            "label": "Es un libro."
+          },
+          {
+            "id": "o4",
+            "label": "Es azul."
+          },
+          {
+            "id": "o5",
+            "label": "Es verde."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which label means a toy car?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un libro"
+          },
+          {
+            "id": "o2",
+            "label": "un lápiz"
+          },
+          {
+            "id": "o3",
+            "label": "un carrito"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Choose a complete sentence about a large size.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Grande."
+          },
+          {
+            "id": "o2",
+            "label": "Es verde."
+          },
+          {
+            "id": "o3",
+            "label": "Es grande."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Es un libro. Es azul. Which object fits both lines?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a blue car"
+          },
+          {
+            "id": "o2",
+            "label": "a blue book"
+          },
+          {
+            "id": "o3",
+            "label": "a green book"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A child wrote Es un lápiz. Es pequeño. Which line can add a color?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es un lápiz."
+          },
+          {
+            "id": "o2",
+            "label": "Es grande."
+          },
+          {
+            "id": "o3",
+            "label": "Es verde."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Camila has a big green book. She writes Es un libro. Es verde. Es pequeño. Which word needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "libro"
+          },
+          {
+            "id": "o2",
+            "label": "verde"
+          },
+          {
+            "id": "o3",
+            "label": "pequeño"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Read Es un carrito. Es azul. How many sentences are there? Add a new sentence saying it is big.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Sentence count",
+        "writtenLabel": "New size line"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Choose a familiar item. Write three short Spanish lines. Name the item and give two true details. Let someone read your card and check it again.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Write a second card in Spanish about a different object. Tell what the cards have in common.",
+      "data": {}
+    },
+    {
+      "id": "c-roll",
+      "type": "choose-one",
+      "prompt": "Which label belongs on a card about a toy with wheels?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un libro"
+          },
+          {
+            "id": "o2",
+            "label": "un lápiz"
+          },
+          {
+            "id": "o3",
+            "label": "carrito"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-page",
+      "type": "choose-one",
+      "prompt": "A child wants a topic with pages and a cover. Choose the Spanish word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lápiz"
+          },
+          {
+            "id": "o2",
+            "label": "libro"
+          },
+          {
+            "id": "o3",
+            "label": "carrito"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-point",
+      "type": "choose-one",
+      "prompt": "Pick the item you sharpen before sketching.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un lápiz"
+          },
+          {
+            "id": "o2",
+            "label": "un libro"
+          },
+          {
+            "id": "o3",
+            "label": "un carrito"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-same",
+      "type": "choose-one",
+      "prompt": "Two slips begin Es un libro. What must these cards have in common?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the topic"
+          },
+          {
+            "id": "o2",
+            "label": "the color"
+          },
+          {
+            "id": "o3",
+            "label": "the size"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-leaf",
+      "type": "choose-one",
+      "prompt": "A green cover blends in with leaves. Choose a Spanish word for that color.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "verde"
+          },
+          {
+            "id": "o2",
+            "label": "grande"
+          },
+          {
+            "id": "o3",
+            "label": "pequeño"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-size",
+      "type": "choose-one",
+      "prompt": "Which fact answers a question about size?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es azul."
+          },
+          {
+            "id": "o2",
+            "label": "Es grande."
+          },
+          {
+            "id": "o3",
+            "label": "Es un libro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-blue",
+      "type": "choose-one",
+      "prompt": "Which description fits an object painted blue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "verde"
+          },
+          {
+            "id": "o2",
+            "label": "azul"
+          },
+          {
+            "id": "o3",
+            "label": "pequeño"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pair",
+      "type": "choose-one",
+      "prompt": "A big toy sits beside a small one. Label the smaller one in Spanish.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "carrito"
+          },
+          {
+            "id": "o2",
+            "label": "grande"
+          },
+          {
+            "id": "o3",
+            "label": "pequeño"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first",
+      "type": "choose-one",
+      "prompt": "Choose the missing first word in the sentence ___ un lápiz.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Un"
+          },
+          {
+            "id": "o2",
+            "label": "El"
+          },
+          {
+            "id": "o3",
+            "label": "Es"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-dot",
+      "type": "choose-one",
+      "prompt": "Pick the line with the period in the correct place.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es verde."
+          },
+          {
+            "id": "o2",
+            "label": "Es. verde"
+          },
+          {
+            "id": "o3",
+            "label": "Es verde"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-cap",
+      "type": "choose-one",
+      "prompt": "The writer has es pequeño. What needs a capital?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the last word"
+          },
+          {
+            "id": "o2",
+            "label": "the first word"
+          },
+          {
+            "id": "o3",
+            "label": "both words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-build",
+      "type": "choose-one",
+      "prompt": "Which words make a whole sentence describing a book as big?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "El libro es azul."
+          },
+          {
+            "id": "o2",
+            "label": "El libro es pequeño."
+          },
+          {
+            "id": "o3",
+            "label": "El libro es grande."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-fix",
+      "type": "choose-one",
+      "prompt": "A reader picks the wrong pencil because one word says verde. Which part should the writer double-check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the topic"
+          },
+          {
+            "id": "o2",
+            "label": "the size"
+          },
+          {
+            "id": "o3",
+            "label": "the color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-choose",
+      "type": "choose-one",
+      "prompt": "Es un carrito. Es grande. Which toy fits the clues?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "large car"
+          },
+          {
+            "id": "o2",
+            "label": "large book"
+          },
+          {
+            "id": "o3",
+            "label": "little car"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-add",
+      "type": "choose-one",
+      "prompt": "One book is big and the other is small. Both have blue covers. Which new clue picks just one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es un libro."
+          },
+          {
+            "id": "o2",
+            "label": "Es grande."
+          },
+          {
+            "id": "o3",
+            "label": "El libro es azul."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-test",
+      "type": "choose-one",
+      "prompt": "A writer says the pencil is small and green. The first line names it. Which two words should appear in the details?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "grande and verde"
+          },
+          {
+            "id": "o2",
+            "label": "pequeño and verde"
+          },
+          {
+            "id": "o3",
+            "label": "pequeño and azul"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "topic": [
+      "c-roll",
+      "c-page",
+      "c-point",
+      "c-same"
+    ],
+    "detail": [
+      "c-leaf",
+      "c-size",
+      "c-blue",
+      "c-pair"
+    ],
+    "sentence": [
+      "c-first",
+      "c-dot",
+      "c-cap",
+      "c-build"
+    ],
+    "card": [
+      "c-fix",
+      "c-choose",
+      "c-add",
+      "c-test"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "topic",
+          "count": 2
+        },
+        {
+          "pool": "detail",
+          "count": 2
+        },
+        {
+          "pool": "sentence",
+          "count": 2
+        },
+        {
+          "pool": "card",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "topic",
+          "count": 1
+        },
+        {
+          "pool": "detail",
+          "count": 1
+        },
+        {
+          "pool": "sentence",
+          "count": 1
+        },
+        {
+          "pool": "card",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

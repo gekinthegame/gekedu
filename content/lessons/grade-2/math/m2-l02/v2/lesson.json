@@ -1,0 +1,1639 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/math/m2-l02",
+  "version": 2,
+  "grade": 2,
+  "subject": "math",
+  "map": 2,
+  "position": 2,
+  "title": "Balance Bridge: Testing True and False Equations",
+  "skillId": "g2.math.ar.true_false_equations",
+  "standard": "math/MA.2.AR.2.1",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1",
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "sky-tile-stepping-obby",
+    "version": 1,
+    "manifestSha256": "2b49f071b1be6154356e1095b34b2965e934cb12026417d6dc3a5f0c3be8c360",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beeper the robot helper looks after the Balance Bridge in Sprocket Lab. The bridge has two sides, and it stays level only when both sides hold the same amount. In math, the equal sign = works like the middle of the bridge: it says that the left side is the same as the right side. This lesson needs no game or video. Everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell whether an equation is true or false, and explain why using the words \"the same as\"."
+      },
+      {
+        "id": "g-remember",
+        "kind": "list",
+        "items": [
+          "You know your addition facts to 20 and the subtraction facts that go with them, like 9 + 4 = 13 and 13 - 4 = 9.",
+          "Adding 0 or taking away 0 does not change a number: 15 - 0 = 15."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "equation",
+        "meaning": "A number sentence with an equal sign, like 15 = 9 + 6 or 12 + 3 = 15 - 0."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "equal sign (=)",
+        "meaning": "It means \"is the same as\". The amount on its left is the same as the amount on its right. It does not mean \"the answer comes next\"."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "side",
+        "meaning": "Everything to the left of the equal sign is the left side. Everything to the right is the right side."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "true",
+        "meaning": "An equation is true when its two sides have the same value. 9 + 4 = 14 - 1 is true: 13 is the same as 13."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "false",
+        "meaning": "An equation is false when its two sides have different values. 9 + 4 = 12 is false: 13 is not the same as 12."
+      },
+      {
+        "id": "g-need",
+        "kind": "text",
+        "text": "You need: a pencil and some scrap paper for planning. If you like, use up to 20 small things to count, such as beans, buttons or coins, to build one side at a time. On a screen, choose or type every answer in its box; the paper is only for planning."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "The equal sign means \"is the same as\""
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The equal sign is like the middle of the Balance Bridge. It does not mean \"write the answer next\". It means the left side is the same as the right side. 8 = 8 is true. 5 + 3 = 8 is true. 8 = 5 + 3 is true too: the answer can come first."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. To test an equation, find the value of each side, then compare. Is 9 + 4 = 14 - 1 true? Left side: 9 + 4 = 13. Right side: 14 - 1 = 13. 13 is the same as 13, so the equation is true."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. When the two sides are not the same, the equation is false. Is 7 + 5 = 13 true? 7 + 5 makes 12, and 12 is not the same as 13, so 7 + 5 = 13 is false. A false equation is a number sentence that is not true."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Watch out for the \"answer next\" trap. In 8 + 4 = 12 + 3, you might see 8 + 4 and 12 and want to say true. But the right side is all of 12 + 3, and that is 15. 12 is not the same as 15, so 8 + 4 = 12 + 3 is false."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. A shortcut for bigger numbers. Is 27 + 13 = 26 + 14 true? 26 is 1 less than 27, and 14 is 1 more than 13. Moving 1 from one part to the other does not change the total, so both sides are 40 and the equation is true. But 27 + 13 = 26 + 15 is false: the right side is 41."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Example 1: Is 8 + 4 = 12 + 3 true or false?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Left side, 8 + 4. Put 8 filled dots in a ten-frame, then add 4 ringed dots. 2 of them fill the frame and 2 start a new frame: 10 + 2 = 12.",
+        "figure": {
+          "kind": "ten-frames",
+          "description": "Two ten-frames. First frame: 8 filled dots and 2 ringed dots. Second frame: 2 ringed dots.",
+          "frames": [
+            {
+              "filled": 8,
+              "ringed": 2
+            },
+            {
+              "filled": 0,
+              "ringed": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Right side, 12 + 3. 12 is a full ten-frame and 2 more filled dots. Add 3 ringed dots: 10 + 2 + 3 = 15.",
+        "figure": {
+          "kind": "ten-frames",
+          "description": "Two ten-frames. First frame: 10 filled dots. Second frame: 2 filled dots and 3 ringed dots.",
+          "frames": [
+            {
+              "filled": 10,
+              "ringed": 0
+            },
+            {
+              "filled": 2,
+              "ringed": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Compare: 12 is not the same as 15. So 8 + 4 = 12 + 3 is false."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works: the equal sign asks about the whole right side, 12 + 3, not only the 12. Find the value of both sides before you decide."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Example 2: Is 15 = 9 + 6 true or false? This time the single number is on the left."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The left side is 15."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Right side, 9 + 6. 9 and 1 more make 10, and 5 more make 15. So 9 + 6 = 15."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Compare: 15 is the same as 15. So 15 = 9 + 6 is true."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works: an equation can start with the answer. Read it as \"15 is the same as 9 plus 6\"."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Example 3: Is 12 + 3 = 15 - 0 true or false? Both sides have work to do."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Left side: 12 + 3 = 15."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Right side: 15 - 0 = 15. Taking away 0 leaves the same number."
+      },
+      {
+        "id": "w3-s3",
+        "kind": "step",
+        "text": "Compare: 15 is the same as 15. So 12 + 3 = 15 - 0 is true."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works: the two sides look different, but they have the same value, and that is what the equal sign asks."
+      },
+      {
+        "id": "w4-intro",
+        "kind": "text",
+        "text": "Example 4: Is 40 + 25 = 70 - 5 true or false?"
+      },
+      {
+        "id": "w4-s1",
+        "kind": "step",
+        "text": "Left side, 40 + 25: 4 tens and 2 tens make 6 tens, and there are 5 ones. That is 65.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 6,
+          "ones": 5,
+          "description": "Base-ten blocks: 6 tens and 5 ones."
+        }
+      },
+      {
+        "id": "w4-s2",
+        "kind": "step",
+        "text": "Right side, 70 - 5: 70 is 7 tens. Unbundle 1 ten into 10 ones, so there are 6 tens and 10 ones.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 6,
+          "ones": 10,
+          "description": "Base-ten blocks: 6 tens and 10 ones."
+        }
+      },
+      {
+        "id": "w4-s3",
+        "kind": "step",
+        "text": "Take away 5 ones: 6 tens and 5 ones are left. That is 65. 65 is the same as 65, so 40 + 25 = 70 - 5 is true.",
+        "figure": {
+          "kind": "base-ten",
+          "hundreds": 0,
+          "tens": 6,
+          "ones": 5,
+          "description": "Base-ten blocks: 6 tens and 5 ones."
+        }
+      },
+      {
+        "id": "w4-why",
+        "kind": "text",
+        "text": "Why it works: both sides come to the same blocks, 6 tens and 5 ones, so the two sides are the same amount."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Is 13 = 6 + 7 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "hint": "The left side is 13. Find the value of 6 + 7. Are the two sides the same?"
+    },
+    {
+      "id": "gp2",
+      "type": "multi-field",
+      "prompt": "Find the value of each side of 9 + 3 = 14 - 1.",
+      "data": {
+        "fields": [
+          {
+            "id": "left",
+            "label": "The value of the left side, 9 + 3",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "right",
+            "label": "The value of the right side, 14 - 1",
+            "kind": "number",
+            "maxDigits": 2
+          }
+        ]
+      },
+      "hint": "9 and 1 more make 10, and 2 more after that. For 14 - 1, count back 1 from 14."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Is 9 + 3 = 14 - 1 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "hint": "Work out 9 + 3 and 14 - 1, or use your answers from the question before. Are they the same?"
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Is 7 + 4 = 11 + 2 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "hint": "Do not stop at 11. The right side is all of 11 + 2. What is it worth?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Is 6 + 8 = 7 + 7 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Is 17 - 9 = 9 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Is 11 = 18 - 7 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Choose the one equation that is true.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10 + 5 = 16"
+          },
+          {
+            "id": "o2",
+            "label": "8 + 8 = 15"
+          },
+          {
+            "id": "o3",
+            "label": "14 = 7 + 7"
+          },
+          {
+            "id": "o4",
+            "label": "12 - 4 = 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "multi-field",
+      "prompt": "Find the value of each side of 35 + 10 = 50 - 5.",
+      "data": {
+        "fields": [
+          {
+            "id": "left",
+            "label": "The value of the left side, 35 + 10",
+            "kind": "number",
+            "maxDigits": 2
+          },
+          {
+            "id": "right",
+            "label": "The value of the right side, 50 - 5",
+            "kind": "number",
+            "maxDigits": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Is 48 + 22 = 50 + 20 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-many",
+      "prompt": "Choose every equation that is true.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "12 + 4 = 20 - 4"
+          },
+          {
+            "id": "o2",
+            "label": "15 = 8 + 8"
+          },
+          {
+            "id": "o3",
+            "label": "7 + 5 = 12 + 1"
+          },
+          {
+            "id": "o4",
+            "label": "30 + 9 = 40 - 1"
+          },
+          {
+            "id": "o5",
+            "label": "10 - 3 = 3 + 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Ben says 9 + 8 = 17 + 2 is true, because 9 + 8 is 17. Choose the sentence that is right.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ben is right: 9 + 8 is 17."
+          },
+          {
+            "id": "o2",
+            "label": "Ben is not right: 17 is not the same as 19."
+          },
+          {
+            "id": "o3",
+            "label": "Ben is not right: 9 is not the same as 17."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Zoe says 36 + 14 = 40 + 10 is false, because 36 is not the same as 40. Find the value of the left side, 36 + 14. Then tell Zoe whether the equation is true or false, and explain why using the words \"the same as\".",
+      "data": {
+        "maxDigits": 2,
+        "valueLabel": "The value of the left side, 36 + 14",
+        "writtenLabel": "True or false? Explain with \"the same as\". On a screen, type it here."
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional challenge: Write one true equation and one false equation. Each one needs a + or a - on both sides of the equal sign, like 12 + 3 = 15 - 0, and numbers up to 20. Then tell how you know which one is true. On a screen, type them in the box. On the printed page, write them on the lines.",
+      "data": {}
+    },
+    {
+      "id": "bridge-tut",
+      "type": "choose-one",
+      "prompt": "Is 4 + 7 = 11 true or false?",
+      "hint": "Work out the left side. Does it match the right side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "both-13",
+      "type": "choose-one",
+      "prompt": "Is 3 + 10 = 9 + 4 true or false?",
+      "hint": "Find the value of each side, then compare them.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-9",
+      "type": "choose-one",
+      "prompt": "Is 3 + 5 = 9 true or false?",
+      "hint": "Work out 3 + 5. Is it the same as the other side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "left-side",
+      "type": "number-entry",
+      "prompt": "Find the value of the left side of 40 + 17 = 60 - 3. Type that value.",
+      "hint": "The left side is everything before the equal sign.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "start-50",
+      "type": "choose-one",
+      "prompt": "Is 50 = 26 + 23 true or false?",
+      "hint": "An equation can start with one number. Work out the other side.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-zero",
+      "type": "choose-one",
+      "prompt": "Is 21 - 0 = 14 + 7 true or false? Choose the answer with the right reason.",
+      "hint": "Taking away 0 does not change a number. Then work out the other side.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: both sides are 21"
+          },
+          {
+            "id": "o2",
+            "label": "False: 21 is not the same as 14"
+          },
+          {
+            "id": "o3",
+            "label": "False: one side takes away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-sign",
+      "type": "choose-one",
+      "prompt": "What does the equal sign = mean?",
+      "hint": "Think of the middle of the Balance Bridge.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The answer comes next"
+          },
+          {
+            "id": "o2",
+            "label": "Add the numbers"
+          },
+          {
+            "id": "o3",
+            "label": "Is the same as"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pick-true",
+      "type": "choose-one",
+      "prompt": "Choose the equation that is true.",
+      "hint": "Work out each one and check that both sides match.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 + 3 = 6"
+          },
+          {
+            "id": "o2",
+            "label": "16 - 6 = 9"
+          },
+          {
+            "id": "o3",
+            "label": "13 = 3 + 10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "right-side",
+      "type": "number-entry",
+      "prompt": "Find the value of the right side of 22 + 5 = 30 - 3. Type that value.",
+      "hint": "The right side is everything after the equal sign.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "tens-65",
+      "type": "choose-one",
+      "prompt": "Is 40 + 25 = 60 + 5 true or false? Choose the answer with the right reason.",
+      "hint": "Add the tens and ones on each side, then compare.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: 40 is less than 60"
+          },
+          {
+            "id": "o2",
+            "label": "True: both sides are 65"
+          },
+          {
+            "id": "o3",
+            "label": "False: 25 is not the same as 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-7",
+      "type": "choose-one",
+      "prompt": "Is 16 - 10 = 7 true or false?",
+      "hint": "Work out 16 - 10 first.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-plus-zero",
+      "type": "choose-one",
+      "prompt": "Is 12 = 12 + 0 true or false?",
+      "hint": "Adding 0 does not change a number.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-46",
+      "type": "choose-one",
+      "prompt": "Is 36 + 10 = 50 - 4 true or false? Choose the answer with the right reason.",
+      "hint": "Find the value of each side, then read the reasons.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "False: 36 is not the same as 50"
+          },
+          {
+            "id": "o2",
+            "label": "True: 36 comes first"
+          },
+          {
+            "id": "o3",
+            "label": "True: both sides are 46"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-not-10",
+      "type": "choose-one",
+      "prompt": "Is 13 - 4 = 10 true or false?",
+      "hint": "Work out 13 - 4, then compare.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonus-value",
+      "type": "number-entry",
+      "prompt": "Both sides of 20 + 33 = 60 - 7 have the same value. Type that value.",
+      "hint": "Work out either side. Both sides give the same number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "boss-mia",
+      "type": "choose-one",
+      "prompt": "Mia says 4 + 9 = 13 + 1 is true because 13 comes after the equal sign. Is she right?",
+      "hint": "Do not stop at the number after the equal sign. Work out both sides.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes"
+          },
+          {
+            "id": "o2",
+            "label": "No: the sides are 13 and 14"
+          },
+          {
+            "id": "o3",
+            "label": "No: an equation must start with the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-reason",
+      "type": "choose-one",
+      "prompt": "Is 52 - 20 = 30 + 3 true or false? Choose the answer with the right reason.",
+      "hint": "Find the value of each side, then read the reasons.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: both sides are 32"
+          },
+          {
+            "id": "o2",
+            "label": "False: 52 is not the same as 30"
+          },
+          {
+            "id": "o3",
+            "label": "False: the sides are 32 and 33"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "within-20",
+      "type": "choose-one",
+      "prompt": "Is {eq} true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "eq": "5 + 8 = 16 - 3"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "eq": "6 + 5 = 13 - 1"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "eq": "16 - 7 = 4 + 5"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "eq": "11 - 3 = 6 + 3"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "eq": "9 + 9 = 20 - 2"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "eq": "3 + 8 = 17 - 5"
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "eq": "14 - 6 = 2 + 6"
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "eq": "18 - 9 = 2 + 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "number-first",
+      "type": "choose-one",
+      "prompt": "Is {eq} true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "eq": "14 = 2 + 12"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "eq": "12 = 19 - 6"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "eq": "7 = 15 - 8"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "eq": "16 = 13 + 2"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "eq": "11 = 20 - 9"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "eq": "9 = 16 - 8"
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "eq": "13 = 20 - 7"
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "eq": "15 = 10 + 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer-next",
+      "type": "choose-one",
+      "prompt": "Is {eq} true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "eq": "9 + 7 = 16 - 4"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "eq": "2 + 9 = 11 + 4"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "eq": "15 - 7 = 8 - 1"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "eq": "7 + 8 = 15 + 2"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "eq": "12 + 6 = 10 + 8"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "eq": "11 + 6 = 10 + 7"
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "eq": "13 - 5 = 9 - 1"
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "eq": "17 - 8 = 10 - 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-digit",
+      "type": "choose-one",
+      "prompt": "Is {eq} true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True: the two sides are the same"
+          },
+          {
+            "id": "o2",
+            "label": "False: the two sides are not the same"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "eq": "34 + 12 = 30 + 16"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "eq": "45 + 20 = 60 + 4"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "eq": "50 - 18 = 40 - 8"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "eq": "28 + 15 = 30 + 12"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "eq": "70 - 30 = 25 + 15"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "eq": "63 - 10 = 50 + 4"
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "eq": "38 + 14 = 40 + 12"
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "eq": "90 - 45 = 50 - 6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-one-true",
+      "type": "choose-one",
+      "prompt": "Choose the one equation that is true.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{e1}"
+          },
+          {
+            "id": "o2",
+            "label": "{e2}"
+          },
+          {
+            "id": "o3",
+            "label": "{e3}"
+          },
+          {
+            "id": "o4",
+            "label": "{e4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "e1": "3 + 7 = 11",
+            "e2": "13 = 1 + 11",
+            "e3": "12 - 7 = 5",
+            "e4": "19 - 9 = 11"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "e1": "10 = 18 - 8",
+            "e2": "4 + 4 = 9",
+            "e3": "18 - 6 = 11",
+            "e4": "2 + 7 = 8"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "e1": "20 - 3 = 18",
+            "e2": "5 + 5 = 14 - 4",
+            "e3": "15 - 9 = 7",
+            "e4": "17 = 11 + 5"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "e1": "25 + 10 = 45",
+            "e2": "60 - 20 = 30",
+            "e3": "50 = 39 + 12",
+            "e4": "42 + 6 = 48"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "e1": "24 + 30 = 50 + 3",
+            "e2": "40 - 15 = 20 + 6",
+            "e3": "3 + 3 = 6 + 0",
+            "e4": "16 - 9 = 6"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "e1": "70 = 35 + 45",
+            "e2": "80 - 25 = 55",
+            "e3": "18 + 20 = 37",
+            "e4": "64 - 4 = 50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-every-true",
+      "type": "choose-many",
+      "prompt": "Choose every equation that is true.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{e1}"
+          },
+          {
+            "id": "o2",
+            "label": "{e2}"
+          },
+          {
+            "id": "o3",
+            "label": "{e3}"
+          },
+          {
+            "id": "o4",
+            "label": "{e4}"
+          },
+          {
+            "id": "o5",
+            "label": "{e5}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "e1": "6 + 4 = 15 - 5",
+            "e2": "19 = 11 + 9",
+            "e3": "13 - 7 = 2 + 4",
+            "e4": "9 + 10 = 19 + 1",
+            "e5": "18 = 20 - 1"
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "e1": "15 + 4 = 20",
+            "e2": "14 - 9 = 5",
+            "e3": "13 - 8 = 5 + 1",
+            "e4": "16 = 2 + 14",
+            "e5": "9 + 13 = 22 + 1"
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "e1": "30 + 25 = 55",
+            "e2": "90 - 40 = 60",
+            "e3": "47 = 40 + 7",
+            "e4": "66 - 6 = 50 + 10",
+            "e5": "21 + 21 = 44"
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "e1": "20 - 5 = 3 + 13",
+            "e2": "17 - 6 = 11 + 0",
+            "e3": "12 - 9 = 4",
+            "e4": "15 + 3 = 18 + 1",
+            "e5": "18 = 7 + 11"
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "e1": "38 = 30 + 7",
+            "e2": "45 + 5 = 50 - 0",
+            "e3": "74 - 4 = 70 + 4",
+            "e4": "60 + 15 = 80 - 5",
+            "e5": "55 - 20 = 35"
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "e1": "17 = 1 + 16",
+            "e2": "14 - 8 = 7",
+            "e3": "19 - 4 = 15",
+            "e4": "1 + 17 = 18 + 3",
+            "e5": "16 - 5 = 19 - 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "type": "choose-one",
+      "prompt": "Is {eq} true or false? Choose the answer with the right reason.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "{r1}"
+          },
+          {
+            "id": "o2",
+            "label": "{r2}"
+          },
+          {
+            "id": "o3",
+            "label": "{r3}"
+          },
+          {
+            "id": "o4",
+            "label": "{r4}"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "eq": "13 - 6 = 14 - 7",
+            "r1": "True: 13 - 6 is 8 and 14 - 7 is 8.",
+            "r2": "True: 13 - 6 is 7 and 14 - 7 is 7.",
+            "r3": "False: 13 is not the same as 14.",
+            "r4": "False: 13 - 6 is 7, but 14 - 7 is 8."
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "eq": "5 + 14 = 19 - 2",
+            "r1": "True: 19 comes right after the = sign.",
+            "r2": "False: 5 is not the same as 19.",
+            "r3": "False: 5 + 14 is 18, but 19 - 2 is 17.",
+            "r4": "False: 19 is not the same as 17."
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "eq": "17 - 11 = 5 + 2",
+            "r1": "False: the left side is 6 and the right side is 7.",
+            "r2": "False: one side takes away and one side adds.",
+            "r3": "False: the left side is 5 and the right side is 7.",
+            "r4": "False: 17 - 11 is 6 and 5 + 2 is 8."
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "eq": "20 = 12 + 8",
+            "r1": "False: an equation cannot start with the answer.",
+            "r2": "True: 12 + 8 is 19, and 19 is close to 20.",
+            "r3": "True: 20 is the same as 20.",
+            "r4": "False: 12 + 8 is 18."
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "eq": "48 + 20 = 70 - 2",
+            "r1": "True: 48 + 20 is 68 and 70 - 2 is 68.",
+            "r2": "True: both sides are 58.",
+            "r3": "False: 48 is not the same as 70.",
+            "r4": "True: each side has two numbers."
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "eq": "33 + 15 = 30 + 19",
+            "r1": "True: 48 is the same as 48.",
+            "r2": "False: 33 is not the same as 30.",
+            "r3": "False: 48 is not the same as 49.",
+            "r4": "True: 30 is 3 less than 33, and 19 is 3 more than 15."
+          }
+        },
+        {
+          "id": "r7",
+          "values": {
+            "eq": "18 - 2 = 3 + 14",
+            "r1": "True: 18 - 2 is 17 and 3 + 14 is 17.",
+            "r2": "False: 18 is not the same as 3.",
+            "r3": "False: 18 - 2 is 15, but 3 + 14 is 17.",
+            "r4": "False: 18 - 2 is 16, but 3 + 14 is 17."
+          }
+        },
+        {
+          "id": "r8",
+          "values": {
+            "eq": "12 + 5 = 17 - 0",
+            "r1": "True: 17 comes right after the = sign.",
+            "r2": "True: both sides are 17.",
+            "r3": "True: 12 + 5 is 16 and 17 - 0 is 16.",
+            "r4": "True: each side has two numbers."
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "within-20": [
+      "within-20/r1",
+      "within-20/r2",
+      "within-20/r3",
+      "within-20/r4",
+      "within-20/r5",
+      "within-20/r6",
+      "within-20/r7",
+      "within-20/r8"
+    ],
+    "number-first": [
+      "number-first/r1",
+      "number-first/r2",
+      "number-first/r3",
+      "number-first/r4",
+      "number-first/r5",
+      "number-first/r6",
+      "number-first/r7",
+      "number-first/r8"
+    ],
+    "answer-next": [
+      "answer-next/r1",
+      "answer-next/r2",
+      "answer-next/r3",
+      "answer-next/r4",
+      "answer-next/r5",
+      "answer-next/r6",
+      "answer-next/r7",
+      "answer-next/r8"
+    ],
+    "two-digit": [
+      "two-digit/r1",
+      "two-digit/r2",
+      "two-digit/r3",
+      "two-digit/r4",
+      "two-digit/r5",
+      "two-digit/r6",
+      "two-digit/r7",
+      "two-digit/r8"
+    ],
+    "choose-one-true": [
+      "choose-one-true/r1",
+      "choose-one-true/r2",
+      "choose-one-true/r3",
+      "choose-one-true/r4",
+      "choose-one-true/r5",
+      "choose-one-true/r6"
+    ],
+    "choose-every-true": [
+      "choose-every-true/r1",
+      "choose-every-true/r2",
+      "choose-every-true/r3",
+      "choose-every-true/r4",
+      "choose-every-true/r5",
+      "choose-every-true/r6"
+    ],
+    "reason": [
+      "reason/r1",
+      "reason/r2",
+      "reason/r3",
+      "reason/r4",
+      "reason/r5",
+      "reason/r6",
+      "reason/r7",
+      "reason/r8"
+    ],
+    "bridge-bonus": [
+      "bonus-plus-zero",
+      "bonus-46",
+      "bonus-not-10",
+      "bonus-value"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "bridge-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "bridge-tut"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "both-13",
+              "not-9"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "left-side",
+              "start-50"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-zero",
+              "boss-sign"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "bridge-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "pick-true",
+              "right-side"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "tens-65",
+              "not-7"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "bridge-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "boss-mia",
+              "boss-reason"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "within-20",
+          "count": 2
+        },
+        {
+          "pool": "number-first",
+          "count": 1
+        },
+        {
+          "pool": "answer-next",
+          "count": 1
+        },
+        {
+          "pool": "two-digit",
+          "count": 1
+        },
+        {
+          "pool": "choose-one-true",
+          "count": 1
+        },
+        {
+          "pool": "choose-every-true",
+          "count": 1
+        },
+        {
+          "pool": "reason",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "answer-next",
+          "count": 1
+        },
+        {
+          "pool": "two-digit",
+          "count": 1
+        },
+        {
+          "pool": "choose-one-true",
+          "count": 1
+        },
+        {
+          "pool": "choose-every-true",
+          "count": 1
+        },
+        {
+          "pool": "reason",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,1111 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m1-l08",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 1,
+  "position": 8,
+  "title": "Me presento: Telling About Myself",
+  "skillId": "g2.spanish.nm.tell_basic_information_about_self",
+  "standard": "spanish/WL.K12.NM.4.1",
+  "prerequisites": [
+    "spanish/WL.K12.NM.3.1",
+    "spanish/WL.K12.NM.1.1"
+  ],
+  "theme": {
+    "themeId": "culture-mexico",
+    "version": 1,
+    "manifestSha256": "5332a0f8033dc920b8c21ba7f9ed89019de831073f92b8f53027060a51e9763b"
+  },
+  "game": {
+    "bundleId": "gadget-deckbuilder-tower",
+    "version": 1,
+    "manifestSha256": "7558c5cbd7b15265874fae52695ac04bc19dcb05d2e8344ab4689bcac00e4709",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Mateo is practicing a short introduction with his family. Meet a pretend friend named Luna. Listen to your own voice as you try her three ideas."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Tell a parent your name, age and the kind of place where you live in Spanish. Use short phrases from memory. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "For the page, use pretend people only. Keep your own details off the page and screen. Never give an address, school or full name.",
+          "For the speaking turn, talk privately to your parent. Use a first name or nickname. You may play a made-up role for practice."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Me llamo Luna.",
+        "meaning": "My name is Luna. Say meh YAH-moh LOO-nah."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Tengo ocho años.",
+        "meaning": "I am eight years old. Say TEN-goh OH-choh AH-nyohs."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Vivo en una ciudad.",
+        "meaning": "I live in a city. Say BEE-boh en OO-nah syoo-DAHD."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Start with three ideas. Who am I? How old am I? What kind of place do I live in?"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Name. Keep Me llamo and add the name. Me llamo Leo. My name is Leo.",
+          "Age. Put the number between Tengo and años. Tengo siete años. I am seven. Remember the ñ in años. It sounds like ny in canyon.",
+          "Place. Try Vivo en un pueblo. I live in a town. Or Vivo en el campo. I live in the countryside.",
+          "To describe what is nearby, add Hay un árbol. There is a tree. Or Hay una casa. There is a house."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Practice numbers. Seis is six, siete is seven, ocho is eight, nueve is nine and diez is ten. Ask a parent for help with another number."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "Use the examples as a start. Look away when you are ready. Say your own short message quietly to your parent. You may pause between phrases."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "A toy bird named Sol needs a name line."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Begin with Me llamo."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Add the name. Me llamo Sol."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The speaker gives a name. It is fine to use a nickname."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "The toy is nine years old. Can you use the age frame?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Find nueve. It means nine."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Put it in the middle. Tengo nueve años."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Keep años after the number."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Sol lives in a town. There is a tree nearby."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Give the place. Vivo en un pueblo."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Add the detail. Hay un árbol."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. The first line tells where Sol lives. The next says what is there."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "A doll says Me llamo Inés. What did you learn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "her name"
+          },
+          {
+            "id": "o2",
+            "label": "her age"
+          },
+          {
+            "id": "o3",
+            "label": "her town"
+          }
+        ]
+      },
+      "hint": "Look at the words before Inés."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which number belongs in Tengo ___ años for seven years?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "seis"
+          },
+          {
+            "id": "o2",
+            "label": "siete"
+          },
+          {
+            "id": "o3",
+            "label": "diez"
+          }
+        ]
+      },
+      "hint": "Say the number after six in Spanish."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Vivo en el campo. What kind of place is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "city"
+          },
+          {
+            "id": "o2",
+            "label": "town"
+          },
+          {
+            "id": "o3",
+            "label": "countryside"
+          }
+        ]
+      },
+      "hint": "Think of the line about a place outside town."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Which detail means there is a tree?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay un árbol."
+          },
+          {
+            "id": "o2",
+            "label": "Hay una casa."
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo Leo."
+          }
+        ]
+      },
+      "hint": "Find the tree word."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Read Tengo seis años. Which fact did this speaker give?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "age"
+          },
+          {
+            "id": "o2",
+            "label": "name"
+          },
+          {
+            "id": "o3",
+            "label": "place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Nora wants to give her name. Which line works?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Vivo en un pueblo."
+          },
+          {
+            "id": "o2",
+            "label": "Tengo ocho años."
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo Nora."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick the two lines about where a character lives.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Ada."
+          },
+          {
+            "id": "o2",
+            "label": "Vivo en una ciudad."
+          },
+          {
+            "id": "o3",
+            "label": "Hay un árbol."
+          },
+          {
+            "id": "o4",
+            "label": "Vivo en un pueblo."
+          },
+          {
+            "id": "o5",
+            "label": "Tengo seis años."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A toy is ten. What could it say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tengo siete años."
+          },
+          {
+            "id": "o2",
+            "label": "Tengo nueve años."
+          },
+          {
+            "id": "o3",
+            "label": "Tengo diez años."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Read Hay una casa. What does the speaker notice?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a tree"
+          },
+          {
+            "id": "o2",
+            "label": "a name"
+          },
+          {
+            "id": "o3",
+            "label": "a house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Vivo en una ciudad. Where does this person live?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a town"
+          },
+          {
+            "id": "o2",
+            "label": "a city"
+          },
+          {
+            "id": "o3",
+            "label": "the countryside"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A character says Me llamo Luz. Tengo ocho años. What fact is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a place to live"
+          },
+          {
+            "id": "o2",
+            "label": "a name"
+          },
+          {
+            "id": "o3",
+            "label": "an age"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Find a line that tells what is nearby rather than who is talking.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Luz."
+          },
+          {
+            "id": "o2",
+            "label": "Hay un árbol."
+          },
+          {
+            "id": "o3",
+            "label": "Tengo diez años."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Use this pretend message only. Me llamo Max. Tengo nueve años. Vivo en el campo. Compare it with four topics. Name, age, place and a nearby object. How many of those topics does Max give? Tell what the message means.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Topic count",
+        "writtenLabel": "Max's message"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Speak privately to your parent. Look away from the page. Say your name or nickname, age and general place in Spanish. Add one nearby detail. Keep personal facts out of the answer space. Mark just 'practiced' or 'try later' here.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make up a puppet. Give it a different name, age, place and nearby detail. Introduce it in Spanish as if you were the puppet.",
+      "data": {}
+    },
+    {
+      "id": "c-blank",
+      "type": "choose-one",
+      "prompt": "A pretend speaker begins Me llamo ___. Which ending gives an introduction?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ocho"
+          },
+          {
+            "id": "o2",
+            "label": "pueblo"
+          },
+          {
+            "id": "o3",
+            "label": "Mila"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-badge",
+      "type": "choose-one",
+      "prompt": "The badge maker reads Me llamo Teo. Tengo siete años. What belongs on the name badge?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "años"
+          },
+          {
+            "id": "o2",
+            "label": "Teo"
+          },
+          {
+            "id": "o3",
+            "label": "siete"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-who",
+      "type": "choose-one",
+      "prompt": "A new neighbor asks who is speaking. Which reply identifies the speaker?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Eva."
+          },
+          {
+            "id": "o2",
+            "label": "Hay una casa."
+          },
+          {
+            "id": "o3",
+            "label": "Tengo nueve años."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first",
+      "type": "choose-one",
+      "prompt": "A puppet wants to say I am called Nico. What goes before Nico?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tengo"
+          },
+          {
+            "id": "o2",
+            "label": "Hay un"
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-candles",
+      "type": "choose-one",
+      "prompt": "A character has six birthday candles, one per year. Which number fits the age line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "seis"
+          },
+          {
+            "id": "o2",
+            "label": "ocho"
+          },
+          {
+            "id": "o3",
+            "label": "siete"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-end",
+      "type": "choose-one",
+      "prompt": "A child gives an age. Finish Tengo diez ___.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "árboles"
+          },
+          {
+            "id": "o2",
+            "label": "casas"
+          },
+          {
+            "id": "o3",
+            "label": "años"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-digit",
+      "type": "choose-one",
+      "prompt": "Tengo ocho años. Which birthday number belongs on the card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "seven"
+          },
+          {
+            "id": "o2",
+            "label": "eight"
+          },
+          {
+            "id": "o3",
+            "label": "ten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-line",
+      "type": "choose-one",
+      "prompt": "What Spanish starter goes with nueve años to tell your age?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay"
+          },
+          {
+            "id": "o2",
+            "label": "Me llamo"
+          },
+          {
+            "id": "o3",
+            "label": "Tengo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-town",
+      "type": "choose-one",
+      "prompt": "The actor's role lives in a town. Complete Vivo en ___.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un pueblo"
+          },
+          {
+            "id": "o2",
+            "label": "una ciudad"
+          },
+          {
+            "id": "o3",
+            "label": "el campo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-city",
+      "type": "choose-one",
+      "prompt": "Read Vivo en una ciudad. Hay un árbol. What word names the kind of place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "árbol"
+          },
+          {
+            "id": "o2",
+            "label": "una"
+          },
+          {
+            "id": "o3",
+            "label": "ciudad"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-where",
+      "type": "choose-one",
+      "prompt": "In a play, Alma must tell where she lives. Which phrase starts her line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Vivo en"
+          },
+          {
+            "id": "o2",
+            "label": "Tengo"
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-broad",
+      "type": "choose-one",
+      "prompt": "Which ending tells that a character lives in the countryside?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "una ciudad"
+          },
+          {
+            "id": "o2",
+            "label": "el campo"
+          },
+          {
+            "id": "o3",
+            "label": "un pueblo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-near",
+      "type": "choose-one",
+      "prompt": "A puppet points to a tree outside. What noun should follow Hay un?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "árbol"
+          },
+          {
+            "id": "o2",
+            "label": "cuadrado"
+          },
+          {
+            "id": "o3",
+            "label": "triángulo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-read",
+      "type": "choose-one",
+      "prompt": "Hay una casa. Hay un árbol. Which pair appears in this scene?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a town and a tree"
+          },
+          {
+            "id": "o2",
+            "label": "a house and a tree"
+          },
+          {
+            "id": "o3",
+            "label": "a house and a city"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-add",
+      "type": "choose-one",
+      "prompt": "A drawing needs a house near the path. Which sentence tells the artist it is there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay un árbol."
+          },
+          {
+            "id": "o2",
+            "label": "Vivo en el campo."
+          },
+          {
+            "id": "o3",
+            "label": "Hay una casa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea",
+      "type": "choose-one",
+      "prompt": "Choose the start meaning there is for the words una casa.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Vivo en"
+          },
+          {
+            "id": "o2",
+            "label": "Hay"
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-actor",
+      "type": "choose-one",
+      "prompt": "A puppet wants to tell the audience her name is Mara. Which line should she use?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tengo siete años."
+          },
+          {
+            "id": "o2",
+            "label": "Me llamo Mara."
+          },
+          {
+            "id": "o3",
+            "label": "Vivo en un pueblo."
+          }
+        ]
+      },
+      "hint": "Find the words that introduce the speaker by name."
+    },
+    {
+      "id": "play-age-card",
+      "type": "choose-one",
+      "prompt": "A pretend character says “Tengo nueve años.” Which age goes on the character card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nine years old"
+          },
+          {
+            "id": "o2",
+            "label": "Six years old"
+          },
+          {
+            "id": "o3",
+            "label": "Eight years old"
+          }
+        ]
+      },
+      "hint": "Look at the number between Tengo and años."
+    },
+    {
+      "id": "play-stage",
+      "type": "choose-one",
+      "prompt": "Tito says “Vivo en un pueblo.” Which setting fits his line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A countryside scene"
+          },
+          {
+            "id": "o2",
+            "label": "An ocean scene"
+          },
+          {
+            "id": "o3",
+            "label": "A town scene"
+          }
+        ]
+      },
+      "hint": "Look for the kind of place that pueblo names."
+    },
+    {
+      "id": "play-outside",
+      "type": "choose-one",
+      "prompt": "Mara wants to add “There is a house” to her scene. Which Spanish line gives that detail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay un árbol."
+          },
+          {
+            "id": "o2",
+            "label": "Me llamo Mara."
+          },
+          {
+            "id": "o3",
+            "label": "Hay una casa."
+          }
+        ]
+      },
+      "hint": "Use the line that starts with Hay and ends with the place a family could live in."
+    },
+    {
+      "id": "play-mix-up",
+      "type": "choose-one",
+      "prompt": "A costume card has two labels. The name box says “Tengo seis años.” The age box says “Me llamo Sol.” How can the actor fix it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep both lines in place."
+          },
+          {
+            "id": "o2",
+            "label": "Move both lines to age."
+          },
+          {
+            "id": "o3",
+            "label": "Switch the two lines."
+          }
+        ]
+      },
+      "hint": "Decide which line names the puppet and which gives a number of years."
+    },
+    {
+      "id": "play-next-year",
+      "type": "choose-one",
+      "prompt": "In act one, Jo the puppet says “Tengo siete años.” In act two Jo is one year older. Which line fits act two?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tengo ocho años."
+          },
+          {
+            "id": "o2",
+            "label": "Tengo seis años."
+          },
+          {
+            "id": "o3",
+            "label": "Tengo siete años."
+          }
+        ]
+      },
+      "hint": "Start at seven and count forward one year."
+    },
+    {
+      "id": "play-two-scenes",
+      "type": "choose-one",
+      "prompt": "One role card says “Vivo en el campo. Hay un árbol.” Which pair of details belongs on the stage?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Countryside and a tree"
+          },
+          {
+            "id": "o2",
+            "label": "A town and a tree"
+          },
+          {
+            "id": "o3",
+            "label": "Countryside and a house"
+          }
+        ]
+      },
+      "hint": "Match the setting in the first sentence. Then match what is nearby."
+    },
+    {
+      "id": "play-finish",
+      "type": "choose-one",
+      "prompt": "Río has two lines ready. “Me llamo Río. Tengo diez años.” Which third line adds the kind of place where Río lives?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hay una casa."
+          },
+          {
+            "id": "o2",
+            "label": "Vivo en un pueblo."
+          },
+          {
+            "id": "o3",
+            "label": "Tengo diez años."
+          }
+        ]
+      },
+      "hint": "The audience already knows the name and age. Listen for a place to live."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "name": [
+      "c-blank",
+      "c-badge",
+      "c-who",
+      "c-first"
+    ],
+    "age": [
+      "c-candles",
+      "c-end",
+      "c-digit",
+      "c-line"
+    ],
+    "home": [
+      "c-town",
+      "c-city",
+      "c-where",
+      "c-broad"
+    ],
+    "nearby": [
+      "c-near",
+      "c-read",
+      "c-add",
+      "c-idea"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "the-puppet-parade",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-actor"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-age-card",
+              "play-stage",
+              "play-outside"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-mix-up",
+              "play-next-year"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-two-scenes",
+              "play-finish"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "name",
+          "count": 2
+        },
+        {
+          "pool": "age",
+          "count": 2
+        },
+        {
+          "pool": "home",
+          "count": 2
+        },
+        {
+          "pool": "nearby",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "name",
+          "count": 1
+        },
+        {
+          "pool": "age",
+          "count": 1
+        },
+        {
+          "pool": "home",
+          "count": 1
+        },
+        {
+          "pool": "nearby",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,882 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/science/m3-l06",
+  "version": 1,
+  "grade": 2,
+  "subject": "science",
+  "map": 3,
+  "position": 6,
+  "title": "Marina's Weather Log: Same Time, Every Day",
+  "skillId": "g2.science.p.daily_temperatures",
+  "standard": "science/SC.2.P.8.5",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Marina reads 64 degrees before breakfast on Monday and 78 after lunch on Tuesday. She calls Tuesday the warmer day. Her friend asks, “What if we had checked at breakfast both times?”"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "I can measure outdoor air at the same time every day for a week, record it and compare my readings. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "With an adult, choose an outdoor air thermometer you can read safely from inside. An adult places the sensor in shade with air moving around it, away from warm walls. Keep it there.",
+          "Get a pencil and paper. Pick one time you can check each day. Stay inside if conditions are unsafe. You can start the examples while you collect readings.",
+          "On a clock, 4 am is early morning. 4 pm is afternoon. Noon is the middle of the day."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "Temperature",
+        "meaning": "A measure of how hot or cold something is."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Thermometer",
+        "meaning": "A tool for measuring temperature."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Degree",
+        "meaning": "A unit used on a temperature scale. The little circle in 70°F means degrees. F is Fahrenheit. C is Celsius."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Log",
+        "meaning": "A record you add to over time."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Outdoor air can get warmer or cooler during a day. Compare the same hour on different days."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Draw seven rows on paper. Label columns Day, Time, Reading and Unit. Choose one scale for the week. A reading needs a number and its unit.",
+          "Find the outside reading, not the indoor one. On a screen read the digits. On a tube look where the colored line ends and check the marks.",
+          "Write one row each day at the time you chose. Keep using the same thermometer and spot. Never fill a blank by guessing."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Compare numbers on the same scale. A bigger number means warmer air. Equal numbers mean the same temperature. Use the words “at our check time” because you did not measure the whole day."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "If you miss a day, record the gap. Ask a helper to plan a full week of readings. Keep real readings separate from the practice examples."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Can Marina use Monday at 8 in the morning and Tuesday at 2 in the afternoon to compare two mornings?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Find the times. One is morning and the other is afternoon."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Mark the mismatch. Try again at 8 each morning."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The hour can matter. Keeping it the same makes a fairer comparison."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "At 9 in the morning a screen reads 72°F outside. What goes in the row for day three?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Write day three and 9 in the morning."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Put 72 in Reading and °F in Unit."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Now a reader knows when, how warm and which scale."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "At noon Marina has 70°F on Friday, 68°F on Saturday and 70°F on Sunday. Which readings match?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Friday and Sunday both have 70°F."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Saturday has the lowest number. It was cooler at noon."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. All three times and units match, so Marina can compare the numbers."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which tool tells the air temperature?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Clock"
+          },
+          {
+            "id": "o2",
+            "label": "Ruler"
+          },
+          {
+            "id": "o3",
+            "label": "Thermometer"
+          }
+        ]
+      },
+      "hint": "Look for a scale in degrees."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Marina starts at 9 in the morning. When should she check tomorrow?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "At 9 in the morning"
+          },
+          {
+            "id": "o2",
+            "label": "At noon"
+          },
+          {
+            "id": "o3",
+            "label": "At 9 at night"
+          }
+        ]
+      },
+      "hint": "Morning and night are different."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "A screen reads 67°F. What does F tell you?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The day of the week"
+          },
+          {
+            "id": "o2",
+            "label": "The Fahrenheit scale"
+          },
+          {
+            "id": "o3",
+            "label": "The time"
+          }
+        ]
+      },
+      "hint": "Think of two kinds of degrees."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "At noon, Monday was 62°F and Tuesday was 65°F. Which noon was warmer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Monday"
+          },
+          {
+            "id": "o2",
+            "label": "Tuesday"
+          },
+          {
+            "id": "o3",
+            "label": "Both were equal."
+          }
+        ]
+      },
+      "hint": "Find the larger number."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which spot helps the outdoor sensor measure air away from direct sun?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sunny windowsill inside"
+          },
+          {
+            "id": "o2",
+            "label": "A shaded spot with moving air"
+          },
+          {
+            "id": "o3",
+            "label": "Beside a warm oven"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "The thermometer shows 18°C outdoors. What is the unit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Degrees Fahrenheit"
+          },
+          {
+            "id": "o2",
+            "label": "Degrees Celsius"
+          },
+          {
+            "id": "o3",
+            "label": "Minutes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose TWO changes that make it harder to compare outdoor readings from one day to the next.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Using the same scale"
+          },
+          {
+            "id": "o2",
+            "label": "Moving the sensor indoors"
+          },
+          {
+            "id": "o3",
+            "label": "Keeping the same spot"
+          },
+          {
+            "id": "o4",
+            "label": "Changing from noon to dusk"
+          },
+          {
+            "id": "o5",
+            "label": "Recording the day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "At 3 in the afternoon, Lee reads 80°F, 78°F and 79°F on days one, two and three. Which day was coolest at that hour?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Day two"
+          },
+          {
+            "id": "o2",
+            "label": "Day one"
+          },
+          {
+            "id": "o3",
+            "label": "Day three"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Two noon readings are 21°C and 21°C. What can you say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They match at noon."
+          },
+          {
+            "id": "o2",
+            "label": "The first noon is cooler."
+          },
+          {
+            "id": "o3",
+            "label": "The second noon is warmer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "The class checks at noon. Sam forgets until 4. What should his record show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The later number labeled noon"
+          },
+          {
+            "id": "o2",
+            "label": "The noon value from yesterday"
+          },
+          {
+            "id": "o3",
+            "label": "Noon missed and 4 marked late"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "The indoor screen shows 72°F inside and 57°F outside. Which number belongs in the outdoor column?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "72"
+          },
+          {
+            "id": "o2",
+            "label": "75"
+          },
+          {
+            "id": "o3",
+            "label": "57"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which two days can you compare directly at the same time on one scale?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One noon and one night in °F"
+          },
+          {
+            "id": "o2",
+            "label": "Two noons, one in °F and one in °C"
+          },
+          {
+            "id": "o3",
+            "label": "Two noons in °F"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "At 8 each morning Marina writes 60°F, 63°F, 65°F, 60°F, 62°F, 61°F and 64°F for days one to seven. How many readings are warmer than 61°F? Name the days. Tell why day six does or does not count.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Warmer readings",
+        "writtenLabel": "List the days and explain your choice."
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "With an adult, read one outdoor thermometer at the same hour for seven days in a row. On paper make a row for each day with day, time, number and unit. Compare two days at your hour using actual readings. If you miss a day, mark it and try for a full week.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "What question about the weather could your one daily reading leave unanswered?",
+      "data": {}
+    },
+    {
+      "id": "c-w-match",
+      "type": "choose-one",
+      "prompt": "It is 7 in the morning on day one. Which plan matches that reading time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Seven each morning"
+          },
+          {
+            "id": "o2",
+            "label": "Any time before lunch"
+          },
+          {
+            "id": "o3",
+            "label": "Seven each evening"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-w-why",
+      "type": "choose-one",
+      "prompt": "Why use the same hour on each date?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The clock measures air."
+          },
+          {
+            "id": "o2",
+            "label": "It makes the digits bigger."
+          },
+          {
+            "id": "o3",
+            "label": "The air may warm during the day."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-w-late",
+      "type": "choose-one",
+      "prompt": "A noon log has an entry taken at sunset. What does a reader need to know?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was taken late."
+          },
+          {
+            "id": "o2",
+            "label": "It must be the coldest."
+          },
+          {
+            "id": "o3",
+            "label": "It counts as noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-w-same",
+      "type": "choose-one",
+      "prompt": "Which pair fits a daily check at 4 in the afternoon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Monday at 4 am and Tuesday at 4 pm"
+          },
+          {
+            "id": "o2",
+            "label": "Monday at 4 pm and Tuesday at 4 pm"
+          },
+          {
+            "id": "o3",
+            "label": "Monday and Tuesday at 3 pm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-digits",
+      "type": "choose-one",
+      "prompt": "A sensor shows 17 degrees Celsius outside. What should the child write?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "71°C"
+          },
+          {
+            "id": "o2",
+            "label": "17°F"
+          },
+          {
+            "id": "o3",
+            "label": "17°C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-scale",
+      "type": "choose-one",
+      "prompt": "Three marks from low to high read 50, 55 and 60 on a Fahrenheit tool. The red line ends at the middle mark. Which reading fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "55°F"
+          },
+          {
+            "id": "o2",
+            "label": "60°F"
+          },
+          {
+            "id": "o3",
+            "label": "50°F"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-select",
+      "type": "choose-one",
+      "prompt": "A display shows 20 degrees indoors and 14 outdoors, both in Celsius. Which reading belongs in a yard log?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "14°C"
+          },
+          {
+            "id": "o2",
+            "label": "14°F"
+          },
+          {
+            "id": "o3",
+            "label": "20°C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-r-unit",
+      "type": "choose-one",
+      "prompt": "Which letter by a reading means Fahrenheit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "L"
+          },
+          {
+            "id": "o2",
+            "label": "F"
+          },
+          {
+            "id": "o3",
+            "label": "C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-high",
+      "type": "choose-one",
+      "prompt": "The first morning is 71°F. The next is 70°F. Which morning is warmer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Day two"
+          },
+          {
+            "id": "o2",
+            "label": "A tie"
+          },
+          {
+            "id": "o3",
+            "label": "Day one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-low",
+      "type": "choose-one",
+      "prompt": "Readings are 12°C on Monday, 16°C on Tuesday and 14°C on Wednesday at the same hour. Find the lowest.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tuesday"
+          },
+          {
+            "id": "o2",
+            "label": "Wednesday"
+          },
+          {
+            "id": "o3",
+            "label": "Monday"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-pair",
+      "type": "choose-one",
+      "prompt": "Noon brings 58°F on days two and five. What do those readings tell us?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was equally warm at noon."
+          },
+          {
+            "id": "o2",
+            "label": "Day two was cooler at noon."
+          },
+          {
+            "id": "o3",
+            "label": "Day five was warmer at noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-c-change",
+      "type": "choose-one",
+      "prompt": "At 10 in the morning the number goes from 18°C one day to 23°C the next. What happened at check time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A tie"
+          },
+          {
+            "id": "o2",
+            "label": "A rise"
+          },
+          {
+            "id": "o3",
+            "label": "A drop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-record",
+      "type": "choose-one",
+      "prompt": "A row reads Day 4, noon, 70. Which label is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Time of day"
+          },
+          {
+            "id": "o2",
+            "label": "Day number"
+          },
+          {
+            "id": "o3",
+            "label": "Temperature scale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-spot",
+      "type": "choose-one",
+      "prompt": "A sensor was moved from shade onto a sunny wall. How might that affect the result?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The tool might heat up."
+          },
+          {
+            "id": "o2",
+            "label": "The numbers must match."
+          },
+          {
+            "id": "o3",
+            "label": "The clock might slow down."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-missing",
+      "type": "choose-one",
+      "prompt": "The outdoor sensor failed at the planned hour. What is an honest log entry?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yesterday's value"
+          },
+          {
+            "id": "o2",
+            "label": "No reading"
+          },
+          {
+            "id": "o3",
+            "label": "An invented value"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-l-detail",
+      "type": "choose-one",
+      "prompt": "A child compares two 8 o'clock morning readings. What claim can those two numbers support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which day had the most rain"
+          },
+          {
+            "id": "o2",
+            "label": "Which night was colder"
+          },
+          {
+            "id": "o3",
+            "label": "Which morning was warmer at eight"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "when": [
+      "c-w-match",
+      "c-w-why",
+      "c-w-late",
+      "c-w-same"
+    ],
+    "read": [
+      "c-r-digits",
+      "c-r-scale",
+      "c-r-select",
+      "c-r-unit"
+    ],
+    "compare": [
+      "c-c-high",
+      "c-c-low",
+      "c-c-pair",
+      "c-c-change"
+    ],
+    "record": [
+      "c-l-record",
+      "c-l-spot",
+      "c-l-missing",
+      "c-l-detail"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "when",
+          "count": 2
+        },
+        {
+          "pool": "read",
+          "count": 2
+        },
+        {
+          "pool": "compare",
+          "count": 2
+        },
+        {
+          "pool": "record",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "when",
+          "count": 1
+        },
+        {
+          "pool": "read",
+          "count": 1
+        },
+        {
+          "pool": "compare",
+          "count": 1
+        },
+        {
+          "pool": "record",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

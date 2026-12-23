@@ -1,0 +1,176 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "skybridge-ufo-defense",
+  "version": 1,
+  "title": "Skybridge UFO Skyline Defense",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "itemTypes": [
+    "choose-one",
+    "number-entry"
+  ],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "files": [
+    {
+      "path": "announce.js",
+      "bytes": 1113,
+      "sha256": "c39a758a4bca862267c1572644fcee3023f856f41265b493c22c59d8adc9d930",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/announce.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/backdrop.webp",
+      "bytes": 43546,
+      "sha256": "c9ba68a0d39533a2ae746df3624ac83c37b9af99da78eb159e3dc57bea061076",
+      "type": "image/webp",
+      "origin": "Converted to WebP from assets/previews/first-slice/ufo-skyline-backdrop.jpg (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/blimp-mini-cannon-turret.png",
+      "bytes": 35389,
+      "sha256": "6bfe62c399dbe59a0ad22d76c7709ba2b4b5a486be20e0286254437d2e4965c6",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/blimp-mini-cannon-turret.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/blimp-wide-laser-turret.png",
+      "bytes": 74706,
+      "sha256": "fe91bdfd67622b7b46915a8bcf25a7a51bf30e26ead7658f011144b95261bfc1",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/blimp-wide-laser-turret.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-victory.png",
+      "bytes": 272131,
+      "sha256": "d7b88b35f09139a923419e8c0d2e350c40aa7108b1d63affb8d80ec82722e50d",
+      "type": "image/png",
+      "origin": "Copied from assets/games/superheroes/v1/boss-victory.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/hq-leo-cheer.png",
+      "bytes": 99312,
+      "sha256": "9ead1bbb908730cc5f59decc13ecd5d2ff0d3bceb6a81ab1a3c9875ddfd73801",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/hq-leo-cheer.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/hq-leo-talk.png",
+      "bytes": 95852,
+      "sha256": "6d7169adb93a0dc49d8eada432e41bb94c5a2a5e6e3b13e5cad4d833cfb2d530",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/hq-leo-talk.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/ufo-boss-mothership.png",
+      "bytes": 138100,
+      "sha256": "ab4fa883638f3f8da63a61ce7cd1c38a319a9d60a0a411911c62e0534d2d490f",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/ufo-boss-mothership.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/ufo-saucer-lock.png",
+      "bytes": 43642,
+      "sha256": "a0734183a08008ccb7c659ffed247173b210b34eaf0a6cba83ff23d28b9dfcfc",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/ufo-saucer-lock.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/ufo-saucer-scout.png",
+      "bytes": 43868,
+      "sha256": "2879acff7eef9f88cf556edb520f7035c7ef1429bbf2846924edce100bb1e249",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/ufo-saucer-scout.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 2105,
+      "sha256": "9a17b8ddc42c84d300efa3d09aeb317e1d49800ade90f857ca11756861d713aa",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/audio.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 6880,
+      "sha256": "d2639aec94b3830219aa00e6597624b155f2b78769990557997114fcbb8dc4c0",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/controls.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "core.js",
+      "bytes": 14404,
+      "sha256": "319dfe3e87cf0e992f89b0a804e61c24d543cf8817a718f84549c88b79309ada",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/core.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 4736,
+      "sha256": "32365ccb01832af64183b9a071b4d205133f3dbbb67daec84ed60956e422f9fa",
+      "type": "text/css",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/game.css",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.js",
+      "bytes": 2669,
+      "sha256": "9e99a34d149738d629b066fbd694bab25abe6de174fa3bbd4d65b96ac6b33871",
+      "type": "text/javascript",
+      "origin": "Project-authored L5 state module for skybridge-ufo-defense",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1720,
+      "sha256": "1efa51ef049f659d5c0cd1d4068f0eef816e18de3a2b673d3ea1a9ae279fd1f2",
+      "type": "text/html",
+      "origin": "Generated game shell HTML",
+      "licence": "project-owned"
+    },
+    {
+      "path": "layout.js",
+      "bytes": 3120,
+      "sha256": "294bba33f51bc37c7f4dfb0abb098170092f5adc5e2394e98262caac4833da65",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/layout.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "scene.js",
+      "bytes": 8236,
+      "sha256": "584b9a3dcbffefb90d2be146eca1f78535e11b7541bb6e145827603020c759b4",
+      "type": "text/javascript",
+      "origin": "Project-authored L5 scene for skybridge-ufo-defense",
+      "licence": "project-owned"
+    }
+  ]
+}

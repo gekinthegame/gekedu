@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence Run Solitaire</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="shell">
+  <header id="hud">
+    <div id="hud-left">
+      <span id="label" hidden>Preview</span>
+      <img id="badge" alt="" hidden>
+      <span id="role-badge">Trail run</span>
+      <span id="progress">Finished 0</span>
+      <span id="streak" hidden></span>
+    </div>
+    <div id="hud-right">
+      <span id="timer" hidden></span>
+      <button id="pause-btn" type="button">Pause</button>
+    </div>
+  </header>
+
+  <h1 id="prompt">Waiting for the host.</h1>
+
+  <section id="scene-wrap">
+    <canvas id="stage-canvas" width="960" height="340" aria-label="Sunny's card table. Each right answer plays the next card onto the trail run."></canvas>
+    <div id="paused-banner" hidden>Game paused</div>
+  </section>
+
+  <p id="status-line"></p>
+
+  <main id="console">
+    <p id="picture-note" hidden></p>
+    <div id="work"></div>
+    <div id="status-row">
+      <div id="messages">
+        <p id="feedback" role="status"></p>
+        <p id="hint" role="status"></p>
+      </div>
+      <div id="actions">
+        <button id="ask-hint" type="button" hidden>Help</button>
+        <button id="next" type="button" hidden>Next deal</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="audio.js"></script>
+<script src="layout.js"></script>
+<script src="scene.js"></script>
+<script src="controls.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

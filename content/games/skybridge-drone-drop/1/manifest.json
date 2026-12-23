@@ -1,0 +1,169 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "skybridge-drone-drop",
+  "version": 1,
+  "title": "Skybridge Drone Drop",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "itemTypes": [
+    "build-number",
+    "number-entry",
+    "choose-one"
+  ],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "files": [
+    {
+      "path": "announce.js",
+      "bytes": 1113,
+      "sha256": "c39a758a4bca862267c1572644fcee3023f856f41265b493c22c59d8adc9d930",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/announce.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/backdrop.webp",
+      "bytes": 80374,
+      "sha256": "38a329cb689e2098c24d326a0aee17eb420af7af5df2b2a47d26eedeb0d770d3",
+      "type": "image/webp",
+      "origin": "Copied from assets/themes/superheroes/v2/backdrop.webp (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/hq-leo-cheer.png",
+      "bytes": 99312,
+      "sha256": "9ead1bbb908730cc5f59decc13ecd5d2ff0d3bceb6a81ab1a3c9875ddfd73801",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/hq-leo-cheer.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/hq-leo-talk.png",
+      "bytes": 95852,
+      "sha256": "6d7169adb93a0dc49d8eada432e41bb94c5a2a5e6e3b13e5cad4d833cfb2d530",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/hq-leo-talk.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/quarry-dump-truck-top.png",
+      "bytes": 163784,
+      "sha256": "be7fee024be592d23deba0046387c9ee755789e9d7a967a26f9dd10f5656659d",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/quarry-dump-truck-top.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/quarry-truck-top.png",
+      "bytes": 83617,
+      "sha256": "1469c0e625e5f6700ea9f97afa31ffd41f23296e34ec1d5bdf26b3d299c40ceb",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/quarry-truck-top.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/skybridge-drone-top.png",
+      "bytes": 109260,
+      "sha256": "da6130d9276934b1f604fd175465b6f76df117fa576c64721921fc0c3be229ea",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/skybridge-drone-top.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/super-surge-idle.png",
+      "bytes": 123762,
+      "sha256": "554089fbd32529f33531ad94dfb7bd2fb85f1d6204b3fa85ba3c1601a674c35f",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/super-surge-idle.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/super-surge-win.png",
+      "bytes": 113265,
+      "sha256": "1ebfddfb0e3b2543a743cffa67004b8b52e4d9b688551e185e33613f1b3991c0",
+      "type": "image/png",
+      "origin": "Copied from assets/previews/first-slice/super-surge-win.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 2105,
+      "sha256": "9a17b8ddc42c84d300efa3d09aeb317e1d49800ade90f857ca11756861d713aa",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/audio.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 6880,
+      "sha256": "d2639aec94b3830219aa00e6597624b155f2b78769990557997114fcbb8dc4c0",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/controls.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "core.js",
+      "bytes": 14404,
+      "sha256": "319dfe3e87cf0e992f89b0a804e61c24d543cf8817a718f84549c88b79309ada",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/core.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 4736,
+      "sha256": "32365ccb01832af64183b9a071b4d205133f3dbbb67daec84ed60956e422f9fa",
+      "type": "text/css",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/game.css",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.js",
+      "bytes": 2636,
+      "sha256": "3682a2e1c2e543d314c3774f56023350e694fc26879d2c086f0f44a25c2af326",
+      "type": "text/javascript",
+      "origin": "Project-authored L5 state module for skybridge-drone-drop",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1701,
+      "sha256": "845a5d56cac0d6d04da1ba25a17899aad33085bdaf57d1360bad3229a64e1f7d",
+      "type": "text/html",
+      "origin": "Generated game shell HTML",
+      "licence": "project-owned"
+    },
+    {
+      "path": "layout.js",
+      "bytes": 3120,
+      "sha256": "294bba33f51bc37c7f4dfb0abb098170092f5adc5e2394e98262caac4833da65",
+      "type": "text/javascript",
+      "origin": "Shared L5 runtime docs/handoffs/ag-l5-suite-freeze-2/shared/layout.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "scene.js",
+      "bytes": 8470,
+      "sha256": "f5ebda4ac6d168b2794f11650249105abaf3debb23ff31f8dcd1216a931143a3",
+      "type": "text/javascript",
+      "origin": "Project-authored L5 scene for skybridge-drone-drop",
+      "licence": "project-owned"
+    }
+  ]
+}

@@ -1,0 +1,1110 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m4-l07",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 4,
+  "position": 7,
+  "title": "Celebrations Here and There",
+  "skillId": "g2.spanish.nm.compare_celebrations",
+  "standard": "spanish/WL.K12.NM.8.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.6.1"
+  ],
+  "theme": {
+    "themeId": "culture-peru",
+    "version": 1,
+    "manifestSha256": "7d3be6164c73d1f4fb5380571ae9f6cc216fb75196b8ff10ffb82885cd65e226"
+  },
+  "game": {
+    "bundleId": "four-colors-shedding",
+    "version": 1,
+    "manifestSha256": "81047f120448ecded175d4a7cecb3fbc1e885909a5877e728edf3e1301bf151d",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Camila has a festival card and a school story. Can she find one way the events are alike and one way they differ?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Identify a celebration in Cusco, Peru. Name a real celebration you know from your own community. Compare one detail. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Use a public event you know. You do not need to say where you live or what you believe.",
+          "Ask a helper to read the cards if you like."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "la fiesta",
+        "meaning": "the celebration, lah FYEHS-tah"
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el sol",
+        "meaning": "the sun, el sohl"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "la plaza",
+        "meaning": "the square, lah PLAH-sah"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "junio",
+        "meaning": "June, HOO-nyoh"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Use the same question for each event. What is it called? What does it celebrate? When or where does it happen?"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Festival card. In Cusco, Peru, Inti Raymi honors the Sun. It has roots in Inca history. On June 24 performers present scenes at three places in Cusco. One is the Plaza de Armas, a public square.",
+          "School story. Imagine Book Day. In May, children act out stories in one place, the school hall. They celebrate reading.",
+          "Try Spanish labels. El sol tells what the festival honors. La plaza names one place. Junio tells the month."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "The school story is for practice. For your own turn, choose a real celebration familiar to you. You can tell about a public event without sharing private details."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "What happens in both examples?"
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Find the scenes. Find the stories the children act out."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Both have performances."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. We compared actions."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Do the months match?"
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Find June on the card and May in the story."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "The months are different."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. We checked the same clue twice."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "How could you compare a real event?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Ask where it happens. Then find a place on the festival card."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "Compare that place with la plaza."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. You can point or use words to show a match or a difference."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which festival is on the Cusco card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Book Day"
+          },
+          {
+            "id": "o2",
+            "label": "Field Day"
+          },
+          {
+            "id": "o3",
+            "label": "Inti Raymi"
+          }
+        ]
+      },
+      "hint": "Look for the name in the first card."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which label tells what the festival honors?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el sol"
+          },
+          {
+            "id": "o2",
+            "label": "la plaza"
+          },
+          {
+            "id": "o3",
+            "label": "junio"
+          }
+        ]
+      },
+      "hint": "Find the reason for the celebration."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "When does the practice school celebrate reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "May"
+          },
+          {
+            "id": "o2",
+            "label": "June"
+          },
+          {
+            "id": "o3",
+            "label": "July"
+          }
+        ]
+      },
+      "hint": "Check the school story."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "What kind of detail do the hall and the square give us?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dates"
+          },
+          {
+            "id": "o2",
+            "label": "names of months"
+          },
+          {
+            "id": "o3",
+            "label": "places"
+          }
+        ]
+      },
+      "hint": "Ask where."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which city is on the festival card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lima"
+          },
+          {
+            "id": "o2",
+            "label": "Cusco"
+          },
+          {
+            "id": "o3",
+            "label": "Paris"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "What does junio mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "May"
+          },
+          {
+            "id": "o2",
+            "label": "June"
+          },
+          {
+            "id": "o3",
+            "label": "July"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Choose both details about Inti Raymi on the card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a school hall"
+          },
+          {
+            "id": "o2",
+            "label": "June 24"
+          },
+          {
+            "id": "o3",
+            "label": "a reading theme"
+          },
+          {
+            "id": "o4",
+            "label": "three places"
+          },
+          {
+            "id": "o5",
+            "label": "a May date"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which Spanish label fits a public square?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el sol"
+          },
+          {
+            "id": "o2",
+            "label": "la plaza"
+          },
+          {
+            "id": "o3",
+            "label": "la fiesta"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "What do the children act out on Book Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a race"
+          },
+          {
+            "id": "o2",
+            "label": "stories"
+          },
+          {
+            "id": "o3",
+            "label": "a ball game"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which detail matches both examples?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one place only"
+          },
+          {
+            "id": "o2",
+            "label": "a June date"
+          },
+          {
+            "id": "o3",
+            "label": "people perform"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "A class wants to compare dates. Which pair helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "June and May"
+          },
+          {
+            "id": "o2",
+            "label": "Cusco and reading"
+          },
+          {
+            "id": "o3",
+            "label": "a hall and a square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A writer says every family in Peru attends the event. What does the card actually tell us?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "where scenes take place"
+          },
+          {
+            "id": "o2",
+            "label": "what every family does"
+          },
+          {
+            "id": "o3",
+            "label": "how many people attend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "How many places are used for the festival scenes on the card? Give one Spanish place label and its meaning.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Number of places",
+        "writtenLabel": "Label and meaning"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Name the Cusco event and a real celebration familiar to you in your community. Tell one fact about each using the same question. How are they alike or different?",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Ask a second question about both celebrations. Tell a helper what you can answer and what you still need to find out.",
+      "data": {}
+    },
+    {
+      "id": "c-country",
+      "type": "choose-one",
+      "prompt": "Choose the country that contains the city in our festival example.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Spain"
+          },
+          {
+            "id": "o2",
+            "label": "Chile"
+          },
+          {
+            "id": "o3",
+            "label": "Peru"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-title",
+      "type": "choose-one",
+      "prompt": "A poster announces a festival honoring the Sun in Cusco. Pick the title.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Inti Raymi"
+          },
+          {
+            "id": "o2",
+            "label": "Cusco"
+          },
+          {
+            "id": "o3",
+            "label": "Book Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-past",
+      "type": "choose-one",
+      "prompt": "Which history helps explain the festival described in the Peru example?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Inca history"
+          },
+          {
+            "id": "o2",
+            "label": "school history"
+          },
+          {
+            "id": "o3",
+            "label": "the history of reading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sun",
+      "type": "choose-one",
+      "prompt": "Pick the English meaning of the Spanish word sol.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "day"
+          },
+          {
+            "id": "o2",
+            "label": "sun"
+          },
+          {
+            "id": "o3",
+            "label": "moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-day",
+      "type": "choose-one",
+      "prompt": "A calendar is already open to June. Which day should we mark for the performance in Cusco?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "20"
+          },
+          {
+            "id": "o3",
+            "label": "24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-site",
+      "type": "choose-one",
+      "prompt": "Which space is used for a festival scene in the Peru example?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a school"
+          },
+          {
+            "id": "o2",
+            "label": "a square"
+          },
+          {
+            "id": "o3",
+            "label": "the hall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tag",
+      "type": "choose-one",
+      "prompt": "A helper marks the celebration itself rather than a place or month. Which Spanish tag fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la fiesta"
+          },
+          {
+            "id": "o2",
+            "label": "el sol"
+          },
+          {
+            "id": "o3",
+            "label": "la plaza"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-date",
+      "type": "choose-one",
+      "prompt": "Find the Spanish month to put above the number 24 on the event poster.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "junio"
+          },
+          {
+            "id": "o2",
+            "label": "la fiesta"
+          },
+          {
+            "id": "o3",
+            "label": "el sol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-why",
+      "type": "choose-one",
+      "prompt": "In the imaginary classroom event, what do the pupils celebrate?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "May"
+          },
+          {
+            "id": "o2",
+            "label": "the Sun"
+          },
+          {
+            "id": "o3",
+            "label": "reading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-hall",
+      "type": "choose-one",
+      "prompt": "Where would an actor go for the pretend Book Day show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Plaza de Armas"
+          },
+          {
+            "id": "o2",
+            "label": "school hall"
+          },
+          {
+            "id": "o3",
+            "label": "public square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-real",
+      "type": "choose-one",
+      "prompt": "Which could a child use as a real celebration from home or school?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an annual fair they know"
+          },
+          {
+            "id": "o2",
+            "label": "an invented parade"
+          },
+          {
+            "id": "o3",
+            "label": "a dream party"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-play",
+      "type": "choose-one",
+      "prompt": "Choose an action from the school celebration in Camila's story.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "honoring the Sun"
+          },
+          {
+            "id": "o2",
+            "label": "performing at three sites"
+          },
+          {
+            "id": "o3",
+            "label": "acting out a tale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both",
+      "type": "choose-one",
+      "prompt": "Imagine a May concert in a town square. Which feature matches the Plaza de Armas setting?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "kind of place"
+          },
+          {
+            "id": "o2",
+            "label": "month"
+          },
+          {
+            "id": "o3",
+            "label": "name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-ask",
+      "type": "choose-one",
+      "prompt": "A learner wants to compare a parade route with the locations in Cusco. Which question should both cards answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What is its name?"
+          },
+          {
+            "id": "o2",
+            "label": "When is it?"
+          },
+          {
+            "id": "o3",
+            "label": "Where is it?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-test",
+      "type": "choose-one",
+      "prompt": "An example fair has one stage in one park. Compared with the Cusco scenes, which event uses more sites?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the fair"
+          },
+          {
+            "id": "o2",
+            "label": "the festival"
+          },
+          {
+            "id": "o3",
+            "label": "both use one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-time",
+      "type": "choose-one",
+      "prompt": "An art show is on June 2. What does it share with the June 24 festival?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a title"
+          },
+          {
+            "id": "o2",
+            "label": "a month"
+          },
+          {
+            "id": "o3",
+            "label": "a day number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-headings",
+      "type": "choose-one",
+      "prompt": "A chart has boxes for what Inti Raymi honors and where one scene happens. Which labels fit in order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "La plaza, el sol"
+          },
+          {
+            "id": "o2",
+            "label": "El sol, la plaza"
+          },
+          {
+            "id": "o3",
+            "label": "Junio, el sol"
+          }
+        ]
+      },
+      "hint": "Match the first box to what people honor and the next to a location."
+    },
+    {
+      "id": "play-report",
+      "type": "choose-one",
+      "prompt": "A display says “Cusco, Peru • Inti Raymi • 24 de junio.” Which note keeps the date and place together?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "June 24 in the school hall"
+          },
+          {
+            "id": "o2",
+            "label": "May 24 in Cusco"
+          },
+          {
+            "id": "o3",
+            "label": "June 24 in Cusco"
+          }
+        ]
+      },
+      "hint": "Use the month on the card and the city on the same line."
+    },
+    {
+      "id": "play-actors",
+      "type": "choose-one",
+      "prompt": "The festival card describes performers presenting scenes. On pretend Book Day, children act out stories. What do both include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Celebrating books"
+          },
+          {
+            "id": "o2",
+            "label": "People performing"
+          },
+          {
+            "id": "o3",
+            "label": "Honoring the Sun"
+          }
+        ]
+      },
+      "hint": "Compare what the people do, even when the reasons differ."
+    },
+    {
+      "id": "play-boxes",
+      "type": "choose-one",
+      "prompt": "Which pair fills the “when” row of a chart about Inti Raymi and pretend Book Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "June and May"
+          },
+          {
+            "id": "o2",
+            "label": "The Sun and reading"
+          },
+          {
+            "id": "o3",
+            "label": "Cusco and the school hall"
+          }
+        ]
+      },
+      "hint": "Both entries must answer the same question about time."
+    },
+    {
+      "id": "play-headline",
+      "type": "choose-one",
+      "prompt": "A headline calls the Plaza de Armas the only place used for Inti Raymi in the lesson. What should it say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One of three places"
+          },
+          {
+            "id": "o2",
+            "label": "The only place in the story"
+          },
+          {
+            "id": "o3",
+            "label": "One of two school halls"
+          }
+        ]
+      },
+      "hint": "Check how many places the festival card describes."
+    },
+    {
+      "id": "play-compare",
+      "type": "choose-one",
+      "prompt": "A pretend music day has singers in two parks. Book Day has actors in one hall. How do the events compare?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both use one place. Only one has performers."
+          },
+          {
+            "id": "o2",
+            "label": "Each uses two places. They honor the same thing."
+          },
+          {
+            "id": "o3",
+            "label": "Both have performers. The number of places differs."
+          }
+        ]
+      },
+      "hint": "Check who takes part and how many places each event uses."
+    },
+    {
+      "id": "play-source",
+      "type": "choose-one",
+      "prompt": "A child uses the pretend Book Day as proof of what happens in the child’s town. Which fact is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Whether the event is real there"
+          },
+          {
+            "id": "o2",
+            "label": "What month the story names"
+          },
+          {
+            "id": "o3",
+            "label": "What the children do in the story"
+          }
+        ]
+      },
+      "hint": "A practice story can help you compare. What would you still need to check?"
+    },
+    {
+      "id": "play-fair",
+      "type": "choose-one",
+      "prompt": "A class wants to compare a familiar public event with Inti Raymi. Which question helps compare their purpose?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "When is each event held?"
+          },
+          {
+            "id": "o2",
+            "label": "What does each event celebrate?"
+          },
+          {
+            "id": "o3",
+            "label": "Where does each event take place?"
+          }
+        ]
+      },
+      "hint": "Think about why people take part in each event."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "event": [
+      "c-country",
+      "c-title",
+      "c-past",
+      "c-sun"
+    ],
+    "features": [
+      "c-day",
+      "c-site",
+      "c-tag",
+      "c-date"
+    ],
+    "local": [
+      "c-why",
+      "c-hall",
+      "c-real",
+      "c-play"
+    ],
+    "compare": [
+      "c-both",
+      "c-ask",
+      "c-test",
+      "c-time"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "celebration-reporters",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-headings"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-report",
+              "play-actors",
+              "play-boxes"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-headline",
+              "play-compare"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-source",
+              "play-fair"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "event",
+          "count": 2
+        },
+        {
+          "pool": "features",
+          "count": 2
+        },
+        {
+          "pool": "local",
+          "count": 2
+        },
+        {
+          "pool": "compare",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "event",
+          "count": 1
+        },
+        {
+          "pool": "features",
+          "count": 1
+        },
+        {
+          "pool": "local",
+          "count": 1
+        },
+        {
+          "pool": "compare",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,1115 @@
+{
+  "format": 1,
+  "lessonId": "grade-2/spanish/m1-l07",
+  "version": 2,
+  "grade": 2,
+  "subject": "spanish",
+  "map": 1,
+  "position": 7,
+  "title": "Picture Words: Reading Familiar Words and Phrases",
+  "skillId": "g2.spanish.nm.read_familiar_words_with_visuals",
+  "standard": "spanish/WL.K12.NM.2.1",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.1"
+  ],
+  "theme": {
+    "themeId": "culture-mexico",
+    "version": 1,
+    "manifestSha256": "5332a0f8033dc920b8c21ba7f9ed89019de831073f92b8f53027060a51e9763b"
+  },
+  "game": {
+    "bundleId": "gate-run-multiplier",
+    "version": 1,
+    "manifestSha256": "53957cda9bb78248ac3bc32eab83f17e4937c018c1d28bce4bf914a4cd7c5a65",
+    "itemTypes": [
+      "choose-one",
+      "number-entry"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-story",
+        "kind": "text",
+        "text": "Mateo is making picture cards for a game in the courtyard. Some cards have words. Some have pictures. Can you use the Spanish print to match them?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Read Spanish words, phrases and short sentences. Point to matching pictures and show what the words mean. You can do this without a game."
+      },
+      {
+        "id": "g-ready",
+        "kind": "list",
+        "items": [
+          "Have paper or raised shapes ready. If a mark is hard to see, a helper can redraw it or describe the shapes in order.",
+          "Look at the Spanish yourself. You can give your answer by pointing. Reading aloud is optional."
+        ]
+      },
+      {
+        "id": "g-word0",
+        "kind": "vocabulary",
+        "term": "el círculo",
+        "meaning": "● means a circle. Say el SEER-koo-loh."
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "el cuadrado",
+        "meaning": "■ means a square. Say el kwah-DRAH-doh."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "el triángulo",
+        "meaning": "▲ means a triangle. Say el TREEAHN-goo-loh."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "la estrella",
+        "meaning": "★ means a star. Say lah ehs-TREH-yah."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "First find the shape word in print. Then check how many. Next read the whole message."
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Un or una means one here. Un círculo goes with ●. Una estrella goes with ★. The words el and la mean the.",
+          "Dos means two. Tres means three. Dos cuadrados goes with ■ ■. Tres triángulos goes with ▲ ▲ ▲. Look for the s at the end.",
+          "Veo means I see. Hay means there is or there are. Veo una estrella. I see a star. Hay dos círculos. There are two circles."
+        ]
+      },
+      {
+        "id": "t-note0",
+        "kind": "text",
+        "text": "Y joins things and means and. Read this card. Hay un triángulo y una estrella. Trace both parts in ▲ ★."
+      },
+      {
+        "id": "t-note1",
+        "kind": "text",
+        "text": "A slash separates picture groups. Read the groups from left to right. A helper can describe the marks in English but should leave the Spanish for you to read."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "The label says el cuadrado. The row shows ▲ ● ■."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s1",
+        "text": "Find cuadrado on the label."
+      },
+      {
+        "kind": "step",
+        "id": "w1-s2",
+        "text": "Touch the last mark. It has four equal sides and square corners."
+      },
+      {
+        "id": "w1-why",
+        "kind": "text",
+        "text": "Why it works. The printed word matches the square."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Find tres estrellas in ★ ★ / ★ ★ ★ / ● ● ●."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s1",
+        "text": "Estrellas calls for stars. Tres calls for three."
+      },
+      {
+        "kind": "step",
+        "id": "w2-s2",
+        "text": "Choose the middle group. Touch three stars."
+      },
+      {
+        "id": "w2-why",
+        "kind": "text",
+        "text": "Why it works. Both the count and the shape must match."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Does Veo un círculo y un cuadrado fit ● ▲?"
+      },
+      {
+        "kind": "step",
+        "id": "w3-s1",
+        "text": "Match círculo to the round mark."
+      },
+      {
+        "kind": "step",
+        "id": "w3-s2",
+        "text": "The second shape word, cuadrado, asks for a square. Replace the triangle with ■."
+      },
+      {
+        "id": "w3-why",
+        "kind": "text",
+        "text": "Why it works. Reading both sides of y catches a near match."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Find la estrella in ● ★ ■. Which spot?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "left"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "middle"
+          }
+        ]
+      },
+      "hint": "Follow the points of a star."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Read dos triángulos. Pick the picture.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "▲ ▲"
+          },
+          {
+            "id": "o2",
+            "label": "▲ ▲ ▲"
+          },
+          {
+            "id": "o3",
+            "label": "■ ■"
+          }
+        ]
+      },
+      "hint": "Check the word and the number."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Read Hay un cuadrado. Which mark fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■"
+          },
+          {
+            "id": "o2",
+            "label": "●"
+          },
+          {
+            "id": "o3",
+            "label": "★"
+          }
+        ]
+      },
+      "hint": "Find the shape after un."
+    },
+    {
+      "id": "gp4",
+      "type": "choose-one",
+      "prompt": "Does Veo una estrella y un círculo match ★ ■? What needs to change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "make the star a circle"
+          },
+          {
+            "id": "o2",
+            "label": "make the square a circle"
+          },
+          {
+            "id": "o3",
+            "label": "add a triangle"
+          }
+        ]
+      },
+      "hint": "Reread what comes after y."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Point to el triángulo in ■ ● ▲. Give its position.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "last"
+          },
+          {
+            "id": "o2",
+            "label": "first"
+          },
+          {
+            "id": "o3",
+            "label": "middle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Read tres círculos. Pick the matching group.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "● ●"
+          },
+          {
+            "id": "o2",
+            "label": "▲ ▲ ▲"
+          },
+          {
+            "id": "o3",
+            "label": "● ● ●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-many",
+      "prompt": "Pick both rows that include dos estrellas. Each row also has a different mark.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "★ ■ ■"
+          },
+          {
+            "id": "o2",
+            "label": "▲ ● ▲"
+          },
+          {
+            "id": "o3",
+            "label": "★ ★ ▲"
+          },
+          {
+            "id": "o4",
+            "label": "★ ● ●"
+          },
+          {
+            "id": "o5",
+            "label": "■ ★ ★"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which label fits ■ ■ ■?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dos cuadrados"
+          },
+          {
+            "id": "o2",
+            "label": "tres cuadrados"
+          },
+          {
+            "id": "o3",
+            "label": "tres círculos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Read Veo un triángulo. What does Mateo see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "★"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which picture fits Hay una estrella y un cuadrado?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "★ ■"
+          },
+          {
+            "id": "o2",
+            "label": "● ■"
+          },
+          {
+            "id": "o3",
+            "label": "★ ▲"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Read Hay dos círculos y un triángulo. What is missing in ● ▲?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one square"
+          },
+          {
+            "id": "o2",
+            "label": "one star"
+          },
+          {
+            "id": "o3",
+            "label": "one circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Look at ● ★ ★. Which whole sentence fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veo dos círculos y una estrella."
+          },
+          {
+            "id": "o2",
+            "label": "Veo un círculo y dos estrellas."
+          },
+          {
+            "id": "o3",
+            "label": "Veo un círculo y dos cuadrados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "The card reads Hay tres cuadrados y un círculo. The row shows ■ ■ ●. How many shapes does the card call for in all? Draw or direct a corrected row and point to the word that helped.",
+      "data": {
+        "maxDigits": 1,
+        "valueLabel": "Shapes called for",
+        "writtenLabel": "Correct row and clue"
+      }
+    },
+    {
+      "id": "ae2",
+      "type": "written",
+      "prompt": "Read these three cards. A. el círculo. B. dos cuadrados. C. Veo una estrella y dos triángulos. Match them to 1. ★ ▲ ▲, 2. ●, 3. ■ ■. Point to or tell a word clue for each. You may direct a helper.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Draw a new group for a partner. Make two printed Spanish labels that differ by one word. Ask the partner to point to the match.",
+      "data": {}
+    },
+    {
+      "id": "c-corners",
+      "type": "choose-one",
+      "prompt": "Mateo labels the row ★ ■ ●. Which place holds el cuadrado?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "second"
+          },
+          {
+            "id": "o2",
+            "label": "first"
+          },
+          {
+            "id": "o3",
+            "label": "third"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-sky",
+      "type": "choose-one",
+      "prompt": "A stamp says estrella. From ★ ▲ ■, which stamp belongs on the envelope?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "middle"
+          },
+          {
+            "id": "o2",
+            "label": "left"
+          },
+          {
+            "id": "o3",
+            "label": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-round",
+      "type": "choose-one",
+      "prompt": "A button tray has ▲ ■ ●. The note asks for círculo. Where is that button?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "last"
+          },
+          {
+            "id": "o2",
+            "label": "middle"
+          },
+          {
+            "id": "o3",
+            "label": "first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-flag",
+      "type": "choose-one",
+      "prompt": "Three flags have marks ● ▲ ★. Which flag gets the tag triángulo?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "first"
+          },
+          {
+            "id": "o2",
+            "label": "last"
+          },
+          {
+            "id": "o3",
+            "label": "middle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-stick",
+      "type": "choose-one",
+      "prompt": "A strip shows ▲ ▲ / ▲ / ● ●. Match the note un triángulo to a group.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "second"
+          },
+          {
+            "id": "o2",
+            "label": "third"
+          },
+          {
+            "id": "o3",
+            "label": "first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pin",
+      "type": "choose-one",
+      "prompt": "A pin design needs dos círculos. Choose from ● / ■ ■ / ● ●.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "last group"
+          },
+          {
+            "id": "o2",
+            "label": "middle group"
+          },
+          {
+            "id": "o3",
+            "label": "first group"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-mat",
+      "type": "choose-one",
+      "prompt": "A mat has rows ★ ★ / ▲ ▲ / ★. Find the row for dos estrellas.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "last"
+          },
+          {
+            "id": "o2",
+            "label": "middle"
+          },
+          {
+            "id": "o3",
+            "label": "first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tile",
+      "type": "choose-one",
+      "prompt": "Read the tile order tres triángulos. Which design should the shop send?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■ ■ ■"
+          },
+          {
+            "id": "o2",
+            "label": "▲ ▲ ▲"
+          },
+          {
+            "id": "o3",
+            "label": "★ ★ ★"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-see",
+      "type": "choose-one",
+      "prompt": "The poster reads Veo dos cuadrados. Which sketch is the speaker looking at?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "▲ ▲"
+          },
+          {
+            "id": "o2",
+            "label": "● ●"
+          },
+          {
+            "id": "o3",
+            "label": "■ ■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-note",
+      "type": "choose-one",
+      "prompt": "The sign reads Hay tres estrellas. Which board matches it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "● ● ●"
+          },
+          {
+            "id": "o2",
+            "label": "★ ★ ★"
+          },
+          {
+            "id": "o3",
+            "label": "■ ■ ■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-draw",
+      "type": "choose-one",
+      "prompt": "The badge maker reads Veo tres círculos. Pick the pattern for the badge.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "★ ★ ★"
+          },
+          {
+            "id": "o2",
+            "label": "▲ ▲ ▲"
+          },
+          {
+            "id": "o3",
+            "label": "● ● ●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tag",
+      "type": "choose-one",
+      "prompt": "The card says Hay dos triángulos. Which window shows the right shapes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "▲ ▲"
+          },
+          {
+            "id": "o2",
+            "label": "★ ★"
+          },
+          {
+            "id": "o3",
+            "label": "● ●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-pair",
+      "type": "choose-one",
+      "prompt": "Mateo's costume note reads Veo un cuadrado y un triángulo. Finish the design that starts with ■.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "★"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-plus",
+      "type": "choose-one",
+      "prompt": "The note says Hay un círculo y dos cuadrados. Mateo put down ● ■. What else belongs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■"
+          },
+          {
+            "id": "o2",
+            "label": "▲"
+          },
+          {
+            "id": "o3",
+            "label": "●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extra",
+      "type": "choose-one",
+      "prompt": "The puzzle tile reads Veo dos triángulos y un círculo. Choose the matching set.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■ ■ ▲"
+          },
+          {
+            "id": "o2",
+            "label": "▲ ▲ ●"
+          },
+          {
+            "id": "o3",
+            "label": "● ● ■"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last",
+      "type": "choose-one",
+      "prompt": "Read Hay un cuadrado y tres círculos. The page shows ■ ● ●. Which shape should appear again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "■"
+          },
+          {
+            "id": "o2",
+            "label": "★"
+          },
+          {
+            "id": "o3",
+            "label": "●"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-moon-flag",
+      "type": "choose-one",
+      "prompt": "A flag has one star. Which label goes under it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un círculo"
+          },
+          {
+            "id": "o2",
+            "label": "una estrella"
+          },
+          {
+            "id": "o3",
+            "label": "un triángulo"
+          }
+        ]
+      },
+      "hint": "Think of the shape with points that shines in the sky."
+    },
+    {
+      "id": "play-three-windows",
+      "type": "choose-one",
+      "prompt": "Read the flag maker’s note. “Hay tres cuadrados.” Which flag fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three squares"
+          },
+          {
+            "id": "o2",
+            "label": "two squares"
+          },
+          {
+            "id": "o3",
+            "label": "three circles"
+          }
+        ]
+      },
+      "hint": "Read the number, then name the shape."
+    },
+    {
+      "id": "play-twin-flags",
+      "type": "choose-one",
+      "prompt": "One flag says “dos estrellas.” A second says “tres estrellas.” What changes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the shape only"
+          },
+          {
+            "id": "o2",
+            "label": "the shape and number"
+          },
+          {
+            "id": "o3",
+            "label": "the number only"
+          }
+        ]
+      },
+      "hint": "Look for the word the flags share."
+    },
+    {
+      "id": "play-cutouts",
+      "type": "choose-one",
+      "prompt": "You see two stars and one circle. Which line tells what you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veo dos estrellas y un círculo."
+          },
+          {
+            "id": "o2",
+            "label": "Veo un círculo y una estrella."
+          },
+          {
+            "id": "o3",
+            "label": "Veo dos círculos y una estrella."
+          }
+        ]
+      },
+      "hint": "Find the word for stars. Check its number and then the other shape."
+    },
+    {
+      "id": "play-kite-tail",
+      "type": "choose-one",
+      "prompt": "The note says “Hay un triángulo y dos cuadrados.” Which pieces belong on the kite tail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two triangles and one square"
+          },
+          {
+            "id": "o2",
+            "label": "one triangle and two squares"
+          },
+          {
+            "id": "o3",
+            "label": "one triangle and two circles"
+          }
+        ]
+      },
+      "hint": "Read both sides of y. Each number belongs to the shape next to it."
+    },
+    {
+      "id": "play-patch-the-line",
+      "type": "choose-one",
+      "prompt": "A flag shows three circles and two stars. Its label says “tres círculos y dos triángulos.” Which part needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tres círculos"
+          },
+          {
+            "id": "o2",
+            "label": "y"
+          },
+          {
+            "id": "o3",
+            "label": "dos triángulos"
+          }
+        ]
+      },
+      "hint": "Check each group of shapes against its words."
+    },
+    {
+      "id": "play-matching-orders",
+      "type": "choose-one",
+      "prompt": "Read “Veo tres estrellas y un triángulo.” Which note lists exactly those pieces in the other order?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "un triángulo y dos estrellas"
+          },
+          {
+            "id": "o2",
+            "label": "tres triángulos y una estrella"
+          },
+          {
+            "id": "o3",
+            "label": "un triángulo y tres estrellas"
+          }
+        ]
+      },
+      "hint": "Move the number with its shape when you change the order."
+    },
+    {
+      "id": "play-last-banner",
+      "type": "choose-one",
+      "prompt": "“Hay dos cuadrados y dos estrellas.” Jo put two squares and one star on the banner. What does Jo still need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "una estrella"
+          },
+          {
+            "id": "o2",
+            "label": "un círculo"
+          },
+          {
+            "id": "o3",
+            "label": "un cuadrado"
+          }
+        ]
+      },
+      "hint": "Compare the two totals one shape at a time."
+    }
+  ],
+  "families": [],
+  "pools": {
+    "word": [
+      "c-corners",
+      "c-sky",
+      "c-round",
+      "c-flag"
+    ],
+    "phrase": [
+      "c-stick",
+      "c-pin",
+      "c-mat",
+      "c-tile"
+    ],
+    "sentence": [
+      "c-see",
+      "c-note",
+      "c-draw",
+      "c-tag"
+    ],
+    "detail": [
+      "c-pair",
+      "c-plus",
+      "c-extra",
+      "c-last"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1",
+      "ae2"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "paper-flags",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-moon-flag"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-three-windows",
+              "play-twin-flags",
+              "play-cutouts"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "named": [
+              "play-kite-tail",
+              "play-patch-the-line"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-matching-orders",
+              "play-last-banner"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "word",
+          "count": 2
+        },
+        {
+          "pool": "phrase",
+          "count": 2
+        },
+        {
+          "pool": "sentence",
+          "count": 2
+        },
+        {
+          "pool": "detail",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "word",
+          "count": 1
+        },
+        {
+          "pool": "phrase",
+          "count": 1
+        },
+        {
+          "pool": "sentence",
+          "count": 1
+        },
+        {
+          "pool": "detail",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

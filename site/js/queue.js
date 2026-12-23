@@ -11,9 +11,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const plain = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /**
- * Exactly the two things a page ever queues, and nothing else:
- *   an answer:  { opId, kind: 'attempt', sessionId, body: { attemptId (= opId), itemId, answer, clientAt? } }
- *   a finish:   { opId, kind: 'complete', sessionId, body: {} }
+ * The three things a page ever queues, and nothing else:
+ *   an answer:      { opId, kind: 'attempt', sessionId, body: { attemptId (= opId), itemId, answer, clientAt? } }
+ *   a game answer:  { opId, kind: 'game-attempt', sessionId, body: { attemptId (= opId), itemId, value } }
+ *   a finish:       { opId, kind: 'complete', sessionId, body: {} }
  * Anything else is damage. An entry with a missing or unknown kind is never sent as a finish, and
  * an answer with no body is never dropped as if it had been sent.
  */
@@ -21,10 +22,69 @@ export function wellFormed(op) {
   if (!plain(op) || typeof op.opId !== 'string' || !UUID.test(op.opId)) return false;
   if (typeof op.sessionId !== 'string' || !UUID.test(op.sessionId) || !plain(op.body)) return false;
   if (op.kind === 'complete') return Object.keys(op.body).length === 0;
+  if (op.kind === 'game-attempt') {
+    const { attemptId, itemId, value } = op.body;
+    return attemptId === op.opId && typeof itemId === 'string' && itemId.length > 0 && itemId.length <= 64 && plain(value);
+  }
   if (op.kind !== 'attempt') return false;
   const { attemptId, itemId, answer, clientAt } = op.body;
   return attemptId === op.opId && typeof itemId === 'string' && itemId.length > 0 && itemId.length <= 60
     && plain(answer) && (clientAt === undefined || clientAt === null || Number.isSafeInteger(clientAt));
+}
+
+const MAX_EXPLANATION_CHARS = 600;
+const MAX_GAME_MESSAGE_CHARS = 200;
+
+function formatBuildValueSum(value) {
+  const total = 100 * value.hundreds + 10 * value.tens + value.ones;
+  const terms = [value.hundreds * 100, value.tens * 10, value.ones].filter((n) => n > 0);
+  return `${terms.length > 0 ? terms.join(' + ') : '0'} = ${total}`;
+}
+
+function submittedValueSpec(value) {
+  if (!plain(value)) return null;
+  const keys = Object.keys(value).sort().join(',');
+  if (keys === 'number' && Number.isSafeInteger(value.number) && value.number >= 0) {
+    return { rightKind: 'right-number', wrongKind: 'reveal-number', rightSum: String(value.number) };
+  }
+  if (keys === 'hundreds,ones,tens'
+    && ['hundreds', 'tens', 'ones'].every((k) => Number.isSafeInteger(value[k]) && value[k] >= 0)) {
+    return { rightKind: 'child-build', wrongKind: 'one-way', rightSum: formatBuildValueSum(value) };
+  }
+  if (keys === 'option' && typeof value.option === 'string' && value.option.trim().length > 0) {
+    return { rightKind: 'right-choice', wrongKind: 'reveal-choice', rightSum: null };
+  }
+  return null;
+}
+
+function validWorkedAnswer(worked, value, correct, reveal) {
+  if (!plain(worked)) return false;
+  const spec = submittedValueSpec(value);
+  if (!spec) return false;
+  const expectedKind = correct ? spec.rightKind : spec.wrongKind;
+  if (worked.kind !== expectedKind) return false;
+  if (typeof worked.sum !== 'string' || worked.sum.trim().length === 0) return false;
+  if (correct && spec.rightSum !== null && worked.sum !== spec.rightSum) return false;
+  const expectedAnswerText = expectedKind === 'one-way' ? `One way: ${worked.sum}` : worked.sum;
+  if (worked.answerText !== expectedAnswerText) return false;
+  if (typeof worked.explanation !== 'string' || worked.explanation.length > MAX_EXPLANATION_CHARS) return false;
+  if (expectedAnswerText.length <= MAX_GAME_MESSAGE_CHARS) {
+    return worked.gameMessage === expectedAnswerText && reveal === expectedAnswerText;
+  }
+  return worked.gameMessage === null && reveal === undefined;
+}
+
+/** Strict bound receipt check before settling or deleting a queued game-attempt (L5C-D3, L5C-I4). */
+export function validGameAttemptReceipt(reply, op, who) {
+  if (!plain(reply) || !plain(op) || typeof who !== 'string' || who.length === 0) return false;
+  if (reply.saved !== true || reply.owner !== who || reply.sittingId !== op.sessionId) return false;
+  if (reply.attemptId !== op.opId || reply.itemId !== op.body?.itemId) return false;
+  if (!Number.isInteger(reply.tryNumber) || reply.tryNumber < 1 || reply.tryNumber > 3) return false;
+  if (typeof reply.correct !== 'boolean' || typeof reply.done !== 'boolean' || typeof reply.pendingContinue !== 'boolean') return false;
+  if (reply.done !== (reply.correct || reply.tryNumber === 3)) return false;
+  if (reply.pendingContinue !== (!reply.correct && reply.done)) return false;
+  if (!reply.done) return reply.worked === undefined && reply.reveal === undefined;
+  return validWorkedAnswer(reply.worked, op.body?.value, reply.correct, reply.reveal);
 }
 
 /** JSON with every object's keys in sorted order, so equal content always gives equal text. */
@@ -55,8 +115,10 @@ const TRY_LATER = new Set([408, 429]);
 export function outcomeOf(error, kind) {
   const { status, code } = error;
   const attempts = Number.isSafeInteger(error.data?.attempts) ? error.data.attempts : null;
-  if (status === 0 || status >= 500 || TRY_LATER.has(status)) return { state: 'offline' };
+  if (status === 0) return { state: 'offline' };
   if (status === 401 || status === 403 || code === 'wrong_child') return { state: 'signed-out' };
+  if (kind === 'game-attempt' && (status >= 500 || TRY_LATER.has(status))) return { state: 'unavailable' };
+  if (status >= 500 || TRY_LATER.has(status)) return { state: 'offline' };
   if (status === 409 && code === 'content_unavailable') return { state: 'unavailable' };
   if (status === 409 && code === 'session_changed' && kind === 'complete') return { state: 'changed', attempts };
   return { state: 'refused', code, attempts };

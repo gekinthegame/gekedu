@@ -8,7 +8,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { runServer } from '../helpers/server.mjs';
-import { Browser, setupFamily, parentLogin, approveAndSetPictures, studentLogin } from '../helpers/client.mjs';
+import { Browser, setupFamily, parentLogin, approveAndSetPictures, studentLogin, FOREIGN_ORIGIN } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
 const PACK = 'math/MA.2.NSO.1.1';
@@ -30,7 +30,7 @@ before(async () => {
   await laptop.post('/api/logout');
   await signIn();
 });
-after(async () => { await server.stop(); });
+after(async () => { await server?.stop(); });
 
 /** Fresh parent and student sessions (sessions end when the test moves the clock by days). */
 async function signIn() {
@@ -90,7 +90,7 @@ async function play(stage, { wrongCount = 0, finish = true } = {}) {
   return { sid, items, started: started.json, done: done?.json };
 }
 
-// ---- C13 / A3: a family's lessons are the parent's alone ---------------------------------------------
+// C13 / A3: a family's lessons are the parent's alone
 const approveBody = (sha256, requestId = randomUUID()) => ({ requestId, items: [{ packId: PACK, version: 1, sha256, childIds: [laptop.childId] }] });
 const lessonPath = (action) => `/api/parent/children/${laptop.childId}/lessons/${P}/1/${action}`;
 
@@ -119,7 +119,7 @@ test('only the signed-in parent can list, preview, approve, stop, or bring back 
     }
   }
   // A signed-in parent still cannot approve from another origin, or with no Origin at all.
-  for (const origin of ['https://evil.example', null]) {
+  for (const origin of [FOREIGN_ORIGIN, null]) {
     const forged = new Browser(server, { origin });
     forged.cookies = parent.cookies; forged.as = parent.as; forged.childId = parent.childId;
     assert.equal((await forged.post('/api/parent/lessons/approve', approveBody(released.sha256))).status, 403, String(origin));
@@ -167,7 +167,7 @@ test('approval names the exact text the parent previewed, and happens once (L3)'
   assert.deepEqual([now.action, now.stage, now.mastered, now.passDays], ['start', 'learn', false, 0]);
 });
 
-// ---- the teaching stages -------------------------------------------------------------------------
+// the teaching stages
 // Changed in Phase 2b slice 0: the mastery check is no longer part of this order. It can be started
 // at any time (tests/api/open-check.test.mjs); only the lesson's own steps go in order.
 test("the lesson's steps are taken in order; Learn completes and is logged with its date", async () => {
@@ -252,7 +252,7 @@ test('completing twice, or many times at once, gives one result and one log entr
   assert.equal((await send(sid, 'g0.0', { value: 1 })).status, 409, 'nothing can be added after completion');
 });
 
-// ---- C2, C3, C16 / A2: the mastery check cannot be gamed ------------------------------------------
+// C2, C3, C16 / A2: the mastery check cannot be gamed
 test('a mastery check reveals nothing, and forged or malformed work cannot pass it', async () => {
   const begin = await start('mastery');
   assert.equal(begin.status, 200, 'mastery must start for the child with that approved lesson');
@@ -327,7 +327,7 @@ test('a short check, or one padded with repeats of the same question, cannot be 
   assert.deepEqual([done.next.action, done.next.reason], ['wait', 'next-check-another-day']);
 });
 
-// ---- C8: two different school days ---------------------------------------------------------------
+// C8: two different school days
 test('one passed check is not mastery, and a second check cannot be taken the same day', async () => {
   const state = await firstLesson();
   assert.deepEqual([state.passDays, state.mastered], [1, false]);
@@ -350,7 +350,7 @@ test('a second pass that lands on the same school day is kept but does not count
   assert.equal(state.action, 'wait');
 });
 
-// ---- C6 / A1: a failed write leaves nothing half-saved -------------------------------------------
+// C6 / A1: a failed write leaves nothing half-saved
 test('a forced failure at any point of completion saves nothing; the retry saves everything once', async () => {
   await goToDay(1);
   const { sid } = await play('mastery', { finish: false });
@@ -383,7 +383,7 @@ test('a forced failure at any point of completion saves nothing; the retry saves
   assert.deepEqual(lessonAfter.review.step, 0);
 });
 
-// ---- C15: spaced review --------------------------------------------------------------------------
+// C15: spaced review
 test('reviews come due on schedule; a pass widens the gap, a fail narrows it, mastery stays', async () => {
   const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
   let state = await firstLesson();
@@ -411,7 +411,7 @@ test('reviews come due on schedule; a pass widens the gap, a fail narrows it, ma
   assert.match((await overview()).activityLog[0].summary, /Review: 3 of 5 .* not yet passed/);
 });
 
-// ---- C14: stopping a lesson for a child ------------------------------------------------------------
+// C14: stopping a lesson for a child
 test('stopping a lesson for a child blocks new sessions but lets started work finish; history stays (L5)', async () => {
   await goToDay(6);
   const open = await start('review');

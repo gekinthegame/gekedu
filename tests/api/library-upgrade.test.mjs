@@ -12,7 +12,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { ROOT, runServer, OPERATOR_CODE } from '../helpers/server.mjs';
+import { ROOT, runServer, OPERATOR_CODE, withStartSlot } from '../helpers/server.mjs';
 import { Browser, signUp, openSignup, approveAndSetPictures, studentLogin } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 import { right } from '../helpers/lesson-family.mjs';
@@ -33,13 +33,13 @@ function readDatabase(file, read) {
 const learningRows = (file) => readDatabase(file, (all) => JSON.stringify(LEARNING.map((t) => all(`SELECT * FROM ${t} ORDER BY rowid`))));
 const fingerprintOf = (file) => readDatabase(file, (all, db) => contentFingerprint(db).sha256);
 /** Start the current server and wait for it to exit (used when it is expected to refuse). */
-const startAndExit = (args, env = {}, root = ROOT) => new Promise((resolve) => {
+const startAndExit = (args, env = {}, root = ROOT) => withStartSlot(() => new Promise((resolve) => {
   const child = spawn(process.execPath, [path.join(root, 'tools', 'dev-server.mjs'), ...args], { cwd: root, env: { PATH: process.env.PATH, OPERATOR_SETUP_CODE: OPERATOR_CODE, ...env } });
   let output = '';
   child.stdout.on('data', (c) => { output += c; if (output.includes('GEK_READY')) child.kill('SIGTERM'); });
   child.stderr.on('data', (c) => { output += c; });
   child.on('exit', (code) => resolve({ code, output }));
-});
+}));
 /** The same signed-in person, talking to another server (their cookies still name them). */
 const moved = (server, who) => { const b = new Browser(server); b.cookies = new Map(who.cookies); b.as = who.as; b.childId = who.childId; b.children = who.children; b.familyId = who.familyId; return b; };
 
@@ -142,7 +142,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
 
     // L14: the upgrade (lesson files are not released for anyone: this is what `npm start` does).
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
-    assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql']);
+    assert.deepEqual(server.migrationsApplied, ['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
     assert.equal(server.backup.kept, true, 'the backup taken before the failed try is kept, since the data has not changed');
     assert.equal(learningRows(database), before.learning, 'every learning record is identical, row by row');
     const after = readDatabase(database, (all) => ({
@@ -213,7 +213,7 @@ test('L14, L15: an F1 installation with three families is upgraded with every re
     // upgrade takes and checks a fresh backup of the changed data (docs/RESTORE.md).
     renameSync(backup, `${backup}.original`);
     server = await runServer({ args, env: { GEK_TEST_SEED_PACKS: '0' } });
-    assert.deepEqual([server.migrationsApplied, server.backup.kept], [['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql'], false]);
+    assert.deepEqual([server.migrationsApplied, server.backup.kept], [['0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql'], false]);
     const again = (await moved(server, one).get(`/api/parent/learning/sessions/${guided.json.session.id}?child=${one.children[0]}`)).json.attempts;
     assert.equal(again.filter((a) => a.attemptId === savedAfterRollback).length, 1, 'work saved after going back survives the next upgrade');
   } finally {

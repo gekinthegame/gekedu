@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skybridge Number Forge</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="shell">
+  <header id="hud">
+    <div id="hud-left">
+      <span id="label" hidden>Preview</span>
+      <img id="badge" alt="" hidden>
+      <span id="role-badge">Wave</span>
+      <span id="progress">Finished 0</span>
+      <span id="streak" hidden></span>
+    </div>
+    <div id="hud-right">
+      <span id="mover" hidden aria-hidden="true">&gt;</span>
+      <span id="timer" hidden></span>
+      <button id="pause-btn" type="button">Pause</button>
+    </div>
+  </header>
+
+  <section id="scene-wrap">
+    <canvas id="stage-canvas" width="960" height="270" aria-label="Skybridge Number Forge scene"></canvas>
+    <div id="paused-banner" hidden>Game paused</div>
+  </section>
+
+  <div id="scene-bar">
+    <div id="nav-controls">
+      <button id="move-left" type="button">◀ Move</button>
+      <button id="nova-jump" type="button">▲ Jump / Zap</button>
+      <button id="move-right" type="button">Move ▶</button>
+    </div>
+    <span id="bay-summary">Bridge bay: 0 hundreds · 0 tens · 0 ones</span>
+    <span id="scene-status" hidden></span>
+  </div>
+
+  <main id="console">
+    <h1 id="prompt">Waiting for the host.</h1>
+    <p id="picture-note" hidden></p>
+    <div id="work"></div>
+    <div id="status-row">
+      <div id="messages">
+        <p id="feedback" role="status"></p>
+        <p id="hint" role="status"></p>
+      </div>
+      <div id="actions">
+        <button id="ask-hint" type="button" hidden>Help</button>
+        <button id="next" type="button" hidden>Next</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="audio.js"></script>
+<script src="renderer.js"></script>
+<script src="controls.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

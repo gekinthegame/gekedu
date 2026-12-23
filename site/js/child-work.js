@@ -52,6 +52,37 @@ function summary(sections) {
   return `Tried ${tried.length} of ${all.length} questions. Right at the first try: ${marked.filter((q) => q.tries[0].result === 'right').length} of the ${marked.length} that are marked. A worksheet is practice: it does not count toward mastery.`;
 }
 
+function gamePracticeSection(gameSittings, unavailable) {
+  if (unavailable) {
+    return h('section', { class: 'card', id: 'game-practice' },
+      h('h2', {}, 'Game practice'),
+      h('p', { class: 'muted' }, 'Game practice could not be loaded right now. Worksheet work above is unaffected.'));
+  }
+  if (!Array.isArray(gameSittings) || gameSittings.length === 0) return null;
+  return h('section', { class: 'card', id: 'game-practice' },
+    h('h2', {}, 'Game practice'),
+    h('p', { class: 'muted', id: 'game-practice-note' }, 'Game practice does not count toward mastery.'),
+    gameSittings.map((s) => h('div', { class: 'game-sitting', 'data-sitting': s.id, 'data-game': `${s.gameId}.${s.gameVersion}` },
+      h('h3', {}, `${s.stageName} — ${s.gameTitle} (v${s.gameVersion}, ${s.mode})`),
+      h('p', { class: 'muted' }, [
+        s.finished ? 'Finished' : 'In progress',
+        s.gameWithdrawn ? 'This game version has been withdrawn; past practice is kept.' : null,
+      ].filter(Boolean).join('. ')),
+      s.items.map((it, idx) => h('article', { class: 'work-question game-item', 'data-item': it.itemId },
+        h('p', { class: 'sheet-prompt' }, `${idx + 1}. ${it.prompt}`),
+        it.answerText ? h('p', {}, h('strong', {}, 'The answer: '), it.answerText) : null,
+        it.explanation ? h('p', {}, h('strong', {}, 'Why: '), it.explanation) : null,
+        (it.hintUsed || it.noClock) ? h('p', { class: 'muted' }, [it.hintUsed ? 'Hint used' : null, it.noClock ? 'Timer turned off (calm mode)' : null].filter(Boolean).join(' · ')) : null,
+        it.tries.length
+          ? h('ol', { class: 'work-tries' }, it.tries.map((t) => h('li', { 'data-correct': String(t.correct) },
+            `${answerWords({ data: it.data }, t.value)} — `,
+            h('strong', {}, t.correct ? 'right' : 'not right'),
+            t.scored ? ' (first try)' : null,
+            t.assisted ? ' (with hint)' : null,
+            h('span', { class: 'muted' }, ` ${when(t.at)}`))))
+          : h('p', { class: 'muted work-none' }, 'No try yet.'))))));
+}
+
 /** Show one child's work on one lesson version. `back` returns to the lesson. */
 export async function childWorkScreen(child, lesson, back) {
   const work = await api('GET', `/api/parent/children/${encodeURIComponent(child.id)}/child-lessons/${encodeURIComponent(lesson.lessonId)}/${lesson.version}/work`);
@@ -63,6 +94,7 @@ export async function childWorkScreen(child, lesson, back) {
       state ? h('p', { class: 'muted', id: 'work-state' }, state) : null,
       h('p', { class: 'muted' }, 'Only answers your child had checked, or saved for you, are here. What is typed and not checked is not.'),
       Object.entries(work.sections).flatMap(([name, questions]) => [h('h2', {}, SECTION[name] ?? name), ...questions.map((q, i) => questionBlock(q, i + 1))])),
+    gamePracticeSection(work.gameSittings, work.gameSittingsUnavailable),
   );
   window.scrollTo(0, 0);
 }

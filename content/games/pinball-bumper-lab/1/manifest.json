@@ -1,0 +1,152 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "pinball-bumper-lab",
+  "version": 1,
+  "title": "Pinball Bumper Lab",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "itemTypes": [
+    "choose-one",
+    "number-entry"
+  ],
+  "files": [
+    {
+      "path": "art/boss-hit.png",
+      "bytes": 305892,
+      "sha256": "c30498041b125eac9a2e40375242614ea21544531b4b8985ef0288d19d4b26a2",
+      "type": "image/png",
+      "origin": "GEK assets/games/monsters/v1/boss-hit.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-idle.png",
+      "bytes": 271284,
+      "sha256": "1bd8ea27d66a5cb64e47bce054a36d953f91c950006e76974918d292aa7f24ce",
+      "type": "image/png",
+      "origin": "GEK assets/games/monsters/v1/boss-idle.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/boss-victory.png",
+      "bytes": 249174,
+      "sha256": "e2f32b4ab234c5006fc6d2e611a987b42cfe23142b8dc8fea485cf8c5a79e7e3",
+      "type": "image/png",
+      "origin": "GEK assets/games/monsters/v1/boss-victory.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-dash.png",
+      "bytes": 265065,
+      "sha256": "4c9fc8b3e5db573d39398cbf3482141cc26f90f2cac031bf317450cc97de805a",
+      "type": "image/png",
+      "origin": "GEK assets/games/monsters/v1/guide-dash.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-1.png",
+      "bytes": 248292,
+      "sha256": "c381aa6c85b9b812a2218f866fe09afbbb4bbea0db5d3f44225b30eb42ed7221",
+      "type": "image/png",
+      "origin": "GEK assets/games/monsters/v1/guide-move-1.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-move-2.png",
+      "bytes": 236684,
+      "sha256": "4c9903d3704d6ae2717b30f1b99de82bfb9c05b24572aaaa7b898378220af77e",
+      "type": "image/png",
+      "origin": "GEK assets/games/monsters/v1/guide-move-2.png",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-1.webp",
+      "bytes": 105540,
+      "sha256": "eb4e0e97cb32b451263a3678e49270de5478f2be8c5c58530ddf948bf0fd399d",
+      "type": "image/webp",
+      "origin": "GEK assets/games/monsters/v1/stage-1.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-2.webp",
+      "bytes": 142610,
+      "sha256": "ea802bbe14bd34779d21b81ea8ab4b6981ddb4a641b5a1f6ef82dcfc1f8d28c1",
+      "type": "image/webp",
+      "origin": "GEK assets/games/monsters/v1/stage-2.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/stage-3-boss.webp",
+      "bytes": 117196,
+      "sha256": "35e0d2207f59fa1160b4a5c258d7daa4f02371572668df69143751714ff76eb0",
+      "type": "image/webp",
+      "origin": "GEK assets/games/monsters/v1/stage-3-boss.webp",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 8117,
+      "sha256": "696ddc1500dd092285f0a1aebf71f3b2bca4cf2713d708f2b9f66fa09e2a29f8",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 5030,
+      "sha256": "a46cf5262612a49313db208857e3751ad223a6c2aeb8c80bcfdc9b097dd5c693",
+      "type": "text/css",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "host.js",
+      "bytes": 8456,
+      "sha256": "cb6430a53e6668f336db4ddbbd140f1eeebf2c581538417fd30b0066459ee367",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2126,
+      "sha256": "d539eeed4f31c6226d55420d893af9d96a61a9991097d2fe6317b46c84c34cc3",
+      "type": "text/html",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "paint.js",
+      "bytes": 6077,
+      "sha256": "4241ad0b1b9e54de97c95f1e7cdd2dfcd5ac478709f89e4bbad0341bd20e7744",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    },
+    {
+      "path": "play.js",
+      "bytes": 4801,
+      "sha256": "e16d600e0238503cae4ff1203f13ecbd28777bdc6d15c066f56995ba2ef6ce15",
+      "type": "text/javascript",
+      "origin": "Original GEK Education game code and layout",
+      "licence": "project-owned"
+    }
+  ]
+}
