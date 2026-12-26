@@ -24,18 +24,23 @@ const connectSources = () => {
   return connect[0].slice(1);
 };
 
-test('site/config.js names one https API origin', () => {
+// The address the owner chose. Stated here on its own, so that both files going back to an old
+// address together is caught as well as one of them going back alone.
+const INTENDED_API_ORIGIN = 'https://api.gekedu.com';
+
+test('site/config.js names the intended https API origin', () => {
   const origin = apiOrigin();
+  assert.equal(origin, INTENDED_API_ORIGIN);
   const url = new URL(origin);
   assert.equal(url.origin, origin, 'an origin only, with no path or trailing slash');
   assert.equal(url.protocol, 'https:');
 });
 
-test('the Content-Security-Policy in site/index.html allows the API host of site/config.js and no other', () => {
+test('the Content-Security-Policy in site/index.html allows the API host of site/config.js and nothing unexpected', () => {
   const sources = connectSources();
   assert.ok(sources.includes(apiOrigin()), `connect-src ${JSON.stringify(sources)} must list ${apiOrigin()}`);
-  const hosted = sources.filter((s) => s.startsWith('https:'));
-  assert.deepEqual(hosted, [apiOrigin()], 'connect-src names exactly one https host: the API');
+  // The whole list, in order: the site itself, the API, and any port of this computer for local use.
+  assert.deepEqual(sources, ["'self'", INTENDED_API_ORIGIN, 'http://localhost:*']);
 });
 
 test('the API host is on the same domain as the site, so SameSite=Lax cookies are sent', () => {
