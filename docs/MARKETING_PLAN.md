@@ -1,7 +1,7 @@
-# Get Every Kid Education — GEK Education (`gekeducation.ninja`)
+# Get Every Kid Education — GEK Education (`gekedu.com`)
 ## Complete K–8 Homeschool Curriculum & Parent Portfolio Platform — Marketing Plan
 
-Prepared: 2026-11-23 · Updated: 2026-11-24 | Official Brand Name: **Get Every Kid Education** (**GEK Education** · `gekeducation.ninja`)
+Prepared: 2026-11-23 · Updated: 2026-11-24 | Official Brand Name: **Get Every Kid Education** (**GEK Education** · `gekedu.com`)
 
 > [!IMPORTANT]
 > **Honest Launch & Legal Positioning Rule:**
@@ -23,9 +23,9 @@ Yet homeschool parents face a frustrating "Franken-stack" problem:
 - **Portfolio trackers** (Homeschooly, Lightstead) organize compliance records, but don’t teach a single lesson.
 
 ### Core Positioning Statement
-> **Get Every Kid Education (`gekeducation.ninja`) is the All-in-One Homeschool Curriculum & Parent Portfolio Platform built to reach every kind of learner (expanding K–8):** seven subjects, 19 original non-violent adventure & world-culture story worlds, 3-stage practice games, built-in printable worksheets, calm two-day mastery checks (with anytime test-out), parent pre-approval of every lesson, and one-click offline evaluator portfolios—with **zero ads, zero upsells, and zero live AI talking to your child**.
+> **Get Every Kid Education (`gekedu.com`) is the All-in-One Homeschool Curriculum & Parent Portfolio Platform built to reach every kind of learner (expanding K–8):** seven subjects, 19 original non-violent adventure & world-culture story worlds, 3-stage practice games, built-in printable worksheets, calm two-day mastery checks (with anytime test-out), parent pre-approval of every lesson, and one-click offline evaluator portfolios—with **zero ads, zero upsells, and zero live AI talking to your child**.
 
-**Tagline options for `gekeducation.ninja`:**
+**Tagline options for `gekedu.com`:**
 - *"Get Every Kid learning—mastery without the mayhem, fun without the fluff."*
 - *"One complete curriculum. Seven subjects. Built to get every kid excited to learn."*
 - *"Play in practice, master calmly, export your parent portfolio in one click."*
@@ -109,7 +109,7 @@ Use **Curriculum Subscription / Family Pass** terminology strictly (never "Tuiti
 
 | Tier | Target Price | What’s Included | Strategic Role |
 | --- | --- | --- | --- |
-| **Free Ninja Starter Pack** *(Lead Magnet)* | **\$0** | 1 playable themed demo lesson + 3 downloadable themed printable worksheets + Florida Parent Portfolio Checklist | Zero-friction trust builder on `gekeducation.ninja` |
+| **Free Ninja Starter Pack** *(Lead Magnet)* | **\$0** | 1 playable themed demo lesson + 3 downloadable themed printable worksheets + Florida Parent Portfolio Checklist | Zero-friction trust builder on `gekedu.com` |
 | **Founding Family Pass** *(First 50 families)* | **\$19/mo** or **\$149/yr** *(locked for life)* | Full access to live grade packs (starting with Grade 2, rolling out K–1, 3–5, and 6–8), all 19 themes, worksheets, and parent portfolio export | Generates testimonials, real family feedback, and early cash flow |
 | **Standard Family Curriculum Pass** *(Public Launch)* | **\$34/mo** or **\$299/yr** *(1st child; +\$12/mo per sibling, capped at \$58/mo or \$499/yr per family)* | Full K–8 curriculum across all 7 subjects, 19 story worlds, games, worksheets, phone photo capture, offline parent portfolio packets | Undercuts Miacademy (~\$48/mo *per kid*) & serves entire K–8 multi-sibling families |
 | **ESA Annual Curriculum License** *(Step Up EMA / MyScholarShop)* | **\$329/yr per student** *(or \$529/yr Multi-Sibling Family Curriculum Bundle)* | 12-month digital instructional curriculum license with itemized standards-alignment receipt for Student Learning Plans (SLPs) | **\$0 out of pocket** for Florida PEP & multi-state ESA families—highest retention channel |
@@ -120,7 +120,7 @@ Use **Curriculum Subscription / Family Pass** terminology strictly (never "Tuiti
 
 Match marketing claims strictly to audited grade availability as you scale from Grade 2 to K–8:
 
-1. **Wave 1 — Grade 2 Complete + Waitlist (`gekeducation.ninja`):**
+1. **Wave 1 — Grade 2 Complete + Waitlist (`gekedu.com`):**
    - Finish and pilot Grade 2 first on the rock-solid multi-family engine (`F1`/`F2`).
    - Launch public static landing page + free printable sampler + Founding Family waitlist.
 2. **Wave 2 — Kindergarten & Grade 1 Rollout (Unlocking K–2 Early Elementary):**
@@ -141,7 +141,7 @@ Match marketing claims strictly to audited grade availability as you scale from 
 
 ---
 
-## 8. Website Conversion Blueprint (`gekeducation.ninja`)
+## 8. Website Conversion Blueprint (`gekedu.com`)
 
 1. **Hero:** *"The Complete K–8 Homeschool Curriculum Kids Love to Play—and Parents & Evaluators Trust."* + CTA (**Try the Free Demo Lesson** / **Get Free Printable Pack**).
 2. **The Franken-Stack Problem:** Visual comparison showing how one GEK Family Curriculum Pass replaces 4–5 separate monthly tools.
@@ -186,5 +186,5 @@ Follow these **6 strict operational rules** everywhere in your product, marketin
 - [ ] **Hosted cloud & family onboarding (`F2` + Phase 9):** Smooth family sign-up, sibling profiles, and pre-approved curated grade bundles (keeping full Parent Studio override control).
 - [ ] **COPPA & Curriculum Terms of Service:** Verifiable parental consent, minimal child data (first name/nickname), zero ad trackers, and the Section 9 *"Curriculum, Not a School"* disclaimer.
 - [ ] **Billing & ESA Invoicing:** Stripe subscriptions (monthly/annual Family Curriculum Pass) + itemized Step Up EMA / MyScholarShop curriculum license receipts.
-- [ ] **Public Demo Sandbox (`gekeducation.ninja`):** Ephemeral no-login demo lesson + sample offline parent portfolio preview.
+- [ ] **Public Demo Sandbox (`gekedu.com`):** Ephemeral no-login demo lesson + sample offline parent portfolio preview.
 - [ ] **Phased K–8 Content Pipeline:** Grade 2 → Kindergarten & Grade 1 → Grades 3–5 → Grades 6–8, each verified through standards validation and audit gates before opening to families.

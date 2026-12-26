@@ -1,0 +1,48 @@
+// The published site names its API host in two files. If only one is changed, the browser's
+// Content-Security-Policy blocks every API call. These checks catch a half-done change of address.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { validateConfig } from '../../api/src/config.js';
+
+const read = (rel) => readFileSync(fileURLToPath(new URL(`../../${rel}`, import.meta.url)), 'utf8');
+
+const apiOrigin = () => {
+  const found = /^export const API_ORIGIN = '([^']*)';$/m.exec(read('site/config.js'));
+  assert.ok(found, 'site/config.js declares API_ORIGIN as a quoted string');
+  return found[1];
+};
+
+const connectSources = () => {
+  const html = read('site/index.html');
+  const metas = html.match(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/g) ?? [];
+  assert.equal(metas.length, 1, 'site/index.html has exactly one Content-Security-Policy');
+  const directives = /content="([^"]*)"/.exec(metas[0])[1].split(';').map((d) => d.trim().split(/\s+/));
+  const connect = directives.filter((d) => d[0] === 'connect-src');
+  assert.equal(connect.length, 1, 'the policy has exactly one connect-src');
+  return connect[0].slice(1);
+};
+
+test('site/config.js names one https API origin', () => {
+  const origin = apiOrigin();
+  const url = new URL(origin);
+  assert.equal(url.origin, origin, 'an origin only, with no path or trailing slash');
+  assert.equal(url.protocol, 'https:');
+});
+
+test('the Content-Security-Policy in site/index.html allows the API host of site/config.js and no other', () => {
+  const sources = connectSources();
+  assert.ok(sources.includes(apiOrigin()), `connect-src ${JSON.stringify(sources)} must list ${apiOrigin()}`);
+  const hosted = sources.filter((s) => s.startsWith('https:'));
+  assert.deepEqual(hosted, [apiOrigin()], 'connect-src names exactly one https host: the API');
+});
+
+test('the API host is on the same domain as the site, so SameSite=Lax cookies are sent', () => {
+  const apiHost = new URL(apiOrigin()).hostname;
+  assert.ok(apiHost.startsWith('api.'), 'the API host is api.<site domain>');
+  const siteHost = apiHost.slice('api.'.length);
+  const c = validateConfig({ SITE_ORIGINS: `https://${siteHost},https://www.${siteHost}` });
+  assert.equal(c.rpId, siteHost);
+  assert.ok(apiHost.endsWith(`.${c.rpId}`));
+});

@@ -51,7 +51,7 @@ export function validateConfig(raw) {
   const siteOrigins = [];
   const hosts = [];
   const list = String(raw.SITE_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (list.length === 0) problems.push('SITE_ORIGINS is required (comma-separated list of exact site origins, for example https://gekeducation.ninja)');
+  if (list.length === 0) problems.push('SITE_ORIGINS is required (comma-separated list of exact site origins, for example https://gekedu.com)');
   for (const item of list) {
     let url;
     try { url = new URL(item); } catch { problems.push(`SITE_ORIGINS entry "${item}" is not a URL`); continue; }

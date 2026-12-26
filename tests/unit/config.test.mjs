@@ -6,7 +6,7 @@ import { decodeCbor } from '../../api/src/cbor.js';
 import { derToRawSignature, WebAuthnError } from '../../api/src/webauthn.js';
 import { fromB64url, b64url, newRecoveryCode, normalizeRecoveryCode } from '../../api/src/util.js';
 
-const good = { SITE_ORIGINS: 'https://gekeducation.ninja' };
+const good = { SITE_ORIGINS: 'https://gekedu.com' };
 const problems = (raw) => {
   try { validateConfig(raw); } catch (err) { assert.ok(err instanceof ConfigError); return err.problems.join(' | '); }
   return null;
@@ -14,8 +14,8 @@ const problems = (raw) => {
 
 test('a valid hosted configuration is accepted with secure cookies', () => {
   const c = validateConfig(good);
-  assert.deepEqual([...c.siteOrigins], ['https://gekeducation.ninja']);
-  assert.equal(c.rpId, 'gekeducation.ninja');
+  assert.deepEqual([...c.siteOrigins], ['https://gekedu.com']);
+  assert.equal(c.rpId, 'gekedu.com');
   assert.equal(c.cookieSecure, true);
   assert.equal(c.schoolTz, 'America/New_York');
   assert.equal(c.parentSessionMs, 8 * 3600 * 1000);
@@ -30,13 +30,13 @@ test('a local configuration is accepted without secure cookies', () => {
 
 test('invalid settings are all reported', () => {
   assert.match(problems({ SIGNUP: 'maybe' }), /SITE_ORIGINS is required[^]*SIGNUP must be/);
-  assert.match(problems({ ...good, SITE_ORIGINS: 'http://gekeducation.ninja' }), /must use https/);
-  assert.match(problems({ ...good, SITE_ORIGINS: 'https://gekeducation.ninja/' }), /origin only/);
-  assert.match(problems({ ...good, SITE_ORIGINS: 'https://gekeducation.ninja/app' }), /origin only/);
+  assert.match(problems({ ...good, SITE_ORIGINS: 'http://gekedu.com' }), /must use https/);
+  assert.match(problems({ ...good, SITE_ORIGINS: 'https://gekedu.com/' }), /origin only/);
+  assert.match(problems({ ...good, SITE_ORIGINS: 'https://gekedu.com/app' }), /origin only/);
   assert.match(problems({ ...good, SITE_ORIGINS: '*' }), /not a URL/);
-  assert.match(problems({ ...good, SITE_ORIGINS: 'https://gekeducation.ninja,http://localhost:8080' }), /must not mix/);
+  assert.match(problems({ ...good, SITE_ORIGINS: 'https://gekedu.com,http://localhost:8080' }), /must not mix/);
   assert.match(problems({ ...good, RP_ID: 'example.com' }), /RP_ID/);
-  assert.match(problems({ ...good, RP_ID: 'ninja.evil' }), /RP_ID/);
+  assert.match(problems({ ...good, RP_ID: 'edu.com' }), /RP_ID/);
   assert.match(problems({ ...good, SIGNUP: 'open' }), /SIGNUP must be "allowed" or "closed"/);
   assert.match(problems({ ...good, SCHOOL_TZ: 'Mars/Olympus' }), /time zone/);
   assert.match(problems({ ...good, PARENT_SESSION_SECONDS: '0' }), /PARENT_SESSION_SECONDS/);
@@ -44,7 +44,30 @@ test('invalid settings are all reported', () => {
   assert.equal(validateConfig({ ...good, PARENT_IDLE_SECONDS: '10' }).parentIdleMs, 10_000);
   assert.match(problems({ ...good, STUDENT_SESSION_SECONDS: 'forever' }), /STUDENT_SESSION_SECONDS/);
   assert.match(problems({ ...good, RECOVERY_SESSION_SECONDS: '99999' }), /RECOVERY_SESSION_SECONDS/);
-  assert.equal(problems({ ...good, SITE_ORIGINS: 'https://www.gekeducation.ninja', RP_ID: 'gekeducation.ninja' }), null);
+  assert.equal(problems({ ...good, SITE_ORIGINS: 'https://www.gekedu.com', RP_ID: 'gekedu.com' }), null);
+});
+
+test('the apex and www site addresses are accepted together under one RP_ID', () => {
+  const both = 'https://gekedu.com,https://www.gekedu.com';
+  const c = validateConfig({ SITE_ORIGINS: both });
+  assert.deepEqual([...c.siteOrigins], ['https://gekedu.com', 'https://www.gekedu.com']);
+  assert.equal(c.rpId, 'gekedu.com', 'RP_ID defaults to the first host, so the apex must be listed first');
+  assert.equal(validateConfig({ SITE_ORIGINS: both, RP_ID: 'gekedu.com' }).rpId, 'gekedu.com');
+  // With www first and no RP_ID, the default would be www.gekedu.com, which the apex is not under.
+  assert.match(problems({ SITE_ORIGINS: 'https://www.gekedu.com,https://gekedu.com' }), /RP_ID "www\.gekedu\.com" must equal or be a parent domain of site host "gekedu\.com"/);
+  assert.equal(problems({ SITE_ORIGINS: 'https://www.gekedu.com,https://gekedu.com', RP_ID: 'gekedu.com' }), null);
+});
+
+test('two different domains cannot share one deployment', () => {
+  // A passkey belongs to one RP_ID, so there is no overlap period for a change of address.
+  const oldAndNew = 'https://gekedu.com,https://gekeducation.ninja';
+  const refusal = /must equal or be a parent domain of site host/;
+  assert.match(problems({ SITE_ORIGINS: oldAndNew }), refusal);
+  assert.match(problems({ SITE_ORIGINS: oldAndNew, RP_ID: 'gekedu.com' }), refusal);
+  assert.match(problems({ SITE_ORIGINS: oldAndNew, RP_ID: 'gekeducation.ninja' }), refusal);
+  assert.match(problems({ SITE_ORIGINS: 'https://gekeducation.ninja,https://gekedu.com' }), refusal);
+  // No common parent rescues it: a bare top-level name is not under either host's own domain.
+  assert.match(problems({ SITE_ORIGINS: oldAndNew, RP_ID: 'com' }), refusal);
 });
 
 test('CBOR decoder rejects truncated, oversized, and unsupported input', () => {

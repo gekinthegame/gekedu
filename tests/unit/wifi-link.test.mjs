@@ -45,7 +45,7 @@ test('W2: only this computer\'s own private home-network address is accepted', (
 });
 
 test('W2: the name must be a plain .local name and the port an ordinary one', () => {
-  for (const host of ['family-mac', 'Family-Mac.local', 'a.b.local', 'gekeducation.ninja', '192.168.1.20', '.local', '-x.local', 'x.local:8443']) {
+  for (const host of ['family-mac', 'Family-Mac.local', 'a.b.local', 'gekedu.com', '192.168.1.20', '.local', '-x.local', 'x.local:8443']) {
     refused({ ...good, GEK_WIFI_HOST: host }, /GEK_WIFI_HOST must be/);
   }
   for (const port of ['80', '443', '1023', '65536', '84.43', 'https', '-1']) refused({ ...good, GEK_WIFI_PORT: port }, /GEK_WIFI_PORT must be/);
