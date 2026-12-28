@@ -9,7 +9,7 @@
 3. **Full-scene clips only:** Generate **one clip per scene or hint** (`scene-1`, `scene-2`, `scene-2-hint`, ...). Never synthesize a single word, letter, or number by itself and never splice words into an existing clip. If a question does not rise or a word sounds wrong, fix `spokenText` (or `phoneticOverrides`) and regenerate the entire clip.
 4. **No live AI & no personal data:** All audio is pre-generated ahead of time. Zero child names, family names, tokens, API keys, or local paths containing personal info may appear in `script`, `spokenText`, `narration-manifest.json`, or `phonetic-lexicon.json`.
 5. **Human listening gate:** A person listens to the complete story from start to finish before owner approval (`listenedBy`, `listenedOn`). **Owner (Jay) personally checks all phonics and Spanish audio** before sign-off.
-6. **Git safety:** Never push directly to `main`. Push only to an isolated audio staging branch on `https://github.com/gekinthegame/gekedu.git` (e.g., `voice-offload-staging/<storyId>`).
+6. **Git safety:** Never push directly to `main`. Push only to an isolated flat-named audio branch on `https://github.com/gekinthegame/gekedu.git` (e.g., `voice-offload-<storyId>` — flat names avoid ref collisions with existing branch `voice-offload-staging`).
 
 ## 2. Format & Publish Budget (`publish/allowlist.json`)
 
@@ -89,7 +89,7 @@ Each clip object in `voice.clips[]`:
 1. **Pull approved inputs on `inteli3`:**
    ```bash
    git fetch origin
-   git checkout -b voice-offload-staging/beeper-gear-dispatch origin/main
+   git checkout voice-offload-beeper-p1
    ```
    Confirm the owner-approved `script.json` SHA-256 matches the room approval message before touching Kokoro.
 2. **Generate via Concierge-Kokoro (offline/local on `inteli3`):**
@@ -124,7 +124,7 @@ Each clip object in `voice.clips[]`:
    ```bash
    git add docs/handoffs/inteli3-voice-beeper-gear-dispatch
    git commit -m "Stage Kokoro narration pack for beeper-gear-dispatch"
-   git push -u origin voice-offload-staging/beeper-gear-dispatch
+   git push origin voice-offload-beeper-p1
    ```
    Post the branch name, commit SHA, `SHA256SUMS` digest, `kokoroVersion`, `modelSha256`, `lexiconSha256`, `voice`, `speed`, and total duration in `coord/gekeducation` for owner approval and integration.
 7. **After owner approval (Mac pull):**

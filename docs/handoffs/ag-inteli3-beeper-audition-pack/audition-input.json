@@ -7,7 +7,7 @@
   "sourceScriptSha256": "5cee77e85b1f7c877868be353039576c2d7ee6b2c3914df11623e31759340a15",
   "scriptApprovedBy": "owner",
   "scriptApprovedOn": "2026-12-28",
-  "stagingBranch": "voice-offload-staging/beeper-p1",
+  "stagingBranch": "voice-offload-beeper-p1",
   "defaultVoice": "af_heart",
   "audioBaseline": {
     "sampleRate": 24000,
@@ -50,15 +50,15 @@
     {
       "kokoroVoice": "ef_dora",
       "language": "es",
-      "status": "HELD — awaiting Jay Spanish quality verdict (#4194/#4195)"
+      "status": "APPROVED for future Spanish stories (#4201) — excluded from English Grade 2 Math Beeper clips"
     }
   ],
   "audioRules": [
     "Generate ALL 6 approved #4188 clips per voice in full from spokenText — never splice words or numbers.",
     "Save lossless mono WAV masters (24 kHz 16-bit PCM). Transcode delivery copies to mono MP3 (64-96 kbps) per #4181 / publish/allowlist.json.",
     "Do NOT commit secrets, tokens, child names, or local user paths with personal data.",
-    "Push ONLY to voice-offload-staging/beeper-p1 — never push to main.",
-    "Owner pre-approved Ace pushing voice-offload-staging/beeper-p1 ONLY after [AG-Games] + [AG-SS] sync hits 0 mismatches."
+    "Push ONLY to voice-offload-beeper-p1 — never push to main.",
+    "Branch voice-offload-beeper-p1 is live on GitHub (8282bda7); flat name avoids colliding with voice-offload-staging (#4201/#4203)."
   ],
   "clips": [
     {

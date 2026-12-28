@@ -2,8 +2,8 @@
 
 **Scope:** Generate all **6 owner-approved `#4188` clips** across the **4 confirmed starter English Kokoro presets** (`af_heart` default, `af_bella`, `am_michael`, `bf_emma`) — extensible to **unlimited** additional `<voiceId>` subfolders anytime (`#4193`/`#4194`/`#4195`/`#4198`).
 **Approved script lock:** `docs/handoffs/clapp-story-p1-beeper-script/script.json` (`SHA-256: 5cee77e85b1f7c877868be353039576c2d7ee6b2c3914df11623e31759340a15`, approved 2026-12-28).
-**Held voice:** `ef_dora` (Spanish) stays **excluded** until Jay explicitly approves its Spanish quality.
-**Branch:** `voice-offload-staging/beeper-p1` (**never push to `main`**; wait for Ace to push the staging branch after `[AG-Games]` + `[AG-SS]` sync hits `0` mismatches!).
+**Spanish voice note:** `ef_dora` was approved for **future Spanish stories** (`#4201`), and stays excluded from English Grade 2 Math Beeper clips.
+**Branch:** `voice-offload-beeper-p1` (live on GitHub at `8282bda7`, flat name avoids colliding with `voice-offload-staging` — **never push to `main`**).
 
 > Full runbook & scorecard: `docs/handoffs/ag-inteli3-kokoro-github-handoff/RUNBOOK.md` and `AUDITION_PACK_SPEC.md`.
 
@@ -11,7 +11,7 @@
 
 ```bash
 git fetch origin
-git checkout voice-offload-staging/beeper-p1
+git checkout voice-offload-beeper-p1
 shasum -a 256 docs/handoffs/clapp-story-p1-beeper-script/script.json
 # Expect: 5cee77e85b1f7c877868be353039576c2d7ee6b2c3914df11623e31759340a15
 ```
@@ -84,7 +84,7 @@ shasum -a 256 -c SHA256SUMS
 cd "$(git rev-parse --show-toplevel)"
 git add docs/handoffs/inteli3-voice-beeper-gear-dispatch
 git commit -m "Stage multi-voice Kokoro narration pack for beeper-gear-dispatch (schema 2)"
-git push origin voice-offload-staging/beeper-p1
+git push origin voice-offload-beeper-p1
 ```
 
 Post the commit SHA, `SHA256SUMS` digest, `kokoroVersion`, `modelSha256`, `lexiconSha256`, and voice list in `coord/gekeducation`.
