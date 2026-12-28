@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l02",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 2,
+  "title": "Spot the Surprise",
+  "skillId": "g1.computer-science.hs.online_risks",
+  "standard": "computer-science/SC.1.HS.1.1",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.2"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can spot an online risk and tell how to get help."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A risk is a chance that something could go wrong. Online, a stranger might ask where you live. A surprise button might take you somewhere upsetting. Mean words might hurt someone."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Stop. Leave the screen as it is. Tell a trusted adult. If you tapped by mistake, you can still ask for help."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper sees a prize box that asks for a name. A stranger might learn who Beeper is."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Beeper does not type or tap. “Teacher, a prize box is asking who I am. Can you help?”"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "A surprise opens in a game. What keeps you from touching it and gets adult help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tap to find out"
+          },
+          {
+            "id": "o2",
+            "label": "Stop and tell"
+          },
+          {
+            "id": "o3",
+            "label": "Reply with details"
+          }
+        ]
+      },
+      "hint": "Look for the possible harm and who can help."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "A stranger in a game wants your school name. Which action would give information away?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tap to find out"
+          },
+          {
+            "id": "o2",
+            "label": "Reply with details"
+          },
+          {
+            "id": "o3",
+            "label": "Stop and tell"
+          }
+        ]
+      },
+      "hint": "Look for the possible harm and who can help."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "In a cartoon, someone mocks a child’s art. How might that child feel?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hurt feelings"
+          },
+          {
+            "id": "o2",
+            "label": "A privacy risk"
+          },
+          {
+            "id": "o3",
+            "label": "An unknown page"
+          }
+        ]
+      },
+      "hint": "Look for the possible harm and who can help."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Which risky action tries a mystery button in a game just to see where it goes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Stop and tell"
+          },
+          {
+            "id": "o2",
+            "label": "Reply with details"
+          },
+          {
+            "id": "o3",
+            "label": "Tap to find out"
+          }
+        ]
+      },
+      "hint": "Look for the possible harm and who can help."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "In a cartoon, a button could take you to a mystery site. Where might you land?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An unknown page"
+          },
+          {
+            "id": "o2",
+            "label": "A privacy risk"
+          },
+          {
+            "id": "o3",
+            "label": "Hurt feelings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "In a cartoon, someone wants your home address. What could giving away this detail risk?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An unknown page"
+          },
+          {
+            "id": "o2",
+            "label": "Hurt feelings"
+          },
+          {
+            "id": "o3",
+            "label": "A privacy risk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A surprise opens in a cartoon. What keeps you from touching it and gets adult help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Reply with details"
+          },
+          {
+            "id": "o2",
+            "label": "Stop and tell"
+          },
+          {
+            "id": "o3",
+            "label": "Tap to find out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A stranger in a cartoon wants your home address. Which action would give information away?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tap to find out"
+          },
+          {
+            "id": "o2",
+            "label": "Stop and tell"
+          },
+          {
+            "id": "o3",
+            "label": "Reply with details"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "In a game, a button could take you to a mystery site. Where might you land?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hurt feelings"
+          },
+          {
+            "id": "o2",
+            "label": "A privacy risk"
+          },
+          {
+            "id": "o3",
+            "label": "An unknown page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "In a game, someone mocks a child’s art. How might that child feel?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A privacy risk"
+          },
+          {
+            "id": "o2",
+            "label": "Hurt feelings"
+          },
+          {
+            "id": "o3",
+            "label": "An unknown page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Which risky action tries a mystery button in a cartoon just to see where it goes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tap to find out"
+          },
+          {
+            "id": "o2",
+            "label": "Reply with details"
+          },
+          {
+            "id": "o3",
+            "label": "Stop and tell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "In a game, someone wants your school name. What could giving away this detail risk?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A privacy risk"
+          },
+          {
+            "id": "o2",
+            "label": "An unknown page"
+          },
+          {
+            "id": "o3",
+            "label": "Hurt feelings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make up an online surprise for a paper robot. What could go wrong? Act out what to do and what to tell a trusted adult.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l02-1",
+      "type": "choose-one",
+      "prompt": "In a game, a player laughs at Jo’s voice. What harm can teasing cause?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A surprise site could open"
+          },
+          {
+            "id": "o2",
+            "label": "A stranger could find a place"
+          },
+          {
+            "id": "o3",
+            "label": "Someone could feel hurt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-2",
+      "type": "choose-one",
+      "prompt": "In a game, Jo sees a request for the school address. Why keep it private?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Someone could feel hurt"
+          },
+          {
+            "id": "o2",
+            "label": "A stranger could find a place"
+          },
+          {
+            "id": "o3",
+            "label": "A surprise site could open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-3",
+      "type": "choose-one",
+      "prompt": "In a game, a star says it leads somewhere else. What risk comes with following it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A surprise site could open"
+          },
+          {
+            "id": "o2",
+            "label": "Someone could feel hurt"
+          },
+          {
+            "id": "o3",
+            "label": "A stranger could find a place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-4",
+      "type": "choose-one",
+      "prompt": "A known classmate asks for Jo’s private code in a game. What makes this request risky?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A private detail is requested"
+          },
+          {
+            "id": "o2",
+            "label": "The words are unkind"
+          },
+          {
+            "id": "o3",
+            "label": "The sender is unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-5",
+      "type": "choose-one",
+      "prompt": "An unfamiliar account says “Hello” in a game. What caution fits the sender?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A private detail is requested"
+          },
+          {
+            "id": "o2",
+            "label": "The sender is unknown"
+          },
+          {
+            "id": "o3",
+            "label": "The words are unkind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-6",
+      "type": "choose-one",
+      "prompt": "Jo sees “Your drawing is awful” from a known classmate in a game. What is the problem with those words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The sender is unknown"
+          },
+          {
+            "id": "o2",
+            "label": "A private detail is requested"
+          },
+          {
+            "id": "o3",
+            "label": "The words are unkind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-7",
+      "type": "choose-one",
+      "prompt": "A star pops up in the game. What should Jo do with the button while asking for help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick a paper activity"
+          },
+          {
+            "id": "o2",
+            "label": "Tell the teacher now"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it untouched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-8",
+      "type": "choose-one",
+      "prompt": "After getting help, Jo wants to leave the game for something unplugged. What fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick a paper activity"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it untouched"
+          },
+          {
+            "id": "o3",
+            "label": "Tell the teacher now"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-9",
+      "type": "choose-one",
+      "prompt": "Jo already touched a mystery star in the game. Which step gets adult help even after a mistake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick a paper activity"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it untouched"
+          },
+          {
+            "id": "o3",
+            "label": "Tell the teacher now"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-10",
+      "type": "choose-one",
+      "prompt": "The game gives Jo a pretend star for finishing. What is the prize itself?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up reward"
+          },
+          {
+            "id": "o2",
+            "label": "A possible problem"
+          },
+          {
+            "id": "o3",
+            "label": "A safety step"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-11",
+      "type": "choose-one",
+      "prompt": "Jo says a game might show something upsetting. What kind of thing is this risk?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up reward"
+          },
+          {
+            "id": "o2",
+            "label": "A possible problem"
+          },
+          {
+            "id": "o3",
+            "label": "A safety step"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-12",
+      "type": "choose-one",
+      "prompt": "Jo tells a trusted adult about the strange star. What kind of action is telling?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A possible problem"
+          },
+          {
+            "id": "o2",
+            "label": "A safety step"
+          },
+          {
+            "id": "o3",
+            "label": "A made-up reward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-13",
+      "type": "choose-one",
+      "prompt": "In a story app, Lin sees a request for the school address. Why keep it private?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A surprise site could open"
+          },
+          {
+            "id": "o2",
+            "label": "Someone could feel hurt"
+          },
+          {
+            "id": "o3",
+            "label": "A stranger could find a place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-14",
+      "type": "choose-one",
+      "prompt": "In a story app, a player laughs at Lin’s voice. What harm can teasing cause?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A stranger could find a place"
+          },
+          {
+            "id": "o2",
+            "label": "Someone could feel hurt"
+          },
+          {
+            "id": "o3",
+            "label": "A surprise site could open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-15",
+      "type": "choose-one",
+      "prompt": "In a story app, a gem says it leads somewhere else. What risk comes with following it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Someone could feel hurt"
+          },
+          {
+            "id": "o2",
+            "label": "A surprise site could open"
+          },
+          {
+            "id": "o3",
+            "label": "A stranger could find a place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-16",
+      "type": "choose-one",
+      "prompt": "An unfamiliar account says “Hello” in a story app. What caution fits the sender?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The words are unkind"
+          },
+          {
+            "id": "o2",
+            "label": "A private detail is requested"
+          },
+          {
+            "id": "o3",
+            "label": "The sender is unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-17",
+      "type": "choose-one",
+      "prompt": "A known classmate asks for Lin’s private code in a story app. What makes this request risky?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A private detail is requested"
+          },
+          {
+            "id": "o2",
+            "label": "The sender is unknown"
+          },
+          {
+            "id": "o3",
+            "label": "The words are unkind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-18",
+      "type": "choose-one",
+      "prompt": "Lin sees “Your drawing is awful” from a known classmate in a story app. What is the problem with those words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The words are unkind"
+          },
+          {
+            "id": "o2",
+            "label": "The sender is unknown"
+          },
+          {
+            "id": "o3",
+            "label": "A private detail is requested"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-19",
+      "type": "choose-one",
+      "prompt": "Lin already touched a mystery gem in the story app. Which step gets adult help even after a mistake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick a paper activity"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it untouched"
+          },
+          {
+            "id": "o3",
+            "label": "Tell the teacher now"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-20",
+      "type": "choose-one",
+      "prompt": "A gem pops up in the story app. What should Lin do with the button while asking for help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell the teacher now"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it untouched"
+          },
+          {
+            "id": "o3",
+            "label": "Pick a paper activity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-21",
+      "type": "choose-one",
+      "prompt": "After getting help, Lin wants to leave the story app for something unplugged. What fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick a paper activity"
+          },
+          {
+            "id": "o2",
+            "label": "Tell the teacher now"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it untouched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-22",
+      "type": "choose-one",
+      "prompt": "The story app gives Lin a pretend gem for finishing. What is the prize itself?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A possible problem"
+          },
+          {
+            "id": "o2",
+            "label": "A safety step"
+          },
+          {
+            "id": "o3",
+            "label": "A made-up reward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-23",
+      "type": "choose-one",
+      "prompt": "Lin tells a trusted adult about the strange gem. What kind of action is telling?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A safety step"
+          },
+          {
+            "id": "o2",
+            "label": "A made-up reward"
+          },
+          {
+            "id": "o3",
+            "label": "A possible problem"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l02-24",
+      "type": "choose-one",
+      "prompt": "Lin says a story app might show something upsetting. What kind of thing is this risk?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A safety step"
+          },
+          {
+            "id": "o2",
+            "label": "A possible problem"
+          },
+          {
+            "id": "o3",
+            "label": "A made-up reward"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l02-1",
+      "check-m1-l02-2",
+      "check-m1-l02-3",
+      "check-m1-l02-4",
+      "check-m1-l02-5",
+      "check-m1-l02-6"
+    ],
+    "try-b": [
+      "check-m1-l02-7",
+      "check-m1-l02-8",
+      "check-m1-l02-9",
+      "check-m1-l02-10",
+      "check-m1-l02-11",
+      "check-m1-l02-12"
+    ],
+    "try-c": [
+      "check-m1-l02-13",
+      "check-m1-l02-14",
+      "check-m1-l02-15",
+      "check-m1-l02-16",
+      "check-m1-l02-17",
+      "check-m1-l02-18"
+    ],
+    "try-d": [
+      "check-m1-l02-19",
+      "check-m1-l02-20",
+      "check-m1-l02-21",
+      "check-m1-l02-22",
+      "check-m1-l02-23",
+      "check-m1-l02-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/math/m2-l05",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "quarterMap": 2,
+  "sequenceIndex": 12,
+  "skillId": "g2.math.nso.explore_add_sub_1000",
+  "prerequisites": [
+    "math/MA.2.NSO.2.3",
+    "math/MA.2.NSO.2.2"
+  ],
+  "standardCodes": {
+    "FL": [
+      "math/MA.2.NSO.2.4"
+    ]
+  },
+  "benchmarkText": "Explore the addition of two whole numbers with sums up to 1,000. Explore the subtraction of a whole number from a whole number, each no larger than 1,000.",
+  "title": "Harbor Seawall Breakers: Exploring 3-Digit Addition & Subtraction Within 1,000",
+  "world": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "mapTitle": "Harbor Boardwalk & Seawall",
+    "guideName": "Leo @ HQ",
+    "settingIntroForNonGamers": "When major storm swells push toward the harbor, twin Quarry Sandbag Trucks deliver full 100-Sandbag Timber Pallets, 10-Sandbag Strapped Bundles, and Single Sandbags! This standalone lesson explores adding and subtracting 3-digit numbers up to 1,000 using place-value drawings, partial sums, open number lines, and two-step unbundling (1 hundred -> 10 tens and 1 ten -> 10 ones) without needing any video game."
+  },
+  "pairedGame": {
+    "catalogNumber": 12,
+    "engineStyleId": "quarry-sandbag-drone-seawall",
+    "gameTitle": "Quarry Sandbag Drone & Sea-Wall Defense — Waves 7–10",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": [
+      {
+        "gameAction": "Waves 7 & 9 (168 + 157 and 346 + 278): combine 3-digit quarry loads by bundling 10 ones into a new 10-Bundle and 10 tens into a new 100-Pallet",
+        "printActivity": "Add hundreds, tens, and ones with shorthand base-ten drawings or place-value partial sums (e.g., 200 + 110 + 15 = 325)",
+        "deviceActivity": "Model 3-digit sums on the interactive 100-Pallet / 10-Bundle / 1-Sandbag Pad and verify partial sums in the Studio"
+      },
+      {
+        "gameAction": "Waves 8 & 10 (312 - 145 pre-staged on the seawall; 542 - 119 with Pallet Cap): unbundle 100-Pallets and 10-Bundles at the Unbundle Pad and return subtracted bags to the Quarry Chute",
+        "printActivity": "Decompose 1 hundred into 10 tens and 1 ten into 10 ones (including across zero tens like 605 - 247) or count up on an open number line",
+        "deviceActivity": "Use Unbundle 100 -> 10s and Unbundle 10 -> 1s on the interactive pad to explore 3-digit subtraction within 1,000"
+      }
+    ]
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can explore and solve 3-digit addition and subtraction problems up to 1,000 using 100-Pallets, 10-Bundles, and 1-Sandbags, place-value partial sums, and unbundling across tens and hundreds!",
+      "prerequisiteReminders": [
+        "10 Single Sandbags = 1 Ten-Bundle (10), 10 Ten-Bundles = 1 Hundred-Pallet (100), and 10 Hundred-Pallets = 1,000!",
+        "You can read hundreds and tens together as Total Tens whenever there is a zero in the tens place: 503 has 50 tens and 3 ones!"
+      ],
+      "vocabulary": [
+        {
+          "term": "Place-Value Partial Sums",
+          "meaning": "Adding hundreds + hundreds, tens + tens, and ones + ones separately, then combining (e.g., 168 + 157 = 200 + 110 + 15 = 325)."
+        },
+        {
+          "term": "Composing a New Hundred",
+          "meaning": "When tens add up to 10 tens or more (like 60 + 50 = 110), trade 10 tens for 1 new hundred (100 + 10)."
+        },
+        {
+          "term": "Two-Place Unbundling",
+          "meaning": "Trading 1 ten for 10 ones AND trading 1 hundred for 10 tens when both ones and tens need regrouping (like 312 - 145)."
+        },
+        {
+          "term": "Counting-Up Number Line",
+          "meaning": "Finding a difference like 504 - 168 by hopping up from 168 to friendly hundreds: +32 -> 200, +300 -> 500, +4 -> 504 (total hop = 336)!"
+        }
+      ],
+      "materials": {
+        "print": "Pencil + shorthand math drawings (squares for 100s, lines for 10s, dots for 1s) or the cutout tokens below.",
+        "onDevice": "Quarry Seawall Worksheets Studio with 3-place Sandbag Regrouping Pad, partial-sum boxes, and local draft auto-save."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "Exploring 3-Digit Addition & Subtraction With Place Value",
+      "explanations": [
+        {
+          "subheading": "1. Place-Value Partial Sums Make 3-Digit Addition Transparent (168 + 157)",
+          "body": "Split each 3-digit shipment into Hundreds, Tens, and Ones! In 168 + 157: 100 + 100 = 200; 60 + 50 = 110 (that is 1 new hundred and 1 ten!); and 8 + 7 = 15 (1 new ten and 5 ones!). Add the partial sums: 200 + 110 + 15 = 325 sandbags!"
+        },
+        {
+          "subheading": "2. Step-by-Step Unbundling in 3-Digit Subtraction (312 - 145)",
+          "body": "Start with 3 hundreds, 1 ten, and 2 ones (312). First check ones: 2 ones < 5 ones, so unbundle the 1 ten into 10 ones -> 3 hundreds, 0 tens, and 12 ones! Next check tens: 0 tens < 4 tens, so unbundle 1 of the 3 hundreds into 10 tens -> 2 hundreds, 10 tens, and 12 ones (200 + 100 + 12 = 312)! Now subtract: (2 - 1) hundred = 100, (10 - 4) tens = 60, (12 - 5) ones = 7 -> 167!"
+        },
+        {
+          "subheading": "3. Two Ways to Conquer a Zero in the Tens Place (504 - 168)",
+          "body": "Method A (Total Tens): 504 has 50 tens and 4 ones. Unbundle 1 of the 50 tens into 10 ones -> 49 tens and 14 ones (4 hundreds, 9 tens, 14 ones)! Subtract 1 hundred, 6 tens, 8 ones -> 336! Method B (Count Up on an Open Number Line): Hop from 168 -> (+32) -> 200 -> (+304) -> 504; 32 + 304 = 336!"
+        }
+      ]
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: Combining Twin 3-Digit Quarry Loads (346 + 278)",
+        "scenario": "Truck A brings 346 sandbags and Truck B brings 278 sandbags. Find the combined seawall total:",
+        "steps": [
+          "Hundreds: 300 + 200 = 500. Tens: 40 + 70 = 110 (1 hundred + 10). Ones: 6 + 8 = 14 (1 ten + 4).",
+          "Combine all parts: 500 + 110 + 14 = 610 + 14 = 624 sandbags!"
+        ],
+        "whyItWorks": "Breaking by place value turns one big 3-digit sum into three friendly Grade 2 mental sums!"
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: Unbundling Both a Ten and a Hundred (312 - 145)",
+        "scenario": "312 sandbags are staged on the seawall. Crew transfers 145 sandbags to Pier B. How many remain?",
+        "steps": [
+          "Unbundle 1 ten into 10 ones: 3 hundreds, 1 ten, 2 ones -> 3 hundreds, 0 tens, 12 ones.",
+          "Unbundle 1 hundred into 10 tens: -> 2 hundreds, 10 tens, 12 ones (check: 200 + 100 + 12 = 312!).",
+          "Subtract 1 hundred, 4 tens, 5 ones -> 1 hundred, 6 tens, 7 ones = 167 sandbags!"
+        ],
+        "whyItWorks": "Checking 167 + 145 = 200 + 100 + 12 = 312 proves no sandbag was gained or lost during unbundling."
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: Subtracting Across Zero Tens (504 - 168)",
+        "scenario": "From 504 quarry sandbags, 168 bags reinforce the boardwalk stairs. How many bags are left for the seawall?",
+        "steps": [
+          "Read 504 as 50 tens and 4 ones -> unbundle 1 ten -> 49 tens and 14 ones (4 hundreds, 9 tens, 14 ones).",
+          "Subtract: (4 - 1) hundreds = 300; (9 - 6) tens = 30; (14 - 8) ones = 6 -> 336 sandbags!"
+        ],
+        "whyItWorks": "400 + 90 + 14 = 504, and counting up 168 + 32 = 200, 200 + 304 = 504 gives 32 + 304 = 336!"
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m2-l05-gp1",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "scaffoldLevel": "high",
+        "prompt": "Add 245 + 138 using place-value partial sums: write the 3-digit total.",
+        "hint": "Hundreds: 200 + 100 = 300. Tens: 40 + 30 = 70. Ones: 5 + 8 = 13. Add 300 + 70 + 13!"
+      },
+      {
+        "itemId": "m2-l05-gp2",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "scaffoldLevel": "medium",
+        "prompt": "Compose a new ten AND a new hundred: 376 + 258 = [ ? ]",
+        "hint": "300 + 200 = 500; 70 + 50 = 120; 6 + 8 = 14. Combine 500 + 120 + 14!"
+      },
+      {
+        "itemId": "m2-l05-gp3",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "scaffoldLevel": "light",
+        "prompt": "Unbundle 1 ten to subtract: 542 - 119 = [ ? ]",
+        "hint": "Trade 4 tens 2 ones into 3 tens 12 ones: (5 - 1) hundreds, (3 - 1) tens, (12 - 9) ones!"
+      },
+      {
+        "itemId": "m2-l05-gp4",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "scaffoldLevel": "minimal",
+        "prompt": "Unbundle both a ten and a hundred: 624 - 258 = [ ? ]",
+        "hint": "624 -> 6 hundreds, 1 ten, 14 ones -> 5 hundreds, 11 tens, 14 ones! Subtract 2 hundreds, 5 tens, 8 ones."
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m2-l05-ip1",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Solve: 318 + 267 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l05-ip2",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Solve: 465 + 279 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l05-ip3",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Mega 1,000 Seawall! Solve: 536 + 464 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l05-ip4",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Solve: 583 - 249 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l05-ip5",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Solve: 731 - 365 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l05-ip6",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Zero-Tens Regrouping! Solve: 605 - 247 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l05-ip7",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Harbor Finale Check! Select ALL expressions below that equal 423:",
+        "options": [
+          "265 + 158",
+          "542 - 119",
+          "300 + 110 + 13",
+          "600 - 187",
+          "510 - 87"
+        ]
+      },
+      {
+        "itemId": "m2-l05-ip8",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Place-Value Breakdown! For 168 + 157, write (a) the partial sums of hundreds + tens + ones, and (b) the final 3-digit sum."
+      }
+    ],
+    "applyAndExplain": [
+      {
+        "itemId": "m2-l05-ae1",
+        "standardCode": "math/MA.2.NSO.2.4",
+        "skillId": "g2.math.nso.explore_add_sub_1000",
+        "prompt": "Spot the Mistake! Drone Pilot Mia tried to solve 503 - 247. She traded 5 hundreds into 4 hundreds, 10 tens, AND 13 ones all at once and got 266. Find the true answer to 503 - 247, and explain using tens and ones why Mia ended up 10 too high!",
+        "gradingMode": "hybrid-auto-value-plus-parent-explanation"
+      }
+    ],
+    "optionalExtension": {
+      "itemId": "m2-l05-ext1",
+      "prompt": "Optional Missing Truck Load: Two quarry trucks together delivered 650 sandbags. Truck A delivered 286 sandbags. How many sandbags did Truck B deliver?"
+    }
+  }
+}

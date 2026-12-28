@@ -1,0 +1,9 @@
+m1-l01: tool says: 2/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['what-is-it-for']
+  read here: 2 of 8 right; which-part 0/3, which-kind-of-computer 0/3, what-is-it-for 2/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: True; flags: [{"where": "parent_mission", "issue": "The parent_mission object is provided but is entirely empty (steps, checklist, and materials are null). This leaves the parent/guardian with no structured guidance checklist, despite the student prompts requiring real-world demonstration and material comparison."}]
+m1-l02: tool says: 4/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['senses-and-computers']
+  read here: 4 of 8 right; which-sense 1/3, which-part-for-the-sense 1/3, senses-and-computers 2/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: True; flags: []
+m1-l03: tool says: 4/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['which-icon-for-the-job']
+  read here: 4 of 8 right; what-the-icon-means 0/3, which-icon-for-the-job 3/3, about-icons 1/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: False; flags: [{"where": "parent_mission", "issue": "The 'parent_mission' section contains null fields, yet the prompts (AE1 and AE2) rely heavily on external physical and digital materials (device, remote control, drawing paper/tools, computer/screen) that must be prepared for the lesson."}]

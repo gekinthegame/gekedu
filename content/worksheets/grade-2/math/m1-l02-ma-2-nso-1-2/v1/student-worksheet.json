@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/math/m1-l02",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "quarterMap": 1,
+  "sequenceIndex": 2,
+  "skillId": "g2.math.nso.compose_decompose_1000",
+  "prerequisites": ["math/MA.2.NSO.1.1"],
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.1.2"]
+  },
+  "benchmarkText": "Compose and decompose three-digit numbers in multiple ways using hundreds, tens and ones. Demonstrate each composition or decomposition with objects, drawings and expressions or equations.",
+  "title": "Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways",
+  "world": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "mapTitle": "Skybridge City",
+    "guideName": "Nova",
+    "settingIntroForNonGamers": "Inside the East Wing of Skybridge City's Number Forge sits Nova's favorite invention: the Split-Beam! Sometimes a supply chute is jammed and cannot drop enough Hundred-Flats. With the Split-Beam, Nova trades 1 Hundred-Flat for 10 Ten-Rods (or 1 Ten-Rod for 10 One-Units) so the total power stays the exact same! Everything you need to learn this skill—with objects, quick math drawings, and equations—is taught step by step right here."
+  },
+  "pairedGame": {
+    "catalogNumber": 12,
+    "engineStyleId": "crane-forge-constructor",
+    "gameTitle": "Skybridge Number Forge (Part 2: Split-Beam Regrouping)",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": [
+      {
+        "gameAction": "Split-Beam button zaps 1 Hundred-Flat into 10 Ten-Rods (or bundles 10 Ten-Rods into 1 Hundred-Flat; 1 Ten-Rod <-> 10 One-Units)",
+        "printActivity": "Circle 1 Hundred square and draw an arrow trading it into 10 Ten lines (or bundle 10 lines into 1 square) using Skybridge Math Shorthand",
+        "deviceActivity": "Click 'Split 100 -> 10 Tens', 'Bundle 10 Tens -> 100', 'Split 10 -> 10 Ones', or 'Bundle 10 Ones -> 10' buttons (keyboard/touch accessible, zero drag required)"
+      },
+      {
+        "gameAction": "Jammed Supply Chute caps one block type (e.g., 'Max 2 Hundreds for 342') while accepting ALL mathematically valid combinations",
+        "printActivity": "Build/draw and write an equation for the target number without exceeding the Jammed Chute cap",
+        "deviceActivity": "Interactive Forge tray enforces the chute cap and accepts every valid (hundreds, tens, ones) combination where 100h + 10t + o = target"
+      }
+    ]
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can put together (compose) and break apart (decompose) three-digit numbers in more than one way using hundreds, tens, and ones—and show my thinking with objects, math drawings, and equations!",
+      "prerequisiteReminders": [
+        "1 Hundred-Flat = 100, 1 Ten-Rod = 10, and 1 One-Unit = 1 (from Lesson M1-L01).",
+        "10 Ones equal 1 Ten (10 = 10), and 10 Tens equal 1 Hundred (100 = 100)."
+      ],
+      "vocabulary": [
+        { "term": "Compose", "meaning": "Put hundreds, tens, and ones together to find the total number." },
+        { "term": "Decompose", "meaning": "Break a number apart into hundreds, tens, and ones." },
+        { "term": "Regroup (Fair Trade)", "meaning": "Trade 1 hundred for 10 tens (or 1 ten for 10 ones)—or bundle 10 smaller units into 1 larger unit—without changing the total value." },
+        { "term": "Equation", "meaning": "A math sentence with an equals sign (=) showing both sides have the same value, such as 200 + 140 + 2 = 342." }
+      ],
+      "materials": {
+        "print": "Pencil + hands-on objects (cut-out paper base-ten tokens from Page 4, or 3 household object sizes: large squares = 100s, toothpicks/pencils = 10s, coins/beans = 1s).",
+        "onDevice": "Keyboard or touch screen with the Split-Beam Block Tray and Click-to-Stamp Shorthand Drawing Pad."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "The Split-Beam Secret: Fair Trades Keep the Same Total!",
+      "explanations": [
+        {
+          "subheading": "1. Two Fair-Trade Rules",
+          "body": "Whenever you trade 1 Hundred-Flat for 10 Ten-Rods, you did NOT add or lose any cubes—10 tens is still worth 100! And whenever you trade 1 Ten-Rod for 10 One-Units, 10 ones is still worth 10! You can also trade backward by bundling 10 ones into 1 ten, or 10 tens into 1 hundred.",
+          "labeledDiagram": {
+            "kind": "fair-trade-rules",
+            "trades": [
+              "1 Hundred-Flat [Square]  <-->  10 Ten-Rods [||||||||||]  (Both = 100)",
+              "1 Ten-Rod [|]            <-->  10 One-Units [..........] (Both = 10)"
+            ]
+          }
+        },
+        {
+          "subheading": "2. Fast Skybridge Math Shorthand Drawings",
+          "body": "Mathematicians do not draw 100 tiny little squares every time! Use Nova's quick shorthand: draw a Square [ ] for 100, a straight Tall Line | for 10, and a solid Dot * for 1. Group ten tall lines or ten dots in neat 5-and-5 rows so they are super easy to count!"
+        },
+        {
+          "subheading": "3. Hands-On Object Warm-Up (Do This With Objects or the Device Tray!)",
+          "body": "Place 2 Hundred-Squares, 3 Ten-Sticks, and 4 One-Dots on your desk (or device tray) to show 234. Now slide 1 Hundred-Square off and replace it with 10 Ten-Sticks. Count your total value: 100 + 130 + 4 = 234! Same power, brand-new way to build it!"
+        }
+      ]
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: Decomposing 342 in Three Different Ways",
+        "scenario": "Nova needs a 342 Power Core. Look at three equal ways to build, draw, and write 342:",
+        "ways": [
+          {
+            "label": "Way A (Standard Place-Value Build)",
+            "counts": { "hundreds": 3, "tens": 4, "ones": 2 },
+            "shorthand": "3 Squares, 4 Lines, 2 Dots",
+            "equation": "300 + 40 + 2 = 342"
+          },
+          {
+            "label": "Way B (Split 1 Hundred -> 10 More Tens)",
+            "counts": { "hundreds": 2, "tens": 14, "ones": 2 },
+            "shorthand": "2 Squares, 14 Lines (10 + 4), 2 Dots",
+            "equation": "200 + 140 + 2 = 342"
+          },
+          {
+            "label": "Way C (Split 1 Ten -> 10 More Ones)",
+            "counts": { "hundreds": 3, "tens": 3, "ones": 12 },
+            "shorthand": "3 Squares, 3 Lines, 12 Dots (10 + 2)",
+            "equation": "300 + 30 + 12 = 342"
+          }
+        ],
+        "whyItWorks": "In Way B, 14 tens is worth 140 (100 + 40), so 200 + 140 + 2 still equals 342. In Way C, 12 ones is worth 12 (10 + 2), so 300 + 30 + 12 still equals 342!"
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: Composing Parts When Tens Are More Than 9",
+        "scenario": "What 3-digit number is made by 2 hundreds + 15 tens + 6 ones?",
+        "steps": [
+          "15 tens is more than 9 tens! Bundle 10 of those tens into 1 Hundred-Flat: 15 tens = 1 hundred + 5 tens (150).",
+          "Combine the hundreds: 2 hundreds + 1 new hundred = 3 hundreds (300).",
+          "Put the places together: 3 hundreds + 5 tens + 6 ones -> 200 + 150 + 6 = 356!"
+        ],
+        "whyItWorks": "Bundling 10 tens into 1 hundred reveals the hidden hundred inside 15 tens."
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: Trading Across Zero Tens (405)",
+        "scenario": "How can we decompose 405 if we need Ten-Rods or extra Ones?",
+        "steps": [
+          "Way 1 (Standard): 4 hundreds + 0 tens + 5 ones -> 400 + 5 = 405.",
+          "Way 2 (Split 1 hundred into 10 tens): 3 hundreds + 10 tens + 5 ones -> 300 + 100 + 5 = 405.",
+          "Way 3 (Now split 1 of those 10 tens into 10 ones!): 3 hundreds + 9 tens + 15 ones -> 300 + 90 + 15 = 405."
+        ],
+        "whyItWorks": "Even when a number starts with 0 tens, splitting 1 hundred gives you 10 fresh tens ready to use!"
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m1-l02-gp1",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "scaffoldLevel": "high",
+        "prompt": "Start with 253 = 2 hundreds + 5 tens + 3 ones. Trade 1 hundred for 10 tens! Draw the shorthand blocks (Squares, Lines, Dots) and fill in the new decomposition and equation.",
+        "hint": "Take 1 away from 2 hundreds (leaving 1 hundred), and add 10 tens to the 5 tens (5 + 10 = 15 tens)!",
+        "deviceControl": {
+          "type": "decomposition-builder-with-stamp-pad",
+          "targetValue": 253,
+          "fixedConstraint": { "exactHundreds": 1 },
+          "requireDrawingStamps": true,
+          "requireEquation": true
+        }
+      },
+      {
+        "itemId": "m1-l02-gp2",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "scaffoldLevel": "medium",
+        "prompt": "Compose! Put these blocks together to find the 3-digit number: 4 hundreds + 13 tens + 8 ones. Sketch or stamp the blocks, bundle 10 tens into 1 hundred, and write the equation and standard-form total.",
+        "hint": "13 tens = 10 tens + 3 tens = 1 hundred + 3 tens (130). Add that 1 hundred to the 4 hundreds!",
+        "deviceControl": {
+          "type": "compose-total-and-equation",
+          "givenCounts": { "hundreds": 4, "tens": 13, "ones": 8 }
+        }
+      },
+      {
+        "itemId": "m1-l02-gp3",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "scaffoldLevel": "light",
+        "prompt": "Jammed Hundreds Chute! Build 426 using AT MOST 3 Hundred-Flats (3 or fewer hundreds). Show your hundreds, tens, and ones counts and write an equation that equals 426.",
+        "hint": "Any combination of hundreds (0, 1, 2, or 3), tens, and ones that totals 426 works! Try trading 1 hundred from 4 hundreds into 10 extra tens.",
+        "deviceControl": {
+          "type": "constrained-decomposition",
+          "targetValue": 426,
+          "constraint": { "maxHundreds": 3 },
+          "requireEquation": true
+        }
+      },
+      {
+        "itemId": "m1-l02-gp4",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "scaffoldLevel": "minimal",
+        "prompt": "Zero-Tens Split! Decompose 308 in TWO different ways using hundreds, tens, and ones, and write an expression or equation for each way.",
+        "hint": "One way can use 3 hundreds and 0 tens; for a second way, split 1 hundred into 10 tens!",
+        "deviceControl": {
+          "type": "multi-way-decomposition",
+          "targetValue": 308,
+          "requiredDistinctWays": 2,
+          "requireEquation": true
+        }
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m1-l02-ip1",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Show 534 in TWO different ways! For BOTH Way 1 and Way 2: (a) draw or stamp shorthand blocks (Squares = 100, Lines = 10, Dots = 1), (b) write how many hundreds, tens, and ones you used, and (c) write an equation equal to 534.",
+        "deviceControl": {
+          "type": "multi-way-decomposition",
+          "targetValue": 534,
+          "requiredDistinctWays": 2,
+          "requireDrawingStamps": true,
+          "requireEquation": true
+        }
+      },
+      {
+        "itemId": "m1-l02-ip2",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Compose these Forge blocks into one 3-digit standard number and write the matching equation: 1 hundred + 17 tens + 4 ones.",
+        "deviceControl": {
+          "type": "compose-total-and-equation",
+          "givenCounts": { "hundreds": 1, "tens": 17, "ones": 4 }
+        }
+      },
+      {
+        "itemId": "m1-l02-ip3",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Compose when Ones are more than 9! What 3-digit number is 6 hundreds + 2 tens + 18 ones? Write an equation and the standard-form number.",
+        "deviceControl": {
+          "type": "compose-total-and-equation",
+          "givenCounts": { "hundreds": 6, "tens": 2, "ones": 18 }
+        }
+      },
+      {
+        "itemId": "m1-l02-ip4",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Jammed Chute Challenge! Build 517 when the Hundreds Chute can drop AT MOST 3 Hundred-Flats (hundreds <= 3). Write your hundreds, tens, and ones counts, sketch/stamp the blocks, and write an equation equal to 517.",
+        "deviceControl": {
+          "type": "constrained-decomposition",
+          "targetValue": 517,
+          "constraint": { "maxHundreds": 3 },
+          "requireDrawingStamps": true,
+          "requireEquation": true
+        }
+      },
+      {
+        "itemId": "m1-l02-ip5",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Select ALL expressions below that equal 460 (more than one answer is right!).",
+        "options": [
+          "4 hundreds + 6 tens + 0 ones (400 + 60)",
+          "3 hundreds + 16 tens + 0 ones (300 + 160)",
+          "4 hundreds + 5 tens + 10 ones (400 + 50 + 10)",
+          "3 hundreds + 6 tens + 10 ones (300 + 60 + 10)",
+          "2 hundreds + 26 tens + 0 ones (200 + 260)"
+        ],
+        "deviceControl": { "type": "multi-select", "optionLabels": ["A", "B", "C", "D", "E"] }
+      },
+      {
+        "itemId": "m1-l02-ip6",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Fill in the missing block count in each fair-trade equation for 725: (a) 725 = 6 hundreds + [ ? ] tens + 5 ones. (b) 725 = 7 hundreds + 1 ten + [ ? ] ones.",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "partATens", "label": "(a) Missing tens count", "inputKind": "integer" },
+            { "fieldId": "partBOnes", "label": "(b) Missing ones count", "inputKind": "integer" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l02-ip7",
+        "standardCode": "math/MA.2.NSO.1.2",
+        "skillId": "g2.math.nso.compose_decompose_1000",
+        "prompt": "Decompose 604 in TWO different ways (use objects or shorthand drawings to help!). Write the hundreds, tens, and ones counts and an equation for each way.",
+        "deviceControl": {
+          "type": "multi-way-decomposition",
+          "targetValue": 604,
+          "requiredDistinctWays": 2,
+          "requireDrawingStamps": true,
+          "requireEquation": true
+        }
+      }
+    ],
+    "applyAndExplain": {
+      "itemId": "m1-l02-ae1",
+      "standardCode": "math/MA.2.NSO.1.2",
+      "habitCodes": ["math/MA.K12.MTR.2.1", "math/MA.K12.MTR.4.1"],
+      "prompt": "Who Is Right? Nova built a Power Core with 2 hundreds, 8 tens, and 4 ones. Leo built his Power Core with 1 hundred, 18 tens, and 4 ones. Captain Static claims Leo's core has LESS power because Leo only used 1 Hundred-Flat! Is Captain Static right or wrong? Write equations for both cores and explain why.",
+      "reviewMode": "parent-reviewed-with-auto-fields",
+      "deviceControl": {
+        "type": "multi-field",
+        "fields": [
+          { "fieldId": "novaTotal", "label": "Nova's total value", "inputKind": "integer" },
+          { "fieldId": "leoTotal", "label": "Leo's total value", "inputKind": "integer" },
+          { "fieldId": "explanation", "label": "Explain why using trades or equations", "inputKind": "multiline-text" }
+        ]
+      },
+      "optionalExtension": {
+        "itemId": "m1-l02-ext1",
+        "title": "Optional Split-Beam Pattern Lab",
+        "prompt": "Find EVERY possible way to make 230 using ONLY Hundred-Flats and Ten-Rods (with 0 One-Units). List each way and describe the pattern you see in the hundreds and tens numbers!"
+      }
+    }
+  }
+}

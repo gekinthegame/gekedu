@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/ela/m1-l02",
+  "version": 1,
+  "author": "clapp",
+  "grade": 2,
+  "subject": "ela",
+  "quarterMap": 1,
+  "sequenceIndex": 2,
+  "part": { "n": 2, "of": 3, "focus": "two-syllable words, open and closed syllables, consonant-le" },
+  "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+  "prerequisites": [],
+  "standardCodes": {
+    "FL": ["ela/ELA.2.F.1.3"]
+  },
+  "benchmarkText": "Use knowledge of grade-appropriate phonics and word-analysis skills to decode words. Decode regularly spelled two-syllable words with long and short vowels. Decode words with open (e.g., hi, baby, moment) and closed (e.g., bag, sunshine, chop) syllables and consonant -le (e.g., purple, circle, stumble).",
+  "title": "Sound Clues, Part 2: Two-Syllable Words, Open and Closed Syllables, and -le",
+  "world": {
+    "themeId": "detectives",
+    "themeVersion": 1,
+    "mapTitle": "Magnifier Club",
+    "guideName": "Nora",
+    "art": {
+      "guideIdle": { "src": "assets/themes/detectives/v1/guide-idle.png", "alt": "Nora from the Magnifier Club" },
+      "guideEncourage": { "src": "assets/themes/detectives/v1/guide-encourage.png", "alt": "Nora cheering you on" },
+      "challenger": null
+    },
+    "settingIntroForNonGamers": "The Magnifier Club has a new case: long words. Nora's trick is to split a long word into smaller parts called syllables, read each part, and put the word back together. You do not need to play any game for this lesson. Everything you need is on these pages."
+  },
+  "pairedGame": {
+    "status": "planned; game not built; pairing taken from docs/GRADE_2_ELA_SCOPE_AND_SEQUENCE.md",
+    "catalogNumber": 24,
+    "gameTitle": "Make-Target Pyramid",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": []
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "deviceFeedback": {
+    "correct": "Correct. Case closed.",
+    "fieldsRetry": "Clap the word slowly. Each clap is one syllable.",
+    "chooseManyRetry": "Not yet. Split each word into syllables and look at how each part ends.",
+    "chooseOneRetry": "Not yet. Try reading the word with each split and check that it is a real word.",
+    "numberMissing": "Write the number of syllables first.",
+    "numberRetry": "Not yet. Clap the word slowly and count the claps."
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can read two-syllable words by splitting them into syllables, and I know whether each syllable is open, closed or a consonant-le syllable.",
+      "prerequisiteReminders": [
+        "The short vowel sounds are in cat, bed, sit, hot and cup. The long vowel sounds say their names: a in cake, e in me, i in hi, o in go, u in music.",
+        "Every syllable has one vowel sound."
+      ],
+      "vocabulary": [
+        { "term": "Syllable", "meaning": "One beat in a word. Each syllable has one vowel sound. sun-set has two syllables." },
+        { "term": "Closed syllable", "meaning": "A syllable that ends with a consonant, so its vowel is usually short: bag, chop, the sun in sunset." },
+        { "term": "Open syllable", "meaning": "A syllable that ends with a vowel, so its vowel is usually long: hi, go, the ba in baby." },
+        { "term": "Consonant-le syllable", "meaning": "A last syllable made of a consonant and le, like ple in purple or cle in circle." }
+      ],
+      "materials": {
+        "print": "A pencil. Clap or tap each syllable as you read.",
+        "onDevice": "A keyboard or touch screen. Read every word out loud and clap the syllables."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "Split It, Read It, Put It Back Together",
+      "explanations": [
+        {
+          "subheading": "1. Count the beats",
+          "body": "Say a word slowly and clap each beat. Each clap is a syllable, and each syllable has one vowel sound. chop has one syllable. sun-shine has two."
+        },
+        {
+          "subheading": "2. Closed syllables: short vowels",
+          "body": "When a syllable ends with a consonant, the vowel is closed in and usually short: bag, chop, and sun in sunshine."
+        },
+        {
+          "subheading": "3. Open syllables: long vowels",
+          "body": "When a syllable ends with a vowel, the vowel is open and usually long, saying its name: hi, go, ba in baby, mo in moment."
+        },
+        {
+          "subheading": "4. Where to split",
+          "body": "If two consonants sit between two vowels, split between the consonants: nap-kin, rab-bit. Both parts are closed, so both vowels are short. If only one consonant sits between two vowels, try splitting before it first, which makes an open syllable with a long vowel: ro-bot, ti-ger. If that is not a real word, split after the consonant instead, which makes a closed syllable with a short vowel: lem-on, cab-in."
+        },
+        {
+          "subheading": "5. Consonant-le at the end",
+          "body": "When a word ends in a consonant and le, those three letters make the last syllable: pur-ple, cir-cle, stum-ble, ta-ble. Read the first part, then add the le syllable."
+        }
+      ]
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: napkin",
+        "scenario": "Nora finds the word napkin on a clue card.",
+        "steps": [
+          "Find the vowels: a and i. Between them are two consonants, p and k.",
+          "Split between the consonants: nap-kin.",
+          "Both parts end with a consonant, so both are closed and both vowels are short.",
+          "Read the parts, then blend them: nap, kin, napkin."
+        ],
+        "whyItWorks": "Two consonants between the vowels usually means a split in the middle and two short vowels."
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: robot and lemon",
+        "scenario": "Nora reads two words that each have one consonant between the vowels.",
+        "steps": [
+          "robot: try splitting before the b: ro-bot. ro is open, so o is long. ro-bot is a real word.",
+          "lemon: try splitting before the m: le-mon. le is open, so e is long: leemon. That is not a word.",
+          "Split after the m instead: lem-on. lem is closed, so e is short: lemon. That is a real word."
+        ],
+        "whyItWorks": "Trying the open split first and checking the word works most of the time; when it does not, the closed split will."
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: table and purple",
+        "scenario": "Nora finds two words that end in le.",
+        "steps": [
+          "table ends in b, l, e. That is the last syllable: ble.",
+          "The first part is ta. It ends in a vowel, so it is open and a is long: ta-ble.",
+          "purple ends in p, l, e, so the last syllable is ple. The first part is pur: pur-ple."
+        ],
+        "whyItWorks": "The consonant and le always stay together at the end of a word, which shows you where the last split goes."
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m1-l02-gp1",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "scaffoldLevel": "high",
+        "prompt": "Where do you split the word basket?",
+        "hint": "Find the two consonants between the vowels a and e.",
+        "options": ["bas | ket", "ba | sket", "bask | et"],
+        "deviceControl": { "type": "choice-single" }
+      },
+      {
+        "itemId": "m1-l02-gp2",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "scaffoldLevel": "medium",
+        "prompt": "Read the word tiger, split as ti | ger. Is the first syllable open or closed?",
+        "hint": "Look at the last letter of ti.",
+        "options": ["Open: it ends with a vowel, so i is long", "Closed: it ends with a consonant, so i is short"],
+        "deviceControl": { "type": "choice-single" }
+      },
+      {
+        "itemId": "m1-l02-gp3",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "scaffoldLevel": "light",
+        "prompt": "Read the word cabin. Which split makes the real word?",
+        "hint": "Try the open split first and check whether it is a real word.",
+        "options": ["ca | bin, with a long a", "cab | in, with a short a"],
+        "deviceControl": { "type": "choice-single" }
+      },
+      {
+        "itemId": "m1-l02-gp4",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "scaffoldLevel": "minimal",
+        "prompt": "Where do you split the word circle?",
+        "hint": "Look at the end of the word.",
+        "options": ["cir | cle", "circ | le", "ci | rcle"],
+        "deviceControl": { "type": "choice-single" }
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m1-l02-ip1",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Choose every word that splits between two consonants, like nap | kin.",
+        "options": ["rabbit", "music", "helmet", "tiger", "picnic", "paper"],
+        "deviceControl": { "type": "choice-multi" }
+      },
+      {
+        "itemId": "m1-l02-ip2",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Choose every word whose first syllable is open, ending with a long vowel sound.",
+        "options": ["baby", "moment", "sunset", "pilot", "chipmunk", "open"],
+        "deviceControl": { "type": "choice-multi" }
+      },
+      {
+        "itemId": "m1-l02-ip3",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "How many syllables does each word have?",
+        "deviceControl": {
+          "type": "integer-fields",
+          "fields": [
+            { "fieldId": "a", "label": "(a) hi" },
+            { "fieldId": "b", "label": "(b) pumpkin" },
+            { "fieldId": "c", "label": "(c) bubble" },
+            { "fieldId": "d", "label": "(d) chop" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l02-ip4",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Choose every word that ends in a consonant-le syllable.",
+        "options": ["purple", "little", "camel", "candle", "apple", "travel"],
+        "deviceControl": { "type": "choice-multi" }
+      },
+      {
+        "itemId": "m1-l02-ip5",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Read the sentence: The tiny turtle hid under the table. Which word has an open first syllable AND a consonant-le syllable?",
+        "options": ["tiny", "turtle", "under", "table"],
+        "deviceControl": { "type": "choice-single" }
+      },
+      {
+        "itemId": "m1-l02-ip6",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Read the clue: The pilot will land the jet on the runway at sunset. Who will land the jet?",
+        "options": ["The pilot", "The rabbit", "The robot", "The tiger"],
+        "deviceControl": { "type": "choice-single" }
+      },
+      {
+        "itemId": "m1-l02-ip7",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Nora reads the word music as muss-ic, with a short u. Which split should she try instead?",
+        "options": ["mu | sic, with a long u", "mus | ic, with a short u"],
+        "deviceControl": { "type": "choice-single" }
+      },
+      {
+        "itemId": "m1-l02-ip8",
+        "standardCode": "ela/ELA.2.F.1.3",
+        "skillId": "g2.ela.f.decode_two_syllable_and_syllable_types",
+        "prompt": "Which word is split correctly?",
+        "options": ["kit | ten", "ki | tten", "kitt | en"],
+        "deviceControl": { "type": "choice-single" }
+      }
+    ],
+    "applyAndExplain": {
+      "itemId": "m1-l02-ae1",
+      "standardCode": "ela/ELA.2.F.1.3",
+      "prompt": "Read the word picnic. How many syllables does it have? Then explain where you split it and whether each syllable is open or closed.",
+      "reviewMode": "parent-reviewed-with-auto-fields",
+      "deviceControl": {
+        "type": "number-and-explanation",
+        "numberLabel": "Number of syllables in picnic",
+        "explanationLabel": "Explain where you split it and why"
+      },
+      "optionalExtension": {
+        "itemId": "m1-l02-ext1",
+        "label": "Optional Challenge: Open-Syllable Hunt",
+        "prompt": "How many of these words have an open first syllable? robot, rabbit, paper, basket, music, tulip",
+        "deviceControl": {
+          "type": "integer-fields",
+          "fields": [{ "fieldId": "count", "label": "Number of words" }]
+        }
+      }
+    }
+  }
+}

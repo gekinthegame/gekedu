@@ -1,0 +1,914 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/social-studies/m3-l03",
+  "version": 1,
+  "grade": 1,
+  "subject": "social-studies",
+  "map": 3,
+  "position": 3,
+  "title": "Building a Timeline with Primary Sources",
+  "skillId": "g1.social-studies.a.create_primary_source_timeline",
+  "standard": "social-studies/SS.1.A.3.2",
+  "prerequisites": [
+    "social-studies/SS.1.A.3.1",
+    "social-studies/SS.1.A.1.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Nora stretches a long ribbon across the clubhouse table and clips dated clues along it from left to right! A timeline puts events in exact time order—and primary sources prove when each event happened. All stories here use Nora’s pretend Magnifier School Fair so real family dates and photos stay strictly private offline. You do not need any game for this lesson; everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can build a simple timeline using primary-source clues while keeping personal family details private offline."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A grown-up reads this lesson aloud with you.",
+          "Privacy note: Never write, upload, or enter real birthdays, full names, or family photos online. Use fictional school events on shared sheets, or make a personal timeline strictly offline on paper with a parent."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Timeline",
+        "meaning": "A straight line that shows events placed in order from earliest (left) to latest (right)."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Date label",
+        "meaning": "A month, day, or year written under each picture or event on a timeline."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Evidence card",
+        "meaning": "A primary source clue—such as a dated ticket, flyer, or photo—backing up a timeline spot."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "How to Build a Primary-Source Timeline"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Draw a straight line with an arrow. Put the EARLIEST event on the left and move forward in time toward the LATEST event on the right."
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. Match each spot with a real date and a short label (e.g., March 1: Seed planted -> March 15: Green sprout -> April 2: First flower)."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Attach a primary-source clue to back up each event—like a dated seed packet, photo, or class flyer! Never mix up invented cartoons with real evidence."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Nora’s pretend school fair had three dated clues: May 12 fair ribbon, May 1 poster flyer, May 8 ticket stub. Order them left to right."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Sort the dates from earliest number to latest number: May 1, May 8, May 12."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Left = May 1 poster flyer. Middle = May 8 ticket stub. Right = May 12 fair ribbon."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Should a child upload personal baby photos and exact birth dates onto a public timeline website?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Birth dates and family photos are private personal details."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Build any personal life timeline strictly offline on paper with a trusted parent only."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "On a left-to-right timeline, which event sits on the far LEFT end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The earliest"
+          },
+          {
+            "id": "o2",
+            "label": "The latest"
+          },
+          {
+            "id": "o3",
+            "label": "The tallest"
+          }
+        ]
+      },
+      "hint": "Think of how you read a sentence from start to finish."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which dated clue best backs up the day a pretend school play happened?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A dragon comic"
+          },
+          {
+            "id": "o2",
+            "label": "A play program"
+          },
+          {
+            "id": "o3",
+            "label": "A grocery bag"
+          }
+        ]
+      },
+      "hint": "Pick the printed handout made right for the show."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Where should real family baby photos and birthdays be kept when making a timeline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On public blogs"
+          },
+          {
+            "id": "o2",
+            "label": "In web games"
+          },
+          {
+            "id": "o3",
+            "label": "Offline on paper"
+          }
+        ]
+      },
+      "hint": "Pick the safest choice that shares nothing online."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Order these pretend class garden dates from earliest to latest: Oct 20, Oct 2, Oct 11.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Oct 20, Oct 11, Oct 2"
+          },
+          {
+            "id": "o2",
+            "label": "Oct 2, Oct 11, Oct 20"
+          },
+          {
+            "id": "o3",
+            "label": "Oct 11, Oct 2, Oct 20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A line shows: 2022 Bike -> 2023 Pool -> 2024 Piano. What happened LAST?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Piano lessons"
+          },
+          {
+            "id": "o2",
+            "label": "Pool lessons"
+          },
+          {
+            "id": "o3",
+            "label": "Bike lessons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Why place a dated flyer beside an event on a timeline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To hide the date"
+          },
+          {
+            "id": "o2",
+            "label": "To prove the fact"
+          },
+          {
+            "id": "o3",
+            "label": "To bend the line"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which event sits BETWEEN Jan 5 and Jan 19 on a line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Jan 2"
+          },
+          {
+            "id": "o2",
+            "label": "Jan 12"
+          },
+          {
+            "id": "o3",
+            "label": "Jan 25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "A child builds Nora’s pretend reading-week line. Which item is a primary source?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dated sign-in log"
+          },
+          {
+            "id": "o2",
+            "label": "Later fairy story"
+          },
+          {
+            "id": "o3",
+            "label": "New math workbook"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "What goes right under each picture card on a clear timeline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A date label"
+          },
+          {
+            "id": "o2",
+            "label": "A joke rhyme"
+          },
+          {
+            "id": "o3",
+            "label": "A coin price"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "On blank paper, draw a 3-spot timeline for Nora’s pretend School Garden Day (use fictional dates: Apr 3 seed packet, Apr 10 sprout photo, Apr 24 bloom note). Write nothing private here.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Offline privacy option: With a parent only, arrange 3 real paper keepsakes (no upload, no personal info entered here) in order on the kitchen table and say which came earliest and latest.",
+      "data": {}
+    },
+    {
+      "id": "to-01",
+      "type": "choose-one",
+      "prompt": "Which side holds the OLDEST event on a left-to-right line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Right end"
+          },
+          {
+            "id": "o2",
+            "label": "Left edge"
+          },
+          {
+            "id": "o3",
+            "label": "Top edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-02",
+      "type": "choose-one",
+      "prompt": "Which side holds the NEWEST event on a left-to-right line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Right edge"
+          },
+          {
+            "id": "o2",
+            "label": "Left corner"
+          },
+          {
+            "id": "o3",
+            "label": "Lower margin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-03",
+      "type": "choose-one",
+      "prompt": "Sort 2021, 2024, 2022 from earliest to latest:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2024, 2022, 2021"
+          },
+          {
+            "id": "o2",
+            "label": "2021, 2022, 2024"
+          },
+          {
+            "id": "o3",
+            "label": "2022, 2021, 2024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-04",
+      "type": "choose-one",
+      "prompt": "Which date fits between June 4 and June 14?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "June 1"
+          },
+          {
+            "id": "o2",
+            "label": "June 9"
+          },
+          {
+            "id": "o3",
+            "label": "June 20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-05",
+      "type": "choose-one",
+      "prompt": "Line: Mar 1 Plan -> Mar 6 Build -> Mar 10 Test. Middle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Plan step"
+          },
+          {
+            "id": "o2",
+            "label": "Test step"
+          },
+          {
+            "id": "o3",
+            "label": "Build step"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-06",
+      "type": "choose-one",
+      "prompt": "Which year comes earliest on a line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Year 2023"
+          },
+          {
+            "id": "o2",
+            "label": "Year 2025"
+          },
+          {
+            "id": "o3",
+            "label": "Year 2019"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-07",
+      "type": "choose-one",
+      "prompt": "Which year comes latest on a line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The year 2020"
+          },
+          {
+            "id": "o2",
+            "label": "The year 2022"
+          },
+          {
+            "id": "o3",
+            "label": "Year 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-08",
+      "type": "choose-one",
+      "prompt": "Order February, April, March properly:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Feb, Mar, Apr"
+          },
+          {
+            "id": "o2",
+            "label": "Mar, Feb, Apr"
+          },
+          {
+            "id": "o3",
+            "label": "Apr, Mar, Feb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-09",
+      "type": "choose-one",
+      "prompt": "A pretend club baked on May 2 and sold on May 5. First?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Baked pies"
+          },
+          {
+            "id": "o2",
+            "label": "Sold pies"
+          },
+          {
+            "id": "o3",
+            "label": "Bought hat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-10",
+      "type": "choose-one",
+      "prompt": "What helps show equal spacing along a straight line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Scribbles"
+          },
+          {
+            "id": "o2",
+            "label": "Stickers"
+          },
+          {
+            "id": "o3",
+            "label": "Date marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-11",
+      "type": "choose-one",
+      "prompt": "Read left to right: 2020 Kitten -> 2021 Puppy -> 2023 Finch. Earliest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cat"
+          },
+          {
+            "id": "o2",
+            "label": "A dog"
+          },
+          {
+            "id": "o3",
+            "label": "A bird"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-12",
+      "type": "choose-one",
+      "prompt": "Which clue tells you two cards are in the wrong spot?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Same color"
+          },
+          {
+            "id": "o2",
+            "label": "Out of date"
+          },
+          {
+            "id": "o3",
+            "label": "Neat tape"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-01",
+      "type": "choose-one",
+      "prompt": "Which primary clue backs up a pretend school fair date?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dated ticket"
+          },
+          {
+            "id": "o2",
+            "label": "Modern comic"
+          },
+          {
+            "id": "o3",
+            "label": "Blank folder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-02",
+      "type": "choose-one",
+      "prompt": "Which clue proves a club read ten books in March?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Random guess"
+          },
+          {
+            "id": "o2",
+            "label": "Reading log"
+          },
+          {
+            "id": "o3",
+            "label": "Toy airplane"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-03",
+      "type": "choose-one",
+      "prompt": "Which keepsake is a primary source for a spring concert?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Event flyer"
+          },
+          {
+            "id": "o2",
+            "label": "Later story"
+          },
+          {
+            "id": "o3",
+            "label": "Blank sheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-04",
+      "type": "choose-one",
+      "prompt": "Which clue shows the real day a class planted beans?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Space story"
+          },
+          {
+            "id": "o2",
+            "label": "Dated photo"
+          },
+          {
+            "id": "o3",
+            "label": "Color wheel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-05",
+      "type": "choose-one",
+      "prompt": "Where should real personal birthdays stay?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Web posters"
+          },
+          {
+            "id": "o2",
+            "label": "Public chat"
+          },
+          {
+            "id": "o3",
+            "label": "Offline safe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-06",
+      "type": "choose-one",
+      "prompt": "Why use Nora’s pretend school fair on public worksheets?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Privacy safe"
+          },
+          {
+            "id": "o2",
+            "label": "Hides colors"
+          },
+          {
+            "id": "o3",
+            "label": "Skips labels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-07",
+      "type": "choose-one",
+      "prompt": "Which detail belongs on every event card?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Short date"
+          },
+          {
+            "id": "o2",
+            "label": "Home doors"
+          },
+          {
+            "id": "o3",
+            "label": "Phone PINs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-08",
+      "type": "choose-one",
+      "prompt": "Which source should you leave OFF a real history line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fair ticket"
+          },
+          {
+            "id": "o2",
+            "label": "Dragon myth"
+          },
+          {
+            "id": "o3",
+            "label": "Dated card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-09",
+      "type": "choose-one",
+      "prompt": "A photo has \"May 2024\" written on back. Where does it go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2018 spot"
+          },
+          {
+            "id": "o2",
+            "label": "2024 spot"
+          },
+          {
+            "id": "o3",
+            "label": "2020 spot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-10",
+      "type": "choose-one",
+      "prompt": "Who helps verify an offline family keepsake date?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Any website"
+          },
+          {
+            "id": "o2",
+            "label": "Open forum"
+          },
+          {
+            "id": "o3",
+            "label": "Parent only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-11",
+      "type": "choose-one",
+      "prompt": "Which pair matches a pretend event with strong evidence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Play, rumors"
+          },
+          {
+            "id": "o2",
+            "label": "Play, riddle"
+          },
+          {
+            "id": "o3",
+            "label": "Play, ticket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-12",
+      "type": "choose-one",
+      "prompt": "How does adding primary sources improve a timeline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Adds noise"
+          },
+          {
+            "id": "o2",
+            "label": "Hides year"
+          },
+          {
+            "id": "o3",
+            "label": "Adds proof"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "timeline-order": [
+      "to-01",
+      "to-02",
+      "to-03",
+      "to-04",
+      "to-05",
+      "to-06",
+      "to-07",
+      "to-08",
+      "to-09",
+      "to-10",
+      "to-11",
+      "to-12"
+    ],
+    "primary-timeline-clues": [
+      "pt-01",
+      "pt-02",
+      "pt-03",
+      "pt-04",
+      "pt-05",
+      "pt-06",
+      "pt-07",
+      "pt-08",
+      "pt-09",
+      "pt-10",
+      "pt-11",
+      "pt-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "timeline-order",
+          "count": 4
+        },
+        {
+          "pool": "primary-timeline-clues",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "timeline-order",
+          "count": 2
+        },
+        {
+          "pool": "primary-timeline-clues",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

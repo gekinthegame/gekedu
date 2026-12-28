@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pip's Springs Gate-Run — Grade 2 Science Style #1 Arcade</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #0C1A12; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #14291D; border-bottom: 2px solid #22C55E;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #22C55E; color: #052E16; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #1E3A2B; color: #F8FAFC; border: 1.5px solid #86EFAC; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .bar-btn:hover { background: #274C38; }
+    .bar-btn:focus-visible, .lane-btn:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .viewport-wrap { max-width: 1120px; margin: 10px auto 14px; padding: 0 12px; }
+    .canvas-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      border: 3px solid #22C55E; background: #0F172A; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+    }
+    .canvas-frame.calm-active { aspect-ratio: auto; min-height: 520px; }
+    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+    .canvas-frame.calm-active canvas { display: none; }
+    .calm-panel {
+      display: none; padding: 20px; background: #0F172A; min-height: 520px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .canvas-frame.calm-active .calm-panel { display: flex; }
+    .calm-header {
+      display: flex; align-items: center; gap: 14px; background: #1E293B; border: 2px solid #22C55E;
+      border-radius: 14px; padding: 12px 18px; max-width: 780px; width: 100%;
+    }
+    .calm-header img { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; }
+    .calm-rule { font-size: 21px; font-weight: 900; color: #FDE047; margin: 4px 0; }
+    .calm-stats { font-size: 13.5px; font-weight: 800; color: #93C5FD; }
+    .calm-lanes {
+      display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 14px;
+      max-width: 780px; width: 100%;
+    }
+    .lane-btn {
+      min-height: 112px; border-radius: 14px; border: 2.5px solid #38BDF8; background: #1E293B;
+      color: #F8FAFC; font-size: 17.5px; font-weight: 900; padding: 14px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    }
+    .lane-btn:hover { background: #1D4ED8; border-color: #93C5FD; }
+    .lane-num {
+      background: #F59E0B; color: #0F172A; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    }
+    .calm-feedback {
+      min-height: 28px; font-size: 15.5px; font-weight: 800; color: #86EFAC; text-align: center;
+      max-width: 760px;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #CBD5E1;
+    }
+    @media (max-width: 680px) {
+      .calm-lanes { grid-template-columns: 1fr; }
+      .calm-header { flex-direction: column; text-align: center; }
+      .calm-rule { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Science · Style #1 Gate-Run</span>
+      <span>Pip's Springs Gate-Run</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Run</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="../../../playable-games/00-ALL-GAMES-HUB.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="canvas-frame" id="canvasFrame">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Pip's Springs Gate-Run river arcade"></canvas>
+      <div class="calm-panel" id="calmPanel">
+        <div class="calm-header">
+          <img id="calmGuideImg" src="../../themes/animals/v1/guide-idle.png" alt="Pip the river otter"/>
+          <div>
+            <div class="calm-stats" id="calmStats">Gate 1 / 10 · Squad: 1 · Shields: 3</div>
+            <div class="calm-rule" id="calmRule">Swim through the correct gate!</div>
+          </div>
+        </div>
+        <div class="calm-lanes" id="calmLanes"></div>
+        <div class="calm-feedback" id="calmFeedback" aria-live="polite">Choose a river lane to grow Pip's otter squad!</div>
+      </div>
+    </div>
+    <div class="legend-bar">
+      <span>Arcade Controls: Left/Right Arrows, A/D, Keys 1/2/3, or tap any river lane.</span>
+      <span>Calm Mode pauses motion for untimed lane picking.</span>
+    </div>
+  </main>
+
+  <script src="science-gate-runner.js"></script>
+</body>
+</html>

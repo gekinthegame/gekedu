@@ -1,0 +1,1653 @@
+{
+  "purpose": "Private offline pin planning for #3811. No application, approvals or lesson credit.",
+  "apply": false,
+  "checkoutRoot": "~/Desktop/gekeducation",
+  "map": {
+    "path": "docs/handoffs/ag-gk-games-batch-1/GRADE_K_GAME_MAP.json",
+    "sha256": "d7b2dca4f756ccce95acc9f71fe6b7f1a2ce7b660b93f7adbf745645a5a75fe9",
+    "source": 3793,
+    "excluded": [
+      "grade-k/math/m1-l06",
+      "grade-k/math/m2-l05",
+      "grade-k/math/m2-l06",
+      "grade-k/math/m4-l04",
+      "grade-k/math/m4-l05",
+      "grade-k/science/m1-l04"
+    ]
+  },
+  "gates": [
+    "New isolated freeze only. Preserve passed content and the authored marks. Flag the four-item review setting to Ace.",
+    "Check exact map, hash and independent verdict on each bundle. Refresh on any byte or mapping change.",
+    "Verify new practice independently, including all roles, accessibility, number handling, retries and completion.",
+    "Require separate lesson and game pairing review. Respect offline tasks and unresolved prerequisites."
+  ],
+  "bundles": [
+    {
+      "id": "k-garden-seed-counter",
+      "dir": "docs/handoffs/ag-gk-games-batch-1/content/games/k-garden-seed-counter/1",
+      "mapManifestSha256": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "observedManifestSha256": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-garden-seed-counter",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "id": "k-story-train-station",
+      "dir": "docs/handoffs/ag-gk-games-batch-1/content/games/k-story-train-station/1",
+      "mapManifestSha256": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "observedManifestSha256": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-story-train-station",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "id": "k-skyline-star-sorter",
+      "dir": "docs/handoffs/ag-gk-games-batch-1/content/games/k-skyline-star-sorter/1",
+      "mapManifestSha256": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "observedManifestSha256": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-skyline-star-sorter",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "id": "k-train-car-builder",
+      "dir": "docs/handoffs/codex-gk-games-batch-1/content/games/k-train-car-builder/1",
+      "mapManifestSha256": null,
+      "observedManifestSha256": "90422425349c653f2df340922154a0bde0512c24f09309d8b55bff571e59d0cd",
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-train-car-builder",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "id": "k-reef-treasure-dive",
+      "dir": "docs/handoffs/codex-gk-games-batch-1/content/games/k-reef-treasure-dive/1",
+      "mapManifestSha256": null,
+      "observedManifestSha256": "87bf26a05138c68edf11abf6b392f998cd4b4d773d39e77dce2f77283d281dee",
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-reef-treasure-dive",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "id": "k-rocket-star-hop",
+      "dir": "docs/handoffs/codex-gk-games-batch-1/content/games/k-rocket-star-hop/1",
+      "mapManifestSha256": null,
+      "observedManifestSha256": "c62ab578e750e210efca4780d08eec90af68891eb7904624908d93e60f472c5b",
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-rocket-star-hop",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    }
+  ],
+  "templates": {
+    "mathTwoStages": {
+      "use": "Substitute stageNames in order. Use only matching draft rows and their private key entries. Match the named IDs exactly and draw the bonus without replacement.",
+      "segmentsByStage": [
+        [
+          {
+            "role": "tutorial",
+            "draw": {
+              "named": [
+                "k-tut"
+              ]
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "named": [
+                "k-a1",
+                "k-a2"
+              ]
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "named": [
+                "k-a3",
+                "k-a4"
+              ]
+            }
+          },
+          {
+            "role": "boss",
+            "draw": {
+              "named": [
+                "k-boss-1",
+                "k-boss-2"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "role": "main",
+            "draw": {
+              "named": [
+                "k-b1",
+                "k-b2"
+              ]
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "named": [
+                "k-b3",
+                "k-b4"
+              ]
+            }
+          },
+          {
+            "role": "bonus",
+            "draw": {
+              "pool": "k-bonus",
+              "count": 2
+            }
+          },
+          {
+            "role": "boss",
+            "draw": {
+              "named": [
+                "k-boss-3",
+                "k-boss-4"
+              ]
+            }
+          }
+        ]
+      ],
+      "bonusMembers": [
+        "k-x1",
+        "k-x2",
+        "k-x3",
+        "k-x4"
+      ]
+    },
+    "science": {
+      "apply": false,
+      "practiceBank": null,
+      "independentVerdict": null,
+      "stages": [],
+      "require": "Obtain new separate practice questions, a private matching key and explicit stage draws. Do not substitute scored, worksheet or observed items. Recheck mapping, identity and overlap before testing a pin."
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "grade-k/math/m1-l01",
+      "title": "Pip Counts at the Springs: Counting and Writing Numbers to 10",
+      "standard": "math/MA.K.NSO.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m1-l01/v1",
+      "sourceIdentity": "9ea71a660d7c6e8cc6cdab1863218aba5401fd9cb9414f7f8da93f0d0e6ea591",
+      "authorClock": 3583,
+      "contentVerdict": 3588,
+      "printVerdict": 3595,
+      "printDir": "docs/handoffs/claude-print-3590/gk-math-m1-l01",
+      "sourceData": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/l01.py",
+      "sourceSha256": "bce1dc98ad33d38f7448d29feb9700187277cdea678632084cbb1881aa5aa406",
+      "helper": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "count-1",
+        "count-2"
+      ],
+      "stageDataDigest": "e14cc5aa0f9a736bb2760594b1ff5192e47295990ccc11736750ea26c2375c78",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 24,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "possible-tutorial-repeat",
+        "dot-presentation"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m1-l02",
+      "title": "Lily Pad Count: Counting to 20 and Counting a Moved Group",
+      "standard": "math/MA.K.NSO.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m1-l02/v1",
+      "sourceIdentity": "f51a42dd3d518e6124715e22371832a7df95b728f4805b2f08b9d6d746c41eed",
+      "authorClock": 3583,
+      "contentVerdict": 3588,
+      "printVerdict": 3595,
+      "printDir": "docs/handoffs/claude-print-3590/gk-math-m1-l02",
+      "sourceData": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/l02.py",
+      "sourceSha256": "1be688faeb19e8f8855ed84243b2c63b4e22140081d16c6c27fc8d2f4c205be2",
+      "helper": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-train-car-builder",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "count-1",
+        "count-2"
+      ],
+      "stageDataDigest": "89273398d63a78e43fafdfa82d8e3a5ebbce388d7024830d0f2e6aca69a4f248",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 18,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "possible-tutorial-repeat",
+        "dot-presentation"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m1-l03",
+      "title": "Acorns for Everyone: Counting Out a Number of Objects",
+      "standard": "math/MA.K.NSO.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m1-l03/v1",
+      "sourceIdentity": "3286b82f45d4b042aabcf34b5fef81299389fd4e2d1e1abbfcc21a7877e11e82",
+      "authorClock": 3583,
+      "contentVerdict": 3588,
+      "printVerdict": 3595,
+      "printDir": "docs/handoffs/claude-print-3590/gk-math-m1-l03",
+      "sourceData": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/l03.py",
+      "sourceSha256": "6e2d2d99dccbdff9be3a15293ba5105d34a632ead10ad42f101c2fbb24946f96",
+      "helper": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "count-out-1",
+        "count-out-2"
+      ],
+      "stageDataDigest": "19d2c217d804c6d76b6f7456088b5bc1b7f968d17499ad383865ec85acca2d1d",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 24,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m1-l04",
+      "title": "Ducks in a Row: First, Second, Third, Fourth and Fifth",
+      "standard": "math/MA.K.NSO.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m1-l04/v1",
+      "sourceIdentity": "887e4758fcb9c3ae41232a75bf8d3d1fa4cfa24f62ec5a2b75c7183dff26ede9",
+      "authorClock": 3583,
+      "contentVerdict": 3588,
+      "printVerdict": 3595,
+      "printDir": "docs/handoffs/claude-print-3590/gk-math-m1-l04",
+      "sourceData": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/l04.py",
+      "sourceSha256": "51fa8a150d4ed52ca08c3e9b24ae36b8a0405b537b79a47b460d0a258c95f4ab",
+      "helper": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-rocket-star-hop",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "line-1",
+        "line-2"
+      ],
+      "stageDataDigest": "749c250a08202364fe79aca6f1ca997babb8f871d7e8efb7621f8c0f0080e342",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 20,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m1-l05",
+      "title": "Which Pond Has More? Less Than, Equal To and Greater Than",
+      "standard": "math/MA.K.NSO.1.4",
+      "sourceDir": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m1-l05/v1",
+      "sourceIdentity": "90828c71a0fb80f534103a4fcc6e8ae3142ab2dab254842dbc7cc93336e58ae4",
+      "authorClock": 3583,
+      "contentVerdict": 3588,
+      "printVerdict": 3595,
+      "printDir": "docs/handoffs/claude-print-3590/gk-math-m1-l05",
+      "sourceData": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/l05.py",
+      "sourceSha256": "1c83f72d1f9a2d48ebc002260c9d26499ecbb31537f3eb01c2fb9f323f1bb88e",
+      "helper": "docs/handoffs/claude-gk-math-m1-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "ponds-1",
+        "ponds-2"
+      ],
+      "stageDataDigest": "be19526c025a1214cb01bff70b7594bc4145f607834122cf4685c519892423f8",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 24,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "combined-groups",
+        "dot-presentation"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m2-l01",
+      "title": "Starhop Countdown: Counting Forward to 100 and Backward from 20",
+      "standard": "math/MA.K.NSO.2.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m2-batch-1/candidate/content/lessons/grade-k/math/m2-l01/v1",
+      "sourceIdentity": "82adb29baa522a0a3fd481def8ebced39656684d537299eb7a20c739ad8bc156",
+      "authorClock": 3589,
+      "contentVerdict": 3594,
+      "printVerdict": 3607,
+      "printDir": "docs/handoffs/claude-print-3603/gk-math-m2-l01",
+      "sourceData": "docs/handoffs/claude-gk-math-m2-batch-1/l01.py",
+      "sourceSha256": "8ec6d7bea8038e17d92a637a753762cace643909c337cee7045db0ec1949ee97",
+      "helper": "docs/handoffs/claude-gk-math-m2-batch-1/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "launch-1",
+        "launch-2"
+      ],
+      "stageDataDigest": "7fd6742b8a95bed7680b6aca73b5fdd5ea61fe23d83ae8e24abd30f85221e82c",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 24,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m2-l02",
+      "title": "Rocket Jumps: Counting to 100 by Tens",
+      "standard": "math/MA.K.NSO.2.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m2-l02/v1",
+      "sourceIdentity": "515de79b73abf27c566fd866f80a887dfd661a0679df3d70e4962b88d90bfe30",
+      "authorClock": 3596,
+      "contentVerdict": 3602,
+      "printVerdict": 3607,
+      "printDir": "docs/handoffs/claude-print-3603/gk-math-m2-l02",
+      "sourceData": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/l02.py",
+      "sourceSha256": "c86339af14a17b7cd2b55c86249e59ff920d31917250864c08489e395e7e2cbd",
+      "helper": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-rocket-star-hop",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "jumps-1",
+        "jumps-2"
+      ],
+      "stageDataDigest": "6e8fa51f7dd53f83afad1eb99d2e6190f2e0c93566d9ced0a10d0eacbdb6996e",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 20,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "same-stage-boss-repeat"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m2-l03",
+      "title": "Ten in the Rocket Rack: Numbers 10 to 20 as One Ten and Some Ones",
+      "standard": "math/MA.K.NSO.2.2",
+      "sourceDir": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m2-l03/v1",
+      "sourceIdentity": "10bae82b183205aa99b388469e798e573bdad30f1a893e9446dfad3b17b49c3b",
+      "authorClock": 3596,
+      "contentVerdict": 3602,
+      "printVerdict": 3607,
+      "printDir": "docs/handoffs/claude-print-3603/gk-math-m2-l03",
+      "sourceData": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/l03.py",
+      "sourceSha256": "31c0d8fc80fe8305d8a9c6ad4d9f69e8a287d7a76d9c882adda1fecf0ab77648",
+      "helper": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "rack-1",
+        "rack-2"
+      ],
+      "stageDataDigest": "c391c21baebf316ee084e23b123e12292101fb808b3e1db5daf601617fa6cf82",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 28,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m2-l04",
+      "title": "The Star Path: Finding, Ordering and Comparing Numbers on a Number Line",
+      "standard": "math/MA.K.NSO.2.3",
+      "sourceDir": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m2-l04/v1",
+      "sourceIdentity": "9c4086a4ac1f3b54b1e09a63ef6e24936b4618981d061626c7553eeb1c9ae6ef",
+      "authorClock": 3596,
+      "contentVerdict": 3602,
+      "printVerdict": 3607,
+      "printDir": "docs/handoffs/claude-print-3603/gk-math-m2-l04",
+      "sourceData": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/l04.py",
+      "sourceSha256": "174910536f15ca18414785b9327b37e483574aabfe2340e1b5001b0f54b6163d",
+      "helper": "docs/handoffs/claude-gk-math-m2-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-train-car-builder",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "path-1",
+        "path-2"
+      ],
+      "stageDataDigest": "7825198d9faaa2b5e9696f15123f56f6a0b6096554b08e9270b441ab8fea58cc",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "K2-V1"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l01",
+      "title": "Gears Together, Gears Apart: Exploring Adding and Taking Away",
+      "standard": "math/MA.K.NSO.3.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-l01-l06-freeze-3/candidate/content/lessons/grade-k/math/m3-l01/v1",
+      "sourceIdentity": "366130761723c6120c4758ba68b8f2a29b591b961b4bf4d9131d6c0049bfa003",
+      "authorClock": 3618,
+      "contentVerdict": 3624,
+      "printVerdict": 3645,
+      "printDir": "docs/handoffs/claude-print-3632/gk-math-m3-l01",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-l01-l06-freeze-3/l01.py",
+      "sourceSha256": "b17e3fa73d24401cef711662628cdbb22060fa3651938996a1eeb14cbb1b8dd9",
+      "helper": "docs/handoffs/claude-gk-math-m3-l01-l06-freeze-3/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "gears-1",
+        "gears-2"
+      ],
+      "stageDataDigest": "5d7cfd2a0c32888a6b9be57b23b4579366dc1e5f2770803433b405ce3e5b8fdb",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "K2-V1"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l02",
+      "title": "Two Bins of Bolts: Ways to Make a Number up to 10",
+      "standard": "math/MA.K.AR.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m3-l02/v1",
+      "sourceIdentity": "e5168a88316c995b1ae4ec1fd90888a43c6ce7027e45ca259a55e358325d6be9",
+      "authorClock": 3609,
+      "contentVerdict": 3611,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m3-l02",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/l02.py",
+      "sourceSha256": "45cceebfc38c5e6eef5c1259624c1cf926017579dd174a3098d578acb8a3e5c4",
+      "helper": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-train-car-builder",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "bins-1",
+        "bins-2"
+      ],
+      "stageDataDigest": "11eb6b18c801a16cbb35522a1ac74583a86465ec9d13d6b2b80106d4d9cdfea5",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 33,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l03",
+      "title": "Fill the Ten Tray: Finding the Partner That Makes 10",
+      "standard": "math/MA.K.AR.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m3-l03/v1",
+      "sourceIdentity": "4611a2514213023c0ba23c2ffa9c83467dc3501be11a5d32ac8621216199c5a8",
+      "authorClock": 3609,
+      "contentVerdict": 3611,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m3-l03",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/l03.py",
+      "sourceSha256": "30395936960229b235835186c78d49751a523475c9756f2399d5d403ac588ce3",
+      "helper": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "tray-1",
+        "tray-2"
+      ],
+      "stageDataDigest": "9a8ad4df7e2802da42f4b5ae39a66e709675d2620d226fe71bd8378376e78d3d",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 24,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "K2-V1",
+        "dot-presentation"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l04",
+      "title": "Beeper Adds It Up: Adding with Sums to 10",
+      "standard": "math/MA.K.NSO.3.2",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m3-l04/v1",
+      "sourceIdentity": "c803fe10f4fe0ff245670bff07e4e2409da5a4b6ddc93290188bfc01828be5c7",
+      "authorClock": 3609,
+      "contentVerdict": 3611,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m3-l04",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/l04.py",
+      "sourceSha256": "f4a43072114b9ecd442e285184afb586eef24f457eb56c43878f5d41c5756e67",
+      "helper": "docs/handoffs/claude-gk-math-m3-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-rocket-star-hop",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "add-1",
+        "add-2"
+      ],
+      "stageDataDigest": "94665d61787ff82573f8189eccdb6f87de91df9e30c17ee3c18de76db8ec82a5",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 30,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "K2-V1"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l05",
+      "title": "Fact Family Robots: Subtracting with Related Facts",
+      "standard": "math/MA.K.NSO.3.2",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/candidate/content/lessons/grade-k/math/m3-l05/v1",
+      "sourceIdentity": "fa56b459af1e9bec7d4b17d262183e04cf2426512ac7d949732c027816e12ec9",
+      "authorClock": 3609,
+      "contentVerdict": 3611,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m3-l05",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/l05.py",
+      "sourceSha256": "29ebad1508d2684aa863688239a40cd0fe278c8998cbf6794c7658486c6a9a54",
+      "helper": "docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "family-1",
+        "family-2"
+      ],
+      "stageDataDigest": "6a1d430ee39672c19be882c73c62f2861efe8c0be74df497da78e5a571924d0e",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "K2-V1"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l06",
+      "title": "Sprocket Lab Stories: Adding and Subtracting Story Problems",
+      "standard": "math/MA.K.AR.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-l01-l06-freeze-3/candidate/content/lessons/grade-k/math/m3-l06/v1",
+      "sourceIdentity": "26e8d3e290120d4eb5d92ed86da55853b6f9ff757b220cdac0aac814828b0acc",
+      "authorClock": 3618,
+      "contentVerdict": 3624,
+      "printVerdict": 3645,
+      "printDir": "docs/handoffs/claude-print-3632/gk-math-m3-l06",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-l01-l06-freeze-3/l06.py",
+      "sourceSha256": "bf5a418216648d00d5ffbaba12d8679d69ff67751edad00cdb7a08ef4042c92a",
+      "helper": "docs/handoffs/claude-gk-math-m3-l01-l06-freeze-3/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-train-car-builder",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "stories-1",
+        "stories-2"
+      ],
+      "stageDataDigest": "574fbf72b86ef6e2660d19b4b3b0b32ae81773c4a3668b38ad1188a6784bcbfe",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 28,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m3-l07",
+      "title": "Is It True? Showing Why an Equation Is True",
+      "standard": "math/MA.K.AR.2.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/candidate/content/lessons/grade-k/math/m3-l07/v1",
+      "sourceIdentity": "ecbd6992aed72f2b99a735cb0121bf7f970b8b95a671b632e34a6ec0b112743d",
+      "authorClock": 3609,
+      "contentVerdict": 3611,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m3-l07",
+      "sourceData": "docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/l07.py",
+      "sourceSha256": "eb7821cb7552edaf7417485dc6a9732b7ee78fc4fb65819aaf9fdec4baf67616",
+      "helper": "docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "true-1",
+        "true-2"
+      ],
+      "stageDataDigest": "ffdf091aac0f7a4b46683c7b58233a576bf3ce88bcc3565bb1e1f6a2ad562810",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m4-l01",
+      "title": "What Can We Measure? Length, Volume and Weight",
+      "standard": "math/MA.K.M.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m4-l01/v1",
+      "sourceIdentity": "2b39f66d377b134fa7c15b04456cafa53e4a37fa630a29ff2148d530421e6025",
+      "authorClock": 3613,
+      "contentVerdict": 3616,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m4-l01",
+      "sourceData": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/l01.py",
+      "sourceSha256": "5120c84d3f293de1d3653221a7a83a7f2085991f9803b6a6a3413b29a56a4e5a",
+      "helper": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-rocket-star-hop",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "measure-1",
+        "measure-2"
+      ],
+      "stageDataDigest": "f9d67a70bb27e6c1386d4d4ae0f6fc8519e26ff13c856d3b290d0dd867f8a055",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 24,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m4-l02",
+      "title": "Longer, Heavier, Holds More: Comparing Two Objects",
+      "standard": "math/MA.K.M.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m4-l02/v1",
+      "sourceIdentity": "51e4f5298d4dc1df60b9937e49e395bec500aeda24fab416b46dd3e30cec01ca",
+      "authorClock": 3613,
+      "contentVerdict": 3616,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m4-l02",
+      "sourceData": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/l02.py",
+      "sourceSha256": "c128279081ceaffad0b92f1b1098b2d1ad8f68b63f552f57df5cbd4a8ab27187",
+      "helper": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "compare-1",
+        "compare-2"
+      ],
+      "stageDataDigest": "490c556cae15453a99332e1a5d07b5c57eefb6817660e04a30bacb7fde8f5d39",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 39,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m4-l03",
+      "title": "How Many Blocks Long? Measuring a Fossil End to End",
+      "standard": "math/MA.K.M.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m4-l03/v1",
+      "sourceIdentity": "3d6691cf583fa1446d9ddd3b17bef06a3d4501e9ea05e285cd8e2cc065203b58",
+      "authorClock": 3613,
+      "contentVerdict": 3616,
+      "printVerdict": 3644,
+      "printDir": "docs/handoffs/claude-print-3623/gk-math-m4-l03",
+      "sourceData": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/l03.py",
+      "sourceSha256": "c3ed64a24c0cd5e60f4616f8bb6af101167c6c319b5f062cb1b0575dfdb1f069",
+      "helper": "docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-train-car-builder",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "length-1",
+        "length-2"
+      ],
+      "stageDataDigest": "8512d2b18c2c6c70d6554446e1e6a4221f415e9df6364442f882d20b58eda018",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 26,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "square-presentation"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/math/m4-l06",
+      "title": "Sort the Dig Tray: Sorting, Counting and Comparing Groups",
+      "standard": "math/MA.K.DP.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-math-m4-l06-freeze-3/candidate/content/lessons/grade-k/math/m4-l06/v1",
+      "sourceIdentity": "08458539a1ad395fb87de6fc1b4e83cb3de151e831e1c148c63fdd0d62b8444c",
+      "authorClock": 3622,
+      "contentVerdict": 3631,
+      "printVerdict": 3645,
+      "printDir": "docs/handoffs/claude-print-3632/gk-math-m4-l06",
+      "sourceData": "docs/handoffs/claude-gk-math-m4-l06-freeze-3/l06.py",
+      "sourceSha256": "45993a261d494f6a1d9466c792b01e0c3c8387e3892fabf0cb900dcb45298b9b",
+      "helper": "docs/handoffs/claude-gk-math-m4-l06-freeze-3/gkmath.py",
+      "helperSha256": "f3275db283a397d78e65649b550b5f6c1f65009cd4b59c52bc27b71d39ba163a",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "unreviewed-author-draft",
+      "stageNames": [
+        "sort-1",
+        "sort-2"
+      ],
+      "stageDataDigest": "d49743eb6c7d65cb38cfded6007c214c789ad41c3e8c690de45bc205b5e86ab9",
+      "template": "mathTwoStages",
+      "practiceItems": 17,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "combined-groups",
+        "dot-presentation",
+        "upstream-content-gap"
+      ],
+      "missingDirect": [
+        {
+          "standard": "math/MA.K.GR.1.2",
+          "missing": [
+            "grade-k/math/m2-l05"
+          ]
+        }
+      ],
+      "unresolvedUpstream": [
+        "grade-k/math/m2-l05"
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m1-l01",
+      "title": "Marina's Five Senses: Eyes, Ears, Nose, Tongue and Skin",
+      "standard": "science/SC.K.L.14.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-l01-l04-freeze-3/candidate/content/lessons/grade-k/science/m1-l01/v1",
+      "sourceIdentity": "aa4e1866aea4688194ca82b1b02263dd887d6cacad636896dccf354c8913a3ae",
+      "authorClock": 3677,
+      "contentVerdict": 3682,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l01",
+      "sourceData": "docs/handoffs/claude-gk-science-m1-l01-l04-freeze-3/l01.py",
+      "sourceSha256": "f337017b28a0a74c25b83fde1d1d3efe8ddc9ccaefc96cf32b6c516dac5500bb",
+      "helper": "docs/handoffs/claude-gk-science-m1-l01-l04-freeze-3/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m1-l02",
+      "title": "What Do You Notice? Observing with the Five Senses",
+      "standard": "science/SC.K.N.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l02/v1",
+      "sourceIdentity": "b55e7ef3c9376da544cfd159523330fafc81443a444151430ae31763bec50420",
+      "authorClock": 3673,
+      "contentVerdict": 3675,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l02",
+      "sourceData": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/l02.py",
+      "sourceSha256": "93ec23cb91bec00f9ca8af4be574f34b73ec1f875b5d074012236903fcb73dc5",
+      "helper": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-reef-treasure-dive",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m1-l03",
+      "title": "Look Closely: Learning by Careful Observation",
+      "standard": "science/SC.K.N.1.5",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l03/v1",
+      "sourceIdentity": "817e6cc54eb95820ef8981aaaeb73ab6e1ba074574b7ecb3e1c1e85d12dd2357",
+      "authorClock": 3673,
+      "contentVerdict": 3675,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l03",
+      "sourceData": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/l03.py",
+      "sourceSha256": "0fef87c34068ab42cd45aaaf9c0828a98f1b511f80aac65865708adeb6ecf36c",
+      "helper": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 31,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m1-l05",
+      "title": "Sort the Shore Finds: Size, Shape, Color, Hot or Cold, Heavy or Light, and Texture",
+      "standard": "science/SC.K.P.8.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l05/v1",
+      "sourceIdentity": "55fdd1dc7f671695b709e7af6e5979e74106835cf445abaa91a923adb23420d7",
+      "authorClock": 3673,
+      "contentVerdict": 3675,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l05",
+      "sourceData": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/l05.py",
+      "sourceSha256": "d0a7dc70adc86029ff20ce3caf9697e6fe12943fbafa395128bc156ee2965080",
+      "helper": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m2-l01",
+      "title": "Cut, Tear, Crumple, Smash, Roll: Changing the Shape of Paper and Clay",
+      "standard": "science/SC.K.P.9.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-batch-1/candidate/content/lessons/grade-k/science/m2-l01/v1",
+      "sourceIdentity": "a03052b76370b85b37e5db179668d4bf3e164a40a1b9121144af61dd4ec35bee",
+      "authorClock": 3678,
+      "contentVerdict": 3687,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l01",
+      "sourceData": "docs/handoffs/claude-gk-science-m2-batch-1/l01.py",
+      "sourceSha256": "482e31f17e4c20df1b6f3c2c74bb251109e748e132aa28cd738f13fd462fb5a4",
+      "helper": "docs/handoffs/claude-gk-science-m2-batch-1/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-reef-treasure-dive",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m2-l02",
+      "title": "Fast, Slow, Straight, Round and Round: How Things Move",
+      "standard": "science/SC.K.P.12.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/candidate/content/lessons/grade-k/science/m2-l02/v1",
+      "sourceIdentity": "fd111a6e3eadb5655fc66bd79c77663bbf9c92f91de72e7aafd96c861bb341a5",
+      "authorClock": 3697,
+      "contentVerdict": 3700,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l02",
+      "sourceData": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/l02.py",
+      "sourceSha256": "35aac8dc8452d9dda644df5a479c820fe00854747beb45aa23952c35c60ae5ca",
+      "helper": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m2-l03",
+      "title": "Push It, Pull It: Changing How a Thing Moves",
+      "standard": "science/SC.K.P.13.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l02-l05-freeze-2/candidate/content/lessons/grade-k/science/m2-l03/v1",
+      "sourceIdentity": "81f3a57a0b619aba66f56fecc326a37d8825a54c1e3e3be7d34a96a7d5f823a9",
+      "authorClock": 3691,
+      "contentVerdict": 3693,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l03",
+      "sourceData": "docs/handoffs/claude-gk-science-m2-l02-l05-freeze-2/l03.py",
+      "sourceSha256": "be4949f284e72ecc84873a13122e9685ae8ad15607981650e7e0b84b3cbefe82",
+      "helper": "docs/handoffs/claude-gk-science-m2-l02-l05-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-story-train-station",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m2-l04",
+      "title": "Down It Goes: Things Fall Unless Something Holds Them Up",
+      "standard": "science/SC.K.E.5.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/candidate/content/lessons/grade-k/science/m2-l04/v1",
+      "sourceIdentity": "115df01749c2b4eb0fd92921947fd2ad6a35c1e89a9e466f58b7a53c06e6af32",
+      "authorClock": 3697,
+      "contentVerdict": 3700,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l04",
+      "sourceData": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/l04.py",
+      "sourceSha256": "eb0a2c9037774b2653db521ef121d6a1f0f674eea24975d8ce749760ca94aeaa",
+      "helper": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 36,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m2-l05",
+      "title": "Shake and Hum: Things That Make Sound Vibrate",
+      "standard": "science/SC.K.P.10.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l05-print-fix/candidate/content/lessons/grade-k/science/m2-l05/v1",
+      "sourceIdentity": "03ca03478e59493cfe952f017fd212707bb8506ef39ecc43cc8412af743cec28",
+      "authorClock": 3710,
+      "contentVerdict": 3700,
+      "printVerdict": 3712,
+      "printDir": "docs/handoffs/claude-print-3709/gk-science-m2-l05",
+      "sourceData": "docs/handoffs/claude-gk-science-m2-l05-print-fix/l05.py",
+      "sourceSha256": "8e2d4559ae8d4507a64a0f6666584f4863143d031370269f3d580d72ba1ca3f2",
+      "helper": "docs/handoffs/claude-gk-science-m2-l05-print-fix/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-reef-treasure-dive",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m3-l01",
+      "title": "Day, Night, Day, Night: A Pattern That Repeats",
+      "standard": "science/SC.K.E.5.2",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l01/v1",
+      "sourceIdentity": "02dda3d098ecaa73fa1b706307f01816285a02baff866baa0f1c11e528b87af0",
+      "authorClock": 3694,
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l01",
+      "sourceData": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/l01.py",
+      "sourceSha256": "b2928479a5eb86052d22ee4f592001608e29631f5ea586ad87e62aef0e1a03f9",
+      "helper": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m3-l02",
+      "title": "Where Is the Sun? Only in the Daytime Sky",
+      "standard": "science/SC.K.E.5.3",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l02/v1",
+      "sourceIdentity": "b88288904ee4fc035b3979c29d61069e003ae2b4755d1d36626dc1ddbae6005d",
+      "authorClock": 3694,
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l02",
+      "sourceData": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/l02.py",
+      "sourceSha256": "4b8e9f0eebd2f74a9e839a52ebd58ca7b2943b45f3ff4c622ee27c86a1542b6b",
+      "helper": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-story-train-station",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 34,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m3-l03",
+      "title": "Moon Watch: Sometimes at Night, Sometimes in the Day",
+      "standard": "science/SC.K.E.5.4",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l03/v1",
+      "sourceIdentity": "d4f4d78a90fc5ab3613776990fdbd0aee1629318c0620b7ed0e3842c9774c8b0",
+      "authorClock": 3694,
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l03",
+      "sourceData": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/l03.py",
+      "sourceSha256": "3713af8c1f3bdb3cb3fd71c0a8be67a9cfcf0015759538dc7aad26422b2da45c",
+      "helper": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 36,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m3-l04",
+      "title": "Big and Small: How Things Look from Earth",
+      "standard": "science/SC.K.E.5.5",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-l04-print-fix/candidate/content/lessons/grade-k/science/m3-l04/v1",
+      "sourceIdentity": "c8fda0fa8825a207e9242b51535f9f01d314479c8460eed61fcc3bbce4fd3801",
+      "authorClock": 3710,
+      "contentVerdict": 3705,
+      "printVerdict": 3712,
+      "printDir": "docs/handoffs/claude-print-3709/gk-science-m3-l04",
+      "sourceData": "docs/handoffs/claude-gk-science-m3-l04-print-fix/l04.py",
+      "sourceSha256": "add99d3091d2650b20486230bc4590086f8360175d1ec5fa1deba7da694bd454",
+      "helper": "docs/handoffs/claude-gk-science-m3-l04-print-fix/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-reef-treasure-dive",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 36,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m3-l05",
+      "title": "Near and Far: Why Far Things Look Small",
+      "standard": "science/SC.K.E.5.6",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l05/v1",
+      "sourceIdentity": "8e00fba27901841d18f543314fe67cb3aa927171bfd2fd6852939be6b7c8ce65",
+      "authorClock": 3694,
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l05",
+      "sourceData": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/l05.py",
+      "sourceSha256": "9bbf4263572950f6528ac2687ae2f441dea996d44645a17fa4387146333a5993",
+      "helper": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 32,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m4-l01",
+      "title": "Alike and Different: How Plants and Animals Look and What They Do",
+      "standard": "science/SC.K.L.14.3",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-l01-freeze-3/candidate/content/lessons/grade-k/science/m4-l01/v1",
+      "sourceIdentity": "2ca8dacc85636ebf2368aa38b9105e8df397eea1e74078aaf7b882e4572e2324",
+      "authorClock": 3686,
+      "contentVerdict": 3689,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l01",
+      "sourceData": "docs/handoffs/claude-gk-science-m4-l01-freeze-3/l01.py",
+      "sourceSha256": "b8f9f58d635c9529eecd7ea8f5e004948bd4d8029a9a6d8cd4c249cb1586f8ae",
+      "helper": "docs/handoffs/claude-gk-science-m4-l01-freeze-3/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-story-train-station",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 36,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m4-l02",
+      "title": "Real or Pretend? Animals and Plants in Stories",
+      "standard": "science/SC.K.L.14.2",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m4-l02/v1",
+      "sourceIdentity": "7c0a748af5ead5ba6d5fe47b97f67f3876e040ab1a262568b89c2a720ed65cf2",
+      "authorClock": 3676,
+      "contentVerdict": 3681,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l02",
+      "sourceData": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/l02.py",
+      "sourceSha256": "03106ff72df47f81aa20f47cdc192b97fda5d4901a8e9f93e819caeb618d53d9",
+      "helper": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-garden-seed-counter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 36,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": []
+    },
+    {
+      "lessonId": "grade-k/science/m4-l03",
+      "title": "My Science Notebook: Keeping Picture Records",
+      "standard": "science/SC.K.N.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m4-l03/v1",
+      "sourceIdentity": "5011f063bc67399988a527f3493f7707ff64675aec8c95b077fd0367b2c7ce33",
+      "authorClock": 3676,
+      "contentVerdict": 3681,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l03",
+      "sourceData": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/l03.py",
+      "sourceSha256": "e1fc79c72a99268967eebce6a0b921828ea198929e7d5cbafac784e12c47643b",
+      "helper": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-reef-treasure-dive",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 33,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank",
+        "upstream-content-gap"
+      ],
+      "missingDirect": [
+        {
+          "standard": "science/SC.K.N.1.4",
+          "missing": [
+            "grade-k/science/m1-l04"
+          ]
+        }
+      ],
+      "unresolvedUpstream": [
+        "grade-k/science/m1-l04"
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m4-l04",
+      "title": "Science Partners: Collecting Information Together",
+      "standard": "science/SC.K.N.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m4-l04/v1",
+      "sourceIdentity": "64341b9c50327afd862357d13a3aa23a6a0a11845a714f934ce3fa8bc5278f5c",
+      "authorClock": 3676,
+      "contentVerdict": 3681,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l04",
+      "sourceData": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/l04.py",
+      "sourceSha256": "484b6093e84b7de42703f87beaf198ec165d644ab3454d0009970c94e0a29153",
+      "helper": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/gksci.py",
+      "helperSha256": "f80ec3f74852b4e68406d11daf3ba1abc8bb1d52e66ac0fa0b1f4462884d2c07",
+      "bundleId": "k-skyline-star-sorter",
+      "apply": false,
+      "practiceState": "absent",
+      "stageNames": [],
+      "stageDataDigest": null,
+      "template": null,
+      "practiceItems": 0,
+      "protectedItems": 33,
+      "worksheetItems": 13,
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "mastery": 75,
+      "review": 75,
+      "flags": [
+        "no-practice-bank",
+        "upstream-content-gap"
+      ],
+      "missingDirect": [],
+      "unresolvedUpstream": [
+        "grade-k/science/m1-l04"
+      ]
+    }
+  ]
+}

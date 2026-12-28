@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "subject": "science",
+  "subjectName": "Science",
+  "grade": 1,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 19 Florida Grade 1 science benchmarks now published on CPALMS (SC.1.*, adopted 2008) to one lesson in four maps: 5, 4, 5 and 5 lessons. Count by body of knowledge: Nature of Science 4, Earth and Space Science 7, Physical Science 3, Life Science 5.",
+    "Order: the habits of science first, because later lessons use them; then motion, forces and gravity, with things a child can handle; then the sky and Earth's surface; then living things. Every prerequisite is a Grade 1 benchmark taught in an earlier lesson.",
+    "A grown-up reads every part aloud. Every lesson asks for real observing or trying with safe things at home, which the grown-up sees and ticks off in Apply and explain.",
+    "Safety goes in each lesson that needs it: never look straight at the Sun, with or without a magnifier or any other lens, and never use a magnifier in sunlight; a grown-up stays within reach for any work in or near water, even a bowl or a bath; taste only food a grown-up gives; feel hot or cold only with warm and cool water a grown-up has checked; do not touch or taste unknown plants or wild animals."
+  ],
+  "openQuestions": [
+    "New state standards. The State Board of Education adopted B.E.S.T. science standards on December 16, 2026. The Department of Education says the K-2 standards are to be implemented in 2028-29 and everything in 2029-30. This scope follows the benchmarks now on CPALMS. The owner should decide when Kindergarten to Grade 3 science is matched to the new set; until that comparison is done, science should not be described as aligned to the new standards.",
+    "Every benchmark is classed auto, as in the Kindergarten science scope, so each lesson has a check and can later be paired with a game. A check cannot see a child investigate, sort, demonstrate or keep a record, so the grown-up sees that in Apply and explain. The strongest cases for a hands-on or parent-reviewed mission instead are SC.1.N.1.1, SC.1.N.1.3, SC.1.P.8.1, SC.1.P.12.1, SC.1.P.13.1, SC.1.E.5.2, SC.1.E.5.3 and SC.1.L.14.1.",
+    "SC.1.N.1.1 says in teams and SC.1.N.1.2 says compare with others. At home the team may be a parent, brother, sister or friend; the lessons will say so.",
+    "The game numbers are placeholders that keep the scope tool's check valid. No bundle is pinned.",
+    "Prerequisite order is the author's reading of the benchmarks, not a published progression."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": "Beeper",
+      "focus": "Observing and describing with the senses, sorting by properties, keeping records, asking how we know, and investigating a question",
+      "why": "Beeper tests ideas at Sprocket Lab. The habits of science come first because every later map uses them: describe what you notice, sort by it, write or draw it down, say how you know, and then use all four to investigate a question.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SC.1.N.1.2",
+          "skill": "g1.science.n.observe_describe_compare",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Sprocket Lab Senses: Describing What You Notice"
+        },
+        {
+          "id": "M1-L02",
+          "code": "SC.1.P.8.1",
+          "skill": "g1.science.p.sort_by_properties",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 17,
+          "worksheet": "Sort the Parts Bin: Size, Shape, Color, Hot or Cold, Heavy or Light, Texture, Sink or Float"
+        },
+        {
+          "id": "M1-L03",
+          "code": "SC.1.N.1.3",
+          "skill": "g1.science.n.keep_records",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 19,
+          "worksheet": "Beeper's Lab Book: Keeping Pictures and Notes"
+        },
+        {
+          "id": "M1-L04",
+          "code": "SC.1.N.1.4",
+          "skill": "g1.science.n.how_do_you_know",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 14,
+          "worksheet": "How Do You Know? Telling What You Saw"
+        },
+        {
+          "id": "M1-L05",
+          "code": "SC.1.N.1.1",
+          "skill": "g1.science.n.ask_investigate_explain",
+          "prereqs": [
+            "SC.1.N.1.3",
+            "SC.1.N.1.4"
+          ],
+          "game": 12,
+          "worksheet": "Beeper's Question Board: Ask, Explore and Explain"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "superheroes",
+        "version": 2
+      },
+      "guide": "Nova",
+      "focus": "The ways things move, pushes and pulls, gravity, and things that happen fast or slowly",
+      "why": "Nova watches how things move across the city. Children first name the paths and speeds they see, then change a motion with a push or a pull, then meet gravity, a pull that works without touching. The map ends by using fast and slow for changes in the world, not only for moving objects.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SC.1.P.12.1",
+          "skill": "g1.science.p.ways_objects_move",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 23,
+          "worksheet": "Nova's Moves: Straight, Zigzag, Back and Forth, Round and Round, Fast and Slow"
+        },
+        {
+          "id": "M2-L02",
+          "code": "SC.1.P.13.1",
+          "skill": "g1.science.p.push_or_pull_changes_motion",
+          "prereqs": [
+            "SC.1.P.12.1"
+          ],
+          "game": 22,
+          "worksheet": "Push or Pull: Changing How Something Moves"
+        },
+        {
+          "id": "M2-L03",
+          "code": "SC.1.E.5.2",
+          "skill": "g1.science.e.gravity_pulls_without_touching",
+          "prereqs": [
+            "SC.1.P.13.1"
+          ],
+          "game": 16,
+          "worksheet": "Earth's Pull: Why Things Come Down"
+        },
+        {
+          "id": "M2-L04",
+          "code": "SC.1.E.6.3",
+          "skill": "g1.science.e.fast_and_slow_changes",
+          "prereqs": [
+            "SC.1.P.12.1",
+            "SC.1.N.1.4"
+          ],
+          "game": 20,
+          "worksheet": "Quick as a Flash, Slow as a Tree: Fast and Slow Changes"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "space-adventures",
+        "version": 1
+      },
+      "guide": "Cosmo",
+      "focus": "Magnifiers, the stars, the helpful and harmful Sun, what is on the surface of Earth, and water and water safety",
+      "why": "Cosmo looks up at the sky and then back at Earth. Magnifiers come first, because they show why tools help us see more. The stars and the Sun follow, and then what covers the surface of our own planet, ending with the water we need and how to be safe around it.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SC.1.E.5.3",
+          "skill": "g1.science.e.magnifiers",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 18,
+          "worksheet": "Cosmo's Magnifier: Making Small Things Look Bigger"
+        },
+        {
+          "id": "M3-L02",
+          "code": "SC.1.E.5.1",
+          "skill": "g1.science.e.many_stars_uneven",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 15,
+          "worksheet": "Too Many to Count: Stars Across the Sky"
+        },
+        {
+          "id": "M3-L03",
+          "code": "SC.1.E.5.4",
+          "skill": "g1.science.e.sun_helps_and_harms",
+          "prereqs": [
+            "SC.1.N.1.4"
+          ],
+          "game": 21,
+          "worksheet": "Our Sun: How It Helps and How It Can Hurt"
+        },
+        {
+          "id": "M3-L04",
+          "code": "SC.1.E.6.1",
+          "skill": "g1.science.e.earths_surface",
+          "prereqs": [
+            "SC.1.N.1.2",
+            "SC.1.P.8.1"
+          ],
+          "game": 24,
+          "worksheet": "Looking Down at Earth: Water, Rocks, Soil and Living Things"
+        },
+        {
+          "id": "M3-L05",
+          "code": "SC.1.E.6.2",
+          "skill": "g1.science.e.need_water_be_safe",
+          "prereqs": [
+            "SC.1.E.6.1"
+          ],
+          "game": 25,
+          "worksheet": "Water We Need: Using It and Staying Safe Around It"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "Observing living things, living and nonliving, the parts of a plant, what living things need, and how young are like their parents",
+      "why": "Pip the river otter lives where real plants and animals can be watched. Children observe a living thing in its place, decide what makes it living, look closely at a plant, find out what all plants and animals need, and see that young are like their parents but not exactly the same.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SC.1.L.14.1",
+          "skill": "g1.science.l.observe_living_things",
+          "prereqs": [
+            "SC.1.N.1.2"
+          ],
+          "game": 2,
+          "worksheet": "Pip's Nature Watch: Living Things and Where They Live"
+        },
+        {
+          "id": "M4-L02",
+          "code": "SC.1.L.14.3",
+          "skill": "g1.science.l.living_and_nonliving",
+          "prereqs": [
+            "SC.1.L.14.1",
+            "SC.1.N.1.4"
+          ],
+          "game": 13,
+          "worksheet": "Living or Nonliving? How Can You Tell?"
+        },
+        {
+          "id": "M4-L03",
+          "code": "SC.1.L.14.2",
+          "skill": "g1.science.l.parts_of_plants",
+          "prereqs": [
+            "SC.1.L.14.1"
+          ],
+          "game": 14,
+          "worksheet": "Roots, Stem, Leaves, Flowers: The Parts of a Plant"
+        },
+        {
+          "id": "M4-L04",
+          "code": "SC.1.L.17.1",
+          "skill": "g1.science.l.basic_needs",
+          "prereqs": [
+            "SC.1.L.14.3"
+          ],
+          "game": 12,
+          "worksheet": "Air, Water, Food, Space: What Living Things Need"
+        },
+        {
+          "id": "M4-L05",
+          "code": "SC.1.L.16.1",
+          "skill": "g1.science.l.like_their_parents",
+          "prereqs": [
+            "SC.1.L.14.1",
+            "SC.1.P.8.1"
+          ],
+          "game": 19,
+          "worksheet": "Like My Parents, but Still Me: Plants and Animals and Their Young"
+        }
+      ]
+    }
+  ]
+}

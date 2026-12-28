@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEK Education — Proposed Site Visual Design Preview</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    /* Preview harness toolbar (fixed px so 32px root zoom tests only .site-root content) */
+    .preview-dock {
+      position: sticky; top: 0; z-index: 50;
+      background: #0F172A; color: #F8FAFC; border-bottom: 2px solid #38BDF8;
+      padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between;
+      font: 600 12px/1.3 system-ui, -apple-system, sans-serif;
+    }
+    .preview-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .preview-label { color: #94A3B8; font-weight: 800; text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; margin-right: 2px; }
+    .pv-btn {
+      background: #1E293B; color: #F8FAFC; border: 1.5px solid #475569; border-radius: 7px;
+      padding: 4px 8px; font: 700 11px/1 system-ui, sans-serif; cursor: pointer; min-height: 28px;
+    }
+    .pv-btn:hover { background: #334155; border-color: #93C5FD; }
+    .pv-btn[aria-pressed="true"] { background: #F59E0B; color: #0F172A; border-color: #FDE68A; }
+    .stage-shell { background: #CBD5E1; padding: 14px 8px 40px; min-height: calc(100vh - 54px); display: flex; justify-content: center; }
+    .viewport-frame {
+      width: 1100px; max-width: 100%; border-radius: 16px; overflow-x: auto;
+      border: 3px solid #1E293B; box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+      background: #F8FAFC; transition: width 180ms ease;
+    }
+    .viewport-frame.w-390 { width: 390px; }
+    .viewport-frame.w-360 { width: 360px; }
+    .viewport-frame.w-320 { width: 320px; }
+    @media (max-width: 30rem) {
+      .stage-shell { padding: 0; }
+      .viewport-frame { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+    }
+
+    /* =====================================================================
+       PROPOSED PHASE 1 site/style.css RULES (mirroring L4b 551bbda DOM)
+       Lighter Harbor/Sky Blue palette (--navy #005DA7, --brand #006DC6)
+       ===================================================================== */
+    .site-root {
+      --navy: oklch(0.47 0.145 248);
+      --ink: oklch(0.28 0.05 250);
+      --muted: oklch(0.44 0.035 250);
+      --page: oklch(0.978 0.008 248);
+      --card: oklch(1 0 0);
+      --line: oklch(0.87 0.02 248);
+      --line-strong: oklch(0.58 0.05 248);
+      --brand: oklch(0.53 0.165 250);
+      --brand-deep: oklch(0.43 0.15 250);
+      --brand-soft: oklch(0.955 0.03 248);
+      --brand-ink: oklch(1 0 0);
+      --sun: oklch(0.87 0.16 90);
+      --sun-deep: oklch(0.73 0.155 78);
+      --sun-soft: oklch(0.965 0.055 95);
+      --good: oklch(0.41 0.115 155);
+      --good-soft: oklch(0.955 0.04 155);
+      --warn: oklch(0.43 0.13 48);
+      --warn-soft: oklch(0.955 0.04 72);
+      --focus: var(--navy);
+
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --text-small: 0.9375rem;
+      --text-body: 1.0625rem;
+      --text-h3: 1.125rem;
+      --text-h2: 1.375rem;
+      --text-h1: 2.05rem;
+      --radius: 16px;
+      --radius-small: 10px;
+      --shadow: 0 2px 4px oklch(0.47 0.145 248 / 0.06), 0 8px 20px oklch(0.47 0.145 248 / 0.08);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--page);
+      min-height: 760px;
+      overflow-wrap: break-word;
+    }
+    .site-root * { box-sizing: border-box; }
+    .site-root::before {
+      content: "GEK Education";
+      display: block; background: var(--navy); color: #FFFFFF;
+      font-weight: 800; font-size: 1.0625rem; letter-spacing: 0.02em; line-height: 1.4;
+      padding: 0.8rem 1rem 0.8rem max(1rem, calc((100% - 48rem) / 2 + 1rem));
+      border-bottom: 4px solid var(--sun);
+    }
+    .site-root main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 4rem; font-size: var(--text-body); line-height: 1.55; }
+    .site-root h1 { font-size: var(--text-h1); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0.5rem 0 1rem; color: var(--navy); overflow-wrap: anywhere; }
+    .site-root h2 { font-size: var(--text-h2); font-weight: 750; line-height: 1.25; margin: 0 0 0.75rem; color: var(--navy); overflow-wrap: anywhere; }
+    .site-root h3 { font-size: var(--text-h3); font-weight: 700; margin: 1.1rem 0 0.35rem; color: var(--navy); overflow-wrap: anywhere; }
+    .site-root p { margin: 0.5rem 0; max-width: 70ch; }
+    .site-root :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 6px var(--sun); }
+
+    .site-root .card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 1.25rem 1.25rem 1.4rem; margin: 1.1rem 0; box-shadow: var(--shadow); max-width: 100%;
+    }
+    .site-root .card > h2::after { content: ""; display: block; width: 2.75rem; height: 4px; border-radius: 99px; background: var(--sun-deep); margin-top: 0.45rem; }
+    .site-root .muted { color: var(--muted); font-size: var(--text-small); }
+    .site-root .error:not(:empty) { background: var(--warn-soft); color: var(--warn); font-weight: 650; border: 1.5px solid var(--warn); border-radius: var(--radius-small); padding: 0.6rem 0.85rem; margin: 0.6rem 0; }
+    .site-root ul.list span.error:not(:empty) { display: inline-block; padding: 0.2rem 0.55rem; margin: 0.25rem 0 0; }
+    .site-root .ok { color: var(--good); font-weight: 700; }
+    .site-root .ok:not(:empty)::before { content: "\2713\00a0"; font-weight: 800; }
+    .site-root .row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .site-root .row > * { min-inline-size: 0; max-width: 100%; }
+    .site-root #worksheet-title { flex: 1 1 10rem; min-inline-size: 0; overflow-wrap: anywhere; }
+    .site-root .spread { justify-content: space-between; }
+
+    .site-root button {
+      font: inherit; font-weight: 700; min-height: 44px; max-width: 100%; padding: 0.5rem 1.15rem; border-radius: 12px;
+      border: 2px solid var(--brand); background: var(--brand); color: var(--brand-ink); cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .site-root button:hover:not(:disabled) { background: var(--brand-deep); border-color: var(--brand-deep); }
+    .site-root button.plain { background: var(--card); color: var(--brand); border-color: var(--line-strong); }
+    .site-root button.plain:hover:not(:disabled) { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-deep); }
+    .site-root button.small { min-height: 44px; padding: 0.25rem 0.85rem; font-size: var(--text-small); }
+    .site-root input[type="text"], .site-root input[type="number"] {
+      font: inherit; width: 100%; max-width: 24rem; min-height: 44px; padding: 0.45rem 0.7rem;
+      border: 2px solid var(--line-strong); border-radius: var(--radius-small); background: var(--card); color: var(--ink);
+    }
+    .site-root label { display: block; font-weight: 650; margin: 0.8rem 0 0.25rem; }
+
+    /* L4b Parent Curriculum Card (exact ul.list.curriculum-lessons + gap between lists) */
+    .site-root .curriculum-group { max-width: 100%; }
+    .site-root .curriculum-group h3 {
+      display: block; max-width: 100%; background: var(--brand-soft); color: var(--navy);
+      border: 1.5px solid var(--line); border-radius: var(--radius-small); padding: 0.45rem 0.8rem; margin: 1.1rem 0 0.5rem;
+      overflow-wrap: anywhere;
+    }
+    .site-root ul.list, .site-root ul.lesson-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+    .site-root ul.list > li, .site-root ul.lesson-list > li { border-top: 1px solid var(--line); padding: 0.9rem 0; overflow-wrap: anywhere; }
+    .site-root ul.list > li:first-child, .site-root ul.lesson-list > li:first-child { border-top: 0; }
+    .site-root ul.curriculum-lessons li { display: block; }
+    .site-root .curriculum-child {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; justify-content: space-between;
+      margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-small);
+      background: var(--page); border: 1.5px solid var(--line); max-width: 100%;
+    }
+    .site-root .curriculum-child[data-state="approved"] { background: var(--good-soft); border-color: var(--good); }
+    .site-root .curriculum-child[data-state="stopped"] { background: var(--warn-soft); border-color: var(--warn); }
+    .site-root .curriculum-child[data-state="withdrawn"] { background: var(--sun-soft); border-color: var(--sun-deep); }
+    .site-root .curriculum-child[data-state="none"] { background: var(--page); border-color: var(--line-strong); color: var(--muted); }
+    .site-root .curriculum-gap {
+      margin: 0.65rem 0; padding: 0.5rem 0.8rem; border-radius: var(--radius-small);
+      border: 1.5px dashed var(--line-strong); background: var(--page);
+    }
+
+    /* Student & Worksheet World (#worksheet.student.worksheet) */
+    .site-root:has(#app > .student:not(.hidden)) { background: var(--sun); }
+    .site-root:has(#app > .student:not(.hidden))::before { text-align: center; padding-left: 1rem; border-bottom-color: var(--navy); }
+    .site-root:has(#app > .student:not(.hidden)) :focus-visible { box-shadow: 0 0 0 6px #FFFFFF; }
+    .site-root .student {
+      text-align: center; background: var(--card); border: 3px solid var(--navy); border-radius: 26px;
+      box-shadow: 0 6px 0 var(--navy); padding: 1.4rem 1.1rem 1.75rem; margin-top: 0.9rem;
+    }
+    .site-root .student h1 { font-family: var(--font-round); }
+    .site-root .student button {
+      font-family: var(--font-round); min-height: 48px; padding: 0.5rem 1.25rem; border-radius: 16px;
+      border-width: 3px; border-color: var(--navy); box-shadow: 0 4px 0 var(--navy);
+    }
+    .site-root .student input[type="text"], .site-root .student input[type="number"] {
+      min-height: 48px; border-width: 3px; border-color: var(--navy);
+    }
+    .site-root .student button.plain { background: var(--card); color: var(--navy); }
+    .site-root .student .card { border: 0; border-top: 2px solid var(--line); border-radius: 0; box-shadow: none; background: none; margin: 1.1rem 0 0; padding: 1.1rem 0 0.5rem; }
+
+    /* Container-sized Secret Pictures Grid (identical across dock & real 320px/32px root) */
+    .site-root .pictures {
+      container-type: inline-size;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin: 1rem auto; max-width: 34rem;
+    }
+    .site-root .pictures button, .site-root .student .pictures button {
+      aspect-ratio: 1; width: 100%; min-width: 48px; min-height: 48px; font-size: clamp(20px, 11cqi, 36px);
+      padding: 4px; background: var(--card); color: var(--ink); border-radius: 16px; border: 2.5px solid var(--navy);
+      display: grid; place-items: center;
+    }
+    @media (max-width: 30rem) {
+      .site-root .pictures { grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 8px; }
+    }
+    .viewport-frame.w-390 .site-root .pictures,
+    .viewport-frame.w-360 .site-root .pictures,
+    .viewport-frame.w-320 .site-root .pictures {
+      grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+      gap: 8px;
+    }
+    .site-root .chosen { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; min-height: 3.5rem; margin: 0.65rem 0; }
+    .site-root .chosen span { width: 3.1rem; height: 3.1rem; border-radius: 12px; border: 2.5px dashed var(--line-strong); display: grid; place-items: center; font-size: 1.6rem; }
+    .site-root .chosen span.filled { border-style: solid; border-color: var(--navy); background: var(--sun-soft); }
+
+    /* Worksheet (#worksheet.student.worksheet) */
+    .site-root .worksheet { text-align: left; }
+    .site-root .worksheet-bar {
+      position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem;
+      background: var(--page); border: 1.5px solid var(--line); border-radius: var(--radius-small);
+      padding: 0.65rem 0.8rem; margin: 0.65rem 0; font-size: var(--text-small);
+    }
+    .site-root #worksheet-save[data-state="saved"] { color: var(--good); font-weight: 700; }
+    .site-root #worksheet-save[data-state="unsaved"],
+    .site-root #worksheet-save[data-state="other-screen"] { color: var(--warn); font-weight: 700; }
+    .site-root .worksheet-question { border-top: 1.5px solid var(--line); padding: 1.1rem 0 0.5rem; }
+    .site-root .ws-choices { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.6rem 0; }
+    .site-root .student button.ws-choice[aria-pressed="true"] {
+      background: var(--navy); border-color: var(--navy); color: #FFFFFF; border-width: 4px;
+    }
+    .site-root .student button.ws-choice[aria-pressed="true"]::before { content: "\2713\00a0"; }
+    .site-root .ws-other-screen {
+      background: var(--warn-soft); border: 2px solid var(--warn); border-radius: var(--radius-small);
+      padding: 0.7rem 0.9rem; margin: 0.65rem 0;
+    }
+    .site-root .ws-number { width: min(8.5rem, 100%); font-weight: 700; text-align: center; }
+    .site-root .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-dock">
+    <div class="preview-group" id="screenTabs">
+      <span class="preview-label">Screen</span>
+      <button type="button" class="pv-btn" data-screen="parent" aria-pressed="true">Parent + L4b Curriculum</button>
+      <button type="button" class="pv-btn" data-screen="child-signin" aria-pressed="false">Child Picture Sign-In</button>
+      <button type="button" class="pv-btn" data-screen="child-home" aria-pressed="false">Child Home</button>
+      <button type="button" class="pv-btn" data-screen="worksheet" aria-pressed="false">Child Worksheet</button>
+      <button type="button" class="pv-btn" data-screen="signin" aria-pressed="false">Parent Sign-In</button>
+      <button type="button" class="pv-btn" data-screen="operator" aria-pressed="false">Operator</button>
+    </div>
+    <div class="preview-group">
+      <span class="preview-label">Width</span>
+      <button type="button" class="pv-btn" data-width="1100" aria-pressed="true">1100px</button>
+      <button type="button" class="pv-btn" data-width="390" aria-pressed="false">390px</button>
+      <button type="button" class="pv-btn" data-width="360" aria-pressed="false">360px</button>
+      <button type="button" class="pv-btn" data-width="320" aria-pressed="false">320px</button>
+      <button type="button" class="pv-btn" id="textScaleBtn" aria-pressed="false">200% Root (32px): OFF</button>
+    </div>
+    <div class="preview-group" id="wsStateTabs">
+      <span class="preview-label">Sheet</span>
+      <button type="button" class="pv-btn" data-ws-state="other-screen" aria-pressed="true">Conflict</button>
+      <button type="button" class="pv-btn" data-ws-state="unsaved" aria-pressed="false">Retry</button>
+      <button type="button" class="pv-btn" data-ws-state="saved" aria-pressed="false">Saved</button>
+    </div>
+    <div class="preview-group" id="wsTitleTabs">
+      <span class="preview-label">Title</span>
+      <button type="button" class="pv-btn" data-ws-title="m1" aria-pressed="true">M1-L01</button>
+      <button type="button" class="pv-btn" data-ws-title="m2" aria-pressed="false">M2-L01</button>
+    </div>
+  </div>
+
+  <div class="stage-shell">
+    <div class="viewport-frame" id="vpFrame">
+      <div class="site-root" id="siteRoot">
+        <main id="app">
+          <!-- Screen 1: Parent Home + Secret-Picture Picker + L4b Curriculum -->
+          <div class="view-pane" data-view="parent">
+            <div class="row spread">
+              <h1>Family Home</h1>
+              <button type="button" class="plain small">Sign out</button>
+            </div>
+            <section class="card" id="children-card">
+              <h2>Children</h2>
+              <p class="ok" id="device-status">This computer is approved as “Family laptop”.</p>
+              <div class="row">
+                <button type="button" class="plain child-set-pictures" id="set-pictures">Change pictures</button>
+              </div>
+              <div id="picture-picker">
+                <div class="chosen" id="pvParentChosen">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="pictures" id="pvParentPictures" aria-label="Parent chooses 4 secret pictures">
+                  <button type="button" data-id="sun" aria-label="Sun" title="Sun">☀️</button>
+                  <button type="button" data-id="moon" aria-label="Moon" title="Moon">🌙</button>
+                  <button type="button" data-id="star" aria-label="Star" title="Star">⭐</button>
+                  <button type="button" data-id="tree" aria-label="Tree" title="Tree">🌳</button>
+                  <button type="button" data-id="flower" aria-label="Flower" title="Flower">🌻</button>
+                  <button type="button" data-id="apple" aria-label="Apple" title="Apple">🍎</button>
+                  <button type="button" data-id="fish" aria-label="Fish" title="Fish">🐟</button>
+                  <button type="button" data-id="cat" aria-label="Cat" title="Cat">🐱</button>
+                  <button type="button" data-id="dog" aria-label="Dog" title="Dog">🐶</button>
+                  <button type="button" data-id="boat" aria-label="Boat" title="Boat">⛵</button>
+                  <button type="button" data-id="rocket" aria-label="Rocket" title="Rocket">🚀</button>
+                  <button type="button" data-id="kite" aria-label="Kite" title="Kite">🪁</button>
+                </div>
+                <div class="row">
+                  <button type="button" class="plain small" id="pvParentClear">Start over</button>
+                  <button type="button" class="small" id="save-pictures">Save pictures</button>
+                </div>
+              </div>
+              <p class="ok" id="pictures-status" role="status">Saved pictures for Leo.</p>
+            </section>
+
+            <section class="card" id="lesson-library-card" data-loaded="true">
+              <h2>Curriculum</h2>
+              <p class="muted">Every released GEK lesson in sequence, and where each child stands.</p>
+              <div class="curriculum-group">
+                <h3>Grade 2 · Mathematics · Map 1: Numbers to 1,000</h3>
+                <ul class="list curriculum-lessons">
+                  <li>
+                    <div class="row spread">
+                      <strong>Place Value to Hundreds (version 1)</strong>
+                      <div class="row">
+                        <button type="button" class="small">Read</button>
+                        <button type="button" class="plain small">Print</button>
+                      </div>
+                    </div>
+                    <div class="muted curriculum-builds-on">Builds on: Counting Tens &amp; Ones (Math, map 1, lesson 1).</div>
+                    <div class="curriculum-child" data-state="approved">
+                      <span>Alexandria-Maximilian has it: 4 of 6 questions tried, last worked 12/15/2026, 6:42:10 PM.</span>
+                      <button type="button" class="plain small curriculum-work">See their work</button>
+                    </div>
+                    <div class="curriculum-child" data-state="stopped">
+                      <span>Stopped for Maya: 2 of 6 questions tried, last worked 12/14/2026, 3:15:00 PM.</span>
+                      <button type="button" class="plain small curriculum-work">See their work</button>
+                    </div>
+                    <div class="curriculum-child" data-state="none">
+                      <span>Leo: not given yet.</span>
+                    </div>
+                  </li>
+                </ul>
+                <p class="muted curriculum-gap">Lesson 3 is not available.</p>
+                <ul class="list curriculum-lessons">
+                  <li>
+                    <div class="row spread">
+                      <strong>Comparing 3-Digit Numbers (version 1)</strong>
+                      <span class="muted">Withdrawn by GEK</span>
+                    </div>
+                    <div class="curriculum-child" data-state="withdrawn">
+                      <span>Alexandria-Maximilian had it; GEK withdrew this lesson: 1 of 6 questions tried, last worked 12/12/2026.</span>
+                      <button type="button" class="plain small curriculum-work">See their work</button>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- Screen 2: Child Picture Sign-In (separate .student view) -->
+          <div class="student view-pane hidden" data-view="child-signin">
+            <h1 id="picture-title">Tap your 4 secret pictures</h1>
+            <p class="muted">Tap the same 4 pictures you chose with your parent.</p>
+            <div class="chosen" id="pvChosen">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="pictures" id="pvPictures">
+              <button type="button" data-id="sun" aria-label="Sun" title="Sun">☀️</button>
+              <button type="button" data-id="moon" aria-label="Moon" title="Moon">🌙</button>
+              <button type="button" data-id="star" aria-label="Star" title="Star">⭐</button>
+              <button type="button" data-id="tree" aria-label="Tree" title="Tree">🌳</button>
+              <button type="button" data-id="flower" aria-label="Flower" title="Flower">🌻</button>
+              <button type="button" data-id="apple" aria-label="Apple" title="Apple">🍎</button>
+              <button type="button" data-id="fish" aria-label="Fish" title="Fish">🐟</button>
+              <button type="button" data-id="cat" aria-label="Cat" title="Cat">🐱</button>
+              <button type="button" data-id="dog" aria-label="Dog" title="Dog">🐶</button>
+              <button type="button" data-id="boat" aria-label="Boat" title="Boat">⛵</button>
+              <button type="button" data-id="rocket" aria-label="Rocket" title="Rocket">🚀</button>
+              <button type="button" data-id="kite" aria-label="Kite" title="Kite">🪁</button>
+            </div>
+            <p><button type="button" class="plain small" id="pvClearPics">Start over</button></p>
+          </div>
+
+          <!-- Screen 3: Child Home (lessons after login) -->
+          <div class="student view-pane hidden" data-view="child-home">
+            <h1 id="student-hello">Hi Leo!</h1>
+            <p class="muted">Pick a lesson to begin.</p>
+            <section class="card">
+              <h2>Place Value to Hundreds</h2>
+              <p class="muted">Mathematics · 6 questions</p>
+              <button type="button" class="lesson-go">Open Worksheet</button>
+              <button type="button" class="plain small">Start Game</button>
+            </section>
+          </div>
+
+          <!-- Screen 4: Child Worksheet (#worksheet.student.worksheet, Back outside bar) -->
+          <div class="student worksheet view-pane hidden" id="worksheet" data-view="worksheet">
+            <div class="row spread">
+              <h1 id="worksheet-title">Skybridge Number Forge: Reading, Writing &amp; Building Numbers to 1,000</h1>
+              <button type="button" class="plain" id="worksheet-back">Back</button>
+            </div>
+            <div class="worksheet-bar" id="worksheet-bar">
+              <span id="worksheet-save" role="status" data-state="other-screen">Not saved yet: an answer was changed on another screen. Look for the message under that question.</span>
+              <button type="button" class="plain small hidden" id="worksheet-save-retry">Try saving again</button>
+              <button type="button" class="plain small" id="worksheet-clear">Clear my answers</button>
+            </div>
+            <article class="worksheet-question" data-question="w-gp1" data-type="number">
+              <p class="worksheet-prompt"><span class="worksheet-number">1. </span>What number is 3 hundreds, 4 tens, and 5 ones?</p>
+              <div class="ws-answer">
+                <input type="text" class="ws-number" value="345" aria-label="Your number"/>
+                <p><button type="button" class="ws-check">Check my answer</button></p>
+                <div class="ws-other-screen" id="pvOtherScreen" role="alert">
+                  <p>Another screen changed this answer while you were offline.</p>
+                  <p class="row">
+                    <button type="button" class="plain small ws-keep-mine">Keep what is on this screen</button>
+                    <button type="button" class="plain small ws-take-other">Use the other one</button>
+                  </p>
+                </div>
+              </div>
+            </article>
+            <article class="worksheet-question" data-question="w-gp2" data-type="choices">
+              <p class="worksheet-prompt"><span class="worksheet-number">2. </span>Which word name matches 400 + 20 + 8?</p>
+              <div class="ws-answer">
+                <div class="ws-choices">
+                  <button type="button" class="plain ws-choice" aria-pressed="true">Four hundred twenty-eight</button>
+                  <button type="button" class="plain ws-choice" aria-pressed="false">Four hundred eighty-two</button>
+                </div>
+                <p><button type="button" class="ws-check">Check my answer</button></p>
+              </div>
+            </article>
+            <p><button type="button" class="plain" id="worksheet-back-end">Back to lessons</button></p>
+          </div>
+
+          <!-- Screen 5: Parent Sign-In (with recovery + legacy passkey note) -->
+          <div class="view-pane hidden" data-view="signin">
+            <h1>GEK Education</h1>
+            <section class="card">
+              <h2>Parent sign-in</h2>
+              <p>Sign in with your saved passkey or use your recovery code on this approved device.</p>
+              <div class="row">
+                <button type="button" id="parent-signin">Sign in with passkey</button>
+                <button type="button" class="plain" id="to-signup">New family? Create an account</button>
+              </div>
+              <label for="recovery-input">Recovery code</label>
+              <div class="row">
+                <input type="text" id="recovery-input" placeholder="ABCD-EFGH"/>
+                <button type="button" id="recovery-submit">Use recovery code</button>
+              </div>
+              <p class="muted">Using an older device? <button type="button" class="plain small" id="parent-signin-legacy">Sign in with an earlier passkey</button></p>
+            </section>
+          </div>
+
+          <!-- Screen 6: Operator Console (ul.list + lessons.js draft blocker/View/Review) -->
+          <div class="view-pane hidden" data-view="operator">
+            <h1>Operator Console</h1>
+            <section class="card" id="operator-lessons">
+              <h2>Lesson Library</h2>
+              <ul class="list" id="lessons-list">
+                <li data-lesson="math-m1-l01" data-version="1" data-state="released">
+                  <div class="row spread">
+                    <span><strong>math-m1-l01</strong> (v1) — released</span>
+                    <button type="button" class="plain small lesson-open">View</button>
+                  </div>
+                </li>
+                <li data-lesson="math-m1-l02" data-version="1" data-state="draft">
+                  <div class="row spread">
+                    <span><strong>math-m1-l02</strong> (v1) — draft</span>
+                    <button type="button" class="plain small lesson-open">Review</button>
+                  </div>
+                </li>
+                <li data-lesson="math-m1-l03" data-version="1" data-state="draft">
+                  <div class="row spread">
+                    <span><strong>math-m1-l03</strong> (v1) — draft <span class="error"> Cannot be released yet.</span></span>
+                    <button type="button" class="plain small lesson-open">Review</button>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const vp = document.getElementById('vpFrame');
+      const panes = document.querySelectorAll('.view-pane');
+      const screenBtns = document.querySelectorAll('[data-screen]');
+      const widthBtns = document.querySelectorAll('[data-width]');
+      const scaleBtn = document.getElementById('textScaleBtn');
+
+      screenBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const target = btn.dataset.screen;
+        screenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        panes.forEach((p) => p.classList.toggle('hidden', p.dataset.view !== target));
+      }));
+
+      widthBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const w = btn.dataset.width;
+        widthBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        vp.classList.toggle('w-390', w === '390');
+        vp.classList.toggle('w-360', w === '360');
+        vp.classList.toggle('w-320', w === '320');
+      }));
+
+      let rootZoomed = false;
+      scaleBtn.addEventListener('click', () => {
+        rootZoomed = !rootZoomed;
+        document.documentElement.style.fontSize = rootZoomed ? '32px' : '';
+        scaleBtn.setAttribute('aria-pressed', String(rootZoomed));
+        scaleBtn.textContent = rootZoomed ? '200% Root (32px): ON' : '200% Root (32px): OFF';
+      });
+
+      const wirePicker = (chosenSelector, gridSelector, clearId) => {
+        const slots = Array.from(document.querySelectorAll(`${chosenSelector} span`));
+        let picked = [];
+        const syncChosen = () => {
+          slots.forEach((s, i) => {
+            s.textContent = picked[i] || '';
+            s.classList.toggle('filled', Boolean(picked[i]));
+          });
+        };
+        document.querySelectorAll(`${gridSelector} button`).forEach((btn) => btn.addEventListener('click', () => {
+          if (picked.length < 4) { picked.push(btn.textContent); syncChosen(); }
+        }));
+        document.getElementById(clearId).addEventListener('click', () => {
+          picked = []; syncChosen();
+        });
+      };
+      wirePicker('#pvParentChosen', '#pvParentPictures', 'pvParentClear');
+      wirePicker('#pvChosen', '#pvPictures', 'pvClearPics');
+
+      const wsSave = document.getElementById('worksheet-save');
+      const wsRetry = document.getElementById('worksheet-save-retry');
+      const wsConflict = document.getElementById('pvOtherScreen');
+      const wsStateBtns = document.querySelectorAll('[data-ws-state]');
+      const wsCopy = {
+        'other-screen': 'Not saved yet: an answer was changed on another screen. Look for the message under that question.',
+        unsaved: 'Not saved yet — your answers are still on this screen.',
+        saved: 'All saved.'
+      };
+      wsStateBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const state = btn.dataset.wsState;
+        wsStateBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        wsSave.dataset.state = state;
+        wsSave.textContent = wsCopy[state];
+        wsRetry.classList.toggle('hidden', state !== 'unsaved');
+        wsConflict.classList.toggle('hidden', state !== 'other-screen');
+      }));
+
+      const wsTitleEl = document.getElementById('worksheet-title');
+      const wsTitleBtns = document.querySelectorAll('[data-ws-title]');
+      const wsTitles = {
+        m1: 'Skybridge Number Forge: Reading, Writing & Building Numbers to 1,000',
+        m2: 'Quarry Sandbag Seawall: Adding & Subtracting Whole Numbers Within 100'
+      };
+      wsTitleBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const key = btn.dataset.wsTitle;
+        wsTitleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        wsTitleEl.textContent = wsTitles[key];
+      }));
+    })();
+  </script>
+</body>
+</html>

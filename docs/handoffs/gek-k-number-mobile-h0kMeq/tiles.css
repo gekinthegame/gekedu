@@ -1,0 +1,70 @@
+
+/* Number entry only. Keep a full focus ring around every tile. */
+#console:has(.tile-grid) {
+  flex: 1 0 auto;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+#work .num-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#work #number {
+  box-sizing: border-box;
+  min-height: 54px;
+}
+
+/* The one-digit field is normally offscreen but still in the tab order. */
+#work .sr-wrap:focus-within {
+  display: contents;
+}
+
+@media (max-width: 520px) {
+  #shell:has(.tile-grid) {
+    padding: 4px 6px;
+    gap: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  #shell:has(.tile-grid) #hud {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  #shell:has(.tile-grid) #hud-left {
+    gap: 3px 6px;
+    line-height: 1.15;
+  }
+
+  #shell:has(.tile-grid) #role-badge {
+    order: -1;
+    padding-inline: 7px;
+  }
+
+  #shell:has(.tile-grid) #pause-btn {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+
+  #shell:has(.tile-grid) #prompt {
+    padding: 4px 8px;
+    line-height: 1.2;
+  }
+
+  #shell:has(.tile-grid) #stage-canvas {
+    box-sizing: border-box;
+  }
+
+  #console:has(.tile-grid) {
+    padding: 7px;
+  }
+
+  #work .tile-grid {
+    grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+}

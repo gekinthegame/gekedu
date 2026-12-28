@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent guide and answer key — Case-File Read-Aloud: Reading Smoothly with Expression (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Parent guide and answer key</strong> — grade-2/ela/m1-l04@v1</div><div class="links"><a href="student-print.html">Student sheet</a><button type="button" id="printSheetBtn">Print parent key</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Parent only · keep separate from the student sheet</div><h1>Case-File Read-Aloud: Reading Smoothly with Expression</h1>
+    <p><strong>Benchmark ela/ELA.2.F.1.4:</strong> Read grade-level texts with accuracy, automaticity, and appropriate prosody or expression. · <strong>Time:</strong> 25-35 minutes, including two read-alouds</p></header>
+  <section class="section"><h2>How to teach this lesson without the game</h2><ol><li>Read one sentence two ways: once flat like a robot, once like talking. Ask which was easier to understand and why.</li><li>Point to a period, a question mark and an exclamation mark. Read a short sentence with each and let your child copy you.</li><li>Read the first paragraph of &quot;The Missing Map&quot; aloud yourself, then have your child read it back to you the same way (echo reading).</li><li>Read a paragraph at the same time, side by side (choral reading), so your child hears smooth pacing.</li><li>Do the read-aloud mission below. Keep it short and calm. It is practice, not a test.</li></ol></section>
+  <section class="section"><h2>Mistakes to watch for</h2><ul><li><strong>Thinking fast reading is good reading.</strong> Say: read it the way you would tell it to a friend. Smooth and clear beats fast.</li><li><strong>Reading word by word, with a stop after each word.</strong> Read the sentence yourself in word groups, then have them copy you. Use a finger to sweep under each group.</li><li><strong>Skipping or guessing at a hard word and keeping going.</strong> Ask: did that make sense? Go back, look at every letter, split long words into parts, and reread.</li><li><strong>Using the same voice for everything.</strong> Point to the end mark or to words like laughed. Ask: how would Leo say that?</li></ul></section>
+  <section class="section"><h2>Read-aloud mission</h2><ol><li>Read &quot;The Missing Map&quot; aloud once yourself, so your child hears it, then put it away for a moment.</li><li>First reading: your child reads it aloud. Start a timer. When it reaches one minute, put a small bracket after the word your child is reading, and let them finish the story. The passage has 101 words.</li><li>While they read, follow along on your own copy. Make a small mark over any word that is skipped, read wrong or that you had to read for them. A word they fix by themselves is correct.</li><li>Talk about one or two words to practise, then let them read it a second time. Mark the checklist for each reading.</li><li>Praise what improved. Practise any marked words a few times over the next days.</li></ol>
+  <p><strong>Checklist:</strong> mark each one yes, almost or not yet.</p><ul><li><strong>Accuracy:</strong> Reads the words correctly, and goes back to fix a mistake.<br>First reading: ______ Second reading: ______</li><li><strong>Smooth pace:</strong> Reads in word groups at about talking speed, not word by word and not racing.<br>First reading: ______ Second reading: ______</li><li><strong>End marks:</strong> Stops at periods, reads questions the way a person really asks, and shows feeling at exclamation marks.<br>First reading: ______ Second reading: ______</li><li><strong>Character voices:</strong> Reads the words in quotation marks the way Nora or Leo would say them.<br>First reading: ______ Second reading: ______</li></ul>
+  <p><strong>One-minute count:</strong> Count the words up to your one-minute bracket. Take away only the mistakes you marked before the bracket; mistakes after it do not count here. That gives words correct per minute. For example, a child who reached word 80 at one minute, with 2 mistakes before the bracket, read 78 words correct per minute. If your child finishes the whole story in less than one minute, count the correct words in the story, divide by the number of seconds and multiply by 60: 101 correct words in 50 seconds is about 121 words correct per minute.</p>
+  <p>Words read correctly in one minute. First reading: ______ Second reading: ______</p>
+  <p>Words to practise: ________________________</p>
+  <p><strong>About the numbers:</strong> Schools compare this number with published grade-level norms. In Hasbrouck and Tindal&#39;s 2017 norms, the middle (50th percentile) second grader reads about 50 words correct per minute in the fall, 84 in the winter and 100 in the spring, on passages they have not practised. A practised passage will usually be faster. Use the number to see growth over time, not as a grade. If you are worried about your child&#39;s reading, ask your child&#39;s doctor or a reading specialist.</p></section><section class="section"><h2>Answer key</h2><div class="card"><strong>GP1.</strong> Leo says, &quot;Where is my hat?&quot; How should you read his words?<div class="answer">Correct choice: <strong>Like a real question, the way you would ask a friend</strong></div><p>The question mark shows Leo is asking. Read it the way you would really ask someone where your hat is. Many people say this kind of where question with the voice going down at the end, and that is fine.</p></div><div class="card"><strong>GP2.</strong> Read: The bus is here! What does the ! tell you?<div class="answer">Correct choice: <strong>Read it with excitement or strong feeling</strong></div><p>An exclamation mark shows strong feeling, like excitement or surprise.</p></div><div class="card"><strong>GP3.</strong> Read: Nora grabbed her coat, her hat and her bag. Where should you take a tiny pause?<div class="answer">Correct choice: <strong>After coat</strong></div><p>The comma comes after coat, so that is where to take a tiny pause.</p></div><div class="card"><strong>GP4.</strong> Which way of reading sounds smooth? The / shows where you pause.<div class="answer">Correct choice: <strong>The brown puppy / sat on the grass.</strong></div><p>&quot;The brown puppy&quot; and &quot;sat on the grass&quot; are word groups that go together. The other two stop in the middle of groups.</p></div><div class="card"><strong>IP1.</strong> Choose every sentence that you should read as a question.<div class="answer">Correct choices: <strong>Did you see the clue?, Where did it go?, Is it under the bench?</strong></div><p>The other three end with a period or an exclamation mark, so they are not questions.</p></div><div class="card"><strong>IP2.</strong> In the case file, Leo says, &quot;There is our thief!&quot; and laughs. How should you read his words?<div class="answer">Correct choice: <strong>Happy and excited</strong></div><p>The exclamation mark and the word laughed show Leo is happy and excited.</p></div><div class="card"><strong>IP3.</strong> What does reading with accuracy mean?<div class="answer">Correct choice: <strong>Reading every word correctly</strong></div><p>Accuracy means reading the words correctly. Speed and loudness are different things.</p></div><div class="card"><strong>IP4.</strong> You read a sentence and it does not make sense. What should you do?<div class="answer">Correct choice: <strong>Go back, look at each word and read it again</strong></div><p>Good readers notice when something does not make sense, then go back and fix it.</p></div><div class="card"><strong>IP5.</strong> Which way of reading sounds smooth? The / shows where you pause.<div class="answer">Correct choice: <strong>Leo opened the window / and peeked out.</strong></div><p>&quot;Leo opened the window&quot; and &quot;and peeked out&quot; are word groups. The others break up groups or stop after every word.</p></div><div class="card"><strong>IP6.</strong> How fast should you read a story out loud?<div class="answer">Correct choice: <strong>At the speed you talk to a friend</strong></div><p>Reading at talking speed is smooth and easy to understand. Racing or stopping after every word is not.</p></div><div class="card"><strong>IP7.</strong> Choose every sentence where a character is talking. Look for quotation marks.<div class="answer">Correct choices: <strong>&quot;Who took it?&quot; asked Leo., &quot;Case closed,&quot; she said., &quot;Look at this,&quot; she said.</strong></div><p>The other two have no quotation marks. They tell what happened, but no one is talking.</p></div><div class="card"><strong>IP8.</strong> Which mark means take a tiny pause inside a sentence?<div class="answer">Correct choice: <strong>A comma (,)</strong></div><p>A comma means a tiny pause inside a sentence. A period or question mark ends the sentence.</p></div><div class="card"><strong>AE1.</strong> Read the case file &quot;The Missing Map&quot; out loud. How many questions does Leo ask? Then explain how you should read them out loud.<div class="answer">Number of questions Leo asks: <strong>2</strong></div><p>Sample explanation: Leo asks two questions: &quot;Who took it?&quot; and &quot;Where could it be?&quot; I read them like Leo really wants to know, a little worried, because the map is missing.</p><p><strong>What to look for:</strong></p><ul><li>Says Leo asks 2 questions and can point to both: &quot;Who took it?&quot; and &quot;Where could it be?&quot;</li><li>Explains that they should sound like real questions, the way Leo would ask them. Any natural asking voice is fine; the pitch does not have to go up.</li><li>Strong answers add that Leo sounds worried or puzzled, because the map is missing, and read the questions that way.</li></ul></div><div class="card"><strong>EXT1.</strong> How many different characters talk in &quot;The Missing Map&quot;?<div class="answer">Number of characters who talk: <strong>2</strong></div><p>Nora and Leo are the only characters who talk. The puppy does not say anything.</p></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

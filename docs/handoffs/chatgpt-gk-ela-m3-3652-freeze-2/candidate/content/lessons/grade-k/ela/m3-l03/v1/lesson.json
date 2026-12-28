@@ -1,0 +1,871 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/ela/m3-l03",
+  "version": 1,
+  "grade": 0,
+  "subject": "ela",
+  "map": 3,
+  "position": 3,
+  "title": "What Is in the Field Guide?",
+  "skillId": "gk.ela.r.predict_and_check",
+  "standard": "ela/ELA.K.R.2.1",
+  "prerequisites": [
+    "ela/ELA.K.F.1.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Nora looks at a field guide before she reads. I can use clues to guess the topic and check my guess."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "A title names a text. A heading names a part of it. A helper can sketch the picture or describe it."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Stop before the page is read. Look at the title, a heading and a picture. What could the page be about? Point to a clue."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Listen to the words. Keep your guess if it fits or trade it for a better one. Say which detail helped."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "My title is Night Visitors. The heading says Under the Lamp. A drawing shows wings. I guess birds."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The page says, “Moths flutter near the light. These insects rest on the wall.” I change to moths. The words say insects. A new guess can be a good discovery."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Title — On the Farm. Heading — Morning Milk. Picture — a spotted animal with an udder. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "crabs"
+          },
+          {
+            "id": "o2",
+            "label": "squirrels"
+          },
+          {
+            "id": "o3",
+            "label": "cows"
+          }
+        ]
+      },
+      "hint": "Use the picture and words together."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "You guessed cows. Now hear “These cows give milk.” Which clue about cows did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They grow on trees"
+          },
+          {
+            "id": "o2",
+            "label": "They go to blooms"
+          },
+          {
+            "id": "o3",
+            "label": "They give us milk"
+          }
+        ]
+      },
+      "hint": "Check the new clue."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Title — Busy Builders. Heading — A Dam. Picture — a tail like a paddle. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "umbrellas"
+          },
+          {
+            "id": "o2",
+            "label": "carrots"
+          },
+          {
+            "id": "o3",
+            "label": "beavers"
+          }
+        ]
+      },
+      "hint": "Name a possible topic."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "You guessed carrots. Now hear “These beavers pile sticks.” Which clue about beavers did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They stack sticks"
+          },
+          {
+            "id": "o2",
+            "label": "They move to the side"
+          },
+          {
+            "id": "o3",
+            "label": "They hide nuts in soil"
+          }
+        ]
+      },
+      "hint": "Listen again."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Title — In the Sky. Heading — Long Wings. Picture — a jet with windows. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "planes"
+          },
+          {
+            "id": "o2",
+            "label": "frogs"
+          },
+          {
+            "id": "o3",
+            "label": "spiders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "You guessed planes. Now hear “These planes carry people by air.” Which clue about planes did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Their tops have leaves"
+          },
+          {
+            "id": "o2",
+            "label": "They fly with riders"
+          },
+          {
+            "id": "o3",
+            "label": "They spread above us"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Title — Red and Round. Heading — At the Orchard. Picture — a fruit with a stem. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "trains"
+          },
+          {
+            "id": "o2",
+            "label": "apples"
+          },
+          {
+            "id": "o3",
+            "label": "cups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "You guessed trains. Now hear “These apples grow on branches.” Which clue about apples did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They jump into water"
+          },
+          {
+            "id": "o2",
+            "label": "They grow on trees"
+          },
+          {
+            "id": "o3",
+            "label": "They make silk threads"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Title — At the Beach. Heading — Side Steps. Picture — two claws. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "crabs"
+          },
+          {
+            "id": "o2",
+            "label": "trucks"
+          },
+          {
+            "id": "o3",
+            "label": "bees"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "You guessed crabs. Now hear “These crabs walk sideways.” Which clue about crabs did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They move to the side"
+          },
+          {
+            "id": "o2",
+            "label": "They travel on tracks"
+          },
+          {
+            "id": "o3",
+            "label": "We put drinks in them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Title — A Place to Sleep. Heading — On a Branch. Picture — a little bowl of twigs. Guess first. Have your helper read the secret line. Tell what you think now and why.",
+      "data": {}
+    },
+    {
+      "id": "check-predict-1",
+      "type": "choose-one",
+      "prompt": "Title — In a Garden. Heading — Under the Soil. Picture — an orange root. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "carrots"
+          },
+          {
+            "id": "o2",
+            "label": "whales"
+          },
+          {
+            "id": "o3",
+            "label": "squirrels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-2",
+      "type": "choose-one",
+      "prompt": "Title — By the Pond. Heading — Jump Away. Picture — a long sticky tongue. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "frogs"
+          },
+          {
+            "id": "o2",
+            "label": "drums"
+          },
+          {
+            "id": "o3",
+            "label": "umbrellas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-3",
+      "type": "choose-one",
+      "prompt": "Title — At the Station. Heading — Along the Tracks. Picture — cars joined in a row. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "trains"
+          },
+          {
+            "id": "o2",
+            "label": "spiders"
+          },
+          {
+            "id": "o3",
+            "label": "kites"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-4",
+      "type": "choose-one",
+      "prompt": "Title — Little Workers. Heading — Sweet Honey. Picture — a striped insect. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cups"
+          },
+          {
+            "id": "o2",
+            "label": "boots"
+          },
+          {
+            "id": "o3",
+            "label": "bees"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-5",
+      "type": "choose-one",
+      "prompt": "Title — In the Woods. Heading — A Bushy Tail. Picture — a nut between paws. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sheep"
+          },
+          {
+            "id": "o2",
+            "label": "squirrels"
+          },
+          {
+            "id": "o3",
+            "label": "trucks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-6",
+      "type": "choose-one",
+      "prompt": "Title — In the Rain. Heading — Stay Dry. Picture — a cover on a curved handle. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "whales"
+          },
+          {
+            "id": "o2",
+            "label": "swings"
+          },
+          {
+            "id": "o3",
+            "label": "umbrellas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-7",
+      "type": "choose-one",
+      "prompt": "Title — In a Web. Heading — Eight Legs. Picture — silk between twigs. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "spiders"
+          },
+          {
+            "id": "o2",
+            "label": "drums"
+          },
+          {
+            "id": "o3",
+            "label": "owls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-8",
+      "type": "choose-one",
+      "prompt": "Title — At the Table. Heading — Sip Slowly. Picture — a small handle and a rim. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rabbits"
+          },
+          {
+            "id": "o2",
+            "label": "kites"
+          },
+          {
+            "id": "o3",
+            "label": "cups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-9",
+      "type": "choose-one",
+      "prompt": "Title — On the Road. Heading — Big Loads. Picture — a cab with a wide bed. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "boots"
+          },
+          {
+            "id": "o2",
+            "label": "pancakes"
+          },
+          {
+            "id": "o3",
+            "label": "trucks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-10",
+      "type": "choose-one",
+      "prompt": "Title — Ocean Giants. Heading — Blowholes. Picture — a huge tail in the sea. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sheep"
+          },
+          {
+            "id": "o2",
+            "label": "whales"
+          },
+          {
+            "id": "o3",
+            "label": "cows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-11",
+      "type": "choose-one",
+      "prompt": "Title — Our Band. Heading — Keep a Beat. Picture — two sticks over a round top. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "swings"
+          },
+          {
+            "id": "o2",
+            "label": "drums"
+          },
+          {
+            "id": "o3",
+            "label": "beavers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-predict-12",
+      "type": "choose-one",
+      "prompt": "Title — Outside. Heading — Flying on a String. Picture — a diamond with a tail. Predict the topic.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "planes"
+          },
+          {
+            "id": "o2",
+            "label": "kites"
+          },
+          {
+            "id": "o3",
+            "label": "owls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-1",
+      "type": "choose-one",
+      "prompt": "You guessed squirrels. Now hear “These carrots have leafy tops.” Which clue about carrots did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They go to blooms"
+          },
+          {
+            "id": "o2",
+            "label": "Their tops have leaves"
+          },
+          {
+            "id": "o3",
+            "label": "They move big loads"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-2",
+      "type": "choose-one",
+      "prompt": "You guessed frogs. Now hear “These frogs leap into water.” Which clue about frogs did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They hide nuts in soil"
+          },
+          {
+            "id": "o2",
+            "label": "They jump into water"
+          },
+          {
+            "id": "o3",
+            "label": "They carry passengers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-3",
+      "type": "choose-one",
+      "prompt": "You guessed spiders. Now hear “These trains roll on rails.” Which clue about trains did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They travel on tracks"
+          },
+          {
+            "id": "o2",
+            "label": "They spread above us"
+          },
+          {
+            "id": "o3",
+            "label": "They sound when hit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-4",
+      "type": "choose-one",
+      "prompt": "You guessed bees. Now hear “These bees visit flowers.” Which clue about bees did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They go to blooms"
+          },
+          {
+            "id": "o2",
+            "label": "They make silk threads"
+          },
+          {
+            "id": "o3",
+            "label": "The breeze lifts them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-5",
+      "type": "choose-one",
+      "prompt": "You guessed trucks. Now hear “These squirrels bury nuts.” Which clue about squirrels did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They hide nuts in soil"
+          },
+          {
+            "id": "o2",
+            "label": "We put drinks in them"
+          },
+          {
+            "id": "o3",
+            "label": "They go over feet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-6",
+      "type": "choose-one",
+      "prompt": "You guessed umbrellas. Now hear “These umbrellas open over us.” Which clue about umbrellas did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They move big loads"
+          },
+          {
+            "id": "o2",
+            "label": "They have woolly coats"
+          },
+          {
+            "id": "o3",
+            "label": "They spread above us"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-7",
+      "type": "choose-one",
+      "prompt": "You guessed drums. Now hear “These spiders spin silk.” Which clue about spiders did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They ride on tracks"
+          },
+          {
+            "id": "o2",
+            "label": "They make silk threads"
+          },
+          {
+            "id": "o3",
+            "label": "They sing at dawn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-8",
+      "type": "choose-one",
+      "prompt": "You guessed cups. Now hear “These cups hold drinks.” Which clue about cups did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They sound when hit"
+          },
+          {
+            "id": "o2",
+            "label": "They have a feather coat"
+          },
+          {
+            "id": "o3",
+            "label": "We put drinks in them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-9",
+      "type": "choose-one",
+      "prompt": "You guessed boots. Now hear “These trucks carry heavy things.” Which clue about trucks did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The breeze lifts them"
+          },
+          {
+            "id": "o2",
+            "label": "They jump with their legs"
+          },
+          {
+            "id": "o3",
+            "label": "They move big loads"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-10",
+      "type": "choose-one",
+      "prompt": "You guessed whales. Now hear “These whales breathe air.” Which clue about whales did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They go over feet"
+          },
+          {
+            "id": "o2",
+            "label": "They heat up in a pan"
+          },
+          {
+            "id": "o3",
+            "label": "They take in air"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-11",
+      "type": "choose-one",
+      "prompt": "You guessed swings. Now hear “These drums make sounds when tapped.” Which clue about drums did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "They have woolly coats"
+          },
+          {
+            "id": "o2",
+            "label": "They sound when hit"
+          },
+          {
+            "id": "o3",
+            "label": "They give us milk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-check-12",
+      "type": "choose-one",
+      "prompt": "You guessed kites. Now hear “These kites lift in wind.” Which clue about kites did you hear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The breeze lifts them"
+          },
+          {
+            "id": "o2",
+            "label": "They rock to and fro"
+          },
+          {
+            "id": "o3",
+            "label": "They stack sticks"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "predict": [
+      "check-predict-1",
+      "check-predict-2",
+      "check-predict-3",
+      "check-predict-4",
+      "check-predict-5",
+      "check-predict-6",
+      "check-predict-7",
+      "check-predict-8",
+      "check-predict-9",
+      "check-predict-10",
+      "check-predict-11",
+      "check-predict-12"
+    ],
+    "check": [
+      "check-check-1",
+      "check-check-2",
+      "check-check-3",
+      "check-check-4",
+      "check-check-5",
+      "check-check-6",
+      "check-check-7",
+      "check-check-8",
+      "check-check-9",
+      "check-check-10",
+      "check-check-11",
+      "check-check-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "predict",
+          "count": 4
+        },
+        {
+          "pool": "check",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "predict",
+          "count": 2
+        },
+        {
+          "pool": "check",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

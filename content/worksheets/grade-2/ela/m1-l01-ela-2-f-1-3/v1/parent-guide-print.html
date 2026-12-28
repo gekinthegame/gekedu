@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent guide and answer key — Magnifier Club Sound Clues, Part 1: Vowel Teams and Diphthongs (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Parent guide and answer key</strong> — grade-2/ela/m1-l01@v1</div><div class="links"><a href="student-print.html">Student sheet</a><button type="button" id="printSheetBtn">Print parent key</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Parent only · keep separate from the student sheet</div><h1>Magnifier Club Sound Clues, Part 1: Vowel Teams and Diphthongs</h1>
+    <p><strong>Benchmark ela/ELA.2.F.1.3:</strong> Use knowledge of grade-appropriate phonics and word-analysis skills to decode words. Decode words with variable vowel teams (e.g., oo, ea, ou) and vowel diphthongs (e.g., oi, oy, ow). · <strong>Time:</strong> 25-35 minutes</p></header>
+  <section class="section"><h2>How to teach this lesson without the game</h2><ol><li>This is part 1 of 3 lessons for this phonics benchmark. It covers vowel teams that can make more than one sound (oo, ea, ow, ou) and the sliding sounds oi, oy, ou and ow. Parts 2 and 3 cover syllables, word parts and silent letters.</li><li>Have your child read every word out loud, even on the device. Decoding is heard, not just chosen; listening is the best way to see what they are doing.</li><li>Teach the habit in the lesson: try the most common sound, check whether it is a real word that makes sense, and if not, try another sound the team can make.</li><li>ea has three sounds in this lesson: long e (eat, the most common), short e (bread) and, in a few words, long a (great, break, steak). Worked Example 4 teaches the third one before the child meets it in the Apply task.</li><li>Accents differ. A few words (for example room and roof) are said with different oo sounds in different places, so the worksheet avoids them in questions. If your family says a word differently from the key, the key&#39;s reasoning still applies to the words used here.</li></ol></section>
+  <section class="section"><h2>Mistakes to watch for</h2><ul><li><strong>Saying both letters of a vowel team separately (b-o-a-t instead of boat).</strong> Cover one letter of the team with a finger, then uncover it: &#39;These two letters make one sound together.&#39;</li><li><strong>Using only one sound for oo or ea in every word (reading bread as breed).</strong> Ask: &#39;Is breed the word that makes sense here?&#39; Then try the other sound together.</li><li><strong>Spelling the sliding sound with the wrong pair (boi for boy, cowe for cow).</strong> Remind your child of the clue: oy and ow often come at the end of a word; oi and ou usually come in the middle.</li><li><strong>Choosing an answer without reading the words aloud.</strong> Ask your child to read each choice to you before choosing. It is slower now and faster later.</li></ul></section>
+  <section class="section"><h2>Answer key</h2><div class="card"><strong>GP1.</strong> Read the word spoon. Does its oo sound like the oo in moon or the oo in book?<div class="answer">Correct choice: <strong>Like the oo in moon</strong></div><p>spoon has the long oo sound, like moon.</p></div><div class="card"><strong>GP2.</strong> Read the sentence: Nora put her hat on her head. Does the ea in head sound like the ea in eat or the ea in bread?<div class="answer">Correct choice: <strong>Like the ea in bread</strong></div><p>head has the short e sound, like bread. With the long e sound it would be heed, which does not fit.</p></div><div class="card"><strong>GP3.</strong> Choose every word that has the sliding sound you hear in coin.<div class="answer">Correct choices: <strong>boy, soil, toy, point</strong></div><p>snow has the long o sound of ow, not the sliding sound in coin.</p></div><div class="card"><strong>GP4.</strong> Read the sentence: The clown took a bow on the stage. Does the ow in clown sound like the ow in cow or the ow in snow?<div class="answer">Correct choice: <strong>Like the ow in cow</strong></div><p>clown has the sliding ow sound of cow.</p></div><div class="card"><strong>IP1.</strong> Choose every word where oo sounds like the oo in book.<div class="answer">Correct choices: <strong>good, foot, wood</strong></div><p>food, boot and pool have the long oo sound of moon.</p></div><div class="card"><strong>IP2.</strong> Choose every word where ea sounds like the ea in bread.<div class="answer">Correct choices: <strong>thread, feather, ready</strong></div><p>seat, dream and leaf have the long e sound of eat.</p></div><div class="card"><strong>IP3.</strong> Which word fits the sentence? Please ___ the water for the tea.<div class="answer">Correct choice: <strong>boil</strong></div><p>You boil water for tea. The other words have the same sound but do not make sense.</p></div><div class="card"><strong>IP4.</strong> Nora wants to write the word for a young male child. Which spelling is right?<div class="answer">Correct choice: <strong>boy</strong></div><p>At the end of a word, this sound is usually spelled oy.</p></div><div class="card"><strong>IP5.</strong> Choose every word where ou sounds like the ou in out.<div class="answer">Correct choices: <strong>cloud, house, mouth</strong></div><p>soup and you have the long oo sound, which ou sometimes makes.</p></div><div class="card"><strong>IP6.</strong> Read the sentence: The plants grow in the sun. Does the ow in grow sound like the ow in cow or the ow in snow?<div class="answer">Correct choice: <strong>Like the ow in snow</strong></div><p>grow has the long o sound of snow.</p></div><div class="card"><strong>IP7.</strong> Read the clue: The crow sat on the roof and looked down at a mound of soil. Where did the crow sit?<div class="answer">Correct choice: <strong>On the roof</strong></div><p>The sentence says the crow sat on the roof. Reading crow, roof, down, mound and soil correctly gives the meaning.</p></div><div class="card"><strong>IP8.</strong> Read the sentence: Soon the moon will shine on the pool. How many words in it have the oo sound you hear in moon?<div class="answer">Number of words: <strong>3</strong></div><p>soon, moon and pool.</p></div><div class="card"><strong>AE1.</strong> Read these three words: eat, bread, great. How many different sounds does ea make in them? Then explain how a reader can tell which sound ea makes in a new word.<div class="answer">Different sounds ea makes: <strong>3</strong></div><p>Sample explanation: ea makes 3 sounds: long e in eat, short e in bread, and long a in great. I try a sound and check if it is a real word that makes sense in the sentence. If not, I try another sound.</p><p><strong>What to look for:</strong></p><ul><li>Says ea makes 3 different sounds in these words (long e, short e, long a), and reads all three correctly aloud.</li><li>Explains the try-and-check habit: try a sound, check that it is a real word that makes sense, and try another sound if not.</li><li>Reading the three words aloud correctly matters more than the wording of the explanation.</li></ul></div><div class="card"><strong>EXT1.</strong> Read the clue: The boy found a cool coin in the brown soil. How many words in it have a vowel team or a sliding sound (oo, oi, oy, ou or ow)?<div class="answer">Number of words: <strong>6</strong></div><p>boy (oy), found (ou), cool (oo), coin (oi), brown (ow) and soil (oi).</p></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

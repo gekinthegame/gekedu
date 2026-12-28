@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m4-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 4,
+  "title": "Check Two Records",
+  "skillId": "g1.computer-science.ti.two_sources",
+  "standard": "computer-science/SC.1.TI.2.2",
+  "prerequisites": [
+    "computer-science/SC.1.TI.2.1",
+    "computer-science/SC.1.PE.2.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can compare two digital sources about one thing and tell what still needs checking."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A source gives information. Use two different records. Check what each counts, where and when. A new day can bring a new count."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Find what matches. If two counts disagree for the same place and time, ask a helper to check another record. Even matching sources can share an error."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Nora reads a saved pond chart. On Monday it shows four frogs and two ducks. A separate Monday digital note says four frogs and three ducks at that pond."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Both give four frogs. That supports four. The duck counts differ. Nora marks ducks for another check instead of picking a favorite number."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Same pond count. Chart has 1 frog and 2 ducks. Note has 1 frog and 3 ducks. Which count of frogs do both support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      },
+      "hint": "Match the place and time. Compare one kind of item at a time."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Same pond count. Chart has 1 frog and 2 ducks. Note has 1 frog and 3 ducks. What number of ducks appears only in the chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      },
+      "hint": "Match the place and time. Compare one kind of item at a time."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Same pond count. Chart has 1 frog and 2 ducks. Note has 1 frog and 3 ducks. What number of ducks appears only in the note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      },
+      "hint": "Match the place and time. Compare one kind of item at a time."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "At the hill, two records for the same time both show 3 foxes. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Conflicting counts"
+          },
+          {
+            "id": "o2",
+            "label": "Different days"
+          },
+          {
+            "id": "o3",
+            "label": "Same count"
+          }
+        ]
+      },
+      "hint": "Match the place and time. Compare one kind of item at a time."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "At the hill, one record says 3 birds, one says 4 birds at the same time. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Conflicting counts"
+          },
+          {
+            "id": "o2",
+            "label": "Different days"
+          },
+          {
+            "id": "o3",
+            "label": "Same count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "At the hill, one record is Monday and the other Tuesday. What matters first before comparing foxes?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Conflicting counts"
+          },
+          {
+            "id": "o2",
+            "label": "Same count"
+          },
+          {
+            "id": "o3",
+            "label": "Different days"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Same hill count. Chart has 2 foxes and 3 birds. Note has 2 foxes and 4 birds. What number of birds appears only in the note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "At the pond, one record says 2 ducks, one says 3 ducks at the same time. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Different days"
+          },
+          {
+            "id": "o2",
+            "label": "Same count"
+          },
+          {
+            "id": "o3",
+            "label": "Conflicting counts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Same hill count. Chart has 2 foxes and 3 birds. Note has 2 foxes and 4 birds. What number of birds appears only in the chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "At the pond, two records for the same time both show 2 frogs. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Different days"
+          },
+          {
+            "id": "o2",
+            "label": "Same count"
+          },
+          {
+            "id": "o3",
+            "label": "Conflicting counts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "At the pond, one record is Monday and the other Tuesday. What matters first before comparing frogs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Different days"
+          },
+          {
+            "id": "o2",
+            "label": "Conflicting counts"
+          },
+          {
+            "id": "o3",
+            "label": "Same count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Same hill count. Chart has 2 foxes and 3 birds. Note has 2 foxes and 4 birds. Which count of foxes do both support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "With a helper and permission, open two different offline records about the same place. Check the days. Name one fact both support and one that needs a closer look. Say how to check it and what could change on a new day.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l04-1",
+      "type": "choose-one",
+      "prompt": "Same park count. Chart has 3 trees and 4 nests. Note has 3 trees and 5 nests. What number of nests appears only in the note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-2",
+      "type": "choose-one",
+      "prompt": "At the yard, one record is Monday and the other Tuesday. What matters first before comparing balls?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o2",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o3",
+            "label": "Agreement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-3",
+      "type": "choose-one",
+      "prompt": "At the yard, one record says 5 bats, one says 6 bats at the same time. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o2",
+            "label": "Agreement"
+          },
+          {
+            "id": "o3",
+            "label": "Dates differ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-4",
+      "type": "choose-one",
+      "prompt": "Same park count. Chart has 3 trees and 4 nests. Note has 3 trees and 5 nests. What number of nests appears only in the chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-5",
+      "type": "choose-one",
+      "prompt": "Same park count. Chart has 3 trees and 4 nests. Note has 3 trees and 5 nests. Which count of trees do both support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-6",
+      "type": "choose-one",
+      "prompt": "At the yard, two records for the same time both show 5 balls. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o2",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o3",
+            "label": "Agreement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-7",
+      "type": "choose-one",
+      "prompt": "Same yard count. Chart has 4 balls and 5 bats. Note has 4 balls and 6 bats. Which count of balls do both support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-8",
+      "type": "choose-one",
+      "prompt": "At the lake, two records for the same time both show 6 boats. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o3",
+            "label": "Check a conflict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-9",
+      "type": "choose-one",
+      "prompt": "Same yard count. Chart has 4 balls and 5 bats. Note has 4 balls and 6 bats. What number of bats appears only in the chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-10",
+      "type": "choose-one",
+      "prompt": "Same yard count. Chart has 4 balls and 5 bats. Note has 4 balls and 6 bats. What number of bats appears only in the note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-11",
+      "type": "choose-one",
+      "prompt": "At the lake, one record is Monday and the other Tuesday. What matters first before comparing boats?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o3",
+            "label": "Check a conflict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-12",
+      "type": "choose-one",
+      "prompt": "At the lake, one record says 6 fish, one says 7 fish at the same time. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o3",
+            "label": "Dates differ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-13",
+      "type": "choose-one",
+      "prompt": "At the beach, one record says 7 crabs, one says 8 crabs at the same time. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o3",
+            "label": "Check a conflict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-14",
+      "type": "choose-one",
+      "prompt": "Same lake count. Chart has 5 boats and 6 fish. Note has 5 boats and 7 fish. Which count of boats do both support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-15",
+      "type": "choose-one",
+      "prompt": "At the beach, one record is Monday and the other Tuesday. What matters first before comparing shells?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o3",
+            "label": "Check a conflict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-16",
+      "type": "choose-one",
+      "prompt": "Same lake count. Chart has 5 boats and 6 fish. Note has 5 boats and 7 fish. What number of fish appears only in the note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-17",
+      "type": "choose-one",
+      "prompt": "At the beach, two records for the same time both show 7 shells. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Dates differ"
+          },
+          {
+            "id": "o3",
+            "label": "Check a conflict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-18",
+      "type": "choose-one",
+      "prompt": "Same lake count. Chart has 5 boats and 6 fish. Note has 5 boats and 7 fish. What number of fish appears only in the chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-19",
+      "type": "choose-one",
+      "prompt": "At the park, one record is Monday and the other Tuesday. What matters first before comparing trees?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o2",
+            "label": "Agreement"
+          },
+          {
+            "id": "o3",
+            "label": "Dates differ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-20",
+      "type": "choose-one",
+      "prompt": "Same beach count. Chart has 6 shells and 7 crabs. Note has 6 shells and 8 crabs. What number of crabs appears only in the chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-21",
+      "type": "choose-one",
+      "prompt": "At the park, one record says 4 nests, one says 5 nests at the same time. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o2",
+            "label": "Agreement"
+          },
+          {
+            "id": "o3",
+            "label": "Dates differ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-22",
+      "type": "choose-one",
+      "prompt": "Same beach count. Chart has 6 shells and 7 crabs. Note has 6 shells and 8 crabs. What number of crabs appears only in the note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-23",
+      "type": "choose-one",
+      "prompt": "At the park, two records for the same time both show 4 trees. What do you see?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Agreement"
+          },
+          {
+            "id": "o2",
+            "label": "Check a conflict"
+          },
+          {
+            "id": "o3",
+            "label": "Dates differ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-24",
+      "type": "choose-one",
+      "prompt": "Same beach count. Chart has 6 shells and 7 crabs. Note has 6 shells and 8 crabs. Which count of shells do both support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m4-l04-1",
+      "check-m4-l04-2",
+      "check-m4-l04-3",
+      "check-m4-l04-4",
+      "check-m4-l04-5",
+      "check-m4-l04-6"
+    ],
+    "try-b": [
+      "check-m4-l04-7",
+      "check-m4-l04-8",
+      "check-m4-l04-9",
+      "check-m4-l04-10",
+      "check-m4-l04-11",
+      "check-m4-l04-12"
+    ],
+    "try-c": [
+      "check-m4-l04-13",
+      "check-m4-l04-14",
+      "check-m4-l04-15",
+      "check-m4-l04-16",
+      "check-m4-l04-17",
+      "check-m4-l04-18"
+    ],
+    "try-d": [
+      "check-m4-l04-19",
+      "check-m4-l04-20",
+      "check-m4-l04-21",
+      "check-m4-l04-22",
+      "check-m4-l04-23",
+      "check-m4-l04-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

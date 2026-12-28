@@ -1,0 +1,838 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m2-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 2,
+  "position": 5,
+  "title": "Balance Beam Check: Is the Equation True or False?",
+  "skillId": "g1.math.ar.true_false_equations",
+  "standard": "math/MA.1.AR.2.2",
+  "prerequisites": [
+    "math/MA.1.NSO.2.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Nova checks the balance beam on the Skybridge. If both sides hold the same amount, the beam stays level. The equal sign works the same way: both sides must be worth the same."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell whether an addition or subtraction equation is true or false, and explain why."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can add and subtract within 20.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Equal sign",
+        "meaning": "The = sign. It means both sides are worth the same."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "True",
+        "meaning": "An equation is true when both sides are worth the same."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "False",
+        "meaning": "An equation is false when the two sides are worth different amounts."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Both Sides the Same"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Find what each side is worth.",
+          "Same: true. Different: false.",
+          "The answer can be on either side of the equal sign."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The equal sign does not mean the answer comes next. It means the same as, like a level balance."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. 9 = 4 + 5 is true. The left side is 9 and the right side is 4 + 5, which is 9."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. 6 + 2 = 2 + 6 is true. Both sides are 8."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. 12 − 5 = 6 is false. 12 − 5 is 7, and 7 is not the same as 6."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. A number by itself on both sides is true: 11 = 11."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. To explain, say what each side is worth: \"The left side is 7 and the right side is 6, so it is false.\""
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Is 10 = 3 + 7 true or false?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Left side: 10. Right side: 3 + 7 = 10."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "10 and 10 are the same, so it is true."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Is 5 + 4 = 8 + 2 true or false?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Left side: 5 + 4 = 9. Right side: 8 + 2 = 10."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "9 and 10 are different, so it is false."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Is 9 = 4 + 5 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      },
+      "hint": "What is 4 + 5?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Is 12 − 5 = 6 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      },
+      "hint": "What is 12 − 5?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6 + 2 = 2 + 6"
+          },
+          {
+            "id": "o2",
+            "label": "6 + 2 = 9"
+          },
+          {
+            "id": "o3",
+            "label": "6 = 2 + 2"
+          }
+        ]
+      },
+      "hint": "Find what each side is worth."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Is 11 = 11 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Is 7 + 7 = 15 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Is 13 = 10 + 3 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Is 18 − 9 = 8 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Is 5 + 4 = 8 + 2 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Is 3 + 9 = 6 + 6 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which equation is false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "14 = 7 + 7"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 8 = 10"
+          },
+          {
+            "id": "o3",
+            "label": "16 − 6 = 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Nova says 7 = 10 − 3 is false because the answer must come after the equal sign. Is Nova right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, the answer goes last"
+          },
+          {
+            "id": "o2",
+            "label": "No, both sides are 7"
+          },
+          {
+            "id": "o3",
+            "label": "No, 10 − 3 is 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Make a balance with a coat hanger and two cups, or draw one. A grown-up writes three equations, some true and some false. For each, show both sides with objects in the cups, say whether it is true or false, and explain using what each side is worth. On a screen, a grown-up may type for you. On the printed page, write true or false for each.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Change one number in 15 − 7 = 9 so the equation is true. Explain your change. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-tf-8p6e14",
+      "type": "choose-one",
+      "prompt": "Is 8 + 6 = 14 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-17e9p8",
+      "type": "choose-one",
+      "prompt": "Is 17 = 9 + 8 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-6p5e10",
+      "type": "choose-one",
+      "prompt": "Is 6 + 5 = 10 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-20e11p8",
+      "type": "choose-one",
+      "prompt": "Is 20 = 11 + 8 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-14m5e9",
+      "type": "choose-one",
+      "prompt": "Is 14 − 5 = 9 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-4e13m8",
+      "type": "choose-one",
+      "prompt": "Is 4 = 13 − 8 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-4p9e6p7",
+      "type": "choose-one",
+      "prompt": "Is 4 + 9 = 6 + 7 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-3p8e5p5",
+      "type": "choose-one",
+      "prompt": "Is 3 + 8 = 5 + 5 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-12e12",
+      "type": "choose-one",
+      "prompt": "Is 12 = 12 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-19m9e11",
+      "type": "choose-one",
+      "prompt": "Is 19 − 9 = 11 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-2p9e9p2",
+      "type": "choose-one",
+      "prompt": "Is 2 + 9 = 9 + 2 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tf-16e10p5",
+      "type": "choose-one",
+      "prompt": "Is 16 = 10 + 5 true or false?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True"
+          },
+          {
+            "id": "o2",
+            "label": "False"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-9p7e16",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9 + 7 = 15"
+          },
+          {
+            "id": "o2",
+            "label": "9 + 7 = 17"
+          },
+          {
+            "id": "o3",
+            "label": "9 + 7 = 16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-15e4p11",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "15 = 4 + 12"
+          },
+          {
+            "id": "o2",
+            "label": "15 = 4 + 11"
+          },
+          {
+            "id": "o3",
+            "label": "15 = 4 + 13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-11m7e4",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "11 − 7 = 2"
+          },
+          {
+            "id": "o2",
+            "label": "11 − 7 = 3"
+          },
+          {
+            "id": "o3",
+            "label": "11 − 7 = 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-2p5e3p4",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 + 5 = 3 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 5 = 3 + 4"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 5 = 3 + 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-16e8p8",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "16 = 8 + 8"
+          },
+          {
+            "id": "o2",
+            "label": "16 = 8 + 9"
+          },
+          {
+            "id": "o3",
+            "label": "16 = 8 + 10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-12m4e8",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "12 − 4 = 6"
+          },
+          {
+            "id": "o2",
+            "label": "12 − 4 = 7"
+          },
+          {
+            "id": "o3",
+            "label": "12 − 4 = 8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-6p3e9",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6 + 3 = 8"
+          },
+          {
+            "id": "o2",
+            "label": "6 + 3 = 9"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 3 = 10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-14e20m6",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "14 = 20 − 6"
+          },
+          {
+            "id": "o2",
+            "label": "14 = 20 − 7"
+          },
+          {
+            "id": "o3",
+            "label": "14 = 20 − 8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-2p12e4p10",
+      "type": "choose-one",
+      "prompt": "Which equation is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 + 12 = 4 + 10"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 12 = 4 + 8"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 12 = 4 + 9"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "true-or-false": [
+      "c-tf-8p6e14",
+      "c-tf-17e9p8",
+      "c-tf-6p5e10",
+      "c-tf-20e11p8",
+      "c-tf-14m5e9",
+      "c-tf-4e13m8",
+      "c-tf-4p9e6p7",
+      "c-tf-3p8e5p5",
+      "c-tf-12e12",
+      "c-tf-19m9e11",
+      "c-tf-2p9e9p2",
+      "c-tf-16e10p5"
+    ],
+    "which-is-true": [
+      "c-which-9p7e16",
+      "c-which-15e4p11",
+      "c-which-11m7e4",
+      "c-which-2p5e3p4",
+      "c-which-16e8p8",
+      "c-which-12m4e8",
+      "c-which-6p3e9",
+      "c-which-14e20m6",
+      "c-which-2p12e4p10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "true-or-false",
+          "count": 5
+        },
+        {
+          "pool": "which-is-true",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "true-or-false",
+          "count": 3
+        },
+        {
+          "pool": "which-is-true",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

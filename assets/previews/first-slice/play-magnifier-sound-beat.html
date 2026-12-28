@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magnifier Club: Sound Beat Detective — Reading Arcade + Calm Mode (ELA.2.F.1.3 &amp; ELA.2.V.1.3)</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0;
+      background: #06131A;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    .arcade-bar {
+      min-height: 52px;
+      background: #0B2027;
+      border-bottom: 2px solid #155E75;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .brand-tag {
+      background: #2DD4BF;
+      color: #042F2E;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .bar-btn {
+      background: #132F3A;
+      color: #F8FAFC;
+      border: 1.5px solid #2A5B6B;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .bar-btn:hover { background: #1A4352; border-color: #5EEAD4; }
+    .bar-btn:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
+    .bar-btn-accent { background: #F59E0B; color: #0F172A; border-color: #FDE68A; }
+    .bar-btn-accent:hover { background: #FBBF24; }
+    .bar-btn-calm-on { background: #0F766E; color: #FFFFFF; border-color: #5EEAD4; }
+
+    .viewport-wrap {
+      max-width: 1240px;
+      margin: 8px auto 10px;
+      padding: 0 12px;
+    }
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 122px);
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #2DD4BF;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #081C24;
+    }
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .legend-bar {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #99F6E4;
+      padding: 0 4px;
+    }
+
+    .calm-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 19, 26, 0.96);
+      padding: 20px;
+      overflow-y: auto;
+      color: #0F172A;
+    }
+    .calm-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+    .calm-card {
+      background: #FFFFFF;
+      border: 3px solid #0F766E;
+      border-radius: 16px;
+      padding: 20px 24px;
+      max-width: 820px;
+      width: 100%;
+      margin: auto;
+    }
+    .calm-sentence {
+      font-size: 19px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: #0F172A;
+      background: #F0FDFA;
+      border: 2px solid #99F6E4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+    }
+    .calm-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .calm-choices { grid-template-columns: 1fr; } }
+    .calm-btn {
+      border: 2px solid #0F172A;
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .calm-btn:hover { background: #CCFBF1; border-color: #0F766E; }
+    .calm-btn:focus-visible { outline: 3px solid #D97706; outline-offset: 2px; }
+    .calm-btn-primary { background: #0F766E; color: #FFFFFF; border-color: #115E59; text-align: center; }
+
+    .drawer-wrap {
+      max-width: 1240px;
+      margin: 0 auto 36px;
+      padding: 0 12px;
+    }
+    details.parent-drawer {
+      background: #0B2027;
+      border: 1.5px solid #155E75;
+      border-radius: 12px;
+      padding: 10px 16px;
+      color: #CBD5E1;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    details.parent-drawer summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: #5EEAD4;
+    }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    @media (max-width: 820px) { .drawer-grid { grid-template-columns: 1fr; } }
+    pre.log-pre {
+      background: #020A0E;
+      color: #6EE7B7;
+      padding: 10px;
+      border-radius: 8px;
+      max-height: 190px;
+      overflow: auto;
+      font-size: 11.5px;
+      margin: 6px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag" id="brandBadge">Reading · ELA.2.F.1.3</span>
+      <span>Magnifier Club: Sound Beat Detective</span>
+    </div>
+    <div class="bar-actions">
+      <a class="bar-btn" style="background:#1E3A8A;border-color:#93C5FD;" href="play-chrono-trail-solitaire.html">&#128220; History Game</a>
+      <label for="chapterSelect" style="font-size:12px;color:#99F6E4;font-weight:700;">Lesson:</label>
+      <select id="chapterSelect" class="bar-btn" style="padding:4px 8px;"></select>
+      <button type="button" class="bar-btn" id="newSetBtn" style="background:#0284C7;border-color:#BAE6FD;">&#127922; New Words</button>
+      <button type="button" class="bar-btn" id="pauseBtn">&#9208; Pause</button>
+      <button type="button" class="bar-btn" id="voiceBtn">&#128483; Voice: OFF</button>
+      <button type="button" class="bar-btn" id="sfxBtn">&#128266; Sound: ON</button>
+      <button type="button" class="bar-btn" id="calmBtn">&#127807; Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="fullscreenBtn">&#9974; Fullscreen</button>
+      <a class="bar-btn bar-btn-accent" id="worksheetLink" href="m1-l01-ela-worksheet-studio.html" target="_blank">&#128221; Paired Worksheet</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="canvas-frame" id="canvasFrame">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="Magnifier Club Sound Beat Detective Reading game"></canvas>
+
+      <div class="calm-overlay" id="calmOverlay" role="region" aria-label="Turn-Based Calm Mode">
+        <div class="calm-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="background:#CCFBF1;color:#115E59;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;">Turn-Based Calm Mode · Untimed Detective Desk</span>
+            <span id="calmCode" style="font-size:12.5px;font-weight:800;color:#0F766E;">ELA.2.F.1.3</span>
+          </div>
+          <h2 id="calmTitle" style="margin:10px 0 4px;font-size:22px;color:#0F766E;">Inspect the Mystery Word</h2>
+          <div id="calmMeta" style="font-size:13px;font-weight:700;color:#475569;"></div>
+          <div id="calmSentence" class="calm-sentence"></div>
+          <div id="calmChoices" class="calm-choices"></div>
+          <div id="calmFeedback" style="font-weight:800;font-size:14.5px;color:#0F766E;min-height:24px;" role="status">Choose the matching sound clue or meaning at your own pace.</div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="calm-btn calm-btn-primary" id="calmNextBtn" hidden>Next Clue &rarr;</button>
+            <button type="button" class="calm-btn" id="calmVoiceBtn">&#128483; Read Sentence Aloud</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="legend-bar">
+      <span><strong>Controls:</strong> Keys <code>1</code>–<code>4</code> or tap/click any clue lane &middot; <code>P</code> Pause &middot; <code>C</code> Calm Mode &middot; <code>M</code> Sound &middot; <code>N</code> New Words</span>
+      <span id="statusReadout">Loading Magnifier Club...</span>
+    </div>
+  </main>
+
+  <section class="drawer-wrap">
+    <details class="parent-drawer">
+      <summary>&#128269; Parent Guide, Paired ELA Standards &amp; Local Prototype Attempt Stream</summary>
+      <div class="drawer-grid">
+        <div>
+          <p style="margin:4px 0;"><strong>How It Plays (Style #6: Rhythm Beat-Tapper + Calm Mode):</strong> Nora from the Magnifier Club displays a mystery sentence with a highlighted target word. Watch the glowing clue disc glide down the tracks toward the 4 Magnifier Target Rings and press <code>1</code>–<code>4</code> (or click/tap a lane) matching the right phonics pattern or word meaning! Visual cues carry 100% of the task even with sound muted, and <strong>Calm Mode</strong> removes all motion and timing.</p>
+          <p style="margin:6px 0;"><strong>Standards Covered:</strong> FL <code>ELA.2.F.1.3</code> Parts 1–3 (<code>M1-L01</code> vowel teams/diphthongs, <code>M1-L02</code> open/closed/vowel-team/consonant-le syllables, <code>M1-L03</code> prefixes/suffixes/silent letters/sight words) and <code>ELA.2.V.1.3</code> (<code>M1-L05</code> context clues). Paired interactive &amp; print worksheets live under <a style="color:#FBBF24;" href="m1-l01-ela-worksheet-studio.html" target="_blank">M1-L01</a>, <a style="color:#FBBF24;" href="m1-l02-ela-worksheet-studio.html" target="_blank">M1-L02</a>, <a style="color:#FBBF24;" href="m1-l03-ela-worksheet-studio.html" target="_blank">M1-L03</a>, and <a style="color:#FBBF24;" href="m1-l05-ela-worksheet-studio.html" target="_blank">M1-L05</a>.</p>
+        </div>
+        <div>
+          <strong>Local Prototype Attempt Stream (Latest 10):</strong>
+          <pre class="log-pre" id="graderLog">[]</pre>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <script src="magnifier-sound-beat-data.js"></script>
+  <script src="magnifier-sound-beat.js"></script>
+</body>
+</html>

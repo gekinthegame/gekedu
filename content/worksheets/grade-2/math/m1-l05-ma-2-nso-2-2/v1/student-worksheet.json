@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/math/m1-l05",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "quarterMap": 1,
+  "sequenceIndex": 5,
+  "skillId": "g2.math.nso.mental_10_100",
+  "prerequisites": ["math/MA.2.NSO.1.1"],
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.2.2"]
+  },
+  "benchmarkText": "Identify the number that is ten more, ten less, one hundred more and one hundred less than a given three-digit number.",
+  "title": "Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More & 100 Less",
+  "world": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "mapTitle": "Skybridge City",
+    "guideName": "Nova",
+    "settingIntroForNonGamers": "In the center of Skybridge City rises the 1,000-Floor Storm-Spire Skyscraper! Nova climbs up and down the glass tower using Ten-Floor Express Jumps (+10 and -10) and Hundred-Floor Turbo Boosts (+100 and -100) to unlock each power floor. You do not need to play any video game to learn this lesson—every mental-math rule (including crossing over 90s and 00s into a new hundred!) is taught step by step right on these pages."
+  },
+  "pairedGame": {
+    "catalogNumber": 12,
+    "engineStyleId": "skybridge-number-forge-skyscraper-climb",
+    "gameTitle": "Skybridge Number Forge — Chapter 3: Skyscraper Climb",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": [
+      {
+        "gameAction": "Skyscraper Floor Unlock Blueprints ('10 MORE than 294', '100 LESS than 715', '10 LESS than 405'): mentally find the shifted floor target and zap mixed clouds & whirlwinds to 0",
+        "printActivity": "Use the Hundreds-Tens-Ones Place-Value Compass to write 10 more, 10 less, 100 more, and 100 less—including century crossings like 294 -> 304 and 405 -> 395",
+        "deviceActivity": "Type the shifted 3-digit floor numbers into the Four-Way Skyscraper Compass and Step-Chain boxes with instant place-value feedback"
+      },
+      {
+        "gameAction": "Golden Sky-Rings & Rooftop Force-Field Volleys: steer Nova through the ring matching ±10 or ±100 mental shifts",
+        "printActivity": "Identify which jump (+10, -10, +100, -100) happened between two floors and circle all matching clues",
+        "deviceActivity": "Select jump buttons (+10, -10, +100, -100) and multi-select matching ±10/±100 clues (zero timers or motion required)"
+      }
+    ]
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can mentally find 10 more, 10 less, 100 more, and 100 less than any three-digit number—even when the tens cross over 90 into a new hundred or drop below 00 into the previous hundred!",
+      "prerequisiteReminders": [
+        "In a 3-digit number like 436, the digits stand for 4 hundreds (400), 3 tens (30), and 6 ones (6).",
+        "10 tens make 1 hundred! You can also read the first two digits together as total tens: 294 has 29 tens and 4 ones, and 405 has 40 tens and 5 ones."
+      ],
+      "vocabulary": [
+        { "term": "10 More (+10)", "meaning": "Adds 1 ten. The ones digit never changes! (Example: 10 more than 436 is 446; 10 more than 294 is 304.)" },
+        { "term": "10 Less (-10)", "meaning": "Subtracts 1 ten. The ones digit never changes! (Example: 10 less than 436 is 426; 10 less than 405 is 395.)" },
+        { "term": "100 More (+100)", "meaning": "Adds 1 hundred. The tens and ones digits never change! (Example: 100 more than 436 is 536.)" },
+        { "term": "100 Less (-100)", "meaning": "Subtracts 1 hundred. The tens and ones digits never change! (Example: 100 less than 436 is 336.)" },
+        { "term": "Century Crossing", "meaning": "When +10 turns 9 tens into 10 tens (a new hundred, like 294 -> 304) or -10 trades 1 hundred into 9 tens (like 405 -> 395)." }
+      ],
+      "materials": {
+        "print": "Sharp pencil + optional cutout +10/-10/+100/-100 Elevator Shift Cards at the bottom of the page.",
+        "onDevice": "Keyboard or touch screen with accessible number boxes, jump selectors, and local draft auto-save."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "Three Skyscraper Elevator Rules for ±10 and ±100!",
+      "explanations": [
+        {
+          "subheading": "1. +100 and -100 Change ONLY the Hundreds Digit!",
+          "body": "When you add 100 or subtract 100, you are adding or removing 1 Hundred-Flat. The tens digit and ones digit stay the exact same! From 436: 100 more is 536, and 100 less is 336. Even at the edges: 100 less than 148 is 48 (0 hundreds, 4 tens, 8 ones), and 100 more than 900 is 1,000 (10 hundreds)!"
+        },
+        {
+          "subheading": "2. +10 and -10 Change the Tens—and the Ones Digit NEVER Changes!",
+          "body": "When you add 10 or subtract 10, you are adding or removing 1 Ten-Rod, so the ones digit never changes! Usually only the middle tens digit steps up or down by 1: from 436, 10 more is 446 and 10 less is 426."
+        },
+        {
+          "subheading": "3. The Total-Tens Secret for Crossing 90s and 00s!",
+          "body": "What happens when the tens digit is 9 (like 294) or 0 (like 405)? Read the hundreds and tens together as TOTAL TENS! 294 is 29 tens and 4 ones -> 1 more ten makes 30 tens and 4 ones = 304! 405 is 40 tens and 5 ones -> 1 less ten makes 39 tens and 5 ones = 395!"
+        }
+      ]
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: The Four-Way Skyscraper Compass Around 436",
+        "scenario": "Nova stands on Floor 436 (4 hundreds, 3 tens, 6 ones) and checks all four express jumps:",
+        "steps": [
+          "100 MORE (+100): 4 hundreds + 1 hundred = 5 hundreds -> 536 (tens & ones stay 36!).",
+          "100 LESS (-100): 4 hundreds - 1 hundred = 3 hundreds -> 336 (tens & ones stay 36!).",
+          "10 MORE (+10): 3 tens + 1 ten = 4 tens -> 446 (hundreds stay 4, ones stay 6!).",
+          "10 LESS (-10): 3 tens - 1 ten = 2 tens -> 426 (hundreds stay 4, ones stay 6!)."
+        ],
+        "whyItWorks": "Changing tens or hundreds never touches the 6 ones!"
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: Crossing Into a New Hundred (294 + 10) & Back Across Zero Tens (405 - 10)",
+        "scenario": "Watch how Leo @ HQ uses Total Tens so Nova never gets tricked by a 9 or a 0 in the tens place:",
+        "steps": [
+          "10 MORE than 294: Underline the 29 tens in 294. One more ten is 30 tens! Keep the 4 ones -> 304! (Notice 9 tens + 1 ten = 10 tens = 1 new hundred, so 2 hundreds becomes 3 hundreds and tens resets to 0.)",
+          "10 LESS than 405: Underline the 40 tens in 405. One less ten is 39 tens! Keep the 5 ones -> 395! (Trading 1 hundred gives 9 tens left over.)"
+        ],
+        "whyItWorks": "Counting 29 tens -> 30 tens (and 40 tens -> 39 tens) is as easy as counting 29 -> 30 and 40 -> 39!"
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: Following a Multi-Floor Skyscraper Climb Chain",
+        "scenario": "Start on Floor 382 -> climb +10 -> climb +10 -> boost +100 -> drop -10:",
+        "steps": [
+          "Start at 382 -> +10 gives 392.",
+          "From 392 -> +10 crosses 39 tens to 40 tens -> 402!",
+          "From 402 -> +100 adds 1 hundred -> 502!",
+          "From 502 -> -10 drops 50 tens to 49 tens -> 492!"
+        ],
+        "whyItWorks": "Check which place changes on each single arrow before taking the next elevator jump!"
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m1-l05-gp1",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "scaffoldLevel": "high",
+        "prompt": "Complete the Four-Way Skyscraper Compass for Floor 547: write 10 less, 10 more, 100 less, and 100 more.",
+        "hint": "547 has 5 hundreds, 4 tens, and 7 ones. Notice the 7 ones stays 7 in all four answers!",
+        "centerNumber": 547,
+        "deviceControl": { "type": "four-way-compass", "center": 547 }
+      },
+      {
+        "itemId": "m1-l05-gp2",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "scaffoldLevel": "medium",
+        "prompt": "Century-Up Boost! Starting at Floor 396, find (a) 10 more than 396 and (b) 100 more than 396.",
+        "hint": "396 has 39 tens and 6 ones. Adding 1 more ten makes 40 tens and 6 ones!",
+        "deviceControl": { "type": "two-field", "fields": ["tenMore", "hundredMore"] }
+      },
+      {
+        "itemId": "m1-l05-gp3",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "scaffoldLevel": "light",
+        "prompt": "Century-Down Drop! Starting at Floor 603, find (a) 10 less than 603 and (b) 100 less than 603.",
+        "hint": "603 has 60 tens and 3 ones. What is 1 ten less than 60 tens?",
+        "deviceControl": { "type": "two-field", "fields": ["tenLess", "hundredLess"] }
+      },
+      {
+        "itemId": "m1-l05-gp4",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "scaffoldLevel": "minimal",
+        "prompt": "Follow the 3-Jump Skyscraper Chain starting at 275:  275  --(+100)--> [ ? ] --(+10)--> [ ? ] --(-100)--> [ ? ]",
+        "hint": "Do one arrow at a time and keep the 5 ones in every box!",
+        "deviceControl": { "type": "step-chain", "start": 275, "jumps": ["+100", "+10", "-100"] }
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m1-l05-ip1",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Complete the Four-Way Skyscraper Compass for Floor 728 (10 less, 10 more, 100 less, and 100 more).",
+        "centerNumber": 728,
+        "deviceControl": { "type": "four-way-compass", "center": 728 }
+      },
+      {
+        "itemId": "m1-l05-ip2",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Century-Up Shifts! Find: (a) 10 more than 492, and (b) 10 more than 799.",
+        "deviceControl": { "type": "two-field", "fields": ["a", "b"] }
+      },
+      {
+        "itemId": "m1-l05-ip3",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Century-Down Shifts! Find: (a) 10 less than 508, and (b) 10 less than 300.",
+        "deviceControl": { "type": "two-field", "fields": ["a", "b"] }
+      },
+      {
+        "itemId": "m1-l05-ip4",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Bottom & Summit Floors! Find: (a) 100 less than 164, and (b) 100 more than 900.",
+        "deviceControl": { "type": "two-field", "fields": ["a", "b"] }
+      },
+      {
+        "itemId": "m1-l05-ip5",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Complete the 4-Jump Skyscraper Climb Chain starting at 486:  486 --(+10)--> [ ? ] --(+10)--> [ ? ] --(+100)--> [ ? ] --(-10)--> [ ? ]",
+        "deviceControl": { "type": "step-chain", "start": 486, "jumps": ["+10", "+10", "+100", "-10"] }
+      },
+      {
+        "itemId": "m1-l05-ip6",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Which Elevator Button (+10, -10, +100, or -100) moved Nova from the first floor to the second floor?",
+        "pairs": [
+          { "id": "a", "from": 641, "to": 741 },
+          { "id": "b", "from": 513, "to": 503 },
+          { "id": "c", "from": 804, "to": 794 },
+          { "id": "d", "from": 359, "to": 259 }
+        ],
+        "deviceControl": { "type": "jump-choice-four" }
+      },
+      {
+        "itemId": "m1-l05-ip7",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Golden Sky-Ring Check! Select ALL floor clues below that land on Floor 510:",
+        "options": [
+          "10 more than 500",
+          "100 less than 610",
+          "10 less than 520",
+          "100 more than 400",
+          "100 more than 410"
+        ],
+        "deviceControl": { "type": "multi-select", "optionLabels": ["A", "B", "C", "D", "E"] }
+      },
+      {
+        "itemId": "m1-l05-ip8",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Two-Step Rooftop Beacon! Nova starts on Floor 695. First she climbs 10 MORE floors, and then she drops 100 LESS floors. Write her floor after Step 1 and her final floor after Step 2.",
+        "deviceControl": { "type": "two-field", "fields": ["step1", "step2"] }
+      }
+    ],
+    "applyAndExplain": [
+      {
+        "itemId": "m1-l05-ae1",
+        "standardCode": "math/MA.2.NSO.2.2",
+        "skillId": "g2.math.nso.mental_10_100",
+        "prompt": "Spot the Mistake! Two helper drones tried to find 10 MORE than 297. Drone A wrote 2,107 and Drone B wrote 207. Write the true number that is 10 more than 297, and explain using tens and hundreds why both drones are wrong.",
+        "gradingMode": "hybrid-auto-value-plus-parent-explanation"
+      }
+    ],
+    "optionalExtension": {
+      "itemId": "m1-l05-ext1",
+      "prompt": "Optional Rooftop Riddle: 'I am a 3-digit Skyscraper floor. 10 MORE than me is Floor 504. What floor am I, and what number is 100 MORE than me?'"
+    }
+  }
+}

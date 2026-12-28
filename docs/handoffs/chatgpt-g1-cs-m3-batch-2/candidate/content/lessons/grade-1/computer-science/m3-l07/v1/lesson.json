@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m3-l07",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 7,
+  "title": "A Bridge for the Herd",
+  "skillId": "g1.computer-science.pe.model_decisions",
+  "standard": "computer-science/SC.1.PE.2.3",
+  "prerequisites": [
+    "computer-science/SC.1.PE.2.2"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can pick data and use a small model to solve a problem."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A model stands for something bigger. To plan a crossing, try a paper gap and two paper bridges on a flat table. A bridge must reach both sides."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Decide what to count before testing. Keep the gap the same. Record each result. Use what you saw to choose. This is a toy test only."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Trixie makes a river four squares wide. Each paper bridge also needs one square on each bank. That takes six squares in all."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "One strip is five squares long. One is seven. Only seven reaches far enough for both banks. Trixie checks it on the paper river."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Pine model. Water spans 1 squares. Each bank needs one more square. How many squares must the full strip cover at least?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      },
+      "hint": "Count one square on each bank as well as every water square."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "For Moss, both test records are ready. What helps decide now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Test the strips"
+          },
+          {
+            "id": "o2",
+            "label": "Use the results"
+          },
+          {
+            "id": "o3",
+            "label": "Measure the gap"
+          }
+        ]
+      },
+      "hint": "Count one square on each bank as well as every water square."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Pine model. Water spans 1 squares. Each bank needs one more square. How many squares cover water only?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      },
+      "hint": "Count one square on each bank as well as every water square."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "For Moss, how can we learn the width first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Use the results"
+          },
+          {
+            "id": "o2",
+            "label": "Test the strips"
+          },
+          {
+            "id": "o3",
+            "label": "Measure the gap"
+          }
+        ]
+      },
+      "hint": "Count one square on each bank as well as every water square."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "For Moss, how can we find which strips reach after measuring?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Test the strips"
+          },
+          {
+            "id": "o2",
+            "label": "Measure the gap"
+          },
+          {
+            "id": "o3",
+            "label": "Use the results"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Pine model. Water spans 1 squares. Each bank needs one more square. How many squares cover water and just one bank?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "For Pine, how can we find which strips reach after measuring?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Measure the gap"
+          },
+          {
+            "id": "o2",
+            "label": "Test the strips"
+          },
+          {
+            "id": "o3",
+            "label": "Use the results"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Moss model. Water spans 2 squares. Each bank needs one more square. How many squares cover water and just one bank?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "For Pine, both test records are ready. What helps decide now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Test the strips"
+          },
+          {
+            "id": "o2",
+            "label": "Measure the gap"
+          },
+          {
+            "id": "o3",
+            "label": "Use the results"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Moss model. Water spans 2 squares. Each bank needs one more square. How many squares cover water only?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "For Pine, how can we learn the width first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Measure the gap"
+          },
+          {
+            "id": "o2",
+            "label": "Use the results"
+          },
+          {
+            "id": "o3",
+            "label": "Test the strips"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Moss model. Water spans 2 squares. Each bank needs one more square. How many squares must the full strip cover at least?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "With a helper, use a flat paper river three squares wide. Each bridge must cover one extra square on each bank. What will you measure? Try strips four and five squares long. Record both results and choose a crossing for a toy.",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l07-1",
+      "type": "choose-one",
+      "prompt": "Birch model. Water spans 3 squares. Each bank needs one more square. How many squares must the full strip cover at least?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-2",
+      "type": "choose-one",
+      "prompt": "Oak needs at least 6 squares. A measures 5 and B measures 6. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-3",
+      "type": "choose-one",
+      "prompt": "Oak needs at least 6 squares. A measures 6 and B measures 7. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-4",
+      "type": "choose-one",
+      "prompt": "Birch model. Water spans 3 squares. Each bank needs one more square. How many squares cover water and just one bank?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-5",
+      "type": "choose-one",
+      "prompt": "Birch model. Water spans 3 squares. Each bank needs one more square. How many squares cover water only?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-6",
+      "type": "choose-one",
+      "prompt": "Oak needs at least 6 squares. A measures 6 and B measures 5. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-7",
+      "type": "choose-one",
+      "prompt": "Stone needs at least 7 squares. A measures 7 and B measures 8. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-8",
+      "type": "choose-one",
+      "prompt": "Oak model. Water spans 4 squares. Each bank needs one more square. How many squares cover water only?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-9",
+      "type": "choose-one",
+      "prompt": "Oak model. Water spans 4 squares. Each bank needs one more square. How many squares cover water and just one bank?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-10",
+      "type": "choose-one",
+      "prompt": "Stone needs at least 7 squares. A measures 7 and B measures 6. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Both"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-11",
+      "type": "choose-one",
+      "prompt": "Oak model. Water spans 4 squares. Each bank needs one more square. How many squares must the full strip cover at least?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-12",
+      "type": "choose-one",
+      "prompt": "Stone needs at least 7 squares. A measures 6 and B measures 7. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-13",
+      "type": "choose-one",
+      "prompt": "Stone model. Water spans 5 squares. Each bank needs one more square. How many squares cover water and just one bank?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-14",
+      "type": "choose-one",
+      "prompt": "Stone model. Water spans 5 squares. Each bank needs one more square. How many squares cover water only?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-15",
+      "type": "choose-one",
+      "prompt": "Hill needs at least 8 squares. A measures 7 and B measures 8. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-16",
+      "type": "choose-one",
+      "prompt": "Hill needs at least 8 squares. A measures 8 and B measures 9. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-17",
+      "type": "choose-one",
+      "prompt": "Hill needs at least 8 squares. A measures 8 and B measures 7. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-18",
+      "type": "choose-one",
+      "prompt": "Stone model. Water spans 5 squares. Each bank needs one more square. How many squares must the full strip cover at least?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-19",
+      "type": "choose-one",
+      "prompt": "Hill model. Water spans 6 squares. Each bank needs one more square. How many squares cover water only?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-20",
+      "type": "choose-one",
+      "prompt": "Birch needs at least 5 squares. A measures 5 and B measures 4. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-21",
+      "type": "choose-one",
+      "prompt": "Hill model. Water spans 6 squares. Each bank needs one more square. How many squares cover water and just one bank?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-22",
+      "type": "choose-one",
+      "prompt": "Birch needs at least 5 squares. A measures 4 and B measures 5. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Both"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-23",
+      "type": "choose-one",
+      "prompt": "Birch needs at least 5 squares. A measures 5 and B measures 6. Which strips reach far enough?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l07-24",
+      "type": "choose-one",
+      "prompt": "Hill model. Water spans 6 squares. Each bank needs one more square. How many squares must the full strip cover at least?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "8"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m3-l07-1",
+      "check-m3-l07-2",
+      "check-m3-l07-3",
+      "check-m3-l07-4",
+      "check-m3-l07-5",
+      "check-m3-l07-6"
+    ],
+    "try-b": [
+      "check-m3-l07-7",
+      "check-m3-l07-8",
+      "check-m3-l07-9",
+      "check-m3-l07-10",
+      "check-m3-l07-11",
+      "check-m3-l07-12"
+    ],
+    "try-c": [
+      "check-m3-l07-13",
+      "check-m3-l07-14",
+      "check-m3-l07-15",
+      "check-m3-l07-16",
+      "check-m3-l07-17",
+      "check-m3-l07-18"
+    ],
+    "try-d": [
+      "check-m3-l07-19",
+      "check-m3-l07-20",
+      "check-m3-l07-21",
+      "check-m3-l07-22",
+      "check-m3-l07-23",
+      "check-m3-l07-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

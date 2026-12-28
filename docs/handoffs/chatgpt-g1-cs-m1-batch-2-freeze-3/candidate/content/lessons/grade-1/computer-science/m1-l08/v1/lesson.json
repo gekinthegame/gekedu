@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l08",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 8,
+  "title": "A Home Helper",
+  "skillId": "g1.computer-science.ti.home_tasks",
+  "standard": "computer-science/SC.1.TI.1.2",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.2"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can choose a digital helper for two jobs at a pretend home."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "People can use devices for different jobs at home. A map shows a route, a calendar shows a date and a timer gives a signal. A calculator adds costs."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Type a letter with a word processor. Draw with a drawing app. A photo viewer shows saved pictures. An audio player plays sounds. A chart can show amounts with bars."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper plans a pretend picnic. A calendar marks picnic day. A timer rings when it is time to pack."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The calendar answers “Which day?” The timer answers “When are five minutes up?” One tool need not do both."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Pip types the names of toys to pack, one on each line. What can the family do with that page?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "See a picture."
+          },
+          {
+            "id": "o2",
+            "label": "Read a list."
+          },
+          {
+            "id": "o3",
+            "label": "Hear a voice."
+          }
+        ]
+      },
+      "hint": "Think about the result the toy family needs."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Pip has a saved story that Grandma told. What can the audio player let Pip do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "See a picture."
+          },
+          {
+            "id": "o2",
+            "label": "Hear a voice."
+          },
+          {
+            "id": "o3",
+            "label": "Read a list."
+          }
+        ]
+      },
+      "hint": "Think about the result the toy family needs."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A puppet wants to get from its house to a pretend lake. What can it follow on a map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A path to a new place"
+          },
+          {
+            "id": "o2",
+            "label": "A signal after a short wait"
+          },
+          {
+            "id": "o3",
+            "label": "A mark on a special day"
+          }
+        ]
+      },
+      "hint": "Think about the result the toy family needs."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "At the toy house, Pip opens a photo of a kite. What can Pip do with the photo viewer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read a list."
+          },
+          {
+            "id": "o2",
+            "label": "Hear a voice."
+          },
+          {
+            "id": "o3",
+            "label": "See a picture."
+          }
+        ]
+      },
+      "hint": "Think about the result the toy family needs."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "The family picks Saturday for a puppet show. What can they put on their calendar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mark on a special day"
+          },
+          {
+            "id": "o2",
+            "label": "A path to a new place"
+          },
+          {
+            "id": "o3",
+            "label": "A signal after a short wait"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "A toy family takes turns with a puzzle. What can a timer give after each five-minute turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A path to a new place"
+          },
+          {
+            "id": "o2",
+            "label": "A mark on a special day"
+          },
+          {
+            "id": "o3",
+            "label": "A signal after a short wait"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Fox puts two prices into a calculator. What is Fox ready to do with the plus key?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Compare two counts."
+          },
+          {
+            "id": "o2",
+            "label": "Add two costs."
+          },
+          {
+            "id": "o3",
+            "label": "Plan a walk."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "The family already has a picture of a toy dog. Which tool is for looking at saved photos?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The drawing app"
+          },
+          {
+            "id": "o2",
+            "label": "The word processor"
+          },
+          {
+            "id": "o3",
+            "label": "The photo viewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A toy family wants to invent a pet with three tails. Which tool offers a brush to draw one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The photo viewer"
+          },
+          {
+            "id": "o2",
+            "label": "The word processor"
+          },
+          {
+            "id": "o3",
+            "label": "The drawing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Fox sees one bar for red socks and one for blue socks in a chart. What can Fox do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add two costs."
+          },
+          {
+            "id": "o2",
+            "label": "Compare two counts."
+          },
+          {
+            "id": "o3",
+            "label": "Plan a walk."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Fox opens a map of Toy Town and looks at roads. Which home project fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Plan a walk."
+          },
+          {
+            "id": "o2",
+            "label": "Compare two counts."
+          },
+          {
+            "id": "o3",
+            "label": "Add two costs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "The family wants to type a story about the dog. Which tool helps edit sentences?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The word processor"
+          },
+          {
+            "id": "o2",
+            "label": "The drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "The photo viewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make a plan for a toy family. Choose two home tasks. Show with cards how each digital tool could help. What would the family see or hear?",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l08-1",
+      "type": "choose-one",
+      "prompt": "The toys want to know which color rug was in the old dollhouse. They have photos of the room. What will help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the written note."
+          },
+          {
+            "id": "o2",
+            "label": "Play the sound file."
+          },
+          {
+            "id": "o3",
+            "label": "Look at the picture album."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-2",
+      "type": "choose-one",
+      "prompt": "At a pretend home, two toys take three-minute turns on a swing. What would help them switch on time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Show the way on a map."
+          },
+          {
+            "id": "o2",
+            "label": "Set a short countdown."
+          },
+          {
+            "id": "o3",
+            "label": "Mark a day next week."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-3",
+      "type": "choose-one",
+      "prompt": "A visitor wants to walk from a pretend front door to the swing. How can the family give directions with a device?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Show the way on a map."
+          },
+          {
+            "id": "o2",
+            "label": "Mark a day next week."
+          },
+          {
+            "id": "o3",
+            "label": "Set a short countdown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-4",
+      "type": "choose-one",
+      "prompt": "A toy house has a funny doorbell. The family saved its chime. How can they hear it again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Play the sound file."
+          },
+          {
+            "id": "o2",
+            "label": "Read the written note."
+          },
+          {
+            "id": "o3",
+            "label": "Look at the picture album."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-5",
+      "type": "choose-one",
+      "prompt": "A helper typed directions for folding a paper rug. The toys want the exact words. What can they do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Play the sound file."
+          },
+          {
+            "id": "o2",
+            "label": "Read the written note."
+          },
+          {
+            "id": "o3",
+            "label": "Look at the picture album."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-6",
+      "type": "choose-one",
+      "prompt": "Next week the swing gets painted. What can the family do on a calendar to remember when?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Show the way on a map."
+          },
+          {
+            "id": "o2",
+            "label": "Set a short countdown."
+          },
+          {
+            "id": "o3",
+            "label": "Mark a day next week."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-7",
+      "type": "choose-one",
+      "prompt": "Two toys have bars on a family vote chart. What can a child find by looking for the longer bar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which toy costs more?"
+          },
+          {
+            "id": "o2",
+            "label": "How much for both toys?"
+          },
+          {
+            "id": "o3",
+            "label": "Which toy got more votes?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-8",
+      "type": "choose-one",
+      "prompt": "In a make-believe kitchen, a toy types soup steps in a word processor. What can the cook read back?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A page of words"
+          },
+          {
+            "id": "o2",
+            "label": "A picture made with a brush"
+          },
+          {
+            "id": "o3",
+            "label": "A row of dates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-9",
+      "type": "choose-one",
+      "prompt": "The toys draw a bowl for the recipe in an art app. What can they add beside the steps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A row of dates"
+          },
+          {
+            "id": "o2",
+            "label": "A page of words"
+          },
+          {
+            "id": "o3",
+            "label": "A picture made with a brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-10",
+      "type": "choose-one",
+      "prompt": "The cook opens the week view on a calendar to plan meals. What does that view show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A row of dates"
+          },
+          {
+            "id": "o2",
+            "label": "A page of words"
+          },
+          {
+            "id": "o3",
+            "label": "A picture made with a brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-11",
+      "type": "choose-one",
+      "prompt": "Two toy prices are on screen. What can you find by looking for the bigger price?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which toy got more votes?"
+          },
+          {
+            "id": "o2",
+            "label": "Which toy costs more?"
+          },
+          {
+            "id": "o3",
+            "label": "How much for both toys?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-12",
+      "type": "choose-one",
+      "prompt": "Two toy prices are on screen. Which question does adding them with a calculator answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Which toy costs more?"
+          },
+          {
+            "id": "o2",
+            "label": "How much for both toys?"
+          },
+          {
+            "id": "o3",
+            "label": "Which toy got more votes?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-13",
+      "type": "choose-one",
+      "prompt": "The toy room has a new drawing of a nest. What can the family do when it opens on screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Count it down."
+          },
+          {
+            "id": "o2",
+            "label": "Hear it."
+          },
+          {
+            "id": "o3",
+            "label": "See it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-14",
+      "type": "choose-one",
+      "prompt": "The toys can time a walk and add snack costs. They need a picture of roads to find the pond. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A timer is missing."
+          },
+          {
+            "id": "o2",
+            "label": "A map is missing."
+          },
+          {
+            "id": "o3",
+            "label": "A calculator is missing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-15",
+      "type": "choose-one",
+      "prompt": "A toy has a two-minute turn left. How can a timer help track the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hear it."
+          },
+          {
+            "id": "o2",
+            "label": "Count it down."
+          },
+          {
+            "id": "o3",
+            "label": "See it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-16",
+      "type": "choose-one",
+      "prompt": "A toy’s sound player plays a saved bird call through a speaker. What can the family do with the call?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "See it."
+          },
+          {
+            "id": "o2",
+            "label": "Count it down."
+          },
+          {
+            "id": "o3",
+            "label": "Hear it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-17",
+      "type": "choose-one",
+      "prompt": "The toys have directions and a countdown. They want a tool with a plus key to find the picnic cost. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A calculator is missing."
+          },
+          {
+            "id": "o2",
+            "label": "A timer is missing."
+          },
+          {
+            "id": "o3",
+            "label": "A map is missing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-18",
+      "type": "choose-one",
+      "prompt": "The toy family can see where the park is and add ride costs. They still need a bell after ten minutes. What tool is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A timer is missing."
+          },
+          {
+            "id": "o2",
+            "label": "A map is missing."
+          },
+          {
+            "id": "o3",
+            "label": "A calculator is missing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-19",
+      "type": "choose-one",
+      "prompt": "The toy family sees “Pet show” in next Saturday’s calendar square. What does the square tell them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pet show turn is over."
+          },
+          {
+            "id": "o2",
+            "label": "This road leads to the pet show."
+          },
+          {
+            "id": "o3",
+            "label": "A pet show is coming."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-20",
+      "type": "choose-one",
+      "prompt": "A puppet has a drawing app open. Now it wants to hear a saved bedtime tale. Which change fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Switch to a writing tool."
+          },
+          {
+            "id": "o2",
+            "label": "Switch to a sound player."
+          },
+          {
+            "id": "o3",
+            "label": "Use the same tool."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-21",
+      "type": "choose-one",
+      "prompt": "A bell rings on the timer set for the end of a toy pet’s turn. What does the sound mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The pet show turn is over."
+          },
+          {
+            "id": "o2",
+            "label": "A pet show is coming."
+          },
+          {
+            "id": "o3",
+            "label": "This road leads to the pet show."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-22",
+      "type": "choose-one",
+      "prompt": "A puppet has a drawing app open. It wants a second star next to the first. What should it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Switch to a writing tool."
+          },
+          {
+            "id": "o2",
+            "label": "Switch to a sound player."
+          },
+          {
+            "id": "o3",
+            "label": "Use the same tool."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-23",
+      "type": "choose-one",
+      "prompt": "A toy follows a highlighted path from its house to the show tent. What does the line on the map tell it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This road leads to the pet show."
+          },
+          {
+            "id": "o2",
+            "label": "A pet show is coming."
+          },
+          {
+            "id": "o3",
+            "label": "The pet show turn is over."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-24",
+      "type": "choose-one",
+      "prompt": "A puppet has a drawing app open. Now it needs a full page of typed story text. Which change fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Switch to a sound player."
+          },
+          {
+            "id": "o2",
+            "label": "Switch to a writing tool."
+          },
+          {
+            "id": "o3",
+            "label": "Use the same tool."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l08-1",
+      "check-m1-l08-2",
+      "check-m1-l08-3",
+      "check-m1-l08-4",
+      "check-m1-l08-5",
+      "check-m1-l08-6"
+    ],
+    "try-b": [
+      "check-m1-l08-7",
+      "check-m1-l08-8",
+      "check-m1-l08-9",
+      "check-m1-l08-10",
+      "check-m1-l08-11",
+      "check-m1-l08-12"
+    ],
+    "try-c": [
+      "check-m1-l08-13",
+      "check-m1-l08-14",
+      "check-m1-l08-15",
+      "check-m1-l08-16",
+      "check-m1-l08-17",
+      "check-m1-l08-18"
+    ],
+    "try-d": [
+      "check-m1-l08-19",
+      "check-m1-l08-20",
+      "check-m1-l08-21",
+      "check-m1-l08-22",
+      "check-m1-l08-23",
+      "check-m1-l08-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

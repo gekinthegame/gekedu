@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courtyard Super-Memory Pairs — Grade 2 Spanish Game</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #26120B; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #3D1D12; border-bottom: 2px solid #EA580C;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #FB923C; color: #26120B; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #57291A; color: #F8FAFC; border: 1.5px solid #F97316; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .bar-btn:hover { background: #7C3AED; border-color: #DDD6FE; }
+    .bar-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 2px; }
+    .bar-btn-active { background: #FB923C; color: #26120B; border-color: #FED7AA; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .viewport-wrap { max-width: 1240px; margin: 8px auto 12px; padding: 0 12px; }
+    .stage {
+      position: relative; width: 100%; min-height: 590px; border-radius: 16px; overflow: hidden;
+      border: 3px solid #FB923C; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #26120B url('../../themes/culture-spain/v1/backdrop.webp') center/cover no-repeat;
+      padding: 16px; display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start;
+    }
+    .stage::before { content: ''; position: absolute; inset: 0; background: rgba(24, 12, 8, 0.74); pointer-events: none; }
+    .stage.calm { background-image: none; background-color: #0F172A; }
+    .stage > * { position: relative; z-index: 1; }
+    .side-panel {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #FB923C; border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+    }
+    .side-panel img { width: 144px; height: 144px; border-radius: 14px; object-fit: cover; }
+    .guide-title { font-size: 18px; font-weight: 900; color: #FDBA74; }
+    .guide-msg { font-size: 14.5px; line-height: 1.45; font-weight: 700; color: #E2E8F0; min-height: 56px; }
+    .peek-btn {
+      width: 100%; border: 2px solid #FBBF24; background: #1E293B; color: #FDE68A;
+      border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .peek-btn:hover:not(:disabled) { background: #F59E0B; color: #0F172A; }
+    .peek-btn:disabled { opacity: 0.45; cursor: default; }
+    .grid-panel {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #38BDF8; border-radius: 16px; padding: 18px;
+    }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .mem-card {
+      height: 118px; border-radius: 14px; border: 3px solid #0F172A; padding: 10px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+      text-align: center; cursor: pointer; font-family: inherit;
+      transition: transform 0.14s ease;
+    }
+    .stage.calm .mem-card { transition: none; }
+    .mem-card.facedown { background: linear-gradient(145deg, #9A3412, #EA580C); color: #FFF7ED; }
+    .mem-card.facedown:hover:not(:disabled) { transform: translateY(-3px); border-color: #FDE047; }
+    .stage.calm .mem-card.facedown:hover:not(:disabled) { transform: none; }
+    .mem-card.faceup.es { background: #FEF3C7; color: #78350F; border-color: #F59E0B; }
+    .mem-card.faceup.en { background: #E0F2FE; color: #075985; border-color: #38BDF8; }
+    .mem-card.matched { background: #DCFCE7; color: #14532D; border-color: #16A34A; cursor: default; }
+    .card-lang { font-size: 11px; font-weight: 900; text-transform: uppercase; opacity: 0.8; }
+    .card-val { font-size: 17px; font-weight: 900; line-height: 1.25; }
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.88);
+      display: none; align-items: center; justify-content: center; z-index: 8; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; color: #0F172A; border: 3px solid #FB923C; border-radius: 16px;
+      padding: 22px 26px; max-width: 460px; width: 100%; text-align: center;
+    }
+    .modal-btn {
+      margin-top: 12px; border: 2px solid #0F172A; border-radius: 10px; padding: 10px 18px;
+      background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #E2E8F0;
+    }
+    @media (max-width: 900px) {
+      .stage { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Spanish · Style #25 Flip Memory</span>
+      <span>Courtyard Super-Memory Pairs</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn bar-btn-active" id="deckBtn0">Greetings</button>
+      <button type="button" class="bar-btn" id="deckBtn1">Familia y Casa</button>
+      <button type="button" class="bar-btn" id="deckBtn2">Números y Colores</button>
+      <button type="button" class="bar-btn" id="sizeBtn">Size: 12 Cards</button>
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Board</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="play-games-hub.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="stage" id="stage">
+      <aside class="side-panel">
+        <img id="guideImg" src="../../themes/culture-spain/v1/guide-idle.png" alt="Lucia guide"/>
+        <div class="guide-title">Lucia · Match Español ↔ English</div>
+        <div class="guide-msg" id="guideMsg">Flip two cards to pair Spanish phrases with their English meaning!</div>
+        <div id="statsText" style="font-size:14px;font-weight:900;color:#BAE6FD;">Pairs: 0 / 6 · Moves: 0</div>
+        <button type="button" class="peek-btn" id="peekBtn">🔍 Magnifier Peek (2 left)</button>
+      </aside>
+
+      <section class="grid-panel" aria-label="Memory card grid">
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-card" id="modalCard"></div>
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <span>Keys: K Magnifier Peek · P pause · C calm mode · N new board · M mute</span>
+      <span>Grade 2 Spanish · Audio Pronunciation (`es-MX`) + Visual Memory Pairs</span>
+    </div>
+  </main>
+
+  <script src="spanish-memory-pairs.js"></script>
+</body>
+</html>

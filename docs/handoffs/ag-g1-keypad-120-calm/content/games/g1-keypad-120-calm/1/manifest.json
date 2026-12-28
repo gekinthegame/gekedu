@@ -1,0 +1,136 @@
+{
+  "contract": 1,
+  "kind": "game",
+  "id": "g1-keypad-120-calm",
+  "version": 1,
+  "title": "Bramble's Lantern Keypad",
+  "entry": "index.html",
+  "engines": [],
+  "modes": [
+    "fast",
+    "calm"
+  ],
+  "itemTypes": [
+    "choose-one",
+    "number-entry"
+  ],
+  "roles": [
+    "tutorial",
+    "main",
+    "bonus",
+    "boss"
+  ],
+  "input": [
+    "keyboard",
+    "pointer",
+    "touch"
+  ],
+  "audio": "optional",
+  "policy": [],
+  "files": [
+    {
+      "path": "announce.js",
+      "bytes": 1036,
+      "sha256": "99a632f308eed043c1d6b4152d4a73de1b33f48346914b089e6e0f3855c4625b",
+      "type": "text/javascript",
+      "origin": "Copied verbatim from #3908 docs/handoffs/gek-k-number-mobile-h0kMeq/content/games/k-garden-seed-counter/1/announce.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/backdrop.webp",
+      "bytes": 109652,
+      "sha256": "1541abf385d67fdfc5a01a6b77d5ad1ba13a567e2c8b99abf99845997249678a",
+      "type": "image/webp",
+      "origin": "Copied verbatim from assets/themes/monsters/v1/backdrop.webp (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-celebrate.png",
+      "bytes": 253282,
+      "sha256": "eb6d10811552fcf35b88b49bf1f9a92c2a2f6fe1f36a353dbe37d4600dc6189a",
+      "type": "image/png",
+      "origin": "Copied verbatim from assets/themes/monsters/v1/guide-celebrate.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-encourage.png",
+      "bytes": 237717,
+      "sha256": "85844d76f62e42e5b66895ce4d108493c91850f0fa2f0bc377442ecac861916d",
+      "type": "image/png",
+      "origin": "Copied verbatim from assets/themes/monsters/v1/guide-encourage.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "art/guide-idle.png",
+      "bytes": 225102,
+      "sha256": "d23211f9e936701c0ebc1234fb2633b35996e3bcaa774809db67499eee1279a2",
+      "type": "image/png",
+      "origin": "Copied verbatim from assets/themes/monsters/v1/guide-idle.png (project art)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 2023,
+      "sha256": "4ed6b12714e6db10c386a408b4fa46e7d7cae7c2beff747aac948bdbfdca2dba",
+      "type": "text/javascript",
+      "origin": "Copied verbatim from #3908 docs/handoffs/gek-k-number-mobile-h0kMeq/content/games/k-garden-seed-counter/1/audio.js",
+      "licence": "project-owned"
+    },
+    {
+      "path": "controls.js",
+      "bytes": 4979,
+      "sha256": "80f18f8b2fa7c585a8b6c8a3daf7ae63acaffffa86ea83baee38896656ac7926",
+      "type": "text/javascript",
+      "origin": "Project-authored 0-120 digit keypad + 1-tap choose-one controls for g1-keypad-120-calm",
+      "licence": "project-owned"
+    },
+    {
+      "path": "core.js",
+      "bytes": 12652,
+      "sha256": "dbbc358ff7cb2ac3f7b46119b94469d40b29044db9103225d636e7a055e18f97",
+      "type": "text/javascript",
+      "origin": "Adapted from #3908 k-garden-seed-counter/1/core.js (adds keypad focus and digit/Backspace keyboard handling)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.css",
+      "bytes": 7339,
+      "sha256": "35fe2e5047302878a0624bcc42c27df51b92d397bdb64bfa928ae66fa559f034",
+      "type": "text/css",
+      "origin": "Adapted from #3908 mobile CSS baseline (77783571...) with monsters@v1 palette and .keypad-grid responsive rules",
+      "licence": "project-owned"
+    },
+    {
+      "path": "game.js",
+      "bytes": 2469,
+      "sha256": "87bdf0e7b6dd24efdbc76b0805edf8352809c410431ed8d82296a4574fa6fd21",
+      "type": "text/javascript",
+      "origin": "Project-authored state module for g1-keypad-120-calm",
+      "licence": "project-owned"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1664,
+      "sha256": "126619f93fa1a5f091a843f2685c540c7a9441674493176efd49e94913ebf64e",
+      "type": "text/html",
+      "origin": "Project-authored game shell HTML for g1-keypad-120-calm",
+      "licence": "project-owned"
+    },
+    {
+      "path": "layout.js",
+      "bytes": 4952,
+      "sha256": "93be9b5c6f7278ea5cd07d2917ddd4becee56f62f35972acf88d654e561eb3df",
+      "type": "text/javascript",
+      "origin": "Copied verbatim from #3908 docs/handoffs/gek-k-number-mobile-h0kMeq/content/games/k-garden-seed-counter/1/layout.js (Freeze 2 countPromptDots guard)",
+      "licence": "project-owned"
+    },
+    {
+      "path": "scene.js",
+      "bytes": 7385,
+      "sha256": "aeeb6f9802a87025d502225edef28afd9ddbc8f83a3cd208818e51b9770c2b4d",
+      "type": "text/javascript",
+      "origin": "Project-authored Bramble lantern canvas scene for g1-keypad-120-calm",
+      "licence": "project-owned"
+    }
+  ]
+}

@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m4-l07",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 4,
+  "position": 7,
+  "title": "Show the Clue",
+  "skillId": "g1.ela.c.multimedia_element",
+  "standard": "ela/ELA.1.C.5.1",
+  "prerequisites": [
+    "ela/ELA.1.C.1.2"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can add a picture or an object to my writing or talk and explain how it helps."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Choose one idea you want to share. Think of a drawing, a thing you can show or a sound you can make that goes with it."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Tell how the two fit. You may show it before you start or after you finish. It does not have to be fancy."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "My line is “The little key hid under the cup.” I draw a cup with a bit of a key peeking out."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "I show my picture after I read. The little bit sticking out shows how I spotted the key. I could also use a toy cup and a paper key."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "My clue is about a key.  Which drawing best shows its size next to my hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A key by a boot"
+          },
+          {
+            "id": "o2",
+            "label": "A tiny one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A spot of red paint"
+          }
+        ]
+      },
+      "hint": "Think about how big it is."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "My clue is about a coin.  Which drawing best shows how many I found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One coin under a mat"
+          },
+          {
+            "id": "o2",
+            "label": "A close look at a round coin"
+          },
+          {
+            "id": "o3",
+            "label": "two coins together"
+          }
+        ]
+      },
+      "hint": "What would show the number?"
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "My clue is about a key.  Which drawing best shows its color on a paint chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A key by a boot"
+          },
+          {
+            "id": "o2",
+            "label": "A spot of red paint"
+          },
+          {
+            "id": "o3",
+            "label": "A tiny one beside a hand"
+          }
+        ]
+      },
+      "hint": "Find the clue about color."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "My clue is about a coin.  Which drawing best shows where I found one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One coin under a mat"
+          },
+          {
+            "id": "o2",
+            "label": "A close look at a round coin"
+          },
+          {
+            "id": "o3",
+            "label": "two coins together"
+          }
+        ]
+      },
+      "hint": "What would show where it was?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "My clue is about a key.  Which drawing best shows its hiding place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A key by a boot"
+          },
+          {
+            "id": "o2",
+            "label": "A spot of red paint"
+          },
+          {
+            "id": "o3",
+            "label": "A tiny one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "My clue is about a coin.  Which drawing best shows its shape or pattern up close?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One coin under a mat"
+          },
+          {
+            "id": "o2",
+            "label": "two coins together"
+          },
+          {
+            "id": "o3",
+            "label": "A close look at a round coin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "My clue is about a star.  Which drawing best shows where I found one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four stars together"
+          },
+          {
+            "id": "o2",
+            "label": "A close look at a pointed star"
+          },
+          {
+            "id": "o3",
+            "label": "One star on a flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "My clue is about a shell.  Which drawing best shows its hiding place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A shell on sand"
+          },
+          {
+            "id": "o2",
+            "label": "A huge one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A spot of pink paint"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "My clue is about a shell.  Which drawing best shows its size next to my hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of pink paint"
+          },
+          {
+            "id": "o2",
+            "label": "A huge one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A shell on sand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "My clue is about a star.  Which drawing best shows how many I found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A close look at a pointed star"
+          },
+          {
+            "id": "o2",
+            "label": "four stars together"
+          },
+          {
+            "id": "o3",
+            "label": "One star on a flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "My clue is about a star.  Which drawing best shows its shape or pattern up close?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four stars together"
+          },
+          {
+            "id": "o2",
+            "label": "One star on a flag"
+          },
+          {
+            "id": "o3",
+            "label": "A close look at a pointed star"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "My clue is about a shell.  Which drawing best shows its color on a paint chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of pink paint"
+          },
+          {
+            "id": "o2",
+            "label": "A shell on sand"
+          },
+          {
+            "id": "o3",
+            "label": "A huge one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Tell or write one clue about a made-up find. Add a drawing, a safe object or a sound. Share them with a helper in either order. Tell how your extra clue connects to the words.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l07-1",
+      "type": "choose-one",
+      "prompt": "My clue is about a ball.  Which drawing best shows its hiding place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A small one beside a hand"
+          },
+          {
+            "id": "o2",
+            "label": "A spot of blue paint"
+          },
+          {
+            "id": "o3",
+            "label": "A ball in a box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-2",
+      "type": "choose-one",
+      "prompt": "My clue is about a sock.  Which drawing best shows its shape or pattern up close?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One sock in a bin"
+          },
+          {
+            "id": "o2",
+            "label": "A close look at a striped sock"
+          },
+          {
+            "id": "o3",
+            "label": "three socks together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-3",
+      "type": "choose-one",
+      "prompt": "My clue is about a ball.  Which drawing best shows its color on a paint chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of blue paint"
+          },
+          {
+            "id": "o2",
+            "label": "A ball in a box"
+          },
+          {
+            "id": "o3",
+            "label": "A small one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-4",
+      "type": "choose-one",
+      "prompt": "My clue is about a sock.  Which drawing best shows where I found one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three socks together"
+          },
+          {
+            "id": "o2",
+            "label": "One sock in a bin"
+          },
+          {
+            "id": "o3",
+            "label": "A close look at a striped sock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-5",
+      "type": "choose-one",
+      "prompt": "My clue is about a sock.  Which drawing best shows how many I found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "three socks together"
+          },
+          {
+            "id": "o2",
+            "label": "One sock in a bin"
+          },
+          {
+            "id": "o3",
+            "label": "A close look at a striped sock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-6",
+      "type": "choose-one",
+      "prompt": "My clue is about a ball.  Which drawing best shows its size next to my hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of blue paint"
+          },
+          {
+            "id": "o2",
+            "label": "A ball in a box"
+          },
+          {
+            "id": "o3",
+            "label": "A small one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-7",
+      "type": "choose-one",
+      "prompt": "My clue is about a book.  Which drawing best shows its hiding place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of green paint"
+          },
+          {
+            "id": "o2",
+            "label": "A big one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A book under a desk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-8",
+      "type": "choose-one",
+      "prompt": "My clue is about a peg.  Which drawing best shows where I found one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "six pegs together"
+          },
+          {
+            "id": "o2",
+            "label": "One peg by the tent"
+          },
+          {
+            "id": "o3",
+            "label": "A close look at a long peg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-9",
+      "type": "choose-one",
+      "prompt": "My clue is about a book.  Which drawing best shows its size next to my hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of green paint"
+          },
+          {
+            "id": "o2",
+            "label": "A big one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A book under a desk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-10",
+      "type": "choose-one",
+      "prompt": "My clue is about a peg.  Which drawing best shows how many I found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A close look at a long peg"
+          },
+          {
+            "id": "o2",
+            "label": "One peg by the tent"
+          },
+          {
+            "id": "o3",
+            "label": "six pegs together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-11",
+      "type": "choose-one",
+      "prompt": "My clue is about a peg.  Which drawing best shows its shape or pattern up close?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A close look at a long peg"
+          },
+          {
+            "id": "o2",
+            "label": "six pegs together"
+          },
+          {
+            "id": "o3",
+            "label": "One peg by the tent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-12",
+      "type": "choose-one",
+      "prompt": "My clue is about a book.  Which drawing best shows its color on a paint chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of green paint"
+          },
+          {
+            "id": "o2",
+            "label": "A big one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A book under a desk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-13",
+      "type": "choose-one",
+      "prompt": "My clue is about a button.  Which drawing best shows where I found one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One button in a jar"
+          },
+          {
+            "id": "o2",
+            "label": "A close look at a square button"
+          },
+          {
+            "id": "o3",
+            "label": "five buttons together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-14",
+      "type": "choose-one",
+      "prompt": "My clue is about a button.  Which drawing best shows how many I found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A close look at a square button"
+          },
+          {
+            "id": "o2",
+            "label": "One button in a jar"
+          },
+          {
+            "id": "o3",
+            "label": "five buttons together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-15",
+      "type": "choose-one",
+      "prompt": "My clue is about a bag.  Which drawing best shows its color on a paint chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A bag by a door"
+          },
+          {
+            "id": "o2",
+            "label": "A spot of tan paint"
+          },
+          {
+            "id": "o3",
+            "label": "A tiny one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-16",
+      "type": "choose-one",
+      "prompt": "My clue is about a bag.  Which drawing best shows its size next to my hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of tan paint"
+          },
+          {
+            "id": "o2",
+            "label": "A bag by a door"
+          },
+          {
+            "id": "o3",
+            "label": "A tiny one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-17",
+      "type": "choose-one",
+      "prompt": "My clue is about a bag.  Which drawing best shows its hiding place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of tan paint"
+          },
+          {
+            "id": "o2",
+            "label": "A bag by a door"
+          },
+          {
+            "id": "o3",
+            "label": "A tiny one beside a hand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-18",
+      "type": "choose-one",
+      "prompt": "My clue is about a button.  Which drawing best shows its shape or pattern up close?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A close look at a square button"
+          },
+          {
+            "id": "o2",
+            "label": "One button in a jar"
+          },
+          {
+            "id": "o3",
+            "label": "five buttons together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-19",
+      "type": "choose-one",
+      "prompt": "My clue is about a ring.  Which drawing best shows its color on a paint chart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A ring on a leaf"
+          },
+          {
+            "id": "o2",
+            "label": "A big one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A spot of gold paint"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-20",
+      "type": "choose-one",
+      "prompt": "My clue is about a ring.  Which drawing best shows its hiding place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A big one beside a hand"
+          },
+          {
+            "id": "o2",
+            "label": "A ring on a leaf"
+          },
+          {
+            "id": "o3",
+            "label": "A spot of gold paint"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-21",
+      "type": "choose-one",
+      "prompt": "My clue is about a ring.  Which drawing best shows its size next to my hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spot of gold paint"
+          },
+          {
+            "id": "o2",
+            "label": "A big one beside a hand"
+          },
+          {
+            "id": "o3",
+            "label": "A ring on a leaf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-22",
+      "type": "choose-one",
+      "prompt": "My clue is about a card.  Which drawing best shows where I found one?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two cards together"
+          },
+          {
+            "id": "o2",
+            "label": "A close look at a bent card"
+          },
+          {
+            "id": "o3",
+            "label": "One card on a shelf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-23",
+      "type": "choose-one",
+      "prompt": "My clue is about a card.  Which drawing best shows how many I found?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two cards together"
+          },
+          {
+            "id": "o2",
+            "label": "One card on a shelf"
+          },
+          {
+            "id": "o3",
+            "label": "A close look at a bent card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-24",
+      "type": "choose-one",
+      "prompt": "My clue is about a card.  Which drawing best shows its shape or pattern up close?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A close look at a bent card"
+          },
+          {
+            "id": "o2",
+            "label": "two cards together"
+          },
+          {
+            "id": "o3",
+            "label": "One card on a shelf"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m4-l07-1",
+      "check-m4-l07-2",
+      "check-m4-l07-3",
+      "check-m4-l07-4",
+      "check-m4-l07-5",
+      "check-m4-l07-6"
+    ],
+    "focus-b": [
+      "check-m4-l07-7",
+      "check-m4-l07-8",
+      "check-m4-l07-9",
+      "check-m4-l07-10",
+      "check-m4-l07-11",
+      "check-m4-l07-12"
+    ],
+    "focus-c": [
+      "check-m4-l07-13",
+      "check-m4-l07-14",
+      "check-m4-l07-15",
+      "check-m4-l07-16",
+      "check-m4-l07-17",
+      "check-m4-l07-18"
+    ],
+    "focus-d": [
+      "check-m4-l07-19",
+      "check-m4-l07-20",
+      "check-m4-l07-21",
+      "check-m4-l07-22",
+      "check-m4-l07-23",
+      "check-m4-l07-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 1
+        },
+        {
+          "pool": "focus-b",
+          "count": 1
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/candidate/content/lessons/grade-k/science/m2-l04/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 56.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798063352-a770e9b9",
+    "single_hits": 3,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "what-will-it-do": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "what-holds-it-up": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "why-it-falls-or-stays": {
+        "kind": "single",
+        "hits": 0,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [
+      "what-holds-it-up"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "what-will-it-do",
+        "qid": "c-will-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "what-holds-it-up",
+        "qid": "c-holds-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 3,
+        "pool": "why-it-falls-or-stays",
+        "qid": "c-which-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "what-will-it-do",
+        "qid": "c-will-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 5,
+        "pool": "what-holds-it-up",
+        "qid": "c-holds-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 6,
+        "pool": "why-it-falls-or-stays",
+        "qid": "c-which-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "what-will-it-do",
+        "qid": "c-will-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "what-holds-it-up",
+        "qid": "c-holds-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "3/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['what-holds-it-up']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798063409-a387f41f",
+    "elapsed_s": 81.0,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

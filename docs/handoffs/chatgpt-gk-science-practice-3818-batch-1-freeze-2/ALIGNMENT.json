@@ -1,0 +1,588 @@
+{
+  "format": 1,
+  "thresholdArithmeticOnly": [
+    {
+      "draw": 8,
+      "percent": 75,
+      "need": 6,
+      "booleanPatterns": 256,
+      "passingPatterns": 37
+    },
+    {
+      "draw": 4,
+      "percent": 75,
+      "need": 3,
+      "booleanPatterns": 16,
+      "passingPatterns": 5
+    },
+    {
+      "draw": 4,
+      "percent": 80,
+      "need": 4,
+      "booleanPatterns": 16,
+      "passingPatterns": 1
+    }
+  ],
+  "request": 3818,
+  "batch": 1,
+  "apply": false,
+  "game": null,
+  "stages": [],
+  "proposedStages": [
+    {
+      "name": "practice",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "pool": "practice-1",
+            "count": 1
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-1",
+            "count": 3
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "sourcePlan": {
+    "path": "docs/handoffs/chatgpt-gk-pin-audit-math-science/PLAN.json",
+    "sha256": "7c88cf912156b2058cc8115ad54797eb45b7079aa55e5b97e0c95dbecf3e070f"
+  },
+  "map": {
+    "clock": 3824,
+    "path": "docs/handoffs/ag-gk-game-map-130/GRADE_K_GAME_MAP.json",
+    "sha256": "4a6645d6dc2472bdbfb45348612093b24ee0c269035fab2ea49885abcf5d473e"
+  },
+  "standards": {
+    "path": "docs/handoffs/claude-gk-science-scope/candidate/inputs/standards/grade-k/science-standards.json",
+    "sha256": "e63d49abd7a5b1536e920935fdcbc46dd9f0bf52d2e3802b57f6bae4a280c5b0"
+  },
+  "checker": {
+    "name": "gek-lesson-check/3",
+    "path": "tools/lesson/check.mjs",
+    "sha256": "2b105a2fd1f9161351d02d281db04c48448df4274c49458523416eeb10c0b636",
+    "rules": 48
+  },
+  "observationsOnly": [
+    {
+      "id": "k-garden-seed-counter",
+      "checkoutDirectory": "docs/handoffs/ag-gk-games-batch-1/content/games/k-garden-seed-counter/1",
+      "mapHashOrNull": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "observedForComparisonOnly": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf"
+    },
+    {
+      "id": "k-reef-treasure-dive",
+      "checkoutDirectory": "docs/handoffs/codex-gk-games-batch-1/content/games/k-reef-treasure-dive/1",
+      "mapHashOrNull": null,
+      "observedForComparisonOnly": "87bf26a05138c68edf11abf6b392f998cd4b4d773d39e77dce2f77283d281dee"
+    },
+    {
+      "id": "k-skyline-star-sorter",
+      "checkoutDirectory": "docs/handoffs/ag-gk-games-batch-1/content/games/k-skyline-star-sorter/1",
+      "mapHashOrNull": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "observedForComparisonOnly": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248"
+    },
+    {
+      "id": "k-story-train-station",
+      "checkoutDirectory": "docs/handoffs/ag-gk-games-batch-1/content/games/k-story-train-station/1",
+      "mapHashOrNull": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "observedForComparisonOnly": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598"
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "grade-k/science/m1-l01",
+      "title": "Marina's Five Senses: Eyes, Ears, Nose, Tongue and Skin",
+      "standard": "science/SC.K.L.14.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-l01-l04-freeze-3/candidate/content/lessons/grade-k/science/m1-l01/v1",
+      "sourceIdentity": "aa4e1866aea4688194ca82b1b02263dd887d6cacad636896dccf354c8913a3ae",
+      "contentVerdict": 3682,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l01",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-garden-seed-counter",
+      "bank": "private-practice/m1-l01.json",
+      "worksheet": 13,
+      "protectedUnique": 32,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        2,
+        3
+      ],
+      "maximumCharacters": [
+        71,
+        15,
+        56
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        6,
+        3
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m1-l02",
+      "title": "What Do You Notice? Observing with the Five Senses",
+      "standard": "science/SC.K.N.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l02/v1",
+      "sourceIdentity": "b55e7ef3c9376da544cfd159523330fafc81443a444151430ae31763bec50420",
+      "contentVerdict": 3675,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l02",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-reef-treasure-dive",
+      "bank": "private-practice/m1-l02.json",
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "maximumCharacters": [
+        79,
+        20,
+        97
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        4,
+        3
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m1-l03",
+      "title": "Look Closely: Learning by Careful Observation",
+      "standard": "science/SC.K.N.1.5",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l03/v1",
+      "sourceIdentity": "817e6cc54eb95820ef8981aaaeb73ab6e1ba074574b7ecb3e1c1e85d12dd2357",
+      "contentVerdict": 3675,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l03",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-skyline-star-sorter",
+      "bank": "private-practice/m1-l03.json",
+      "worksheet": 13,
+      "protectedUnique": 31,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        2,
+        1,
+        4,
+        5
+      ],
+      "maximumCharacters": [
+        92,
+        20,
+        74
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        3,
+        5
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m1-l05",
+      "title": "Sort the Shore Finds: Size, Shape, Color, Hot or Cold, Heavy or Light, and Texture",
+      "standard": "science/SC.K.P.8.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l05/v1",
+      "sourceIdentity": "55fdd1dc7f671695b709e7af6e5979e74106835cf445abaa91a923adb23420d7",
+      "contentVerdict": 3675,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m1-l05",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-garden-seed-counter",
+      "bank": "private-practice/m1-l05.json",
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        5,
+        4
+      ],
+      "maximumCharacters": [
+        98,
+        18,
+        62
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        5,
+        2
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m2-l01",
+      "title": "Cut, Tear, Crumple, Smash, Roll: Changing the Shape of Paper and Clay",
+      "standard": "science/SC.K.P.9.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-batch-1/candidate/content/lessons/grade-k/science/m2-l01/v1",
+      "sourceIdentity": "a03052b76370b85b37e5db179668d4bf3e164a40a1b9121144af61dd4ec35bee",
+      "contentVerdict": 3687,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l01",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-reef-treasure-dive",
+      "bank": "private-practice/m2-l01.json",
+      "worksheet": 13,
+      "protectedUnique": 32,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "maximumCharacters": [
+        87,
+        22,
+        62
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        4,
+        2
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m2-l02",
+      "title": "Fast, Slow, Straight, Round and Round: How Things Move",
+      "standard": "science/SC.K.P.12.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/candidate/content/lessons/grade-k/science/m2-l02/v1",
+      "sourceIdentity": "fd111a6e3eadb5655fc66bd79c77663bbf9c92f91de72e7aafd96c861bb341a5",
+      "contentVerdict": 3700,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l02",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-skyline-star-sorter",
+      "bank": "private-practice/m2-l02.json",
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        5,
+        3,
+        4
+      ],
+      "maximumCharacters": [
+        106,
+        17,
+        73
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        4,
+        3
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m2-l03",
+      "title": "Push It, Pull It: Changing How a Thing Moves",
+      "standard": "science/SC.K.P.13.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l02-l05-freeze-2/candidate/content/lessons/grade-k/science/m2-l03/v1",
+      "sourceIdentity": "81f3a57a0b619aba66f56fecc326a37d8825a54c1e3e3be7d34a96a7d5f823a9",
+      "contentVerdict": 3693,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l03",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-story-train-station",
+      "bank": "private-practice/m2-l03.json",
+      "worksheet": 13,
+      "protectedUnique": 32,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "maximumCharacters": [
+        85,
+        22,
+        60
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        6,
+        3
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m2-l04",
+      "title": "Down It Goes: Things Fall Unless Something Holds Them Up",
+      "standard": "science/SC.K.E.5.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/candidate/content/lessons/grade-k/science/m2-l04/v1",
+      "sourceIdentity": "115df01749c2b4eb0fd92921947fd2ad6a35c1e89a9e466f58b7a53c06e6af32",
+      "contentVerdict": 3700,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m2-l04",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-garden-seed-counter",
+      "bank": "private-practice/m2-l04.json",
+      "worksheet": 13,
+      "protectedUnique": 36,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        4,
+        5,
+        5
+      ],
+      "maximumCharacters": [
+        83,
+        20,
+        66
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        4,
+        5
+      ]
+    },
+    {
+      "lessonId": "grade-k/science/m2-l05",
+      "title": "Shake and Hum: Things That Make Sound Vibrate",
+      "standard": "science/SC.K.P.10.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m2-l05-print-fix/candidate/content/lessons/grade-k/science/m2-l05/v1",
+      "sourceIdentity": "03ca03478e59493cfe952f017fd212707bb8506ef39ecc43cc8412af743cec28",
+      "contentVerdict": 3700,
+      "printVerdict": 3712,
+      "printDir": "docs/handoffs/claude-print-3709/gk-science-m2-l05",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-reef-treasure-dive",
+      "bank": "private-practice/m2-l05.json",
+      "worksheet": 13,
+      "protectedUnique": 32,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        5,
+        4,
+        4,
+        3
+      ],
+      "maximumCharacters": [
+        97,
+        21,
+        63
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "alphabeticalLastFirst": [
+        7,
+        2
+      ]
+    }
+  ],
+  "freeze": 2,
+  "recheck": {
+    "reply": 3916,
+    "supersedes": 3832,
+    "unchangedSecond": 3833,
+    "advisory": "M2-L01 only. Five alternate labels adjusted. Alphabetical last normalized choices fell from 9 of 12 to 4 of 12. Key IDs and positions unchanged."
+  }
+}

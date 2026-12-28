@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giggle Grove Hex Habitat — Grade 2 Science Style #18</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #130F26; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #21193D; border-bottom: 2px solid #A855F7;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #C084FC; color: #1E1B4B; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #31255A; color: #F8FAFC; border: 1.5px solid #D8B4FE; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .bar-btn:hover { background: #4C1D95; }
+    .bar-btn:focus-visible, .hex-btn:focus-visible, .quiz-opt:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .bar-btn-active { background: #FBBF24; color: #0F172A; }
+    .viewport-wrap { max-width: 1200px; margin: 10px auto 16px; padding: 0 12px; }
+    .stage {
+      position: relative; width: 100%; min-height: 590px; border-radius: 16px; overflow: hidden;
+      border: 3px solid #A855F7; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #130F26 url('../../themes/monsters/v1/backdrop.webp') center/cover no-repeat;
+      padding: 16px; display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start;
+    }
+    .stage::before { content: ''; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.8); pointer-events: none; }
+    .stage.calm { background-image: none; background-color: #0F172A; }
+    .stage > * { position: relative; z-index: 1; }
+    .side-panel {
+      background: rgba(15, 23, 42, 0.94); border: 2px solid #A855F7; border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+    }
+    .side-panel img { width: 134px; height: 134px; border-radius: 14px; object-fit: cover; }
+    .guide-title { font-size: 18px; font-weight: 900; color: #E9D5FF; }
+    .guide-msg { font-size: 14.5px; line-height: 1.45; font-weight: 700; color: #E2E8F0; min-height: 48px; }
+    .stat-row {
+      width: 100%; background: #1E293B; border: 1.5px solid #475569; border-radius: 10px;
+      padding: 8px 10px; font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-around;
+    }
+    .board-panel {
+      background: rgba(15, 23, 42, 0.94); border: 2px solid #38BDF8; border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .hex-rows { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+    .hex-row { display: flex; gap: 8px; }
+    .hex-row.odd { margin-left: 38px; }
+    .hex-btn {
+      width: 72px; height: 78px; border: none; cursor: pointer;
+      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+      background: #334155; color: #F8FAFC; font-size: 12px; font-weight: 900;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 0.14s ease;
+    }
+    .stage.calm .hex-btn { transition: none; }
+    .hex-btn:hover:not(:disabled) { transform: scale(1.06); }
+    .stage.calm .hex-btn:hover:not(:disabled) { transform: none; }
+    .hex-btn.p1 { background: #10B981; color: #052E16; }
+    .hex-btn.p2 { background: #F59E0B; color: #451A03; }
+    .hex-btn.selected { background: #34D399; box-shadow: inset 0 0 0 4px #FFFFFF; }
+    .hex-btn.clone { background: #15803D; color: #DCFCE7; }
+    .hex-btn.jump { background: #0284C7; color: #E0F2FE; }
+    .move-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; font-weight: 800; color: #CBD5E1; }
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.9);
+      display: none; align-items: center; justify-content: center; z-index: 8; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; color: #0F172A; border: 3px solid #7E22CE; border-radius: 16px;
+      padding: 20px 22px; max-width: 580px; width: 100%;
+    }
+    .quiz-badge {
+      display: inline-block; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; margin-bottom: 10px;
+    }
+    .quiz-q { font-size: 19px; font-weight: 800; line-height: 1.4; margin: 0 0 14px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+    .quiz-opt {
+      text-align: left; border: 2px solid #0F172A; border-radius: 10px; padding: 11px 14px;
+      background: #F8FAFC; color: #0F172A; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .quiz-opt:hover { background: #F3E8FF; border-color: #7E22CE; }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #CBD5E1;
+    }
+    @media (max-width: 820px) {
+      .stage { grid-template-columns: 1fr; }
+      .hex-btn { width: 52px; height: 58px; font-size: 10px; }
+      .hex-row { gap: 4px; }
+      .hex-row.odd { margin-left: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Science · Style #18 Hexxagon</span>
+      <span>Giggle Grove Hex Habitat</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Board</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="../../../playable-games/00-ALL-GAMES-HUB.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <section class="stage" id="stage">
+      <aside class="side-panel">
+        <img id="guideImg" src="../../themes/monsters/v1/guide-idle.png" alt="Bramble the friendly monster guide"/>
+        <div class="guide-title">Bramble's Hex Habitat</div>
+        <div class="stat-row">
+          <span id="p1Stat">You (Emerald): 2</span>
+          <span id="p2Stat">Bramble (Amber): 2</span>
+        </div>
+        <p class="guide-msg" id="guideMsg" aria-live="polite">
+          Click one of your Emerald hexes, then pick a Green (Clone) or Blue (Jump) space!
+        </p>
+      </aside>
+
+      <div class="board-panel">
+        <div class="move-legend">
+          <span>Green Hex = Clone (+1 new piece)</span>
+          <span>Blue Hex = Jump (2 steps)</span>
+          <span>Claiming flips adjacent Bramble hexes!</span>
+        </div>
+        <div class="hex-rows" id="hexRows"></div>
+      </div>
+
+      <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-label="Science habitat question">
+        <div class="modal-card">
+          <div class="quiz-badge" id="quizBadge">Life &amp; Weather Science</div>
+          <p class="quiz-q" id="quizQ"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="Game paused">
+        <div class="modal-card" style="text-align:center;">
+          <h2>Grove Paused</h2>
+          <p>Click Resume or press P to continue building habitats.</p>
+          <button type="button" class="bar-btn bar-btn-active" id="resumeBtn">Resume Match</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="legend-bar">
+      <span>Strategy: Cloning builds more pieces; jumping lets you reach across and flip Bramble's hexes!</span>
+      <span>Keys: 1-3 Answer Choices · P Pause</span>
+    </div>
+  </main>
+
+  <script src="science-hex-habitat.js"></script>
+</body>
+</html>

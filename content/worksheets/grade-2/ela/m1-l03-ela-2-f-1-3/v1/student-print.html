@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound Clues, Part 3: Prefixes, Suffixes, Silent Letters and Sight Words — Black-and-white student worksheet (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Student worksheet, no answers on it</strong> — grade-2/ela/m1-l03@v1 · Florida ELA.2.F.1.3</div><div class="links"><a href="../../../../../../assets/previews/first-slice/m1-l03-ela-worksheet-studio.html">On-device worksheet</a><a href="student-comic-print.html">Color comic sheet</a><a href="parent-guide-print.html">Parent guide and key</a><button type="button" id="printSheetBtn">Print this sheet</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Grade 2 ELA · GRADE-2/ELA/M1-L03 · Florida ELA.2.F.1.3</div><h1>Sound Clues, Part 3: Prefixes, Suffixes, Silent Letters and Sight Words</h1>
+    <p>The Magnifier Club has two new tricks for long or strange-looking words. First, look for word parts stuck to the front or back of a word you already know. Second, watch for letters that are written but not said, like the k in knee. You do not need to play any game for this lesson. Everything you need is on this page.</p><div class="name-line"><span>Name:</span><span>Date:</span></div></header>
+  <section class="section"><div class="tag">Section 1 · Goal and preparation</div>
+    <p><strong>Goal:</strong> I can read longer words by finding the prefix, base word and suffix. I can read words with silent letters, and I can read tricky sight words quickly.</p>
+    <p><strong>Remember:</strong></p><ul><li>Every syllable has one vowel sound. Clap a word to count its syllables.</li><li>You already know how to split a long word into parts and read each part.</li></ul>
+    <p><strong>Words to know:</strong></p><ul><li><strong>Base word:</strong> A word with nothing added to it, like kind or jump.</li><li><strong>Prefix:</strong> A word part added to the front of a base word, like un in unfair or re in refill.</li><li><strong>Suffix:</strong> A word part added to the end of a base word, like ing in singing or ful in thankful.</li><li><strong>Silent letter:</strong> A letter you see but do not say, like the k in know or the b in crumb.</li><li><strong>Sight word:</strong> A word you see so often that you learn to read it in a snap, like the, you and said. Some have a part that does not sound the way it looks.</li></ul>
+    <p><strong>You need:</strong> A pencil. Use your finger to cover a prefix or suffix while you read the base word.</p></section>
+  <section class="section"><div class="tag">Section 2 · Learn the idea</div>
+    <div class="with-art"><h2>Word Parts and Hidden Letters</h2></div>
+    
+    <div class="explain"><strong>1. Find the base word</strong><p>A long word is often a base word with parts added. Cover the prefix at the front and the suffix at the end. Read the base word, then add the parts back one at a time: re-fill-ing, refilling.</p></div><div class="explain"><strong>2. Common prefixes</strong><p>un (unfair), re (refill), pre (preschool) and dis (dislike). Each prefix is its own syllable. Be careful: some words just start with those letters. In under and ready, there is no prefix, because der and ady are not base words.</p></div><div class="explain"><strong>3. Common suffixes</strong><p>s and es (cats, boxes), ed (hopped), ing (singing), er and est (taller, tallest), ful (thankful), less (helpless) and ly (quickly). The ed suffix can say /t/ as in picked, /d/ as in filled, or /ed/ as in painted. It is only its own syllable after a t or d.</p></div><div class="explain"><strong>4. Silent letter teams</strong><p>When kn starts a word or base word, the k is silent: knee, know. When wr starts a word or base word, the w is silent: wrote, wreck. When mb ends a word or base word, the b is silent: crumb, limb. In a word like number, m and b are in different syllables, so you hear the b. In igh, the gh is silent and the i is long: high, might. The h in ghost and the s in island are silent too.</p></div><div class="explain"><strong>5. Tricky sight words</strong><p>Some words you see all the time have a part that breaks the rules. In said, ai sounds like the e in bed. In was, a sounds like the u in cup. In they, ey sounds like the a in cake. Find the tricky part, read the rest by sound, and practice until you can read the word in a snap.</p></div></section>
+  <section class="section"><div class="tag">Section 3 · Worked examples</div><div class="card"><strong>Worked Example 1: unhelpful</strong><p><em>Nora finds the long word unhelpful in a note.</em></p><ol><li>Cover the prefix un at the front.</li><li>Cover the suffix ful at the end.</li><li>The base word is help.</li><li>Add the parts back: un, help, ful. Read it: unhelpful. It has 3 syllables.</li></ol><div class="why"><strong>Why it works:</strong> A long word is easier when you read the base word first and add one part at a time.</div></div><div class="card"><strong>Worked Example 2: knight</strong><p><em>The note says a knight guards the gate.</em></p><ol><li>kn at the start: the k is silent, so say /n/.</li><li>igh: the gh is silent, and the i is long.</li><li>The t at the end says /t/.</li><li>Blend it: knight. It sounds just like night.</li></ol><div class="why"><strong>Why it works:</strong> Knowing which letters are silent stops you from saying sounds that are not there.</div></div><div class="card"><strong>Worked Example 3: said</strong><p><em>Nora reads, &quot;The guard said hello.&quot;</em></p><ol><li>The s and d sound the way they look.</li><li>The tricky part is ai. Here it sounds like the e in bed.</li><li>Read it: said, rhymes with red.</li><li>Read the sentence again until said comes in a snap.</li></ol><div class="why"><strong>Why it works:</strong> Most of a tricky sight word still follows the rules. Learn the one tricky part.</div></div></section>
+  <section class="section"><div class="keep"><div class="tag">Section 4 · Guided practice (the hints get smaller)</div>
+    <div class="grid"><div class="card"><div><strong>GP1.</strong> What is the base word in replaying?</div><div class="hint"><em>Hint:</em> Cover re at the front and ing at the end. What is left?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>play</div><div class="choice"><span class="box round"></span>replay</div><div class="choice"><span class="box round"></span>lay</div></div></div><div class="card"><div><strong>GP2.</strong> Which letter is silent in lamb?</div><div class="hint"><em>Hint:</em> Say lamb slowly. Which letter do you see but not hear?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>l</div><div class="choice"><span class="box round"></span>a</div><div class="choice"><span class="box round"></span>m</div><div class="choice"><span class="box round"></span>b</div></div></div></div></div><div class="grid"><div class="card"><div><strong>GP3.</strong> How do you split unsafe into parts?</div><div class="hint"><em>Hint:</em> Look for a prefix at the front.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>un | safe</div><div class="choice"><span class="box round"></span>uns | afe</div><div class="choice"><span class="box round"></span>u | nsafe</div></div></div><div class="card"><div><strong>GP4.</strong> Which word has a silent w?</div><div class="hint"><em>Hint:</em> Look for wr.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>wrist</div><div class="choice"><span class="box round"></span>wind</div><div class="choice"><span class="box round"></span>swim</div></div></div></div></section>
+  <section class="section"><div class="keep"><div class="tag">Section 5 · Practice on your own</div>
+    <div class="grid"><div class="card"><div><strong>IP1.</strong> Choose every word that has a prefix.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>unlock</div><div class="choice"><span class="box"></span>uncle</div><div class="choice"><span class="box"></span>redo</div><div class="choice"><span class="box"></span>rest</div><div class="choice"><span class="box"></span>preheat</div><div class="choice"><span class="box"></span>reach</div></div></div><div class="card"><div><strong>IP2.</strong> Choose every word that has a silent letter.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>knot</div><div class="choice"><span class="box"></span>write</div><div class="choice"><span class="box"></span>climb</div><div class="choice"><span class="box"></span>nest</div><div class="choice"><span class="box"></span>light</div><div class="choice"><span class="box"></span>ten</div></div></div></div></div><div class="grid"><div class="card"><div><strong>IP3.</strong> How many syllables does each word have? Say each word out loud.</div><div class="fields"><div class="field"><span>(a) unpacking:</span><span class="blank"></span></div><div class="field"><span>(b) jumped:</span><span class="blank"></span></div><div class="field"><span>(c) knob:</span><span class="blank"></span></div><div class="field"><span>(d) careful:</span><span class="blank"></span></div></div></div><div class="card"><div><strong>IP4.</strong> Read the sentence: Write your name on the right line. Which two words sound the same?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Write and right</div><div class="choice"><span class="box round"></span>your and name</div><div class="choice"><span class="box round"></span>on and line</div><div class="choice"><span class="box round"></span>the and right</div></div></div><div class="card"><div><strong>IP5.</strong> Which word ends in the suffix ly?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>slowly</div><div class="choice"><span class="box round"></span>slower</div><div class="choice"><span class="box round"></span>slowest</div><div class="choice"><span class="box round"></span>slowed</div></div></div><div class="card"><div><strong>IP6.</strong> Choose every sight word that has a part that does not sound the way it looks.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>does</div><div class="choice"><span class="box"></span>of</div><div class="choice"><span class="box"></span>come</div><div class="choice"><span class="box"></span>had</div><div class="choice"><span class="box"></span>stop</div><div class="choice"><span class="box"></span>will</div></div></div><div class="card"><div><strong>IP7.</strong> Read the clue: Wrap the comb in a scarf before you climb. Which word does NOT have a silent letter?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>wrap</div><div class="choice"><span class="box round"></span>comb</div><div class="choice"><span class="box round"></span>scarf</div><div class="choice"><span class="box round"></span>climb</div></div></div><div class="card"><div><strong>IP8.</strong> In which word does the suffix ed make its own syllable?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>jumped</div><div class="choice"><span class="box round"></span>played</div><div class="choice"><span class="box round"></span>landed</div><div class="choice"><span class="box round"></span>rained</div></div></div></div></section>
+  <section class="section"><div class="tag">Section 6 · Apply and explain</div>
+    <div class="card"><div><strong>AE1.</strong> Read the word unknotted. How many syllables does it have? Then explain how you read it: name the prefix, the base word, the suffix and the silent letter.</div><div class="fields"><div class="field"><span>Number of syllables in unknotted:</span><span class="blank"></span></div></div><div class="how">Explain how you read it:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+    <div class="card"><div class="tag">Optional Challenge: Silent Letter Hunt</div><div><strong>EXT1.</strong> How many of these words have a silent letter? knock, kept, thumb, milk, wrong, twin, sight</div><div class="fields"><div class="field"><span>Number of words:</span><span class="blank"></span></div></div></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

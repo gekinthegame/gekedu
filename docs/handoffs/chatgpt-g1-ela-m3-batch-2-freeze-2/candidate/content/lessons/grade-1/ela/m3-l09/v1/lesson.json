@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m3-l09",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 3,
+  "position": 9,
+  "title": "One Question at the Dig",
+  "skillId": "g1.ela.c.single_topic_research",
+  "standard": "ela/ELA.1.C.4.1",
+  "prerequisites": [
+    "ela/ELA.1.R.2.1",
+    "ela/ELA.1.R.2.2"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can ask a question about one topic and work with a helper to collect facts that answer it."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Begin with one thing you want to know. A why question needs an explanation. A how-to question needs steps in order."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Pick a book or card with a helper. Tell which part helps and note its name. Look at a second source. Put useful facts together."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Why do we label finds? The Dig Card says each tag names the spot. Our Guide says the tag stays with the find when it moves."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "I note spot from the card and stays with it from the guide. The tag helps us know where a find came from even after we move it."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Our brush. Oak — We use it to clear dust. Pine — We keep it by the desk. Ash — At the end we tap off dust. Which card tells why we use it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Ash"
+          },
+          {
+            "id": "o3",
+            "label": "Oak"
+          }
+        ]
+      },
+      "hint": "Which source tells why?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Our tag. Oak — At the end we check the name. Pine — We use it to name a find. Ash — We keep it by the box. Which card tells why we use it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Oak"
+          },
+          {
+            "id": "o2",
+            "label": "Pine"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      },
+      "hint": "Look for a use."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Our brush. Oak — We use it to clear dust. Pine — We keep it by the desk. Ash — At the end we tap off dust. Which card tells where we keep it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Oak"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      },
+      "hint": "Where would you look for a place?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Our tag. Oak — At the end we check the name. Pine — We use it to name a find. Ash — We keep it by the box. Which card tells where we keep it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ash"
+          },
+          {
+            "id": "o2",
+            "label": "Pine"
+          },
+          {
+            "id": "o3",
+            "label": "Oak"
+          }
+        ]
+      },
+      "hint": "Find the card that gives a location."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Our brush. Oak — We use it to clear dust. Pine — We keep it by the desk. Ash — At the end we tap off dust. Which card tells what to do at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Oak"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Our tag. Oak — At the end we check the name. Pine — We use it to name a find. Ash — We keep it by the box. Which card tells what to do at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ash"
+          },
+          {
+            "id": "o2",
+            "label": "Oak"
+          },
+          {
+            "id": "o3",
+            "label": "Pine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Our bag. Oak — We keep it by the hook. Pine — At the end we zip it up. Ash — We use it to carry finds. Which card tells where we keep it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Ash"
+          },
+          {
+            "id": "o3",
+            "label": "Oak"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Our bag. Oak — We keep it by the hook. Pine — At the end we zip it up. Ash — We use it to carry finds. Which card tells what to do at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Oak"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Our bag. Oak — We keep it by the hook. Pine — At the end we zip it up. Ash — We use it to carry finds. Which card tells why we use it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Oak"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Our tray. Oak — We use it to hold bones. Pine — We keep it by the bench. Ash — At the end we empty it. Which card tells why we use it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine"
+          },
+          {
+            "id": "o2",
+            "label": "Oak"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Our tray. Oak — We use it to hold bones. Pine — We keep it by the bench. Ash — At the end we empty it. Which card tells what to do at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ash"
+          },
+          {
+            "id": "o2",
+            "label": "Pine"
+          },
+          {
+            "id": "o3",
+            "label": "Oak"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Our tray. Oak — We use it to hold bones. Pine — We keep it by the bench. Ash — At the end we empty it. Which card tells where we keep it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Oak"
+          },
+          {
+            "id": "o2",
+            "label": "Pine"
+          },
+          {
+            "id": "o3",
+            "label": "Ash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Ask how to make a leaf print. Card A says put paper on a dry leaf. Card B says rub the paper with the side of a crayon. Card C says the gate is green. With a helper choose sources. Sketch or tell your notes. Answer in steps.",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l09-1",
+      "type": "choose-one",
+      "prompt": "The brush. Bee — When done, shake it clean. Owl — It is by a tent. Fox — It helps us dust rocks. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-2",
+      "type": "choose-one",
+      "prompt": "The brush. Bee — When done, shake it clean. Owl — It is by a tent. Fox — It helps us dust rocks. You need to find the brush. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-3",
+      "type": "choose-one",
+      "prompt": "The brush. Bee — When done, shake it clean. Owl — It is by a tent. Fox — It helps us dust rocks. What is the brush for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-4",
+      "type": "choose-one",
+      "prompt": "The flag. Bee — It helps us mark the dig. Owl — When done, fold it. Fox — It is on a hill. You need to find the flag. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-5",
+      "type": "choose-one",
+      "prompt": "The flag. Bee — It helps us mark the dig. Owl — When done, fold it. Fox — It is on a hill. What is the flag for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-6",
+      "type": "choose-one",
+      "prompt": "The flag. Bee — It helps us mark the dig. Owl — When done, fold it. Fox — It is on a hill. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Fox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-7",
+      "type": "choose-one",
+      "prompt": "The box. Bee — It is by a pond. Owl — When done, shut the lid. Fox — It helps us hold tools. What is the box for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-8",
+      "type": "choose-one",
+      "prompt": "The box. Bee — It is by a pond. Owl — When done, shut the lid. Fox — It helps us hold tools. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-9",
+      "type": "choose-one",
+      "prompt": "The box. Bee — It is by a pond. Owl — When done, shut the lid. Fox — It helps us hold tools. You need to find the box. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-10",
+      "type": "choose-one",
+      "prompt": "The cart. Bee — When done, park it. Owl — It helps us move sand. Fox — It is near the gate. What is the cart for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-11",
+      "type": "choose-one",
+      "prompt": "The cart. Bee — When done, park it. Owl — It helps us move sand. Fox — It is near the gate. You need to find the cart. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-12",
+      "type": "choose-one",
+      "prompt": "The cart. Bee — When done, park it. Owl — It helps us move sand. Fox — It is near the gate. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Owl"
+          },
+          {
+            "id": "o3",
+            "label": "Fox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-13",
+      "type": "choose-one",
+      "prompt": "The mat. Bee — It helps us cover the ground. Owl — It is by a tree. Fox — When done, roll it up. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Owl"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-14",
+      "type": "choose-one",
+      "prompt": "The mat. Bee — It helps us cover the ground. Owl — It is by a tree. Fox — When done, roll it up. What is the mat for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-15",
+      "type": "choose-one",
+      "prompt": "The mat. Bee — It helps us cover the ground. Owl — It is by a tree. Fox — When done, roll it up. You need to find the mat. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-16",
+      "type": "choose-one",
+      "prompt": "The bucket. Bee — It is near the bench. Owl — It helps us carry stones. Fox — When done, empty it. You need to find the bucket. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-17",
+      "type": "choose-one",
+      "prompt": "The bucket. Bee — It is near the bench. Owl — It helps us carry stones. Fox — When done, empty it. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Owl"
+          },
+          {
+            "id": "o3",
+            "label": "Fox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-18",
+      "type": "choose-one",
+      "prompt": "The bucket. Bee — It is near the bench. Owl — It helps us carry stones. Fox — When done, empty it. What is the bucket for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-19",
+      "type": "choose-one",
+      "prompt": "The cloth. Bee — It is on a hook. Owl — When done, hang it up. Fox — It helps us wipe the table. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-20",
+      "type": "choose-one",
+      "prompt": "The cloth. Bee — It is on a hook. Owl — When done, hang it up. Fox — It helps us wipe the table. You need to find the cloth. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Owl"
+          },
+          {
+            "id": "o2",
+            "label": "Bee"
+          },
+          {
+            "id": "o3",
+            "label": "Fox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-21",
+      "type": "choose-one",
+      "prompt": "The cloth. Bee — It is on a hook. Owl — When done, hang it up. Fox — It helps us wipe the table. What is the cloth for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Owl"
+          },
+          {
+            "id": "o3",
+            "label": "Fox"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-22",
+      "type": "choose-one",
+      "prompt": "The lens. Bee — It helps us see tiny marks. Owl — When done, put it away. Fox — It is in a case. You need to find the lens. Which source helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fox"
+          },
+          {
+            "id": "o2",
+            "label": "Owl"
+          },
+          {
+            "id": "o3",
+            "label": "Bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-23",
+      "type": "choose-one",
+      "prompt": "The lens. Bee — It helps us see tiny marks. Owl — When done, put it away. Fox — It is in a case. What is the lens for? Pick the useful card.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Fox"
+          },
+          {
+            "id": "o3",
+            "label": "Owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l09-24",
+      "type": "choose-one",
+      "prompt": "The lens. Bee — It helps us see tiny marks. Owl — When done, put it away. Fox — It is in a case. The job is over. Which source has the next step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bee"
+          },
+          {
+            "id": "o2",
+            "label": "Owl"
+          },
+          {
+            "id": "o3",
+            "label": "Fox"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m3-l09-1",
+      "check-m3-l09-2",
+      "check-m3-l09-3",
+      "check-m3-l09-4",
+      "check-m3-l09-5",
+      "check-m3-l09-6"
+    ],
+    "focus-b": [
+      "check-m3-l09-7",
+      "check-m3-l09-8",
+      "check-m3-l09-9",
+      "check-m3-l09-10",
+      "check-m3-l09-11",
+      "check-m3-l09-12"
+    ],
+    "focus-c": [
+      "check-m3-l09-13",
+      "check-m3-l09-14",
+      "check-m3-l09-15",
+      "check-m3-l09-16",
+      "check-m3-l09-17",
+      "check-m3-l09-18"
+    ],
+    "focus-d": [
+      "check-m3-l09-19",
+      "check-m3-l09-20",
+      "check-m3-l09-21",
+      "check-m3-l09-22",
+      "check-m3-l09-23",
+      "check-m3-l09-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 1
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,918 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/social-studies/m3-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "social-studies",
+  "map": 3,
+  "position": 4,
+  "title": "History Detective Toolkit: Using the Media Center and Other Sources",
+  "skillId": "g1.social-studies.a.media_center_historical_sources",
+  "standard": "social-studies/SS.1.A.1.2",
+  "prerequisites": [
+    "social-studies/SS.1.A.1.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Nora has a mystery question: \"How did children ride to school 100 years ago?\" Instead of guessing, she visits the school media center (library) with a grown-up to search real books, picture encyclopedias, museum guides, and helpful experts! You do not need any game for this lesson; everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can use the media center and trusted sources to find answers to questions about historical topics."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A grown-up reads this lesson aloud with you.",
+          "If you can visit a library, bookshelf, or parent-approved reference book, bring one history question along!"
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Media center",
+        "meaning": "A school or town library filled with books, maps, audio items, and trusted research tools."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Nonfiction book",
+        "meaning": "A book written to teach true facts about real people, places, and events."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Librarian (media specialist)",
+        "meaning": "A trained helper in a library who helps readers find trustworthy books and sources."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Picking the Right Source for Your Question"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Start with a clear question about the past—like \"What games did kids play in 1920?\" Then pick a real, trustworthy source (NOT a wild guess or a made-up fantasy story)."
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. The media center holds great helpers: nonfiction history books, picture encyclopedias, atlases with historical maps, museum exhibits, and a friendly librarian."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Inside a nonfiction book, check the table of contents (front list of chapters) and the index (back ABC word list) to jump straight to your topic!"
+      },
+      {
+        "id": "t-4",
+        "kind": "text",
+        "text": "4. Always read or search online ONLY with a trusted parent or teacher, and name the source that gave you your answer."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Nora wants to find true facts about how pioneers cooked over campfires. Which book should she borrow?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Ignore fiction tales about flying dragons—those are made up for fun."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Pick a nonfiction history book about pioneer life (or ask the librarian for one!)."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: You found a thick history book on Florida trains. Where do you check quickly to see which page mentions \"steam engines\"?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Flip to the ABC list at the very back of the book."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "That back list is called the index—it gives the exact page number!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Who works in the media center and helps you find good history books?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A librarian"
+          },
+          {
+            "id": "o2",
+            "label": "A magician"
+          },
+          {
+            "id": "o3",
+            "label": "A race driver"
+          }
+        ]
+      },
+      "hint": "Think of the trained book helper behind the library desk."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which book teaches TRUE facts about past inventions and events?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A fairy novel"
+          },
+          {
+            "id": "o2",
+            "label": "Nonfiction book"
+          },
+          {
+            "id": "o3",
+            "label": "A joke comic"
+          }
+        ]
+      },
+      "hint": "Choose the book kind that shares true history facts."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which back-of-the-book ABC list sends you straight to one topic page?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Book jacket"
+          },
+          {
+            "id": "o2",
+            "label": "Front cover"
+          },
+          {
+            "id": "o3",
+            "label": "Book index"
+          }
+        ]
+      },
+      "hint": "Look for the word naming the alphabetized list in the back."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which list sits at the FRONT of a book and names every chapter?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Back page ad"
+          },
+          {
+            "id": "o2",
+            "label": "Table of contents"
+          },
+          {
+            "id": "o3",
+            "label": "Picture caption"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A student wants to look up historical info online safely. Who helps first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A trusted adult"
+          },
+          {
+            "id": "o2",
+            "label": "A pop-up game"
+          },
+          {
+            "id": "o3",
+            "label": "A stranger chat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which place besides a library lets kids examine old tools and real exhibits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A candy store"
+          },
+          {
+            "id": "o2",
+            "label": "A museum hall"
+          },
+          {
+            "id": "o3",
+            "label": "A skate ramp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Why should a researcher name the book or source they used?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shows where truth came"
+          },
+          {
+            "id": "o2",
+            "label": "Makes papers longer"
+          },
+          {
+            "id": "o3",
+            "label": "Hides the question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which source helps find where old forts stood along Florida’s coast?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A joke sheet"
+          },
+          {
+            "id": "o2",
+            "label": "A recipe card"
+          },
+          {
+            "id": "o3",
+            "label": "A history atlas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "You find a silly cartoon of astronauts hugging dinosaurs. Use it for history?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, funny art"
+          },
+          {
+            "id": "o2",
+            "label": "No, made-up story"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, bright color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Think of one question about the past (like how old trains ran or what kids played). Tell a grown-up which source you would use to answer it and why.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Hands-on inquiry: With a parent at a library, bookshelf, or parent-approved source, find one true answer to a historical question and write down the title/name of the source you used.",
+      "data": {}
+    },
+    {
+      "id": "lt-01",
+      "type": "choose-one",
+      "prompt": "Which room holds books, maps, and guides for research?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Locker halls"
+          },
+          {
+            "id": "o2",
+            "label": "Media center"
+          },
+          {
+            "id": "o3",
+            "label": "Snack booths"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-02",
+      "type": "choose-one",
+      "prompt": "Which expert guides readers to books on a topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bus driver"
+          },
+          {
+            "id": "o2",
+            "label": "Shop clerk"
+          },
+          {
+            "id": "o3",
+            "label": "Librarian"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-03",
+      "type": "choose-one",
+      "prompt": "Which book shares real facts, not made-up tales?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Myth"
+          },
+          {
+            "id": "o2",
+            "label": "Fable"
+          },
+          {
+            "id": "o3",
+            "label": "Nonfiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-04",
+      "type": "choose-one",
+      "prompt": "Which reference book holds short ABC facts on many topics?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Diary journal"
+          },
+          {
+            "id": "o2",
+            "label": "Encyclopedia"
+          },
+          {
+            "id": "o3",
+            "label": "Picture album"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-05",
+      "type": "choose-one",
+      "prompt": "Which front list names chapters and starting pages?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Contents list"
+          },
+          {
+            "id": "o2",
+            "label": "Sticker"
+          },
+          {
+            "id": "o3",
+            "label": "Ribbon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-06",
+      "type": "choose-one",
+      "prompt": "Which back ABC list points to one exact word’s page?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Front flap"
+          },
+          {
+            "id": "o2",
+            "label": "Book index"
+          },
+          {
+            "id": "o3",
+            "label": "Page edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-07",
+      "type": "choose-one",
+      "prompt": "Which book collects maps to locate old places?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An atlas"
+          },
+          {
+            "id": "o2",
+            "label": "A comic book"
+          },
+          {
+            "id": "o3",
+            "label": "A lunch menu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-08",
+      "type": "choose-one",
+      "prompt": "Which community place shows real artifacts behind glass?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An alley"
+          },
+          {
+            "id": "o2",
+            "label": "A bakery"
+          },
+          {
+            "id": "o3",
+            "label": "A museum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-09",
+      "type": "choose-one",
+      "prompt": "What kind of words sit right under a book photo to explain it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Page numbers"
+          },
+          {
+            "id": "o2",
+            "label": "Caption text"
+          },
+          {
+            "id": "o3",
+            "label": "Title spines"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-10",
+      "type": "choose-one",
+      "prompt": "Which part on a shelf tells you a book’s title sideways?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Book spine"
+          },
+          {
+            "id": "o2",
+            "label": "Book corner"
+          },
+          {
+            "id": "o3",
+            "label": "Paper clip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-11",
+      "type": "choose-one",
+      "prompt": "Which word tells who wrote a history book?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Reader"
+          },
+          {
+            "id": "o2",
+            "label": "Binder"
+          },
+          {
+            "id": "o3",
+            "label": "The author"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt-12",
+      "type": "choose-one",
+      "prompt": "Which helper works alongside books in a modern library?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Approved site"
+          },
+          {
+            "id": "o2",
+            "label": "Pop-up window"
+          },
+          {
+            "id": "o3",
+            "label": "Unknown forum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-01",
+      "type": "choose-one",
+      "prompt": "Which step starts a smart history detective search?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Guessing wildly"
+          },
+          {
+            "id": "o2",
+            "label": "Skipping titles"
+          },
+          {
+            "id": "o3",
+            "label": "Ask a question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-02",
+      "type": "choose-one",
+      "prompt": "Which source fits best to learn how old trains worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dragon fables"
+          },
+          {
+            "id": "o2",
+            "label": "Train history"
+          },
+          {
+            "id": "o3",
+            "label": "Candy posters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-03",
+      "type": "choose-one",
+      "prompt": "Which rule keeps kids safe when searching online?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Adult beside"
+          },
+          {
+            "id": "o2",
+            "label": "Search alone"
+          },
+          {
+            "id": "o3",
+            "label": "Click ads"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-04",
+      "type": "choose-one",
+      "prompt": "You read a cool fact. What should you note alongside it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pencil size"
+          },
+          {
+            "id": "o2",
+            "label": "Source name"
+          },
+          {
+            "id": "o3",
+            "label": "Shoe color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-05",
+      "type": "choose-one",
+      "prompt": "Two history books disagree on a year. What do you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check a third"
+          },
+          {
+            "id": "o2",
+            "label": "Pick by color"
+          },
+          {
+            "id": "o3",
+            "label": "Flip one coin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-06",
+      "type": "choose-one",
+      "prompt": "Which source helps find real old photos of a town?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sticker sheet"
+          },
+          {
+            "id": "o2",
+            "label": "Local archive"
+          },
+          {
+            "id": "o3",
+            "label": "Game manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-07",
+      "type": "choose-one",
+      "prompt": "Which choice is NOT a reliable historical source?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dated photo"
+          },
+          {
+            "id": "o2",
+            "label": "Atlas map"
+          },
+          {
+            "id": "o3",
+            "label": "Silly rumor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-08",
+      "type": "choose-one",
+      "prompt": "Which question checks if a website belongs in research?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Is it trusted"
+          },
+          {
+            "id": "o2",
+            "label": "Is it flashing"
+          },
+          {
+            "id": "o3",
+            "label": "Is it brightest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-09",
+      "type": "choose-one",
+      "prompt": "You want old clothes facts fast in a long book. Look at:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Blank flaps"
+          },
+          {
+            "id": "o2",
+            "label": "Dust jacket"
+          },
+          {
+            "id": "o3",
+            "label": "Index pages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-10",
+      "type": "choose-one",
+      "prompt": "Why borrow books from a library instead of guessing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pretty colors"
+          },
+          {
+            "id": "o2",
+            "label": "Heavy weight"
+          },
+          {
+            "id": "o3",
+            "label": "True evidence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-11",
+      "type": "choose-one",
+      "prompt": "Which source answers what year a town park opened?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Old news clip"
+          },
+          {
+            "id": "o2",
+            "label": "Fantasy story"
+          },
+          {
+            "id": "o3",
+            "label": "Song chorus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-12",
+      "type": "choose-one",
+      "prompt": "When you copy a fact for class, always tell:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Snack eaten"
+          },
+          {
+            "id": "o2",
+            "label": "Where found"
+          },
+          {
+            "id": "o3",
+            "label": "Seat number"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "library-tools": [
+      "lt-01",
+      "lt-02",
+      "lt-03",
+      "lt-04",
+      "lt-05",
+      "lt-06",
+      "lt-07",
+      "lt-08",
+      "lt-09",
+      "lt-10",
+      "lt-11",
+      "lt-12"
+    ],
+    "finding-reliable-answers": [
+      "fr-01",
+      "fr-02",
+      "fr-03",
+      "fr-04",
+      "fr-05",
+      "fr-06",
+      "fr-07",
+      "fr-08",
+      "fr-09",
+      "fr-10",
+      "fr-11",
+      "fr-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "library-tools",
+          "count": 4
+        },
+        {
+          "pool": "finding-reliable-answers",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "library-tools",
+          "count": 2
+        },
+        {
+          "pool": "finding-reliable-answers",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

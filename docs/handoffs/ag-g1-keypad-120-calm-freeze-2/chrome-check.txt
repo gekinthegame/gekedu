@@ -1,0 +1,34 @@
+ok   fast zero-timer/zero-skip, choice h=54px, single ten-frame (true), no count leak (true)
+ok   long hint chunked into 2 announces <=200 chars
+ok   1-tap choose-one auto-advances in fast
+ok   countPromptDots matrix 11/11
+ok   M1-L05 pond prompt suppresses ten-frame (calls=0)
+ok   M4-L06 labeled/empty prompt suppresses ten-frame (calls=0)
+ok   real key 4-2-Enter from default focus (#number) -> [{"number":42}]
+ok   Tab #key-1 + Enter preserves button click ({"v":"1","f":"key-1"}, sent=0)
+ok   from #key-1 (val=1), real 4-2-Enter transitions to #number -> [{"number":142}]
+ok   keypad tapped 0 -> {"number":0}
+ok   keypad tapped 21 -> {"number":21}
+ok   keypad tapped 99 -> {"number":99}
+ok   keypad tapped 100 -> {"number":100}
+ok   keypad tapped 120 -> {"number":120}
+ok   edge rules ok (05->5, back->, cap->123, empty->Tap digits first.)
+ok   vp 320x568 iw=320 scrollY=0 promptTop=79 ov=(0,0,0) min=94x54 dom>=18px limit=16px canvas=18src/5.8ren
+ok   real touch 320x568 submitted 120 once
+ok   vp 390x844 iw=390 scrollY=0 promptTop=74 ov=(0,0,0) min=101x54 dom>=18px limit=16px canvas=18src/7.1ren
+ok   real touch 390x844 submitted 120 once
+ok   vp 667x320 iw=667 scrollY=0 promptTop=77 ov=(0,0,0) min=101x54 dom>=18px limit=16px canvas=18src/12.1ren
+ok   real touch 667x320 submitted 120 once
+ok   vp 820x640 iw=820 scrollY=0 promptTop=77 ov=(-15,0,0) min=56x54 dom>=18px limit=16px canvas=18src/14.7ren
+ok   vp 1024x600 iw=1024 scrollY=0 promptTop=77 ov=(-15,0,0) min=73x54 dom>=18px limit=16px canvas=18src/18.5ren
+ok   vp 1280x800 iw=1280 scrollY=0 promptTop=77 ov=(0,0,0) min=88x54 dom>=18px limit=16px canvas=18src/22.1ren
+ok   choose-one 320x640 ov=(0,0) minH=67px
+ok   answers-first active for 6x59W long options
+ok   boss 0/2-reload: celebrate=false, reset=(boss:0,seen:0)
+ok   boss 1/2-rm: celebrate=false, reset=(boss:0,seen:0)
+ok   boss 1/2-mr: celebrate=false, reset=(boss:0,seen:0)
+ok   boss 2/2-resume: celebrate=true, reset=(boss:0,seen:0)
+ok   protocol bugs=0, frame errors=0
+ok   browser errors=0
+
+no problems

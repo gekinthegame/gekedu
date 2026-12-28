@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frontier &amp; Civics Mahjong Pairs — Grade 2 History &amp; Social Studies</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #21150D; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #332014; border-bottom: 2px solid #B45309;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #F59E0B; color: #21150D; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #472D1C; color: #F8FAFC; border: 1.5px solid #D97706; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .bar-btn:hover { background: #664028; }
+    .bar-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 2px; }
+    .bar-btn-active { background: #F59E0B; color: #21150D; border-color: #FDE68A; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .viewport-wrap { max-width: 1240px; margin: 8px auto 12px; padding: 0 12px; }
+    .stage {
+      position: relative; width: 100%; min-height: 590px; border-radius: 16px; overflow: hidden;
+      border: 3px solid #F59E0B; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #21150D url('../../themes/western-cowboys/v1/backdrop.webp') center/cover no-repeat;
+      padding: 16px; display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start;
+    }
+    .stage::before { content: ''; position: absolute; inset: 0; background: rgba(24, 15, 10, 0.74); pointer-events: none; }
+    .stage.calm { background-image: none; background-color: #0F172A; }
+    .stage > * { position: relative; z-index: 1; }
+    .side-panel {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #F59E0B; border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+    }
+    .side-panel img { width: 144px; height: 144px; border-radius: 14px; object-fit: cover; }
+    .guide-title { font-size: 18px; font-weight: 900; color: #FCD34D; }
+    .guide-msg { font-size: 14.5px; line-height: 1.45; font-weight: 700; color: #E2E8F0; min-height: 64px; }
+    .tool-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .tool-btn {
+      flex: 1 1 110px; border: 2px solid #F59E0B; background: #1E293B; color: #FDE68A;
+      border-radius: 10px; padding: 8px 10px; font-size: 13.5px; font-weight: 900; cursor: pointer;
+    }
+    .tool-btn:hover:not(:disabled) { background: #F59E0B; color: #0F172A; }
+    .board-panel {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #38BDF8; border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .pyramid-box { position: relative; width: 760px; max-width: 100%; height: 420px; margin: 0 auto; }
+    .tile-btn {
+      position: absolute; width: 170px; height: 112px; border-radius: 12px; border: 3px solid #0F172A;
+      padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center; cursor: pointer; font-family: inherit;
+      box-shadow: 0 7px 0 #94A3B8, 0 12px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+    .stage.calm .tile-btn { transition: none; box-shadow: 0 4px 0 #64748B; }
+    .tile-btn.term { background: #FEF3C7; color: #78350F; }
+    .tile-btn.match { background: #E0F2FE; color: #075985; }
+    .tile-btn.layer1 { z-index: 3; }
+    .tile-btn.layer0 { z-index: 1; }
+    .tile-btn.blocked { opacity: 0.48; filter: brightness(0.78); cursor: not-allowed; }
+    .tile-btn.free:hover { transform: translateY(-3px); border-color: #F59E0B; }
+    .stage.calm .tile-btn.free:hover { transform: none; }
+    .tile-btn.selected { border-color: #16A34A; box-shadow: 0 0 0 4px #4ADE80, 0 7px 0 #15803D; }
+    .tile-btn.hinted { border-color: #EC4899; box-shadow: 0 0 0 4px #F472B6, 0 7px 0 #BE185D; }
+    .tile-tag { font-size: 11px; font-weight: 900; text-transform: uppercase; opacity: 0.85; }
+    .tile-text { font-size: 14.5px; font-weight: 900; line-height: 1.25; }
+    .calm-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; width: 100%;
+    }
+    .calm-tile {
+      position: static; width: 100%; height: auto; min-height: 92px;
+    }
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.88);
+      display: none; align-items: center; justify-content: center; z-index: 8; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; color: #0F172A; border: 3px solid #F59E0B; border-radius: 16px;
+      padding: 22px 26px; max-width: 480px; width: 100%; text-align: center;
+    }
+    .modal-btn {
+      margin-top: 12px; border: 2px solid #0F172A; border-radius: 10px; padding: 10px 18px;
+      background: #0F766E; color: #FFFFFF; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #E2E8F0;
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">History · Style #16 Mahjong Solitaire</span>
+      <span>Frontier &amp; Civics Mahjong Pairs</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn bar-btn-active" id="deckBtn0">Maps &amp; Globe</button>
+      <button type="button" class="bar-btn" id="deckBtn1">Economics &amp; Trade</button>
+      <button type="button" class="bar-btn" id="deckBtn2">History &amp; Symbols</button>
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Pyramid</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="play-games-hub.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="stage" id="stage">
+      <aside class="side-panel">
+        <img id="guideImg" src="../../themes/western-cowboys/v1/guide-idle.png" alt="Sunny guide"/>
+        <div class="guide-title">Sunny · Clear Matching Pairs</div>
+        <div class="guide-msg" id="guideMsg">Click any two FREE tiles (bright &amp; open on left or right) that form a matching pair!</div>
+        <div id="pairStats" style="font-size:14px;font-weight:900;color:#93C5FD;">Pairs Left: 8 / 8</div>
+        <div class="tool-row">
+          <button type="button" class="tool-btn" id="hintBtn">Hint Glow</button>
+          <button type="button" class="tool-btn" id="shuffleBtn">Shuffle Open</button>
+        </div>
+      </aside>
+
+      <section class="board-panel" aria-label="Mahjong tile pyramid">
+        <div id="boardContainer" class="pyramid-box"></div>
+      </section>
+
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-card" id="modalCard"></div>
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <span>Keys: H hint · S shuffle remaining · P pause · C calm mode · N new pyramid · M mute</span>
+      <span>Grade 2 Social Studies · Maps, Economics, History &amp; U.S. Civics</span>
+    </div>
+  </main>
+
+  <script src="history-mahjong-pairs.js"></script>
+</body>
+</html>

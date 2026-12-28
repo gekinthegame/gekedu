@@ -1,0 +1,168 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-cs-m1-batch-1/candidate/content/lessons/grade-k/computer-science/m1-l01/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 52.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798081808-86648d52",
+    "single_hits": 5,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "which-part": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "which-kind-of-computer": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "what-is-it-for": {
+        "kind": "single",
+        "hits": 1,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.5
+      }
+    },
+    "flagged_pools": [
+      "which-part",
+      "which-kind-of-computer"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "which-part",
+        "qid": "c-part-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "which-kind-of-computer",
+        "qid": "c-kind-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 3,
+        "pool": "what-is-it-for",
+        "qid": "c-job-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 4,
+        "pool": "which-part",
+        "qid": "c-part-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 5,
+        "pool": "which-kind-of-computer",
+        "qid": "c-kind-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 6,
+        "pool": "what-is-it-for",
+        "qid": "c-job-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "which-part",
+        "qid": "c-part-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 8,
+        "pool": "which-kind-of-computer",
+        "qid": "c-kind-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "5/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['which-part', 'which-kind-of-computer']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798081861-d7ff9c85",
+    "elapsed_s": 82.4,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "parent_mission",
+        "issue": "The 'Parent Mission' section is empty (null). Although the student prompts and samples are factually sound and non-contradictory, the audit requires a materials/checklist validation in this section, which is absent."
+      }
+    ]
+  },
+  "status": "ok"
+}

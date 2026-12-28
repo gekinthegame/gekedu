@@ -1,0 +1,56 @@
+{
+  "protocol": {
+    "command": "node --test tests/unit/game-protocol.test.mjs",
+    "logSha256": "13e8eeeea77b3e18c663b68a640c7233840801c931d7d8e28b38ddeeb95fc8a7",
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "game-host": {
+    "command": "node --test tests/unit/*game*.test.mjs",
+    "logSha256": "f742a0b3e5623f4c2bc72fe395e68247f9e2e6b12fa77f0f01bf6458a6ae4b7d",
+    "tests": 54,
+    "pass": 44,
+    "fail": 10,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "serverStartupTimeouts": 8,
+    "testErrorsEnospc": 0
+  },
+  "game-serial": {
+    "command": "node --test --test-concurrency=1 tests/unit/*game*.test.mjs",
+    "logSha256": "acc6aafefaf46d1366c1b8ae1fa7bbd2c391f695885bf6eb14726f5613c1a833",
+    "tests": 54,
+    "pass": 54,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "npm-host": {
+    "command": "npm test",
+    "logSha256": "343dfcedbd0ce8b9faa4067a8202c424336a4a449a44d3a0e7c0cb52c7c33519",
+    "tests": 840,
+    "pass": 753,
+    "fail": 87,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "serverStartupTimeouts": 83,
+    "testErrorsEnospc": 3
+  },
+  "full-serial": {
+    "command": "node --test --test-concurrency=1 tests/unit/*.test.mjs tests/api/*.test.mjs",
+    "logSha256": "7befb59f2d368674f1de15e17be46f6c9408aa7ba73c7877a31aea11a9e2a38c",
+    "tests": 840,
+    "pass": 840,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

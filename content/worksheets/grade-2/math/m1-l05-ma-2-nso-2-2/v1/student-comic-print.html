@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skybridge Comics #4 — Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More &amp; 100 Less (Full-Color Comic Worksheet)</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #1E293B;
+    color: #0F172A;
+    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.42;
+    font-size: 10.6pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%);
+    border-bottom: 3px solid #FACC15;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toolbar a, .toolbar button {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12.5px;
+  }
+  .toolbar button.btn-color-print { background: #FACC15; color: #0F172A; }
+  .toolbar a.btn-bw-switch { background: #E2E8F0; color: #0F172A; }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFDF7;
+    background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    padding: 0.42in 0.48in;
+    border: 4px solid #0F172A;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+  .comic-masthead {
+    position: relative;
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.18) 1.6px, transparent 1.6px) 0 0 / 10px 10px,
+      linear-gradient(125deg, #0F2557 0%, #0284C7 56%, #F59E0B 100%);
+    border: 3.5px solid #0F172A;
+    box-shadow: 5px 5px 0 #0F172A;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .comic-hero-art {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+    background: radial-gradient(circle, #FEF08A 0%, rgba(254,240,138,0) 72%);
+    flex-shrink: 0;
+  }
+  .masthead-center { flex: 1; }
+  .issue-tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .issue-box {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 8.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transform: rotate(-1.2deg);
+  }
+  .std-pill-top {
+    background: #0F172A;
+    color: #67E8F9;
+    border: 1.5px solid #67E8F9;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 900;
+  }
+  .comic-masthead h1 {
+    margin: 2px 0 6px;
+    font-size: 15.5pt;
+    line-height: 1.14;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 #0F172A;
+  }
+  .student-name-bar {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    gap: 16px;
+    font-size: 9.5pt;
+    font-weight: 800;
+  }
+  .student-name-bar span { flex: 1; border-bottom: 1.8px dashed #64748B; padding-bottom: 1px; }
+  .comic-strip-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .strip-panel {
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 10px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .strip-p1 { background: linear-gradient(180deg, #EDE9FE 0%, #DDD6FE 100%); }
+  .strip-p2 { background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%); }
+  .strip-p3 { background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%); }
+  .panel-caption {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 1.8px solid #0F172A;
+    padding: 1px 6px;
+    font-size: 7.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-bottom: 5px;
+  }
+  .speech-bub {
+    background: #FFFFFF;
+    border: 2px solid #0F172A;
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    line-height: 1.28;
+    margin-bottom: 6px;
+  }
+  .panel-char-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .panel-char-row img { width: 50px; height: 50px; object-fit: contain; }
+  .sfx-burst {
+    background: #F43F5E;
+    color: #FFFFFF;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 8.5pt;
+    transform: rotate(-4deg);
+  }
+  .comic-section {
+    background: #FFFFFF;
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .section-allow-break { break-inside: auto; }
+  .sec-amber { border-top: 8px solid #F59E0B; }
+  .sec-blue  { border-top: 8px solid #2563EB; }
+  .sec-teal  { border-top: 8px solid #0D9488; }
+  .sec-purple{ border-top: 8px solid #7C3AED; }
+  .sec-rose  { border-top: 8px solid #E11D48; }
+  .caption-ribbon {
+    display: inline-block;
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 5px;
+    padding: 2px 9px;
+    font-size: 8.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  h2 { font-size: 13pt; font-weight: 900; color: #0F172A; margin: 2px 0 7px 0; }
+  h3 { font-size: 10.5pt; font-weight: 900; color: #1E3A8A; margin: 6px 0 3px 0; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .vocab-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin-top: 7px; font-size: 9.4pt; }
+  .vocab-card { background: #F0F9FF; border: 1.8px solid #0284C7; border-radius: 8px; padding: 5px 8px; }
+  .vocab-card strong { color: #0369A1; }
+  .example-card, .task-card {
+    background: #FFFFFF;
+    border: 2.2px solid #0F172A;
+    box-shadow: 3px 3px 0 #CBD5E1;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-top: 10px;
+    break-inside: avoid;
+  }
+  .example-card { background: #F8FAFC; border-left: 6px solid #2563EB; }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #EFF6FF;
+    border-bottom: 1.8px solid #BFDBFE;
+    margin: -9px -11px 7px -11px;
+    padding: 5px 11px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 900;
+    font-size: 10pt;
+    color: #1E3A8A;
+  }
+  .badge-std {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 7.8pt;
+    font-weight: 900;
+  }
+  .comic-clue { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .clue-avatar { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #0F172A; background: #DBEAFE; object-fit: cover; flex-shrink: 0; }
+  .clue-bubble { background: #FEF9C3; border: 1.8px solid #0F172A; border-radius: 10px; padding: 4px 9px; font-size: 9.3pt; font-weight: 700; color: #0F172A; flex: 1; }
+  .write-row { display: flex; align-items: flex-end; gap: 8px; margin-top: 8px; font-size: 9.6pt; font-weight: 800; }
+  .write-line {
+    flex: 1;
+    height: 27px;
+    background: #FFFBEB;
+    border-bottom: 2px solid #0F172A;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 13px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+  .compass-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 148px);
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    margin: 8px auto;
+    text-align: center;
+  }
+  .compass-box {
+    border: 2px solid #0F172A;
+    border-radius: 8px;
+    padding: 5px 7px;
+    background: #FFFBEB;
+    font-size: 8.8pt;
+    font-weight: 800;
+  }
+  .compass-center {
+    background: #DBEAFE;
+    border: 2.5px solid #1E3A8A;
+    font-size: 13pt;
+    font-weight: 900;
+    color: #0F172A;
+    padding: 8px 6px;
+  }
+  .chain-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-weight: 900;
+    font-size: 10pt;
+  }
+  .chain-blank {
+    display: inline-block;
+    min-width: 72px;
+    height: 28px;
+    background: #FFFBEB;
+    border: 2px solid #0F172A;
+    border-radius: 6px;
+  }
+  .choice-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin-top: 7px; font-size: 9.8pt; }
+  .choice-item {
+    background: #FFFBEB;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .square-box {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #0F172A;
+    background: #FFFFFF;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .cutout-box {
+    background: #F0FDF4;
+    border: 2.5px dashed #15803D;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+  .cutout-title { font-size: 8.8pt; font-weight: 900; color: #166534; margin-bottom: 4px; }
+  @page { size: letter portrait; margin: 0.4in; }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet { margin: 0; padding: 0.1in; max-width: none; box-shadow: none; border: 3px solid #0F172A; }
+  }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>&#127912; SKYBRIDGE COMICS · FULL-COLOR STUDENT EDITION</strong> — grade-2/math/m1-l05@v1 (Zero Answers on Sheet)</div>
+    <div class="toolbar-actions">
+      <a href="../../../../../../assets/previews/first-slice/play-skybridge-number-forge.html">&#127970; Play Skyscraper Climb</a>
+      <a class="btn-bw-switch" href="student-print.html">&#128424; Switch to Ink-Saver B&amp;W</a>
+      <a href="parent-guide-print.html">&#128273; Parent Guide &amp; Key</a>
+      <button type="button" class="btn-color-print" onclick="window.print()">&#127912; Print Color Comic Worksheet</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="comic-masthead">
+      <img class="comic-hero-art" src="../../../../../../assets/games/superheroes/v1/guide-dash.png" alt="Nova climbing the Storm-Spire Skyscraper"/>
+      <div class="masthead-center">
+        <div class="issue-tag-row">
+          <span class="issue-box">Skybridge Comics · Issue #4</span>
+          <span class="std-pill-top">Grade 2 Math · FL MA.2.NSO.2.2</span>
+          <span class="sfx-burst" style="background:#0284C7;">&plusmn;10 / &plusmn;100 CLIMB!</span>
+        </div>
+        <h1>Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More &amp; 100 Less</h1>
+        <div class="student-name-bar">
+          <span>Hero Name: </span>
+          <span style="max-width:190px;">Date: </span>
+        </div>
+      </div>
+      <img class="comic-hero-art" src="../../../../../../assets/previews/first-slice/minion-whirlwind-10.png" alt="Ten-Floor Whirlwind Minion"/>
+    </header>
+
+    <div class="comic-strip-3" role="region" aria-label="Opening Story Comic Strip">
+      <div class="strip-panel strip-p1">
+        <span class="panel-caption">Panel 1 · Skyscraper Lock!</span>
+        <div class="speech-bub">"My Storm Clouds &amp; Whirlwinds locked the 1,000-Floor Skyscraper with +10, -10, +100, and -100 floor shifts!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/boss-idle.png" alt="Static Storm Cloud"/>
+          <img src="../../../../../../assets/previews/first-slice/minion-cloud-100.png" alt="100 Storm Cloud"/>
+          <span class="sfx-burst">WHOOSH!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p2">
+        <span class="panel-caption">Panel 2 · Total-Tens Secret!</span>
+        <div class="speech-bub">"Ones NEVER change! And for 90s or 00s, read total tens: 294 is 29 tens + 1 ten = 30 tens (304)!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+          <span class="sfx-burst" style="background:#0284C7;">TOTAL TENS!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p3">
+        <span class="panel-caption">Panel 3 · Up the Tower!</span>
+        <div class="speech-bub">"And 10 less than 405 drops 40 tens to 39 tens = 395! Magno-Boots locked—let's climb to the summit!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/themes/superheroes/v2/guide-celebrate.png" alt="Nova cheering"/>
+          <span class="sfx-burst" style="background:#16A34A;">BOOST UP!</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="comic-section sec-amber">
+      <span class="caption-ribbon">Section 1 &amp; 2 · Goal, Vocabulary &amp; Three Skyscraper Rules</span>
+      <h2>Three Mental-Math Elevator Rules for &plusmn;10 and &plusmn;100!</h2>
+      <p><strong>My Goal:</strong> I can mentally find <strong>10 more</strong>, <strong>10 less</strong>, <strong>100 more</strong>, and <strong>100 less</strong> than any 3-digit number—including when tens cross into a new hundred!</p>
+      <div class="vocab-cards">
+        <div class="vocab-card"><strong>+100 / -100 (Hundreds Shift):</strong> Changes ONLY the hundreds digit! Tens and ones stay the exact same (<code>436 + 100 = 536</code>, <code>436 - 100 = 336</code>).</div>
+        <div class="vocab-card"><strong>+10 / -10 (Tens Shift):</strong> Adds or removes 1 ten. The ones digit NEVER changes (<code>436 + 10 = 446</code>, <code>436 - 10 = 426</code>).</div>
+        <div class="vocab-card"><strong>Century-Up (+10 on 9 Tens):</strong> Read total tens! <code>294</code> has <strong>29 tens</strong> and 4 ones &rarr; +1 ten makes <strong>30 tens</strong> and 4 ones = <code>304</code>!</div>
+        <div class="vocab-card"><strong>Century-Down (-10 on 0 Tens):</strong> Read total tens! <code>405</code> has <strong>40 tens</strong> and 5 ones &rarr; -1 ten makes <strong>39 tens</strong> and 5 ones = <code>395</code>!</div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-blue">
+      <span class="caption-ribbon">Section 3 · Worked Examples</span>
+      <h2>See How Nova &amp; Leo Climb Tricky Floors</h2>
+      <div class="example-card">
+        <strong>Worked Example 1 (Four-Way Compass Around 436):</strong> From <code>436</code>: <strong>100 more</strong> = <code>536</code> · <strong>100 less</strong> = <code>336</code> · <strong>10 more</strong> = <code>446</code> · <strong>10 less</strong> = <code>426</code>. Notice the <code>6</code> ones stays <code>6</code> every single time!
+      </div>
+      <div class="example-card">
+        <strong>Worked Example 2 (Crossing 90s &amp; 00s):</strong>
+        <strong>10 more than 294</strong>: 29 tens + 1 ten = 30 tens &rarr; <code>304</code>! &nbsp;&middot;&nbsp;
+        <strong>10 less than 405</strong>: 40 tens - 1 ten = 39 tens &rarr; <code>395</code>!
+      </div>
+      <div class="example-card">
+        <strong>Worked Example 3 (Climb Chain):</strong> Start at <code>382</code> &rarr; <code>+10</code> = <code>392</code> &rarr; <code>+10</code> = <code>402</code> &rarr; <code>+100</code> = <code>502</code> &rarr; <code>-10</code> = <code>492</code>!
+      </div>
+    </section>
+
+    <section class="comic-section sec-teal section-allow-break">
+      <span class="caption-ribbon">Section 4 · Guided Practice (Fading Clues)</span>
+      <h2>Climb With Leo's HQ Clues</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #1: Complete the Four-Way Skyscraper Compass for Floor <code>547</code></span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="comic-clue">
+          <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo clue"/>
+          <div class="clue-bubble">547 has 5 hundreds, 4 tens, and 7 ones. Keep the 7 ones in all four boxes!</div>
+        </div>
+        <div class="compass-grid">
+          <div></div>
+          <div class="compass-box">&#9650; 100 MORE (+100)<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9664; 10 LESS (-10)<div class="write-line"></div></div>
+          <div class="compass-box compass-center">FL 547</div>
+          <div class="compass-box">10 MORE (+10) &#9654;<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9660; 100 LESS (-100)<div class="write-line"></div></div>
+          <div></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #2: Century-Up Boost from Floor <code>396</code></span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="comic-clue">
+          <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo clue"/>
+          <div class="clue-bubble">396 has 39 tens and 6 ones. Adding 1 more ten makes 40 tens and 6 ones!</div>
+        </div>
+        <div class="write-row"><span>(a) 10 MORE than 396 =</span><div class="write-line"></div><span>(b) 100 MORE than 396 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #3: Century-Down Drop from Floor <code>603</code></span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <p style="font-size:9.3pt;font-style:italic;">Clue: Read 603 as 60 tens and 3 ones. What is 1 ten less than 60 tens?</p>
+        <div class="write-row"><span>(a) 10 LESS than 603 =</span><div class="write-line"></div><span>(b) 100 LESS than 603 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #4: Follow the 3-Jump Skyscraper Chain from Floor <code>275</code></span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="chain-row">
+          <span>275</span><span>&mdash;(+100)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(+10)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(-100)&rarr;</span><span class="chain-blank"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-purple section-allow-break">
+      <span class="caption-ribbon">Section 5 · Fresh Independent Practice</span>
+      <h2>Unlock All 8 Skyscraper Power Floors on Your Own!</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>1. Complete the Four-Way Skyscraper Compass for Floor <code>728</code></span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="compass-grid">
+          <div></div>
+          <div class="compass-box">&#9650; 100 MORE (+100)<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9664; 10 LESS (-10)<div class="write-line"></div></div>
+          <div class="compass-box compass-center">FL 728</div>
+          <div class="compass-box">10 MORE (+10) &#9654;<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9660; 100 LESS (-100)<div class="write-line"></div></div>
+          <div></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>2. Century-Up Shifts!</span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 10 MORE than 492 =</span><div class="write-line"></div><span>(b) 10 MORE than 799 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>3. Century-Down Shifts!</span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 10 LESS than 508 =</span><div class="write-line"></div><span>(b) 10 LESS than 300 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>4. Bottom &amp; Summit Boundary Floors!</span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 100 LESS than 164 =</span><div class="write-line"></div><span>(b) 100 MORE than 900 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>5. Complete the 4-Jump Skyscraper Climb Chain Starting at Floor <code>486</code></span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="chain-row">
+          <span>486</span><span>&mdash;(+10)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(+10)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(+100)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(-10)&rarr;</span><span class="chain-blank"></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>6. Which Elevator Button (<code>+10</code>, <code>-10</code>, <code>+100</code>, or <code>-100</code>) Moved Nova?</span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 641 &rarr; 741 :</span><div class="write-line"></div><span>(b) 513 &rarr; 503 :</span><div class="write-line"></div></div>
+        <div class="write-row"><span>(c) 804 &rarr; 794 :</span><div class="write-line"></div><span>(d) 359 &rarr; 259 :</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>7. Golden Sky-Ring Check: Check ALL Clues That Land on Floor <code>510</code>!</span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="choice-list">
+          <div class="choice-item"><span class="square-box"></span><span>A) 10 more than 500</span></div>
+          <div class="choice-item"><span class="square-box"></span><span>B) 100 less than 610</span></div>
+          <div class="choice-item"><span class="square-box"></span><span>C) 10 less than 520</span></div>
+          <div class="choice-item"><span class="square-box"></span><span>D) 100 more than 400</span></div>
+          <div class="choice-item"><span class="square-box"></span><span>E) 100 more than 410</span></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>8. Two-Step Rooftop Beacon! Start at Floor <code>695</code>: Climb 10 MORE, Then Drop 100 LESS</span><span class="badge-std">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>After Step 1 (10 more than 695):</span><div class="write-line"></div><span>Final Floor (100 less):</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-rose">
+      <span class="caption-ribbon">Section 6 · Apply, Explain &amp; Optional Rooftop Riddle</span>
+      <h2>Spot the Helper Drones' Mistake!</h2>
+      <p>Two helper drones tried to find <strong>10 MORE than <code>297</code></strong>. Drone A wrote <code>2,107</code> and Drone B wrote <code>207</code>. Write the true floor number and explain using tens and hundreds why both drones are wrong!</p>
+      <div class="write-row"><span>True number that is 10 more than 297:</span><div class="write-line" style="max-width:160px;"></div></div>
+      <div class="write-row"><span>Why:</span><div class="write-line"></div></div>
+      <div class="write-row"><div class="write-line"></div></div>
+
+      <div class="cutout-box">
+        <div class="cutout-title">&#9733; Optional Rooftop Riddle (Just for Fun!)</div>
+        <p style="font-size:9.3pt;"><em>"I am a 3-digit Skyscraper floor. <strong>10 MORE</strong> than me is Floor <strong>504</strong>. What floor am I, and what number is <strong>100 MORE</strong> than me?"</em></p>
+        <div class="write-row"><span>Mystery Floor =</span><div class="write-line"></div><span>100 MORE than me =</span><div class="write-line"></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l03/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 94.3,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798057798-0e083c23",
+    "single_hits": 1,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "best-way-to-find-out": {
+        "kind": "single",
+        "hits": 0,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.0
+      },
+      "who-observed-with-care": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "what-was-learned": {
+        "kind": "single",
+        "hits": 0,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "best-way-to-find-out",
+        "qid": "c-find-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "who-observed-with-care",
+        "qid": "c-who-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 3,
+        "pool": "what-was-learned",
+        "qid": "c-learn-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "best-way-to-find-out",
+        "qid": "c-find-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "who-observed-with-care",
+        "qid": "c-who-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "what-was-learned",
+        "qid": "c-learn-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "best-way-to-find-out",
+        "qid": "c-find-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "who-observed-with-care",
+        "qid": "c-who-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "1/8 single hits (chance 2.67), 0/0 multi hits, flagged: none"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798057892-7511675a",
+    "elapsed_s": 42.2,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-cs-m1-l04-l06-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l04/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 101.4,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798083742-c41c4a6e",
+    "single_hits": 5,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "which-rule-was-forgotten": {
+        "kind": "single",
+        "hits": 0,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.0
+      },
+      "what-to-do": {
+        "kind": "single",
+        "hits": 3,
+        "total": 3,
+        "invalid": 0,
+        "rate": 1.0
+      },
+      "why-we-do-it": {
+        "kind": "single",
+        "hits": 2,
+        "total": 2,
+        "invalid": 0,
+        "rate": 1.0
+      }
+    },
+    "flagged_pools": [
+      "what-to-do",
+      "why-we-do-it"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "which-rule-was-forgotten",
+        "qid": "c-rule-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "what-to-do",
+        "qid": "c-do-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 3,
+        "pool": "why-we-do-it",
+        "qid": "c-why-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 4,
+        "pool": "which-rule-was-forgotten",
+        "qid": "c-rule-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "what-to-do",
+        "qid": "c-do-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 6,
+        "pool": "why-we-do-it",
+        "qid": "c-why-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 7,
+        "pool": "which-rule-was-forgotten",
+        "qid": "c-rule-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "what-to-do",
+        "qid": "c-do-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      }
+    ],
+    "summary": "5/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['what-to-do', 'why-we-do-it']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798083844-c5febb36",
+    "elapsed_s": 116.2,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "ae1",
+        "issue": "The prompt ends with an incomplete sentence ('Four:'), requiring completion."
+      },
+      {
+        "where": "ext1",
+        "issue": "The required materials (e.g., paper, drawing tools) for the poster activity are unlisted in the parent mission materials section."
+      }
+    ]
+  },
+  "status": "ok"
+}

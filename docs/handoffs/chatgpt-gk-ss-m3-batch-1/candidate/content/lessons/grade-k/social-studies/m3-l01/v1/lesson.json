@@ -1,0 +1,869 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/social-studies/m3-l01",
+  "version": 1,
+  "grade": 0,
+  "subject": "social-studies",
+  "map": 3,
+  "position": 1,
+  "title": "Before the Bell, After Lunch",
+  "skillId": "gk.social-studies.a.time_words",
+  "standard": "social-studies/SS.K.A.3.1",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Nora listens for the bell. I can tell what happened before and after a school event and how something changed."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Ask a helper to read the events slowly. Use three objects to stand for the events and move them as you listen."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Before means earlier. After means later. Find the event we are talking about first. A single event can be after one thing and before another."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "To describe a change, say how something was at first. Then tell how it was later."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "First we drew, then the bell rang, then we ate. The bell rang after drawing but before lunch."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Before lunch our class bowl was full of apples. After lunch it was empty. We ate the apples."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "We read, sang and packed in order. What came between reading and packing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "packing"
+          }
+        ]
+      },
+      "hint": "Find the middle event."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Art came before music. Which came earlier?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "same time"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      },
+      "hint": "What does before tell us?"
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "We ate after recess. What came later?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "eating"
+          },
+          {
+            "id": "o2",
+            "label": "recess"
+          },
+          {
+            "id": "o3",
+            "label": "same time"
+          }
+        ]
+      },
+      "hint": "What does after tell us?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "At first the board was blank. Later it had a drawing. What changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a picture vanished"
+          },
+          {
+            "id": "o2",
+            "label": "a picture appeared"
+          },
+          {
+            "id": "o3",
+            "label": "it stayed blank"
+          }
+        ]
+      },
+      "hint": "Compare the two times."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "First a story, then math, then play. What came just after math?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "math"
+          },
+          {
+            "id": "o2",
+            "label": "play"
+          },
+          {
+            "id": "o3",
+            "label": "a story"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "We washed before snack. What came second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "washing"
+          },
+          {
+            "id": "o2",
+            "label": "both"
+          },
+          {
+            "id": "o3",
+            "label": "snack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "The door was open. Then it shut. What was it like earlier?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "open"
+          },
+          {
+            "id": "o2",
+            "label": "shut"
+          },
+          {
+            "id": "o3",
+            "label": "gone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "We lined up after art. Which came first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lining up"
+          },
+          {
+            "id": "o2",
+            "label": "both"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A tower was short. Now it is tall. How did it change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stayed short"
+          },
+          {
+            "id": "o2",
+            "label": "grew taller"
+          },
+          {
+            "id": "o3",
+            "label": "got shorter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "We sang before lunch and rested after lunch. What came in the middle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lunch"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "rest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Tell three things your class did. Say what happened before and after the middle event. What changed? A helper can write.",
+      "data": {}
+    },
+    {
+      "id": "check-order-1",
+      "type": "choose-one",
+      "prompt": "Class order. music, story time, rest. What was just after music?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rest"
+          },
+          {
+            "id": "o2",
+            "label": "story time"
+          },
+          {
+            "id": "o3",
+            "label": "music"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-2",
+      "type": "choose-one",
+      "prompt": "Class order. reading, snack, math. What was just after reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "math"
+          },
+          {
+            "id": "o3",
+            "label": "snack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-3",
+      "type": "choose-one",
+      "prompt": "Class order. play, cleanup, writing. What was just before writing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cleanup"
+          },
+          {
+            "id": "o2",
+            "label": "play"
+          },
+          {
+            "id": "o3",
+            "label": "writing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-4",
+      "type": "choose-one",
+      "prompt": "Class order. lunch, recess, art. What was just before recess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "art"
+          },
+          {
+            "id": "o2",
+            "label": "lunch"
+          },
+          {
+            "id": "o3",
+            "label": "recess"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-5",
+      "type": "choose-one",
+      "prompt": "Class order. story time, rest, music. What was just after rest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "story time"
+          },
+          {
+            "id": "o2",
+            "label": "rest"
+          },
+          {
+            "id": "o3",
+            "label": "music"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-6",
+      "type": "choose-one",
+      "prompt": "Class order. recess, art, lunch. What was just before lunch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lunch"
+          },
+          {
+            "id": "o2",
+            "label": "recess"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-7",
+      "type": "choose-one",
+      "prompt": "Class order. snack, math, reading. What was just after math?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "math"
+          },
+          {
+            "id": "o2",
+            "label": "reading"
+          },
+          {
+            "id": "o3",
+            "label": "snack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-8",
+      "type": "choose-one",
+      "prompt": "Class order. cleanup, writing, play. What was just after writing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cleanup"
+          },
+          {
+            "id": "o2",
+            "label": "writing"
+          },
+          {
+            "id": "o3",
+            "label": "play"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-9",
+      "type": "choose-one",
+      "prompt": "Class order. writing, play, cleanup. What was just before play?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cleanup"
+          },
+          {
+            "id": "o2",
+            "label": "writing"
+          },
+          {
+            "id": "o3",
+            "label": "play"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-10",
+      "type": "choose-one",
+      "prompt": "Class order. art, lunch, recess. What was just after lunch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "recess"
+          },
+          {
+            "id": "o2",
+            "label": "lunch"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-11",
+      "type": "choose-one",
+      "prompt": "Class order. math, reading, snack. What was just before reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "math"
+          },
+          {
+            "id": "o2",
+            "label": "reading"
+          },
+          {
+            "id": "o3",
+            "label": "snack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-order-12",
+      "type": "choose-one",
+      "prompt": "Class order. rest, music, story time. What was just before music?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rest"
+          },
+          {
+            "id": "o2",
+            "label": "music"
+          },
+          {
+            "id": "o3",
+            "label": "story time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-1",
+      "type": "choose-one",
+      "prompt": "The art board was partly painted before class, fully painted in class and blank after class. How was it during class?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fully painted"
+          },
+          {
+            "id": "o2",
+            "label": "partly painted"
+          },
+          {
+            "id": "o3",
+            "label": "blank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-2",
+      "type": "choose-one",
+      "prompt": "The door was closed before class, half open in class and wide open after class. How was it during class?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "closed"
+          },
+          {
+            "id": "o2",
+            "label": "half open"
+          },
+          {
+            "id": "o3",
+            "label": "wide open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-3",
+      "type": "choose-one",
+      "prompt": "The cup was empty before class, half full in class and full after class. How was it during class?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "full"
+          },
+          {
+            "id": "o2",
+            "label": "empty"
+          },
+          {
+            "id": "o3",
+            "label": "half full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-4",
+      "type": "choose-one",
+      "prompt": "The cup was empty before class, half full in class and full after class. How was it at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "empty"
+          },
+          {
+            "id": "o2",
+            "label": "full"
+          },
+          {
+            "id": "o3",
+            "label": "half full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-5",
+      "type": "choose-one",
+      "prompt": "The block tower was tall before class, short in class and medium height after class. How was it during class?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "short"
+          },
+          {
+            "id": "o2",
+            "label": "medium height"
+          },
+          {
+            "id": "o3",
+            "label": "tall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-6",
+      "type": "choose-one",
+      "prompt": "The door was closed before class, half open in class and wide open after class. How was it at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half open"
+          },
+          {
+            "id": "o2",
+            "label": "wide open"
+          },
+          {
+            "id": "o3",
+            "label": "closed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-7",
+      "type": "choose-one",
+      "prompt": "The block tower was tall before class, short in class and medium height after class. How was it at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "short"
+          },
+          {
+            "id": "o2",
+            "label": "tall"
+          },
+          {
+            "id": "o3",
+            "label": "medium height"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-8",
+      "type": "choose-one",
+      "prompt": "The art board was partly painted before class, fully painted in class and blank after class. How was it at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blank"
+          },
+          {
+            "id": "o2",
+            "label": "partly painted"
+          },
+          {
+            "id": "o3",
+            "label": "fully painted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-9",
+      "type": "choose-one",
+      "prompt": "The door was closed before class, half open in class and wide open after class. How was it at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wide open"
+          },
+          {
+            "id": "o2",
+            "label": "half open"
+          },
+          {
+            "id": "o3",
+            "label": "closed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-10",
+      "type": "choose-one",
+      "prompt": "The cup was empty before class, half full in class and full after class. How was it at the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half full"
+          },
+          {
+            "id": "o2",
+            "label": "empty"
+          },
+          {
+            "id": "o3",
+            "label": "full"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-11",
+      "type": "choose-one",
+      "prompt": "The art board was partly painted before class, fully painted in class and blank after class. How was it at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fully painted"
+          },
+          {
+            "id": "o2",
+            "label": "partly painted"
+          },
+          {
+            "id": "o3",
+            "label": "blank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-change-12",
+      "type": "choose-one",
+      "prompt": "The block tower was tall before class, short in class and medium height after class. How was it at the start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "short"
+          },
+          {
+            "id": "o2",
+            "label": "tall"
+          },
+          {
+            "id": "o3",
+            "label": "medium height"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "order": [
+      "check-order-1",
+      "check-order-2",
+      "check-order-3",
+      "check-order-4",
+      "check-order-5",
+      "check-order-6",
+      "check-order-7",
+      "check-order-8",
+      "check-order-9",
+      "check-order-10",
+      "check-order-11",
+      "check-order-12"
+    ],
+    "change": [
+      "check-change-1",
+      "check-change-2",
+      "check-change-3",
+      "check-change-4",
+      "check-change-5",
+      "check-change-6",
+      "check-change-7",
+      "check-change-8",
+      "check-change-9",
+      "check-change-10",
+      "check-change-11",
+      "check-change-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "order",
+          "count": 4
+        },
+        {
+          "pool": "change",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "order",
+          "count": 2
+        },
+        {
+          "pool": "change",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

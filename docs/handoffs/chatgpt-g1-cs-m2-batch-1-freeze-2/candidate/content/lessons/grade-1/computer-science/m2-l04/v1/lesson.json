@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m2-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 2,
+  "position": 4,
+  "title": "Two Doors on the Desktop",
+  "skillId": "g1.computer-science.co.desktop_tools",
+  "standard": "computer-science/SC.1.CO.1.9",
+  "prerequisites": [
+    "computer-science/SC.1.CO.1.8"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can start a practice session and use two apps for different jobs."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "With a grown-up, use a pretend sign-in on a practice computer. After sign-in, the desktop shows tools. Pick an app icon to open that tool."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "A writing app lets you type. A drawing app lets you make lines and shapes. Try one job in each. With help, close the apps and sign out of the practice session."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Cosmo uses the teacher’s toy sign-in. On the desktop, Cosmo opens the writing app and types sun."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Cosmo returns to the desktop and opens the drawing app. Cosmo draws a circle with rays. The tools do different jobs."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "For the van project, what does choosing a tool icon on the desktop do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work inside an app"
+          },
+          {
+            "id": "o2",
+            "label": "Open an app"
+          },
+          {
+            "id": "o3",
+            "label": "End the practice session"
+          }
+        ]
+      },
+      "hint": "Think of the place to start, the tool to open and the job inside it."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Which app has a brush to sketch the whiskers on a cat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Writing app"
+          },
+          {
+            "id": "o2",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "Training sign-in"
+          }
+        ]
+      },
+      "hint": "Think of the place to start, the tool to open and the job inside it."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Before the desktop appears for the cat task, where does the toy user start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Training sign-in"
+          },
+          {
+            "id": "o2",
+            "label": "Writing app"
+          },
+          {
+            "id": "o3",
+            "label": "Drawing app"
+          }
+        ]
+      },
+      "hint": "Think of the place to start, the tool to open and the job inside it."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "On the desktop, which app is made for typing the word cat in a sentence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Training sign-in"
+          },
+          {
+            "id": "o2",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "Writing app"
+          }
+        ]
+      },
+      "hint": "Think of the place to start, the tool to open and the job inside it."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "For the van picture, what kind of step is adding the wheels with a brush?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work inside an app"
+          },
+          {
+            "id": "o2",
+            "label": "Open an app"
+          },
+          {
+            "id": "o3",
+            "label": "End the practice session"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Both van tasks are done and closed. What does signing out with help do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open an app"
+          },
+          {
+            "id": "o2",
+            "label": "Work inside an app"
+          },
+          {
+            "id": "o3",
+            "label": "End the practice session"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "For the cat project, what does choosing a tool icon on the desktop do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "End the practice session"
+          },
+          {
+            "id": "o2",
+            "label": "Open an app"
+          },
+          {
+            "id": "o3",
+            "label": "Work inside an app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Which app has a brush to sketch the wheels on a van?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Writing app"
+          },
+          {
+            "id": "o2",
+            "label": "Training sign-in"
+          },
+          {
+            "id": "o3",
+            "label": "Drawing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "On the desktop, which app is made for typing the word van in a sentence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Training sign-in"
+          },
+          {
+            "id": "o2",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "Writing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Before the desktop appears for the van task, where does the toy user start?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o2",
+            "label": "Training sign-in"
+          },
+          {
+            "id": "o3",
+            "label": "Writing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Both cat tasks are done and closed. What does signing out with help do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "End the practice session"
+          },
+          {
+            "id": "o2",
+            "label": "Open an app"
+          },
+          {
+            "id": "o3",
+            "label": "Work inside an app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "For the cat picture, what kind of step is adding the whiskers with a brush?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work inside an app"
+          },
+          {
+            "id": "o2",
+            "label": "Open an app"
+          },
+          {
+            "id": "o3",
+            "label": "End the practice session"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "With permission and a helper, use a pretend sign-in on a practice computer. Open two apps from the desktop. Type a word in one and draw its picture in the other. Show each result. Finish with your helper.",
+      "data": {}
+    },
+    {
+      "id": "check-m2-l04-1",
+      "type": "choose-one",
+      "prompt": "You have signed in for the tree job. From the desktop, how do you launch an app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Make a mark inside the tool"
+          },
+          {
+            "id": "o2",
+            "label": "Use the toy sign-in"
+          },
+          {
+            "id": "o3",
+            "label": "Open a tool icon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-2",
+      "type": "choose-one",
+      "prompt": "The tree job starts at the practice welcome page. How can you reach the desktop with help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open a tool icon"
+          },
+          {
+            "id": "o2",
+            "label": "Use the toy sign-in"
+          },
+          {
+            "id": "o3",
+            "label": "Make a mark inside the tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-3",
+      "type": "choose-one",
+      "prompt": "Your paint tool is open. How do you begin a picture of the tree without leaving the tool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Make a mark inside the tool"
+          },
+          {
+            "id": "o2",
+            "label": "Open a tool icon"
+          },
+          {
+            "id": "o3",
+            "label": "Use the toy sign-in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-4",
+      "type": "choose-one",
+      "prompt": "The tree page is complete. All apps are closed. How can you end the toy session?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sign out with help"
+          },
+          {
+            "id": "o2",
+            "label": "Pick the brush"
+          },
+          {
+            "id": "o3",
+            "label": "Press letter keys"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-5",
+      "type": "choose-one",
+      "prompt": "For the same tree page, the writing app is ready. How can you enter a title?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sign out with help"
+          },
+          {
+            "id": "o2",
+            "label": "Press letter keys"
+          },
+          {
+            "id": "o3",
+            "label": "Pick the brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-6",
+      "type": "choose-one",
+      "prompt": "For a tree page, the art app is ready. How can you start drawing the branches by hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Press letter keys"
+          },
+          {
+            "id": "o2",
+            "label": "Sign out with help"
+          },
+          {
+            "id": "o3",
+            "label": "Pick the brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-7",
+      "type": "choose-one",
+      "prompt": "A student draws a tree and opens a writing tool but leaves it blank. What is done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Only the words"
+          },
+          {
+            "id": "o3",
+            "label": "Only the picture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-8",
+      "type": "choose-one",
+      "prompt": "A student types a title and sketches a tree with branches. Which parts are done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Only the picture"
+          },
+          {
+            "id": "o3",
+            "label": "Only the words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-9",
+      "type": "choose-one",
+      "prompt": "A student types a tree caption but leaves the drawing page empty. Which part is done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Only the picture"
+          },
+          {
+            "id": "o3",
+            "label": "Only the words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-10",
+      "type": "choose-one",
+      "prompt": "For a tree job, where can you paint the branches in the art app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The drawing canvas"
+          },
+          {
+            "id": "o2",
+            "label": "The desktop"
+          },
+          {
+            "id": "o3",
+            "label": "The writing page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-11",
+      "type": "choose-one",
+      "prompt": "The tree job needs a second app. Where can you find its launch icon after signing in, before opening either tool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The drawing canvas"
+          },
+          {
+            "id": "o2",
+            "label": "The desktop"
+          },
+          {
+            "id": "o3",
+            "label": "The writing page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-12",
+      "type": "choose-one",
+      "prompt": "For a tree job, where can you type a sentence in the word processor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The desktop"
+          },
+          {
+            "id": "o2",
+            "label": "The writing page"
+          },
+          {
+            "id": "o3",
+            "label": "The drawing canvas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-13",
+      "type": "choose-one",
+      "prompt": "The tent job starts at the practice welcome page. How can you reach the desktop with help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Make a mark inside the tool"
+          },
+          {
+            "id": "o2",
+            "label": "Open a tool icon"
+          },
+          {
+            "id": "o3",
+            "label": "Use the toy sign-in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-14",
+      "type": "choose-one",
+      "prompt": "You have signed in for the tent job. From the desktop, how do you launch an app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Use the toy sign-in"
+          },
+          {
+            "id": "o2",
+            "label": "Open a tool icon"
+          },
+          {
+            "id": "o3",
+            "label": "Make a mark inside the tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-15",
+      "type": "choose-one",
+      "prompt": "Your paint tool is open. How do you begin a picture of the tent without leaving the tool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open a tool icon"
+          },
+          {
+            "id": "o2",
+            "label": "Make a mark inside the tool"
+          },
+          {
+            "id": "o3",
+            "label": "Use the toy sign-in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-16",
+      "type": "choose-one",
+      "prompt": "For the same tent page, the writing app is ready. How can you enter a title?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick the brush"
+          },
+          {
+            "id": "o2",
+            "label": "Sign out with help"
+          },
+          {
+            "id": "o3",
+            "label": "Press letter keys"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-17",
+      "type": "choose-one",
+      "prompt": "The tent page is complete. All apps are closed. How can you end the toy session?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sign out with help"
+          },
+          {
+            "id": "o2",
+            "label": "Press letter keys"
+          },
+          {
+            "id": "o3",
+            "label": "Pick the brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-18",
+      "type": "choose-one",
+      "prompt": "For a tent page, the art app is ready. How can you start drawing the poles by hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pick the brush"
+          },
+          {
+            "id": "o2",
+            "label": "Press letter keys"
+          },
+          {
+            "id": "o3",
+            "label": "Sign out with help"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-19",
+      "type": "choose-one",
+      "prompt": "A student types a tent caption but leaves the drawing page empty. Which part is done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Only the picture"
+          },
+          {
+            "id": "o3",
+            "label": "Only the words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-20",
+      "type": "choose-one",
+      "prompt": "A student draws a tent and opens a writing tool but leaves it blank. What is done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the words"
+          },
+          {
+            "id": "o2",
+            "label": "Only the picture"
+          },
+          {
+            "id": "o3",
+            "label": "Both parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-21",
+      "type": "choose-one",
+      "prompt": "A student types a title and sketches a tent with poles. Which parts are done?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Only the words"
+          },
+          {
+            "id": "o3",
+            "label": "Only the picture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-22",
+      "type": "choose-one",
+      "prompt": "For a tent job, where can you paint the poles in the art app?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The desktop"
+          },
+          {
+            "id": "o2",
+            "label": "The writing page"
+          },
+          {
+            "id": "o3",
+            "label": "The drawing canvas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-23",
+      "type": "choose-one",
+      "prompt": "For a tent job, where can you type a sentence in the word processor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The writing page"
+          },
+          {
+            "id": "o2",
+            "label": "The drawing canvas"
+          },
+          {
+            "id": "o3",
+            "label": "The desktop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-24",
+      "type": "choose-one",
+      "prompt": "The tent job needs a second app. Where can you find its launch icon after signing in, before opening either tool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The writing page"
+          },
+          {
+            "id": "o2",
+            "label": "The desktop"
+          },
+          {
+            "id": "o3",
+            "label": "The drawing canvas"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m2-l04-1",
+      "check-m2-l04-2",
+      "check-m2-l04-3",
+      "check-m2-l04-4",
+      "check-m2-l04-5",
+      "check-m2-l04-6"
+    ],
+    "try-b": [
+      "check-m2-l04-7",
+      "check-m2-l04-8",
+      "check-m2-l04-9",
+      "check-m2-l04-10",
+      "check-m2-l04-11",
+      "check-m2-l04-12"
+    ],
+    "try-c": [
+      "check-m2-l04-13",
+      "check-m2-l04-14",
+      "check-m2-l04-15",
+      "check-m2-l04-16",
+      "check-m2-l04-17",
+      "check-m2-l04-18"
+    ],
+    "try-d": [
+      "check-m2-l04-19",
+      "check-m2-l04-20",
+      "check-m2-l04-21",
+      "check-m2-l04-22",
+      "check-m2-l04-23",
+      "check-m2-l04-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

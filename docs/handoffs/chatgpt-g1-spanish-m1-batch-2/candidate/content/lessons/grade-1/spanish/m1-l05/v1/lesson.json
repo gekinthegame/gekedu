@@ -1,0 +1,981 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/spanish/m1-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "spanish",
+  "map": 1,
+  "position": 5,
+  "title": "Simón dice: Following Two-Step Directions",
+  "skillId": "g1.spanish.nm.follow_directions",
+  "standard": "spanish/WL.K12.NM.1.6",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "culture-mexico",
+    "version": 1,
+    "manifestSha256": "5332a0f8033dc920b8c21ba7f9ed89019de831073f92b8f53027060a51e9763b"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "I can follow two short Spanish directions in order."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Draw three cards, a sun with rays, a crescent moon and a flower. Put all three in reach. A helper can move them for you."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Listen for an action and a picture on each side of y luego. In our game every turn counts."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "mira [MEE-rah]",
+        "meaning": "look at"
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "toca [TOH-kah]",
+        "meaning": "touch"
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "señala [seh-NYAH-lah]",
+        "meaning": "point to"
+      },
+      {
+        "id": "word-4",
+        "kind": "vocabulary",
+        "term": "el sol [ehl SOHL]",
+        "meaning": "the sun"
+      },
+      {
+        "id": "word-5",
+        "kind": "vocabulary",
+        "term": "la luna [lah LOO-nah]",
+        "meaning": "the moon"
+      },
+      {
+        "id": "word-6",
+        "kind": "vocabulary",
+        "term": "la flor [lah FLOHR]",
+        "meaning": "the flower"
+      },
+      {
+        "id": "word-7",
+        "kind": "vocabulary",
+        "term": "y luego [ee LWEH-goh]",
+        "meaning": "and then"
+      },
+      {
+        "id": "word-8",
+        "kind": "vocabulary",
+        "term": "Simón dice [see-MOHN DEE-seh]",
+        "meaning": "Simon says"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Mateo hears “Mira el sol y luego toca la flor.” He looks at the sun first. Then he touches the flower."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Now switch the actions. Toca el sol y luego mira la flor means touch the sun and then look at the flower."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which move is this? “señala”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "touch"
+          },
+          {
+            "id": "o2",
+            "label": "look"
+          },
+          {
+            "id": "o3",
+            "label": "point"
+          }
+        ]
+      },
+      "hint": "Find one action on each side of y luego."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Which move is this? “toca”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "touch"
+          },
+          {
+            "id": "o2",
+            "label": "look"
+          },
+          {
+            "id": "o3",
+            "label": "point"
+          }
+        ]
+      },
+      "hint": "Find one action on each side of y luego."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Choose a picture. “la luna”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "flower"
+          },
+          {
+            "id": "o2",
+            "label": "moon"
+          },
+          {
+            "id": "o3",
+            "label": "sun"
+          }
+        ]
+      },
+      "hint": "Find one action on each side of y luego."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Choose a picture. “la flor”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "flower"
+          },
+          {
+            "id": "o2",
+            "label": "moon"
+          },
+          {
+            "id": "o3",
+            "label": "sun"
+          }
+        ]
+      },
+      "hint": "Find one action on each side of y luego."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Choose a picture. “el sol”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "moon"
+          },
+          {
+            "id": "o2",
+            "label": "sun"
+          },
+          {
+            "id": "o3",
+            "label": "flower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Which move is this? “mira”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point"
+          },
+          {
+            "id": "o2",
+            "label": "touch"
+          },
+          {
+            "id": "o3",
+            "label": "look"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Find the whole action. “Toca la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Point to the sun."
+          },
+          {
+            "id": "o2",
+            "label": "Look at the moon."
+          },
+          {
+            "id": "o3",
+            "label": "Touch the flower."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Find the whole action. “Señala el sol.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look at the moon."
+          },
+          {
+            "id": "o2",
+            "label": "Touch the flower."
+          },
+          {
+            "id": "o3",
+            "label": "Point to the sun."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Which pair comes in this order? “flor y luego luna”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "flower then moon"
+          },
+          {
+            "id": "o2",
+            "label": "sun then flower"
+          },
+          {
+            "id": "o3",
+            "label": "moon then sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Find the whole action. “Mira la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Point to the sun."
+          },
+          {
+            "id": "o2",
+            "label": "Look at the moon."
+          },
+          {
+            "id": "o3",
+            "label": "Touch the flower."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Which pair comes in this order? “sol y luego flor”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun then flower"
+          },
+          {
+            "id": "o2",
+            "label": "flower then moon"
+          },
+          {
+            "id": "o3",
+            "label": "moon then sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Which pair comes in this order? “luna y luego sol”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun then flower"
+          },
+          {
+            "id": "o2",
+            "label": "moon then sun"
+          },
+          {
+            "id": "o3",
+            "label": "flower then moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Put the words away. Let a fluent helper say two actions with the picture cards. Show both in order. Try again with a different order.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l05-1",
+      "type": "choose-one",
+      "prompt": "Which picture comes first? “Señala la luna y luego mira la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "flower"
+          },
+          {
+            "id": "o2",
+            "label": "sun"
+          },
+          {
+            "id": "o3",
+            "label": "moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-2",
+      "type": "choose-one",
+      "prompt": "What do you do last? “Mira el sol y luego señala la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look."
+          },
+          {
+            "id": "o2",
+            "label": "Touch."
+          },
+          {
+            "id": "o3",
+            "label": "Point."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-3",
+      "type": "choose-one",
+      "prompt": "What do you do last? “Señala el sol y luego toca la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look."
+          },
+          {
+            "id": "o2",
+            "label": "Touch."
+          },
+          {
+            "id": "o3",
+            "label": "Point."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-4",
+      "type": "choose-one",
+      "prompt": "Which picture comes first? “Toca el sol y luego mira la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "moon"
+          },
+          {
+            "id": "o2",
+            "label": "sun"
+          },
+          {
+            "id": "o3",
+            "label": "flower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-5",
+      "type": "choose-one",
+      "prompt": "Which picture comes first? “Mira la flor y luego toca el sol.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "flower"
+          },
+          {
+            "id": "o2",
+            "label": "sun"
+          },
+          {
+            "id": "o3",
+            "label": "moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-6",
+      "type": "choose-one",
+      "prompt": "What do you do last? “Toca el sol y luego mira la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look."
+          },
+          {
+            "id": "o2",
+            "label": "Touch."
+          },
+          {
+            "id": "o3",
+            "label": "Point."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-7",
+      "type": "choose-one",
+      "prompt": "Which Spanish start fits? “First look at the moon.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Señala la luna."
+          },
+          {
+            "id": "o2",
+            "label": "Toca la luna."
+          },
+          {
+            "id": "o3",
+            "label": "Mira la luna."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-8",
+      "type": "choose-one",
+      "prompt": "Show the two touches in order. “Toca la flor y luego toca el sol.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "flower, sun"
+          },
+          {
+            "id": "o2",
+            "label": "sun, flower"
+          },
+          {
+            "id": "o3",
+            "label": "sun, moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-9",
+      "type": "choose-one",
+      "prompt": "Which Spanish start fits? “First touch the moon.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Señala la luna."
+          },
+          {
+            "id": "o2",
+            "label": "Mira la luna."
+          },
+          {
+            "id": "o3",
+            "label": "Toca la luna."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-10",
+      "type": "choose-one",
+      "prompt": "Show the two touches in order. “Toca el sol y luego toca la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun, moon"
+          },
+          {
+            "id": "o2",
+            "label": "sun, flower"
+          },
+          {
+            "id": "o3",
+            "label": "flower, sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-11",
+      "type": "choose-one",
+      "prompt": "Show the two touches in order. “Toca el sol y luego toca la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun, moon"
+          },
+          {
+            "id": "o2",
+            "label": "flower, sun"
+          },
+          {
+            "id": "o3",
+            "label": "sun, flower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-12",
+      "type": "choose-one",
+      "prompt": "Which Spanish start fits? “First point to the moon.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mira la luna."
+          },
+          {
+            "id": "o2",
+            "label": "Señala la luna."
+          },
+          {
+            "id": "o3",
+            "label": "Toca la luna."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-13",
+      "type": "choose-one",
+      "prompt": "What comes after looking at the flower? “Mira la flor y luego toca la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Point to the moon."
+          },
+          {
+            "id": "o2",
+            "label": "Touch the sun."
+          },
+          {
+            "id": "o3",
+            "label": "Touch the moon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-14",
+      "type": "choose-one",
+      "prompt": "What are both moves? “Señala la flor y luego toca la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "touch, point"
+          },
+          {
+            "id": "o2",
+            "label": "look, touch"
+          },
+          {
+            "id": "o3",
+            "label": "point, touch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-15",
+      "type": "choose-one",
+      "prompt": "What comes after looking at the flower? “Mira la flor y luego toca el sol.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Touch the sun."
+          },
+          {
+            "id": "o2",
+            "label": "Point to the moon."
+          },
+          {
+            "id": "o3",
+            "label": "Touch the moon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-16",
+      "type": "choose-one",
+      "prompt": "What comes after looking at the flower? “Mira la flor y luego señala la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Touch the moon."
+          },
+          {
+            "id": "o2",
+            "label": "Point to the moon."
+          },
+          {
+            "id": "o3",
+            "label": "Touch the sun."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-17",
+      "type": "choose-one",
+      "prompt": "What are both moves? “Mira la flor y luego toca la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point, touch"
+          },
+          {
+            "id": "o2",
+            "label": "look, touch"
+          },
+          {
+            "id": "o3",
+            "label": "touch, point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-18",
+      "type": "choose-one",
+      "prompt": "What are both moves? “Toca la flor y luego señala la flor.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "touch, point"
+          },
+          {
+            "id": "o2",
+            "label": "look, touch"
+          },
+          {
+            "id": "o3",
+            "label": "point, touch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-19",
+      "type": "choose-one",
+      "prompt": "Which ending finishes “Toca la luna y luego…”? “look at the sun”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "señala la flor"
+          },
+          {
+            "id": "o2",
+            "label": "toca la flor"
+          },
+          {
+            "id": "o3",
+            "label": "mira el sol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-20",
+      "type": "choose-one",
+      "prompt": "Pick the full plan. “Señala la luna y luego mira el sol.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Point to sun, look at moon."
+          },
+          {
+            "id": "o2",
+            "label": "Point to moon, look at sun."
+          },
+          {
+            "id": "o3",
+            "label": "Look at sun, point to moon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-21",
+      "type": "choose-one",
+      "prompt": "Pick the full plan. “Señala el sol y luego mira la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look at sun, point to moon."
+          },
+          {
+            "id": "o2",
+            "label": "Point to sun, look at moon."
+          },
+          {
+            "id": "o3",
+            "label": "Point to moon, look at sun."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-22",
+      "type": "choose-one",
+      "prompt": "Pick the full plan. “Mira el sol y luego señala la luna.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Look at sun, point to moon."
+          },
+          {
+            "id": "o2",
+            "label": "Point to sun, look at moon."
+          },
+          {
+            "id": "o3",
+            "label": "Point to moon, look at sun."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-23",
+      "type": "choose-one",
+      "prompt": "Which ending finishes “Toca la luna y luego…”? “point to the flower”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "señala la flor"
+          },
+          {
+            "id": "o2",
+            "label": "mira el sol"
+          },
+          {
+            "id": "o3",
+            "label": "toca la flor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-24",
+      "type": "choose-one",
+      "prompt": "Which ending finishes “Toca la luna y luego…”? “touch the flower”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mira el sol"
+          },
+          {
+            "id": "o2",
+            "label": "señala la flor"
+          },
+          {
+            "id": "o3",
+            "label": "toca la flor"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "one": [
+      "check-m1-l05-1",
+      "check-m1-l05-2",
+      "check-m1-l05-3",
+      "check-m1-l05-4",
+      "check-m1-l05-5",
+      "check-m1-l05-6"
+    ],
+    "two": [
+      "check-m1-l05-7",
+      "check-m1-l05-8",
+      "check-m1-l05-9",
+      "check-m1-l05-10",
+      "check-m1-l05-11",
+      "check-m1-l05-12"
+    ],
+    "three": [
+      "check-m1-l05-13",
+      "check-m1-l05-14",
+      "check-m1-l05-15",
+      "check-m1-l05-16",
+      "check-m1-l05-17",
+      "check-m1-l05-18"
+    ],
+    "four": [
+      "check-m1-l05-19",
+      "check-m1-l05-20",
+      "check-m1-l05-21",
+      "check-m1-l05-22",
+      "check-m1-l05-23",
+      "check-m1-l05-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 1
+        },
+        {
+          "pool": "two",
+          "count": 1
+        },
+        {
+          "pool": "three",
+          "count": 1
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

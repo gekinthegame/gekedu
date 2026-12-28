@@ -1,0 +1,151 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-math-m3-batch-2-freeze-2/candidate/content/lessons/grade-k/math/m3-l05/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "inconclusive",
+    "elapsed_s": 54.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798050887-0ea673f3",
+    "single_hits": 0,
+    "single_total": 0,
+    "single_invalid": 8,
+    "single_items_tested": 8,
+    "single_expected_chance": 0.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 8,
+    "inconclusive": true,
+    "partial_invalid": true,
+    "by_pool": {
+      "same-family": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 8,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "same-family",
+        "qid": "c-family-1-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "same-family",
+        "qid": "c-family-2-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "same-family",
+        "qid": "c-family-4-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "same-family",
+        "qid": "c-family-3-4",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "same-family",
+        "qid": "c-family-5-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "same-family",
+        "qid": "c-family-6-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "same-family",
+        "qid": "c-family-1-9",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "same-family",
+        "qid": "c-family-7-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      }
+    ],
+    "summary": "INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798050942-8b08a4bb",
+    "elapsed_s": 60.2,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "ae1 and ext1",
+        "issue": "Contradiction in definition of a fact family: Prompt ae1 states that 'The two parts must be different numbers,' but prompt ext1 correctly addresses a special case (4, 4, 8) where the two parts are the same, invalidating the strict rule given in ae1."
+      }
+    ]
+  },
+  "status": "ok"
+}

@@ -1,0 +1,596 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m1-l01",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 1,
+  "position": 1,
+  "title": "Bramble's Counting Trail: Counting On and Back to 120",
+  "skillId": "g1.math.nso.count_on_back_to_120",
+  "standard": "math/MA.1.NSO.1.1",
+  "prerequisites": [],
+  "habits": [
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "monsters",
+    "version": 1,
+    "manifestSha256": "f1476c35aee95f059fad1508c7460a5e726bef6d06c53d679d841996f260e68e"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Bramble the monster keeps the counting trail in Giggle Grove. Each stone on the trail has a number, all the way to 120. Bramble can start on any stone and count forward or back. Let us walk the trail with Bramble!"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can start at any number and count forward or back by ones, up to 120."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count to 100 by ones starting at 1.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Count on",
+        "meaning": "Start at a number and say the next numbers going up: 34, 35, 36."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Count back",
+        "meaning": "Start at a number and say the numbers going down: 34, 33, 32."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "120 chart",
+        "meaning": "A chart of the numbers 1 to 120 in rows of ten."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "How Bramble Walks the Trail"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Counting on means each number is 1 more.",
+          "Counting back means each number is 1 less.",
+          "After a number ending in 9, the tens go up by one: 39, 40."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. You do not have to start at 1. Bramble starts on stone 46 and counts on: 46, 47, 48, 49."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Counting back goes the other way. From 46: 46, 45, 44, 43."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Watch the 9s. Counting on from 58: 58, 59, 60. The ones go back to 0 and the tens go up by one."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Counting back past a ten: 81, 80, 79. After 80 comes 79, not 70."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. After 99 comes 100, one hundred. Then 101, one hundred one, and on to 120, one hundred twenty."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. On a 120 chart each row has ten numbers. Moving right counts on by one. Moving left counts back by one. Going down a row is 10 more."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Counting on is like adding 1 each time. Counting back is like taking away 1 each time."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Count on four numbers from 57."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Say 57. Then say the next number: 58."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Keep going: 59, then 60. After 59 the tens go up."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "Four numbers after 57 are 58, 59, 60, 61."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Count back four numbers from 103."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "103, then 102, then 101."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "One less than 101 is 100. One less than 100 is 99."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "Four numbers back from 103 are 102, 101, 100, 99."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Bramble is on stone 116 and counts on to the end of the trail."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "116, 117, 118, 119, 120."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "120 is read one hundred twenty."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Count on from 26: 26, 27, 28, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Say the numbers out loud and keep going one more."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Count back from 41: 41, 40, 39, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Counting back, each number is 1 less."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Bramble counts on and gets to 99. What number does Bramble say next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "100"
+          },
+          {
+            "id": "o2",
+            "label": "90"
+          },
+          {
+            "id": "o3",
+            "label": "98"
+          }
+        ]
+      },
+      "hint": "What comes after 99?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Count on: 64, 65, 66, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Count back: 81, 80, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Count on: 105, 106, 107, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Count back: 62, 61, 60, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Count on: 108, 109, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Count back: 72, 71, 70, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which number comes just before 120?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "110"
+          },
+          {
+            "id": "o2",
+            "label": "121"
+          },
+          {
+            "id": "o3",
+            "label": "119"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which one shows counting back from 52?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "52, 53, 54, 55"
+          },
+          {
+            "id": "o2",
+            "label": "52, 51, 50, 49"
+          },
+          {
+            "id": "o3",
+            "label": "52, 50, 48, 46"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use the 120 chart. A grown-up picks a starting number between 30 and 90. Point to it. Count on out loud for 12 numbers, pointing to each one. Then count back out loud to where you started. Tell what happens each time you pass a number that ends in 9 or 0. On a screen, a grown-up may type for you. On the printed page, write the number you stopped on.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "What number comes after 120? How do you know? Use the pattern of the 120 chart. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-on-13",
+      "type": "number-entry",
+      "prompt": "Count on: 13, 14, 15, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-28",
+      "type": "number-entry",
+      "prompt": "Count on: 28, 29, 30, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-49",
+      "type": "number-entry",
+      "prompt": "Count on: 49, 50, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-55",
+      "type": "number-entry",
+      "prompt": "Count on: 55, 56, 57, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-19",
+      "type": "number-entry",
+      "prompt": "Count on: 19, 20, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-86",
+      "type": "number-entry",
+      "prompt": "Count on: 86, 87, 88, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-97",
+      "type": "number-entry",
+      "prompt": "Count on: 97, 98, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-on-99",
+      "type": "number-entry",
+      "prompt": "Count on: 99, 100, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-on-102",
+      "type": "number-entry",
+      "prompt": "Count on: 102, 103, 104, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-on-111",
+      "type": "number-entry",
+      "prompt": "Count on: 111, 112, 113, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-on-117",
+      "type": "number-entry",
+      "prompt": "Count on: 117, 118, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-on-89",
+      "type": "number-entry",
+      "prompt": "Count on: 89, 90, 91, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-24",
+      "type": "number-entry",
+      "prompt": "Count back: 24, 23, 22, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-33",
+      "type": "number-entry",
+      "prompt": "Count back: 33, 32, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-51",
+      "type": "number-entry",
+      "prompt": "Count back: 51, 50, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-60",
+      "type": "number-entry",
+      "prompt": "Count back: 60, 59, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-77",
+      "type": "number-entry",
+      "prompt": "Count back: 77, 76, 75, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-91",
+      "type": "number-entry",
+      "prompt": "Count back: 91, 90, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-102",
+      "type": "number-entry",
+      "prompt": "Count back: 102, 101, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-back-113",
+      "type": "number-entry",
+      "prompt": "Count back: 113, 112, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-back-119",
+      "type": "number-entry",
+      "prompt": "Count back: 119, 118, 117, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-back-45",
+      "type": "number-entry",
+      "prompt": "Count back: 45, 44, 43, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-48",
+      "type": "number-entry",
+      "prompt": "Count back: 48, 47, 46, ... What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-120",
+      "type": "number-entry",
+      "prompt": "Count back: 120, 119, 118, ... What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "count-on": [
+      "c-on-13",
+      "c-on-28",
+      "c-on-49",
+      "c-on-55",
+      "c-on-19",
+      "c-on-86",
+      "c-on-97",
+      "c-on-99",
+      "c-on-102",
+      "c-on-111",
+      "c-on-117",
+      "c-on-89"
+    ],
+    "count-back": [
+      "c-back-24",
+      "c-back-33",
+      "c-back-51",
+      "c-back-60",
+      "c-back-77",
+      "c-back-91",
+      "c-back-102",
+      "c-back-113",
+      "c-back-119",
+      "c-back-45",
+      "c-back-48",
+      "c-back-120"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-on",
+          "count": 4
+        },
+        {
+          "pool": "count-back",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "count-on",
+          "count": 3
+        },
+        {
+          "pool": "count-back",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

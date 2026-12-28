@@ -1,0 +1,325 @@
+
+<div class="standard-detail-header d-none">
+    <button class="btn" onclick="PreviewSliderBack()" aria-label="back">
+        <i class="fas fa-arrow-left fa-2x"></i>
+    </button>
+</div>
+<style type="text/css">
+    .accordion-title
+    {
+        border: none !important;
+        cursor: pointer
+    }
+
+    .trim-text
+    {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .course-standard-sidecard
+    {
+        min-width: 270px !important;
+    }
+
+    .pdfGeneratorLoading
+    {
+        color: green;
+        font: 600;
+        display: inline-block;
+        border: thin solid green;
+        background-color: lightgreen;
+        padding: 2px;
+        position: inherit;
+        top: 2px;
+    }
+
+    .pdfGeneratorLoadingSlider
+    {
+        color: green;
+        font: 600;
+        display: inline-block;
+        border: thin solid green;
+        background-color: lightgreen;
+        padding: 2px;
+        position: inherit;
+        top: 2px;
+    }
+
+    .archivedStandard
+    {
+        margin-bottom: 3px;
+        margin-top: 0px;
+        padding: 3px;
+        background: #c40d00 !important;
+        color: #FFF;
+        font-weight: 400;
+        text-align: center;
+        border-radius: 30px;
+        font-size: .875rem;
+        padding: .15rem .75rem;
+        vertical-align: middle;
+    }
+
+    .CourseBlockTerminated
+    {
+        margin-bottom: 3px;
+        margin-top: 0px;
+        padding: 3px;
+        background: #c40d00 !important;
+        color: #FFF;
+        font-weight: 400;
+        text-align: center;
+        border-radius: 30px;
+        font-size: .875rem;
+        padding: .15rem .75rem;
+        vertical-align: middle;
+    }
+
+    a:focus
+    {
+        outline: 2px solid #007BFF;
+        outline-offset: 2px;
+    }
+
+    .st-information-card
+    {
+        border: 2px solid var(--standard);
+    }
+
+    .text-blue a:hover
+    {
+        color: var(--standard);
+        text-decoration: underline;
+    }
+
+    .instructional-guide-class a
+    {
+        color: var(--standard) !important;
+    }
+
+    .information-detail-section ul > li
+    {
+        list-style: disc;
+    }
+</style>
+
+    <input type="hidden" id="HdBenchmarkId_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" value="1568" />
+    <input type="hidden" id="HdIsFromBackEnd_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" value="false" />
+    <input type="hidden" id="HdUserId" value="" />
+    <div class="resource pb-4" data-standards-preview-backend="false" style='min-height: auto !important; height: auto !important;'>
+        <div class="PageTitleClass" style="display:none">
+            SC.1.N.1.3 - Keep records as appropriate - such as pictorial and written records - of investigations conducted.
+        </div>
+        <div class="p-4 gap-3 flex-md-nowrap">
+            <div class="d-flex flex-column gap-2">
+                <div class="flex-grow-1 d-flex justify-content-between align-items-center">
+
+                    <div class="standard-card-title fw-normal">
+                        <h1>
+                            SC.1.N.1.3
+                        </h1>
+                    </div>
+                    <div class="action-buttons d-flex gap-4 align-items-center">
+                        <div class="pdfGeneratorLoading" style="display:none;">
+                            <img id="imgPdfGenerationStatus" src="/content/images/spinner.gif" alt="loading spinner" style="max-height:20px;max-width:20px;" /> <span id="lblPdfGenerationStatus"></span>
+                        </div>
+                        <div class="pdfGeneratorLoadingSlider" style="display:none;">
+                            <img id="imgPdfGenerationStatusSlider" src="/content/images/spinner.gif" alt="loading spinner" style="max-height:20px;max-width:20px;" />
+                            <span id="lblPdfGenerationStatusSlider"></span>
+                        </div>
+                        <button class="action-button" type="button" onclick="ExportFromPreview(1568, '/PreviewStandard/Export/', '/PreviewStandard/Export/', 'Benchmark_1568');">
+                            <div class="icon-circle">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <span class="small text-gray">Export</span>
+                        </button>
+                        <button class="action-button" type="button" onclick="PrintStandard(1568)">
+                            <div class="icon-circle">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <span class="small text-gray">Print</span>
+                        </button>
+                        <button class="action-button" type="button" onclick="ShareLink('1568' ,'Share Standard', 'https://www.cpalms.org/PreviewStandard/Preview/1568')">
+                            <div class="icon-circle">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <span class="small text-gray">Share</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-2 mb-2 show-bullet">
+Keep records as appropriate - such as pictorial and written records - of investigations conducted.                </div>
+            </div>
+        </div>
+        <div class="resource-content">
+            <ul class="nav nav-tabs mb-3" id="second-menu" role="tablist">
+                <li class="nav-item " role="presentation">
+                    <button class="nav-link nav-link-blue active link-standard-detail-tab" id="information-tab" data-toggle="tab"
+                            data-target="#DivGeneralInformation_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" type="button" role="tab" aria-controls="information" aria-selected="false">
+                        <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Information.svg" alt="resource" style="width: auto !important;" />
+                        <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Information.svg" alt="resource" style="width: auto !important;" />
+                        Information
+                    </button>
+                </li>
+                    <li id="tabStandardResources_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" class="nav-item" role="presentation" data-ictsandcollectionsloaded="false" onclick="LoadStandardICTsAndCollections('38a3e991-7e36-407c-b082-cc0dc4ef2cc1', 0, this)">
+                        <button class="nav-link nav-link-orange link-standard-detail-tab" id="DivRelatedResources-tab" data-toggle="tab"
+                                data-target="#DivRelatedResources_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" type="button" role="tab" aria-controls="DivRelatedResources"
+                                aria-selected="true">
+                            <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Resources.svg" alt="Resource Icon" style="width: auto !important;" />
+                            <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Resources.svg" alt="Resource Icon" style="width: auto !important;" />
+                            Related Resources
+                            <span class="badge badge-resources d-none d-sm-block">28</span>
+                        </button>
+                    </li>
+                                    <li id="tabStandardCourses_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" class="nav-item" role="presentation" data-coursesloaded="false"
+                        onclick="LoadStandardCourses('38a3e991-7e36-407c-b082-cc0dc4ef2cc1', 5 , this)">
+                        <button class="nav-link nav-link-green link-standard-detail-tab" id="related-courses-tab" data-toggle="tab"
+                                data-target="#DivRelatedCourses_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" type="button" role="tab" aria-controls="related-courses"
+                                aria-selected="false">
+                            <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Courses.svg" alt="Courses Icon" style="width: auto !important;" />
+                            <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Courses.svg" alt="Courses Icon" style="width: auto !important;" />
+                            Related Courses
+                            <span class="badge badge-courses d-none d-sm-block">5</span>
+                        </button>
+                    </li>
+            </ul>
+            <div class="tab-content overflow-scroll" id="myTabContent">
+                
+                <div class="tab-pane fade show active" id="DivGeneralInformation_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" role="tabpanel" aria-labelledby="information-tab">
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="d-flex gap-3 flex-column flex-md-row">
+                                
+                                <div class="search-result d-flex flex-column justify-content-between flex-md-row">
+                                    <div class="information-detail-section ">
+                                                                                
+                                        <div>
+                                            
+                                                <div class="accordion">
+                                                    <div class="card mb-2">
+                                                        <div class="card-header collapsed accordion-title relatedaccesspointsaccordion_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" data-accesspointsloaded="false" data-toggle="collapse"
+                                                             onclick="LoadStandardAccessPoints('38a3e991-7e36-407c-b082-cc0dc4ef2cc1', 3, this)"
+                                                             href="#DivRelatedAccessPoints_38a3e991-7e36-407c-b082-cc0dc4ef2cc1">
+                                                            <a class="card-link w-100" style="color: var(--standard) !important;" data-toggle="collapse" href="#DivRelatedAccessPoints_38a3e991-7e36-407c-b082-cc0dc4ef2cc1">
+                                                                Related Access Points (3)
+                                                            </a>
+                                                        </div>
+                                                        <div id="DivRelatedAccessPoints_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" class="collapse">
+                                                            <div class="accordion-indent">
+                                                                <p class="mt-2">
+                                                                    Alternate version of this benchmark for students with significant cognitive disabilities.
+                                                                </p>
+                                                                <div class="mt-2">
+                                                                    <div id="DivRelatedAccessPointsContent_38a3e991-7e36-407c-b082-cc0dc4ef2cc1">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="d-flex justify-content-center mt-3">
+                                                                    <a id="aLoadMoreAccessPoints_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" data-currentaccesspointspage="0" style="display:none" class="btn btn-primary mb-2"
+                                                                       onclick="LoadStandardAccessPoints('38a3e991-7e36-407c-b082-cc0dc4ef2cc1', 3, null)" href="javascript:void(0)">Load more results</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="general-information-card st-information-card">
+                                        <h5>General Information</h5>
+
+
+                                            <p>Subject Area: <span>Science</span></p>
+
+                                            <p>Grade: <span>1</span></p>
+
+                                            <p>
+                                                Body of Knowledge:
+                                                <span>
+                                                    Nature of Science
+                                                </span>
+                                            </p>
+
+                                            <p>
+                                                Idea:
+                                                <span>
+                                                    Level 2: Basic Application of Skills & Concepts
+                                                </span>
+                                            </p>
+
+
+
+                                            <p>
+                                                Big Idea: <span>
+                                                    <a href="javascript:void(0)" onclick="PreviewSliderDetail('StandardDetail', 493, false, 'idea')" style="color: var(--standard) !important;">The Practice of Science</a> :- A: Scientific inquiry is a multifaceted activity; The processes of science include the formulation of scientifically investigable questions, construction of investigations into those questions, the collection of appropriate data, the evaluation of the meaning of those data, and the communication of this evaluation.
+
+B: The processes of science frequently do not correspond to the traditional portrayal of "the scientific method."
+
+C: Scientific argumentation is a necessary part of scientific inquiry and plays an important role in the generation and validation of scientific knowledge.
+
+D: Scientific knowledge is based on observation and inference; it is important to recognize that these are very different things. Not only does science require creativity in its methods and processes, but also in its questions and explanations.
+                                                </span>
+                                            </p>
+
+                                            <p>Date Adopted or Revised: <span>02/08</span></p>
+
+
+                                            <p>
+                                                Content Complexity Rating:
+                                                        <span>
+                                                            <a class="content-help" style="color: var(--standard) !important;" title="&lt;ul&gt;&lt;li&gt;&lt;strong&gt;&lt;u&gt; Content Complexity Rating/ Depth of Knowledge Rating:&lt;/strong&gt;&lt;/u&gt;&lt;/li&gt;&lt;li&gt; Level 1: Recall&lt;/li&gt;&lt;li&gt; Level 2: Basic Application of Skills &amp; Concepts&lt;/li&gt;&lt;li&gt; Level 3: Strategic Thinking &amp; Complex Reasoning&lt;/li&gt;&lt;li&gt; Level 4: Extended Thinking &amp;Complex Reasoning&lt;/li&gt;&lt;/ul&gt; ">Level 2: Basic Application of Skills & Concepts</a>
+                                                            <text> - </text>
+                                                            <a style="color: var(--standard) !important;" href="https://www.cpalms.org/page23.aspx" target="_blank">More Information</a>
+                                                        </span>
+
+                                            </p>
+
+                                            <p>Date of Last Rating: <span>05/08</span></p>
+
+                                            <p>Status: <span>State Board Approved</span></p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                    <div class="tab-pane fade" id="DivRelatedResources_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" role="tabpanel" aria-labelledby="DivRelatedResources-tab">
+                        <div id="DivICTsAndCollections_38a3e991-7e36-407c-b082-cc0dc4ef2cc1"></div>
+                    </div>
+
+                    <div class="tab-pane fade ml-3" id="DivRelatedCourses_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" role="tabpanel" aria-labelledby="related-courses-tab">
+                        <div class="row mt-4 ml-0">
+                            <div class="col-12">
+                                <p>This benchmark is part of these courses.</p>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <div class="d-flex gap-3 flex-column flex-md-row">
+                                    <div class="search-result">
+                                        <div class="row">
+                                            <div id="DivRelatedCoursesContent_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" class="col-12">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center mt-3">
+                            <a id="aLoadMoreCourses_38a3e991-7e36-407c-b082-cc0dc4ef2cc1" onclick="LoadStandardCourses('38a3e991-7e36-407c-b082-cc0dc4ef2cc1', 5, null)" data-currentcoursespage="0" style="display:none" class="btn btn-primary mb-2" href="javascript:void(0)">Load more results</a>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+<script src="/Content/themes/CPALMSNewDesign2024/js/StandardPreview.js?v=9"></script>
+<script>
+    $(document).ready(function () {
+        initializeStandardPreviewHandlers("38a3e991-7e36-407c-b082-cc0dc4ef2cc1", "1568");
+    });
+</script>

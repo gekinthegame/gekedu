@@ -1,0 +1,738 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m4-l02",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 4,
+  "position": 2,
+  "title": "Builder's Ruler: Estimating and Measuring in Inches and Centimeters",
+  "skillId": "g1.math.m.estimate_measure_length",
+  "standard": "math/MA.1.M.1.1",
+  "prerequisites": [
+    "math/MA.1.M.1.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "medieval-times",
+    "version": 1,
+    "manifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Rowan cuts boards, ropes and cloth for the castle. A good builder makes a smart guess first, then measures with a ruler to be sure."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can estimate how many inches long something is, and measure it to the nearest inch or centimeter with a ruler that starts at 0."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can compare lengths.",
+          "Have a ruler with inches and centimeters if you can.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Inch",
+        "meaning": "A unit of length. A bottle cap is about 1 inch across."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Centimeter",
+        "meaning": "A smaller unit of length. Your little fingernail is about 1 centimeter wide."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Estimate",
+        "meaning": "A smart guess about how long something is, before you measure."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Ruler",
+        "meaning": "A tool with marks spaced the same distance apart, starting at 0."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Rowan's Ruler Rules"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Line up one end of the object with the 0 mark.",
+          "Look at the mark where the other end is. That number is the length.",
+          "If the end is between two marks, choose the mark it is closer to.",
+          "Say the unit: inches or centimeters."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The marks on a ruler are spaced the same distance apart, with no gaps. Each space from one mark to the next is 1 unit."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Start at 0, not at 1. If a nail starts at 0 and ends at the 3 mark, it covers 3 spaces, so it is 3 inches long.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "A number line from 0 to 6, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. If something does not start at 0, count the spaces. A strap from the 2 mark to the 7 mark covers 5 spaces: 5 inches."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Nearest inch: if the end is a little past the 4 mark and far from the 5 mark, say about 4 inches."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Estimate first. Think of something you know: a bottle cap is about 1 inch, so a spoon that is about 6 bottle caps long is about 6 inches."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A centimeter is smaller than an inch, so the same object has more centimeters than inches."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: A brush lies along a ruler. One end is at the 0 mark and the other end is at the 7 mark."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The brush covers the spaces from 0 to 7."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "It is 7 inches long."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: A ribbon goes from the 3 mark to the 9 mark on a centimeter ruler."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Count the spaces: 3 to 4, 4 to 5, and so on to 9. That is 6 spaces."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The ribbon is 6 centimeters long."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "A chalk stick lies along a ruler. One end is at 0. The other end is at point P. How many inches long is the chalk?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Start at 0 and count the spaces to point P.",
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "description": "A number line from 0 to 8, with a mark at every number. Point P is 1 jump right of 3.",
+        "point": {
+          "name": "P",
+          "at": 4
+        }
+      }
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "A twig goes from the 2 mark to the 8 mark on an inch ruler. How many inches long is it?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count the spaces, not the marks."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a new crayon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o2",
+            "label": "about 4 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 40 inches"
+          }
+        ]
+      },
+      "hint": "Think of bottle caps lined up along it."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "A feather goes from the 5 mark to the 12 mark on a centimeter ruler. How many centimeters long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "A leaf lies along a ruler. One end is at 0. The other end is at point R. How many centimeters long is the leaf?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "description": "A number line from 0 to 12, with a mark at every number. Point R is 1 jump right of 8.",
+        "point": {
+          "name": "R",
+          "at": 9
+        }
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Ben puts one end of a pencil at the 1 mark, not the 0 mark. The other end is at the 8 mark. How many inches long is the pencil?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A bead's end is a little past the 3 mark and far from the 4 mark. About how long is it, to the nearest inch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 3 inches"
+          },
+          {
+            "id": "o2",
+            "label": "about 4 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 2 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a toothbrush?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 70 inches"
+          },
+          {
+            "id": "o2",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o3",
+            "label": "about 7 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A spoon is measured in inches and in centimeters. Which number is bigger?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the number of inches"
+          },
+          {
+            "id": "o2",
+            "label": "the number of centimeters"
+          },
+          {
+            "id": "o3",
+            "label": "They are the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "A string goes from the 4 mark to the 10 mark on an inch ruler. How many inches long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Where should one end of an object be when you measure with a ruler?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at the 0 mark"
+          },
+          {
+            "id": "o2",
+            "label": "at the 1 mark"
+          },
+          {
+            "id": "o3",
+            "label": "anywhere on the ruler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Choose three small things at home, such as a spoon, a crayon and a shoe. For each one, first estimate its length in inches and say your estimate. Then measure it with a ruler, lining up one end with 0, to the nearest inch. Measure one of them in centimeters too. Tell how close each estimate was. On a screen, a grown-up may type for you. On the printed page, write each estimate and each measurement.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Rowan says a board is 9 long. Why does he need to say inches or centimeters too? On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-measure-01",
+      "type": "number-entry",
+      "prompt": "A rope goes from the 3 mark to the 11 mark on an inch ruler. How many inches long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-02",
+      "type": "number-entry",
+      "prompt": "A strap goes from the 5 mark to the 9 mark on an inch ruler. How many inches long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-03",
+      "type": "number-entry",
+      "prompt": "A nail goes from the 2 mark to the 5 mark on an inch ruler. How many inches long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-04",
+      "type": "number-entry",
+      "prompt": "A ribbon goes from the 4 mark to the 13 mark on a centimeter ruler. How many centimeters long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-05",
+      "type": "number-entry",
+      "prompt": "A key goes from the 6 mark to the 13 mark on a centimeter ruler. How many centimeters long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-06",
+      "type": "number-entry",
+      "prompt": "Sam puts one end of a stick at the 1 mark. The other end is at the 9 mark. How many inches long is the stick?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-07",
+      "type": "number-entry",
+      "prompt": "Ana puts one end of a pen at the 1 mark. The other end is at the 7 mark. How many centimeters long is the pen?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-08",
+      "type": "number-entry",
+      "prompt": "A comb lies along an inch ruler. One end is at the 0 mark and the other end is at the 6 mark. How many inches long is the comb?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-09",
+      "type": "number-entry",
+      "prompt": "A bead lies along a centimeter ruler. One end is at the 0 mark and the other end is at the 2 mark. How many centimeters long is the bead?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-measure-10",
+      "type": "number-entry",
+      "prompt": "A bolt's end is a little past the 5 mark on an inch ruler, and far from the 6 mark. The other end is at 0. About how many inches long is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-est-01",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a house key?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 20 inches"
+          },
+          {
+            "id": "o2",
+            "label": "about 2 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 12 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-02",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a new pencil?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o2",
+            "label": "about 7 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 70 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-03",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a classroom door, from top to bottom?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 80 inches"
+          },
+          {
+            "id": "o2",
+            "label": "about 8 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 20 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-04",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a sheet of printer paper, the long side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o2",
+            "label": "about 110 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 11 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-05",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a child's shoe?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o2",
+            "label": "about 3 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 7 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-06",
+      "type": "choose-one",
+      "prompt": "About how many inches long is an eraser?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 12 inches"
+          },
+          {
+            "id": "o2",
+            "label": "about 2 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 22 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-07",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a soup spoon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o2",
+            "label": "about 60 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 6 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-08",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a grown-up's bed, from end to end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 80 inches"
+          },
+          {
+            "id": "o2",
+            "label": "about 8 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 18 inches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-est-09",
+      "type": "choose-one",
+      "prompt": "About how many inches long is a paper clip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "about 1 inch"
+          },
+          {
+            "id": "o2",
+            "label": "about 10 inches"
+          },
+          {
+            "id": "o3",
+            "label": "about 21 inches"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "measure": [
+      "c-measure-01",
+      "c-measure-02",
+      "c-measure-03",
+      "c-measure-04",
+      "c-measure-05",
+      "c-measure-06",
+      "c-measure-07",
+      "c-measure-08",
+      "c-measure-09",
+      "c-measure-10"
+    ],
+    "estimate": [
+      "c-est-01",
+      "c-est-02",
+      "c-est-03",
+      "c-est-04",
+      "c-est-05",
+      "c-est-06",
+      "c-est-07",
+      "c-est-08",
+      "c-est-09"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "measure",
+          "count": 4
+        },
+        {
+          "pool": "estimate",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "measure",
+          "count": 3
+        },
+        {
+          "pool": "estimate",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

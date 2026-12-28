@@ -1,0 +1,511 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m3-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 3,
+  "position": 4,
+  "title": "Reef Shop Coins: Counting Pennies, Nickels and Dimes to a Dollar",
+  "skillId": "g1.math.m.count_coins",
+  "standard": "math/MA.1.M.2.3",
+  "prerequisites": [
+    "math/MA.1.M.2.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Customers at the reef shop pay with pennies, nickels and dimes. Marina counts each handful of coins to find how many cents it is worth."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find the value of a group of pennies, nickels and dimes up to one dollar, and write it with the ¢ symbol."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You know a penny is 1¢, a nickel is 5¢ and a dime is 10¢.",
+          "You can count by 10s, 5s and 1s.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Value",
+        "meaning": "How much money a group of coins is worth."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Count on",
+        "meaning": "Keep counting from the number you are at, without starting over."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Marina's Coin Counting Steps"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Sort the coins: dimes, then nickels, then pennies.",
+          "Count the dimes by 10s.",
+          "Count on the nickels by 5s.",
+          "Count on the pennies by 1s.",
+          "Write the total with the ¢ symbol."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Dimes are like tens: 3 dimes are 3 tens, 30¢. Pennies are like ones: 4 pennies are 4¢. So 3 dimes and 4 pennies are 34¢, just like 3 tens and 4 ones."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. 2 dimes, 1 nickel and 3 pennies: 10, 20, then 25, then 26, 27, 28. That is 28¢."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Nickels count by 5s: 4 nickels are 5, 10, 15, 20. That is 20¢."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. If the coins come mixed up, sort them first. Starting with the coins worth the most makes counting easier."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. One dollar is 100¢. 10 dimes reach 100¢. Grade 1 coin groups stay at one dollar or less."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: A customer pays with 3 dimes and 2 nickels."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count the dimes by 10s: 10, 20, 30."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Count on the nickels by 5s: 35, 40. The customer paid 40¢."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: 4 pennies, 1 dime."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Sort: the dime first. 10."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Count on the pennies: 11, 12, 13, 14. That is 14¢."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Marina has 3 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count by 10s."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Marina has 2 dimes and 3 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count the dimes by 10s, then count on the pennies."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which shows 45 cents the right way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "45¢"
+          },
+          {
+            "id": "o2",
+            "label": "¢45"
+          },
+          {
+            "id": "o3",
+            "label": "$45"
+          }
+        ]
+      },
+      "hint": "The number comes first."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Marina has 5 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Marina has 1 dime, 1 nickel and 2 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Marina has 4 dimes and 2 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Marina has 6 pennies and 3 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Marina has 10 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 dime and 6 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which group of coins is worth 30¢?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 nickels"
+          },
+          {
+            "id": "o2",
+            "label": "3 dimes"
+          },
+          {
+            "id": "o3",
+            "label": "3 pennies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "Marina has 7 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use real coins or paper coins. A grown-up hands you a mixed group of pennies, nickels and dimes worth less than one dollar. Sort the coins, count them out loud, and tell the total with the ¢ symbol. Then make a group worth 42¢ yourself. On a screen, a grown-up may type for you. On the printed page, write each total.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Find two different groups of coins that are each worth 25¢. Use only pennies, nickels and dimes. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-two-01",
+      "type": "number-entry",
+      "prompt": "A customer pays with 3 pennies and 4 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-02",
+      "type": "number-entry",
+      "prompt": "A customer pays with 5 nickels and 2 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-03",
+      "type": "number-entry",
+      "prompt": "A customer pays with 4 pennies and 6 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-04",
+      "type": "number-entry",
+      "prompt": "A customer pays with 5 dimes and 2 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-05",
+      "type": "number-entry",
+      "prompt": "A customer pays with 8 pennies and 1 dime. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-06",
+      "type": "number-entry",
+      "prompt": "A customer pays with 3 nickels and 7 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-07",
+      "type": "number-entry",
+      "prompt": "A customer pays with 7 dimes and 1 nickel. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-08",
+      "type": "number-entry",
+      "prompt": "A customer pays with 8 dimes and 9 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-09",
+      "type": "number-entry",
+      "prompt": "A customer pays with 6 pennies and 2 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-10",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 nickels and 9 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-thr-01",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 penny, 1 nickel and 1 dime. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-02",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 nickel, 4 pennies and 3 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-03",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 dimes, 2 pennies and 3 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-04",
+      "type": "number-entry",
+      "prompt": "A customer pays with 5 dimes, 1 nickel and 3 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-05",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 penny, 4 nickels and 4 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-06",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 nickels, 5 pennies and 6 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-07",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 dime, 3 pennies and 5 nickels. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-08",
+      "type": "number-entry",
+      "prompt": "A customer pays with 7 dimes, 1 nickel and 4 pennies. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-09",
+      "type": "number-entry",
+      "prompt": "A customer pays with 6 pennies, 4 nickels and 3 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-10",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 nickels, 9 pennies and 2 dimes. How many cents is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "coins-two-kinds": [
+      "c-two-01",
+      "c-two-02",
+      "c-two-03",
+      "c-two-04",
+      "c-two-05",
+      "c-two-06",
+      "c-two-07",
+      "c-two-08",
+      "c-two-09",
+      "c-two-10"
+    ],
+    "coins-three-kinds": [
+      "c-thr-01",
+      "c-thr-02",
+      "c-thr-03",
+      "c-thr-04",
+      "c-thr-05",
+      "c-thr-06",
+      "c-thr-07",
+      "c-thr-08",
+      "c-thr-09",
+      "c-thr-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "coins-two-kinds",
+          "count": 4
+        },
+        {
+          "pool": "coins-three-kinds",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "coins-two-kinds",
+          "count": 2
+        },
+        {
+          "pool": "coins-three-kinds",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

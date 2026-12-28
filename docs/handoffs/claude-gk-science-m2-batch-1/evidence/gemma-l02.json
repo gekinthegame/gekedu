@@ -1,0 +1,165 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m2-batch-1/candidate/content/lessons/grade-k/science/m2-l02/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 68.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798059244-655bd134",
+    "single_hits": 0,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "how-does-it-move": {
+        "kind": "single",
+        "hits": 0,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.0
+      },
+      "fast-or-slow": {
+        "kind": "single",
+        "hits": 0,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.0
+      },
+      "moves-the-same-way": {
+        "kind": "single",
+        "hits": 0,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "how-does-it-move",
+        "qid": "c-way-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "fast-or-slow",
+        "qid": "c-speed-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "moves-the-same-way",
+        "qid": "c-same-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "how-does-it-move",
+        "qid": "c-way-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "fast-or-slow",
+        "qid": "c-speed-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "moves-the-same-way",
+        "qid": "c-same-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "how-does-it-move",
+        "qid": "c-way-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "fast-or-slow",
+        "qid": "c-speed-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "0/8 single hits (chance 2.67), 0/0 multi hits, flagged: none"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798059312-5bd5aaea",
+    "elapsed_s": 64.2,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "parent_mission",
+        "issue": "The 'parent_mission' object is incomplete, containing null values for 'steps', 'checklist', and 'materials'. This lack of a defined checklist or materials guide for the parent risks instructional ambiguity, although the student prompts themselves are detailed."
+      }
+    ]
+  },
+  "status": "ok"
+}

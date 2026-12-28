@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m3-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 3,
+  "position": 4,
+  "title": "The Writer’s Favorite",
+  "skillId": "g1.ela.r.author_opinion",
+  "standard": "ela/ELA.1.R.2.4",
+  "prerequisites": [
+    "ela/ELA.1.R.2.2"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can find what a writer thinks about a topic and name words that help me tell."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A fact can be checked. An opinion says how someone sees or feels about a thing. Words like best, dull or lovely can help."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Find out whose idea it is. A writer might quote a friend and have a different view. Ask which words are the writer’s own."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "The hall has six nests. Kim says nests are dull. To me they are the best part of the hall."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "We can check six. Kim says dull. The writer likes the nests best. To me tells whose idea that is."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "The shells are by the gate. I find them fun. Max calls them dull. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by the gate"
+          },
+          {
+            "id": "o2",
+            "label": "dull"
+          },
+          {
+            "id": "o3",
+            "label": "fun"
+          }
+        ]
+      },
+      "hint": "Which idea belongs to the writer?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "The models are by a wall. I find them dull. Sam calls them fun. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dull"
+          },
+          {
+            "id": "o2",
+            "label": "by a wall"
+          },
+          {
+            "id": "o3",
+            "label": "fun"
+          }
+        ]
+      },
+      "hint": "Listen for a word that shows a feeling."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "The shells are by the gate. I find them fun. Max calls them dull. What does Max think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fun"
+          },
+          {
+            "id": "o2",
+            "label": "dull"
+          },
+          {
+            "id": "o3",
+            "label": "by the gate"
+          }
+        ]
+      },
+      "hint": "Who else gives a view?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "The models are by a wall. I find them dull. Sam calls them fun. What does Sam think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by a wall"
+          },
+          {
+            "id": "o2",
+            "label": "fun"
+          },
+          {
+            "id": "o3",
+            "label": "dull"
+          }
+        ]
+      },
+      "hint": "Look for the named visitor’s idea."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "The shells are by the gate. I find them fun. Max calls them dull. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by the gate"
+          },
+          {
+            "id": "o2",
+            "label": "dull"
+          },
+          {
+            "id": "o3",
+            "label": "fun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "The models are by a wall. I find them dull. Sam calls them fun. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fun"
+          },
+          {
+            "id": "o2",
+            "label": "dull"
+          },
+          {
+            "id": "o3",
+            "label": "by a wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "The teeth are near the door. Jin calls them ugly. I find them lovely. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ugly"
+          },
+          {
+            "id": "o2",
+            "label": "near the door"
+          },
+          {
+            "id": "o3",
+            "label": "lovely"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "The skulls are on a shelf. I find them ugly. Ali calls them lovely. What does Ali think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lovely"
+          },
+          {
+            "id": "o2",
+            "label": "on a shelf"
+          },
+          {
+            "id": "o3",
+            "label": "ugly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "The teeth are near the door. Jin calls them ugly. I find them lovely. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "near the door"
+          },
+          {
+            "id": "o2",
+            "label": "ugly"
+          },
+          {
+            "id": "o3",
+            "label": "lovely"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "The teeth are near the door. Jin calls them ugly. I find them lovely. What does Jin think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "near the door"
+          },
+          {
+            "id": "o2",
+            "label": "ugly"
+          },
+          {
+            "id": "o3",
+            "label": "lovely"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "The skulls are on a shelf. I find them ugly. Ali calls them lovely. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ugly"
+          },
+          {
+            "id": "o2",
+            "label": "lovely"
+          },
+          {
+            "id": "o3",
+            "label": "on a shelf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "The skulls are on a shelf. I find them ugly. Ali calls them lovely. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on a shelf"
+          },
+          {
+            "id": "o2",
+            "label": "ugly"
+          },
+          {
+            "id": "o3",
+            "label": "lovely"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "We saw four eggs. Eli said the eggs were plain. I think they look lovely in the light. What does the writer think? How can you tell? Which fact could you check?",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l04-1",
+      "type": "choose-one",
+      "prompt": "The claws are inside a box. Joy calls them neat. I find them messy. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "messy"
+          },
+          {
+            "id": "o2",
+            "label": "inside a box"
+          },
+          {
+            "id": "o3",
+            "label": "neat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-2",
+      "type": "choose-one",
+      "prompt": "The bones are in a glass case. I find them neat. Bo calls them messy. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in a glass case"
+          },
+          {
+            "id": "o2",
+            "label": "neat"
+          },
+          {
+            "id": "o3",
+            "label": "messy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-3",
+      "type": "choose-one",
+      "prompt": "The bones are in a glass case. I find them neat. Bo calls them messy. What does Bo think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "in a glass case"
+          },
+          {
+            "id": "o2",
+            "label": "neat"
+          },
+          {
+            "id": "o3",
+            "label": "messy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-4",
+      "type": "choose-one",
+      "prompt": "The bones are in a glass case. I find them neat. Bo calls them messy. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "neat"
+          },
+          {
+            "id": "o2",
+            "label": "in a glass case"
+          },
+          {
+            "id": "o3",
+            "label": "messy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-5",
+      "type": "choose-one",
+      "prompt": "The claws are inside a box. Joy calls them neat. I find them messy. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "neat"
+          },
+          {
+            "id": "o2",
+            "label": "messy"
+          },
+          {
+            "id": "o3",
+            "label": "inside a box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-6",
+      "type": "choose-one",
+      "prompt": "The claws are inside a box. Joy calls them neat. I find them messy. What does Joy think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "neat"
+          },
+          {
+            "id": "o2",
+            "label": "messy"
+          },
+          {
+            "id": "o3",
+            "label": "inside a box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-7",
+      "type": "choose-one",
+      "prompt": "The cones are on the right. I find them silly. Ed calls them cool. What does Ed think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "silly"
+          },
+          {
+            "id": "o2",
+            "label": "cool"
+          },
+          {
+            "id": "o3",
+            "label": "on the right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-8",
+      "type": "choose-one",
+      "prompt": "The tracks are by the ramp. I find them cool. Lu calls them silly. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "silly"
+          },
+          {
+            "id": "o2",
+            "label": "cool"
+          },
+          {
+            "id": "o3",
+            "label": "by the ramp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-9",
+      "type": "choose-one",
+      "prompt": "The cones are on the right. I find them silly. Ed calls them cool. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the right"
+          },
+          {
+            "id": "o2",
+            "label": "cool"
+          },
+          {
+            "id": "o3",
+            "label": "silly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-10",
+      "type": "choose-one",
+      "prompt": "The cones are on the right. I find them silly. Ed calls them cool. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the right"
+          },
+          {
+            "id": "o2",
+            "label": "silly"
+          },
+          {
+            "id": "o3",
+            "label": "cool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-11",
+      "type": "choose-one",
+      "prompt": "The tracks are by the ramp. I find them cool. Lu calls them silly. What does Lu think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "silly"
+          },
+          {
+            "id": "o2",
+            "label": "cool"
+          },
+          {
+            "id": "o3",
+            "label": "by the ramp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-12",
+      "type": "choose-one",
+      "prompt": "The tracks are by the ramp. I find them cool. Lu calls them silly. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cool"
+          },
+          {
+            "id": "o2",
+            "label": "silly"
+          },
+          {
+            "id": "o3",
+            "label": "by the ramp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-13",
+      "type": "choose-one",
+      "prompt": "The prints are next to the sink. I find them plain. Ann calls them grand. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "grand"
+          },
+          {
+            "id": "o2",
+            "label": "next to the sink"
+          },
+          {
+            "id": "o3",
+            "label": "plain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-14",
+      "type": "choose-one",
+      "prompt": "The ferns are under a lamp. Flo calls them plain. I find them grand. What does Flo think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "plain"
+          },
+          {
+            "id": "o2",
+            "label": "grand"
+          },
+          {
+            "id": "o3",
+            "label": "under a lamp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-15",
+      "type": "choose-one",
+      "prompt": "The ferns are under a lamp. Flo calls them plain. I find them grand. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "under a lamp"
+          },
+          {
+            "id": "o2",
+            "label": "plain"
+          },
+          {
+            "id": "o3",
+            "label": "grand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-16",
+      "type": "choose-one",
+      "prompt": "The prints are next to the sink. I find them plain. Ann calls them grand. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "next to the sink"
+          },
+          {
+            "id": "o2",
+            "label": "plain"
+          },
+          {
+            "id": "o3",
+            "label": "grand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-17",
+      "type": "choose-one",
+      "prompt": "The prints are next to the sink. I find them plain. Ann calls them grand. What does Ann think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "plain"
+          },
+          {
+            "id": "o2",
+            "label": "next to the sink"
+          },
+          {
+            "id": "o3",
+            "label": "grand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-18",
+      "type": "choose-one",
+      "prompt": "The ferns are under a lamp. Flo calls them plain. I find them grand. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "plain"
+          },
+          {
+            "id": "o2",
+            "label": "under a lamp"
+          },
+          {
+            "id": "o3",
+            "label": "grand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-19",
+      "type": "choose-one",
+      "prompt": "The eggs are on the left. I find them scary. Kit calls them cute. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "scary"
+          },
+          {
+            "id": "o2",
+            "label": "cute"
+          },
+          {
+            "id": "o3",
+            "label": "on the left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-20",
+      "type": "choose-one",
+      "prompt": "The tails are by the desk. Vic calls them scary. I find them cute. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "scary"
+          },
+          {
+            "id": "o2",
+            "label": "cute"
+          },
+          {
+            "id": "o3",
+            "label": "by the desk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-21",
+      "type": "choose-one",
+      "prompt": "The eggs are on the left. I find them scary. Kit calls them cute. What is the writer’s view?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the left"
+          },
+          {
+            "id": "o2",
+            "label": "scary"
+          },
+          {
+            "id": "o3",
+            "label": "cute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-22",
+      "type": "choose-one",
+      "prompt": "The tails are by the desk. Vic calls them scary. I find them cute. What does Vic think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cute"
+          },
+          {
+            "id": "o2",
+            "label": "by the desk"
+          },
+          {
+            "id": "o3",
+            "label": "scary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-23",
+      "type": "choose-one",
+      "prompt": "The eggs are on the left. I find them scary. Kit calls them cute. What does Kit think?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cute"
+          },
+          {
+            "id": "o2",
+            "label": "scary"
+          },
+          {
+            "id": "o3",
+            "label": "on the left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l04-24",
+      "type": "choose-one",
+      "prompt": "The tails are by the desk. Vic calls them scary. I find them cute. Which detail about the display can we check by looking for its place?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by the desk"
+          },
+          {
+            "id": "o2",
+            "label": "cute"
+          },
+          {
+            "id": "o3",
+            "label": "scary"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m3-l04-1",
+      "check-m3-l04-2",
+      "check-m3-l04-3",
+      "check-m3-l04-4",
+      "check-m3-l04-5",
+      "check-m3-l04-6"
+    ],
+    "focus-b": [
+      "check-m3-l04-7",
+      "check-m3-l04-8",
+      "check-m3-l04-9",
+      "check-m3-l04-10",
+      "check-m3-l04-11",
+      "check-m3-l04-12"
+    ],
+    "focus-c": [
+      "check-m3-l04-13",
+      "check-m3-l04-14",
+      "check-m3-l04-15",
+      "check-m3-l04-16",
+      "check-m3-l04-17",
+      "check-m3-l04-18"
+    ],
+    "focus-d": [
+      "check-m3-l04-19",
+      "check-m3-l04-20",
+      "check-m3-l04-21",
+      "check-m3-l04-22",
+      "check-m3-l04-23",
+      "check-m3-l04-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 1
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m4-l03",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 4,
+  "position": 3,
+  "title": "Castle Shape Sort: Flat and Solid Shapes by Their Parts",
+  "skillId": "g1.math.gr.sort_figures",
+  "standard": "math/MA.1.GR.1.1",
+  "prerequisites": [],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "medieval-times",
+    "version": 1,
+    "manifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Rowan's storeroom is a jumble of building blocks: flat tiles and solid blocks of every shape and size. To sort them, Rowan looks at each shape's parts: its sides, corners, faces and edges."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can name, compare and sort flat and solid shapes by their parts, whatever their size or which way they are turned."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You know the names of some flat and solid shapes.",
+          "Have a few blocks, boxes, cans or balls nearby if you can.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Side",
+        "meaning": "A straight or curved line that is part of the outside of a flat shape."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Vertex",
+        "meaning": "A corner, where two sides or edges meet. More than one are called vertices."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Face",
+        "meaning": "A flat surface of a solid shape."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Edge",
+        "meaning": "Where two faces of a solid shape meet."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Closed",
+        "meaning": "A flat shape is closed when its sides all join up with no gaps."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Rowan's Shape Parts"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Triangle: 3 straight sides, 3 vertices.",
+          "Square: 4 straight sides all the same length, 4 square corners.",
+          "Rectangle: 4 straight sides, 4 square corners; the opposite sides match.",
+          "Hexagon: 6 straight sides, 6 vertices.",
+          "Circle: one curved side, no vertices. Semi-circle: half a circle, with one straight side and one curved side.",
+          "Cube: 6 square faces, 12 edges, 8 vertices. Rectangular prism: 6 rectangle faces, 12 edges, 8 vertices.",
+          "Sphere: round like a ball, no flat faces. Cone: 1 circle face and 1 point. Cylinder: 2 circle faces and a curved side."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Size and turning do not change a shape. A huge triangle and a tiny triangle are both triangles. A square turned on its corner is still a square."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Look for what a shape must have. A triangle must be closed and have 3 straight sides. A shape with 3 sides where one side is curved is not a triangle."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. A square is a special rectangle: it has 4 square corners, and all its sides are the same length."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Solid shapes with a curved surface can roll: spheres, cones and cylinders. Solid shapes with only flat faces slide: cubes and rectangular prisms."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Sort flat shapes with flat shapes and solid shapes with solid shapes."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Rowan finds a tile with 3 straight sides that all join up. One side is much longer than the others."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "It is closed and has 3 straight sides and 3 vertices."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Side lengths do not matter. It is a triangle."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Rowan finds a block shaped like a soup can."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "It has 2 flat faces that are circles and a curved side. It can roll and it can stand up."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "It is a cylinder."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "How many straight sides does a triangle have?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Tri means three."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "How many faces does a cube have?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count top, bottom, front, back, left and right."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which solid shape is round like a ball and has no flat faces?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cube"
+          },
+          {
+            "id": "o2",
+            "label": "sphere"
+          },
+          {
+            "id": "o3",
+            "label": "cone"
+          }
+        ]
+      },
+      "hint": "Which one can roll in every direction?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "How many vertices does a triangle have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A shape has 3 straight sides, but they do not all join up, so there is a gap. Is it a triangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, it has 3 sides"
+          },
+          {
+            "id": "o2",
+            "label": "No, a triangle must be closed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "A square is turned so it stands on one corner. What shape is it now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a square"
+          },
+          {
+            "id": "o2",
+            "label": "a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "a hexagon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Rowan has a very big triangle and a very small triangle. Are they both triangles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, only the big one"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, size does not change the shape"
+          },
+          {
+            "id": "o3",
+            "label": "No, only the small one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which word tells about a sphere?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It can roll"
+          },
+          {
+            "id": "o2",
+            "label": "It has 6 flat faces"
+          },
+          {
+            "id": "o3",
+            "label": "It has square corners"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which shape is closed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a C shape with a gap"
+          },
+          {
+            "id": "o2",
+            "label": "a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "a single line"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Rowan sorts flat shapes. Which one goes in the group with 3 sides?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "triangle"
+          },
+          {
+            "id": "o2",
+            "label": "circle"
+          },
+          {
+            "id": "o3",
+            "label": "square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Rowan sorts solid shapes. Which one goes with the shapes that roll?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cube"
+          },
+          {
+            "id": "o2",
+            "label": "rectangular prism"
+          },
+          {
+            "id": "o3",
+            "label": "sphere"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Find flat and solid shapes at home: draw or cut out flat shapes, and gather things like a box, a ball, a can and a block. First sort the flat shapes into groups by how many sides they have. Then sort the solid shapes into things that roll and things that do not. For one flat and one solid shape, tell its name and count its parts out loud: sides and vertices, or faces, edges and vertices. On a screen, a grown-up may type for you. On the printed page, write your groups.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Rowan says every rectangle is a square. Is he right? Tell how you know. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-parts-01",
+      "type": "number-entry",
+      "prompt": "How many straight sides does a square have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-02",
+      "type": "number-entry",
+      "prompt": "How many sides does a hexagon have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-03",
+      "type": "number-entry",
+      "prompt": "How many vertices does a hexagon have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-04",
+      "type": "number-entry",
+      "prompt": "How many vertices does a circle have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-05",
+      "type": "number-entry",
+      "prompt": "How many straight sides does a semi-circle have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-06",
+      "type": "number-entry",
+      "prompt": "How many square corners does a rectangle have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-07",
+      "type": "number-entry",
+      "prompt": "How many edges does a cube have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-08",
+      "type": "number-entry",
+      "prompt": "How many vertices does a cube have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-09",
+      "type": "number-entry",
+      "prompt": "How many faces does a rectangular prism have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-10",
+      "type": "number-entry",
+      "prompt": "How many flat faces does a cylinder have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-11",
+      "type": "number-entry",
+      "prompt": "How many flat faces does a cone have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-which-01",
+      "type": "choose-one",
+      "prompt": "Which flat shape has 6 straight sides?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rectangle"
+          },
+          {
+            "id": "o2",
+            "label": "hexagon"
+          },
+          {
+            "id": "o3",
+            "label": "triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-02",
+      "type": "choose-one",
+      "prompt": "Which flat shape has 4 straight sides that are all the same length and 4 square corners?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hexagon"
+          },
+          {
+            "id": "o2",
+            "label": "square"
+          },
+          {
+            "id": "o3",
+            "label": "circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-03",
+      "type": "choose-one",
+      "prompt": "Which flat shape has 4 square corners, 2 long sides and 2 short sides?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "square"
+          },
+          {
+            "id": "o2",
+            "label": "triangle"
+          },
+          {
+            "id": "o3",
+            "label": "rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-04",
+      "type": "choose-one",
+      "prompt": "Which flat shape has no straight sides and no vertices?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "circle"
+          },
+          {
+            "id": "o2",
+            "label": "semi-circle"
+          },
+          {
+            "id": "o3",
+            "label": "square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-05",
+      "type": "choose-one",
+      "prompt": "Which flat shape has one straight side and one curved side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "circle"
+          },
+          {
+            "id": "o2",
+            "label": "rectangle"
+          },
+          {
+            "id": "o3",
+            "label": "semi-circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-06",
+      "type": "choose-one",
+      "prompt": "Which solid shape has 2 flat faces that are circles and a curved side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cylinder"
+          },
+          {
+            "id": "o2",
+            "label": "cone"
+          },
+          {
+            "id": "o3",
+            "label": "cube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-07",
+      "type": "choose-one",
+      "prompt": "Which solid shape has 1 flat face that is a circle and 1 point?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cylinder"
+          },
+          {
+            "id": "o2",
+            "label": "sphere"
+          },
+          {
+            "id": "o3",
+            "label": "cone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-08",
+      "type": "choose-one",
+      "prompt": "Which solid shape has 12 edges and faces that are all the same size squares?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cube"
+          },
+          {
+            "id": "o2",
+            "label": "sphere"
+          },
+          {
+            "id": "o3",
+            "label": "cone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-09",
+      "type": "choose-one",
+      "prompt": "Which solid shape has 6 faces that are rectangles and not all squares?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cube"
+          },
+          {
+            "id": "o2",
+            "label": "rectangular prism"
+          },
+          {
+            "id": "o3",
+            "label": "cylinder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-10",
+      "type": "choose-one",
+      "prompt": "A shape has 6 sides, but one of them is curved. Is it a hexagon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, a hexagon has 6 straight sides"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, it has 6 sides"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, if it is big"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "count-parts": [
+      "c-parts-01",
+      "c-parts-02",
+      "c-parts-03",
+      "c-parts-04",
+      "c-parts-05",
+      "c-parts-06",
+      "c-parts-07",
+      "c-parts-08",
+      "c-parts-09",
+      "c-parts-10",
+      "c-parts-11"
+    ],
+    "which-shape": [
+      "c-which-01",
+      "c-which-02",
+      "c-which-03",
+      "c-which-04",
+      "c-which-05",
+      "c-which-06",
+      "c-which-07",
+      "c-which-08",
+      "c-which-09",
+      "c-which-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-parts",
+          "count": 4
+        },
+        {
+          "pool": "which-shape",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "count-parts",
+          "count": 2
+        },
+        {
+          "pool": "which-shape",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

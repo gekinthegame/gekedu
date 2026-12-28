@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l08",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 8,
+  "title": "A Home Helper",
+  "skillId": "g1.computer-science.ti.home_tasks",
+  "standard": "computer-science/SC.1.TI.1.2",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.2"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can choose a digital helper for two jobs at a pretend home."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "People can use devices for different jobs at home. A map shows a route, a calendar shows a date and a timer gives a signal. A calculator adds costs."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Type a letter with a word processor. Draw with a drawing app. A photo viewer shows saved pictures. An audio player plays sounds. A chart can show amounts with bars."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper plans a pretend picnic. A calendar marks picnic day. A timer rings when it is time to pack."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The calendar answers “Which day?” The timer answers “When are five minutes up?” One tool need not do both."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Fox at a pretend home needs to trace a route. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Calendar"
+          },
+          {
+            "id": "o2",
+            "label": "Map tool"
+          },
+          {
+            "id": "o3",
+            "label": "Timer"
+          }
+        ]
+      },
+      "hint": "Picture what the helper can show or play."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Fox at a pretend home needs to mark the date. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Timer"
+          },
+          {
+            "id": "o2",
+            "label": "Calendar"
+          },
+          {
+            "id": "o3",
+            "label": "Map tool"
+          }
+        ]
+      },
+      "hint": "Picture what the helper can show or play."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Owl at a pretend home uses the calculator to add up the costs. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the total price"
+          },
+          {
+            "id": "o2",
+            "label": "a picture for the door"
+          },
+          {
+            "id": "o3",
+            "label": "a sound to hear"
+          }
+        ]
+      },
+      "hint": "Picture what the helper can show or play."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Fox at a pretend home needs to sound a bell after five minutes. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map tool"
+          },
+          {
+            "id": "o2",
+            "label": "Calendar"
+          },
+          {
+            "id": "o3",
+            "label": "Timer"
+          }
+        ]
+      },
+      "hint": "Picture what the helper can show or play."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Owl at a pretend home uses the drawing app to sketch a new sign. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a picture for the door"
+          },
+          {
+            "id": "o2",
+            "label": "a sound to hear"
+          },
+          {
+            "id": "o3",
+            "label": "the total price"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Owl at a pretend home uses the audio player to play a saved sound. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the total price"
+          },
+          {
+            "id": "o2",
+            "label": "a picture for the door"
+          },
+          {
+            "id": "o3",
+            "label": "a sound to hear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Fox at a pretend home uses the timer to sound a bell after five minutes. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a day marked for the event"
+          },
+          {
+            "id": "o2",
+            "label": "an alert when time is up"
+          },
+          {
+            "id": "o3",
+            "label": "a path marked between two places"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Fox at a pretend home uses the map tool to trace a route. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a day marked for the event"
+          },
+          {
+            "id": "o2",
+            "label": "an alert when time is up"
+          },
+          {
+            "id": "o3",
+            "label": "a path marked between two places"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Owl at a pretend home needs to sketch a new sign. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Calculator"
+          },
+          {
+            "id": "o2",
+            "label": "Audio player"
+          },
+          {
+            "id": "o3",
+            "label": "Drawing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Owl at a pretend home needs to play a saved sound. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Calculator"
+          },
+          {
+            "id": "o2",
+            "label": "Audio player"
+          },
+          {
+            "id": "o3",
+            "label": "Drawing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Fox at a pretend home uses the calendar to mark the date. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a day marked for the event"
+          },
+          {
+            "id": "o2",
+            "label": "an alert when time is up"
+          },
+          {
+            "id": "o3",
+            "label": "a path marked between two places"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Owl at a pretend home needs to add up the costs. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Calculator"
+          },
+          {
+            "id": "o2",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "Audio player"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make a plan for a toy family. Choose two home tasks. Show with cards how each digital tool could help. What would the family see or hear?",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l08-1",
+      "type": "choose-one",
+      "prompt": "Cat at a pretend home uses the calendar to mark the date. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a path marked between two places"
+          },
+          {
+            "id": "o2",
+            "label": "bars showing how counts compare"
+          },
+          {
+            "id": "o3",
+            "label": "a day marked for the event"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-2",
+      "type": "choose-one",
+      "prompt": "Mole at a pretend home needs to add up the costs. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Word processor"
+          },
+          {
+            "id": "o2",
+            "label": "Calculator"
+          },
+          {
+            "id": "o3",
+            "label": "Photo viewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-3",
+      "type": "choose-one",
+      "prompt": "Cat at a pretend home uses the chart tool to make a bar graph. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bars showing how counts compare"
+          },
+          {
+            "id": "o2",
+            "label": "a path marked between two places"
+          },
+          {
+            "id": "o3",
+            "label": "a day marked for the event"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-4",
+      "type": "choose-one",
+      "prompt": "Mole at a pretend home needs to look at saved pictures. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o2",
+            "label": "Word processor"
+          },
+          {
+            "id": "o3",
+            "label": "Calculator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-5",
+      "type": "choose-one",
+      "prompt": "Mole at a pretend home needs to type a letter. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o2",
+            "label": "Word processor"
+          },
+          {
+            "id": "o3",
+            "label": "Calculator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-6",
+      "type": "choose-one",
+      "prompt": "Cat at a pretend home uses the map tool to trace a route. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bars showing how counts compare"
+          },
+          {
+            "id": "o2",
+            "label": "a day marked for the event"
+          },
+          {
+            "id": "o3",
+            "label": "a path marked between two places"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-7",
+      "type": "choose-one",
+      "prompt": "Yak at a pretend home uses the timer to sound a bell after five minutes. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a sound to hear"
+          },
+          {
+            "id": "o2",
+            "label": "a view of a stored photo"
+          },
+          {
+            "id": "o3",
+            "label": "an alert when time is up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-8",
+      "type": "choose-one",
+      "prompt": "Cat at a pretend home needs to trace a route. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map tool"
+          },
+          {
+            "id": "o2",
+            "label": "Calendar"
+          },
+          {
+            "id": "o3",
+            "label": "Chart tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-9",
+      "type": "choose-one",
+      "prompt": "Yak at a pretend home uses the audio player to play a saved sound. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a view of a stored photo"
+          },
+          {
+            "id": "o2",
+            "label": "an alert when time is up"
+          },
+          {
+            "id": "o3",
+            "label": "a sound to hear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-10",
+      "type": "choose-one",
+      "prompt": "Yak at a pretend home uses the photo viewer to look at saved pictures. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a view of a stored photo"
+          },
+          {
+            "id": "o2",
+            "label": "an alert when time is up"
+          },
+          {
+            "id": "o3",
+            "label": "a sound to hear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-11",
+      "type": "choose-one",
+      "prompt": "Cat at a pretend home needs to make a bar graph. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map tool"
+          },
+          {
+            "id": "o2",
+            "label": "Chart tool"
+          },
+          {
+            "id": "o3",
+            "label": "Calendar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-12",
+      "type": "choose-one",
+      "prompt": "Cat at a pretend home needs to mark the date. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map tool"
+          },
+          {
+            "id": "o2",
+            "label": "Calendar"
+          },
+          {
+            "id": "o3",
+            "label": "Chart tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-13",
+      "type": "choose-one",
+      "prompt": "Yak at a pretend home needs to play a saved sound. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o2",
+            "label": "Timer"
+          },
+          {
+            "id": "o3",
+            "label": "Audio player"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-14",
+      "type": "choose-one",
+      "prompt": "Hen at a pretend home uses the word processor to type a letter. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a picture for the door"
+          },
+          {
+            "id": "o2",
+            "label": "a page of typed sentences"
+          },
+          {
+            "id": "o3",
+            "label": "bars showing how counts compare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-15",
+      "type": "choose-one",
+      "prompt": "Yak at a pretend home needs to look at saved pictures. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Timer"
+          },
+          {
+            "id": "o2",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o3",
+            "label": "Audio player"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-16",
+      "type": "choose-one",
+      "prompt": "Yak at a pretend home needs to sound a bell after five minutes. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Audio player"
+          },
+          {
+            "id": "o2",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o3",
+            "label": "Timer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-17",
+      "type": "choose-one",
+      "prompt": "Hen at a pretend home uses the chart tool to make a bar graph. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bars showing how counts compare"
+          },
+          {
+            "id": "o2",
+            "label": "a page of typed sentences"
+          },
+          {
+            "id": "o3",
+            "label": "a picture for the door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-18",
+      "type": "choose-one",
+      "prompt": "Hen at a pretend home uses the drawing app to sketch a new sign. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a picture for the door"
+          },
+          {
+            "id": "o2",
+            "label": "a page of typed sentences"
+          },
+          {
+            "id": "o3",
+            "label": "bars showing how counts compare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-19",
+      "type": "choose-one",
+      "prompt": "Mole at a pretend home uses the word processor to type a letter. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the total price"
+          },
+          {
+            "id": "o2",
+            "label": "a view of a stored photo"
+          },
+          {
+            "id": "o3",
+            "label": "a page of typed sentences"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-20",
+      "type": "choose-one",
+      "prompt": "Hen at a pretend home needs to sketch a new sign. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Word processor"
+          },
+          {
+            "id": "o2",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "Chart tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-21",
+      "type": "choose-one",
+      "prompt": "Hen at a pretend home needs to make a bar graph. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Chart tool"
+          },
+          {
+            "id": "o2",
+            "label": "Word processor"
+          },
+          {
+            "id": "o3",
+            "label": "Drawing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-22",
+      "type": "choose-one",
+      "prompt": "Mole at a pretend home uses the photo viewer to look at saved pictures. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a page of typed sentences"
+          },
+          {
+            "id": "o2",
+            "label": "the total price"
+          },
+          {
+            "id": "o3",
+            "label": "a view of a stored photo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-23",
+      "type": "choose-one",
+      "prompt": "Mole at a pretend home uses the calculator to add up the costs. Which result fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the total price"
+          },
+          {
+            "id": "o2",
+            "label": "a page of typed sentences"
+          },
+          {
+            "id": "o3",
+            "label": "a view of a stored photo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l08-24",
+      "type": "choose-one",
+      "prompt": "Hen at a pretend home needs to type a letter. Which tool is made for this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Drawing app"
+          },
+          {
+            "id": "o2",
+            "label": "Word processor"
+          },
+          {
+            "id": "o3",
+            "label": "Chart tool"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l08-1",
+      "check-m1-l08-2",
+      "check-m1-l08-3",
+      "check-m1-l08-4",
+      "check-m1-l08-5",
+      "check-m1-l08-6"
+    ],
+    "try-b": [
+      "check-m1-l08-7",
+      "check-m1-l08-8",
+      "check-m1-l08-9",
+      "check-m1-l08-10",
+      "check-m1-l08-11",
+      "check-m1-l08-12"
+    ],
+    "try-c": [
+      "check-m1-l08-13",
+      "check-m1-l08-14",
+      "check-m1-l08-15",
+      "check-m1-l08-16",
+      "check-m1-l08-17",
+      "check-m1-l08-18"
+    ],
+    "try-d": [
+      "check-m1-l08-19",
+      "check-m1-l08-20",
+      "check-m1-l08-21",
+      "check-m1-l08-22",
+      "check-m1-l08-23",
+      "check-m1-l08-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

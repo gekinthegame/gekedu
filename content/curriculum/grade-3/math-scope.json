@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "subjectName": "Math",
+  "grade": 3,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 34 Grade 3 B.E.S.T. math benchmarks (MA.3.*) to one lesson in four maps: 34 lessons, 8, 9, 8 and 9 per map. The benchmark wording, clarifications and examples were read on CPALMS on 2026-12-20 (benchmark pages 15307 to 15340, all 08/20, State Board Approved) and are in candidate/inputs/standards/grade-3/math-standards.json. The count by strand (NSO 8, FR 5, AR 8, M 4, GR 7, DP 2) matches Codex's inventory of the Florida B.E.S.T. math PDF (#2687). Each lesson keeps a complete printable and on-device worksheet with a separate parent guide and key (docs/WORKSHEET_DESIGN.md).",
+    "The 7 K-12 Mathematical Thinking and Reasoning habits (MA.K12.MTR.*) are shared across grades and already live in inputs/standards/standards.json as parent-rated habits. They are not repeated here and stay outside lesson counts.",
+    "Order: place value, adding and subtracting, and time first; then multiplication and division with their properties, equations and patterns; then word problems, fractions and measurement; then geometry, area and perimeter, and data. Prerequisites name only Grade 3 benchmarks so the scope tool can check their order; the Grade 2 benchmark each lesson builds on is listed in the handoff (HANDOFF-math.md). Game styles are candidates for AG, chosen so no style repeats within a map."
+  ],
+  "openQuestions": [
+    "Worlds: these four kits (monsters, ocean-explorers, western-cowboys, medieval-times) differ from the four Grade 2 math worlds, so a child moving up meets new places. None needs an accuracy review. AG may prefer other pairings for the game art.",
+    "MA.3.AR.1.2 (one- and two-step problems with all four operations) opens Map 3, after all the multiplication and division facts, rather than closing Map 2. This keeps Map 2 at nine lessons and puts it right before the measurement word problems (MA.3.M.1.2) that use the same skills.",
+    "Every benchmark is classed as a game lesson, as in Grade 2. Some include work a game alone cannot see: drawing lines, rays and quadrilaterals (MA.3.GR.1.1, MA.3.GR.1.2), drawing lines of symmetry and folding paper (MA.3.GR.1.3), collecting data (MA.3.DP.1.1) and choosing and using real measuring tools (MA.3.M.1.1). The plan is for the game to cover identifying and reading, and for the worksheet's Apply and explain part to ask for the drawing, folding, collecting or measuring, checked by the parent with the guide. The parent may prefer these five to be parent-reviewed missions instead.",
+    "MA.3.NSO.2.1 and MA.3.NSO.2.4 ask for procedural fluency and procedural reliability. One lesson each gives first evidence; ongoing practice across later maps (for example, facts reappearing in Map 4 area work) is a later design decision.",
+    "Measurement units: MA.3.M.1.2 lists customary and metric units and says problems are not expected to include conversions, and comparisons use the same units. Lessons will follow that."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "monsters",
+        "version": 1
+      },
+      "guide": "Bramble",
+      "focus": "Place value to 10,000, adding and subtracting, even and odd, and time",
+      "why": "The Giggle Grove monsters keep huge collections and busy daily timetables, which fits big numbers, rounding, multi-digit adding and subtracting, and telling and working out time.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "MA.3.NSO.1.1",
+          "skill": "g3.math.nso.read_write_10000",
+          "prereqs": [],
+          "game": 15,
+          "worksheet": "Giggle Grove Number Names: Reading and Writing Numbers to 10,000"
+        },
+        {
+          "id": "M1-L02",
+          "code": "MA.3.NSO.1.2",
+          "skill": "g3.math.nso.compose_decompose_10000",
+          "prereqs": [
+            "MA.3.NSO.1.1"
+          ],
+          "game": 12,
+          "worksheet": "Monster Building Blocks: Thousands, Hundreds, Tens and Ones"
+        },
+        {
+          "id": "M1-L03",
+          "code": "MA.3.NSO.1.3",
+          "skill": "g3.math.nso.plot_order_compare_10000",
+          "prereqs": [
+            "MA.3.NSO.1.1"
+          ],
+          "game": 23,
+          "worksheet": "Lining Up the Monsters: Plot, Order and Compare to 10,000"
+        },
+        {
+          "id": "M1-L04",
+          "code": "MA.3.NSO.1.4",
+          "skill": "g3.math.nso.round_to_10_100",
+          "prereqs": [
+            "MA.3.NSO.1.3"
+          ],
+          "game": 10,
+          "worksheet": "Nearest Ten, Nearest Hundred: Rounding to 1,000"
+        },
+        {
+          "id": "M1-L05",
+          "code": "MA.3.NSO.2.1",
+          "skill": "g3.math.nso.add_sub_multidigit_algorithm",
+          "prereqs": [
+            "MA.3.NSO.1.2"
+          ],
+          "game": 22,
+          "worksheet": "Grove Market Totals: Adding and Subtracting with a Standard Algorithm"
+        },
+        {
+          "id": "M1-L06",
+          "code": "MA.3.AR.3.1",
+          "skill": "g3.math.ar.even_odd_to_1000",
+          "prereqs": [
+            "MA.3.NSO.1.1"
+          ],
+          "game": 1,
+          "worksheet": "Partner or Leftover? Even and Odd Numbers to 1,000"
+        },
+        {
+          "id": "M1-L07",
+          "code": "MA.3.M.2.1",
+          "skill": "g3.math.m.tell_write_time_minute",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Bramble's Clock: Time to the Nearest Minute, a.m. and p.m."
+        },
+        {
+          "id": "M1-L08",
+          "code": "MA.3.M.2.2",
+          "skill": "g3.math.m.elapsed_time_problems",
+          "prereqs": [
+            "MA.3.M.2.1",
+            "MA.3.NSO.2.1"
+          ],
+          "game": 19,
+          "worksheet": "How Long Did It Take? Elapsed Time Problems"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "ocean-explorers",
+        "version": 1
+      },
+      "guide": "Marina",
+      "focus": "Multiplication and division facts, properties, equations, multiples and patterns",
+      "why": "Coral Reef Voyagers count schools of fish, rows of coral and crates of supplies, which fits equal groups, arrays, fact families and the patterns they make.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "MA.3.NSO.2.2",
+          "skill": "g3.math.nso.explore_multiplication_division",
+          "prereqs": [
+            "MA.3.NSO.2.1"
+          ],
+          "game": 12,
+          "worksheet": "Schools of Fish: Equal Groups, Arrays and Related Division"
+        },
+        {
+          "id": "M2-L02",
+          "code": "MA.3.AR.2.1",
+          "skill": "g3.math.ar.division_as_missing_factor",
+          "prereqs": [
+            "MA.3.NSO.2.2"
+          ],
+          "game": 15,
+          "worksheet": "Reef Fact Families: Division as a Missing Factor"
+        },
+        {
+          "id": "M2-L03",
+          "code": "MA.3.NSO.2.4",
+          "skill": "g3.math.nso.multiply_divide_facts_12",
+          "prereqs": [
+            "MA.3.NSO.2.2",
+            "MA.3.AR.2.1"
+          ],
+          "game": 14,
+          "worksheet": "Voyager Fact Fluency: Multiply and Divide Within 12 by 12"
+        },
+        {
+          "id": "M2-L04",
+          "code": "MA.3.AR.1.1",
+          "skill": "g3.math.ar.properties_distributive",
+          "prereqs": [
+            "MA.3.NSO.2.4"
+          ],
+          "game": 22,
+          "worksheet": "Splitting the Catch: Properties and the Distributive Property"
+        },
+        {
+          "id": "M2-L05",
+          "code": "MA.3.NSO.2.3",
+          "skill": "g3.math.nso.multiply_by_multiples_10_100",
+          "prereqs": [
+            "MA.3.NSO.2.4",
+            "MA.3.NSO.1.2"
+          ],
+          "game": 8,
+          "worksheet": "Crates of Ten, Crates of a Hundred: Multiplying by Multiples of 10 and 100"
+        },
+        {
+          "id": "M2-L06",
+          "code": "MA.3.AR.2.2",
+          "skill": "g3.math.ar.true_false_mult_div_equations",
+          "prereqs": [
+            "MA.3.NSO.2.4"
+          ],
+          "game": 13,
+          "worksheet": "Balanced Buoys: True or False Multiplication and Division Equations"
+        },
+        {
+          "id": "M2-L07",
+          "code": "MA.3.AR.2.3",
+          "skill": "g3.math.ar.unknown_in_mult_div_equation",
+          "prereqs": [
+            "MA.3.AR.2.1"
+          ],
+          "game": 4,
+          "worksheet": "The Missing Pearl: Unknowns in Multiplication and Division Equations"
+        },
+        {
+          "id": "M2-L08",
+          "code": "MA.3.AR.3.2",
+          "skill": "g3.math.ar.multiples_of_one_digit",
+          "prereqs": [
+            "MA.3.NSO.2.4"
+          ],
+          "game": 2,
+          "worksheet": "Is It a Multiple? Multiples of One-Digit Numbers to 144"
+        },
+        {
+          "id": "M2-L09",
+          "code": "MA.3.AR.3.3",
+          "skill": "g3.math.ar.numerical_patterns",
+          "prereqs": [
+            "MA.3.AR.3.2"
+          ],
+          "game": 3,
+          "worksheet": "Current Patterns: Identify, Create and Extend Number Patterns"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "western-cowboys",
+        "version": 1
+      },
+      "guide": "Sunny",
+      "focus": "Word problems, fractions as numbers, and measuring length, liquid volume and temperature",
+      "why": "Canyon Trail Rangers split trails, ropes and water rations into equal parts and measure everything they pack, which fits fractions, number lines, rulers, beakers and thermometers.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "MA.3.AR.1.2",
+          "skill": "g3.math.ar.one_two_step_four_operations",
+          "prereqs": [
+            "MA.3.NSO.2.1",
+            "MA.3.NSO.2.4"
+          ],
+          "game": 17,
+          "worksheet": "Trail Planning: One- and Two-Step Problems with All Four Operations"
+        },
+        {
+          "id": "M3-L02",
+          "code": "MA.3.FR.1.1",
+          "skill": "g3.math.fr.unit_fractions",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Equal Shares on the Trail: Unit Fractions"
+        },
+        {
+          "id": "M3-L03",
+          "code": "MA.3.FR.1.2",
+          "skill": "g3.math.fr.fractions_as_unit_sums",
+          "prereqs": [
+            "MA.3.FR.1.1"
+          ],
+          "game": 5,
+          "worksheet": "Adding Up the Pieces: Fractions as Sums of Unit Fractions"
+        },
+        {
+          "id": "M3-L04",
+          "code": "MA.3.FR.1.3",
+          "skill": "g3.math.fr.read_write_fractions",
+          "prereqs": [
+            "MA.3.FR.1.2"
+          ],
+          "game": 15,
+          "worksheet": "Ranger Notes: Reading and Writing Fractions"
+        },
+        {
+          "id": "M3-L05",
+          "code": "MA.3.FR.2.1",
+          "skill": "g3.math.fr.plot_order_compare_fractions",
+          "prereqs": [
+            "MA.3.FR.1.2",
+            "MA.3.NSO.1.3"
+          ],
+          "game": 10,
+          "worksheet": "Trail Markers: Plot, Order and Compare Fractions"
+        },
+        {
+          "id": "M3-L06",
+          "code": "MA.3.FR.2.2",
+          "skill": "g3.math.fr.equivalent_fractions",
+          "prereqs": [
+            "MA.3.FR.2.1"
+          ],
+          "game": 16,
+          "worksheet": "Same Share, Different Name: Equivalent Fractions"
+        },
+        {
+          "id": "M3-L07",
+          "code": "MA.3.M.1.1",
+          "skill": "g3.math.m.measure_length_volume_temperature",
+          "prereqs": [
+            "MA.3.FR.2.1"
+          ],
+          "game": 13,
+          "worksheet": "Pack the Right Tool: Measuring Length, Liquid Volume and Temperature"
+        },
+        {
+          "id": "M3-L08",
+          "code": "MA.3.M.1.2",
+          "skill": "g3.math.m.measurement_word_problems",
+          "prereqs": [
+            "MA.3.M.1.1",
+            "MA.3.AR.1.2"
+          ],
+          "game": 24,
+          "worksheet": "Supplies for the Ride: Measurement Word Problems"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "medieval-times",
+        "version": 1
+      },
+      "guide": "Rowan",
+      "focus": "Lines, quadrilaterals and symmetry, area and perimeter, and data displays",
+      "why": "Lanternkeep Builders lay out walls, banners, courtyards and market stalls, which fits lines and shapes, symmetry, covering floors with tiles, fencing gardens and graphing what the market sells.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "MA.3.GR.1.1",
+          "skill": "g3.math.gr.points_lines_rays_relationships",
+          "prereqs": [],
+          "game": 20,
+          "worksheet": "Castle Plans: Points, Lines, Segments, Rays, Parallel and Perpendicular"
+        },
+        {
+          "id": "M4-L02",
+          "code": "MA.3.GR.1.2",
+          "skill": "g3.math.gr.classify_quadrilaterals",
+          "prereqs": [
+            "MA.3.GR.1.1"
+          ],
+          "game": 7,
+          "worksheet": "Window Shapes: Identifying and Drawing Quadrilaterals"
+        },
+        {
+          "id": "M4-L03",
+          "code": "MA.3.GR.1.3",
+          "skill": "g3.math.gr.lines_of_symmetry",
+          "prereqs": [
+            "MA.3.GR.1.2"
+          ],
+          "game": 11,
+          "worksheet": "Banner Folds: Lines of Symmetry"
+        },
+        {
+          "id": "M4-L04",
+          "code": "MA.3.GR.2.1",
+          "skill": "g3.math.gr.area_by_unit_squares",
+          "prereqs": [
+            "MA.3.GR.1.2"
+          ],
+          "game": 9,
+          "worksheet": "Tiling the Great Hall: Area with Unit Squares"
+        },
+        {
+          "id": "M4-L05",
+          "code": "MA.3.GR.2.2",
+          "skill": "g3.math.gr.area_formula_rectangles",
+          "prereqs": [
+            "MA.3.GR.2.1",
+            "MA.3.NSO.2.4"
+          ],
+          "game": 12,
+          "worksheet": "Rows of Tiles: Area of a Rectangle by Multiplying"
+        },
+        {
+          "id": "M4-L06",
+          "code": "MA.3.GR.2.3",
+          "skill": "g3.math.gr.perimeter_area_problems",
+          "prereqs": [
+            "MA.3.GR.2.2"
+          ],
+          "game": 14,
+          "worksheet": "Walls and Floors: Perimeter and Area Problems"
+        },
+        {
+          "id": "M4-L07",
+          "code": "MA.3.GR.2.4",
+          "skill": "g3.math.gr.composite_area_perimeter",
+          "prereqs": [
+            "MA.3.GR.2.3"
+          ],
+          "game": 24,
+          "worksheet": "The L-Shaped Garden: Area and Perimeter of Composite Figures"
+        },
+        {
+          "id": "M4-L08",
+          "code": "MA.3.DP.1.1",
+          "skill": "g3.math.dp.collect_represent_scaled_data",
+          "prereqs": [
+            "MA.3.NSO.2.4"
+          ],
+          "game": 5,
+          "worksheet": "Market Day Tally: Tables, Scaled Pictographs, Bar Graphs and Line Plots"
+        },
+        {
+          "id": "M4-L09",
+          "code": "MA.3.DP.1.2",
+          "skill": "g3.math.dp.interpret_data_problems",
+          "prereqs": [
+            "MA.3.DP.1.1",
+            "MA.3.FR.1.2"
+          ],
+          "game": 17,
+          "worksheet": "Reading the Market Graphs: Solving Problems with Data"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m1-l03",
+  "version": 1,
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.1.3"]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "25-35 minutes",
+    "howToIntroduce": [
+      "Draw a simple floor or tabletop number line on scrap paper (or use a yardstick/measuring tape!) to show that numbers grow larger as you move right.",
+      "Before plotting any point, always ask your child two warm-up questions: 'What number does this line start at and end at?' and 'How much does ONE tick jump count by (+10 or +100)?'",
+      "When comparing two numbers, have your child cover the tens and ones with two fingers first so they look ONLY at the hundreds place—uncovering tens and ones one place at a time only if there is a tie!"
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Comparing the leftmost written digit without checking its place value (e.g., saying 89 > 301 because 8 > 3).",
+        "coachingPrompt": "Write both numbers in a 3-column Hundreds-Tens-Ones box (0 hundreds 8 tens 9 ones vs. 3 hundreds 0 tens 1 one) or ask where 89 and 301 sit relative to 100 on a number line."
+      },
+      {
+        "misconception": "Getting tricked by swapped digits or zero tens (saying 609 = 690 or 609 > 690 because 9 is at the end).",
+        "coachingPrompt": "Ask: 'Both have 6 hundreds. Does 609 have any Ten-Rods? (0 tens!) How many Ten-Rods does 690 have? (9 tens = 90!)'"
+      },
+      {
+        "misconception": "Reversing < and > symbols even when the child knows which number is bigger.",
+        "coachingPrompt": "Have your child put TWO dots next to the bigger number and ONE dot next to the smaller number, then connect the dots—the wide mouth always opens to the bigger number!"
+      },
+      {
+        "misconception": "Ordering Least-to-Greatest when the question asks for Greatest-to-Least (Item IP6).",
+        "coachingPrompt": "Have your child underline 'LEAST to GREATEST' or 'GREATEST to LEAST' before writing the first number, and check that their 4 numbers match all 4 original blimps."
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m1-l03-gp1": {
+        "stepSize": 10,
+        "targetTickIndex": 4,
+        "plottedValue": 240,
+        "explanation": "Each tick jump counts by 10 (200 to 300 in 10 jumps). 240 sits on the 4th tick after 200 (1 tick left of 250)."
+      },
+      "m1-l03-gp2": {
+        "symbol": ">",
+        "tieBreakerPlace": "tens",
+        "statement": "573 > 537 (hundreds tie at 5; 7 tens > 3 tens)"
+      },
+      "m1-l03-gp3": {
+        "symbol": "<",
+        "statement": "609 < 690 (hundreds tie at 6; 0 tens < 9 tens)"
+      },
+      "m1-l03-gp4": {
+        "ordered": [194, 409, 419, 491],
+        "statement": "194 < 409 < 419 < 491"
+      }
+    },
+    "independentPractice": {
+      "m1-l03-ip1": {
+        "blimpA": { "value": 300, "tickIndex": 3 },
+        "blimpB": { "value": 800, "tickIndex": 8 },
+        "explanation": "Ticks count by 100s from 0 to 1,000: A is on the 3rd tick (300) and B is on the 8th tick (800)."
+      },
+      "m1-l03-ip2": {
+        "blimpC": { "value": 720, "tickIndex": 2 },
+        "blimpD": { "value": 790, "tickIndex": 9 },
+        "explanation": "Ticks count by 10s from 700 to 800: C is on the 2nd tick (720) and D is on the 9th tick (790)."
+      },
+      "m1-l03-ip3": {
+        "pointP": 460,
+        "pointQ": 485,
+        "explanation": "6th tick after 400 is 460; halfway between 480 and 490 is 485."
+      },
+      "m1-l03-ip4": {
+        "a": "<",
+        "b": "<",
+        "c": "=",
+        "d": ">",
+        "statements": [
+          "(a) 845 < 854",
+          "(b) 99 < 102",
+          "(c) 300 + 70 + 6 = 376",
+          "(d) 1,000 > 989"
+        ]
+      },
+      "m1-l03-ip5": {
+        "ordered": [637, 673, 736, 763],
+        "direction": "least-to-greatest",
+        "statement": "637 < 673 < 736 < 763"
+      },
+      "m1-l03-ip6": {
+        "ordered": [850, 805, 580, 508],
+        "direction": "greatest-to-least",
+        "statement": "850 > 805 > 580 > 508"
+      },
+      "m1-l03-ip7": {
+        "correctIndices": [1, 2, 4],
+        "correctOptions": ["B (Blimp 365)", "C (Blimp 509)", "E (Blimp 592)"],
+        "whyOthersAreWrong": "Blimp 348 is less than 350, and Blimp 604 is greater than 600."
+      },
+      "m1-l03-ip8": {
+        "leftStandard": 540,
+        "rightStandard": 504,
+        "symbol": ">",
+        "statement": "540 > 504 (4 tens > 0 tens)"
+      }
+    },
+    "applyAndExplain": {
+      "m1-l03-ae1": {
+        "symbol": "<",
+        "trueComparison": "89 < 301 (or 301 > 89)",
+        "sampleChildExplanation": "Captain Static is wrong! 89 is LESS than 301 (89 < 301). The digit 8 in 89 is in the tens place (worth 80) and 89 has 0 hundreds, while the 3 in 301 is in the hundreds place (worth 300). On a number line, 89 comes before 100 and 301 is way past 300!",
+        "parentReviewCriteria": [
+          "Identifies that Captain Static is wrong and writes 89 < 301 (or 301 > 89).",
+          "Explains place value accurately: 89 has 0 hundreds (8 tens = 80), whereas 301 has 3 hundreds (300) — OR explains their relative positions on a number line."
+        ]
+      },
+      "m1-l03-ext1": {
+        "mysteryBlimp": 468,
+        "reasoning": "Between 450 and 480 with tens digit 6 gives 460-469; ones digit > 7 leaves 468 or 469; even number narrows it to 468!"
+      }
+    }
+  }
+}

@@ -1,0 +1,971 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/spanish/m2-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "spanish",
+  "map": 2,
+  "position": 5,
+  "title": "Me gusta, no me gusta: Expressing Preferences",
+  "skillId": "g1.spanish.nm.express_likes_dislikes",
+  "standard": "spanish/WL.K12.NM.4.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.3.3"
+  ],
+  "theme": {
+    "themeId": "culture-spain",
+    "version": 1,
+    "manifestSha256": "a56353b895937d911e8367a50a74a176a3f58c5ac763ac5186fde58f5285f5cd"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "I can tell two likes and two dislikes for an imaginary character."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Make four food pictures. No tasting is needed. Give Lucia’s puppet two hearts for likes and two dashes for dislikes."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Place No before me gusta to turn a like into a dislike. The food word can stay the same."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "Me gusta [meh GOOS-tah]",
+        "meaning": "I like"
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "No me gusta [noh meh GOOS-tah]",
+        "meaning": "I don’t like"
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "el pan [ehl pahn]",
+        "meaning": "bread"
+      },
+      {
+        "id": "word-4",
+        "kind": "vocabulary",
+        "term": "la sopa [lah SOH-pah]",
+        "meaning": "soup"
+      },
+      {
+        "id": "word-5",
+        "kind": "vocabulary",
+        "term": "el arroz [ehl ah-RROHS]",
+        "meaning": "rice"
+      },
+      {
+        "id": "word-6",
+        "kind": "vocabulary",
+        "term": "la leche [lah LEH-cheh]",
+        "meaning": "milk"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "One puppet says “Me gusta el arroz.” Put its rice card by a heart."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Another says “No me gusta el arroz.” Put its rice by a dash. Neither puppet chooses for the other."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Choose the food. “el arroz”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rice"
+          },
+          {
+            "id": "o2",
+            "label": "soup"
+          },
+          {
+            "id": "o3",
+            "label": "milk"
+          }
+        ]
+      },
+      "hint": "Check the little word at the start before looking for the food."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "What is on this puppet’s board? “Me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dash by bread"
+          },
+          {
+            "id": "o2",
+            "label": "heart by bread"
+          },
+          {
+            "id": "o3",
+            "label": "heart by soup"
+          }
+        ]
+      },
+      "hint": "Check the little word at the start before looking for the food."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "What is on this puppet’s board? “Me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "heart by bread"
+          },
+          {
+            "id": "o2",
+            "label": "heart by soup"
+          },
+          {
+            "id": "o3",
+            "label": "dash by bread"
+          }
+        ]
+      },
+      "hint": "Check the little word at the start before looking for the food."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Choose the food. “la sopa”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rice"
+          },
+          {
+            "id": "o2",
+            "label": "milk"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      },
+      "hint": "Check the little word at the start before looking for the food."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "What is on this puppet’s board? “No me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "heart by soup"
+          },
+          {
+            "id": "o2",
+            "label": "heart by bread"
+          },
+          {
+            "id": "o3",
+            "label": "dash by bread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Choose the food. “la leche”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "milk"
+          },
+          {
+            "id": "o2",
+            "label": "rice"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Which line fits the signs? “no to milk”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta la leche."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta la leche."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta la sopa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Find the Spanish label. “bread”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el arroz"
+          },
+          {
+            "id": "o2",
+            "label": "la leche"
+          },
+          {
+            "id": "o3",
+            "label": "el pan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Find the Spanish label. “milk”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la leche"
+          },
+          {
+            "id": "o2",
+            "label": "el pan"
+          },
+          {
+            "id": "o3",
+            "label": "el arroz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which line fits the signs? “yes to milk”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta la leche."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta la sopa."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta la leche."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Which line fits the signs? “no to soup”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta la leche."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta la sopa."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta la leche."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Find the Spanish label. “rice”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el arroz"
+          },
+          {
+            "id": "o2",
+            "label": "el pan"
+          },
+          {
+            "id": "o3",
+            "label": "la leche"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Arrange two cards by hearts and two by dashes. As the puppet, tell your partner each choice in a whole Spanish phrase. Have the partner sort a second set to match.",
+      "data": {}
+    },
+    {
+      "id": "check-m2-l05-1",
+      "type": "choose-one",
+      "prompt": "Which puppet line means this? “I like soup.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el arroz."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta la leche."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta la sopa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-2",
+      "type": "choose-one",
+      "prompt": "Which puppet line means this? “I dislike rice.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el arroz."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta la sopa."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta la leche."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-3",
+      "type": "choose-one",
+      "prompt": "What should be drawn? “No me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rice by a heart"
+          },
+          {
+            "id": "o2",
+            "label": "Milk by a dash"
+          },
+          {
+            "id": "o3",
+            "label": "Rice by a dash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-4",
+      "type": "choose-one",
+      "prompt": "What should be drawn? “No me gusta la leche.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Milk by a dash"
+          },
+          {
+            "id": "o2",
+            "label": "Rice by a dash"
+          },
+          {
+            "id": "o3",
+            "label": "Rice by a heart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-5",
+      "type": "choose-one",
+      "prompt": "What should be drawn? “Me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Milk by a dash"
+          },
+          {
+            "id": "o2",
+            "label": "Rice by a heart"
+          },
+          {
+            "id": "o3",
+            "label": "Rice by a dash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-6",
+      "type": "choose-one",
+      "prompt": "Which puppet line means this? “I like milk.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el arroz."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta la leche."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta la sopa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-7",
+      "type": "choose-one",
+      "prompt": "Which food has a heart? “No me gusta el arroz. Me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rice"
+          },
+          {
+            "id": "o2",
+            "label": "bread"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-8",
+      "type": "choose-one",
+      "prompt": "Find the only dislike. “Me gusta la leche. No me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "milk"
+          },
+          {
+            "id": "o2",
+            "label": "bread"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-9",
+      "type": "choose-one",
+      "prompt": "Find the only dislike. “No me gusta la leche. Me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "soup"
+          },
+          {
+            "id": "o2",
+            "label": "bread"
+          },
+          {
+            "id": "o3",
+            "label": "milk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-10",
+      "type": "choose-one",
+      "prompt": "Which food has a heart? “Me gusta el arroz. No me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rice"
+          },
+          {
+            "id": "o2",
+            "label": "bread"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-11",
+      "type": "choose-one",
+      "prompt": "Which food has a heart? “Me gusta el pan. No me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rice"
+          },
+          {
+            "id": "o2",
+            "label": "bread"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-12",
+      "type": "choose-one",
+      "prompt": "Find the only dislike. “Me gusta el pan. No me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "soup"
+          },
+          {
+            "id": "o2",
+            "label": "milk"
+          },
+          {
+            "id": "o3",
+            "label": "bread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-13",
+      "type": "choose-one",
+      "prompt": "Which words reverse this feeling about the same food? “Me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el pan."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta la sopa."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta el arroz."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-14",
+      "type": "choose-one",
+      "prompt": "What changed from No me gusta la leche? “Me gusta la leche.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Feeling"
+          },
+          {
+            "id": "o2",
+            "label": "Food and feeling"
+          },
+          {
+            "id": "o3",
+            "label": "Food"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-15",
+      "type": "choose-one",
+      "prompt": "Which words reverse this feeling about the same food? “No me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el arroz."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta la sopa."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta el pan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-16",
+      "type": "choose-one",
+      "prompt": "Which words reverse this feeling about the same food? “Me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta la sopa."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta el arroz."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta el pan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-17",
+      "type": "choose-one",
+      "prompt": "What changed from No me gusta la leche? “No me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food and feeling"
+          },
+          {
+            "id": "o2",
+            "label": "Feeling"
+          },
+          {
+            "id": "o3",
+            "label": "Food"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-18",
+      "type": "choose-one",
+      "prompt": "What changed from No me gusta la leche? “Me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food"
+          },
+          {
+            "id": "o2",
+            "label": "Feeling"
+          },
+          {
+            "id": "o3",
+            "label": "Food and feeling"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-19",
+      "type": "choose-one",
+      "prompt": "What does the second sentence add? “Me gusta el pan. Me gusta la leche.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Another like"
+          },
+          {
+            "id": "o2",
+            "label": "A dislike after a like"
+          },
+          {
+            "id": "o3",
+            "label": "Another dislike"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-20",
+      "type": "choose-one",
+      "prompt": "What does the second sentence add? “Me gusta la sopa. No me gusta el arroz.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Another dislike"
+          },
+          {
+            "id": "o2",
+            "label": "Another like"
+          },
+          {
+            "id": "o3",
+            "label": "A dislike after a like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-21",
+      "type": "choose-one",
+      "prompt": "Pick both signs in speaking order. “Me gusta el pan. No me gusta la leche.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "heart, heart"
+          },
+          {
+            "id": "o2",
+            "label": "heart, dash"
+          },
+          {
+            "id": "o3",
+            "label": "dash, heart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-22",
+      "type": "choose-one",
+      "prompt": "Pick both signs in speaking order. “No me gusta el pan. Me gusta la leche.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dash, heart"
+          },
+          {
+            "id": "o2",
+            "label": "heart, heart"
+          },
+          {
+            "id": "o3",
+            "label": "heart, dash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-23",
+      "type": "choose-one",
+      "prompt": "What does the second sentence add? “No me gusta el pan. No me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Another like"
+          },
+          {
+            "id": "o2",
+            "label": "Another dislike"
+          },
+          {
+            "id": "o3",
+            "label": "A dislike after a like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-24",
+      "type": "choose-one",
+      "prompt": "Pick both signs in speaking order. “Me gusta el arroz. Me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dash, heart"
+          },
+          {
+            "id": "o2",
+            "label": "heart, dash"
+          },
+          {
+            "id": "o3",
+            "label": "heart, heart"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "one": [
+      "check-m2-l05-1",
+      "check-m2-l05-2",
+      "check-m2-l05-3",
+      "check-m2-l05-4",
+      "check-m2-l05-5",
+      "check-m2-l05-6"
+    ],
+    "two": [
+      "check-m2-l05-7",
+      "check-m2-l05-8",
+      "check-m2-l05-9",
+      "check-m2-l05-10",
+      "check-m2-l05-11",
+      "check-m2-l05-12"
+    ],
+    "three": [
+      "check-m2-l05-13",
+      "check-m2-l05-14",
+      "check-m2-l05-15",
+      "check-m2-l05-16",
+      "check-m2-l05-17",
+      "check-m2-l05-18"
+    ],
+    "four": [
+      "check-m2-l05-19",
+      "check-m2-l05-20",
+      "check-m2-l05-21",
+      "check-m2-l05-22",
+      "check-m2-l05-23",
+      "check-m2-l05-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 1
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 1
+        },
+        {
+          "pool": "four",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

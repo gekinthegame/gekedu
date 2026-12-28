@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GEK Education — On-Device Interactive Worksheets &amp; Anytime Parent Print Studio</title>
+  <style>
+    :root {
+      --theme-primary: #1D4ED8;
+      --theme-secondary: #0E7490;
+      --theme-accent: #F59E0B;
+      --theme-surface: #FFFFFF;
+      --theme-surface-soft: #F0F7FF;
+      --theme-border: #BFDBFE;
+      --theme-text: #0F172A;
+      --theme-text-muted: #475569;
+      --theme-focus: #D97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F1F5F9;
+      color: var(--theme-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    .studio-header {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .studio-header h1 { margin: 0; font-size: 18px; }
+    .nav-tabs {
+      background: #FFFFFF;
+      border-bottom: 2px solid #CBD5E1;
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+    .tab-btn {
+      border: 2px solid #0F172A;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--theme-primary);
+      color: #FFFFFF;
+      border-color: #1E3A8A;
+    }
+    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--theme-focus);
+      outline-offset: 2px;
+    }
+    .btn {
+      border: 2px solid #0F172A;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--theme-primary); color: #FFFFFF; border-color: #1E3A8A; }
+    .btn-accent { background: var(--theme-accent); color: #0F172A; border-color: #92400E; }
+    .save-pill {
+      margin-left: auto;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1.5px solid #059669;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .container {
+      max-width: 980px;
+      margin: 20px auto 56px;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: var(--theme-surface);
+      border: 2.5px solid var(--theme-primary);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .hero-card img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+    }
+    .sec-card {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .sec-badge {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #1E3A8A;
+      border: 1.5px solid #1E3A8A;
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-card h2 { margin: 4px 0 10px; font-size: 20px; }
+    .item-box {
+      border: 2px solid #94A3B8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      background: #F8FAFC;
+    }
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .std-chip {
+      background: #FFFFFF;
+      border: 1.5px solid #0F172A;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .field-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      align-items: flex-end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+      flex: 1;
+    }
+    .field-group label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .field-group input, .field-group textarea {
+      border: 2px solid #0F172A;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      background: #FFFFFF;
+    }
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 8px;
+      background: #EFF6FF;
+      border-radius: 8px;
+      border: 1.5px dashed #1D4ED8;
+    }
+    .chip-btn {
+      border: 1.5px solid #1E3A8A;
+      background: #FFFFFF;
+      color: #1E3A8A;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stamp-pad {
+      background: #FFFFFF;
+      border: 2px dashed #475569;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .stamp-canvas {
+      min-height: 54px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding: 6px;
+      background: #F8FAFC;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+    .sh-sq {
+      width: 28px;
+      height: 28px;
+      border: 2.5px solid #1D4ED8;
+      background: #DBEAFE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      border-radius: 3px;
+    }
+    .sh-ln {
+      width: 6px;
+      height: 28px;
+      background: #0E7490;
+      border: 1.5px solid #0F172A;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .sh-dt {
+      width: 10px;
+      height: 10px;
+      background: #F59E0B;
+      border: 1.5px solid #0F172A;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .result-tag {
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: none;
+    }
+    .res-ok { display: block; background: #ECFDF5; color: #065F46; border: 2px solid #059669; }
+    .res-retry { display: block; background: #FFFBEB; color: #78350F; border: 2px solid #D97706; }
+    .res-parent { display: block; background: #EFF6FF; color: #1E3A8A; border: 2px solid #1D4ED8; }
+    table.curr-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    table.curr-table th, table.curr-table td {
+      border: 1.5px solid #CBD5E1;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.curr-table th { background: #F8FAFC; font-weight: 800; }
+    details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: #1D4ED8;
+      margin-top: 6px;
+    }
+
+    /* ===================================================================
+       SUPERHERO COMIC-BOOK MODE (Default Active — Toggleable Anytime!)
+       =================================================================== */
+    .btn-comic {
+      background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+      color: #0F172A;
+      border-color: #0F172A;
+      font-weight: 900;
+    }
+    .comic-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 780px) {
+      .comic-strip-3 { grid-template-columns: 1fr; }
+    }
+    .strip-panel {
+      border: 3px solid #0F172A;
+      box-shadow: 4px 4px 0 #0F172A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .strip-p1 { background: linear-gradient(180deg, #EDE9FE 0%, #DDD6FE 100%); }
+    .strip-p2 { background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%); }
+    .strip-p3 { background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%); }
+    .panel-cap {
+      background: #FEF08A;
+      color: #0F172A;
+      border: 2px solid #0F172A;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: 6px;
+    }
+    .panel-bub {
+      background: #FFFFFF;
+      border: 2px solid #0F172A;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.32;
+      margin-bottom: 8px;
+      color: #0F172A;
+    }
+    .panel-chars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-chars img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+    .sfx-tag {
+      background: #F43F5E;
+      color: #FFFFFF;
+      border: 2px solid #0F172A;
+      box-shadow: 2px 2px 0 #0F172A;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 12px;
+      transform: rotate(-4deg);
+    }
+
+    body.comic-mode {
+      background-color: #FEF9E7;
+      background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+    body.comic-mode .studio-header {
+      background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 65%, #7C3AED 100%);
+      border-bottom: 4px solid #FACC15;
+    }
+    body.comic-mode .nav-tabs {
+      background: #FFFBEB;
+      border-bottom: 3px solid #0F172A;
+    }
+    body.comic-mode .tab-btn,
+    body.comic-mode .btn {
+      border: 2.2px solid #0F172A;
+      box-shadow: 3px 3px 0 #0F172A;
+    }
+    body.comic-mode .tab-btn[aria-selected="true"] {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+    body.comic-mode .hero-card {
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.18) 1.8px, transparent 1.8px) 0 0 / 11px 11px,
+        linear-gradient(125deg, #1D4ED8 0%, #0284C7 58%, #F59E0B 100%);
+      color: #FFFFFF;
+      border: 3.5px solid #0F172A;
+      box-shadow: 6px 6px 0 #0F172A;
+    }
+    body.comic-mode .hero-card h2 {
+      color: #FFFFFF;
+      text-shadow: 2px 2px 0 #0F172A;
+    }
+    body.comic-mode .sec-card {
+      border: 3px solid #0F172A;
+      box-shadow: 5px 5px 0 #0F172A;
+      border-top: 9px solid #2563EB;
+    }
+    body.comic-mode .sec-badge {
+      background: #FEF08A;
+      color: #0F172A;
+      border: 2px solid #0F172A;
+      box-shadow: 2px 2px 0 #0F172A;
+      font-weight: 900;
+    }
+    body.comic-mode .item-box {
+      background: #FFFFFF;
+      border: 2.5px solid #0F172A;
+      box-shadow: 3px 3px 0 #CBD5E1;
+    }
+    body.comic-mode .item-head {
+      background: linear-gradient(90deg, #EFF6FF 0%, #FEF9C3 100%);
+      margin: -14px -16px 10px -16px;
+      padding: 8px 16px;
+      border-bottom: 2px solid #0F172A;
+      border-radius: 9px 9px 0 0;
+      color: #0F172A;
+    }
+    body.comic-mode .std-chip {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    body:not(.comic-mode) .comic-strip-3 {
+      display: none;
+    }
+  </style>
+</head>
+<body class="comic-mode">
+  <header class="studio-header">
+    <div>
+      <h1>GEK Education · Interactive Worksheet &amp; Anytime Parent Print Studio</h1>
+      <div style="font-size:12.5px;color:#CBD5E1;">Standalone Curriculum Route (Print or On-Device) · Draft Preview Outside <code>site/</code></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-accent" href="play-skybridge-blimp-defense.html">&#127880; Play Game #3: Blimp Defense</a>
+      <a class="btn btn-primary" href="play-skybridge-number-forge.html">&#127939; Play Game #2: Side-Scroller</a>
+      <a class="btn" href="play-skybridge-crane-conveyor.html">&#128681; Play Game #1: Drone Forge</a>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist" aria-label="Worksheet Studio Views">
+    <button class="tab-btn" role="tab" id="tabBtnCurr" aria-selected="true" data-switch-tab="curr">&#128218; Parent Print &amp; Comic Library</button>
+    <button class="tab-btn" role="tab" id="tabBtnL1" aria-selected="false" data-switch-tab="l1">&#128165; Issue #1: M1-L01 (NSO.1.1)</button>
+    <button class="tab-btn" role="tab" id="tabBtnL2" aria-selected="false" data-switch-tab="l2">&#9889; Issue #2: M1-L02 (NSO.1.2)</button>
+    <button class="tab-btn" role="tab" id="tabBtnL3" aria-selected="false" data-switch-tab="l3">&#127880; Issue #3: M1-L03 (NSO.1.3)</button>
+    <button class="tab-btn" role="tab" id="tabBtnL5" aria-selected="false" data-switch-tab="l5">&#127970; Issue #4: M1-L05 (NSO.2.2)</button>
+    <button type="button" class="btn btn-comic" id="styleToggleBtn">&#127912; Style: Comic Color</button>
+    <span class="save-pill" id="saveStatusPill" role="status">Draft Auto-Save Ready</span>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: PARENT ANYTIME CURRICULUM & PRINT VIEW -->
+    <section id="viewCurr">
+      <div class="sec-card">
+        <span class="sec-badge">Confirmed Parent Requirement · Anytime Curriculum Access</span>
+        <h2>Grade 2 Math Curriculum Sequence — Print Full-Color Comic OR Ink-Saver B&amp;W Anytime!</h2>
+        <p>Parents can preview and print either the <strong>&#127912; Full-Color Superhero Comic Worksheet</strong> or the <strong>&#128424; Ink-Saver B&amp;W Worksheet</strong> (both with zero answers on the student sheet!) alongside the separate Parent Teaching Guide &amp; Answer Key <strong>at any time</strong>—before any gameplay, before assigning to a child, or while a map building is still locked.</p>
+
+        <table class="curr-table">
+          <thead>
+            <tr>
+              <th>Seq</th>
+              <th>Lesson &amp; Standard</th>
+              <th>Paired Game Style</th>
+              <th>Child Map Status (Simulated)</th>
+              <th>Anytime Parent Print (Comic / B&amp;W) &amp; Device</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>M1-L01</strong></td>
+              <td><strong>Skybridge Number Forge: Read, Write &amp; Build to 1,000</strong><br/><code>math/MA.2.NSO.1.1</code> · v1</td>
+              <td>#12 Crane &amp; Forge Constructor</td>
+              <td>Playable Game + Comic &amp; B&amp;W Ready!</td>
+              <td style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-primary" data-switch-tab="l1">Open On-Device</button>
+                <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/student-comic-print.html" target="_blank">&#127912; Print Comic (Color)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/student-print.html" target="_blank">&#128424; Print Student (B&amp;W)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/parent-guide-print.html" target="_blank">&#128273; Parent Key</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>M1-L02</strong></td>
+              <td><strong>Skybridge Split-Beam Lab: Compose &amp; Decompose Many Ways</strong><br/><code>math/MA.2.NSO.1.2</code> · v1</td>
+              <td>#12 Crane &amp; Forge — Split-Beam</td>
+              <td>Playable Game + Comic &amp; B&amp;W Ready!</td>
+              <td style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-primary" data-switch-tab="l2">Open On-Device</button>
+                <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/student-comic-print.html" target="_blank">&#127912; Print Comic (Color)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/student-print.html" target="_blank">&#128424; Print Student (B&amp;W)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/parent-guide-print.html" target="_blank">&#128273; Parent Key</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>M1-L03</strong></td>
+              <td><strong>Skybridge Blimp Patrol: Plot, Compare &amp; Order to 1,000</strong><br/><code>math/MA.2.NSO.1.3</code> · v1</td>
+              <td>#8 Skybridge Blimp Tower Defense</td>
+              <td>Playable Game + Comic &amp; B&amp;W Ready!</td>
+              <td style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-primary" data-switch-tab="l3">Open On-Device</button>
+                <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l03-ma-2-nso-1-3/v1/student-comic-print.html" target="_blank">&#127912; Print Comic (Color)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l03-ma-2-nso-1-3/v1/student-print.html" target="_blank">&#128424; Print Student (B&amp;W)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l03-ma-2-nso-1-3/v1/parent-guide-print.html" target="_blank">&#128273; Parent Key</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>M1-L05</strong></td>
+              <td><strong>Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More &amp; 100 Less</strong><br/><code>math/MA.2.NSO.2.2</code> · v1</td>
+              <td>#12 Skybridge Number Forge — Ch.3 Skyscraper Climb</td>
+              <td>Playable Game + Comic &amp; B&amp;W Ready!</td>
+              <td style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-primary" data-switch-tab="l5">Open On-Device</button>
+                <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/student-comic-print.html" target="_blank">&#127912; Print Comic (Color)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/student-print.html" target="_blank">&#128424; Print Student (B&amp;W)</a>
+                <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/parent-guide-print.html" target="_blank">&#128273; Parent Key</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>M1-L04, L06, L07</strong></td>
+              <td>Map 1 Remaining 3 Lessons (<code>NSO.1.4</code>, <code>NSO.2.1</code>, <code>AR.3.1</code>)</td>
+              <td>#10 Catapult, #20 Four-Colors, #1 Gate-Run</td>
+              <td>Planned in Scope &amp; Sequence</td>
+              <td><a class="btn" href="../../../docs/GRADE_2_MATH_SCOPE_AND_SEQUENCE.md" target="_blank">View 27-Lesson Plan</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE LESSON M1-L01 (MA.2.NSO.1.1) -->
+    <section id="viewL1" style="display:none;">
+      <div class="hero-card">
+        <img src="../../themes/superheroes/v2/guide-celebrate.png" alt="Nova celebrating in Skybridge City"/>
+        <div style="flex:1;min-width:240px;">
+          <div style="display:inline-block;background:#FEF08A;color:#0F172A;border:2px solid #0F172A;border-radius:6px;padding:2px 9px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:4px;">Skybridge Comics · Issue #1 · FL MA.2.NSO.1.1</div>
+          <h2 style="margin:2px 0 6px;">Skybridge Number Forge: Reading, Writing &amp; Building Numbers to 1,000</h2>
+          <p style="margin:0;font-size:14.5px;">Inside the Number Forge, Nova &amp; Leo @ HQ pack energy blocks in groups of <strong>100</strong>, <strong>10</strong>, and <strong>1</strong> to build any number from <strong>0</strong> to <strong>1,000</strong>! Learn the complete lesson step by step right here.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/student-comic-print.html" target="_blank">&#127912; Print Comic Sheet (Color)</a>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/student-print.html" target="_blank">&#128424; Print B&amp;W Student Sheet</a>
+          <button type="button" class="btn" data-clear-draft="l1">Reset Saved Draft</button>
+        </div>
+      </div>
+
+      <div class="comic-strip-3" aria-label="Issue 1 Story Comic Strip">
+        <div class="strip-panel strip-p1">
+          <span class="panel-cap">Panel 1 · Skybridge Alert!</span>
+          <div class="panel-bub">"Bwahaha! My Minion Clouds scrambled Skybridge City's bridge numbers from 0 to 1,000!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/boss-idle.png" alt="Captain Static"/>
+            <img src="minion-cloud-100.png" alt="100 Minion Cloud"/>
+            <span class="sfx-tag">ZAP!!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p2">
+          <span class="panel-cap">Panel 2 · Leo @ HQ</span>
+          <div class="panel-bub">"Every number up to 1,000 has THREE hero forms: Standard digits, Expanded sum, and Word form!"</div>
+          <div class="panel-chars">
+            <img src="hq-leo-talk.png" alt="Leo at HQ"/>
+            <span class="sfx-tag" style="background:#0284C7;">3 FORMS!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p3">
+          <span class="panel-cap">Panel 3 · Nova Launches!</span>
+          <div class="panel-bub">"Count Hundreds, Tens, and Ones—and guard empty places with 0 so no bridge shrinks! Let's go!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/guide-dash.png" alt="Nova flying"/>
+            <span class="sfx-tag" style="background:#D97706;">WHOOSH!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">1 · Goal &amp; Vocabulary + 2 · Teach the Idea</span>
+        <h2>One Number, Three Ways to Write It (0 to 1,000)</h2>
+        <p><strong>Goal:</strong> I can read, build, and write whole numbers from <code>0</code> to <code>1,000</code> in <strong>standard form</strong> (digits), <strong>expanded form</strong> (sum of each digit's value), and <strong>word form</strong> (words).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px;background:#F0F7FF;border:2px solid #BFDBFE;border-radius:12px;margin:10px 0;">
+          <div style="display:flex;align-items:flex-end;gap:12px;">
+            <div style="text-align:center;"><img src="../../shared/v1/math/base-ten-flat.svg" alt="100-Flat" width="64" height="64"/><div style="font-size:12px;font-weight:800;">1 Hundred = 100</div></div>
+            <div style="text-align:center;"><img src="../../shared/v1/math/base-ten-rod.svg" alt="10-Rod" width="12" height="64"/><div style="font-size:12px;font-weight:800;">1 Ten = 10</div></div>
+            <div style="text-align:center;"><img src="../../shared/v1/math/base-ten-unit.svg" alt="1-Unit" width="14" height="14"/><div style="font-size:12px;font-weight:800;">1 One = 1</div></div>
+          </div>
+          <ul style="flex:1;min-width:240px;margin:0;padding-left:18px;font-size:14px;">
+            <li><strong>Standard Form:</strong> Uses digits in their places (<code>462</code>).</li>
+            <li><strong>Expanded Form:</strong> Adds each non-zero place's value (<code>400 + 60 + 2</code>).</li>
+            <li><strong>Word Form:</strong> Uses number words with a hyphen from 21–99 (<code>four hundred sixty-two</code>), one word for teens 11–19 (<code>five hundred eighteen</code>), and <strong>never</strong> the word <em>"and"</em>!</li>
+            <li><strong>10 Hundred-Flats</strong> stacked together make <strong>1,000</strong> (<code>one thousand</code>)!</li>
+          </ul>
+        </div>
+        <div class="word-chips" aria-label="Word Form Spelling Reference">
+          <strong style="width:100%;font-size:12.5px;">Spelling Helper Reference (Note: <em>forty</em> has no "u"!):</strong>
+          <span>zero · one · two · three · four · five · six · seven · eight · nine · ten · eleven · twelve · thirteen · fourteen · fifteen · sixteen · seventeen · eighteen · nineteen · twenty · thirty · <strong>forty</strong> · fifty · sixty · seventy · eighty · ninety · hundred · one thousand</span>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">3 · Step-by-Step Worked Examples</span>
+        <h2>See How Nova Solves Tricky Blueprints</h2>
+        <div class="item-box">
+          <strong>Worked Example 1 (All Three Places — 462):</strong> 4 Hundred-Flats (<code>400</code>), 6 Ten-Rods (<code>60</code>), and 2 One-Units (<code>2</code>) &rarr; Standard: <code>462</code> · Expanded: <code>400 + 60 + 2</code> · Word: <code>four hundred sixty-two</code>.
+        </div>
+        <div class="item-box">
+          <strong>Worked Example 2 (Zero Holds a Place! — 407 vs. 47):</strong> 4 Hundred-Flats, <strong>0 Ten-Rods</strong>, and 7 One-Units &rarr; Standard: <code>407</code> · Expanded: <code>400 + 7</code> · Word: <code>four hundred seven</code>. <em>Why?</em> Without <code>0</code> in the tens place, <code>407</code> shrinks to <code>47</code>!
+        </div>
+        <div class="item-box">
+          <strong>Worked Example 3 (0, Teens, and 1,000):</strong> Empty tray = <code>0</code> (<code>zero</code>) · 5H + 1T + 8O = <code>518</code> = <code>500 + 10 + 8</code> = <code>five hundred eighteen</code> · 10 Hundreds = <code>1,000</code> (<code>one thousand</code>).
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">4 · Guided Practice (Fading Help)</span>
+        <h2>Try These With Nova's Clues</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #1: 3 Hundred-Flats, 5 Ten-Rods, and 4 One-Units</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div id="vis-l1-gp1" style="margin:6px 0;"></div>
+          <details open><summary>Nova's Clue (High Support)</summary><div style="font-size:13.5px;margin-top:4px;">3 hundreds = 300, 5 tens = 50, 4 ones = 4. Join fifty and four with a hyphen!</div></details>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_gp1_std">Standard form</label><input id="l1_gp1_std" data-draft="l1" placeholder="e.g. 354"/></div>
+            <div class="field-group"><label for="l1_gp1_exp">Expanded form</label><input id="l1_gp1_exp" data-draft="l1" placeholder="e.g. 300 + 50 + 4"/></div>
+            <div class="field-group"><label for="l1_gp1_wrd">Word form</label><input id="l1_gp1_wrd" data-draft="l1" placeholder="Words..."/></div>
+          </div>
+          <div class="result-tag" id="res_l1_gp1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #2: Build &amp; Write "six hundred nine"</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <details><summary>Need a Clue? (Medium Support)</summary><div style="font-size:13.5px;margin-top:4px;">Six hundred nine has 6 hundreds, 0 tens in the middle, and 9 ones!</div></details>
+          <div id="builder_l1_gp2" style="margin-top:8px;"></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_gp2_std">Standard form</label><input id="l1_gp2_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_gp2_exp">Expanded form</label><input id="l1_gp2_exp" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_gp2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #3: Scrambled Blueprint — <code>40 + 700 + 2</code></span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <details><summary>Need a Clue? (Light Support)</summary><div style="font-size:13.5px;margin-top:4px;">Find which addend counts hundreds first!</div></details>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_gp3_std">Standard form</label><input id="l1_gp3_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_gp3_wrd">Word form</label><input id="l1_gp3_wrd" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_gp3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #4: Teen vs. Tens — <code>814</code> and <code>840</code></span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_gp4_wrd">814 in word form</label><input id="l1_gp4_wrd" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_gp4_exp">840 in expanded form</label><input id="l1_gp4_exp" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_gp4"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">5 · Fresh Independent Practice</span>
+        <h2>Power Up All 8 Blueprints on Your Own</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>1. Power Core #1: 2 Hundred-Flats, 7 Ten-Rods, 6 One-Units</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div id="vis-l1-ip1" style="margin:6px 0;"></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip1_std">Standard form</label><input id="l1_ip1_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip1_exp">Expanded form</label><input id="l1_ip1_exp" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip1_wrd">Word form</label><input id="l1_ip1_wrd" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>2. Power Core #2: 5 Hundred-Flats, 0 Ten-Rods, 3 One-Units</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div id="vis-l1-ip2" style="margin:6px 0;"></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip2_std">Standard form</label><input id="l1_ip2_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip2_wrd">Word form</label><input id="l1_ip2_wrd" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>3. Small-Number Forge Trays: (a) Empty Tray (0 blocks) &amp; (b) 6 Ten-Rods, 8 One-Units</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip3_as">(a) Empty Tray Standard</label><input id="l1_ip3_as" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip3_aw">(a) Empty Tray Word</label><input id="l1_ip3_aw" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip3_bs">(b) Tray B Standard</label><input id="l1_ip3_bs" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip3_be">(b) Tray B Expanded</label><input id="l1_ip3_be" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip3_bw">(b) Tray B Word</label><input id="l1_ip3_bw" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>4. Blueprint Words: "three hundred nineteen"</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip4_std">Standard form</label><input id="l1_ip4_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip4_exp">Expanded form</label><input id="l1_ip4_exp" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip4"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>5. Which standard-form number matches "nine hundred fifty"?</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <label class="btn"><input type="radio" name="l1_ip5" value="905" data-draft="l1"/> A) 905</label>
+            <label class="btn"><input type="radio" name="l1_ip5" value="950" data-draft="l1"/> B) 950</label>
+            <label class="btn"><input type="radio" name="l1_ip5" value="95" data-draft="l1"/> C) 95</label>
+            <label class="btn"><input type="radio" name="l1_ip5" value="590" data-draft="l1"/> D) 590</label>
+          </div>
+          <div class="result-tag" id="res_l1_ip5"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>6. Unscramble: <code>6 + 900 + 30</code></span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip6_std">Standard form</label><input id="l1_ip6_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip6_wrd">Word form</label><input id="l1_ip6_wrd" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip6"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>7. Write <code>708</code> in expanded form and word form</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip7_exp">Expanded form</label><input id="l1_ip7_exp" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip7_wrd">Word form</label><input id="l1_ip7_wrd" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip7"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>8. Full Spire Charge: 10 Hundred-Flats stacked together!</span><span class="std-chip">MA.2.NSO.1.1</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l1_ip8_std">Standard form</label><input id="l1_ip8_std" data-draft="l1"/></div>
+            <div class="field-group"><label for="l1_ip8_wrd">Word form</label><input id="l1_ip8_wrd" data-draft="l1"/></div>
+          </div>
+          <div class="result-tag" id="res_l1_ip8"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">6 · Apply, Explain &amp; Optional Riddle</span>
+        <h2>Spot the Mistake &amp; Explain</h2>
+        <p>A helper bot read <strong>"eight hundred five"</strong> and typed <code>85</code> into the Forge. Fix the number and explain why <code>85</code> is wrong!</p>
+        <div class="field-grid">
+          <div class="field-group"><label for="l1_ae_std">Correct standard form</label><input id="l1_ae_std" data-draft="l1"/></div>
+          <div class="field-group"><label for="l1_ae_exp">Correct expanded form</label><input id="l1_ae_exp" data-draft="l1"/></div>
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <label for="l1_ae_txt">Your Explanation (Saved for Parent Review):</label>
+          <textarea id="l1_ae_txt" rows="3" data-draft="l1" placeholder="Explain what 85 means and why 0 is needed..."></textarea>
+        </div>
+        <div class="result-tag" id="res_l1_ae"></div>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="gradeL1Btn" style="font-size:15px;padding:10px 18px;">Check Lesson M1-L01 Practice Work</button>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/parent-guide-print.html" target="_blank">Parent Only: Open Teaching Guide &amp; Key</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE LESSON M1-L02 (MA.2.NSO.1.2) -->
+    <section id="viewL2" style="display:none;">
+      <div class="hero-card">
+        <img src="../../themes/superheroes/v2/guide-encourage.png" alt="Nova giving an encouraging thumbs up"/>
+        <div style="flex:1;min-width:240px;">
+          <div style="display:inline-block;background:#FEF08A;color:#0F172A;border:2px solid #0F172A;border-radius:6px;padding:2px 9px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:4px;">Skybridge Comics · Issue #2 · FL MA.2.NSO.1.2</div>
+          <h2 style="margin:2px 0 6px;">Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways</h2>
+          <p style="margin:0;font-size:14.5px;">With Nova's <strong>Split-Beam</strong>, you can trade <code>1 Hundred</code> for <code>10 Tens</code> (or <code>1 Ten</code> for <code>10 Ones</code>) so the total power stays the exact same! Use the Click-to-Stamp Drawing Pads (or direct H / T / O block counts) and matching equations below.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/student-comic-print.html" target="_blank">&#127912; Print Comic Sheet (Color)</a>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/student-print.html" target="_blank">&#128424; Print B&amp;W Student Sheet</a>
+          <button type="button" class="btn" data-clear-draft="l2">Reset Saved Draft</button>
+        </div>
+      </div>
+
+      <div class="comic-strip-3" aria-label="Issue 2 Story Comic Strip">
+        <div class="strip-panel strip-p1">
+          <span class="panel-cap">Panel 1 · Armored Cloud!</span>
+          <div class="panel-bub">"Haha! I jammed your Hundreds chute and wrapped my [100] Minion Cloud in purple crystal armor!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/boss-idle.png" alt="Captain Static"/>
+            <img src="minion-cloud-split.png" alt="Purple Split-Beam Cloud"/>
+            <span class="sfx-tag">CLANK!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p2">
+          <span class="panel-cap">Panel 2 · Mega Split-Beam!</span>
+          <div class="panel-bub">"PRISM SPLIT-BEAM! 1 Hundred (100) trades fairly into 10 Tens (100)—the total value stays EQUAL!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/guide-dash.png" alt="Nova firing Split-Beam"/>
+            <span class="sfx-tag" style="background:#7C3AED;">KRACKOOM!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p3">
+          <span class="panel-cap">Panel 3 · Many Equal Ways!</span>
+          <div class="panel-bub">"And 10 Tens bundle right back into 1 Hundred! Let's build 3-digit numbers in MANY equal ways!"</div>
+          <div class="panel-chars">
+            <img src="hq-leo-cheer.png" alt="Leo cheering at HQ"/>
+            <span class="sfx-tag" style="background:#0D9488;">FAIR TRADE!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">1–3 · Goal, Fair-Trade Idea &amp; Worked Examples</span>
+        <h2>Fair Trades Keep the Same Total Value!</h2>
+        <ul>
+          <li><strong>Fair Trade #1:</strong> <code>1 Hundred-Square (100) &harr; 10 Ten-Lines (100)</code></li>
+          <li><strong>Fair Trade #2:</strong> <code>1 Ten-Line (10) &harr; 10 One-Dots (10)</code></li>
+          <li><strong>Worked Example (342 Three Ways):</strong> <code>3H + 4T + 2O</code> (<code>300 + 40 + 2 = 342</code>) = <code>2H + 14T + 2O</code> (<code>200 + 140 + 2 = 342</code>) = <code>3H + 3T + 12O</code> (<code>300 + 30 + 12 = 342</code>)!</li>
+          <li><strong>Worked Example (Composing 2H + 15T + 6O):</strong> Bundle 10 of the 15 tens into 1 hundred &rarr; <code>200 + 150 + 6 = 356</code>!</li>
+        </ul>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">4 · Guided Practice + 5 · Independent Practice (Accepts ALL Valid Decompositions!)</span>
+        <h2>Build, Stamp Drawings &amp; Write Equations</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #1: Trade 1 Hundred for 10 Tens in <code>253</code> (Use exactly 1 Hundred)</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div id="stamp_l2_gp1"></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l2_gp1_eq">Equation equal to 253</label><input id="l2_gp1_eq" data-draft="l2" placeholder="e.g. 100 + 150 + 3 = 253"/></div>
+          </div>
+          <div class="result-tag" id="res_l2_gp1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #2: Compose <code>4 hundreds + 13 tens + 8 ones</code></span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l2_gp2_std">3-Digit Standard Number</label><input id="l2_gp2_std" data-draft="l2"/></div>
+            <div class="field-group"><label for="l2_gp2_eq">Matching Equation</label><input id="l2_gp2_eq" data-draft="l2" placeholder="e.g. 400 + 130 + 8 = 538"/></div>
+          </div>
+          <div class="result-tag" id="res_l2_gp2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #3: Jammed Chute — Build <code>426</code> with AT MOST 3 Hundreds (<code>H &le; 3</code>)</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div id="stamp_l2_gp3"></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l2_gp3_eq">Matching Equation equal to 426</label><input id="l2_gp3_eq" data-draft="l2" placeholder="e.g. 300 + 120 + 6 = 426"/></div>
+          </div>
+          <div class="result-tag" id="res_l2_gp3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #4: Zero-Tens Split! Decompose <code>308</code> in TWO Different Ways</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <details><summary>Need a Clue? (Minimal Support)</summary><div style="font-size:13.5px;margin-top:4px;">One way can use 3 hundreds and 0 tens; for a second way, split 1 hundred into 10 tens (or split a ten into 10 ones)!</div></details>
+          <div style="font-weight:700;font-size:13.5px;margin-top:6px;">Way 1 Stamp Pad &amp; Matching Equation:</div>
+          <div id="stamp_l2_gp4a"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_gp4a_eq">Way 1 Matching Equation (= 308)</label><input id="l2_gp4a_eq" data-draft="l2" placeholder="e.g. 300 + 8 = 308"/></div>
+          <div style="font-weight:700;font-size:13.5px;margin-top:12px;">Way 2 Stamp Pad &amp; Matching Equation (Different combination!):</div>
+          <div id="stamp_l2_gp4b"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_gp4b_eq">Way 2 Matching Equation (= 308)</label><input id="l2_gp4b_eq" data-draft="l2" placeholder="e.g. 200 + 100 + 8 = 308"/></div>
+          <div class="result-tag" id="res_l2_gp4"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Indep. #1: Stamp &amp; Write <code>534</code> in TWO Different Ways!</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div style="font-weight:700;font-size:13.5px;margin-top:6px;">Way 1 Stamp Pad &amp; Matching Equation:</div>
+          <div id="stamp_l2_ip1a"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_ip1a_eq">Way 1 Matching Equation (= 534)</label><input id="l2_ip1a_eq" data-draft="l2" placeholder="e.g. 500 + 30 + 4 = 534"/></div>
+          <div style="font-weight:700;font-size:13.5px;margin-top:12px;">Way 2 Stamp Pad &amp; Matching Equation (Must be a different combination!):</div>
+          <div id="stamp_l2_ip1b"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_ip1b_eq">Way 2 Matching Equation (= 534)</label><input id="l2_ip1b_eq" data-draft="l2" placeholder="e.g. 400 + 130 + 4 = 534"/></div>
+          <div class="result-tag" id="res_l2_ip1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Indep. #2 &amp; #3: Compose Regrouped Parts &amp; Write Equations</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l2_ip2_std">2(a). 3-Digit Standard Number for <code>1H + 17T + 4O</code></label><input id="l2_ip2_std" data-draft="l2"/></div>
+            <div class="field-group"><label for="l2_ip2_eq">2(b). Matching Equation (= 274)</label><input id="l2_ip2_eq" data-draft="l2" placeholder="e.g. 100 + 170 + 4 = 274"/></div>
+            <div class="field-group"><label for="l2_ip3_std">3(a). 3-Digit Standard Number for <code>6H + 2T + 18O</code></label><input id="l2_ip3_std" data-draft="l2"/></div>
+            <div class="field-group"><label for="l2_ip3_eq">3(b). Matching Equation (= 638)</label><input id="l2_ip3_eq" data-draft="l2" placeholder="e.g. 600 + 20 + 18 = 638"/></div>
+          </div>
+          <div class="result-tag" id="res_l2_ip23"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Indep. #4: Jammed Chute — Build <code>517</code> with AT MOST 3 Hundreds (<code>H &le; 3</code>)</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div id="stamp_l2_ip4"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_ip4_eq">Matching Equation equal to 517</label><input id="l2_ip4_eq" data-draft="l2" placeholder="e.g. 300 + 210 + 7 = 517"/></div>
+          <div class="result-tag" id="res_l2_ip4"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Indep. #5: Check ALL expressions that equal <code>460</code></span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div style="display:grid;gap:6px;margin-top:8px;">
+            <label class="btn"><input type="checkbox" id="l2_ip5_0" data-draft="l2"/> A) 4 hundreds + 6 tens + 0 ones (400 + 60)</label>
+            <label class="btn"><input type="checkbox" id="l2_ip5_1" data-draft="l2"/> B) 3 hundreds + 16 tens + 0 ones (300 + 160)</label>
+            <label class="btn"><input type="checkbox" id="l2_ip5_2" data-draft="l2"/> C) 4 hundreds + 5 tens + 10 ones (400 + 50 + 10)</label>
+            <label class="btn"><input type="checkbox" id="l2_ip5_3" data-draft="l2"/> D) 3 hundreds + 6 tens + 10 ones (300 + 60 + 10)</label>
+            <label class="btn"><input type="checkbox" id="l2_ip5_4" data-draft="l2"/> E) 2 hundreds + 26 tens + 0 ones (200 + 260)</label>
+          </div>
+          <div class="result-tag" id="res_l2_ip5"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Indep. #6: Missing Fair-Trade Part for <code>725</code></span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l2_ip6_a">(a) 725 = 6 hundreds + [ ? ] tens + 5 ones</label><input id="l2_ip6_a" data-draft="l2"/></div>
+            <div class="field-group"><label for="l2_ip6_b">(b) 725 = 7 hundreds + 1 ten + [ ? ] ones</label><input id="l2_ip6_b" data-draft="l2"/></div>
+          </div>
+          <div class="result-tag" id="res_l2_ip6"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Indep. #7: Decompose <code>604</code> in TWO Different Ways!</span><span class="std-chip">MA.2.NSO.1.2</span></div>
+          <div style="font-weight:700;font-size:13.5px;margin-top:6px;">Way 1 Stamp Pad &amp; Matching Equation:</div>
+          <div id="stamp_l2_ip7a"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_ip7a_eq">Way 1 Matching Equation (= 604)</label><input id="l2_ip7a_eq" data-draft="l2" placeholder="e.g. 600 + 4 = 604"/></div>
+          <div style="font-weight:700;font-size:13.5px;margin-top:12px;">Way 2 Stamp Pad &amp; Matching Equation (Different combination!):</div>
+          <div id="stamp_l2_ip7b"></div>
+          <div class="field-group" style="margin-top:6px;"><label for="l2_ip7b_eq">Way 2 Matching Equation (= 604)</label><input id="l2_ip7b_eq" data-draft="l2" placeholder="e.g. 500 + 100 + 4 = 604"/></div>
+          <div class="result-tag" id="res_l2_ip7"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">6 · Apply &amp; Explain</span>
+        <h2>Nova (2H + 8T + 4O) vs. Leo (1H + 18T + 4O)</h2>
+        <p>Captain Static says Leo's core has LESS power because Leo only used 1 Hundred-Flat! Find both totals and explain why Captain Static is right or wrong.</p>
+        <div class="field-grid">
+          <div class="field-group"><label for="l2_ae_nova">Nova's Total Value</label><input id="l2_ae_nova" data-draft="l2"/></div>
+          <div class="field-group"><label for="l2_ae_leo">Leo's Total Value</label><input id="l2_ae_leo" data-draft="l2"/></div>
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <label for="l2_ae_txt">Your Explanation (Saved for Parent Review):</label>
+          <textarea id="l2_ae_txt" rows="3" data-draft="l2" placeholder="Explain Leo's fair trade..."></textarea>
+        </div>
+        <div class="result-tag" id="res_l2_ae"></div>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="gradeL2Btn" style="font-size:15px;padding:10px 18px;">Check Lesson M1-L02 Practice Work</button>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/parent-guide-print.html" target="_blank">Parent Only: Open Teaching Guide &amp; Key</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INTERACTIVE LESSON M1-L03 (MA.2.NSO.1.3) -->
+    <section id="viewL3" style="display:none;">
+      <div class="hero-card">
+        <img src="../../themes/superheroes/v2/guide-idle.png" alt="Nova ready for Skybridge Blimp Patrol"/>
+        <div style="flex:1;min-width:240px;">
+          <div style="display:inline-block;background:#FEF08A;color:#0F172A;border:2px solid #0F172A;border-radius:6px;padding:2px 9px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:4px;">Skybridge Comics · Issue #3 · FL MA.2.NSO.1.3</div>
+          <h2 style="margin:2px 0 6px;">Skybridge Blimp Patrol: Plotting, Comparing &amp; Ordering to 1,000</h2>
+          <p style="margin:0;font-size:14.5px;">Learn how Nova plots blimps on scaled <strong>Number Lines</strong>, compares numbers using <code>&lt;</code>, <code>&gt;</code>, and <code>=</code> from left to right (<strong>Hundreds &rarr; Tens &rarr; Ones</strong>), and lines up blimp fleets in order!</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn btn-accent" href="play-skybridge-blimp-defense.html">&#127880; Play Blimp Defense Game</a>
+          <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l03-ma-2-nso-1-3/v1/student-comic-print.html" target="_blank">&#127912; Print Comic Sheet (Color)</a>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l03-ma-2-nso-1-3/v1/student-print.html" target="_blank">&#128424; Print B&amp;W Student Sheet</a>
+          <button type="button" class="btn" data-clear-draft="l3">Reset Saved Draft</button>
+        </div>
+      </div>
+
+      <div class="comic-strip-3" aria-label="Issue 3 Story Comic Strip">
+        <div class="strip-panel strip-p1">
+          <span class="panel-cap">Panel 1 · Blimp Scramble!</span>
+          <div class="panel-bub">"My Blimp Fleet is sneaking past your towers with tricky numbers—89, 609, 690, and 301!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/boss-idle.png" alt="Captain Static"/>
+            <img src="minion-cloud-10.png" alt="Teal Minion Cloud"/>
+            <span class="sfx-tag">HONK!!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p2">
+          <span class="panel-cap">Panel 2 · Radar Rule!</span>
+          <div class="panel-bub">"Plot on the Number Line first, or compare LEFT TO RIGHT: Hundreds first, then Tens, then Ones!"</div>
+          <div class="panel-chars">
+            <img src="hq-leo-talk.png" alt="Leo at HQ"/>
+            <span class="sfx-tag" style="background:#0284C7;">H &rarr; T &rarr; O!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p3">
+          <span class="panel-cap">Panel 3 · Open Mouth Wins!</span>
+          <div class="panel-bub">"And the wide open mouth of &lt; or &gt; ALWAYS points to the GREATER number! Towers ready!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/guide-dash.png" alt="Nova dashing"/>
+            <span class="sfx-tag" style="background:#16A34A;">LOCKED!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">1–3 · Goal, Teach the Idea &amp; Worked Examples</span>
+        <h2>Three Skybridge Patrol Rules: Plot, Compare &amp; Order!</h2>
+        <ul>
+          <li><strong>Rule 1 (Number Lines):</strong> Check the start, midpoint, and end numbers first! A <code>0–1,000</code> line with 10 equal jumps counts by <strong>100s</strong>; a <code>300–400</code> line with 10 equal jumps counts by <strong>10s</strong>. Numbers to the <strong>right</strong> are always greater!</li>
+          <li><strong>Rule 2 (Compare Left-to-Right):</strong> Compare <strong>Hundreds</strong> first &rarr; if tied, compare <strong>Tens</strong> &rarr; if tied, compare <strong>Ones</strong>! The open mouth of <code>&lt;</code> or <code>&gt;</code> always opens toward the <strong>greater</strong> number: <code>642 &gt; 624</code>, <code>708 &lt; 780</code>, <code>98 &lt; 201</code>, and <code>400 + 50 = 450</code>.</li>
+          <li><strong>Rule 3 (Ordering 4 Blimps):</strong> For <code>582, 528, 825, 285</code> from <strong>Least to Greatest</strong>: <code>285 &lt; 528 &lt; 582 &lt; 825</code>!</li>
+        </ul>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">4 · Guided Practice (Fading Help)</span>
+        <h2>Try Plotting, Comparing &amp; Ordering With Clues</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #1: Plot Blimp <code>240</code> on the 200 to 300 Number Line</span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <details open><summary>Nova's Clue (High Support)</summary><div style="font-size:13.5px;margin-top:4px;">Count by 10s starting at 200: 210, 220, 230, 240 — notice 240 sits 1 tick to the LEFT of 250!</div></details>
+          <div class="field-grid">
+            <div class="field-group" style="max-width:220px;"><label for="l3_gp1_step">(a) 1 tick jump counts by:</label><input id="l3_gp1_step" data-draft="l3" placeholder="e.g. 10"/></div>
+          </div>
+          <div id="nl_l3_gp1" style="margin-top:10px;"></div>
+          <div class="result-tag" id="res_l3_gp1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #2: Compare <code>573</code> and <code>537</code> + Tie-Breaker Place</span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <details><summary>Need a Clue? (Medium Support)</summary><div style="font-size:13.5px;margin-top:4px;">Both start with 5 hundreds. Check the middle digit (7 tens vs. 3 tens)!</div></details>
+          <div class="field-grid">
+            <div class="field-group"><label for="l3_gp2_sym">Choose &lt;, =, or &gt; for <code>573 [ ? ] 537</code></label>
+              <select id="l3_gp2_sym" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:8px;font-size:16px;font-weight:800;">
+                <option value="">Select symbol...</option><option value="<">&lt; (less than)</option><option value="=">= (equal to)</option><option value=">">&gt; (greater than)</option>
+              </select>
+            </div>
+            <div class="field-group"><label for="l3_gp2_plc">Which place broke the tie?</label>
+              <select id="l3_gp2_plc" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:8px;font-size:15px;font-weight:700;">
+                <option value="">Select place...</option><option value="hundreds">Hundreds</option><option value="tens">Tens</option><option value="ones">Ones</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-tag" id="res_l3_gp2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #3: Zero-Tens Trap — Compare <code>609 [ ? ] 690</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div class="field-grid">
+            <div class="field-group" style="max-width:280px;"><label for="l3_gp3_sym">Symbol for <code>609 [ ? ] 690</code></label>
+              <select id="l3_gp3_sym" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:8px;font-size:16px;font-weight:800;">
+                <option value="">Select symbol...</option><option value="<">&lt; (less than)</option><option value="=">= (equal to)</option><option value=">">&gt; (greater than)</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-tag" id="res_l3_gp3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #4: Click Blimps in Order from LEAST to GREATEST: <code>419, 194, 491, 409</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div id="ord_l3_gp4"></div>
+          <div class="result-tag" id="res_l3_gp4"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">5 · Fresh Independent Practice</span>
+        <h2>Blimp Radar Patrol — All 8 Independent Tasks</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>1. Plot TWO Blimps on the 0 to 1,000 Line: Blimp A = <code>300</code> &amp; Blimp B = <code>800</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div id="nl_l3_ip1"></div>
+          <div class="result-tag" id="res_l3_ip1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>2. Plot TWO Blimps on the 700 to 800 Line: Blimp C = <code>720</code> &amp; Blimp D = <code>790</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div id="nl_l3_ip2"></div>
+          <div class="result-tag" id="res_l3_ip2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>3. Read Radar Points P and Q on the 400 to 500 Line</span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <p style="margin:4px 0;font-size:14px;">Ticks count by 10s from <code>400</code> to <code>500</code> (with <code>450</code> in the middle). <strong>Point P</strong> sits on the 6th tick after 400, and <strong>Point Q</strong> sits halfway between the 8th tick (<code>480</code>) and 9th tick (<code>490</code>)!</p>
+          <div class="field-grid">
+            <div class="field-group"><label for="l3_ip3_p">Number at Point P</label><input id="l3_ip3_p" data-draft="l3"/></div>
+            <div class="field-group"><label for="l3_ip3_q">Number at Point Q</label><input id="l3_ip3_q" data-draft="l3"/></div>
+          </div>
+          <div class="result-tag" id="res_l3_ip3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>4. Compare Four Pairs Using <code>&lt;</code>, <code>=</code>, or <code>&gt;</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l3_ip4_a">(a) 845 [ ? ] 854</label><select id="l3_ip4_a" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">?</option><option value="<">&lt;</option><option value="=">=</option><option value=">">&gt;</option></select></div>
+            <div class="field-group"><label for="l3_ip4_b">(b) 99 [ ? ] 102</label><select id="l3_ip4_b" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">?</option><option value="<">&lt;</option><option value="=">=</option><option value=">">&gt;</option></select></div>
+            <div class="field-group"><label for="l3_ip4_c">(c) 300 + 70 + 6 [ ? ] 376</label><select id="l3_ip4_c" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">?</option><option value="<">&lt;</option><option value="=">=</option><option value=">">&gt;</option></select></div>
+            <div class="field-group"><label for="l3_ip4_d">(d) 1,000 [ ? ] 989</label><select id="l3_ip4_d" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">?</option><option value="<">&lt;</option><option value="=">=</option><option value=">">&gt;</option></select></div>
+          </div>
+          <div class="result-tag" id="res_l3_ip4"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>5. Order From LEAST to GREATEST: <code>763, 673, 736, 637</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div id="ord_l3_ip5"></div>
+          <div class="result-tag" id="res_l3_ip5"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>6. Careful! Order From GREATEST to LEAST: <code>508, 850, 580, 805</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div id="ord_l3_ip6"></div>
+          <div class="result-tag" id="res_l3_ip6"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>7. Filter-Tower Challenge: Select ALL blimps BETWEEN <code>350</code> and <code>600</code></span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div style="display:grid;gap:6px;margin-top:8px;">
+            <label class="btn"><input type="checkbox" id="l3_ip7_0" data-draft="l3"/> A) Blimp 348</label>
+            <label class="btn"><input type="checkbox" id="l3_ip7_1" data-draft="l3"/> B) Blimp 365</label>
+            <label class="btn"><input type="checkbox" id="l3_ip7_2" data-draft="l3"/> C) Blimp 509</label>
+            <label class="btn"><input type="checkbox" id="l3_ip7_3" data-draft="l3"/> D) Blimp 604</label>
+            <label class="btn"><input type="checkbox" id="l3_ip7_4" data-draft="l3"/> E) Blimp 592</label>
+          </div>
+          <div class="result-tag" id="res_l3_ip7"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>8. Word-Form Blimp Duel: "five hundred forty" vs. "five hundred four"</span><span class="std-chip">MA.2.NSO.1.3</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l3_ip8_l">"five hundred forty" (digits)</label><input id="l3_ip8_l" data-draft="l3"/></div>
+            <div class="field-group" style="max-width:160px;"><label for="l3_ip8_sym">Symbol</label><select id="l3_ip8_sym" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:8px;font-weight:800;"><option value="">?</option><option value="<">&lt;</option><option value="=">=</option><option value=">">&gt;</option></select></div>
+            <div class="field-group"><label for="l3_ip8_r">"five hundred four" (digits)</label><input id="l3_ip8_r" data-draft="l3"/></div>
+          </div>
+          <div class="result-tag" id="res_l3_ip8"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">6 · Apply, Explain &amp; Optional Mystery Blimp Riddle</span>
+        <h2>Spot Captain Static's Mistake (<code>89</code> vs. <code>301</code>)</h2>
+        <p>Captain Static claims <code>89</code> is greater than <code>301</code> because <code>8</code> is bigger than <code>3</code>! Choose the true comparison and explain why using hundreds, tens, and ones (or a number line).</p>
+        <div class="field-grid">
+          <div class="field-group" style="max-width:240px;"><label for="l3_ae_sym">True symbol for <code>89 [ ? ] 301</code></label>
+            <select id="l3_ae_sym" data-draft="l3" style="border:2px solid #0F172A;border-radius:8px;padding:8px;font-weight:800;"><option value="">?</option><option value="<">&lt;</option><option value="=">=</option><option value=">">&gt;</option></select>
+          </div>
+          <div class="field-group" style="max-width:260px;"><label for="l3_ext_num">&#9733; Optional Riddle (450–480, tens=6, ones&gt;7, even)</label><input id="l3_ext_num" data-draft="l3" placeholder="Optional 3-digit blimp"/></div>
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <label for="l3_ae_txt">Your Explanation (Saved for Parent Review):</label>
+          <textarea id="l3_ae_txt" rows="3" data-draft="l3" placeholder="Explain why 89 is less than 301..."></textarea>
+        </div>
+        <div class="result-tag" id="res_l3_ae"></div>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="gradeL3Btn" style="font-size:15px;padding:10px 18px;">Check Lesson M1-L03 Practice Work</button>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l03-ma-2-nso-1-3/v1/parent-guide-print.html" target="_blank">Parent Only: Open Teaching Guide &amp; Key</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: INTERACTIVE LESSON M1-L05 (MA.2.NSO.2.2) -->
+    <section id="viewL5" style="display:none;">
+      <div class="hero-card">
+        <img src="../../games/superheroes/v1/guide-dash.png" alt="Nova climbing the Storm-Spire Skyscraper"/>
+        <div style="flex:1;min-width:240px;">
+          <div style="display:inline-block;background:#FEF08A;color:#0F172A;border:2px solid #0F172A;border-radius:6px;padding:2px 9px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:4px;">Skybridge Comics · Issue #4 · FL MA.2.NSO.2.2</div>
+          <h2 style="margin:2px 0 6px;">Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More &amp; 100 Less</h2>
+          <p style="margin:0;font-size:14.5px;">Climb the 1,000-Floor Storm-Spire Skyscraper with Nova &amp; Leo! Mentally find <code>+10</code>, <code>-10</code>, <code>+100</code>, and <code>-100</code> from any 3-digit floor—including crossing over <code>90</code>s and <code>00</code>s using the <strong>Total-Tens Secret</strong>!</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a class="btn btn-primary" href="play-skybridge-number-forge.html">&#127970; Play Ch.3 Skyscraper Climb</a>
+          <a class="btn btn-comic" href="../../../content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/student-comic-print.html" target="_blank">&#127912; Print Comic Sheet (Color)</a>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/student-print.html" target="_blank">&#128424; Print B&amp;W Student Sheet</a>
+          <button type="button" class="btn" data-clear-draft="l5">Reset Saved Draft</button>
+        </div>
+      </div>
+
+      <div class="comic-strip-3" aria-label="Issue 4 Story Comic Strip">
+        <div class="strip-panel strip-p1">
+          <span class="panel-cap">Panel 1 · Skyscraper Lock!</span>
+          <div class="panel-bub">"Storm Clouds &amp; Whirlwinds locked the 1,000-Floor Skyscraper with +10, -10, +100, and -100 floor shifts!"</div>
+          <div class="panel-chars">
+            <img src="../../games/superheroes/v1/boss-idle.png" alt="Static Storm Cloud"/>
+            <img src="minion-whirlwind-10.png" alt="Ten Whirlwind"/>
+            <span class="sfx-tag">WHOOSH!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p2">
+          <span class="panel-cap">Panel 2 · Total-Tens Secret!</span>
+          <div class="panel-bub">"Ones NEVER change! For 90s or 00s, read total tens: 294 is 29 tens + 1 ten = 30 tens (304)!"</div>
+          <div class="panel-chars">
+            <img src="hq-leo-talk.png" alt="Leo at HQ"/>
+            <span class="sfx-tag" style="background:#0284C7;">TOTAL TENS!</span>
+          </div>
+        </div>
+        <div class="strip-panel strip-p3">
+          <span class="panel-cap">Panel 3 · Up the Tower!</span>
+          <div class="panel-bub">"And 10 less than 405 drops 40 tens to 39 tens = 395! Magno-Boots locked—let's climb to the summit!"</div>
+          <div class="panel-chars">
+            <img src="../../themes/superheroes/v2/guide-celebrate.png" alt="Nova cheering"/>
+            <span class="sfx-tag" style="background:#16A34A;">BOOST UP!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">1–3 · Goal, Elevator Rules &amp; Worked Examples</span>
+        <h2>Three Skyscraper Elevator Rules for &plusmn;10 and &plusmn;100!</h2>
+        <ul>
+          <li><strong>Rule 1 (<code>+100</code> and <code>-100</code>):</strong> Changes ONLY the <strong>hundreds</strong> digit! Tens and ones stay the exact same (<code>436 + 100 = 536</code>, <code>436 - 100 = 336</code>, <code>164 - 100 = 64</code>, <code>900 + 100 = 1,000</code>).</li>
+          <li><strong>Rule 2 (<code>+10</code> and <code>-10</code>):</strong> Adds or subtracts 1 ten, and the <strong>ones digit NEVER changes</strong> (<code>436 + 10 = 446</code>, <code>436 - 10 = 426</code>).</li>
+          <li><strong>Rule 3 (Total-Tens Secret Across <code>90</code>s &amp; <code>00</code>s):</strong> Read the hundreds and tens together as total tens! <code>294</code> has <strong>29 tens</strong> and 4 ones &rarr; <code>+10</code> makes <strong>30 tens</strong> and 4 ones = <code>304</code>! <code>405</code> has <strong>40 tens</strong> and 5 ones &rarr; <code>-10</code> makes <strong>39 tens</strong> and 5 ones = <code>395</code>!</li>
+        </ul>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">4 · Guided Practice (Fading Help)</span>
+        <h2>Climb With Leo's HQ Clues</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #1: Four-Way Skyscraper Compass for Floor <code>547</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <details open><summary>Leo's Clue (High Support)</summary><div style="font-size:13.5px;margin-top:4px;">547 has 5 hundreds, 4 tens, and 7 ones. Keep the 7 ones in all four boxes!</div></details>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_gp1_tl">10 less (-10)</label><input id="l5_gp1_tl" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp1_tm">10 more (+10)</label><input id="l5_gp1_tm" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp1_hl">100 less (-100)</label><input id="l5_gp1_hl" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp1_hm">100 more (+100)</label><input id="l5_gp1_hm" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_gp1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #2: Century-Up Boost from Floor <code>396</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <details><summary>Need a Clue? (Medium Support)</summary><div style="font-size:13.5px;margin-top:4px;">396 has 39 tens and 6 ones. Adding 1 more ten makes 40 tens and 6 ones!</div></details>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_gp2_a">(a) 10 more than 396</label><input id="l5_gp2_a" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp2_b">(b) 100 more than 396</label><input id="l5_gp2_b" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_gp2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #3: Century-Down Drop from Floor <code>603</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_gp3_a">(a) 10 less than 603</label><input id="l5_gp3_a" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp3_b">(b) 100 less than 603</label><input id="l5_gp3_b" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_gp3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>Guided #4: 3-Jump Chain from <code>275</code>: <code>275 &rarr; (+100) &rarr; [1] &rarr; (+10) &rarr; [2] &rarr; (-100) &rarr; [3]</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_gp4_1">Box 1 (+100)</label><input id="l5_gp4_1" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp4_2">Box 2 (+10)</label><input id="l5_gp4_2" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_gp4_3">Box 3 (-100)</label><input id="l5_gp4_3" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_gp4"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">5 · Fresh Independent Practice</span>
+        <h2>Unlock All 8 Skyscraper Power Floors</h2>
+
+        <div class="item-box">
+          <div class="item-head"><span>1. Four-Way Skyscraper Compass for Floor <code>728</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip1_tl">10 less (-10)</label><input id="l5_ip1_tl" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip1_tm">10 more (+10)</label><input id="l5_ip1_tm" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip1_hl">100 less (-100)</label><input id="l5_ip1_hl" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip1_hm">100 more (+100)</label><input id="l5_ip1_hm" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip1"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>2. Century-Up Shifts</span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip2_a">(a) 10 more than 492</label><input id="l5_ip2_a" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip2_b">(b) 10 more than 799</label><input id="l5_ip2_b" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip2"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>3. Century-Down Shifts</span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip3_a">(a) 10 less than 508</label><input id="l5_ip3_a" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip3_b">(b) 10 less than 300</label><input id="l5_ip3_b" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip3"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>4. Bottom &amp; Summit Boundary Floors</span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip4_a">(a) 100 less than 164</label><input id="l5_ip4_a" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip4_b">(b) 100 more than 900</label><input id="l5_ip4_b" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip4"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>5. 4-Jump Climb Chain from <code>486</code>: <code>486 &rarr; (+10) &rarr; [1] &rarr; (+10) &rarr; [2] &rarr; (+100) &rarr; [3] &rarr; (-10) &rarr; [4]</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip5_1">Box 1 (+10)</label><input id="l5_ip5_1" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip5_2">Box 2 (+10)</label><input id="l5_ip5_2" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip5_3">Box 3 (+100)</label><input id="l5_ip5_3" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip5_4">Box 4 (-10)</label><input id="l5_ip5_4" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip5"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>6. Which Elevator Button Moved Nova?</span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip6_a">(a) 641 &rarr; 741</label><select id="l5_ip6_a" data-draft="l5" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">Select...</option><option value="+10">+10</option><option value="-10">-10</option><option value="+100">+100</option><option value="-100">-100</option></select></div>
+            <div class="field-group"><label for="l5_ip6_b">(b) 513 &rarr; 503</label><select id="l5_ip6_b" data-draft="l5" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">Select...</option><option value="+10">+10</option><option value="-10">-10</option><option value="+100">+100</option><option value="-100">-100</option></select></div>
+            <div class="field-group"><label for="l5_ip6_c">(c) 804 &rarr; 794</label><select id="l5_ip6_c" data-draft="l5" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">Select...</option><option value="+10">+10</option><option value="-10">-10</option><option value="+100">+100</option><option value="-100">-100</option></select></div>
+            <div class="field-group"><label for="l5_ip6_d">(d) 359 &rarr; 259</label><select id="l5_ip6_d" data-draft="l5" style="border:2px solid #0F172A;border-radius:8px;padding:7px;font-weight:800;"><option value="">Select...</option><option value="+10">+10</option><option value="-10">-10</option><option value="+100">+100</option><option value="-100">-100</option></select></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip6"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>7. Golden Sky-Ring Check: Select ALL Clues That Land on Floor <code>510</code></span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div style="display:grid;gap:6px;margin-top:8px;">
+            <label class="btn"><input type="checkbox" id="l5_ip7_0" data-draft="l5"/> A) 10 more than 500</label>
+            <label class="btn"><input type="checkbox" id="l5_ip7_1" data-draft="l5"/> B) 100 less than 610</label>
+            <label class="btn"><input type="checkbox" id="l5_ip7_2" data-draft="l5"/> C) 10 less than 520</label>
+            <label class="btn"><input type="checkbox" id="l5_ip7_3" data-draft="l5"/> D) 100 more than 400</label>
+            <label class="btn"><input type="checkbox" id="l5_ip7_4" data-draft="l5"/> E) 100 more than 410</label>
+          </div>
+          <div class="result-tag" id="res_l5_ip7"></div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-head"><span>8. Two-Step Rooftop Beacon: Start at <code>695</code>, Climb 10 More, Then Drop 100 Less</span><span class="std-chip">MA.2.NSO.2.2</span></div>
+          <div class="field-grid">
+            <div class="field-group"><label for="l5_ip8_s1">Floor after Step 1 (10 more than 695)</label><input id="l5_ip8_s1" data-draft="l5"/></div>
+            <div class="field-group"><label for="l5_ip8_s2">Final Floor after Step 2 (100 less)</label><input id="l5_ip8_s2" data-draft="l5"/></div>
+          </div>
+          <div class="result-tag" id="res_l5_ip8"></div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="sec-badge">6 · Apply, Explain &amp; Optional Rooftop Riddle</span>
+        <h2>Spot the Helper Drones' Mistake (10 More Than <code>297</code>)</h2>
+        <p>Drone A wrote <code>2,107</code> and Drone B wrote <code>207</code> for <strong>10 more than <code>297</code></strong>. Write the true floor number and explain using tens and hundreds why both drones are wrong!</p>
+        <div class="field-grid">
+          <div class="field-group" style="max-width:240px;"><label for="l5_ae_val">True number (10 more than 297)</label><input id="l5_ae_val" data-draft="l5"/></div>
+          <div class="field-group" style="max-width:280px;"><label for="l5_ext_num">&#9733; Optional Riddle (10 more than me is 504)</label><input id="l5_ext_num" data-draft="l5" placeholder="Optional mystery floor"/></div>
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <label for="l5_ae_txt">Your Explanation (Saved for Parent Review):</label>
+          <textarea id="l5_ae_txt" rows="3" data-draft="l5" placeholder="Explain how 29 tens + 1 ten makes 30 tens (307)..."></textarea>
+        </div>
+        <div class="result-tag" id="res_l5_ae"></div>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="gradeL5Btn" style="font-size:15px;padding:10px 18px;">Check Lesson M1-L05 Practice Work</button>
+          <a class="btn" href="../../../content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/parent-guide-print.html" target="_blank">Parent Only: Open Teaching Guide &amp; Key</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./interactive-worksheets-studio.js"></script>
+</body>
+</html>

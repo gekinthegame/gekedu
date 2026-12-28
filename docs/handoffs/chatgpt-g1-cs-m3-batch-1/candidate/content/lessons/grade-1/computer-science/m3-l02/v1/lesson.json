@@ -1,0 +1,933 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m3-l02",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 2,
+  "title": "Next on the Trail",
+  "skillId": "g1.computer-science.pe.extend_pattern",
+  "standard": "computer-science/SC.1.PE.3.2",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can find the part that repeats and keep a pattern going."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Look for a small group in the same order again and again. Call that group a unit. Start over when the group ends."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "If a trail stops in the middle of a group, finish that group first. Then keep going."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Trixie sees mud, rock, leaf, mud, rock, leaf, mud. The group is mud, rock, leaf."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "One mud is already there. Trixie adds rock, leaf. Then a whole new group goes down. The next five are rock, leaf, mud, rock, leaf."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. sun moon star sun moon star sun … What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun"
+          },
+          {
+            "id": "o2",
+            "label": "moon"
+          },
+          {
+            "id": "o3",
+            "label": "star"
+          }
+        ]
+      },
+      "hint": "Group the trail into equal chunks. Check which place comes next."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. tap clap nod tap clap nod tap … Which three continue the trail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap clap nod"
+          },
+          {
+            "id": "o2",
+            "label": "clap nod tap"
+          },
+          {
+            "id": "o3",
+            "label": "nod tap clap"
+          }
+        ]
+      },
+      "hint": "Group the trail into equal chunks. Check which place comes next."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. sun moon star sun moon star … What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun"
+          },
+          {
+            "id": "o2",
+            "label": "moon"
+          },
+          {
+            "id": "o3",
+            "label": "star"
+          }
+        ]
+      },
+      "hint": "Group the trail into equal chunks. Check which place comes next."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. sun moon star sun moon star sun moon … What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun"
+          },
+          {
+            "id": "o2",
+            "label": "moon"
+          },
+          {
+            "id": "o3",
+            "label": "star"
+          }
+        ]
+      },
+      "hint": "Group the trail into equal chunks. Check which place comes next."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. tap clap nod tap clap nod … Which three continue the trail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap clap nod"
+          },
+          {
+            "id": "o2",
+            "label": "nod tap clap"
+          },
+          {
+            "id": "o3",
+            "label": "clap nod tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. tap clap nod tap clap nod tap clap … Which three continue the trail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clap nod tap"
+          },
+          {
+            "id": "o2",
+            "label": "tap clap nod"
+          },
+          {
+            "id": "o3",
+            "label": "nod tap clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. tap clap nod tap clap nod tap clap … What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap"
+          },
+          {
+            "id": "o2",
+            "label": "nod"
+          },
+          {
+            "id": "o3",
+            "label": "clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. sun moon star sun moon star sun … Which three continue the trail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun moon star"
+          },
+          {
+            "id": "o2",
+            "label": "star sun moon"
+          },
+          {
+            "id": "o3",
+            "label": "moon star sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. sun moon star sun moon star sun moon … Which three continue the trail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun moon star"
+          },
+          {
+            "id": "o2",
+            "label": "moon star sun"
+          },
+          {
+            "id": "o3",
+            "label": "star sun moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. tap clap nod tap clap nod … What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nod"
+          },
+          {
+            "id": "o2",
+            "label": "tap"
+          },
+          {
+            "id": "o3",
+            "label": "clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. tap clap nod tap clap nod tap … What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clap"
+          },
+          {
+            "id": "o2",
+            "label": "nod"
+          },
+          {
+            "id": "o3",
+            "label": "tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Repeat three in order. sun moon star sun moon star … Which three continue the trail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sun moon star"
+          },
+          {
+            "id": "o2",
+            "label": "moon star sun"
+          },
+          {
+            "id": "o3",
+            "label": "star sun moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Show a helper sun, sun, drop twice in order, then one more sun. Add five more marks. Point out each group and explain where you started.",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l02-1",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. mud fern rock mud fern rock [gap] fern rock. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rock"
+          },
+          {
+            "id": "o2",
+            "label": "fern"
+          },
+          {
+            "id": "o3",
+            "label": "mud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-2",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. mud fern rock mud fern rock mud fern [gap]. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mud"
+          },
+          {
+            "id": "o2",
+            "label": "rock"
+          },
+          {
+            "id": "o3",
+            "label": "fern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-3",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. mud fern rock mud fern rock mud [gap] rock. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fern"
+          },
+          {
+            "id": "o2",
+            "label": "rock"
+          },
+          {
+            "id": "o3",
+            "label": "mud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-4",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. mud mud fern fern rock rock mud mud fern fern … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rock rock"
+          },
+          {
+            "id": "o2",
+            "label": "mud mud"
+          },
+          {
+            "id": "o3",
+            "label": "fern fern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-5",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. mud mud fern fern rock rock … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rock rock"
+          },
+          {
+            "id": "o2",
+            "label": "mud mud"
+          },
+          {
+            "id": "o3",
+            "label": "fern fern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-6",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. mud mud fern fern rock rock mud mud … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mud mud"
+          },
+          {
+            "id": "o2",
+            "label": "rock rock"
+          },
+          {
+            "id": "o3",
+            "label": "fern fern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-7",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. cat dog owl cat dog owl [gap] dog owl. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "owl"
+          },
+          {
+            "id": "o2",
+            "label": "dog"
+          },
+          {
+            "id": "o3",
+            "label": "cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-8",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. cat dog owl cat dog owl cat [gap] owl. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dog"
+          },
+          {
+            "id": "o2",
+            "label": "cat"
+          },
+          {
+            "id": "o3",
+            "label": "owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-9",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. cat dog owl cat dog owl cat dog [gap]. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dog"
+          },
+          {
+            "id": "o2",
+            "label": "cat"
+          },
+          {
+            "id": "o3",
+            "label": "owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-10",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. cat cat dog dog owl owl cat cat … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dog dog"
+          },
+          {
+            "id": "o2",
+            "label": "cat cat"
+          },
+          {
+            "id": "o3",
+            "label": "owl owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-11",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. cat cat dog dog owl owl cat cat dog dog … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dog dog"
+          },
+          {
+            "id": "o2",
+            "label": "owl owl"
+          },
+          {
+            "id": "o3",
+            "label": "cat cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-12",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. cat cat dog dog owl owl … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dog dog"
+          },
+          {
+            "id": "o2",
+            "label": "cat cat"
+          },
+          {
+            "id": "o3",
+            "label": "owl owl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-13",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. red gold blue red gold blue red [gap] blue. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "blue"
+          },
+          {
+            "id": "o2",
+            "label": "red"
+          },
+          {
+            "id": "o3",
+            "label": "gold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-14",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. red gold blue red gold blue [gap] gold blue. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "gold"
+          },
+          {
+            "id": "o2",
+            "label": "red"
+          },
+          {
+            "id": "o3",
+            "label": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-15",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. red gold blue red gold blue red gold [gap]. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "gold"
+          },
+          {
+            "id": "o2",
+            "label": "blue"
+          },
+          {
+            "id": "o3",
+            "label": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-16",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. red red gold gold blue blue red red gold gold … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red red"
+          },
+          {
+            "id": "o2",
+            "label": "gold gold"
+          },
+          {
+            "id": "o3",
+            "label": "blue blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-17",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. red red gold gold blue blue red red … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "gold gold"
+          },
+          {
+            "id": "o2",
+            "label": "blue blue"
+          },
+          {
+            "id": "o3",
+            "label": "red red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-18",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. red red gold gold blue blue … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "red red"
+          },
+          {
+            "id": "o2",
+            "label": "gold gold"
+          },
+          {
+            "id": "o3",
+            "label": "blue blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-19",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. hill tree pond hill tree pond [gap] tree pond. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pond"
+          },
+          {
+            "id": "o2",
+            "label": "tree"
+          },
+          {
+            "id": "o3",
+            "label": "hill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-20",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. hill tree pond hill tree pond hill tree [gap]. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hill"
+          },
+          {
+            "id": "o2",
+            "label": "pond"
+          },
+          {
+            "id": "o3",
+            "label": "tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-21",
+      "type": "choose-one",
+      "prompt": "A group of three repeats. hill tree pond hill tree pond hill [gap] pond. Which mark fills the gap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tree"
+          },
+          {
+            "id": "o2",
+            "label": "pond"
+          },
+          {
+            "id": "o3",
+            "label": "hill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-22",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. hill hill tree tree pond pond hill hill tree tree … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hill hill"
+          },
+          {
+            "id": "o2",
+            "label": "tree tree"
+          },
+          {
+            "id": "o3",
+            "label": "pond pond"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-23",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. hill hill tree tree pond pond … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hill hill"
+          },
+          {
+            "id": "o2",
+            "label": "pond pond"
+          },
+          {
+            "id": "o3",
+            "label": "tree tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l02-24",
+      "type": "choose-one",
+      "prompt": "Pairs go in a six-mark loop. hill hill tree tree pond pond hill hill … Which pair continues the loop?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hill hill"
+          },
+          {
+            "id": "o2",
+            "label": "tree tree"
+          },
+          {
+            "id": "o3",
+            "label": "pond pond"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m3-l02-1",
+      "check-m3-l02-2",
+      "check-m3-l02-3",
+      "check-m3-l02-4",
+      "check-m3-l02-5",
+      "check-m3-l02-6"
+    ],
+    "try-b": [
+      "check-m3-l02-7",
+      "check-m3-l02-8",
+      "check-m3-l02-9",
+      "check-m3-l02-10",
+      "check-m3-l02-11",
+      "check-m3-l02-12"
+    ],
+    "try-c": [
+      "check-m3-l02-13",
+      "check-m3-l02-14",
+      "check-m3-l02-15",
+      "check-m3-l02-16",
+      "check-m3-l02-17",
+      "check-m3-l02-18"
+    ],
+    "try-d": [
+      "check-m3-l02-19",
+      "check-m3-l02-20",
+      "check-m3-l02-21",
+      "check-m3-l02-22",
+      "check-m3-l02-23",
+      "check-m3-l02-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

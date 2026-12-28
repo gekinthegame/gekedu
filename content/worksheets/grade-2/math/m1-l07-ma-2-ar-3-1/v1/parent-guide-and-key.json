@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m1-l07",
+  "version": 1,
+  "author": "clapp",
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": ["math/MA.2.AR.3.1"]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "25-35 minutes",
+    "howToIntroduce": [
+      "Give your child 9 beans and two small plates. Ask them to share the beans so both plates have the same number. Talk about the bean that is left over. Then try 8 beans.",
+      "Use the words of the standard: an even number makes two equal groups, or two equal addends (8 = 4 + 4). An odd number makes two equal groups with one left over, or two equal addends plus 1 (9 = 4 + 4 + 1).",
+      "Lay beans out in two rows, one in each row at a time, so your child can see whether every bean has a partner.",
+      "Count by 2s together from 0 to 24, then point out that every number you said ends in 0, 2, 4, 6 or 8.",
+      "Teach the ones-digit clue last, and ask your child to check it once with a double so it is not just a rule to remember."
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Thinking any two addends prove a number is even, for example 15 = 10 + 5 or 14 = 6 + 8.",
+        "coachingPrompt": "Ask: are the two addends the same? Even means two EQUAL addends. 14 = 7 + 7 shows it; 14 = 6 + 8 is true but does not."
+      },
+      {
+        "misconception": "Looking at the tens digit instead of the ones digit (saying 23 is even because 2 is even).",
+        "coachingPrompt": "Cover the tens digit with a finger and look only at the last digit. Check by splitting into two equal groups."
+      },
+      {
+        "misconception": "For an odd number, forgetting the plus 1 (writing 13 = 6 + 6).",
+        "coachingPrompt": "Add 6 + 6 together to see it makes 12, not 13. Ask what is still missing."
+      },
+      {
+        "misconception": "Mixing up 'each addend' with the total (writing 18 for 18 = ? + ?).",
+        "coachingPrompt": "Point to one box at a time. The two boxes must hold the same number and together make 18."
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m1-l07-gp1": {
+        "fields": { "perRow": 5, "leftOver": 0, "addend": 5 },
+        "explanation": "10 dots make 5 pairs: 5 in each row and none left over. 10 = 5 + 5, so 10 is even."
+      },
+      "m1-l07-gp2": {
+        "fields": { "addend": 6 },
+        "explanation": "13 = 6 + 6 + 1. Taking away the 1 left over leaves 12, and 6 + 6 = 12."
+      },
+      "m1-l07-gp3": {
+        "correctIndex": 0,
+        "correctOption": "Even",
+        "explanation": "16 ends in 6, and 16 = 8 + 8, two equal addends. So 16 is even."
+      },
+      "m1-l07-gp4": {
+        "fields": { "addend": 9 },
+        "explanation": "18 = 9 + 9."
+      }
+    },
+    "independentPractice": {
+      "m1-l07-ip1": {
+        "correctIndices": [1, 2, 4, 6],
+        "correctOptions": ["14", "20", "22", "6"],
+        "whyOthersAreWrong": "7, 9 and 15 each make two equal groups with 1 left over: 3 + 3 + 1, 4 + 4 + 1 and 7 + 7 + 1."
+      },
+      "m1-l07-ip2": {
+        "correctIndices": [0, 2, 3, 5],
+        "correctOptions": ["11", "19", "23", "25"],
+        "whyOthersAreWrong": "4 = 2 + 2 and 10 = 5 + 5, so 4 and 10 are even."
+      },
+      "m1-l07-ip3": {
+        "fields": { "a": 4, "b": 10, "c": 12 },
+        "explanation": "8 = 4 + 4; 20 = 10 + 10; 24 = 12 + 12."
+      },
+      "m1-l07-ip4": {
+        "fields": { "a": 3, "b": 7, "c": 10 },
+        "explanation": "7 = 3 + 3 + 1; 15 = 7 + 7 + 1; 21 = 10 + 10 + 1."
+      },
+      "m1-l07-ip5": {
+        "fields": { "each": 9, "leftOver": 1 },
+        "explanation": "19 = 9 + 9 + 1. Each friend gets 9 and 1 sticker is left over, so 19 is odd."
+      },
+      "m1-l07-ip6": {
+        "correctIndex": 1,
+        "correctOption": "14 = 7 + 7",
+        "explanation": "7 + 7 has two equal addends. 6 + 8, 10 + 4 and 12 + 2 also make 14, but their addends are not equal, so they do not show that 14 is even."
+      },
+      "m1-l07-ip7": {
+        "fields": { "first": 16, "second": 18 },
+        "explanation": "12, 14, 16, 18, 20."
+      },
+      "m1-l07-ip8": {
+        "fields": { "a": 23, "b": 24, "c": 11 },
+        "explanation": "23 comes just after 22 and is odd. 24 comes just before 25 and is even. 11 is the only number between 10 and 12, and it is odd."
+      }
+    },
+    "applyAndExplain": {
+      "m1-l07-ae1": {
+        "number": 7,
+        "sampleChildExplanation": "Captain Static is wrong. 15 = 7 + 7 + 1. When I make two equal groups of 7, there is 1 left over, so 15 is odd. 10 + 5 is true, but 10 and 5 are not equal, so it does not show 15 is even.",
+        "parentReviewCriteria": [
+          "Writes 15 = 7 + 7 + 1 (each equal addend is 7) and says 15 is odd.",
+          "Explains that two equal groups of 7 leave 1 over, or that 15 ends in 5.",
+          "Strong answers also say why 10 + 5 does not prove 15 is even: the addends are not equal."
+        ]
+      },
+      "m1-l07-ext1": {
+        "fields": { "mystery": 23 },
+        "explanation": "Two equal groups of 11 make 22, and 1 left over makes 23. 23 is odd and between 20 and 25."
+      }
+    }
+  }
+}

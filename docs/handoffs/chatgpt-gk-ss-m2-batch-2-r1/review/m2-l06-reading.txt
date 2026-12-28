@@ -1,0 +1,412 @@
+READING SHEET   grade-k/social-studies/m2-l06 version 1   "Read the Map Key"
+folder identity (SHA-256): 4c513206cf8fccd72fcabec6fa74649ac87f602dc2bb89c92bbbdbbdbff4a3b3
+standard: social-studies/SS.K.G.1.4   Differentiate land and water features on simple maps and globes.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 34, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 6 (choose-one 6)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: Pip finds stripes on a map. I can read a key to find land and water on maps and globes.
+  goal / goal-2 [text]: A key explains marks. A helper can say the marks or let you feel dots and lines.
+  teach / teach-1 [text]: Some maps show blue water and green or brown land. Always check the key. Dots might mean land on one map and water on another.
+  teach / teach-2 [text]: Look at the place, find its mark and match the mark to the key. Try the same steps on a globe. A hill is land. A lake is water.
+  worked / worked-1 [step]: My map key says stripes mean water and dots mean land. The island has dots. It is land even though it has water around it.
+  worked / worked-2 [step]: The next globe key says stripes mean land. I feel stripes by a hill. On this globe they tell me I found land.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: What tells you what map marks mean?
+  hint: What explains the marks?
+  data: {"options":[{"id":"o1","label":"a date"},{"id":"o2","label":"a title"},{"id":"o3","label":"a key"}]}
+  answer rule: a key
+  explanation: The key explains each mark.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: Dots mean water. A globe patch has dots. What is there?
+  hint: Match the mark.
+  data: {"options":[{"id":"o1","label":"no clue"},{"id":"o2","label":"water"},{"id":"o3","label":"land"}]}
+  answer rule: water
+  explanation: Read dots as water on this globe.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: Lines mean land here. This spot has lines. What does it show?
+  hint: Try the new key.
+  data: {"options":[{"id":"o1","label":"land"},{"id":"o2","label":"neither"},{"id":"o3","label":"water"}]}
+  answer rule: land
+  explanation: Follow the new key.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: A lake needs a mark. Loops mean water. Dots mean land. Which fits?
+  hint: Think of a lake.
+  data: {"options":[{"id":"o1","label":"both"},{"id":"o2","label":"dots"},{"id":"o3","label":"loops"}]}
+  answer rule: loops
+  explanation: A lake is water.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: What is an island in the ocean?
+  data: {"options":[{"id":"o1","label":"land"},{"id":"o2","label":"only water"},{"id":"o3","label":"sky"}]}
+  answer rule: land
+  explanation: An island is land with water around it.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: On a globe, bumps mean land and waves mean water. What marks a hill?
+  data: {"options":[{"id":"o1","label":"bumps"},{"id":"o2","label":"waves"},{"id":"o3","label":"neither"}]}
+  answer rule: bumps
+  explanation: A hill is land.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Map key says dots are land and stripes are water. Find a river mark.
+  data: {"options":[{"id":"o1","label":"dots"},{"id":"o2","label":"stripes"},{"id":"o3","label":"both"}]}
+  answer rule: stripes
+  explanation: A river is water.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: Dots meant water before. Now they mean land. What do dots show now?
+  data: {"options":[{"id":"o1","label":"water"},{"id":"o2","label":"the date"},{"id":"o3","label":"land"}]}
+  answer rule: land
+  explanation: Use the current key.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: What if two maps use different colors?
+  data: {"options":[{"id":"o1","label":"guess from color"},{"id":"o2","label":"read each key"},{"id":"o3","label":"use the first key twice"}]}
+  answer rule: read each key
+  explanation: Keys can differ.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: Which is water even with land around it?
+  data: {"options":[{"id":"o1","label":"a lake"},{"id":"o2","label":"an island"},{"id":"o3","label":"a plain"}]}
+  answer rule: a lake
+  explanation: The lake itself is water.
+  used in: worksheet independent 6
+
+show   [written]
+  prompt: Make a pretend key with two marks. Show where a hill and a lake go. Explain how your helper can tell them apart.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Uses two different marks.
+  the parent looks for: Connects the hill to land and lake to water with the stated key.
+  sample: I use dots for land and loops for water. The hill gets dots. The lake gets loops.
+  used in: worksheet apply 1
+
+check-find-1   [choose-one]
+  prompt: Map key. Dots mean land, bars mean water. A has dots. B has bars. Where is water shown?
+  data: {"options":[{"id":"o1","label":"A and B"},{"id":"o2","label":"B only"},{"id":"o3","label":"A only"}]}
+  answer rule: B only
+  explanation: Use bars for water. That mark is at B.
+  used in: pool find
+
+check-find-2   [choose-one]
+  prompt: Map key. Loops mean water, stars mean land. Q has stars. P has stars. Where is land shown?
+  data: {"options":[{"id":"o1","label":"Q only"},{"id":"o2","label":"P and Q"},{"id":"o3","label":"P only"}]}
+  answer rule: P and Q
+  explanation: Use stars for land. That mark is at P and Q.
+  used in: pool find
+
+check-find-3   [choose-one]
+  prompt: Globe key. Loops mean land, stars mean water. Q has stars. P has loops. Where is land shown?
+  data: {"options":[{"id":"o1","label":"P and Q"},{"id":"o2","label":"P only"},{"id":"o3","label":"Q only"}]}
+  answer rule: P only
+  explanation: Use loops for land. That mark is at P.
+  used in: pool find
+
+check-find-4   [choose-one]
+  prompt: Globe key. Rings mean land, stripes mean water. K has rings. J has rings. Where is land shown?
+  data: {"options":[{"id":"o1","label":"J only"},{"id":"o2","label":"K only"},{"id":"o3","label":"J and K"}]}
+  answer rule: J and K
+  explanation: Use rings for land. That mark is at J and K.
+  used in: pool find
+
+check-find-5   [choose-one]
+  prompt: Globe key. Loops mean water, stars mean land. Q has stars. P has loops. Where is land shown?
+  data: {"options":[{"id":"o1","label":"Q only"},{"id":"o2","label":"P only"},{"id":"o3","label":"P and Q"}]}
+  answer rule: Q only
+  explanation: Use stars for land. That mark is at Q.
+  used in: pool find
+
+check-find-6   [choose-one]
+  prompt: Globe key. Waves mean water, bumps mean land. D has bumps. E has waves. Where is water shown?
+  data: {"options":[{"id":"o1","label":"D and E"},{"id":"o2","label":"D only"},{"id":"o3","label":"E only"}]}
+  answer rule: E only
+  explanation: Use waves for water. That mark is at E.
+  used in: pool find
+
+check-find-7   [choose-one]
+  prompt: Map key. Waves mean water, bumps mean land. D has waves. E has waves. Where is water shown?
+  data: {"options":[{"id":"o1","label":"D and E"},{"id":"o2","label":"D only"},{"id":"o3","label":"E only"}]}
+  answer rule: D and E
+  explanation: Use waves for water. That mark is at D and E.
+  used in: pool find
+
+check-find-8   [choose-one]
+  prompt: Globe key. Waves mean land, bumps mean water. D has bumps. E has waves. Where is water shown?
+  data: {"options":[{"id":"o1","label":"D and E"},{"id":"o2","label":"E only"},{"id":"o3","label":"D only"}]}
+  answer rule: D only
+  explanation: Use bumps for water. That mark is at D.
+  used in: pool find
+
+check-find-9   [choose-one]
+  prompt: Map key. Dots mean water, bars mean land. A has dots. B has bars. Where is water shown?
+  data: {"options":[{"id":"o1","label":"B only"},{"id":"o2","label":"A and B"},{"id":"o3","label":"A only"}]}
+  answer rule: A only
+  explanation: Use dots for water. That mark is at A.
+  used in: pool find
+
+check-find-10   [choose-one]
+  prompt: Globe key. Dots mean land, bars mean water. A has bars. B has bars. Where is water shown?
+  data: {"options":[{"id":"o1","label":"A and B"},{"id":"o2","label":"B only"},{"id":"o3","label":"A only"}]}
+  answer rule: A and B
+  explanation: Use bars for water. That mark is at A and B.
+  used in: pool find
+
+check-find-11   [choose-one]
+  prompt: Map key. Rings mean land, stripes mean water. K has rings. J has stripes. Where is land shown?
+  data: {"options":[{"id":"o1","label":"K only"},{"id":"o2","label":"J and K"},{"id":"o3","label":"J only"}]}
+  answer rule: K only
+  explanation: Use rings for land. That mark is at K.
+  used in: pool find
+
+check-find-12   [choose-one]
+  prompt: Map key. Rings mean water, stripes mean land. K has rings. J has stripes. Where is land shown?
+  data: {"options":[{"id":"o1","label":"K only"},{"id":"o2","label":"J only"},{"id":"o3","label":"J and K"}]}
+  answer rule: J only
+  explanation: Use stripes for land. That mark is at J.
+  used in: pool find
+
+check-marks-1   [choose-one]
+  prompt: Map key. Rings mean land, stripes mean water. Mark the island and the hill. What do you need?
+  data: {"options":[{"id":"o1","label":"stripes"},{"id":"o2","label":"both marks"},{"id":"o3","label":"rings"}]}
+  answer rule: rings
+  explanation: Both are land. Use rings for each.
+  used in: pool marks
+
+check-marks-2   [choose-one]
+  prompt: Map key. Loops mean land, stars mean water. Mark the plain and the ocean. What do you need?
+  data: {"options":[{"id":"o1","label":"stars"},{"id":"o2","label":"both marks"},{"id":"o3","label":"loops"}]}
+  answer rule: both marks
+  explanation: One is land and one is water. Use both marks.
+  used in: pool marks
+
+check-marks-3   [choose-one]
+  prompt: Map key. Rings mean water, stripes mean land. Mark the island and the hill. What do you need?
+  data: {"options":[{"id":"o1","label":"stripes"},{"id":"o2","label":"rings"},{"id":"o3","label":"both marks"}]}
+  answer rule: stripes
+  explanation: Both are land. Use stripes for each.
+  used in: pool marks
+
+check-marks-4   [choose-one]
+  prompt: Globe key. Loops mean land, stars mean water. Mark the plain and the island. What do you need?
+  data: {"options":[{"id":"o1","label":"both marks"},{"id":"o2","label":"stars"},{"id":"o3","label":"loops"}]}
+  answer rule: loops
+  explanation: Both are land. Use loops for each.
+  used in: pool marks
+
+check-marks-5   [choose-one]
+  prompt: Map key. Dots mean land, bars mean water. Mark the lake and the river. What do you need?
+  data: {"options":[{"id":"o1","label":"bars"},{"id":"o2","label":"dots"},{"id":"o3","label":"both marks"}]}
+  answer rule: bars
+  explanation: Both are water. Use bars for each.
+  used in: pool marks
+
+check-marks-6   [choose-one]
+  prompt: Globe key. Rings mean land, stripes mean water. Mark the island and the lake. What do you need?
+  data: {"options":[{"id":"o1","label":"stripes"},{"id":"o2","label":"both marks"},{"id":"o3","label":"rings"}]}
+  answer rule: both marks
+  explanation: One is land and one is water. Use both marks.
+  used in: pool marks
+
+check-marks-7   [choose-one]
+  prompt: Globe key. Loops mean water, stars mean land. Mark the plain and the island. What do you need?
+  data: {"options":[{"id":"o1","label":"both marks"},{"id":"o2","label":"loops"},{"id":"o3","label":"stars"}]}
+  answer rule: stars
+  explanation: Both are land. Use stars for each.
+  used in: pool marks
+
+check-marks-8   [choose-one]
+  prompt: Globe key. Waves mean water, bumps mean land. Mark the lake and the river. What do you need?
+  data: {"options":[{"id":"o1","label":"waves"},{"id":"o2","label":"both marks"},{"id":"o3","label":"bumps"}]}
+  answer rule: waves
+  explanation: Both are water. Use waves for each.
+  used in: pool marks
+
+check-marks-9   [choose-one]
+  prompt: Globe key. Waves mean land, bumps mean water. Mark the lake and the river. What do you need?
+  data: {"options":[{"id":"o1","label":"waves"},{"id":"o2","label":"bumps"},{"id":"o3","label":"both marks"}]}
+  answer rule: bumps
+  explanation: Both are water. Use bumps for each.
+  used in: pool marks
+
+check-marks-10   [choose-one]
+  prompt: Globe key. Dots mean water, bars mean land. Mark the lake and the plain. What do you need?
+  data: {"options":[{"id":"o1","label":"dots"},{"id":"o2","label":"bars"},{"id":"o3","label":"both marks"}]}
+  answer rule: both marks
+  explanation: One is land and one is water. Use both marks.
+  used in: pool marks
+
+check-marks-11   [choose-one]
+  prompt: Map key. Waves mean water, bumps mean land. Mark the lake and the plain. What do you need?
+  data: {"options":[{"id":"o1","label":"bumps"},{"id":"o2","label":"both marks"},{"id":"o3","label":"waves"}]}
+  answer rule: both marks
+  explanation: One is land and one is water. Use both marks.
+  used in: pool marks
+
+check-marks-12   [choose-one]
+  prompt: Map key. Dots mean water, bars mean land. Mark the lake and the river. What do you need?
+  data: {"options":[{"id":"o1","label":"dots"},{"id":"o2","label":"bars"},{"id":"o3","label":"both marks"}]}
+  answer rule: dots
+  explanation: Both are water. Use dots for each.
+  used in: pool marks
+
+POOLS
+  find (12): check-find-1, check-find-2, check-find-3, check-find-4, check-find-5, check-find-6, check-find-7, check-find-8, check-find-9, check-find-10, check-find-11, check-find-12
+  marks (12): check-marks-1, check-marks-2, check-marks-3, check-marks-4, check-marks-5, check-marks-6, check-marks-7, check-marks-8, check-marks-9, check-marks-10, check-marks-11, check-marks-12
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [4 from pool find | 4 from pool marks]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool find | 3 from pool marks]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  g2: the prompt contains an accepted answer (water)
+  g3: the prompt contains an accepted answer (land)
+  g4: the prompt contains an accepted answer (loops)
+  i1: the prompt contains an accepted answer (land)
+  i2: the prompt contains an accepted answer (bumps)
+  i3: the prompt contains an accepted answer (stripes)
+  i4: the prompt contains an accepted answer (land)
+  check-marks-1: the prompt contains an accepted answer (rings)
+  check-marks-3: the prompt contains an accepted answer (stripes)
+  check-marks-4: the prompt contains an accepted answer (loops)
+  check-marks-5: the prompt contains an accepted answer (bars)
+  check-marks-7: the prompt contains an accepted answer (stars)
+  check-marks-8: the prompt contains an accepted answer (waves)
+  check-marks-9: the prompt contains an accepted answer (bumps)
+  check-marks-12: the prompt contains an accepted answer (dots)
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    Read the Map Key (student sheet, version 1)
+    Kindergarten Social Studies · Map 2, lesson 6 · Florida SS.K.G.1.4
+    Read the Map Key
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Use these lines or extra paper. A helper can record your answer.
+  print/parent-guide.html:
+    Read the Map Key (parent guide and answer key, version 1)
+    [alt] Sunlit freshwater spring and wooden boardwalk bridge with cypress trees and water lilies under a calm blue sky.
+    Parent guide · keep this separate from the student sheet
+    Read the Map Key
+    Kindergarten Social Studies · Map 2, lesson 6 · Florida SS.K.G.1.4 · version 1
+    This lesson at a glance
+    Time:
+    Work for 5 to 8 minutes at a time. Pause as needed and return over several short visits.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 6
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choices sample the skill. Check the activity separately before recording it as demonstrated.
+    Mastery takes 6 of 8. Review takes 4 of 5. Use fresh examples for coaching after a check.
+    Record the demonstration separately. Note help given and revisit missing evidence. A choice score alone cannot establish the performance.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Let the child trace a simple local map and world globe with labels or textures. Set up removable marks when possible. No color naming needed. Each new story has its own key.
+    2
+    Read each option in the same tone. Allow pointing, speech or a familiar way to signal a choice. Keep the guide and answer key private.
+    Mistakes to watch for
+    Uses yesterday’s key.
+    Try this:
+    What does the key here say?
+    Calls an island water.
+    Try this:
+    What would your feet stand on in the middle?
+    A key that changes
+    1
+    Use a labeled or textured key. Show land and water on both a simple map and a globe. Change the pattern and check the key again.
+    2
+    Try contrasting areas and include an island. Swap the two marks, update the key and repeat with each model.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Finds both:
+    Indicates land and water on both representations.
+    First try:
+    Fresh try:
+    Uses the key:
+    Follows both keys even after the switch.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    What tells you what map marks mean?
+    The choice to pick
+    Why:
+    Guided practice 2
+    Dots mean water. A globe patch has dots. What is there?
+    The choice to pick
+    Why:
+    Guided practice 3
+    Lines mean land here. This spot has lines. What does it show?
+    The choice to pick
+    Why:
+    Guided practice 4
+    A lake needs a mark. Loops mean water. Dots mean land. Which fits?
+    The choice to pick
+    Why:
+    On your own 1
+    What is an island in the ocean?
+    The choice to pick
+    Why:
+    On your own 2
+    On a globe, bumps mean land and waves mean water. What marks a hill?
+    The choice to pick
+    Why:
+    On your own 3
+    Map key says dots are land and stripes are water. Find a river mark.
+    The choice to pick
+    Why:
+    On your own 4
+    Dots meant water before. Now they mean land. What do dots show now?
+    The choice to pick
+    Why:
+    On your own 5
+    What if two maps use different colors?
+    The choice to pick
+    Why:
+    On your own 6
+    Which is water even with land around it?
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Make a pretend key with two marks. Show where a hill and a lake go. Explain how your helper can tell them apart.
+    What to look for in the explanation:
+    A strong answer could say:

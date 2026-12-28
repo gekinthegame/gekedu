@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/ela/m1-l01",
+  "version": 1,
+  "author": "clapp",
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": ["ela/ELA.2.F.1.3"]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "25-35 minutes",
+    "howToIntroduce": [
+      "This is part 1 of 3 lessons for this phonics benchmark. It covers vowel teams that can make more than one sound (oo, ea, ow, ou) and the sliding sounds oi, oy, ou and ow. Parts 2 and 3 cover syllables, word parts and silent letters.",
+      "Have your child read every word out loud, even on the device. Decoding is heard, not just chosen; listening is the best way to see what they are doing.",
+      "Teach the habit in the lesson: try the most common sound, check whether it is a real word that makes sense, and if not, try another sound the team can make.",
+      "ea has three sounds in this lesson: long e (eat, the most common), short e (bread) and, in a few words, long a (great, break, steak). Worked Example 4 teaches the third one before the child meets it in the Apply task.",
+      "Accents differ. A few words (for example room and roof) are said with different oo sounds in different places, so the worksheet avoids them in questions. If your family says a word differently from the key, the key's reasoning still applies to the words used here."
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Saying both letters of a vowel team separately (b-o-a-t instead of boat).",
+        "coachingPrompt": "Cover one letter of the team with a finger, then uncover it: 'These two letters make one sound together.'"
+      },
+      {
+        "misconception": "Using only one sound for oo or ea in every word (reading bread as breed).",
+        "coachingPrompt": "Ask: 'Is breed the word that makes sense here?' Then try the other sound together."
+      },
+      {
+        "misconception": "Spelling the sliding sound with the wrong pair (boi for boy, cowe for cow).",
+        "coachingPrompt": "Remind your child of the clue: oy and ow often come at the end of a word; oi and ou usually come in the middle."
+      },
+      {
+        "misconception": "Choosing an answer without reading the words aloud.",
+        "coachingPrompt": "Ask your child to read each choice to you before choosing. It is slower now and faster later."
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m1-l01-gp1": {
+        "correctIndex": 0,
+        "correctOption": "Like the oo in moon",
+        "explanation": "spoon has the long oo sound, like moon."
+      },
+      "m1-l01-gp2": {
+        "correctIndex": 1,
+        "correctOption": "Like the ea in bread",
+        "explanation": "head has the short e sound, like bread. With the long e sound it would be heed, which does not fit."
+      },
+      "m1-l01-gp3": {
+        "correctIndices": [0, 1, 3, 4],
+        "correctOptions": ["boy", "soil", "toy", "point"],
+        "whyOthersAreWrong": "snow has the long o sound of ow, not the sliding sound in coin."
+      },
+      "m1-l01-gp4": {
+        "correctIndex": 0,
+        "correctOption": "Like the ow in cow",
+        "explanation": "clown has the sliding ow sound of cow."
+      }
+    },
+    "independentPractice": {
+      "m1-l01-ip1": {
+        "correctIndices": [0, 2, 4],
+        "correctOptions": ["good", "foot", "wood"],
+        "whyOthersAreWrong": "food, boot and pool have the long oo sound of moon."
+      },
+      "m1-l01-ip2": {
+        "correctIndices": [0, 2, 4],
+        "correctOptions": ["thread", "feather", "ready"],
+        "whyOthersAreWrong": "seat, dream and leaf have the long e sound of eat."
+      },
+      "m1-l01-ip3": {
+        "correctIndex": 0,
+        "correctOption": "boil",
+        "explanation": "You boil water for tea. The other words have the same sound but do not make sense."
+      },
+      "m1-l01-ip4": {
+        "correctIndex": 1,
+        "correctOption": "boy",
+        "explanation": "At the end of a word, this sound is usually spelled oy."
+      },
+      "m1-l01-ip5": {
+        "correctIndices": [0, 2, 4],
+        "correctOptions": ["cloud", "house", "mouth"],
+        "whyOthersAreWrong": "soup and you have the long oo sound, which ou sometimes makes."
+      },
+      "m1-l01-ip6": {
+        "correctIndex": 1,
+        "correctOption": "Like the ow in snow",
+        "explanation": "grow has the long o sound of snow."
+      },
+      "m1-l01-ip7": {
+        "correctIndex": 0,
+        "correctOption": "On the roof",
+        "explanation": "The sentence says the crow sat on the roof. Reading crow, roof, down, mound and soil correctly gives the meaning."
+      },
+      "m1-l01-ip8": {
+        "fields": { "count": 3 },
+        "explanation": "soon, moon and pool."
+      }
+    },
+    "applyAndExplain": {
+      "m1-l01-ae1": {
+        "number": 3,
+        "sampleChildExplanation": "ea makes 3 sounds: long e in eat, short e in bread, and long a in great. I try a sound and check if it is a real word that makes sense in the sentence. If not, I try another sound.",
+        "parentReviewCriteria": [
+          "Says ea makes 3 different sounds in these words (long e, short e, long a), and reads all three correctly aloud.",
+          "Explains the try-and-check habit: try a sound, check that it is a real word that makes sense, and try another sound if not.",
+          "Reading the three words aloud correctly matters more than the wording of the explanation."
+        ]
+      },
+      "m1-l01-ext1": {
+        "fields": { "count": 6 },
+        "explanation": "boy (oy), found (ou), cool (oo), coin (oi), brown (ow) and soil (oi)."
+      }
+    }
+  }
+}

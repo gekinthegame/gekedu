@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dino Valley TriPeaks Step-Chain — Grade 2 Math Style #21</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #141E14; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #1E2E1E; border-bottom: 2px solid #84CC16;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #A3E635; color: #1A2E05; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #2C4026; color: #F8FAFC; border: 1.5px solid #BEF264; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .bar-btn:hover { background: #3F5A36; }
+    .bar-btn:focus-visible, .tri-card:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .bar-btn-active { background: #FBBF24; color: #141E14; }
+    .viewport-wrap { max-width: 1220px; margin: 10px auto 16px; padding: 0 12px; }
+    .stage {
+      position: relative; width: 100%; min-height: 600px; border-radius: 16px; overflow: hidden;
+      border: 3px solid #84CC16; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #141E14 url('../../themes/dinosaurs/v1/backdrop.webp') center/cover no-repeat;
+      padding: 16px; display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start;
+    }
+    .stage::before { content: ''; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.8); pointer-events: none; }
+    .stage.calm { background-image: none; background-color: #0F172A; }
+    .stage > * { position: relative; z-index: 1; }
+    .side-panel {
+      background: rgba(15, 23, 42, 0.94); border: 2px solid #A3E635; border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+    }
+    .side-panel img { width: 132px; height: 132px; border-radius: 14px; object-fit: cover; }
+    .guide-title { font-size: 18px; font-weight: 900; color: #BEF264; }
+    .guide-msg { font-size: 14.5px; line-height: 1.45; font-weight: 700; color: #E2E8F0; min-height: 48px; }
+    .stat-row {
+      width: 100%; background: #1E293B; border: 1.5px solid #475569; border-radius: 10px;
+      padding: 8px 10px; font-size: 13px; font-weight: 800; display: flex; justify-content: space-around;
+    }
+    .board-panel {
+      background: rgba(15, 23, 42, 0.94); border: 2px solid #38BDF8; border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .deck-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .peaks-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+    .peak { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .peak-row { display: flex; justify-content: center; gap: 6px; }
+    .tri-card {
+      min-width: 66px; min-height: 54px; border-radius: 10px; border: 2.5px solid #93C5FD;
+      background: #EFF6FF; color: #0F172A; font-size: 17px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.12s ease;
+    }
+    .stage.calm .tri-card { transition: none; }
+    .tri-card:hover:not(:disabled) { transform: translateY(-2px); border-color: #FBBF24; }
+    .stage.calm .tri-card:hover:not(:disabled) { transform: none; }
+    .tri-card.locked { background: #334155; color: #94A3B8; border-color: #475569; cursor: not-allowed; opacity: 0.72; }
+    .tri-card.cleared { visibility: hidden; pointer-events: none; }
+    .tri-card.hinted { border-color: #22C55E; box-shadow: 0 0 0 3px #4ADE80; }
+    .bottom-bar {
+      width: 100%; border-top: 2px solid #334155; padding-top: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;
+    }
+    .active-card {
+      min-width: 120px; min-height: 70px; border-radius: 12px; border: 3px solid #A3E635;
+      background: #FEF9C3; color: #0F172A; font-size: 26px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; padding: 6px 14px;
+    }
+    .overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 8;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .overlay-card {
+      background: #1E293B; border: 3px solid #A3E635; border-radius: 16px; padding: 24px;
+      max-width: 440px; width: 100%; text-align: center;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #CBD5E1;
+    }
+    @media (max-width: 820px) {
+      .stage { grid-template-columns: 1fr; }
+      .peaks-wrap { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Math · Style #21 TriPeaks</span>
+      <span>Dino Valley TriPeaks Step-Chain</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="hintBtn">Hint (H)</button>
+      <button type="button" class="bar-btn" id="newBtn">New Peaks</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="../../../playable-games/00-ALL-GAMES-HUB.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <section class="stage" id="stage">
+      <aside class="side-panel">
+        <img id="guideImg" src="../../themes/dinosaurs/v1/guide-idle.png" alt="Trixie the dino guide"/>
+        <div class="guide-title">Trixie's TriPeaks</div>
+        <div class="stat-row">
+          <span id="leftStat">Peaks Left: 18</span>
+          <span id="chainStat">Chain: x0</span>
+          <span id="scoreStat">Score: 0</span>
+        </div>
+        <p class="guide-msg" id="guideMsg" aria-live="polite">
+          Tap any open peak card that is +10 or -10 from your Active Card!
+        </p>
+      </aside>
+
+      <div class="board-panel">
+        <div class="deck-tabs" id="deckTabs"></div>
+        <div class="peaks-wrap" id="peaksWrap"></div>
+        <div class="bottom-bar">
+          <div style="text-align:center;">
+            <div style="font-size:12px;font-weight:800;color:#CBD5E1;margin-bottom:4px;">Active Play Card</div>
+            <div class="active-card" id="activeCard">200</div>
+          </div>
+          <button type="button" class="bar-btn" id="drawBtn">Draw Card (16) [D]</button>
+          <button type="button" class="bar-btn" id="wildBtn">Wild Dino Jump (1) [W]</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="Game paused">
+        <div class="overlay-card">
+          <h2>TriPeaks Paused</h2>
+          <p>Click Resume or press P to continue building your step chain.</p>
+          <button type="button" class="bar-btn bar-btn-active" id="resumeBtn">Resume Game</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="legend-bar">
+      <span>Mental Math (`MA.2.NSO.2.2`): Build chains by stepping ±1, ±10, or ±100 from your Active Card!</span>
+      <span>Keys: D Draw Card · W Wild Jump · H Hint · P Pause</span>
+    </div>
+  </main>
+
+  <script src="math-tripeaks-steps.js"></script>
+</body>
+</html>

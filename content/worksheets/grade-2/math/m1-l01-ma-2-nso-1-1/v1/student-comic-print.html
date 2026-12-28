@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skybridge Comics #1 — Skybridge Number Forge: Reading, Writing &amp; Building Numbers to 1,000 (Full-Color Comic Worksheet)</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #1E293B;
+    color: #0F172A;
+    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.42;
+    font-size: 10.6pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%);
+    border-bottom: 3px solid #FACC15;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toolbar a, .toolbar button {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12.5px;
+  }
+  .toolbar button.btn-color-print {
+    background: #FACC15;
+    color: #0F172A;
+  }
+  .toolbar a.btn-bw-switch {
+    background: #E2E8F0;
+    color: #0F172A;
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFDF7;
+    background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    padding: 0.42in 0.48in;
+    border: 4px solid #0F172A;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+  /* Superhero Comic Issue Masthead */
+  .comic-masthead {
+    position: relative;
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.18) 1.6px, transparent 1.6px) 0 0 / 10px 10px,
+      linear-gradient(125deg, #1D4ED8 0%, #0284C7 56%, #F59E0B 100%);
+    border: 3.5px solid #0F172A;
+    box-shadow: 5px 5px 0 #0F172A;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .comic-hero-art {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+    background: radial-gradient(circle, #FEF08A 0%, rgba(254,240,138,0) 72%);
+    flex-shrink: 0;
+  }
+  .masthead-center { flex: 1; }
+  .issue-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .issue-box {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 8.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transform: rotate(-1.2deg);
+  }
+  .std- starburst, .std-pill-top {
+    background: #0F172A;
+    color: #67E8F9;
+    border: 1.5px solid #67E8F9;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 900;
+  }
+  .comic-masthead h1 {
+    margin: 2px 0 6px;
+    font-size: 16pt;
+    line-height: 1.14;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 #0F172A;
+  }
+  .student-name-bar {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    gap: 16px;
+    font-size: 9.5pt;
+    font-weight: 800;
+  }
+  .student-name-bar span {
+    flex: 1;
+    border-bottom: 1.8px dashed #64748B;
+    padding-bottom: 1px;
+  }
+
+  /* 3-Panel Opening Comic Strip */
+  .comic-strip-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .strip-panel {
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 10px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .strip-p1 { background: linear-gradient(180deg, #EDE9FE 0%, #DDD6FE 100%); }
+  .strip-p2 { background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%); }
+  .strip-p3 { background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%); }
+  .panel-caption {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 1.8px solid #0F172A;
+    padding: 1px 6px;
+    font-size: 7.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-bottom: 5px;
+  }
+  .speech-bub {
+    background: #FFFFFF;
+    border: 2px solid #0F172A;
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    line-height: 1.28;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .panel-char-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .panel-char-row img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .sfx-burst {
+    background: #F43F5E;
+    color: #FFFFFF;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 8.5pt;
+    transform: rotate(-4deg);
+  }
+
+  /* Comic Section Panels */
+  .comic-section {
+    background: #FFFFFF;
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .section-allow-break { break-inside: auto; }
+  .sec-amber { border-top: 8px solid #F59E0B; }
+  .sec-blue  { border-top: 8px solid #2563EB; }
+  .sec-teal  { border-top: 8px solid #0D9488; }
+  .sec-purple{ border-top: 8px solid #7C3AED; }
+  .sec-rose  { border-top: 8px solid #E11D48; }
+
+  .caption-ribbon {
+    display: inline-block;
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 5px;
+    padding: 2px 9px;
+    font-size: 8.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    font-weight: 900;
+    color: #0F172A;
+    margin: 2px 0 7px 0;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 900;
+    color: #1E3A8A;
+    margin: 6px 0 3px 0;
+  }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+
+  .vocab-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 12px;
+    margin-top: 7px;
+    font-size: 9.4pt;
+  }
+  .vocab-card {
+    background: #F0F9FF;
+    border: 1.8px solid #0284C7;
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  .vocab-card strong { color: #0369A1; }
+
+  .word-bank {
+    background: linear-gradient(90deg, #FEF9C3 0%, #FFEDD5 100%);
+    border: 2px dashed #D97706;
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-top: 8px;
+    font-size: 9.2pt;
+  }
+
+  .example-card, .task-card {
+    background: #FFFFFF;
+    border: 2.2px solid #0F172A;
+    box-shadow: 3px 3px 0 #CBD5E1;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-top: 10px;
+    break-inside: avoid;
+  }
+  .example-card {
+    background: #F8FAFC;
+    border-left: 6px solid #2563EB;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #EFF6FF;
+    border-bottom: 1.8px solid #BFDBFE;
+    margin: -9px -11px 7px -11px;
+    padding: 5px 11px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 900;
+    font-size: 10pt;
+    color: #1E3A8A;
+  }
+  .badge-std {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 7.8pt;
+    font-weight: 900;
+  }
+
+  /* Illustrated Leo @ HQ Speech-Bubble Clue */
+  .comic-clue {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .clue-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #0F172A;
+    background: #DBEAFE;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .clue-bubble {
+    background: #FEF9C3;
+    border: 1.8px solid #0F172A;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 9.3pt;
+    font-weight: 700;
+    color: #0F172A;
+    flex: 1;
+  }
+
+  .write-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 9.6pt;
+    font-weight: 800;
+  }
+  .write-line {
+    flex: 1;
+    height: 27px;
+    background: #FFFBEB;
+    border-bottom: 2px solid #0F172A;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 13px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+
+  /* Colorful Place-Value Chart */
+  .pv-chart {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 76px);
+    border: 2.2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+    margin: 6px 0;
+  }
+  .pv-chart div { border: 1px solid #0F172A; padding: 3px 4px; }
+  .pv-hd-h { background: #DBEAFE; color: #1E3A8A; font-size: 8.5pt; font-weight: 900; }
+  .pv-hd-t { background: #CCFBF1; color: #115E59; font-size: 8.5pt; font-weight: 900; }
+  .pv-hd-o { background: #FEF08A; color: #78350F; font-size: 8.5pt; font-weight: 900; }
+  .pv-cell { background: #FFFFFF; height: 30px; font-size: 13pt; font-weight: 900; }
+
+  .draw-box {
+    background: #F8FAFC;
+    border: 2px dashed #2563EB;
+    border-radius: 8px;
+    min-height: 76px;
+    padding: 6px 9px;
+    margin-top: 6px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #1E3A8A;
+  }
+  .choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    margin-top: 7px;
+    font-size: 9.8pt;
+  }
+  .choice-item {
+    background: #FFFBEB;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .circle-box {
+    width: 21px;
+    height: 21px;
+    background: #FACC15;
+    border: 2px solid #0F172A;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.8pt;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .square-check { border-radius: 4px; background: #BAE6FD; }
+
+  .cmp-row { display: flex; align-items: center; gap: 10px; font-size: 12pt; font-weight: 900; margin: 6px 0; }
+  .cmp-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2.5px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 50%;
+    background: #FEF08A;
+  }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 6px; }
+
+  .cutout-box {
+    background: #F0FDF4;
+    border: 2.5px dashed #15803D;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+  .cutout-title {
+    font-size: 8.8pt;
+    font-weight: 900;
+    color: #166534;
+    margin-bottom: 4px;
+  }
+
+  @page {
+    size: letter portrait;
+    margin: 0.4in;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet {
+      margin: 0;
+      padding: 0.1in;
+      max-width: none;
+      box-shadow: none;
+      border: 3px solid #0F172A;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>&#127912; SKYBRIDGE COMICS · FULL-COLOR STUDENT EDITION</strong> — grade-2/math/m1-l01@v1 (Zero Answers on Sheet)</div>
+    <div class="toolbar-actions">
+      <a href="../../../../../../assets/previews/first-slice/play-skybridge-number-forge.html">&#127939; Play Number Forge</a>
+      <a class="btn-bw-switch" href="student-print.html">&#128424; Switch to Ink-Saver B&amp;W</a>
+      <a href="parent-guide-print.html">&#128273; Parent Guide &amp; Key</a>
+      <button type="button" class="btn-color-print" onclick="window.print()">&#127912; Print Color Comic Worksheet</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="comic-masthead">
+      <img class="comic-hero-art" src="../../../../../../assets/themes/superheroes/v2/guide-celebrate.png" alt="Nova celebrating in Skybridge City"/>
+      <div class="masthead-center">
+        <div class="issue-tag-row">
+          <span class="issue-box">Skybridge Comics · Issue #1</span>
+          <span class="std-pill-top">Grade 2 Math · FL MA.2.NSO.1.1</span>
+          <span class="sfx-burst" style="background:#16A34A;">COMPLETE LESSON!</span>
+        </div>
+        <h1>Skybridge Number Forge: Reading, Writing &amp; Building Numbers to 1,000</h1>
+        <div class="student-name-bar">
+          <span>Hero Name: </span>
+          <span style="max-width:190px;">Date: </span>
+        </div>
+      </div>
+      <img class="comic-hero-art" src="../../../../../../assets/previews/first-slice/hq-leo-cheer.png" alt="Leo cheering from Skybridge HQ"/>
+    </header>
+
+    <!-- 3-Panel Opening Superhero Comic Strip -->
+    <div class="comic-strip-3" role="region" aria-label="Opening Story Comic Strip">
+      <div class="strip-panel strip-p1">
+        <span class="panel-caption">Panel 1 · Skybridge Alert!</span>
+        <div class="speech-bub">"Bwahaha! My Minion Clouds scrambled Skybridge City's bridge numbers from 0 to 1,000!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/boss-idle.png" alt="Captain Static"/>
+          <img src="../../../../../../assets/previews/first-slice/minion-cloud-100.png" alt="100 Minion Cloud"/>
+          <span class="sfx-burst">ZAP!!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p2">
+        <span class="panel-caption">Panel 2 · Leo @ HQ</span>
+        <div class="speech-bub">"Every number up to 1,000 has THREE hero forms: Standard digits, Expanded sum, and Word form!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo on HQ Radio"/>
+          <span class="sfx-burst" style="background:#0284C7;">3 FORMS!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p3">
+        <span class="panel-caption">Panel 3 · Nova Launches!</span>
+        <div class="speech-bub">"Pack groups of 100, 10, and 1—and guard empty places with 0 so no bridge shrinks! Let's roll!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/guide-dash.png" alt="Nova flying"/>
+          <span class="sfx-burst" style="background:#D97706;">WHOOSH!</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="comic-section sec-blue">
+      <div class="caption-ribbon">Section 1 · Mission Goal &amp; Hero Vocabulary</div>
+      <p><strong>Today's Power Goal:</strong> I can read, build, and write any whole number from 0 to 1,000 in three ways: standard form (digits), expanded form (place-value sum), and word form (words).</p>
+      <p style="font-size:9.5pt;color:#334155;"><strong>Warm-Up Check:</strong> 10 single ones cubes bundle together to make 1 ten-rod (10). · 10 ten-rods bundle together to make 1 hundred-flat (100). · In a two-digit number like 47, the 4 means 4 tens (40) and the 7 means 7 ones (7).</p>
+      <div class="vocab-cards">
+        <div class="vocab-card"><strong>Digit:</strong> Any single number symbol from 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9.</div><div class="vocab-card"><strong>Place Value:</strong> How much a digit is worth based on where it sits (Thousands, Hundreds, Tens, or Ones).</div><div class="vocab-card"><strong>Standard Form:</strong> Writing a number with digits, such as 462.</div><div class="vocab-card"><strong>Expanded Form:</strong> Writing a number as the sum of the value of each non-zero digit, such as 400 + 60 + 2.</div><div class="vocab-card"><strong>Word Form:</strong> Writing a number using number words, such as four hundred sixty-two.</div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-teal">
+      <div class="caption-ribbon">Section 2 · Inside the Skybridge Number Forge</div>
+      <h2>How Nova's Skybridge Forge Builds Numbers to 1,000</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#F0F9FF;border:2px solid #0F172A;border-radius:10px;padding:8px 12px;margin:6px 0;">
+        <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 70" width="130" height="70" role="img" aria-label="1 Blue Hundred-Flat (100), 1 Teal Ten-Rod (10), and 1 Gold One-Unit (1)"><rect x="12.0" y="12.0" width="48.3" height="48.3" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="48.3" height="48.3" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="14.8" y1="10" x2="14.8" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="14.8" x2="58.3" y2="14.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="19.7" y1="10" x2="19.7" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="19.7" x2="58.3" y2="19.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="24.5" y1="10" x2="24.5" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="24.5" x2="58.3" y2="24.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="29.3" y1="10" x2="29.3" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="29.3" x2="58.3" y2="29.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.1" y1="10" x2="34.1" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.1" x2="58.3" y2="34.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="39.0" y1="10" x2="39.0" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="39.0" x2="58.3" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="43.8" y1="10" x2="43.8" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="43.8" x2="58.3" y2="43.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="48.6" y1="10" x2="48.6" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="48.6" x2="58.3" y2="48.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="53.5" y1="10" x2="53.5" y2="58.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="53.5" x2="58.3" y2="53.5" stroke="#60A5FA" stroke-width="0.65"/><rect x="21.6" y="26.8" width="25.2" height="14.7" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="34.2" y="37.8" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.9" fill="#FFFFFF">100</text><rect x="79.8" y="11.5" width="7.4" height="48.3" rx="1.5" fill="#0F172A"/><rect x="78.3" y="10.0" width="7.4" height="48.3" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="78.3" y1="14.8" x2="85.6" y2="14.8" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="19.7" x2="85.6" y2="19.7" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="24.5" x2="85.6" y2="24.5" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="29.3" x2="85.6" y2="29.3" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="34.1" x2="85.6" y2="34.1" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="39.0" x2="85.6" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="43.8" x2="85.6" y2="43.8" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="48.6" x2="85.6" y2="48.6" stroke="#0F766E" stroke-width="0.8"/><line x1="78.3" y1="53.5" x2="85.6" y2="53.5" stroke="#0F766E" stroke-width="0.8"/><rect x="106.2" y="11.2" width="7.9" height="7.9" rx="1.5" fill="#0F172A"/><rect x="105.0" y="10.0" width="7.9" height="7.9" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></svg></div>
+        <div style="flex:1;min-width:220px;font-size:9.6pt;font-weight:700;">
+          <div style="color:#1E3A8A;">&#128998; <strong>1 Blue Hundred-Flat</strong> = <strong>100</strong> (10 Ten-Rods joined)</div>
+          <div style="color:#0F766E;">&#129001; <strong>1 Teal Ten-Rod</strong> = <strong>10</strong> (10 One-Units stacked tall)</div>
+          <div style="color:#B45309;">&#129000; <strong>1 Gold One-Unit</strong> = <strong>1</strong> single energy cube</div>
+          <div style="color:#7C3AED;">&#11088; <strong>10 Hundred-Flats</strong> = <strong>1,000</strong> (one thousand!)</div>
+        </div>
+      </div>
+      <h3>1. Three Power Blocks &amp; Four Places</h3><p>In the Forge, each block size matches a place: a Single Cube = 1 One, a Tall Rod of 10 cubes = 1 Ten (10), and a Flat Grid of 100 cubes = 1 Hundred (100). When Nova stacks 10 Hundred-Flats together, she reaches 10 hundreds = 1,000 (one thousand)!</p><h3>2. One Number, Three Ways to Write It</h3><p>Every number from 0 to 1,000 can be written in Standard Form (digits), Expanded Form (showing each place's value added together), and Word Form (how we say it aloud in words, without saying the word 'and').</p><h3>3. Word-Form Spelling Secrets</h3><p>Say the hundreds first, then read the tens and ones together: (a) Numbers from 21 to 99 with both tens and ones use a small dash called a hyphen: sixty-two, forty-eight. (b) Teen numbers (11 to 19) use one special word with no hyphen: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. (c) Never put the word 'and' inside a whole number: 407 is 'four hundred seven' (save 'and' for decimals in later grades!).</p>
+      <div class="word-bank">
+        <strong>&#9889; Skybridge Spelling Power Bank (Notice: <em>forty</em> has NO "u", and never say "and"!):</strong><br/>
+        <em>0–19:</em> zero, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen<br/>
+        <em>Tens (20–90):</em> twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety · <em>Big Places:</em> hundred, one thousand
+      </div>
+    </section>
+
+    <section class="comic-section sec-purple section-allow-break">
+      <div class="caption-ribbon">Section 3 · Step-by-Step Hero Blueprints</div>
+      <h2>Watch Nova Decode Tricky Numbers!</h2>
+      <div class="example-card">
+        <h3>Worked Example 1: All Three Places Have Blocks (462)</h3>
+        <p>Nova's Forge holds 4 Hundred-Flats, 6 Ten-Rods, and 2 One-Units.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 62" width="310" height="62" role="img" aria-label="Colorful comic base-ten blocks showing 4 hundreds, 6 tens, and 2 ones"><rect x="12.0" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="14.1" y1="10" x2="14.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="14.1" x2="51.4" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="18.3" y1="10" x2="18.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="18.3" x2="51.4" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="22.4" y1="10" x2="22.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="22.4" x2="51.4" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="26.6" y1="10" x2="26.6" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="26.6" x2="51.4" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="30.7" y1="10" x2="30.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="30.7" x2="51.4" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.8" y1="10" x2="34.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.8" x2="51.4" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="39.0" y1="10" x2="39.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="39.0" x2="51.4" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="43.1" y1="10" x2="43.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="43.1" x2="51.4" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="47.3" y1="10" x2="47.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="47.3" x2="51.4" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="19.9" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="30.7" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="59.7" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="57.7" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="61.8" y1="10" x2="61.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="14.1" x2="99.1" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="66.0" y1="10" x2="66.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="18.3" x2="99.1" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="70.1" y1="10" x2="70.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="22.4" x2="99.1" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.3" y1="10" x2="74.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="26.6" x2="99.1" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.4" y1="10" x2="78.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="30.7" x2="99.1" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="82.5" y1="10" x2="82.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="34.8" x2="99.1" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="86.7" y1="10" x2="86.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="39.0" x2="99.1" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.8" y1="10" x2="90.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="43.1" x2="99.1" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="95.0" y1="10" x2="95.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="47.3" x2="99.1" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="67.6" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="78.4" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="107.4" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="105.4" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="109.5" y1="10" x2="109.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="14.1" x2="146.8" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="113.7" y1="10" x2="113.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="18.3" x2="146.8" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="117.8" y1="10" x2="117.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="22.4" x2="146.8" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="122.0" y1="10" x2="122.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="26.6" x2="146.8" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="126.1" y1="10" x2="126.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="30.7" x2="146.8" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.2" y1="10" x2="130.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="34.8" x2="146.8" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="134.4" y1="10" x2="134.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="39.0" x2="146.8" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="138.5" y1="10" x2="138.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="43.1" x2="146.8" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="142.7" y1="10" x2="142.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="47.3" x2="146.8" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="115.3" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="126.1" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="155.1" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="153.1" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="157.2" y1="10" x2="157.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="14.1" x2="194.5" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="161.4" y1="10" x2="161.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="18.3" x2="194.5" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="165.5" y1="10" x2="165.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="22.4" x2="194.5" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="169.7" y1="10" x2="169.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="26.6" x2="194.5" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="173.8" y1="10" x2="173.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="30.7" x2="194.5" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="177.9" y1="10" x2="177.9" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="34.8" x2="194.5" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="182.1" y1="10" x2="182.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="39.0" x2="194.5" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="186.2" y1="10" x2="186.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="43.1" x2="194.5" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="190.4" y1="10" x2="190.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="47.3" x2="194.5" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="163.0" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="173.8" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="213.1" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="211.6" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="211.6" y1="14.1" x2="217.9" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="18.3" x2="217.9" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="22.4" x2="217.9" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="26.6" x2="217.9" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="30.7" x2="217.9" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="34.8" x2="217.9" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="39.0" x2="217.9" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="43.1" x2="217.9" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="211.6" y1="47.3" x2="217.9" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="223.4" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="221.9" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="221.9" y1="14.1" x2="228.3" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="18.3" x2="228.3" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="22.4" x2="228.3" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="26.6" x2="228.3" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="30.7" x2="228.3" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="34.8" x2="228.3" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="39.0" x2="228.3" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="43.1" x2="228.3" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="221.9" y1="47.3" x2="228.3" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="233.8" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="232.3" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="232.3" y1="14.1" x2="238.6" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="18.3" x2="238.6" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="22.4" x2="238.6" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="26.6" x2="238.6" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="30.7" x2="238.6" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="34.8" x2="238.6" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="39.0" x2="238.6" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="43.1" x2="238.6" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="232.3" y1="47.3" x2="238.6" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="244.1" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="242.6" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="242.6" y1="14.1" x2="248.9" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="18.3" x2="248.9" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="22.4" x2="248.9" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="26.6" x2="248.9" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="30.7" x2="248.9" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="34.8" x2="248.9" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="39.0" x2="248.9" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="43.1" x2="248.9" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="242.6" y1="47.3" x2="248.9" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="254.5" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="253.0" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="253.0" y1="14.1" x2="259.3" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="18.3" x2="259.3" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="22.4" x2="259.3" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="26.6" x2="259.3" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="30.7" x2="259.3" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="34.8" x2="259.3" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="39.0" x2="259.3" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="43.1" x2="259.3" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="253.0" y1="47.3" x2="259.3" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="264.9" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="263.4" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="263.4" y1="14.1" x2="269.7" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="18.3" x2="269.7" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="22.4" x2="269.7" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="26.6" x2="269.7" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="30.7" x2="269.7" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="34.8" x2="269.7" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="39.0" x2="269.7" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="43.1" x2="269.7" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="263.4" y1="47.3" x2="269.7" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="287.5" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="286.3" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="287.5" y="20.6" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="286.3" y="19.4" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></svg>
+        <ul><li>Count each place's value: 4 hundreds = 400, 6 tens = 60, and 2 ones = 2.</li><li>Standard form puts each digit in its place from left to right: 462.</li><li>Expanded form adds the value of each digit: 400 + 60 + 2.</li><li>Word form reads hundreds first, then hyphenates tens and ones: four hundred sixty-two.</li></ul>
+        <p><strong>Why it works:</strong> The 6 is in the tens place, so it means 60, not 6. Every place tells us what block size that digit counts.</p>
+      </div>
+      <div class="example-card" style="border-left-color:#E11D48;">
+        <h3>Worked Example 2: Zero Holds a Place! (407 vs. 47)</h3>
+        <p>A Skybridge Blueprint shows 4 Hundred-Flats, 0 Ten-Rods, and 7 One-Units.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 62" width="312" height="62" role="img" aria-label="Colorful comic base-ten blocks showing 4 hundreds, 0 tens, and 7 ones"><rect x="12.0" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="14.1" y1="10" x2="14.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="14.1" x2="51.4" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="18.3" y1="10" x2="18.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="18.3" x2="51.4" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="22.4" y1="10" x2="22.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="22.4" x2="51.4" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="26.6" y1="10" x2="26.6" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="26.6" x2="51.4" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="30.7" y1="10" x2="30.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="30.7" x2="51.4" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.8" y1="10" x2="34.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.8" x2="51.4" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="39.0" y1="10" x2="39.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="39.0" x2="51.4" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="43.1" y1="10" x2="43.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="43.1" x2="51.4" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="47.3" y1="10" x2="47.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="47.3" x2="51.4" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="19.9" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="30.7" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="59.7" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="57.7" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="61.8" y1="10" x2="61.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="14.1" x2="99.1" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="66.0" y1="10" x2="66.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="18.3" x2="99.1" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="70.1" y1="10" x2="70.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="22.4" x2="99.1" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.3" y1="10" x2="74.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="26.6" x2="99.1" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.4" y1="10" x2="78.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="30.7" x2="99.1" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="82.5" y1="10" x2="82.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="34.8" x2="99.1" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="86.7" y1="10" x2="86.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="39.0" x2="99.1" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.8" y1="10" x2="90.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="43.1" x2="99.1" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="95.0" y1="10" x2="95.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="47.3" x2="99.1" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="67.6" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="78.4" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="107.4" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="105.4" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="109.5" y1="10" x2="109.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="14.1" x2="146.8" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="113.7" y1="10" x2="113.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="18.3" x2="146.8" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="117.8" y1="10" x2="117.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="22.4" x2="146.8" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="122.0" y1="10" x2="122.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="26.6" x2="146.8" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="126.1" y1="10" x2="126.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="30.7" x2="146.8" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.2" y1="10" x2="130.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="34.8" x2="146.8" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="134.4" y1="10" x2="134.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="39.0" x2="146.8" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="138.5" y1="10" x2="138.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="43.1" x2="146.8" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="142.7" y1="10" x2="142.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="47.3" x2="146.8" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="115.3" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="126.1" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="155.1" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="153.1" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="157.2" y1="10" x2="157.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="14.1" x2="194.5" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="161.4" y1="10" x2="161.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="18.3" x2="194.5" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="165.5" y1="10" x2="165.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="22.4" x2="194.5" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="169.7" y1="10" x2="169.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="26.6" x2="194.5" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="173.8" y1="10" x2="173.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="30.7" x2="194.5" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="177.9" y1="10" x2="177.9" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="34.8" x2="194.5" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="182.1" y1="10" x2="182.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="39.0" x2="194.5" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="186.2" y1="10" x2="186.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="43.1" x2="194.5" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="190.4" y1="10" x2="190.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="47.3" x2="194.5" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="163.0" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="173.8" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="211.6" y="10" width="54" height="41.4" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4 3"/><text x="238.6" y="33.7" text-anchor="middle" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif" fill="#BE123C">0 Tens!</text><rect x="278.8" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="277.6" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="278.8" y="20.6" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="277.6" y="19.4" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="278.8" y="30.1" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="277.6" y="28.9" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="278.8" y="39.5" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="277.6" y="38.3" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="278.8" y="49.0" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="277.6" y="47.8" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="289.6" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="288.4" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="289.6" y="20.6" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="288.4" y="19.4" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></svg>
+        <ul><li>Write each count in the place-value chart: Hundreds = 4, Tens = 0, Ones = 7 -&gt; Standard form is 407.</li><li>In expanded form, 0 tens add nothing, so we write 400 + 7.</li><li>In word form, we skip saying zero tens and write: four hundred seven.</li></ul>
+        <p><strong>Why it works:</strong> If we forgot the 0 in standard form and wrote 47, the 4 would slide into the tens place and become 40 instead of 400! Zero protects the tens place.</p>
+      </div>
+      <div class="example-card" style="border-left-color:#D97706;">
+        <h3>Worked Example 3: Zero, Teen Numbers (518), and One Thousand (1,000)</h3>
+        <ul><li>Empty Forge tray (no blocks at all): Standard = 0, Expanded = 0, Word = zero.</li><li>5 Hundred-Flats, 1 Ten-Rod, and 8 One-Units: 1 ten + 8 ones make 18 (eighteen). Standard = 518, Expanded = 500 + 10 + 8, Word = five hundred eighteen (no hyphen in eighteen!).</li><li>10 Hundred-Flats stacked together: 10 hundreds make 1 thousand. Standard = 1,000, Expanded = 1,000, Word = one thousand.</li></ul>
+        <p><strong>Why it works:</strong> Checking whether the last two digits are 11-19 (one teen word) or 21-99 (hyphenated tens-ones) keeps word form clear every time.</p>
+      </div>
+    </section>
+
+    <section class="comic-section sec-amber section-allow-break">
+      <div class="caption-ribbon">Section 4 · Guided Training (Leo's Radio Clues Fade Out!)</div>
+      <h2>Team Up With Leo @ HQ &amp; Nova</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #1 · Full Place-Value Chart Support</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Count the Forge blocks in the diagram (3 Hundred-Flats, 5 Ten-Rods, 4 One-Units). Fill in the place-value chart, then write all three forms.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 62" width="252" height="62" role="img" aria-label="Colorful comic base-ten blocks showing 3 hundreds, 5 tens, and 4 ones"><rect x="12.0" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="14.1" y1="10" x2="14.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="14.1" x2="51.4" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="18.3" y1="10" x2="18.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="18.3" x2="51.4" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="22.4" y1="10" x2="22.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="22.4" x2="51.4" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="26.6" y1="10" x2="26.6" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="26.6" x2="51.4" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="30.7" y1="10" x2="30.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="30.7" x2="51.4" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.8" y1="10" x2="34.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.8" x2="51.4" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="39.0" y1="10" x2="39.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="39.0" x2="51.4" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="43.1" y1="10" x2="43.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="43.1" x2="51.4" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="47.3" y1="10" x2="47.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="47.3" x2="51.4" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="19.9" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="30.7" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="59.7" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="57.7" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="61.8" y1="10" x2="61.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="14.1" x2="99.1" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="66.0" y1="10" x2="66.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="18.3" x2="99.1" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="70.1" y1="10" x2="70.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="22.4" x2="99.1" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.3" y1="10" x2="74.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="26.6" x2="99.1" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.4" y1="10" x2="78.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="30.7" x2="99.1" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="82.5" y1="10" x2="82.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="34.8" x2="99.1" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="86.7" y1="10" x2="86.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="39.0" x2="99.1" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.8" y1="10" x2="90.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="43.1" x2="99.1" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="95.0" y1="10" x2="95.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="47.3" x2="99.1" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="67.6" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="78.4" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="107.4" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="105.4" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="109.5" y1="10" x2="109.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="14.1" x2="146.8" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="113.7" y1="10" x2="113.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="18.3" x2="146.8" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="117.8" y1="10" x2="117.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="22.4" x2="146.8" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="122.0" y1="10" x2="122.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="26.6" x2="146.8" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="126.1" y1="10" x2="126.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="30.7" x2="146.8" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.2" y1="10" x2="130.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="34.8" x2="146.8" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="134.4" y1="10" x2="134.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="39.0" x2="146.8" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="138.5" y1="10" x2="138.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="43.1" x2="146.8" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="142.7" y1="10" x2="142.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="47.3" x2="146.8" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="115.3" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="126.1" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="165.4" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="163.9" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="163.9" y1="14.1" x2="170.2" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="18.3" x2="170.2" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="22.4" x2="170.2" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="26.6" x2="170.2" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="30.7" x2="170.2" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="34.8" x2="170.2" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="39.0" x2="170.2" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="43.1" x2="170.2" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="163.9" y1="47.3" x2="170.2" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="175.8" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="174.3" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="174.3" y1="14.1" x2="180.6" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="18.3" x2="180.6" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="22.4" x2="180.6" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="26.6" x2="180.6" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="30.7" x2="180.6" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="34.8" x2="180.6" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="39.0" x2="180.6" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="43.1" x2="180.6" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="174.3" y1="47.3" x2="180.6" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="186.1" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="184.6" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="184.6" y1="14.1" x2="190.9" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="18.3" x2="190.9" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="22.4" x2="190.9" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="26.6" x2="190.9" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="30.7" x2="190.9" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="34.8" x2="190.9" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="39.0" x2="190.9" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="43.1" x2="190.9" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="184.6" y1="47.3" x2="190.9" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="196.4" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="194.9" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="194.9" y1="14.1" x2="201.3" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="18.3" x2="201.3" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="22.4" x2="201.3" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="26.6" x2="201.3" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="30.7" x2="201.3" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="34.8" x2="201.3" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="39.0" x2="201.3" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="43.1" x2="201.3" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="194.9" y1="47.3" x2="201.3" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="206.8" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="205.3" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="205.3" y1="14.1" x2="211.6" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="18.3" x2="211.6" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="22.4" x2="211.6" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="26.6" x2="211.6" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="30.7" x2="211.6" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="34.8" x2="211.6" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="39.0" x2="211.6" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="43.1" x2="211.6" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="205.3" y1="47.3" x2="211.6" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="229.4" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="228.3" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="229.4" y="20.6" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="228.3" y="19.4" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="229.4" y="30.1" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="228.3" y="28.9" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="229.4" y="39.5" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="228.3" y="38.3" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></svg>
+          <div class="pv-chart" aria-label="Blank Hundreds Tens Ones Chart">
+            <div class="pv-hd-h">Hundreds</div><div class="pv-hd-t">Tens</div><div class="pv-hd-o">Ones</div>
+            <div class="pv-cell"></div><div class="pv-cell"></div><div class="pv-cell"></div>
+          </div>
+        </div>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Step 1: Write 3 in Hundreds, 5 in Tens, 4 in Ones. Step 2: 3 hundreds = 300, 5 tens = 50, 4 ones = 4. Step 3: Use the Word Bank—remember 'forty' has no u, and 'fifty-four' uses a hyphen!</div>
+  </div>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:130px;"></div><span>Expanded form:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #2 · Zero-Tens Guard Alert!</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Nova's Blueprint reads: &quot;six hundred nine&quot;. Build or sketch this number, then write its standard form and expanded form.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Listen for the tens place: 'six hundred nine' has 6 hundreds and 9 ones, with 0 tens in the middle!</div>
+  </div>
+        <div class="pv-chart"><div class="pv-hd-h">Hundreds</div><div class="pv-hd-t">Tens</div><div class="pv-hd-o">Ones</div><div class="pv-cell"></div><div class="pv-cell"></div><div class="pv-cell"></div></div>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:140px;"></div><span>Expanded form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #3 · Unscramble Captain Static's Cloud Sum!</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Watch out—Captain Static scrambled the order of this expanded Blueprint! Read the values carefully: 40 + 700 + 2. Write the number in standard form and word form.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Look at how much each part is worth, not which number came first: which part shows hundreds?</div>
+  </div>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:140px;"></div><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #4 · Teen vs. -ty Showdown</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Teen vs. Tens Check! Look at 814 and 840. Write 814 in word form, and write 840 in expanded form.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-cheer.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Quick Tip:</strong> Compare 14 (1 ten and 4 ones) with 40 (4 tens and 0 ones).</div>
+  </div>
+        <div class="write-row"><span>814 in word form:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>840 in expanded form:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-blue section-allow-break">
+      <div class="caption-ribbon">Section 5 · Solo Hero Mission (8 Skybridge Spans!)</div>
+      <h2>Rebuild All 8 Bridges on Your Own!</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>1. Span #1 · Blocks to All 3 Forms</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Power Core #1 shows 2 Hundred-Flats, 7 Ten-Rods, and 6 One-Units. Write this number in standard form, expanded form, and word form.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 62" width="235" height="62" role="img" aria-label="Colorful comic base-ten blocks showing 2 hundreds, 7 tens, and 6 ones"><rect x="12.0" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="14.1" y1="10" x2="14.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="14.1" x2="51.4" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="18.3" y1="10" x2="18.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="18.3" x2="51.4" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="22.4" y1="10" x2="22.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="22.4" x2="51.4" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="26.6" y1="10" x2="26.6" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="26.6" x2="51.4" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="30.7" y1="10" x2="30.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="30.7" x2="51.4" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.8" y1="10" x2="34.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.8" x2="51.4" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="39.0" y1="10" x2="39.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="39.0" x2="51.4" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="43.1" y1="10" x2="43.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="43.1" x2="51.4" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="47.3" y1="10" x2="47.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="47.3" x2="51.4" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="19.9" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="30.7" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="59.7" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="57.7" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="61.8" y1="10" x2="61.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="14.1" x2="99.1" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="66.0" y1="10" x2="66.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="18.3" x2="99.1" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="70.1" y1="10" x2="70.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="22.4" x2="99.1" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.3" y1="10" x2="74.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="26.6" x2="99.1" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.4" y1="10" x2="78.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="30.7" x2="99.1" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="82.5" y1="10" x2="82.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="34.8" x2="99.1" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="86.7" y1="10" x2="86.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="39.0" x2="99.1" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.8" y1="10" x2="90.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="43.1" x2="99.1" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="95.0" y1="10" x2="95.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="47.3" x2="99.1" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="67.6" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="78.4" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="117.7" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="116.2" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="116.2" y1="14.1" x2="122.5" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="18.3" x2="122.5" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="22.4" x2="122.5" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="26.6" x2="122.5" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="30.7" x2="122.5" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="34.8" x2="122.5" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="39.0" x2="122.5" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="43.1" x2="122.5" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="116.2" y1="47.3" x2="122.5" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="128.0" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="126.5" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="126.5" y1="14.1" x2="132.8" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="18.3" x2="132.8" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="22.4" x2="132.8" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="26.6" x2="132.8" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="30.7" x2="132.8" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="34.8" x2="132.8" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="39.0" x2="132.8" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="43.1" x2="132.8" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="126.5" y1="47.3" x2="132.8" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="138.4" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="136.9" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="136.9" y1="14.1" x2="143.2" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="18.3" x2="143.2" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="22.4" x2="143.2" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="26.6" x2="143.2" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="30.7" x2="143.2" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="34.8" x2="143.2" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="39.0" x2="143.2" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="43.1" x2="143.2" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="136.9" y1="47.3" x2="143.2" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="148.8" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="147.3" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="147.3" y1="14.1" x2="153.6" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="18.3" x2="153.6" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="22.4" x2="153.6" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="26.6" x2="153.6" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="30.7" x2="153.6" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="34.8" x2="153.6" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="39.0" x2="153.6" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="43.1" x2="153.6" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="147.3" y1="47.3" x2="153.6" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="159.1" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="157.6" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="157.6" y1="14.1" x2="163.9" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="18.3" x2="163.9" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="22.4" x2="163.9" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="26.6" x2="163.9" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="30.7" x2="163.9" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="34.8" x2="163.9" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="39.0" x2="163.9" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="43.1" x2="163.9" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="157.6" y1="47.3" x2="163.9" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="169.4" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="167.9" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="167.9" y1="14.1" x2="174.3" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="18.3" x2="174.3" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="22.4" x2="174.3" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="26.6" x2="174.3" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="30.7" x2="174.3" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="34.8" x2="174.3" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="39.0" x2="174.3" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="43.1" x2="174.3" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="167.9" y1="47.3" x2="174.3" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="179.8" y="11.5" width="6.3" height="41.4" rx="1.5" fill="#0F172A"/><rect x="178.3" y="10.0" width="6.3" height="41.4" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.5"/><line x1="178.3" y1="14.1" x2="184.6" y2="14.1" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="18.3" x2="184.6" y2="18.3" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="22.4" x2="184.6" y2="22.4" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="26.6" x2="184.6" y2="26.6" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="30.7" x2="184.6" y2="30.7" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="34.8" x2="184.6" y2="34.8" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="39.0" x2="184.6" y2="39.0" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="43.1" x2="184.6" y2="43.1" stroke="#0F766E" stroke-width="0.8"/><line x1="178.3" y1="47.3" x2="184.6" y2="47.3" stroke="#0F766E" stroke-width="0.8"/><rect x="202.4" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="201.3" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="202.4" y="20.6" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="201.3" y="19.4" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="202.4" y="30.1" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="201.3" y="28.9" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="202.4" y="39.5" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="201.3" y="38.3" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="202.4" y="49.0" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="201.3" y="47.8" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="213.3" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="212.1" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></svg>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:130px;"></div><span>Expanded form:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>2. Span #2 · Zero-Tens Bridge Guard</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Power Core #2 shows 5 Hundred-Flats, 0 Ten-Rods, and 3 One-Units. Write this number in standard form and word form.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 62" width="349" height="62" role="img" aria-label="Colorful comic base-ten blocks showing 5 hundreds, 0 tens, and 3 ones"><rect x="12.0" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="14.1" y1="10" x2="14.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="14.1" x2="51.4" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="18.3" y1="10" x2="18.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="18.3" x2="51.4" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="22.4" y1="10" x2="22.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="22.4" x2="51.4" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="26.6" y1="10" x2="26.6" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="26.6" x2="51.4" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="30.7" y1="10" x2="30.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="30.7" x2="51.4" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.8" y1="10" x2="34.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.8" x2="51.4" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="39.0" y1="10" x2="39.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="39.0" x2="51.4" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="43.1" y1="10" x2="43.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="43.1" x2="51.4" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="47.3" y1="10" x2="47.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="47.3" x2="51.4" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="19.9" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="30.7" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="59.7" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="57.7" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="61.8" y1="10" x2="61.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="14.1" x2="99.1" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="66.0" y1="10" x2="66.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="18.3" x2="99.1" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="70.1" y1="10" x2="70.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="22.4" x2="99.1" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.3" y1="10" x2="74.3" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="26.6" x2="99.1" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.4" y1="10" x2="78.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="30.7" x2="99.1" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="82.5" y1="10" x2="82.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="34.8" x2="99.1" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="86.7" y1="10" x2="86.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="39.0" x2="99.1" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.8" y1="10" x2="90.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="43.1" x2="99.1" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="95.0" y1="10" x2="95.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.699999999999996" y1="47.3" x2="99.1" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="67.6" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="78.4" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="107.4" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="105.4" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="109.5" y1="10" x2="109.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="14.1" x2="146.8" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="113.7" y1="10" x2="113.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="18.3" x2="146.8" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="117.8" y1="10" x2="117.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="22.4" x2="146.8" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="122.0" y1="10" x2="122.0" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="26.6" x2="146.8" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="126.1" y1="10" x2="126.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="30.7" x2="146.8" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.2" y1="10" x2="130.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="34.8" x2="146.8" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="134.4" y1="10" x2="134.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="39.0" x2="146.8" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="138.5" y1="10" x2="138.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="43.1" x2="146.8" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="142.7" y1="10" x2="142.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="105.39999999999999" y1="47.3" x2="146.8" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="115.3" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="126.1" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="155.1" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="153.1" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="157.2" y1="10" x2="157.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="14.1" x2="194.5" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="161.4" y1="10" x2="161.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="18.3" x2="194.5" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="165.5" y1="10" x2="165.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="22.4" x2="194.5" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="169.7" y1="10" x2="169.7" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="26.6" x2="194.5" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="173.8" y1="10" x2="173.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="30.7" x2="194.5" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="177.9" y1="10" x2="177.9" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="34.8" x2="194.5" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="182.1" y1="10" x2="182.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="39.0" x2="194.5" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="186.2" y1="10" x2="186.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="43.1" x2="194.5" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="190.4" y1="10" x2="190.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="153.1" y1="47.3" x2="194.5" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="163.0" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="173.8" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="202.8" y="12.0" width="41.4" height="41.4" rx="3" fill="#0F172A"/><rect x="200.8" y="10.0" width="41.4" height="41.4" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="204.9" y1="10" x2="204.9" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="14.1" x2="242.2" y2="14.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="209.1" y1="10" x2="209.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="18.3" x2="242.2" y2="18.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="213.2" y1="10" x2="213.2" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="22.4" x2="242.2" y2="22.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="217.4" y1="10" x2="217.4" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="26.6" x2="242.2" y2="26.6" stroke="#60A5FA" stroke-width="0.65"/><line x1="221.5" y1="10" x2="221.5" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="30.7" x2="242.2" y2="30.7" stroke="#60A5FA" stroke-width="0.65"/><line x1="225.6" y1="10" x2="225.6" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="34.8" x2="242.2" y2="34.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="229.8" y1="10" x2="229.8" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="39.0" x2="242.2" y2="39.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="233.9" y1="10" x2="233.9" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="43.1" x2="242.2" y2="43.1" stroke="#60A5FA" stroke-width="0.65"/><line x1="238.1" y1="10" x2="238.1" y2="51.4" stroke="#60A5FA" stroke-width="0.65"/><line x1="200.79999999999998" y1="47.3" x2="242.2" y2="47.3" stroke="#60A5FA" stroke-width="0.65"/><rect x="210.7" y="24.4" width="21.6" height="12.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="221.5" y="33.9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.7" fill="#FFFFFF">100</text><rect x="259.3" y="10" width="54" height="41.4" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4 3"/><text x="286.3" y="33.7" text-anchor="middle" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif" fill="#BE123C">0 Tens!</text><rect x="326.5" y="11.2" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="325.3" y="10.0" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="326.5" y="20.6" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="325.3" y="19.4" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/><rect x="326.5" y="30.1" width="6.8" height="6.8" rx="1.5" fill="#0F172A"/><rect x="325.3" y="28.9" width="6.8" height="6.8" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></svg>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:130px;"></div><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>3. Span #3 · Small-Number Forge Trays (0 and 2-Digit)</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Small-Number Forge Check: (a) Tray A is completely empty—write its number in standard form and word form. (b) Tray B has 0 Hundred-Flats, 6 Ten-Rods, and 8 One-Units—write its number in standard form, expanded form, and word form.</p>
+        <div class="write-row"><span>(a) Empty Tray A — Standard:</span><div class="write-line" style="max-width:90px;"></div><span>Word form:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>(b) Tray B (6 Tens, 8 Ones) — Standard:</span><div class="write-line" style="max-width:90px;"></div><span>Expanded:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>(b) Tray B Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>4. Span #4 · Teen Blueprint Reader</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Read the Blueprint words: &quot;three hundred nineteen&quot;. Write this number in standard form and expanded form.</p>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:140px;"></div><span>Expanded form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>5. Span #5 · Golden Sky-Ring Choice!</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Which standard-form number matches &quot;nine hundred fifty&quot;?</p>
+        <div class="choice-list">
+          <div class="choice-item"><span class="circle-box">A</span><strong>905</strong></div><div class="choice-item"><span class="circle-box">B</span><strong>950</strong></div><div class="choice-item"><span class="circle-box">C</span><strong>95</strong></div><div class="choice-item"><span class="circle-box">D</span><strong>590</strong></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>6. Span #6 · Scrambled Cloud Blueprint</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Unscramble this expanded Blueprint: 6 + 900 + 30. Write the number in standard form and word form.</p>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:140px;"></div><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>7. Span #7 · Standard to Expanded &amp; Word Form</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Look at the standard-form number 708. Write 708 in expanded form and in word form.</p>
+        <div class="write-row"><span>Expanded form:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>8. Span #8 · Full Storm-Spire Charge (10 Hundred-Flats!)</span><span class="badge-std">MA.2.NSO.1.1</span></div>
+        <p>Full Spire Charge! Nova stacks 10 Hundred-Flats onto the Skybridge Spire (counting by hundreds: 100, 200, 300, ..., 10 hundreds). Write the total number in standard form and word form.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 95" width="345" height="95" role="img" aria-label="10 Blue Hundred-Flats arranged in two rows of five"><rect x="12.0" y="12.0" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="10.0" y="10.0" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="13.5" y1="10" x2="13.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="13.5" x2="45.0" y2="13.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="17.0" y1="10" x2="17.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="17.0" x2="45.0" y2="17.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="20.5" y1="10" x2="20.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="20.5" x2="45.0" y2="20.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="24.0" y1="10" x2="24.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="24.0" x2="45.0" y2="24.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="27.5" y1="10" x2="27.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="27.5" x2="45.0" y2="27.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="31.0" y1="10" x2="31.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="31.0" x2="45.0" y2="31.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.5" y1="10" x2="34.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="34.5" x2="45.0" y2="34.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="38.0" y1="10" x2="38.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="38.0" x2="45.0" y2="38.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="41.5" y1="10" x2="41.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="41.5" x2="45.0" y2="41.5" stroke="#60A5FA" stroke-width="0.65"/><rect x="18.4" y="22.2" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="27.5" y="30.1" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="52.3" y="12.0" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="50.3" y="10.0" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="53.8" y1="10" x2="53.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="13.5" x2="85.2" y2="13.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.3" y1="10" x2="57.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="17.0" x2="85.2" y2="17.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="60.8" y1="10" x2="60.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="20.5" x2="85.2" y2="20.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="64.3" y1="10" x2="64.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="24.0" x2="85.2" y2="24.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="67.8" y1="10" x2="67.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="27.5" x2="85.2" y2="27.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="71.3" y1="10" x2="71.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="31.0" x2="85.2" y2="31.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.8" y1="10" x2="74.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="34.5" x2="85.2" y2="34.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.2" y1="10" x2="78.2" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="38.0" x2="85.2" y2="38.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="81.7" y1="10" x2="81.7" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="41.5" x2="85.2" y2="41.5" stroke="#60A5FA" stroke-width="0.65"/><rect x="58.6" y="22.2" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="67.8" y="30.1" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="92.6" y="12.0" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="90.6" y="10.0" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="94.1" y1="10" x2="94.1" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="13.5" x2="125.5" y2="13.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="97.6" y1="10" x2="97.6" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="17.0" x2="125.5" y2="17.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="101.0" y1="10" x2="101.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="20.5" x2="125.5" y2="20.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="104.5" y1="10" x2="104.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="24.0" x2="125.5" y2="24.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="108.0" y1="10" x2="108.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="27.5" x2="125.5" y2="27.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="111.5" y1="10" x2="111.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="31.0" x2="125.5" y2="31.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="115.0" y1="10" x2="115.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="34.5" x2="125.5" y2="34.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="118.5" y1="10" x2="118.5" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="38.0" x2="125.5" y2="38.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="122.0" y1="10" x2="122.0" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="41.5" x2="125.5" y2="41.5" stroke="#60A5FA" stroke-width="0.65"/><rect x="98.9" y="22.2" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="108.0" y="30.1" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="132.8" y="12.0" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="130.8" y="10.0" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="134.3" y1="10" x2="134.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="13.5" x2="165.8" y2="13.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="137.8" y1="10" x2="137.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="17.0" x2="165.8" y2="17.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="141.3" y1="10" x2="141.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="20.5" x2="165.8" y2="20.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="144.8" y1="10" x2="144.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="24.0" x2="165.8" y2="24.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="148.3" y1="10" x2="148.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="27.5" x2="165.8" y2="27.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="151.8" y1="10" x2="151.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="31.0" x2="165.8" y2="31.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="155.3" y1="10" x2="155.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="34.5" x2="165.8" y2="34.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="158.8" y1="10" x2="158.8" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="38.0" x2="165.8" y2="38.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="162.3" y1="10" x2="162.3" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="41.5" x2="165.8" y2="41.5" stroke="#60A5FA" stroke-width="0.65"/><rect x="139.2" y="22.2" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="148.3" y="30.1" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="173.1" y="12.0" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="171.1" y="10.0" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="174.6" y1="10" x2="174.6" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="13.5" x2="206.1" y2="13.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="178.1" y1="10" x2="178.1" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="17.0" x2="206.1" y2="17.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="181.6" y1="10" x2="181.6" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="20.5" x2="206.1" y2="20.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="185.1" y1="10" x2="185.1" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="24.0" x2="206.1" y2="24.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="188.6" y1="10" x2="188.6" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="27.5" x2="206.1" y2="27.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="192.1" y1="10" x2="192.1" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="31.0" x2="206.1" y2="31.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="195.6" y1="10" x2="195.6" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="34.5" x2="206.1" y2="34.5" stroke="#60A5FA" stroke-width="0.65"/><line x1="199.1" y1="10" x2="199.1" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="38.0" x2="206.1" y2="38.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="202.6" y1="10" x2="202.6" y2="45.0" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="41.5" x2="206.1" y2="41.5" stroke="#60A5FA" stroke-width="0.65"/><rect x="179.5" y="22.2" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="188.6" y="30.1" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="12.0" y="52.3" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="10.0" y="50.3" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="13.5" y1="50.28" x2="13.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="53.8" x2="45.0" y2="53.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="17.0" y1="50.28" x2="17.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="57.3" x2="45.0" y2="57.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="20.5" y1="50.28" x2="20.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="60.8" x2="45.0" y2="60.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="24.0" y1="50.28" x2="24.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="64.3" x2="45.0" y2="64.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="27.5" y1="50.28" x2="27.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="67.8" x2="45.0" y2="67.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="31.0" y1="50.28" x2="31.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="71.3" x2="45.0" y2="71.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="34.5" y1="50.28" x2="34.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="74.8" x2="45.0" y2="74.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="38.0" y1="50.28" x2="38.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="78.2" x2="45.0" y2="78.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="41.5" y1="50.28" x2="41.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="10" y1="81.7" x2="45.0" y2="81.7" stroke="#60A5FA" stroke-width="0.65"/><rect x="18.4" y="62.4" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="27.5" y="70.4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="52.3" y="52.3" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="50.3" y="50.3" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="53.8" y1="50.28" x2="53.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="53.8" x2="85.2" y2="53.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="57.3" y1="50.28" x2="57.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="57.3" x2="85.2" y2="57.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="60.8" y1="50.28" x2="60.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="60.8" x2="85.2" y2="60.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="64.3" y1="50.28" x2="64.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="64.3" x2="85.2" y2="64.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="67.8" y1="50.28" x2="67.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="67.8" x2="85.2" y2="67.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="71.3" y1="50.28" x2="71.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="71.3" x2="85.2" y2="71.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="74.8" y1="50.28" x2="74.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="74.8" x2="85.2" y2="74.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="78.2" y1="50.28" x2="78.2" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="78.2" x2="85.2" y2="78.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="81.7" y1="50.28" x2="81.7" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="50.28" y1="81.7" x2="85.2" y2="81.7" stroke="#60A5FA" stroke-width="0.65"/><rect x="58.6" y="62.4" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="67.8" y="70.4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="92.6" y="52.3" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="90.6" y="50.3" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="94.1" y1="50.28" x2="94.1" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="53.8" x2="125.5" y2="53.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="97.6" y1="50.28" x2="97.6" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="57.3" x2="125.5" y2="57.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="101.0" y1="50.28" x2="101.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="60.8" x2="125.5" y2="60.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="104.5" y1="50.28" x2="104.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="64.3" x2="125.5" y2="64.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="108.0" y1="50.28" x2="108.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="67.8" x2="125.5" y2="67.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="111.5" y1="50.28" x2="111.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="71.3" x2="125.5" y2="71.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="115.0" y1="50.28" x2="115.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="74.8" x2="125.5" y2="74.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="118.5" y1="50.28" x2="118.5" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="78.2" x2="125.5" y2="78.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="122.0" y1="50.28" x2="122.0" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="90.56" y1="81.7" x2="125.5" y2="81.7" stroke="#60A5FA" stroke-width="0.65"/><rect x="98.9" y="62.4" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="108.0" y="70.4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="132.8" y="52.3" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="130.8" y="50.3" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="134.3" y1="50.28" x2="134.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="53.8" x2="165.8" y2="53.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="137.8" y1="50.28" x2="137.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="57.3" x2="165.8" y2="57.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="141.3" y1="50.28" x2="141.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="60.8" x2="165.8" y2="60.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="144.8" y1="50.28" x2="144.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="64.3" x2="165.8" y2="64.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="148.3" y1="50.28" x2="148.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="67.8" x2="165.8" y2="67.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="151.8" y1="50.28" x2="151.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="71.3" x2="165.8" y2="71.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="155.3" y1="50.28" x2="155.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="74.8" x2="165.8" y2="74.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="158.8" y1="50.28" x2="158.8" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="78.2" x2="165.8" y2="78.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="162.3" y1="50.28" x2="162.3" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="130.84" y1="81.7" x2="165.8" y2="81.7" stroke="#60A5FA" stroke-width="0.65"/><rect x="139.2" y="62.4" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="148.3" y="70.4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="173.1" y="52.3" width="35.0" height="35.0" rx="3" fill="#0F172A"/><rect x="171.1" y="50.3" width="35.0" height="35.0" rx="3" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.8"/><line x1="174.6" y1="50.28" x2="174.6" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="53.8" x2="206.1" y2="53.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="178.1" y1="50.28" x2="178.1" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="57.3" x2="206.1" y2="57.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="181.6" y1="50.28" x2="181.6" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="60.8" x2="206.1" y2="60.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="185.1" y1="50.28" x2="185.1" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="64.3" x2="206.1" y2="64.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="188.6" y1="50.28" x2="188.6" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="67.8" x2="206.1" y2="67.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="192.1" y1="50.28" x2="192.1" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="71.3" x2="206.1" y2="71.3" stroke="#60A5FA" stroke-width="0.65"/><line x1="195.6" y1="50.28" x2="195.6" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="74.8" x2="206.1" y2="74.8" stroke="#60A5FA" stroke-width="0.65"/><line x1="199.1" y1="50.28" x2="199.1" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="78.2" x2="206.1" y2="78.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="202.6" y1="50.28" x2="202.6" y2="85.2" stroke="#60A5FA" stroke-width="0.65"/><line x1="171.12" y1="81.7" x2="206.1" y2="81.7" stroke="#60A5FA" stroke-width="0.65"/><rect x="179.5" y="62.4" width="18.2" height="10.6" rx="4" fill="#1D4ED8" stroke="#0F172A" stroke-width="1.2"/><text x="188.6" y="70.4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5" fill="#FFFFFF">100</text><rect x="220.5" y="10" width="54" height="35.0" rx="4" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4 3"/><text x="247.5" y="30.5" text-anchor="middle" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif" fill="#BE123C">0 Tens!</text><rect x="286.5" y="10" width="48" height="35.0" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/><text x="310.5" y="30.5" text-anchor="middle" font-size="9" font-weight="800" font-family="system-ui,sans-serif" fill="#475569">0 Ones</text></svg>
+        <div class="write-row"><span>Standard form:</span><div class="write-line" style="max-width:150px;"></div><span>Word form:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-rose">
+      <div class="caption-ribbon">Section 6 · Boss Finale: Fix the Bot's Glitch &amp; Riddle!</div>
+      <h2>Think Like Skybridge City's Chief Engineer</h2>
+      <p>Spot the Mistake &amp; Explain: A helper bot read the Blueprint &quot;eight hundred five&quot; and typed 85 into the Skybridge Forge. (1) Explain why 85 is NOT eight hundred five. (2) Write &quot;eight hundred five&quot; correctly in both standard form and expanded form.</p>
+      <div class="write-row"><span>Correct standard form:</span><div class="write-line" style="max-width:140px;"></div><span>Correct expanded form:</span><div class="write-line"></div></div>
+      <div class="write-row"><span>Why 85 is NOT eight hundred five:</span><div class="write-line"></div></div>
+      <div class="write-row"><div class="write-line"></div></div>
+      <div class="example-card" style="margin-top:10px;border-left-color:#F59E0B;background:#FFFBEB;">
+        <strong>&#127775; Optional Skybridge Riddle Challenge:</strong> Solve Nova's Mystery Blueprint: &quot;My number has 3 digits. My tens digit is 0. My hundreds digit is double 4. My ones digit is 1 less than 8.&quot; Write the mystery number in standard, expanded, and word form!
+        <div class="write-row"><span>Standard:</span><div class="write-line" style="max-width:100px;"></div><span>Expanded:</span><div class="write-line" style="max-width:160px;"></div><span>Word:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <div class="cutout-box">
+    <div class="cutout-title">&#9986; BONUS HANDS-ON POWER TOKENS — Cut Out Blue [100] Girders, Teal [10] Planks &amp; Gold [1] Tiles!</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 70" width="100%" height="70" role="img" aria-label="Colorful cut-out 100-flats, 10-rods, and 1-unit paper tokens"><rect x="12" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="35" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="68" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="91" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="124" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="147" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="180" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="203" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="236" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="259" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="292" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="315" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="358" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="363.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="374" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="379.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="390" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="395.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="406" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="411.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="422" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="427.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="438" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="443.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="454" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="459.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="470" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="475.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="486" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="491.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="502" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="507.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="518" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="523.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="534" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="539.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="550" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="555.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="566" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="571.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="590" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="597" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="608" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="615" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="626" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="633" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="644" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="651" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="662" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="669" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="680" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="687" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="698" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="705" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="716" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="723" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="590" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="597" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="608" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="615" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="626" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="633" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="644" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="651" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="662" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="669" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="680" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="687" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="698" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="705" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="716" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="723" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text></svg>
+  </div>
+  </main>
+</body>
+</html>

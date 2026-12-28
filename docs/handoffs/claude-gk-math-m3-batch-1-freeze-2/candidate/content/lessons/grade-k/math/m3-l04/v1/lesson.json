@@ -1,0 +1,814 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m3-l04",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 3,
+  "position": 4,
+  "title": "Beeper Adds It Up: Adding with Sums to 10",
+  "skillId": "gk.math.nso.add_within_10",
+  "standard": "math/MA.K.NSO.3.2",
+  "prerequisites": [
+    "math/MA.K.NSO.3.1",
+    "math/MA.K.AR.1.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.3.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beeper is building a big machine and needs to add parts fast. Beeper has three good ways to add. Which way works best for you?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can add two numbers with a sum up to 10, using a way I can trust."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can put two groups together and count them.",
+          "You can count on from a number.",
+          "Have 10 small things nearby, such as blocks or beans.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Sum",
+        "meaning": "The number you get when you add. The sum of 4 and 2 is 6."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Count on",
+        "meaning": "To start at one number and count up the other number. 4, then 5, 6."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Equation",
+        "meaning": "A number sentence, such as 4 + 2 = 6."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Three Ways to Add"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Count all: show both parts and count every one.",
+          "Count on: start at the bigger number and count up.",
+          "Jump: hop along a number line."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Count all. For 4 + 2, show 4 and 2 more. Count every dot: 1, 2, 3, 4, 5, 6. The sum is 6.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 4,
+              "ringed": 2
+            }
+          ],
+          "description": "One ten-frame, 4 filled and 2 ringed."
+        }
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Count on. For 4 + 2, keep 4 in your head. Count up 2 more on your fingers: 5, 6. The sum is 6."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Jump. For 4 + 2, start at 4 on the number line. Make 2 hops to the right. You land on 6.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Start with the bigger number. 2 + 7 is the same as 7 + 2. Start at 7 and count on 2: 8, 9. That is quicker than counting on 7."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Adding 0 changes nothing. 6 + 0 = 6. And 0 + 6 = 6."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. All three ways give the same sum. Pick the way you can do right every time. Then check with another way."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: 3 + 5 = ?",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 3,
+              "ringed": 5
+            }
+          ],
+          "description": "One ten-frame, 3 filled and 5 ringed."
+        }
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count all: 1, 2, 3, then 4, 5, 6, 7, 8."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "3 + 5 = 8."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: 2 + 7 = ?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Start with the bigger number, 7. Count on 2: 8, 9."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "2 + 7 = 9."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: 6 + 4 = ?",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number."
+        }
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Start at 6 on the number line. Make 4 hops: 7, 8, 9, 10."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "6 + 4 = 10."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "The dark dots show 5. The ring dots show 2 more. 5 + 2 = ___",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count every dot, dark and ring.",
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 5,
+            "ringed": 2
+          }
+        ],
+        "description": "One ten-frame, 5 filled and 2 ringed."
+      }
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "6 + 3 = ___",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Keep 6 in your head. Count on 3 fingers. The first finger is 7. Keep going."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "1 + 8 = ___",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Start with the bigger number, 8, and count on 1."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Count all to add: ● ● and ● ●. 2 + 2 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Count all to add: ● ● ● ● and ● ● ●. 4 + 3 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "5 + 1 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "3 + 6 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "7 + 0 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "4 + 4 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "2 + 8 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Beeper has 5 bolts and gets 4 more. What is 5 + 4?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "9"
+          },
+          {
+            "id": "o3",
+            "label": "10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "A grown-up says these three: 4 + 3, 2 + 6 and 5 + 5. Find each sum your own way: with things, fingers, a drawing, counting on, or a number line. Then show one of them a second way to check. Tell which way you like best and why. On a screen, a grown-up may type for you. On the printed page, write the sums, and a grown-up may write your words on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Find 2 + 7. Then find 7 + 2. What do you notice? Try it with 3 + 5 and 5 + 3. Which one is quicker to count on, and why? On a screen, a grown-up may type for you. On the printed page, a grown-up may write your words on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-add-0-0",
+      "type": "number-entry",
+      "prompt": "0 + 0 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-0-1",
+      "type": "number-entry",
+      "prompt": "0 + 1 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-1-1",
+      "type": "number-entry",
+      "prompt": "1 + 1 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-2-1",
+      "type": "number-entry",
+      "prompt": "2 + 1 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-1-3",
+      "type": "number-entry",
+      "prompt": "1 + 3 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-3-2",
+      "type": "number-entry",
+      "prompt": "3 + 2 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-2-4",
+      "type": "number-entry",
+      "prompt": "2 + 4 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-5-2",
+      "type": "number-entry",
+      "prompt": "5 + 2 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-1-6",
+      "type": "number-entry",
+      "prompt": "1 + 6 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-3-3",
+      "type": "number-entry",
+      "prompt": "3 + 3 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-4-5",
+      "type": "number-entry",
+      "prompt": "4 + 5 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-6-2",
+      "type": "number-entry",
+      "prompt": "6 + 2 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-3-7",
+      "type": "number-entry",
+      "prompt": "3 + 7 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-8-1",
+      "type": "number-entry",
+      "prompt": "8 + 1 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-0-5",
+      "type": "number-entry",
+      "prompt": "0 + 5 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-9-0",
+      "type": "number-entry",
+      "prompt": "9 + 0 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-5-5",
+      "type": "number-entry",
+      "prompt": "5 + 5 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-2-7",
+      "type": "number-entry",
+      "prompt": "2 + 7 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-6-4",
+      "type": "number-entry",
+      "prompt": "6 + 4 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-1-9",
+      "type": "number-entry",
+      "prompt": "1 + 9 = ___",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-story-3-1",
+      "type": "choose-one",
+      "prompt": "Beeper has 3 bolts and gets 1 more. What is 3 + 1?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-2-5",
+      "type": "choose-one",
+      "prompt": "Beeper has 2 bolts and gets 5 more. What is 2 + 5?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-4-2",
+      "type": "choose-one",
+      "prompt": "Beeper has 4 bolts and gets 2 more. What is 4 + 2?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-6-3",
+      "type": "choose-one",
+      "prompt": "Beeper has 6 bolts and gets 3 more. What is 6 + 3?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10"
+          },
+          {
+            "id": "o2",
+            "label": "9"
+          },
+          {
+            "id": "o3",
+            "label": "11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-1-7",
+      "type": "choose-one",
+      "prompt": "Beeper has 1 bolt and gets 7 more. What is 1 + 7?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7"
+          },
+          {
+            "id": "o2",
+            "label": "9"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-5-3",
+      "type": "choose-one",
+      "prompt": "Beeper has 5 bolts and gets 3 more. What is 5 + 3?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "6"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-4-6",
+      "type": "choose-one",
+      "prompt": "Beeper has 4 bolts and gets 6 more. What is 4 + 6?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8"
+          },
+          {
+            "id": "o2",
+            "label": "10"
+          },
+          {
+            "id": "o3",
+            "label": "9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-7-2",
+      "type": "choose-one",
+      "prompt": "Beeper has 7 bolts and gets 2 more. What is 7 + 2?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9"
+          },
+          {
+            "id": "o2",
+            "label": "10"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-2-3",
+      "type": "choose-one",
+      "prompt": "Beeper has 2 bolts and gets 3 more. What is 2 + 3?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "7"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-story-0-8",
+      "type": "choose-one",
+      "prompt": "Beeper has 0 bolts and gets 8 more. What is 0 + 8?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9"
+          },
+          {
+            "id": "o2",
+            "label": "0"
+          },
+          {
+            "id": "o3",
+            "label": "8"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "add-facts": [
+      "c-add-0-0",
+      "c-add-0-1",
+      "c-add-1-1",
+      "c-add-2-1",
+      "c-add-1-3",
+      "c-add-3-2",
+      "c-add-2-4",
+      "c-add-5-2",
+      "c-add-1-6",
+      "c-add-3-3",
+      "c-add-4-5",
+      "c-add-6-2",
+      "c-add-3-7",
+      "c-add-8-1",
+      "c-add-0-5",
+      "c-add-9-0",
+      "c-add-5-5",
+      "c-add-2-7",
+      "c-add-6-4",
+      "c-add-1-9"
+    ],
+    "add-stories": [
+      "c-story-3-1",
+      "c-story-2-5",
+      "c-story-4-2",
+      "c-story-6-3",
+      "c-story-1-7",
+      "c-story-5-3",
+      "c-story-4-6",
+      "c-story-7-2",
+      "c-story-2-3",
+      "c-story-0-8"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add-facts",
+          "count": 5
+        },
+        {
+          "pool": "add-stories",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add-facts",
+          "count": 2
+        },
+        {
+          "pool": "add-stories",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m4-l02",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 4,
+  "position": 2,
+  "title": "The Case of the Vanishing Note",
+  "skillId": "g1.ela.c.write_narrative",
+  "standard": "ela/ELA.1.C.1.2",
+  "prerequisites": [
+    "ela/ELA.1.C.3.1",
+    "ela/ELA.1.R.1.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can write a story with at least two events in order, details and an ending."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Think of a small mystery. Sketch what happened first and what happened next. Tell one detail a reader will want to know."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Turn the sketches into sentences. Try first, next or then if they help. Write one last line to show how the story turned out."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Nora left a red note by the fan. The fan whirred. The note flew under a chair. Nora picked it up and smiled."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Red helps me see it. The wind moves it before Nora can find it. The smile tells me how the search ended."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Case 1. I lost my pen, then checked my desk, then found it in my bag. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lost my pen"
+          },
+          {
+            "id": "o2",
+            "label": "checked my desk"
+          },
+          {
+            "id": "o3",
+            "label": "found it in my bag"
+          }
+        ]
+      },
+      "hint": "Which part starts the case?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Case 9. I got a note, then read the clue, then reached the prize. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "read the clue"
+          },
+          {
+            "id": "o2",
+            "label": "reached the prize"
+          },
+          {
+            "id": "o3",
+            "label": "got a note"
+          }
+        ]
+      },
+      "hint": "Look for the first event."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Case 1. I lost my pen, then checked my desk, then found it in my bag. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "found it in my bag"
+          },
+          {
+            "id": "o2",
+            "label": "lost my pen"
+          },
+          {
+            "id": "o3",
+            "label": "checked my desk"
+          }
+        ]
+      },
+      "hint": "What happened after the start?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Case 9. I got a note, then read the clue, then reached the prize. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reached the prize"
+          },
+          {
+            "id": "o2",
+            "label": "read the clue"
+          },
+          {
+            "id": "o3",
+            "label": "got a note"
+          }
+        ]
+      },
+      "hint": "What belongs in the middle?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Case 1. I lost my pen, then checked my desk, then found it in my bag. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "checked my desk"
+          },
+          {
+            "id": "o2",
+            "label": "found it in my bag"
+          },
+          {
+            "id": "o3",
+            "label": "lost my pen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Case 9. I got a note, then read the clue, then reached the prize. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reached the prize"
+          },
+          {
+            "id": "o2",
+            "label": "got a note"
+          },
+          {
+            "id": "o3",
+            "label": "read the clue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Case 10. I saw a box, then untied the bow, then found a doll. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "untied the bow"
+          },
+          {
+            "id": "o2",
+            "label": "saw a box"
+          },
+          {
+            "id": "o3",
+            "label": "found a doll"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Case 10. I saw a box, then untied the bow, then found a doll. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "untied the bow"
+          },
+          {
+            "id": "o2",
+            "label": "saw a box"
+          },
+          {
+            "id": "o3",
+            "label": "found a doll"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Case 2. I heard a tap, then opened the door, then saw my pal. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "saw my pal"
+          },
+          {
+            "id": "o2",
+            "label": "heard a tap"
+          },
+          {
+            "id": "o3",
+            "label": "opened the door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Case 2. I heard a tap, then opened the door, then saw my pal. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "opened the door"
+          },
+          {
+            "id": "o2",
+            "label": "heard a tap"
+          },
+          {
+            "id": "o3",
+            "label": "saw my pal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Case 10. I saw a box, then untied the bow, then found a doll. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "found a doll"
+          },
+          {
+            "id": "o2",
+            "label": "untied the bow"
+          },
+          {
+            "id": "o3",
+            "label": "saw a box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Case 2. I heard a tap, then opened the door, then saw my pal. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "opened the door"
+          },
+          {
+            "id": "o2",
+            "label": "saw my pal"
+          },
+          {
+            "id": "o3",
+            "label": "heard a tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Write about a lost thing you found or invent a case. Tell two or more events in order. Add a detail about the thing or place. Give your story an ending. Read it to check the order.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l02-1",
+      "type": "choose-one",
+      "prompt": "Case 3. I found a key, then tried the lock, then opened the chest. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "opened the chest"
+          },
+          {
+            "id": "o2",
+            "label": "tried the lock"
+          },
+          {
+            "id": "o3",
+            "label": "found a key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-2",
+      "type": "choose-one",
+      "prompt": "Case 3. I found a key, then tried the lock, then opened the chest. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "opened the chest"
+          },
+          {
+            "id": "o2",
+            "label": "tried the lock"
+          },
+          {
+            "id": "o3",
+            "label": "found a key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-3",
+      "type": "choose-one",
+      "prompt": "Case 11. I spotted tracks, then followed them, then met a duck. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "spotted tracks"
+          },
+          {
+            "id": "o2",
+            "label": "met a duck"
+          },
+          {
+            "id": "o3",
+            "label": "followed them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-4",
+      "type": "choose-one",
+      "prompt": "Case 3. I found a key, then tried the lock, then opened the chest. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "opened the chest"
+          },
+          {
+            "id": "o2",
+            "label": "tried the lock"
+          },
+          {
+            "id": "o3",
+            "label": "found a key"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-5",
+      "type": "choose-one",
+      "prompt": "Case 11. I spotted tracks, then followed them, then met a duck. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "followed them"
+          },
+          {
+            "id": "o2",
+            "label": "spotted tracks"
+          },
+          {
+            "id": "o3",
+            "label": "met a duck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-6",
+      "type": "choose-one",
+      "prompt": "Case 11. I spotted tracks, then followed them, then met a duck. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "met a duck"
+          },
+          {
+            "id": "o2",
+            "label": "followed them"
+          },
+          {
+            "id": "o3",
+            "label": "spotted tracks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-7",
+      "type": "choose-one",
+      "prompt": "Case 4. I saw a wet spot, then looked up, then found a leak. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "looked up"
+          },
+          {
+            "id": "o2",
+            "label": "found a leak"
+          },
+          {
+            "id": "o3",
+            "label": "saw a wet spot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-8",
+      "type": "choose-one",
+      "prompt": "Case 12. I heard a mew, then peeked in the shed, then saw a kitten. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "heard a mew"
+          },
+          {
+            "id": "o2",
+            "label": "peeked in the shed"
+          },
+          {
+            "id": "o3",
+            "label": "saw a kitten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-9",
+      "type": "choose-one",
+      "prompt": "Case 12. I heard a mew, then peeked in the shed, then saw a kitten. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "saw a kitten"
+          },
+          {
+            "id": "o2",
+            "label": "peeked in the shed"
+          },
+          {
+            "id": "o3",
+            "label": "heard a mew"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-10",
+      "type": "choose-one",
+      "prompt": "Case 4. I saw a wet spot, then looked up, then found a leak. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "found a leak"
+          },
+          {
+            "id": "o2",
+            "label": "saw a wet spot"
+          },
+          {
+            "id": "o3",
+            "label": "looked up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-11",
+      "type": "choose-one",
+      "prompt": "Case 12. I heard a mew, then peeked in the shed, then saw a kitten. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "heard a mew"
+          },
+          {
+            "id": "o2",
+            "label": "peeked in the shed"
+          },
+          {
+            "id": "o3",
+            "label": "saw a kitten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-12",
+      "type": "choose-one",
+      "prompt": "Case 4. I saw a wet spot, then looked up, then found a leak. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "found a leak"
+          },
+          {
+            "id": "o2",
+            "label": "looked up"
+          },
+          {
+            "id": "o3",
+            "label": "saw a wet spot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-13",
+      "type": "choose-one",
+      "prompt": "Case 5. I smelled toast, then ran to the kitchen, then got a slice. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ran to the kitchen"
+          },
+          {
+            "id": "o2",
+            "label": "smelled toast"
+          },
+          {
+            "id": "o3",
+            "label": "got a slice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-14",
+      "type": "choose-one",
+      "prompt": "Case 13. I found a map, then took ten steps, then dug up a coin. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "took ten steps"
+          },
+          {
+            "id": "o2",
+            "label": "dug up a coin"
+          },
+          {
+            "id": "o3",
+            "label": "found a map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-15",
+      "type": "choose-one",
+      "prompt": "Case 5. I smelled toast, then ran to the kitchen, then got a slice. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ran to the kitchen"
+          },
+          {
+            "id": "o2",
+            "label": "got a slice"
+          },
+          {
+            "id": "o3",
+            "label": "smelled toast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-16",
+      "type": "choose-one",
+      "prompt": "Case 13. I found a map, then took ten steps, then dug up a coin. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dug up a coin"
+          },
+          {
+            "id": "o2",
+            "label": "took ten steps"
+          },
+          {
+            "id": "o3",
+            "label": "found a map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-17",
+      "type": "choose-one",
+      "prompt": "Case 13. I found a map, then took ten steps, then dug up a coin. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "found a map"
+          },
+          {
+            "id": "o2",
+            "label": "dug up a coin"
+          },
+          {
+            "id": "o3",
+            "label": "took ten steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-18",
+      "type": "choose-one",
+      "prompt": "Case 5. I smelled toast, then ran to the kitchen, then got a slice. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "smelled toast"
+          },
+          {
+            "id": "o2",
+            "label": "ran to the kitchen"
+          },
+          {
+            "id": "o3",
+            "label": "got a slice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-19",
+      "type": "choose-one",
+      "prompt": "Case 6. I saw a red trail, then followed it, then found a paint can. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "saw a red trail"
+          },
+          {
+            "id": "o2",
+            "label": "found a paint can"
+          },
+          {
+            "id": "o3",
+            "label": "followed it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-20",
+      "type": "choose-one",
+      "prompt": "Case 14. I missed my hat, then shook the coat, then got my hat back. What would you put between the start and the end?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "shook the coat"
+          },
+          {
+            "id": "o2",
+            "label": "missed my hat"
+          },
+          {
+            "id": "o3",
+            "label": "got my hat back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-21",
+      "type": "choose-one",
+      "prompt": "Case 6. I saw a red trail, then followed it, then found a paint can. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "followed it"
+          },
+          {
+            "id": "o2",
+            "label": "saw a red trail"
+          },
+          {
+            "id": "o3",
+            "label": "found a paint can"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-22",
+      "type": "choose-one",
+      "prompt": "Case 6. I saw a red trail, then followed it, then found a paint can. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "followed it"
+          },
+          {
+            "id": "o2",
+            "label": "saw a red trail"
+          },
+          {
+            "id": "o3",
+            "label": "found a paint can"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-23",
+      "type": "choose-one",
+      "prompt": "Case 14. I missed my hat, then shook the coat, then got my hat back. Which part closes the case?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "got my hat back"
+          },
+          {
+            "id": "o2",
+            "label": "missed my hat"
+          },
+          {
+            "id": "o3",
+            "label": "shook the coat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l02-24",
+      "type": "choose-one",
+      "prompt": "Case 14. I missed my hat, then shook the coat, then got my hat back. What belongs in the first line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "got my hat back"
+          },
+          {
+            "id": "o2",
+            "label": "missed my hat"
+          },
+          {
+            "id": "o3",
+            "label": "shook the coat"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m4-l02-1",
+      "check-m4-l02-2",
+      "check-m4-l02-3",
+      "check-m4-l02-4",
+      "check-m4-l02-5",
+      "check-m4-l02-6"
+    ],
+    "focus-b": [
+      "check-m4-l02-7",
+      "check-m4-l02-8",
+      "check-m4-l02-9",
+      "check-m4-l02-10",
+      "check-m4-l02-11",
+      "check-m4-l02-12"
+    ],
+    "focus-c": [
+      "check-m4-l02-13",
+      "check-m4-l02-14",
+      "check-m4-l02-15",
+      "check-m4-l02-16",
+      "check-m4-l02-17",
+      "check-m4-l02-18"
+    ],
+    "focus-d": [
+      "check-m4-l02-19",
+      "check-m4-l02-20",
+      "check-m4-l02-21",
+      "check-m4-l02-22",
+      "check-m4-l02-23",
+      "check-m4-l02-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 1
+        },
+        {
+          "pool": "focus-b",
+          "count": 1
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

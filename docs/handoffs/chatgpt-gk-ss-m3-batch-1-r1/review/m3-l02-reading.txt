@@ -1,0 +1,427 @@
+READING SHEET   grade-k/social-studies/m3-l02 version 1   "A Day on a Line"
+folder identity (SHA-256): 3d431b17a900b16b8b85e20c01603679d957e2fefde7347fc3bd7c4733753f96
+standard: social-studies/SS.K.A.1.1   Develop an understanding of how to use and create a timeline.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 34, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 6 (choose-one 6)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: Nora has three mixed-up cards. I can make and read a timeline.
+  goal / goal-2 [text]: A timeline puts events in time order. Ask a helper for three objects or picture cards. Start at the left and move to the right.
+  teach / teach-1 [text]: Place the earliest event on the left. Put the next event in the middle. Put the last event on the right. Touch each as you tell what happened.
+  teach / teach-2 [text]: Time clues help us sort. Morning comes before noon. Afternoon comes after noon. When the cards are mixed up, look at the times.
+  worked / worked-1 [step]: My cards say garden in the afternoon, lunch at noon and music in the morning. I start with music.
+  worked / worked-2 [step]: I add lunch and then garden. I read my line from left to right. Music, lunch, garden. Now I know what happened after lunch.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: Which side starts our timeline?
+  hint: Trace the line as we read.
+  data: {"options":[{"id":"o1","label":"middle"},{"id":"o2","label":"left"},{"id":"o3","label":"right"}]}
+  answer rule: left
+  explanation: We read from left to right.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: Our timeline goes wash, eat, tidy. What is second?
+  hint: Move one step.
+  data: {"options":[{"id":"o1","label":"eat"},{"id":"o2","label":"wash"},{"id":"o3","label":"tidy"}]}
+  answer rule: eat
+  explanation: Eating is in the middle.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: A timeline ends with a bus ride. What came last?
+  hint: Find the end.
+  data: {"options":[{"id":"o1","label":"snack"},{"id":"o2","label":"bus ride"},{"id":"o3","label":"arrival at class"}]}
+  answer rule: bus ride
+  explanation: The bus picture ends this line.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: Sort afternoon art, morning walk, noon lunch. Which goes first?
+  hint: Check each time.
+  data: {"options":[{"id":"o1","label":"art"},{"id":"o2","label":"walk"},{"id":"o3","label":"lunch"}]}
+  answer rule: walk
+  explanation: Morning comes earliest.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: Read from the left. We dug, planted, watered. What came last?
+  data: {"options":[{"id":"o1","label":"digging"},{"id":"o2","label":"planting"},{"id":"o3","label":"watering"}]}
+  answer rule: watering
+  explanation: The last event is at the right.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: Which tells how to order cards?
+  data: {"options":[{"id":"o1","label":"their color"},{"id":"o2","label":"how big the cards are"},{"id":"o3","label":"when things happened"}]}
+  answer rule: when things happened
+  explanation: A timeline shows time order.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Reading at noon, music in the afternoon, art in the morning. Which is in the middle?
+  data: {"options":[{"id":"o1","label":"music"},{"id":"o2","label":"art"},{"id":"o3","label":"reading"}]}
+  answer rule: reading
+  explanation: Noon is between morning and afternoon.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: After waking we ate, then walked. What starts that timeline?
+  data: {"options":[{"id":"o1","label":"waking"},{"id":"o2","label":"eating"},{"id":"o3","label":"walking"}]}
+  answer rule: waking
+  explanation: Waking came before the other two.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: Which goes last on our line?
+  data: {"options":[{"id":"o1","label":"the first event"},{"id":"o2","label":"the biggest picture"},{"id":"o3","label":"the latest event"}]}
+  answer rule: the latest event
+  explanation: The end shows what happened latest.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: School, park, home appear from left to right. What came right before home?
+  data: {"options":[{"id":"o1","label":"park"},{"id":"o2","label":"school"},{"id":"o3","label":"home"}]}
+  answer rule: park
+  explanation: The park is immediately to the left of home.
+  used in: worksheet independent 6
+
+show   [written]
+  prompt: Build a timeline for three things you did today. Read it to a helper and explain how you chose the start. A helper may draw.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Shows three events in a sensible time order.
+  the parent looks for: Identifies the first, middle and last and explains a clue.
+  sample: I woke up, got dressed and put on shoes. I put waking first because I was awake when I got dressed.
+  used in: worksheet apply 1
+
+check-read-1   [choose-one]
+  prompt: Timeline from the left. story, music, art. Which came last?
+  data: {"options":[{"id":"o1","label":"music"},{"id":"o2","label":"story"},{"id":"o3","label":"art"}]}
+  answer rule: art
+  explanation: art is last on the line.
+  used in: pool read
+
+check-read-2   [choose-one]
+  prompt: Timeline from the left. music, art, story. Which came first?
+  data: {"options":[{"id":"o1","label":"music"},{"id":"o2","label":"art"},{"id":"o3","label":"story"}]}
+  answer rule: music
+  explanation: music is first on the line.
+  used in: pool read
+
+check-read-3   [choose-one]
+  prompt: Timeline from the left. art, story, music. Which came second?
+  data: {"options":[{"id":"o1","label":"art"},{"id":"o2","label":"music"},{"id":"o3","label":"story"}]}
+  answer rule: story
+  explanation: story is second on the line.
+  used in: pool read
+
+check-read-4   [choose-one]
+  prompt: Timeline from the left. cooldown, warmup, dance. Which came last?
+  data: {"options":[{"id":"o1","label":"cooldown"},{"id":"o2","label":"warmup"},{"id":"o3","label":"dance"}]}
+  answer rule: dance
+  explanation: dance is last on the line.
+  used in: pool read
+
+check-read-5   [choose-one]
+  prompt: Timeline from the left. dance, cooldown, warmup. Which came second?
+  data: {"options":[{"id":"o1","label":"cooldown"},{"id":"o2","label":"warmup"},{"id":"o3","label":"dance"}]}
+  answer rule: cooldown
+  explanation: cooldown is second on the line.
+  used in: pool read
+
+check-read-6   [choose-one]
+  prompt: Timeline from the left. cleanup, wash, snack. Which came last?
+  data: {"options":[{"id":"o1","label":"snack"},{"id":"o2","label":"wash"},{"id":"o3","label":"cleanup"}]}
+  answer rule: snack
+  explanation: snack is last on the line.
+  used in: pool read
+
+check-read-7   [choose-one]
+  prompt: Timeline from the left. wash, snack, cleanup. Which came first?
+  data: {"options":[{"id":"o1","label":"cleanup"},{"id":"o2","label":"wash"},{"id":"o3","label":"snack"}]}
+  answer rule: wash
+  explanation: wash is first on the line.
+  used in: pool read
+
+check-read-8   [choose-one]
+  prompt: Timeline from the left. rest, walk, play. Which came last?
+  data: {"options":[{"id":"o1","label":"rest"},{"id":"o2","label":"play"},{"id":"o3","label":"walk"}]}
+  answer rule: play
+  explanation: play is last on the line.
+  used in: pool read
+
+check-read-9   [choose-one]
+  prompt: Timeline from the left. snack, cleanup, wash. Which came second?
+  data: {"options":[{"id":"o1","label":"snack"},{"id":"o2","label":"cleanup"},{"id":"o3","label":"wash"}]}
+  answer rule: cleanup
+  explanation: cleanup is second on the line.
+  used in: pool read
+
+check-read-10   [choose-one]
+  prompt: Timeline from the left. walk, play, rest. Which came first?
+  data: {"options":[{"id":"o1","label":"play"},{"id":"o2","label":"rest"},{"id":"o3","label":"walk"}]}
+  answer rule: walk
+  explanation: walk is first on the line.
+  used in: pool read
+
+check-read-11   [choose-one]
+  prompt: Timeline from the left. play, rest, walk. Which came second?
+  data: {"options":[{"id":"o1","label":"rest"},{"id":"o2","label":"walk"},{"id":"o3","label":"play"}]}
+  answer rule: rest
+  explanation: rest is second on the line.
+  used in: pool read
+
+check-read-12   [choose-one]
+  prompt: Timeline from the left. warmup, dance, cooldown. Which came first?
+  data: {"options":[{"id":"o1","label":"dance"},{"id":"o2","label":"warmup"},{"id":"o3","label":"cooldown"}]}
+  answer rule: warmup
+  explanation: warmup is first on the line.
+  used in: pool read
+
+check-build-1   [choose-one]
+  prompt: Cards to sort. afternoon play, morning rest, noon walk. What goes first?
+  data: {"options":[{"id":"o1","label":"rest"},{"id":"o2","label":"play"},{"id":"o3","label":"walk"}]}
+  answer rule: rest
+  explanation: In time order we have rest, walk, play. Rest comes first.
+  used in: pool build
+
+check-build-2   [choose-one]
+  prompt: Cards to sort. noon chores, afternoon singing, morning story. What goes second?
+  data: {"options":[{"id":"o1","label":"story"},{"id":"o2","label":"singing"},{"id":"o3","label":"chores"}]}
+  answer rule: chores
+  explanation: In time order we have story, chores, singing. Chores comes second.
+  used in: pool build
+
+check-build-3   [choose-one]
+  prompt: Cards to sort. noon art, morning math, afternoon reading. What goes last?
+  data: {"options":[{"id":"o1","label":"reading"},{"id":"o2","label":"math"},{"id":"o3","label":"art"}]}
+  answer rule: reading
+  explanation: In time order we have math, art, reading. Reading comes last.
+  used in: pool build
+
+check-build-4   [choose-one]
+  prompt: Cards to sort. noon art, afternoon math, morning reading. What goes last?
+  data: {"options":[{"id":"o1","label":"art"},{"id":"o2","label":"reading"},{"id":"o3","label":"math"}]}
+  answer rule: math
+  explanation: In time order we have reading, art, math. Math comes last.
+  used in: pool build
+
+check-build-5   [choose-one]
+  prompt: Cards to sort. afternoon play, noon rest, morning walk. What goes first?
+  data: {"options":[{"id":"o1","label":"play"},{"id":"o2","label":"rest"},{"id":"o3","label":"walk"}]}
+  answer rule: walk
+  explanation: In time order we have walk, rest, play. Walk comes first.
+  used in: pool build
+
+check-build-6   [choose-one]
+  prompt: Cards to sort. noon game, afternoon music, morning snack. What goes second?
+  data: {"options":[{"id":"o1","label":"snack"},{"id":"o2","label":"game"},{"id":"o3","label":"music"}]}
+  answer rule: game
+  explanation: In time order we have snack, game, music. Game comes second.
+  used in: pool build
+
+check-build-7   [choose-one]
+  prompt: Cards to sort. afternoon art, noon math, morning reading. What goes last?
+  data: {"options":[{"id":"o1","label":"reading"},{"id":"o2","label":"art"},{"id":"o3","label":"math"}]}
+  answer rule: art
+  explanation: In time order we have reading, math, art. Art comes last.
+  used in: pool build
+
+check-build-8   [choose-one]
+  prompt: Cards to sort. afternoon chores, noon singing, morning story. What goes second?
+  data: {"options":[{"id":"o1","label":"chores"},{"id":"o2","label":"story"},{"id":"o3","label":"singing"}]}
+  answer rule: singing
+  explanation: In time order we have story, singing, chores. Singing comes second.
+  used in: pool build
+
+check-build-9   [choose-one]
+  prompt: Cards to sort. morning play, afternoon rest, noon walk. What goes first?
+  data: {"options":[{"id":"o1","label":"walk"},{"id":"o2","label":"play"},{"id":"o3","label":"rest"}]}
+  answer rule: play
+  explanation: In time order we have play, walk, rest. Play comes first.
+  used in: pool build
+
+check-build-10   [choose-one]
+  prompt: Cards to sort. noon game, afternoon music, morning snack. What goes first?
+  data: {"options":[{"id":"o1","label":"music"},{"id":"o2","label":"snack"},{"id":"o3","label":"game"}]}
+  answer rule: snack
+  explanation: In time order we have snack, game, music. Snack comes first.
+  used in: pool build
+
+check-build-11   [choose-one]
+  prompt: Cards to sort. afternoon chores, morning singing, noon story. What goes second?
+  data: {"options":[{"id":"o1","label":"story"},{"id":"o2","label":"singing"},{"id":"o3","label":"chores"}]}
+  answer rule: story
+  explanation: In time order we have singing, story, chores. Story comes second.
+  used in: pool build
+
+check-build-12   [choose-one]
+  prompt: Cards to sort. morning game, afternoon music, noon snack. What goes last?
+  data: {"options":[{"id":"o1","label":"music"},{"id":"o2","label":"game"},{"id":"o3","label":"snack"}]}
+  answer rule: music
+  explanation: In time order we have game, snack, music. Music comes last.
+  used in: pool build
+
+POOLS
+  read (12): check-read-1, check-read-2, check-read-3, check-read-4, check-read-5, check-read-6, check-read-7, check-read-8, check-read-9, check-read-10, check-read-11, check-read-12
+  build (12): check-build-1, check-build-2, check-build-3, check-build-4, check-build-5, check-build-6, check-build-7, check-build-8, check-build-9, check-build-10, check-build-11, check-build-12
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [4 from pool read | 4 from pool build]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool read | 3 from pool build]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  g2: the prompt contains an accepted answer (eat)
+  g3: the prompt contains an accepted answer (bus ride)
+  g4: the prompt contains an accepted answer (walk)
+  i3: the prompt contains an accepted answer (reading)
+  i4: the prompt contains an accepted answer (waking)
+  i6: the prompt contains an accepted answer (park)
+  check-read-1: the prompt contains an accepted answer (art)
+  check-read-2: the prompt contains an accepted answer (music)
+  check-read-3: the prompt contains an accepted answer (story)
+  check-read-4: the prompt contains an accepted answer (dance)
+  check-read-5: the prompt contains an accepted answer (cooldown)
+  check-read-6: the prompt contains an accepted answer (snack)
+  check-read-7: the prompt contains an accepted answer (wash)
+  check-read-8: the prompt contains an accepted answer (play)
+  check-read-9: the prompt contains an accepted answer (cleanup)
+  check-read-10: the prompt contains an accepted answer (walk)
+  check-read-11: the prompt contains an accepted answer (rest)
+  check-read-12: the prompt contains an accepted answer (warmup)
+  check-build-1: the prompt contains an accepted answer (rest)
+  check-build-2: the prompt contains an accepted answer (chores)
+  check-build-3: the prompt contains an accepted answer (reading)
+  check-build-4: the prompt contains an accepted answer (math)
+  check-build-5: the prompt contains an accepted answer (walk)
+  check-build-6: the prompt contains an accepted answer (game)
+  check-build-7: the prompt contains an accepted answer (art)
+  check-build-8: the prompt contains an accepted answer (singing)
+  check-build-9: the prompt contains an accepted answer (play)
+  check-build-10: the prompt contains an accepted answer (snack)
+  check-build-11: the prompt contains an accepted answer (story)
+  check-build-12: the prompt contains an accepted answer (music)
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    A Day on a Line (student sheet, version 1)
+    Kindergarten Social Studies · Map 3, lesson 2 · Florida SS.K.A.1.1
+    A Day on a Line
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Use these lines or extra paper. A helper can record your answer.
+  print/parent-guide.html:
+    A Day on a Line (parent guide and answer key, version 1)
+    [alt] Cozy detective desk with brass magnifying glass, stacks of storybooks, and clue notebook on the left beside calm sky.
+    Parent guide · keep this separate from the student sheet
+    A Day on a Line
+    Kindergarten Social Studies · Map 3, lesson 2 · Florida SS.K.A.1.1 · version 1
+    This lesson at a glance
+    Time:
+    Work for 5 to 8 minutes at a time. Pause as needed and return over several short visits.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 6
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choices sample the skill. Check the activity separately before recording it as demonstrated.
+    Mastery takes 6 of 8. Review takes 4 of 5. Use fresh examples for coaching after a check.
+    Record the demonstration separately. Note help given and revisit missing evidence. A choice score alone cannot establish the performance.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Invite a learner to order cards, point or direct placement. Use a raised line or a clear sequence of spoken positions if useful. Reading a given row is separate from building one.
+    2
+    Read each option in the same tone. Allow pointing, speech or a familiar way to signal a choice. Keep the guide and answer key private.
+    Mistakes to watch for
+    Uses the order in which cards arrive.
+    Try this:
+    Which event happened earliest?
+    Starts at the wrong end.
+    Try this:
+    Mark the start and trace into the next spot.
+    Build it and read it
+    1
+    Build and read a simple three-event timeline. Point out what happened first, next and last. Give a new sequence to show transfer.
+    2
+    Offer a fresh set in mixed order and ask the learner to direct each placement without a model.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Builds a line:
+    Orders all three events and explains one time clue.
+    First try:
+    Fresh try:
+    Reads a line:
+    Identifies first, next and last on another timeline.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    Which side starts our timeline?
+    The choice to pick
+    Why:
+    Guided practice 2
+    Our timeline goes wash, eat, tidy. What is second?
+    The choice to pick
+    Why:
+    Guided practice 3
+    A timeline ends with a bus ride. What came last?
+    The choice to pick
+    Why:
+    Guided practice 4
+    Sort afternoon art, morning walk, noon lunch. Which goes first?
+    The choice to pick
+    Why:
+    On your own 1
+    Read from the left. We dug, planted, watered. What came last?
+    The choice to pick
+    Why:
+    On your own 2
+    Which tells how to order cards?
+    The choice to pick
+    Why:
+    On your own 3
+    Reading at noon, music in the afternoon, art in the morning. Which is in the middle?
+    The choice to pick
+    Why:
+    On your own 4
+    After waking we ate, then walked. What starts that timeline?
+    The choice to pick
+    Why:
+    On your own 5
+    Which goes last on our line?
+    The choice to pick
+    Why:
+    On your own 6
+    School, park, home appear from left to right. What came right before home?
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Build a timeline for three things you did today. Read it to a helper and explain how you chose the start. A helper may draw.
+    What to look for in the explanation:
+    A strong answer could say:

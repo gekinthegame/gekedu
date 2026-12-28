@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m2-l04",
+  "version": 1,
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": [
+      "math/MA.2.AR.1.1"
+    ]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "30-40 minutes",
+    "howToIntroduce": [
+      "Sketch two simple horizontal paper bars whenever a story compares two places. Ask your child before writing any \"+\" or \"-\" sign: \"Which bar is longer, and do we already know the longer bar or are we looking for it?\"",
+      "For two-step stories (all staying within 100 per Florida MA.2.AR.1.1), cover the second sentence with an index card first so your child names and computes Step 1 before choosing the operation for Step 2.",
+      "Practice Florida MA.2.AR.1.1 Clarification 2 aloud at the kitchen table: write a simple equation like 35 + 27 = ? or 60 - 18 = ? and take turns inventing a real-life story that ends with a question asking for ?."
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Treating \"more\" as an automatic cue to add even when the larger quantity is already given (e.g., adding 63 + 25 in Worked Example 1 instead of subtracting 63 - 25).",
+        "coachingPrompt": "Point to the sentence: \"North Pier (63) has 25 MORE than South Steps. That means South Steps has FEWER than 63 — can South Steps be 88? No!\""
+      },
+      {
+        "misconception": "Stopping after Step 1 in a two-step problem (e.g., answering 54 instead of 36 + 54 = 90 in IP8, or 85 instead of 85 - 27 = 58 in IP3).",
+        "coachingPrompt": "Have your child underline the final question and ask: \"Did our Step 1 number answer that exact question yet, or is there one more action?\""
+      },
+      {
+        "misconception": "When creating a story from an equation (45 + 28 - 17 = ?), accidentally stating the answer 56 inside the story or omitting the question at the end.",
+        "coachingPrompt": "Check their story by covering the equation: \"If I read only your story, do I know to add 45 + 28, subtract 17, and answer a question for the unknown?\""
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m2-l04-gp1": {
+        "answer": 75,
+        "explanation": "47 + 28 = 75 sandbags."
+      },
+      "m2-l04-gp2": {
+        "answer": 46,
+        "explanation": "? + 36 = 82 -> 82 - 36 = 46 sandbags at the start."
+      },
+      "m2-l04-gp3": {
+        "step1": 57,
+        "step2": 28,
+        "explanation": "95 - 38 = 57 bags after Step 1; 57 - 29 = 28 bags left at the end."
+      },
+      "m2-l04-gp4": {
+        "storyChoice": "B",
+        "answer": 46,
+        "explanation": "Story B matches 72 - 26 = ?; 72 - 26 = 46 more bags needed."
+      }
+    },
+    "independentPractice": {
+      "m2-l04-ip1": {
+        "answer": 37,
+        "explanation": "90 - 53 = 37 more sandbags."
+      },
+      "m2-l04-ip2": {
+        "answer": 35,
+        "explanation": "84 - 49 = 35 fewer sandbags."
+      },
+      "m2-l04-ip3": {
+        "answer": 58,
+        "explanation": "Step 1: 39 + 46 = 85 bags; Step 2: 85 - 27 = 58 dry bags left."
+      },
+      "m2-l04-ip4": {
+        "answer": 75,
+        "explanation": "Step 1: 80 - 34 = 46 bags; Step 2: 46 + 29 = 75 bags on the truck."
+      },
+      "m2-l04-ip5": {
+        "answer": 27,
+        "explanation": "Step 1: 32 + 37 = 69 bags for A & B; Step 2: 96 - 69 = 27 bags for Stairway C."
+      },
+      "m2-l04-ip6": {
+        "correctIndices": [
+          0,
+          1,
+          3
+        ],
+        "correctOptions": [
+          "A (44 + 28 - ? = 50)",
+          "B (72 - 50 = ?)",
+          "D (50 + ? = 72)"
+        ],
+        "whyOthersAreWrong": "Option C adds 50 instead of treating 50 as the remaining part (? = 22 bags used)."
+      },
+      "m2-l04-ip7": {
+        "answer": 66,
+        "explanation": "38 + 47 = 85, and 85 - 19 = 66 bags left; \"- 19\" is the 19 bags moved away to Pier B."
+      },
+      "m2-l04-ip8": {
+        "answer": 90,
+        "explanation": "Step 1: Harbor Wall = 36 + 18 = 54 bags; Step 2: Both walls together = 36 + 54 = 90 bags (within 100!)."
+      }
+    },
+    "applyAndExplain": {
+      "m2-l04-ae1": {
+        "correctValue": 56,
+        "sampleChildExplanation": "Sample story: \"The boardwalk crew stacked 45 sandbags before lunch and 28 sandbags after lunch. Then they moved 17 sandbags over to the beach steps. How many sandbags were left on the boardwalk?\" Solution: Step 1: 45 + 28 = 73. Step 2: 73 - 17 = 56 sandbags!",
+        "parentReviewCriteria": [
+          "Uses 45, 28, and 17 with a consistent real-world unit (e.g., sandbags, shells, helpers).",
+          "Describes joining/adding 45 and 28 (sum 73 <= 100) and removing/separating 17.",
+          "Ends with a clear question asking for the unknown result (?) without stating 56 as a given number.",
+          "Correctly computes Step 1 (45 + 28 = 73) and Step 2 (73 - 17 = 56)."
+        ]
+      },
+      "m2-l04-ext1": {
+        "sampleStory": "Harbor Pier has 74 sandbags. Harbor Pier has 28 MORE sandbags than Dune Steps. How many sandbags does Dune Steps have? (74 - 28 = 46 sandbags.)"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-math-m4-batch-1/candidate/content/lessons/grade-k/math/m4-l03/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 28.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798048354-80c2ed53",
+    "single_hits": 0,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "right-way": {
+        "kind": "single",
+        "hits": 0,
+        "total": 8,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "right-way",
+        "qid": "c-way-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "right-way",
+        "qid": "c-way-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o4",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "right-way",
+        "qid": "c-way-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "right-way",
+        "qid": "c-way-4",
+        "kind": "single",
+        "expected": "o4",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "right-way",
+        "qid": "c-way-5",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "right-way",
+        "qid": "c-way-6",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o4",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "right-way",
+        "qid": "c-way-7",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "right-way",
+        "qid": "c-way-8",
+        "kind": "single",
+        "expected": "o4",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "0/8 single hits (chance 2.0), 0/0 multi hits, flagged: none"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798048382-1e37d5fb",
+    "elapsed_s": 84.3,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "parent_mission",
+        "issue": "The parent mission checklist and steps are null. Parents/guardians have no explicit instructions or checklist for guiding the student through the measurement activities, despite the lesson requiring specific materials and comparison skills."
+      },
+      {
+        "where": "title_and_prompt_cohesion",
+        "issue": "The title, \"How Many Leaves Long? Measuring Length with Small Things,\" introduces the concept of leaves as a unit of measure. However, the application prompts (ae1 and ext1) exclusively use paper clips, blocks, spoons, and pennies, making the 'leaves' aspect of the title unaddressed or irrelevant to the current content."
+      }
+    ]
+  },
+  "status": "ok"
+}

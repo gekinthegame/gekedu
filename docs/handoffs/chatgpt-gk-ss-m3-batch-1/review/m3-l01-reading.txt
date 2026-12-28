@@ -1,0 +1,427 @@
+READING SHEET   grade-k/social-studies/m3-l01 version 1   "Before the Bell, After Lunch"
+folder identity (SHA-256): 593ba27ac3821958c63d9f656c3550ecd8b914e27380999c8fcbfc19b93f6e82
+standard: social-studies/SS.K.A.3.1   Use words and phrases related to chronology and time to explain how things change and to sequentially order events that have occurred in school.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 34, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 6 (choose-one 6)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: Nora listens for the bell. I can tell what happened before and after a school event and how something changed.
+  goal / goal-2 [text]: Ask a helper to read the events slowly. Use three objects to stand for the events and move them as you listen.
+  teach / teach-1 [text]: Before means earlier. After means later. Find the event we are talking about first. A single event can be after one thing and before another.
+  teach / teach-2 [text]: To describe a change, say how something was at first. Then tell how it was later.
+  worked / worked-1 [step]: First we drew, then the bell rang, then we ate. The bell rang after drawing but before lunch.
+  worked / worked-2 [step]: Before lunch our class bowl was full of apples. After lunch it was empty. We ate the apples.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: We read, sang and packed in order. What came between reading and packing?
+  hint: Find the middle event.
+  data: {"options":[{"id":"o1","label":"reading"},{"id":"o2","label":"singing"},{"id":"o3","label":"packing"}]}
+  answer rule: singing
+  explanation: Singing was the middle event.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: Art came before music. Which came earlier?
+  hint: What does before tell us?
+  data: {"options":[{"id":"o1","label":"music"},{"id":"o2","label":"same time"},{"id":"o3","label":"art"}]}
+  answer rule: art
+  explanation: Before means earlier.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: We ate after recess. What came later?
+  hint: What does after tell us?
+  data: {"options":[{"id":"o1","label":"eating"},{"id":"o2","label":"recess"},{"id":"o3","label":"same time"}]}
+  answer rule: eating
+  explanation: After means later.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: At first the board was blank. Later it had a drawing. What changed?
+  hint: Compare the two times.
+  data: {"options":[{"id":"o1","label":"a picture vanished"},{"id":"o2","label":"a picture appeared"},{"id":"o3","label":"it stayed blank"}]}
+  answer rule: a picture appeared
+  explanation: Compare the board at both times.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: First a story, then math, then play. What came just after math?
+  data: {"options":[{"id":"o1","label":"math"},{"id":"o2","label":"play"},{"id":"o3","label":"a story"}]}
+  answer rule: play
+  explanation: Play followed math.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: We washed before snack. What came second?
+  data: {"options":[{"id":"o1","label":"washing"},{"id":"o2","label":"both"},{"id":"o3","label":"snack"}]}
+  answer rule: snack
+  explanation: Snack followed washing.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: The door was open. Then it shut. What was it like earlier?
+  data: {"options":[{"id":"o1","label":"open"},{"id":"o2","label":"shut"},{"id":"o3","label":"gone"}]}
+  answer rule: open
+  explanation: Open describes the earlier door.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: We lined up after art. Which came first?
+  data: {"options":[{"id":"o1","label":"lining up"},{"id":"o2","label":"both"},{"id":"o3","label":"art"}]}
+  answer rule: art
+  explanation: Art came before the line.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: A tower was short. Now it is tall. How did it change?
+  data: {"options":[{"id":"o1","label":"stayed short"},{"id":"o2","label":"grew taller"},{"id":"o3","label":"got shorter"}]}
+  answer rule: grew taller
+  explanation: Compare short with tall.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: We sang before lunch and rested after lunch. What came in the middle?
+  data: {"options":[{"id":"o1","label":"lunch"},{"id":"o2","label":"singing"},{"id":"o3","label":"rest"}]}
+  answer rule: lunch
+  explanation: Lunch was between the two.
+  used in: worksheet independent 6
+
+show   [written]
+  prompt: Tell three things your class did. Say what happened before and after the middle event. What changed? A helper can write.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Orders three events with before and after.
+  the parent looks for: Describes a change between two times.
+  sample: We got paper before art. We cleaned up after art. Our paper was blank before art and colorful afterward.
+  used in: worksheet apply 1
+
+check-order-1   [choose-one]
+  prompt: Class order. music, story time, rest. What was just after music?
+  data: {"options":[{"id":"o1","label":"rest"},{"id":"o2","label":"story time"},{"id":"o3","label":"music"}]}
+  answer rule: story time
+  explanation: story time came just after music.
+  used in: pool order
+
+check-order-2   [choose-one]
+  prompt: Class order. reading, snack, math. What was just after reading?
+  data: {"options":[{"id":"o1","label":"reading"},{"id":"o2","label":"math"},{"id":"o3","label":"snack"}]}
+  answer rule: snack
+  explanation: snack came just after reading.
+  used in: pool order
+
+check-order-3   [choose-one]
+  prompt: Class order. play, cleanup, writing. What was just before writing?
+  data: {"options":[{"id":"o1","label":"cleanup"},{"id":"o2","label":"play"},{"id":"o3","label":"writing"}]}
+  answer rule: cleanup
+  explanation: cleanup came just before writing.
+  used in: pool order
+
+check-order-4   [choose-one]
+  prompt: Class order. lunch, recess, art. What was just before recess?
+  data: {"options":[{"id":"o1","label":"art"},{"id":"o2","label":"lunch"},{"id":"o3","label":"recess"}]}
+  answer rule: lunch
+  explanation: lunch came just before recess.
+  used in: pool order
+
+check-order-5   [choose-one]
+  prompt: Class order. story time, rest, music. What was just after rest?
+  data: {"options":[{"id":"o1","label":"story time"},{"id":"o2","label":"rest"},{"id":"o3","label":"music"}]}
+  answer rule: music
+  explanation: music came just after rest.
+  used in: pool order
+
+check-order-6   [choose-one]
+  prompt: Class order. recess, art, lunch. What was just before lunch?
+  data: {"options":[{"id":"o1","label":"lunch"},{"id":"o2","label":"recess"},{"id":"o3","label":"art"}]}
+  answer rule: art
+  explanation: art came just before lunch.
+  used in: pool order
+
+check-order-7   [choose-one]
+  prompt: Class order. snack, math, reading. What was just after math?
+  data: {"options":[{"id":"o1","label":"math"},{"id":"o2","label":"reading"},{"id":"o3","label":"snack"}]}
+  answer rule: reading
+  explanation: reading came just after math.
+  used in: pool order
+
+check-order-8   [choose-one]
+  prompt: Class order. cleanup, writing, play. What was just after writing?
+  data: {"options":[{"id":"o1","label":"cleanup"},{"id":"o2","label":"writing"},{"id":"o3","label":"play"}]}
+  answer rule: play
+  explanation: play came just after writing.
+  used in: pool order
+
+check-order-9   [choose-one]
+  prompt: Class order. writing, play, cleanup. What was just before play?
+  data: {"options":[{"id":"o1","label":"cleanup"},{"id":"o2","label":"writing"},{"id":"o3","label":"play"}]}
+  answer rule: writing
+  explanation: writing came just before play.
+  used in: pool order
+
+check-order-10   [choose-one]
+  prompt: Class order. art, lunch, recess. What was just after lunch?
+  data: {"options":[{"id":"o1","label":"recess"},{"id":"o2","label":"lunch"},{"id":"o3","label":"art"}]}
+  answer rule: recess
+  explanation: recess came just after lunch.
+  used in: pool order
+
+check-order-11   [choose-one]
+  prompt: Class order. math, reading, snack. What was just before reading?
+  data: {"options":[{"id":"o1","label":"math"},{"id":"o2","label":"reading"},{"id":"o3","label":"snack"}]}
+  answer rule: math
+  explanation: math came just before reading.
+  used in: pool order
+
+check-order-12   [choose-one]
+  prompt: Class order. rest, music, story time. What was just before music?
+  data: {"options":[{"id":"o1","label":"rest"},{"id":"o2","label":"music"},{"id":"o3","label":"story time"}]}
+  answer rule: rest
+  explanation: rest came just before music.
+  used in: pool order
+
+check-change-1   [choose-one]
+  prompt: The art board was partly painted before class, fully painted in class and blank after class. How was it during class?
+  data: {"options":[{"id":"o1","label":"fully painted"},{"id":"o2","label":"partly painted"},{"id":"o3","label":"blank"}]}
+  answer rule: fully painted
+  explanation: During class it was fully painted.
+  used in: pool change
+
+check-change-2   [choose-one]
+  prompt: The door was closed before class, half open in class and wide open after class. How was it during class?
+  data: {"options":[{"id":"o1","label":"closed"},{"id":"o2","label":"half open"},{"id":"o3","label":"wide open"}]}
+  answer rule: half open
+  explanation: During class it was half open.
+  used in: pool change
+
+check-change-3   [choose-one]
+  prompt: The cup was empty before class, half full in class and full after class. How was it during class?
+  data: {"options":[{"id":"o1","label":"full"},{"id":"o2","label":"empty"},{"id":"o3","label":"half full"}]}
+  answer rule: half full
+  explanation: During class it was half full.
+  used in: pool change
+
+check-change-4   [choose-one]
+  prompt: The cup was empty before class, half full in class and full after class. How was it at the start?
+  data: {"options":[{"id":"o1","label":"empty"},{"id":"o2","label":"full"},{"id":"o3","label":"half full"}]}
+  answer rule: empty
+  explanation: Before class it was empty.
+  used in: pool change
+
+check-change-5   [choose-one]
+  prompt: The block tower was tall before class, short in class and medium height after class. How was it during class?
+  data: {"options":[{"id":"o1","label":"short"},{"id":"o2","label":"medium height"},{"id":"o3","label":"tall"}]}
+  answer rule: short
+  explanation: During class it was short.
+  used in: pool change
+
+check-change-6   [choose-one]
+  prompt: The door was closed before class, half open in class and wide open after class. How was it at the end?
+  data: {"options":[{"id":"o1","label":"half open"},{"id":"o2","label":"wide open"},{"id":"o3","label":"closed"}]}
+  answer rule: wide open
+  explanation: After class it was wide open.
+  used in: pool change
+
+check-change-7   [choose-one]
+  prompt: The block tower was tall before class, short in class and medium height after class. How was it at the end?
+  data: {"options":[{"id":"o1","label":"short"},{"id":"o2","label":"tall"},{"id":"o3","label":"medium height"}]}
+  answer rule: medium height
+  explanation: After class it was medium height.
+  used in: pool change
+
+check-change-8   [choose-one]
+  prompt: The art board was partly painted before class, fully painted in class and blank after class. How was it at the end?
+  data: {"options":[{"id":"o1","label":"blank"},{"id":"o2","label":"partly painted"},{"id":"o3","label":"fully painted"}]}
+  answer rule: blank
+  explanation: After class it was blank.
+  used in: pool change
+
+check-change-9   [choose-one]
+  prompt: The door was closed before class, half open in class and wide open after class. How was it at the start?
+  data: {"options":[{"id":"o1","label":"wide open"},{"id":"o2","label":"half open"},{"id":"o3","label":"closed"}]}
+  answer rule: closed
+  explanation: Before class it was closed.
+  used in: pool change
+
+check-change-10   [choose-one]
+  prompt: The cup was empty before class, half full in class and full after class. How was it at the end?
+  data: {"options":[{"id":"o1","label":"half full"},{"id":"o2","label":"empty"},{"id":"o3","label":"full"}]}
+  answer rule: full
+  explanation: After class it was full.
+  used in: pool change
+
+check-change-11   [choose-one]
+  prompt: The art board was partly painted before class, fully painted in class and blank after class. How was it at the start?
+  data: {"options":[{"id":"o1","label":"fully painted"},{"id":"o2","label":"partly painted"},{"id":"o3","label":"blank"}]}
+  answer rule: partly painted
+  explanation: Before class it was partly painted.
+  used in: pool change
+
+check-change-12   [choose-one]
+  prompt: The block tower was tall before class, short in class and medium height after class. How was it at the start?
+  data: {"options":[{"id":"o1","label":"short"},{"id":"o2","label":"tall"},{"id":"o3","label":"medium height"}]}
+  answer rule: tall
+  explanation: Before class it was tall.
+  used in: pool change
+
+POOLS
+  order (12): check-order-1, check-order-2, check-order-3, check-order-4, check-order-5, check-order-6, check-order-7, check-order-8, check-order-9, check-order-10, check-order-11, check-order-12
+  change (12): check-change-1, check-change-2, check-change-3, check-change-4, check-change-5, check-change-6, check-change-7, check-change-8, check-change-9, check-change-10, check-change-11, check-change-12
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [4 from pool order | 4 from pool change]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool order | 3 from pool change]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  g2: the prompt contains an accepted answer (art)
+  i1: the prompt contains an accepted answer (play)
+  i2: the prompt contains an accepted answer (snack)
+  i3: the prompt contains an accepted answer (open)
+  i4: the prompt contains an accepted answer (art)
+  i6: the prompt contains an accepted answer (lunch)
+  check-order-1: the prompt contains an accepted answer (story time)
+  check-order-2: the prompt contains an accepted answer (snack)
+  check-order-3: the prompt contains an accepted answer (cleanup)
+  check-order-4: the prompt contains an accepted answer (lunch)
+  check-order-5: the prompt contains an accepted answer (music)
+  check-order-6: the prompt contains an accepted answer (art)
+  check-order-7: the prompt contains an accepted answer (reading)
+  check-order-8: the prompt contains an accepted answer (play)
+  check-order-9: the prompt contains an accepted answer (writing)
+  check-order-10: the prompt contains an accepted answer (recess)
+  check-order-11: the prompt contains an accepted answer (math)
+  check-order-12: the prompt contains an accepted answer (rest)
+  check-change-1: the prompt contains an accepted answer (fully painted)
+  check-change-2: the prompt contains an accepted answer (half open)
+  check-change-3: the prompt contains an accepted answer (half full)
+  check-change-4: the prompt contains an accepted answer (empty)
+  check-change-5: the prompt contains an accepted answer (short)
+  check-change-6: the prompt contains an accepted answer (wide open)
+  check-change-7: the prompt contains an accepted answer (medium height)
+  check-change-8: the prompt contains an accepted answer (blank)
+  check-change-9: the prompt contains an accepted answer (closed)
+  check-change-10: the prompt contains an accepted answer (full)
+  check-change-11: the prompt contains an accepted answer (partly painted)
+  check-change-12: the prompt contains an accepted answer (tall)
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    Before the Bell, After Lunch (student sheet, version 1)
+    Kindergarten Social Studies · Map 3, lesson 1 · Florida SS.K.A.3.1
+    Before the Bell, After Lunch
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Use these lines or extra paper. A helper can record your answer.
+  print/parent-guide.html:
+    Before the Bell, After Lunch (parent guide and answer key, version 1)
+    [alt] Cozy detective desk with brass magnifying glass, stacks of storybooks, and clue notebook on the left beside calm sky.
+    Parent guide · keep this separate from the student sheet
+    Before the Bell, After Lunch
+    Kindergarten Social Studies · Map 3, lesson 1 · Florida SS.K.A.3.1 · version 1
+    This lesson at a glance
+    Time:
+    Work for 5 to 8 minutes at a time. Pause as needed and return over several short visits.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 6
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choices sample the skill. Check the activity separately before recording it as demonstrated.
+    Mastery takes 6 of 8. Review takes 4 of 5. Use fresh examples for coaching after a check.
+    Record the demonstration separately. Note help given and revisit missing evidence. A choice score alone cannot establish the performance.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Use a real class or home learning sequence. Let the child point to event tokens, dictate, sign or act it out. Ask what changed between the start and the end.
+    2
+    Read each option in the same tone. Allow pointing, speech or a familiar way to signal a choice. Keep the guide and answer key private.
+    Mistakes to watch for
+    Thinks first mentioned means earliest.
+    Try this:
+    Listen to the word before or after.
+    Describes only the end.
+    Try this:
+    How did it look at the start?
+    Remember our class
+    1
+    Retell a short school sequence using before and after. Explain a change across time with a pair of time words.
+    2
+    Retell a different short sequence with the child choosing the reference event. Ask for two observations of the same thing.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Sequence:
+    Orders three events using both time words.
+    First try:
+    Fresh try:
+    Change:
+    Links an earlier condition to a later one.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    We read, sang and packed in order. What came between reading and packing?
+    The choice to pick
+    Why:
+    Guided practice 2
+    Art came before music. Which came earlier?
+    The choice to pick
+    Why:
+    Guided practice 3
+    We ate after recess. What came later?
+    The choice to pick
+    Why:
+    Guided practice 4
+    At first the board was blank. Later it had a drawing. What changed?
+    The choice to pick
+    Why:
+    On your own 1
+    First a story, then math, then play. What came just after math?
+    The choice to pick
+    Why:
+    On your own 2
+    We washed before snack. What came second?
+    The choice to pick
+    Why:
+    On your own 3
+    The door was open. Then it shut. What was it like earlier?
+    The choice to pick
+    Why:
+    On your own 4
+    We lined up after art. Which came first?
+    The choice to pick
+    Why:
+    On your own 5
+    A tower was short. Now it is tall. How did it change?
+    The choice to pick
+    Why:
+    On your own 6
+    We sang before lunch and rested after lunch. What came in the middle?
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Tell three things your class did. Say what happened before and after the middle event. What changed? A helper can write.
+    What to look for in the explanation:
+    A strong answer could say:

@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "subject": "spanish",
+  "subjectName": "Spanish",
+  "grade": 2,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 42 taught Spanish benchmarks in the retained standards snapshot (Florida world languages, Novice-Mid, K-12 codes) to one lesson in one of four maps. Twenty-one are game lessons; eighteen are parent-reviewed speaking or writing missions; three are hands-on cultural or community activities.",
+    "Order: greetings, words about me, numbers and simple directions first; then everyday expressions, likes, family and first conversations and writing; then stories, songs, classroom words and cognates; then messages, writing for daily life, cultural products, celebrations and taking part in real activities. Prerequisites were written for this draft; the inputs have none for Spanish. Three of the four worlds are culture theme kits that require an accuracy review."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "culture-mexico",
+        "version": 1
+      },
+      "guide": "Mateo",
+      "focus": "Greetings, words about me, numbers and days, following directions",
+      "why": "Mexico is a close neighbor of Florida and the home of many Spanish speakers in the United States, a natural place to start greeting and talking about oneself.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "WL.K12.NM.3.1",
+          "skill": "g2.spanish.nm.greetings_and_introductions",
+          "prereqs": [],
+          "game": null,
+          "mission": "Greet the parent, introduce yourself and one other person, and say goodbye in Spanish; the parent checks the words and that the greeting suits the time of day.",
+          "worksheet": "¡Hola! Greetings and Introductions"
+        },
+        {
+          "id": "M1-L02",
+          "code": "WL.K12.NM.6.1",
+          "skill": "g2.spanish.nm.cultural_practices_and_perspectives",
+          "prereqs": [
+            "WL.K12.NM.3.1"
+          ],
+          "game": 15,
+          "worksheet": "How People Greet and Celebrate Where Spanish Is Spoken"
+        },
+        {
+          "id": "M1-L03",
+          "code": "WL.K12.NM.1.1",
+          "skill": "g2.spanish.nm.understand_words_about_self",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Todo sobre mí: Words About Me"
+        },
+        {
+          "id": "M1-L04",
+          "code": "WL.K12.NM.3.5",
+          "skill": "g2.spanish.nm.numbers_days_common_concepts",
+          "prereqs": [],
+          "game": 4,
+          "worksheet": "Números y días: Numbers and Days of the Week"
+        },
+        {
+          "id": "M1-L05",
+          "code": "WL.K12.NM.1.6",
+          "skill": "g2.spanish.nm.follow_short_directions",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Simón dice: Following Short Directions"
+        },
+        {
+          "id": "M1-L06",
+          "code": "WL.K12.NM.3.7",
+          "skill": "g2.spanish.nm.respond_to_directions",
+          "prereqs": [
+            "WL.K12.NM.1.6"
+          ],
+          "game": 11,
+          "worksheet": "Listen and Do: Responding to Directions"
+        },
+        {
+          "id": "M1-L07",
+          "code": "WL.K12.NM.2.1",
+          "skill": "g2.spanish.nm.read_familiar_words_with_visuals",
+          "prereqs": [
+            "WL.K12.NM.1.1"
+          ],
+          "game": 1,
+          "worksheet": "Picture Words: Reading Familiar Words and Phrases"
+        },
+        {
+          "id": "M1-L08",
+          "code": "WL.K12.NM.4.1",
+          "skill": "g2.spanish.nm.tell_basic_information_about_self",
+          "prereqs": [
+            "WL.K12.NM.3.1",
+            "WL.K12.NM.1.1"
+          ],
+          "game": null,
+          "mission": "Tell the parent your name, age and where you live in Spanish using memorized phrases; the parent checks with the guide's list.",
+          "worksheet": "Me presento: Telling About Myself"
+        },
+        {
+          "id": "M1-L09",
+          "code": "WL.K12.NM.3.6",
+          "skill": "g2.spanish.nm.gestures_and_intonation",
+          "prereqs": [
+            "WL.K12.NM.3.1"
+          ],
+          "game": null,
+          "mission": "Say three short messages with gestures and the right tone (a question, an exclamation, a greeting); the parent checks that the meaning is clear.",
+          "worksheet": "Say It with Your Hands and Voice"
+        },
+        {
+          "id": "M1-L10",
+          "code": "WL.K12.NM.5.6",
+          "skill": "g2.spanish.nm.prewrite_with_drawings",
+          "prereqs": [],
+          "game": null,
+          "mission": "Draw pictures to plan a short Spanish description of your home or family; the parent checks that the drawing fits the task.",
+          "worksheet": "Draw First: Planning Ideas with Pictures"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "culture-spain",
+        "version": 1
+      },
+      "guide": "Lucia",
+      "focus": "Everyday expressions, likes and dislikes, family, daily routine, first conversations and writing",
+      "why": "A courtyard in Spain is a home and family setting, suited to talking about likes, family members and the day's routine.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "WL.K12.NM.1.2",
+          "skill": "g2.spanish.nm.everyday_expressions",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "Every Day in Spanish: Expressions for Daily Needs"
+        },
+        {
+          "id": "M2-L02",
+          "code": "WL.K12.NM.3.3",
+          "skill": "g2.spanish.nm.ask_and_answer_about_preferences",
+          "prereqs": [
+            "WL.K12.NM.1.2"
+          ],
+          "game": null,
+          "mission": "Ask a family member two questions about what they like and answer two questions; the parent checks the questions and answers.",
+          "worksheet": "¿Te gusta? Asking About Likes"
+        },
+        {
+          "id": "M2-L03",
+          "code": "WL.K12.NM.4.3",
+          "skill": "g2.spanish.nm.express_likes_dislikes",
+          "prereqs": [
+            "WL.K12.NM.3.3"
+          ],
+          "game": null,
+          "mission": "Say three things you like and two you do not like using me gusta and no me gusta; the parent checks.",
+          "worksheet": "Me gusta, no me gusta"
+        },
+        {
+          "id": "M2-L04",
+          "code": "WL.K12.NM.3.4",
+          "skill": "g2.spanish.nm.exchange_family_information",
+          "prereqs": [
+            "WL.K12.NM.4.1"
+          ],
+          "game": null,
+          "mission": "Have a short exchange with the parent about family members (names, how many, ages); the parent checks that the information is given and understood.",
+          "worksheet": "Mi familia: Talking About My Family"
+        },
+        {
+          "id": "M2-L05",
+          "code": "WL.K12.NM.4.2",
+          "skill": "g2.spanish.nm.present_self_and_others",
+          "prereqs": [
+            "WL.K12.NM.4.1"
+          ],
+          "game": null,
+          "mission": "Present yourself and one family member to the family with a picture; the parent checks with the guide.",
+          "worksheet": "Meet My Family: A Short Presentation"
+        },
+        {
+          "id": "M2-L06",
+          "code": "WL.K12.NM.4.4",
+          "skill": "g2.spanish.nm.account_of_daily_activities",
+          "prereqs": [
+            "WL.K12.NM.1.2"
+          ],
+          "game": null,
+          "mission": "Tell the parent three things you do each day, in order (for example, wake up, eat, play); the parent checks.",
+          "worksheet": "Mi día: My Daily Routine"
+        },
+        {
+          "id": "M2-L07",
+          "code": "WL.K12.NM.3.2",
+          "skill": "g2.spanish.nm.basic_conversations",
+          "prereqs": [
+            "WL.K12.NM.3.1",
+            "WL.K12.NM.3.3"
+          ],
+          "game": null,
+          "mission": "Hold a short conversation with the parent using a greeting, a question and memorized replies; the parent checks with the guide.",
+          "worksheet": "Una conversación: A First Conversation"
+        },
+        {
+          "id": "M2-L08",
+          "code": "WL.K12.NM.5.2",
+          "skill": "g2.spanish.nm.fill_out_simple_form",
+          "prereqs": [
+            "WL.K12.NM.2.1",
+            "WL.K12.NM.4.1"
+          ],
+          "game": null,
+          "mission": "Fill in a simple Spanish form with name, age and favorite things; the parent checks the given words are spelled as in the model.",
+          "worksheet": "Mi ficha: Filling In a Form"
+        },
+        {
+          "id": "M2-L09",
+          "code": "WL.K12.NM.5.3",
+          "skill": "g2.spanish.nm.write_sentences_about_self_others",
+          "prereqs": [
+            "WL.K12.NM.2.1",
+            "WL.K12.NM.4.2"
+          ],
+          "game": null,
+          "mission": "Write three simple sentences about yourself or a family member using model sentences; the parent checks with the key.",
+          "worksheet": "Write About Me and My Family"
+        },
+        {
+          "id": "M2-L10",
+          "code": "WL.K12.NM.6.2",
+          "skill": "g2.spanish.nm.patterns_of_behavior",
+          "prereqs": [
+            "WL.K12.NM.6.1"
+          ],
+          "game": 20,
+          "worksheet": "Customs and Gestures: Body Language and Traditions"
+        },
+        {
+          "id": "M2-L11",
+          "code": "WL.K12.NM.8.1",
+          "skill": "g2.spanish.nm.compare_similar_words",
+          "prereqs": [
+            "WL.K12.NM.2.1"
+          ],
+          "game": 16,
+          "worksheet": "Words That Look Alike: Spanish and English"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "Songs, stories, words in context, classroom and subject words, cognates",
+      "why": "Animal stories, songs and pictures give simple, visual Spanish input, and they connect easily to science and classroom words.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "WL.K12.NM.1.4",
+          "skill": "g2.spanish.nm.understand_information_with_visuals",
+          "prereqs": [],
+          "game": 17,
+          "worksheet": "Look and Listen: Simple Facts from Pictures and Media"
+        },
+        {
+          "id": "M3-L02",
+          "code": "WL.K12.NM.1.5",
+          "skill": "g2.spanish.nm.understand_rhymes_songs_stories",
+          "prereqs": [],
+          "game": 6,
+          "worksheet": "Canciones y rimas: Songs, Rhymes and Read-Alouds"
+        },
+        {
+          "id": "M3-L03",
+          "code": "WL.K12.NM.2.2",
+          "skill": "g2.spanish.nm.understand_short_written_stories",
+          "prereqs": [
+            "WL.K12.NM.2.1"
+          ],
+          "game": 23,
+          "worksheet": "Pip's Story Time: Short Stories in Spanish"
+        },
+        {
+          "id": "M3-L04",
+          "code": "WL.K12.NM.5.7",
+          "skill": "g2.spanish.nm.draw_story_sequence",
+          "prereqs": [
+            "WL.K12.NM.2.2"
+          ],
+          "game": null,
+          "mission": "Draw three or four pictures in order to show what happened in a short Spanish story, with a word or phrase for each; the parent checks the order.",
+          "worksheet": "Story in Pictures: Drawing What Happened"
+        },
+        {
+          "id": "M3-L05",
+          "code": "WL.K12.NM.2.4",
+          "skill": "g2.spanish.nm.recognize_words_in_context",
+          "prereqs": [
+            "WL.K12.NM.2.1"
+          ],
+          "game": 9,
+          "worksheet": "Words in Context: Animals and Places"
+        },
+        {
+          "id": "M3-L06",
+          "code": "WL.K12.NM.3.8",
+          "skill": "g2.spanish.nm.statements_questions_exclamations",
+          "prereqs": [],
+          "game": 7,
+          "worksheet": "Statement, Question or Exclamation?"
+        },
+        {
+          "id": "M3-L07",
+          "code": "WL.K12.NM.7.1",
+          "skill": "g2.spanish.nm.key_words_from_other_subjects",
+          "prereqs": [],
+          "game": 14,
+          "worksheet": "Spanish in Math, Science and Art"
+        },
+        {
+          "id": "M3-L08",
+          "code": "WL.K12.NM.7.2",
+          "skill": "g2.spanish.nm.classroom_and_subject_information",
+          "prereqs": [
+            "WL.K12.NM.7.1"
+          ],
+          "game": 18,
+          "worksheet": "Around the Classroom: Shapes, Colors and the Calendar"
+        },
+        {
+          "id": "M3-L09",
+          "code": "WL.K12.NM.8.2",
+          "skill": "g2.spanish.nm.true_and_false_cognates",
+          "prereqs": [
+            "WL.K12.NM.8.1"
+          ],
+          "game": 8,
+          "worksheet": "True Friends and False Friends: Cognates"
+        },
+        {
+          "id": "M3-L10",
+          "code": "WL.K12.NM.4.6",
+          "skill": "g2.spanish.nm.present_with_visuals",
+          "prereqs": [
+            "WL.K12.NM.1.4"
+          ],
+          "game": null,
+          "mission": "Present three facts about a meadow animal using a picture and Spanish words; the parent checks with the guide.",
+          "worksheet": "My Animal Poster: Presenting with Pictures"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "culture-peru",
+        "version": 1
+      },
+      "guide": "Camila",
+      "focus": "Messages and announcements, writing for daily life, products of culture, celebrations, performing and taking part",
+      "why": "An Andean town in Peru gives market signs, festivals and crafts, a setting for announcements, cultural products, celebrations and real participation.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "WL.K12.NM.1.3",
+          "skill": "g2.spanish.nm.understand_messages_announcements",
+          "prereqs": [],
+          "game": 22,
+          "worksheet": "Anuncios: Understanding Simple Messages"
+        },
+        {
+          "id": "M4-L02",
+          "code": "WL.K12.NM.2.3",
+          "skill": "g2.spanish.nm.read_simple_written_announcements",
+          "prereqs": [
+            "WL.K12.NM.1.3",
+            "WL.K12.NM.2.1"
+          ],
+          "game": 14,
+          "worksheet": "Read the Sign: Simple Written Announcements"
+        },
+        {
+          "id": "M4-L03",
+          "code": "WL.K12.NM.5.4",
+          "skill": "g2.spanish.nm.write_day_to_day_sentences",
+          "prereqs": [
+            "WL.K12.NM.5.3"
+          ],
+          "game": null,
+          "mission": "Write two short notes for daily life (for example, a shopping list line or a thank-you); the parent checks.",
+          "worksheet": "Notes for Every Day"
+        },
+        {
+          "id": "M4-L04",
+          "code": "WL.K12.NM.5.1",
+          "skill": "g2.spanish.nm.write_basic_information",
+          "prereqs": [
+            "WL.K12.NM.5.3"
+          ],
+          "game": null,
+          "mission": "Write a few lines of basic information about a familiar topic using learned phrases; the parent checks.",
+          "worksheet": "Write What I Know"
+        },
+        {
+          "id": "M4-L05",
+          "code": "WL.K12.NM.5.5",
+          "skill": "g2.spanish.nm.write_about_experiences",
+          "prereqs": [
+            "WL.K12.NM.5.1"
+          ],
+          "game": null,
+          "mission": "Write two or three sentences about something you did or learned; the parent checks with the guide.",
+          "worksheet": "Lo que aprendí: What I Learned"
+        },
+        {
+          "id": "M4-L06",
+          "code": "WL.K12.NM.6.4",
+          "skill": "g2.spanish.nm.products_of_culture",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Products of Culture: Food, Clothing, Homes and Toys"
+        },
+        {
+          "id": "M4-L07",
+          "code": "WL.K12.NM.8.3",
+          "skill": "g2.spanish.nm.compare_celebrations",
+          "prereqs": [
+            "WL.K12.NM.6.1"
+          ],
+          "game": 20,
+          "worksheet": "Celebrations Here and There"
+        },
+        {
+          "id": "M4-L08",
+          "code": "WL.K12.NM.6.3",
+          "skill": "g2.spanish.nm.take_part_in_cultural_activities",
+          "prereqs": [
+            "WL.K12.NM.6.1"
+          ],
+          "game": null,
+          "mission": "Take part in a song, game, dance or celebration activity from a Spanish-speaking culture, at home or in the community; the parent records what was done.",
+          "worksheet": "Join In: Songs, Games and Dances"
+        },
+        {
+          "id": "M4-L09",
+          "code": "WL.K12.NM.4.5",
+          "skill": "g2.spanish.nm.perform_skits_songs_poems",
+          "prereqs": [
+            "WL.K12.NM.1.5"
+          ],
+          "game": null,
+          "mission": "Perform a short skit, song or poem in Spanish for the family; the parent checks with the guide.",
+          "worksheet": "Showtime: Skits, Songs and Poems"
+        },
+        {
+          "id": "M4-L10",
+          "code": "WL.K12.NM.9.1",
+          "skill": "g2.spanish.nm.use_spanish_in_community",
+          "prereqs": [
+            "WL.K12.NM.3.2"
+          ],
+          "game": null,
+          "mission": "Use Spanish phrases in a real setting (greeting a Spanish speaker, a library story time, a pretend market at home); the parent records the setting and the phrases used.",
+          "worksheet": "Spanish Out and About"
+        },
+        {
+          "id": "M4-L11",
+          "code": "WL.K12.NM.9.2",
+          "skill": "g2.spanish.nm.join_presentations_and_events",
+          "prereqs": [
+            "WL.K12.NM.4.6"
+          ],
+          "game": null,
+          "mission": "Take part in a simple presentation or cultural event, in person or online with a parent (for example, a story hour or festival); the parent records what happened.",
+          "worksheet": "Join the Celebration: Community Events"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Proficiency target: docs/STANDARDS_SCOPE.md records that the Novice-Mid choice is not settled. These are K-12 codes, so the Grade 2 expectation (how many words, how long a conversation) must be set before lessons are written.",
+    "Listening lessons need real spoken Spanish. A parent who does not speak Spanish cannot supply it, so these lessons need recorded audio from a fluent speaker. Voices and recording are still open decisions (D14, D15); until they are settled, listening lessons cannot be completed by every family.",
+    "Eighteen missions are reviewed by the parent. Each needs a parent guide with the expected words, pronunciation help and a simple checklist that a parent without Spanish can use.",
+    "Maps 1, 2 and 4 use the Mexico, Spain and Peru theme kits, which require an accuracy review. Map 3 uses the animals kit instead of a fourth culture, because only three Spanish-speaking culture kits exist.",
+    "Three hands-on missions (NM.6.3, NM.9.1, NM.9.2) depend on what the family can reach. Each will offer an at-home or online option so no family is blocked.",
+    "Spanish has 42 lessons against 26 to 31 in the other subjects. Several benchmarks are close in practice (NM.4.1, NM.4.2, NM.3.4) and could share one lesson with separate evidence for each, if the parent wants a shorter year."
+  ]
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Parent Teaching Guide &amp; Answer Key — Skybridge Blimp Patrol: Plotting, Comparing &amp; Ordering to 1,000</title>
+  <style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #E2E8F0;
+    color: #000000;
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.42;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+  }
+  .toolbar button, .toolbar a {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #FFFFFF;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFFFF;
+    padding: 0.5in 0.55in;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+  }
+  .header-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 2.5px solid #000000;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .header-meta {
+    flex: 1;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .eyebrow {
+    font-size: 9pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h1 {
+    font-size: 15.5pt;
+    margin: 2px 0 4px 0;
+    line-height: 1.18;
+  }
+  .student-line {
+    display: flex;
+    gap: 18px;
+    margin-top: 6px;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+  .student-line span {
+    flex: 1;
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 2px;
+  }
+  .section-box {
+    border: 1.8px solid #000000;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+  .section-allow-break {
+    break-inside: auto;
+  }
+  .section-tag {
+    display: inline-block;
+    border: 1.6px solid #000000;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  h2 {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12.5pt;
+    margin: 2px 0 6px 0;
+  }
+  h3 {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10.5pt;
+    margin: 6px 0 3px 0;
+  }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    font-size: 9.8pt;
+    margin-top: 6px;
+  }
+  .word-bank {
+    border: 1.4px dashed #000000;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 9.2pt;
+  }
+  .example-card, .task-card {
+    border: 1.4px solid #000000;
+    border-radius: 7px;
+    padding: 9px 11px;
+    margin-top: 9px;
+    break-inside: avoid;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 10.2pt;
+    margin-bottom: 4px;
+  }
+  .badge-outline {
+    border: 1.2px solid #000000;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .hint-strip {
+    border-left: 3px solid #000000;
+    padding-left: 8px;
+    margin: 5px 0;
+    font-size: 9.6pt;
+    font-style: italic;
+  }
+  .write-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 9.8pt;
+    font-weight: 600;
+  }
+  .write-line {
+    flex: 1;
+    height: 28px;
+    border-bottom: 1.6px solid #000000;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+  .pv-chart {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 72px);
+    border: 1.8px solid #000000;
+    text-align: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 6px 0;
+  }
+  .pv-chart div {
+    border: 0.9px solid #000000;
+    padding: 3px 4px;
+  }
+  .pv-chart .pv-hd {
+    font-size: 8.5pt;
+    font-weight: 800;
+  }
+  .pv-chart .pv-cell {
+    height: 30px;
+    font-size: 13pt;
+    font-weight: 700;
+  }
+  .draw-box {
+    border: 1.5px dashed #000000;
+    border-radius: 6px;
+    min-height: 76px;
+    padding: 5px 8px;
+    margin-top: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.5pt;
+  }
+  .choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    margin-top: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10pt;
+  }
+  .choice-item {
+    border: 1.4px solid #000000;
+    border-radius: 6px;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .circle-box {
+    width: 18px;
+    height: 18px;
+    border: 1.6px solid #000000;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .square-check {
+    border-radius: 3px;
+  }
+  .cutout-box {
+    border: 2px dashed #000000;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+  .cutout-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.8pt;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  table.key-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 9.8pt;
+  }
+  table.key-table th, table.key-table td {
+    border: 1.3px solid #000000;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.key-table th {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+  }
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet {
+      margin: 0;
+      padding: 0;
+      max-width: none;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>PARENT-ONLY TEACHING GUIDE &amp; ANSWER KEY</strong> — Keep separate from child printout (grade-2/math/m1-l03@v1)</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="student-comic-print.html" style="background:#FEF08A;">&#127912; Student Comic Sheet</a>
+      <a href="student-print.html">&#128424; Student B&amp;W Sheet</a>
+      <button type="button" onclick="window.print()">Print Parent Guide &amp; Key</button>
+    </div>
+  </div>
+  <main class="sheet">
+    <header class="header-banner">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 82" width="96" height="72" role="img" aria-label="Skybridge Helpers Forge Crest in black and white line art">
+    <rect x="4" y="4" width="102" height="74" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+    <path d="M12 64 Q55 34 98 64" fill="none" stroke="#000000" stroke-width="2.5"/>
+    <line x1="30" y1="53" x2="30" y2="66" stroke="#000000" stroke-width="2"/>
+    <line x1="55" y1="48" x2="55" y2="66" stroke="#000000" stroke-width="2"/>
+    <line x1="80" y1="53" x2="80" y2="66" stroke="#000000" stroke-width="2"/>
+    <rect x="38" y="10" width="34" height="11" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <line x1="55" y1="21" x2="55" y2="30" stroke="#000000" stroke-width="2"/>
+    <path d="M47 30 L41 39 M63 30 L69 39" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="55,26 58,33 65,33 59,37 61,44 55,40 49,44 51,37 45,33 52,33" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+  </svg>
+      <div class="header-meta">
+        <div class="eyebrow">Parent-Only Guide &amp; Answer Key · Grade 2 Math · M1-L03 (FL MA.2.NSO.1.3 · v1)</div>
+        <h1>Parent Teaching Notes &amp; Complete Key: Skybridge Blimp Patrol: Plotting, Comparing &amp; Ordering to 1,000</h1>
+        <div style="font-size:9.5pt;"><strong>Suggested Pacing:</strong> 25-35 minutes · <strong>Covers Plotting, Comparing (&lt;, &gt;, =) &amp; Ordering up to 1,000</strong></div>
+      </div>
+    </header>
+
+    <section class="section-box">
+      <div class="section-tag">Section 7A · Teaching Without Games &amp; Coaching Tips</div>
+      <ul><li>Draw a simple floor or tabletop number line on scrap paper (or use a yardstick/measuring tape!) to show that numbers grow larger as you move right.</li><li>Before plotting any point, always ask your child two warm-up questions: 'What number does this line start at and end at?' and 'How much does ONE tick jump count by (+10 or +100)?'</li><li>When comparing two numbers, have your child cover the tens and ones with two fingers first so they look ONLY at the hundreds place—uncovering tens and ones one place at a time only if there is a tie!</li></ul>
+      <h3>Common Misconceptions &amp; Friendly Coaching Prompts</h3>
+      <table class="key-table">
+        <thead><tr><th>If Your Child Does This...</th><th>Try This Friendly Coaching Prompt</th></tr></thead>
+        <tbody>
+          <tr><td>Comparing the leftmost written digit without checking its place value (e.g., saying 89 &gt; 301 because 8 &gt; 3).</td><td>Write both numbers in a 3-column Hundreds-Tens-Ones box (0 hundreds 8 tens 9 ones vs. 3 hundreds 0 tens 1 one) or ask where 89 and 301 sit relative to 100 on a number line.</td></tr><tr><td>Getting tricked by swapped digits or zero tens (saying 609 = 690 or 609 &gt; 690 because 9 is at the end).</td><td>Ask: 'Both have 6 hundreds. Does 609 have any Ten-Rods? (0 tens!) How many Ten-Rods does 690 have? (9 tens = 90!)'</td></tr><tr><td>Reversing &lt; and &gt; symbols even when the child knows which number is bigger.</td><td>Have your child put TWO dots next to the bigger number and ONE dot next to the smaller number, then connect the dots—the wide mouth always opens to the bigger number!</td></tr><tr><td>Ordering Least-to-Greatest when the question asks for Greatest-to-Least (Item IP6).</td><td>Have your child underline 'LEAST to GREATEST' or 'GREATEST to LEAST' before writing the first number, and check that their 4 numbers match all 4 original blimps.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-box">
+      <div class="section-tag">Section 7B · Guided &amp; Independent Practice Complete Answer Key</div>
+      <table class="key-table">
+        <thead><tr><th>Item</th><th>Exact Answer &amp; Verification Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Guided #1</strong></td><td>(a) 1 tick jump counts by <strong>10</strong> · (b) Dot plotted on the <strong>4th tick after 200</strong> (1 tick left of 250) for <strong>240</strong>.</td></tr>
+          <tr><td><strong>Guided #2</strong></td><td><strong>573 &gt; 537</strong> · Tie-breaker place: <strong>Tens</strong> (7 tens &gt; 3 tens).</td></tr>
+          <tr><td><strong>Guided #3</strong></td><td><strong>609 &lt; 690</strong> (0 tens &lt; 9 tens).</td></tr>
+          <tr><td><strong>Guided #4</strong></td><td>Least to Greatest: <strong>194, 409, 419, 491</strong> (<code>194 &lt; 409 &lt; 419 &lt; 491</code>).</td></tr>
+          <tr><td><strong>Indep. #1</strong></td><td><strong>Blimp A (300)</strong> on the <strong>3rd tick</strong> after 0 · <strong>Blimp B (800)</strong> on the <strong>8th tick</strong> after 0.</td></tr>
+          <tr><td><strong>Indep. #2</strong></td><td><strong>Blimp C (720)</strong> on the <strong>2nd tick</strong> after 700 · <strong>Blimp D (790)</strong> on the <strong>9th tick</strong> after 700.</td></tr>
+          <tr><td><strong>Indep. #3</strong></td><td>Point P = <strong>460</strong> · Point Q = <strong>485</strong> (halfway between 480 and 490).</td></tr>
+          <tr><td><strong>Indep. #4</strong></td><td>(a) <code>845 &lt; 854</code> &nbsp;·&nbsp; (b) <code>99 &lt; 102</code> &nbsp;·&nbsp; (c) <code>300 + 70 + 6 = 376</code> &nbsp;·&nbsp; (d) <code>1,000 &gt; 989</code></td></tr>
+          <tr><td><strong>Indep. #5</strong></td><td>Least to Greatest: <strong>637, 673, 736, 763</strong> (<code>637 &lt; 673 &lt; 736 &lt; 763</code>).</td></tr>
+          <tr><td><strong>Indep. #6</strong></td><td>Greatest to Least: <strong>850, 805, 580, 508</strong> (<code>850 &gt; 805 &gt; 580 &gt; 508</code>).</td></tr>
+          <tr><td><strong>Indep. #7</strong></td><td>Check <strong>B (Blimp 365), C (Blimp 509), and E (Blimp 592)</strong>. Do <em>not</em> check A (348 &lt; 350) or D (604 &gt; 600).</td></tr>
+          <tr><td><strong>Indep. #8</strong></td><td><code>540 &gt; 504</code> ("five hundred forty" = <strong>540</strong>; "five hundred four" = <strong>504</strong>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-box">
+      <div class="section-tag">Section 7C · Apply/Explain Rubric &amp; Mystery Blimp Key</div>
+      <p><strong>True Comparison:</strong> <strong>89 &lt; 301</strong> (or <code>301 &gt; 89</code>)</p>
+      <p><strong>Sample Full-Credit Child Explanation:</strong> <em>"Captain Static is wrong! 89 is LESS than 301 (89 &lt; 301). The digit 8 in 89 is in the tens place (worth 80) and 89 has 0 hundreds, while the 3 in 301 is in the hundreds place (worth 300). On a number line, 89 comes before 100 and 301 is way past 300!"</em></p>
+      <p><strong>Parent Review Checklist:</strong></p>
+      <ul><li>&#9744; Identifies that Captain Static is wrong and writes 89 &lt; 301 (or 301 &gt; 89).</li><li>&#9744; Explains place value accurately: 89 has 0 hundreds (8 tens = 80), whereas 301 has 3 hundreds (300) — OR explains their relative positions on a number line.</li></ul>
+      <p><strong>Optional Mystery Blimp Key:</strong> <strong>468</strong> (Between 450 and 480 with tens digit 6 gives 460-469; ones digit &gt; 7 leaves 468 or 469; even number narrows it to 468!)</p>
+    </section>
+  </main>
+</body>
+</html>

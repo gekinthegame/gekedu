@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/math/m1-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "quarterMap": 1,
+  "sequenceIndex": 1,
+  "skillId": "g2.math.nso.read_write_1000",
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.1.1"]
+  },
+  "benchmarkText": "Read and write numbers from 0 to 1,000 using standard form, expanded form and word form.",
+  "title": "Skybridge Number Forge: Reading, Writing & Building Numbers to 1,000",
+  "world": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "mapTitle": "Skybridge City",
+    "guideName": "Nova",
+    "settingIntroForNonGamers": "Welcome to Skybridge City! Nova is a Skybridge Helper who keeps the city's rooftop bridges glowing. Inside the Skybridge Number Forge, helpers read Power Core Blueprints and pack energy blocks in groups of 100, 10, and 1 to build any number from 0 all the way to 1,000. You do not need to play the computer game first—everything you need to learn is right here!"
+  },
+  "pairedGame": {
+    "catalogNumber": 12,
+    "engineStyleId": "crane-forge-constructor",
+    "gameTitle": "Skybridge Number Forge (Part 1: Blueprints to 1,000)",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": [
+      {
+        "gameAction": "Sky-Crane drops 100-Flats, 10-Rods, and 1-Units onto the three Forge zones",
+        "printActivity": "Count labeled B&W base-ten flats, rods, and unit cubes or sketch shorthand blocks in the Hundreds/Tens/Ones Forge mat",
+        "deviceActivity": "Use keyboard/touch + and - step buttons on the Hundreds, Tens, and Ones Forge trays (no precision dragging required)"
+      },
+      {
+        "gameAction": "Blueprint screen displays a target charge in standard, expanded, or word form (including shuffled expanded form)",
+        "printActivity": "Read the Blueprint banner and write the matching standard digits, expanded sum, or hyphenated word form on wide ruled lines",
+        "deviceActivity": "Type digits or select/enter expanded parts and word form in accessible labeled fields"
+      },
+      {
+        "gameAction": "Zero-Tens Chute Guard alerts when 0 tens hold the middle place (such as 407 vs. 47)",
+        "printActivity": "Write 0 in the Tens box of the place-value chart so hundreds and ones stay in their true places",
+        "deviceActivity": "Place-value digit boxes highlight empty columns neutrally with text labels (never color alone)"
+      }
+    ]
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can read, build, and write any whole number from 0 to 1,000 in three ways: standard form (digits), expanded form (place-value sum), and word form (words).",
+      "prerequisiteReminders": [
+        "10 single ones cubes bundle together to make 1 ten-rod (10).",
+        "10 ten-rods bundle together to make 1 hundred-flat (100).",
+        "In a two-digit number like 47, the 4 means 4 tens (40) and the 7 means 7 ones (7)."
+      ],
+      "vocabulary": [
+        { "term": "Digit", "meaning": "Any single number symbol from 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9." },
+        { "term": "Place Value", "meaning": "How much a digit is worth based on where it sits (Thousands, Hundreds, Tens, or Ones)." },
+        { "term": "Standard Form", "meaning": "Writing a number with digits, such as 462." },
+        { "term": "Expanded Form", "meaning": "Writing a number as the sum of the value of each non-zero digit, such as 400 + 60 + 2." },
+        { "term": "Word Form", "meaning": "Writing a number using number words, such as four hundred sixty-two." }
+      ],
+      "materials": {
+        "print": "Pencil (optional: scissors to cut out the paper Skybridge Block Tokens at the bottom of Page 4, or dry beans/toothpicks/paper squares).",
+        "onDevice": "Keyboard or touch screen; all interactive block trays and answer boxes save automatically as a draft."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "How Nova's Skybridge Forge Builds Numbers to 1,000",
+      "explanations": [
+        {
+          "subheading": "1. Three Power Blocks & Four Places",
+          "body": "In the Forge, each block size matches a place: a Single Cube = 1 One, a Tall Rod of 10 cubes = 1 Ten (10), and a Flat Grid of 100 cubes = 1 Hundred (100). When Nova stacks 10 Hundred-Flats together, she reaches 10 hundreds = 1,000 (one thousand)!",
+          "labeledDiagram": {
+            "kind": "place-value-blocks-reference",
+            "blocks": [
+              { "label": "1 Hundred-Flat = 100 (10 tens)", "shape": "10x10-grid-square" },
+              { "label": "1 Ten-Rod = 10 (10 ones)", "shape": "1x10-segmented-rod" },
+              { "label": "1 One-Unit = 1", "shape": "1x1-cube" },
+              { "label": "10 Hundred-Flats = 1,000", "shape": "10-flats-bundle" }
+            ]
+          }
+        },
+        {
+          "subheading": "2. One Number, Three Ways to Write It",
+          "body": "Every number from 0 to 1,000 can be written in Standard Form (digits), Expanded Form (showing each place's value added together), and Word Form (how we say it aloud in words, without saying the word 'and')."
+        },
+        {
+          "subheading": "3. Word-Form Spelling Secrets",
+          "body": "Say the hundreds first, then read the tens and ones together: (a) Numbers from 21 to 99 with both tens and ones use a small dash called a hyphen: sixty-two, forty-eight. (b) Teen numbers (11 to 19) use one special word with no hyphen: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. (c) Never put the word 'and' inside a whole number: 407 is 'four hundred seven' (save 'and' for decimals in later grades!)."
+        }
+      ],
+      "wordBankReference": {
+        "onesAndTeens": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+        "tens": ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+        "largeUnits": ["hundred", "one thousand"]
+      }
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: All Three Places Have Blocks (462)",
+        "scenario": "Nova's Forge holds 4 Hundred-Flats, 6 Ten-Rods, and 2 One-Units.",
+        "visual": { "kind": "base-ten-diagram", "hundreds": 4, "tens": 6, "ones": 2 },
+        "steps": [
+          "Count each place's value: 4 hundreds = 400, 6 tens = 60, and 2 ones = 2.",
+          "Standard form puts each digit in its place from left to right: 462.",
+          "Expanded form adds the value of each digit: 400 + 60 + 2.",
+          "Word form reads hundreds first, then hyphenates tens and ones: four hundred sixty-two."
+        ],
+        "whyItWorks": "The 6 is in the tens place, so it means 60, not 6. Every place tells us what block size that digit counts."
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: Zero Holds a Place! (407 vs. 47)",
+        "scenario": "A Skybridge Blueprint shows 4 Hundred-Flats, 0 Ten-Rods, and 7 One-Units.",
+        "visual": { "kind": "base-ten-diagram", "hundreds": 4, "tens": 0, "ones": 7 },
+        "steps": [
+          "Write each count in the place-value chart: Hundreds = 4, Tens = 0, Ones = 7 -> Standard form is 407.",
+          "In expanded form, 0 tens add nothing, so we write 400 + 7.",
+          "In word form, we skip saying zero tens and write: four hundred seven."
+        ],
+        "whyItWorks": "If we forgot the 0 in standard form and wrote 47, the 4 would slide into the tens place and become 40 instead of 400! Zero protects the tens place."
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: Zero, Teen Numbers (518), and One Thousand (1,000)",
+        "scenario": "Special numbers at the edges and middle of the Forge:",
+        "steps": [
+          "Empty Forge tray (no blocks at all): Standard = 0, Expanded = 0, Word = zero.",
+          "5 Hundred-Flats, 1 Ten-Rod, and 8 One-Units: 1 ten + 8 ones make 18 (eighteen). Standard = 518, Expanded = 500 + 10 + 8, Word = five hundred eighteen (no hyphen in eighteen!).",
+          "10 Hundred-Flats stacked together: 10 hundreds make 1 thousand. Standard = 1,000, Expanded = 1,000, Word = one thousand."
+        ],
+        "whyItWorks": "Checking whether the last two digits are 11-19 (one teen word) or 21-99 (hyphenated tens-ones) keeps word form clear every time."
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m1-l01-gp1",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "scaffoldLevel": "high",
+        "prompt": "Count the Forge blocks in the diagram (3 Hundred-Flats, 5 Ten-Rods, 4 One-Units). Fill in the place-value chart, then write all three forms.",
+        "visual": { "kind": "base-ten-diagram", "hundreds": 3, "tens": 5, "ones": 4 },
+        "hint": "Step 1: Write 3 in Hundreds, 5 in Tens, 4 in Ones. Step 2: 3 hundreds = 300, 5 tens = 50, 4 ones = 4. Step 3: Use the Word Bank—remember 'forty' has no u, and 'fifty-four' uses a hyphen!",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form (digits)", "inputKind": "integer" },
+            { "fieldId": "expanded", "label": "Expanded form", "inputKind": "expression-sum" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text-with-word-bank" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-gp2",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "scaffoldLevel": "medium",
+        "prompt": "Nova's Blueprint reads: \"six hundred nine\". Build or sketch this number, then write its standard form and expanded form.",
+        "hint": "Listen for the tens place: 'six hundred nine' has 6 hundreds and 9 ones, with 0 tens in the middle!",
+        "deviceControl": {
+          "type": "forge-builder-and-fields",
+          "builderPlaces": ["hundreds", "tens", "ones"],
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "expanded", "label": "Expanded form", "inputKind": "expression-sum" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-gp3",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "scaffoldLevel": "light",
+        "prompt": "Watch out—Captain Static scrambled the order of this expanded Blueprint! Read the values carefully: 40 + 700 + 2. Write the number in standard form and word form.",
+        "hint": "Look at how much each part is worth, not which number came first: which part shows hundreds?",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text-with-word-bank" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-gp4",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "scaffoldLevel": "minimal",
+        "prompt": "Teen vs. Tens Check! Look at 814 and 840. Write 814 in word form, and write 840 in expanded form.",
+        "hint": "Compare 14 (1 ten and 4 ones) with 40 (4 tens and 0 ones).",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "word814", "label": "814 in word form", "inputKind": "text-with-word-bank" },
+            { "fieldId": "expanded840", "label": "840 in expanded form", "inputKind": "expression-sum" }
+          ]
+        }
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m1-l01-ip1",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Power Core #1 shows 2 Hundred-Flats, 7 Ten-Rods, and 6 One-Units. Write this number in standard form, expanded form, and word form.",
+        "visual": { "kind": "base-ten-diagram", "hundreds": 2, "tens": 7, "ones": 6 },
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "expanded", "label": "Expanded form", "inputKind": "expression-sum" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-ip2",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Power Core #2 shows 5 Hundred-Flats, 0 Ten-Rods, and 3 One-Units. Write this number in standard form and word form.",
+        "visual": { "kind": "base-ten-diagram", "hundreds": 5, "tens": 0, "ones": 3 },
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-ip3",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Small-Number Forge Check: (a) Tray A is completely empty—write its number in standard form and word form. (b) Tray B has 0 Hundred-Flats, 6 Ten-Rods, and 8 One-Units—write its number in standard form, expanded form, and word form.",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "trayAStandard", "label": "(a) Tray A standard form", "inputKind": "integer" },
+            { "fieldId": "trayAWord", "label": "(a) Tray A word form", "inputKind": "text" },
+            { "fieldId": "trayBStandard", "label": "(b) Tray B standard form", "inputKind": "integer" },
+            { "fieldId": "trayBExpanded", "label": "(b) Tray B expanded form", "inputKind": "expression-sum" },
+            { "fieldId": "trayBWord", "label": "(b) Tray B word form", "inputKind": "text" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-ip4",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Read the Blueprint words: \"three hundred nineteen\". Write this number in standard form and expanded form.",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "expanded", "label": "Expanded form", "inputKind": "expression-sum" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-ip5",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Which standard-form number matches \"nine hundred fifty\"?",
+        "options": ["905", "950", "95", "590"],
+        "deviceControl": { "type": "single-choice", "optionLabels": ["A", "B", "C", "D"] }
+      },
+      {
+        "itemId": "m1-l01-ip6",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Unscramble this expanded Blueprint: 6 + 900 + 30. Write the number in standard form and word form.",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-ip7",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Look at the standard-form number 708. Write 708 in expanded form and in word form.",
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "expanded", "label": "Expanded form", "inputKind": "expression-sum" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text" }
+          ]
+        }
+      },
+      {
+        "itemId": "m1-l01-ip8",
+        "standardCode": "math/MA.2.NSO.1.1",
+        "skillId": "g2.math.nso.read_write_1000",
+        "prompt": "Full Spire Charge! Nova stacks 10 Hundred-Flats onto the Skybridge Spire (counting by hundreds: 100, 200, 300, ..., 10 hundreds). Write the total number in standard form and word form.",
+        "visual": { "kind": "ten-hundreds-spire", "hundreds": 10 },
+        "deviceControl": {
+          "type": "multi-field",
+          "fields": [
+            { "fieldId": "standard", "label": "Standard form", "inputKind": "integer" },
+            { "fieldId": "word", "label": "Word form", "inputKind": "text" }
+          ]
+        }
+      }
+    ],
+    "applyAndExplain": {
+      "itemId": "m1-l01-ae1",
+      "standardCode": "math/MA.2.NSO.1.1",
+      "habitCodes": ["math/MA.K12.MTR.4.1", "math/MA.K12.MTR.6.1"],
+      "prompt": "Spot the Mistake & Explain: A helper bot read the Blueprint \"eight hundred five\" and typed 85 into the Skybridge Forge. (1) Explain why 85 is NOT eight hundred five. (2) Write \"eight hundred five\" correctly in both standard form and expanded form.",
+      "reviewMode": "parent-reviewed-with-auto-fields",
+      "deviceControl": {
+        "type": "multi-field",
+        "fields": [
+          { "fieldId": "correctStandard", "label": "Correct standard form", "inputKind": "integer" },
+          { "fieldId": "correctExpanded", "label": "Correct expanded form", "inputKind": "expression-sum" },
+          { "fieldId": "explanation", "label": "Explain why 85 is wrong and what the 0 does", "inputKind": "multiline-text" }
+        ]
+      },
+      "optionalExtension": {
+        "itemId": "m1-l01-ext1",
+        "title": "Optional Skybridge Riddle Challenge",
+        "prompt": "Solve Nova's Mystery Blueprint: \"My number has 3 digits. My tens digit is 0. My hundreds digit is double 4. My ones digit is 1 less than 8.\" Write the mystery number in standard, expanded, and word form!"
+      }
+    }
+  }
+}

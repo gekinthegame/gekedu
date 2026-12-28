@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "gameId": "space-adventures-comet-dash",
+  "themeId": "space-adventures",
+  "version": 1,
+  "title": "Starhop Comet Dash",
+  "category": "adventure",
+  "requiresAccuracyReview": false,
+  "dependencies": {
+    "themeId": "space-adventures",
+    "themeVersion": 1,
+    "themeManifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356",
+    "sharedGamePackId": "shared-game-hud-svgs",
+    "sharedGameVersion": 1,
+    "sharedGameManifestSha256": "10e16b650c36485e9da484a9342df988d3eec8fbc90f668a941df2d96f6f6add"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "stardome-launch-deck",
+      "title": "Stage 1: Star-Dome Launch Deck",
+      "backdrop": "stage1",
+      "storyIntro": "Glowing star-gates are drifting across the Launch Deck! Work through each mission question with Cosmo to chart the star path!",
+      "calmStoryIntro": "Glowing star-gates are docked along the Launch Deck! Work through each mission question calmly with Cosmo to chart the star path!"
+    },
+    {
+      "stage": 2,
+      "id": "pastel-asteroid-ribbon",
+      "title": "Stage 2: Pastel Asteroid Ribbon",
+      "backdrop": "stage2",
+      "storyIntro": "Out along the Pastel Asteroid Ribbon! Twinkling starlight ahead—keep solving each star clue together with Cosmo!",
+      "calmStoryIntro": "Welcome to the Pastel Asteroid Ribbon! Take your time with Cosmo as you solve the next set of star clues!"
+    },
+    {
+      "stage": 3,
+      "id": "ringed-starlight-spire-boss",
+      "title": "Stage 3: Orbit the Spinning Ring-Comet",
+      "backdrop": "stage3Boss",
+      "storyIntro": "Whoa! Playful Orbit the Spinning Ring-Comet is whirling around the Starlight Spire! Finish the final questions together to steady its golden ring!",
+      "calmStoryIntro": "Playful Orbit the Spinning Ring-Comet is waiting at the Starlight Spire! Work through the final questions calmly to steady its golden ring!",
+      "victoryText": "Out of this world! Every star-beacon is shining bright, and Orbit the Ring-Comet is beaming under a cosmic rainbow!"
+    }
+  ],
+  "celebration": {
+    "motion": "peak-burst",
+    "reducedMotion": "boss-victory.png"
+  },
+  "audio": {},
+  "sources": [],
+  "provenance": {
+    "illustrations": "original-generated",
+    "vectors": "original-svg",
+    "licensedIp": false,
+    "studentDataIncluded": false
+  },
+  "assets": {
+    "stage1": {
+      "path": "stage-1.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 117174,
+      "alt": "Stage 1 sunlit Starhop observatory launch terrace framed by moon-flower planters, pastel pennants, and brass star-compasses beneath a wide open pastel starry sky.",
+      "sha256": "9ff6e2a77b4bdb520cbe44843679fd569951a793138acbd5115226bbe7ea1c14"
+    },
+    "stage2": {
+      "path": "stage-2.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 98352,
+      "alt": "Stage 2 pastel asteroid ribbon space lane framed by friendly rounded mini planetoids, crystal star-buoys, and soft nebula clouds with a wide open starry sky center.",
+      "sha256": "f015eb6676cf8fd5bebf86f5c4f0c59400c9c35fe33a47c99d7836d39243ea05"
+    },
+    "stage3Boss": {
+      "path": "stage-3-boss.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 134014,
+      "alt": "Stage 3 twilight-aurora Starlight Spire boss arena flanked by twin glowing beacon towers and distant ringed planets with a wide open aurora sky center.",
+      "sha256": "7c38408dc386753f43f026a0589a7b699b640b8b33e60995d0de2027a03fa795"
+    },
+    "guideMove1": {
+      "path": "guide-move-1.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 175631,
+      "alt": "Cosmo the kid astronaut in a clear round space helmet and blue-teal-coral spacesuit with a golden chest star running right in stride frame one with empty gloved hands.",
+      "sha256": "769685b17d79f4b980419d456abdf62a8a63072732f5d3cf8234b5a1d1e2cf5f"
+    },
+    "guideMove2": {
+      "path": "guide-move-2.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 194052,
+      "alt": "Cosmo the kid astronaut running right in opposite-stride frame two with lifted near knee, reversed arm swing, joyful grin, and empty gloved hands.",
+      "sha256": "365e898821c3c013afeb631f3a63e834c8b6d053a133981b568cd30fb6192dfe"
+    },
+    "guideDash": {
+      "path": "guide-dash.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 208364,
+      "alt": "Cosmo soaring forward to the right in a playful zero-gravity glide with empty gloved hands, golden star sparkles, and soft aqua starlight wisps behind the boots.",
+      "sha256": "ae8a387ef02fca9ce78c0669fadc74fd9f67ea91ffdcb7450008e2a40d495b4a"
+    },
+    "bossIdle": {
+      "path": "boss-idle.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 277489,
+      "alt": "Orbit the Spinning Ring-Comet: a plump glowing aqua-and-gold cartoon comet mascot with starry eyes, two stubby stardust arms propped on its tilted golden hula-ring, and a swirling aqua-lavender tail tuft.",
+      "sha256": "0d04a3f25c0761a763dcf5c4ff97616e3886300ab183788625050374a7ea581e"
+    },
+    "bossHit": {
+      "path": "boss-hit.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 295280,
+      "alt": "Orbit the Spinning Ring-Comet wobbling in comical tickled surprise with tilted golden ring, wide starry eyes, two stubby arms flung wide, and golden star sparkles.",
+      "sha256": "ea90e661c9bf88509f0cac88910e50ecbf867b4e6f0b867ac4f3737b4e483a13"
+    },
+    "bossVictory": {
+      "path": "boss-victory.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 299303,
+      "alt": "Orbit the Spinning Ring-Comet calm and beaming with happy crescent eyes, two raised cheering stardust arms, gleaming golden ring, and a pastel aurora-rainbow crown (Calm Mode static finale).",
+      "sha256": "5a6e554d8a77373736089230e04f2e0dcce565f3cf6013d2aec09f64366d9c80"
+    },
+    "carrier": {
+      "path": "carrier.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1040,
+      "alt": "Glowing indigo, teal, and gold Starhop Explorers star-gate answer ring.",
+      "sha256": "117f7aff2ef8f80fc245af49f5dd5e6804bc22209c36b5cdda42677d861208eb"
+    },
+    "obstacle": {
+      "path": "obstacle.svg",
+      "mimeType": "image/svg+xml",
+      "width": 96,
+      "height": 96,
+      "bytes": 897,
+      "alt": "Playful drifting pastel space pebble obstacle with tiny star sparkle (hidden in Calm Mode).",
+      "sha256": "26dd576f8c2c3f65a95de7803e29a4b2294a353048f9eba4c1ba38640699736f"
+    },
+    "trophyBadge": {
+      "path": "trophy-badge.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1074,
+      "alt": "Golden Starhop Comet Dash Stage 3 champion ringed-comet star medallion.",
+      "sha256": "9d6d8a068e13cb4519822fd112ae9292dce9b7e8669271e4bd5607ae77129cb4"
+    }
+  }
+}

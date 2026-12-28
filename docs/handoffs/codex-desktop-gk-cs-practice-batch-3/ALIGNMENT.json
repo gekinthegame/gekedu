@@ -1,0 +1,330 @@
+{
+  "format": 1,
+  "request": 3841,
+  "batch": 3,
+  "apply": false,
+  "game": null,
+  "stages": [],
+  "proposedStages": [
+    {
+      "name": "practice",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "pool": "practice-1",
+            "count": 1
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-1",
+            "count": 3
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "updatedMap": {
+    "clock": 3846,
+    "path": "docs/handoffs/ag-gk-games-batch-2/GRADE_K_GAME_MAP.json",
+    "sha256": "59f6fe31c1ec538bd41a412c8d4d795a963e47d3cfee8b573f52d59f1fc11dca"
+  },
+  "map": {
+    "clock": 3824,
+    "path": "docs/handoffs/ag-gk-game-map-130/GRADE_K_GAME_MAP.json",
+    "sha256": "4a6645d6dc2472bdbfb45348612093b24ee0c269035fab2ea49885abcf5d473e"
+  },
+  "standards": {
+    "path": "docs/handoffs/claude-gk-cs-scope-freeze-2/candidate/inputs/standards/grade-k/computer-science-standards.json",
+    "sha256": "3ad5eb3977dc690774c65c29b1e5354a73262d4987259ca9dd90d49e0be98285"
+  },
+  "note": "Game hashes are observations for tests only. Recheck after any lesson or bundle revision. No lesson or release approval.",
+  "lessons": [
+    {
+      "lessonId": "grade-k/computer-science/m1-l01",
+      "title": "Sprocket Lab Parts: Screen, Keyboard, Mouse and More",
+      "standard": "computer-science/SC.K.CO.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m1-l01-freeze-3/candidate/content/lessons/grade-k/computer-science/m1-l01/v1",
+      "sourceIdentity": "6724772f77768640e33eef8c69ec94eba6dcc546efd17e61eb143db0679eee3b",
+      "sourcePacketDigest": "0dbcd7c52e5855a1b965b71cba7f05377686d7e1076fa1d12381388fed6152ba",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-garden-seed-counter",
+      "observedManifest": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "alsoTestedManifest": "1287a2d1b93ffd738f02bb99da3ec826d1fdabcd2e40a9fb9351480192c6197d",
+      "bank": {
+        "file": "private-practice/m1-l01.json",
+        "sha256": "130c9aa934ca826fa9baffed4a7daf4123c7a8b1095aa0d678739d5ce9e4e2d4"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 109,
+        "label": 15,
+        "answer": 15,
+        "explanation": 60
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l02",
+      "title": "See It, Hear It, Touch It: Computer Parts and Our Senses",
+      "standard": "computer-science/SC.K.CO.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m1-l01-l03-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l02/v1",
+      "sourceIdentity": "8ad329b50e3b643ad2b4c053c74dd33f531aa2ff127d8642bc7f2b8bb0834090",
+      "sourcePacketDigest": "3f7aa25d0a7a841e9e7bf02817b62a257b8b164b12a96c5851550f0c731917dc",
+      "sourceReviewAtAudit": "content pass",
+      "bundleId": "k-story-train-station",
+      "observedManifest": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "alsoTestedManifest": "0da85d9bc4695f5bc00b726bcb84fa668724e70d056d86da5774f644e221ebdc",
+      "bank": {
+        "file": "private-practice/m1-l02.json",
+        "sha256": "4000680e9edf8ca641e4aa6fc7fbeb9cf60aff72c636162b90eee7074465add9"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 104,
+        "label": 16,
+        "answer": 16,
+        "explanation": 52
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l03",
+      "title": "Little Pictures, Big Meanings: What Icons Tell Us",
+      "standard": "computer-science/SC.K.CO.1.6",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m1-l01-l03-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l03/v1",
+      "sourceIdentity": "5fad667f8e8a6dc88b04168f9335313310ddfdb7701c530cba53672884df9505",
+      "sourcePacketDigest": "3f7aa25d0a7a841e9e7bf02817b62a257b8b164b12a96c5851550f0c731917dc",
+      "sourceReviewAtAudit": "content pass",
+      "bundleId": "k-skyline-star-sorter",
+      "observedManifest": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "alsoTestedManifest": "4d475e1ec2345401642f69d6fb79f287d8074e67d3f170266b527a400e555f4e",
+      "bank": {
+        "file": "private-practice/m1-l03.json",
+        "sha256": "8fdb57cc193783dc2a79e4fa3582ed51522b5f17eccaaa48fe9bc11890d23ade"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 102,
+        "label": 19,
+        "answer": 19,
+        "explanation": 68
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l04",
+      "title": "Gentle Hands: Taking Care of Devices",
+      "standard": "computer-science/SC.K.CO.1.7",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m1-l04-l06-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l04/v1",
+      "sourceIdentity": "55a7476fe1e08e0ee0805d716cc256912ffe40aec0d64f681769395f9c8799fb",
+      "sourcePacketDigest": "c96d88a0583eaa4a993b5fbaac274cf2c059d8b4451d97092c05df75ab61783d",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-train-car-builder",
+      "observedManifest": "90422425349c653f2df340922154a0bde0512c24f09309d8b55bff571e59d0cd",
+      "alsoTestedManifest": null,
+      "bank": {
+        "file": "private-practice/m1-l04.json",
+        "sha256": "fb5886b9f7c86405aec1cd42c13b5e0486dccf474fa192d0e9cfdeda42f4cbbe"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 104,
+        "label": 18,
+        "answer": 18,
+        "explanation": 68
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l05",
+      "title": "Find the Letters: Cat, Dog and Other Short Words on the Keyboard",
+      "standard": "computer-science/SC.K.CO.1.5",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m1-l04-l06-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l05/v1",
+      "sourceIdentity": "13f9586dafddca354bda26f445f44ba2e694b0b0f6557527e4bd6cb85773b9bf",
+      "sourcePacketDigest": "c96d88a0583eaa4a993b5fbaac274cf2c059d8b4451d97092c05df75ab61783d",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-reef-treasure-dive",
+      "observedManifest": "87bf26a05138c68edf11abf6b392f998cd4b4d773d39e77dce2f77283d281dee",
+      "alsoTestedManifest": null,
+      "bank": {
+        "file": "private-practice/m1-l05.json",
+        "sha256": "ef927957838814946afd143093e8b5eccc7fac7ceaee2c8588e14c0656be6c78"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 90,
+        "label": 9,
+        "answer": 9,
+        "explanation": 63
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l06",
+      "title": "Technology All Around: Tools We Use Every Day",
+      "standard": "computer-science/SC.K.TI.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m1-l04-l06-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l06/v1",
+      "sourceIdentity": "d94081ffa8a22b2647dd297c341cdf6adc4036da3bb54ab86db6a8082eff668b",
+      "sourcePacketDigest": "c96d88a0583eaa4a993b5fbaac274cf2c059d8b4451d97092c05df75ab61783d",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-rocket-star-hop",
+      "observedManifest": "c62ab578e750e210efca4780d08eec90af68891eb7904624908d93e60f472c5b",
+      "alsoTestedManifest": null,
+      "bank": {
+        "file": "private-practice/m1-l06.json",
+        "sha256": "b6f7d041942fa8f9ec2ebba6d8a878a6b11f1e910ba987d9b4c9fc900a1724cc"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 89,
+        "label": 18,
+        "answer": 18,
+        "explanation": 60
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    }
+  ]
+}

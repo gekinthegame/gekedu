@@ -1,0 +1,941 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/social-studies/m4-l07",
+  "version": 1,
+  "grade": 1,
+  "subject": "social-studies",
+  "map": 4,
+  "position": 7,
+  "title": "What Does the Calendar Remember?",
+  "skillId": "g1.social-studies.a.celebrations_and_national_holidays",
+  "standard": "social-studies/SS.1.A.2.3",
+  "prerequisites": [
+    "social-studies/SS.1.A.2.1",
+    "social-studies/SS.1.A.2.4"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Read with a helper or listen. Use a voice, a drawing, pointing or another way to share an idea. You may take a break."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can tell who or what a national holiday or celebration honors."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A celebration can keep a story alive. On July 4, Independence Day, people remember the United States declaring independence. Constitution Day marks the signing of the U.S. Constitution."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Martin Luther King Jr. Day honors his work for equal rights. Some people help others that day. During Hispanic Heritage Month people celebrate the histories, cultures and work of Hispanic Americans. It lasts a month."
+      },
+      {
+        "id": "teach-3",
+        "kind": "text",
+        "text": "Veterans Day honors all who served in the U.S. military. Memorial Day honors those who died while serving. People can remember brave acts and thank others in different ways."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper sees two cards. One thanks all who served, including veterans who are here to read it. That fits Veterans Day. The other remembers those who died in service. That fits Memorial Day."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "At a book display, Beeper learns about the work of Hispanic American writers. He connects the display to Hispanic Heritage Month. Their books help keep stories alive."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which day marks declaring independence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o2",
+            "label": "Constitution Day"
+          },
+          {
+            "id": "o3",
+            "label": "Martin Luther King Jr. Day"
+          }
+        ]
+      },
+      "hint": "Look for the word independence."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "A class wants to thank all military veterans. Which day fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o3",
+            "label": "Martin Luther King Jr. Day"
+          }
+        ]
+      },
+      "hint": "Who is thanked for service?"
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Which day remembers signing the Constitution?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Martin Luther King Jr. Day"
+          },
+          {
+            "id": "o2",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o3",
+            "label": "Constitution Day"
+          }
+        ]
+      },
+      "hint": "Which document was signed?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Students read about Dr. King’s work for equal rights. Which holiday honors him?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o3",
+            "label": "Martin Luther King Jr. Day"
+          }
+        ]
+      },
+      "hint": "Who is remembered for equal rights?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Which day honors a peaceful civil rights leader?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o2",
+            "label": "Martin Luther King Jr. Day"
+          },
+          {
+            "id": "o3",
+            "label": "Constitution Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Families honor those who died while serving in the military. Which day has this special focus?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Martin Luther King Jr. Day"
+          },
+          {
+            "id": "o3",
+            "label": "Veterans Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Which celebration honors Hispanic American history and culture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o2",
+            "label": "Hispanic Heritage Month"
+          },
+          {
+            "id": "o3",
+            "label": "Constitution Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Which day thanks all who served in the military?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Which day remembers people who died while serving?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which day remembers signing the country’s Constitution?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o2",
+            "label": "Hispanic Heritage Month"
+          },
+          {
+            "id": "o3",
+            "label": "Constitution Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Which celebration honors the work of Hispanic Americans across a whole month?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Which holiday is also called the Fourth of July?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o2",
+            "label": "Constitution Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make two calendar cards or say what would go on them. Choose a national holiday and a different holiday or celebration. Name who or what each honors. Tell how a story, picture or activity could help people remember.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l07-1",
+      "type": "choose-one",
+      "prompt": "Which holiday honors Dr. King?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Martin Luther King Jr. Day"
+          },
+          {
+            "id": "o3",
+            "label": "Independence Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-2",
+      "type": "choose-one",
+      "prompt": "What does Veterans Day honor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Our country declaring independence"
+          },
+          {
+            "id": "o2",
+            "label": "Signing our Constitution"
+          },
+          {
+            "id": "o3",
+            "label": "All who served in our military"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-3",
+      "type": "choose-one",
+      "prompt": "Which day includes thanks for living veterans?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Martin Luther King Jr. Day"
+          },
+          {
+            "id": "o3",
+            "label": "Independence Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-4",
+      "type": "choose-one",
+      "prompt": "What does Constitution Day honor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Signing our Constitution"
+          },
+          {
+            "id": "o2",
+            "label": "All who served in our military"
+          },
+          {
+            "id": "o3",
+            "label": "Our country declaring independence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-5",
+      "type": "choose-one",
+      "prompt": "Which holiday falls on July 4?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Martin Luther King Jr. Day"
+          },
+          {
+            "id": "o2",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o3",
+            "label": "Independence Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-6",
+      "type": "choose-one",
+      "prompt": "What does Independence Day honor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "All who served in our military"
+          },
+          {
+            "id": "o2",
+            "label": "Our country declaring independence"
+          },
+          {
+            "id": "o3",
+            "label": "Signing our Constitution"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-7",
+      "type": "choose-one",
+      "prompt": "Which day is set aside for those who died in military service?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Hispanic Heritage Month"
+          },
+          {
+            "id": "o3",
+            "label": "Constitution Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-8",
+      "type": "choose-one",
+      "prompt": "Which day recalls a signing in U.S. history?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Constitution Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-9",
+      "type": "choose-one",
+      "prompt": "Which label fits Martin Luther King Jr. Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A civil rights leader’s work"
+          },
+          {
+            "id": "o2",
+            "label": "Those who died in military service"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic American heritage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-10",
+      "type": "choose-one",
+      "prompt": "Which label fits Memorial Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hispanic American heritage"
+          },
+          {
+            "id": "o2",
+            "label": "Those who died in military service"
+          },
+          {
+            "id": "o3",
+            "label": "A civil rights leader’s work"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-11",
+      "type": "choose-one",
+      "prompt": "Which label fits Hispanic Heritage Month?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Those who died in military service"
+          },
+          {
+            "id": "o2",
+            "label": "A civil rights leader’s work"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic American heritage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-12",
+      "type": "choose-one",
+      "prompt": "Which celebration features the cultures of Hispanic Americans?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Constitution Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-13",
+      "type": "choose-one",
+      "prompt": "Which story belongs on a card for Veterans Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The Declaration of Independence"
+          },
+          {
+            "id": "o2",
+            "label": "Veterans who served our country"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Americans’ contributions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-14",
+      "type": "choose-one",
+      "prompt": "Which day can include service projects in honor of a civil rights leader?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o3",
+            "label": "Martin Luther King Jr. Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-15",
+      "type": "choose-one",
+      "prompt": "Which story belongs on a card for Hispanic Heritage Month?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans who served our country"
+          },
+          {
+            "id": "o2",
+            "label": "The Declaration of Independence"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Americans’ contributions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-16",
+      "type": "choose-one",
+      "prompt": "Which story belongs on a card for Independence Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hispanic Americans’ contributions"
+          },
+          {
+            "id": "o2",
+            "label": "The Declaration of Independence"
+          },
+          {
+            "id": "o3",
+            "label": "Veterans who served our country"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-17",
+      "type": "choose-one",
+      "prompt": "Which holiday focuses on remembering those who died in military service?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o2",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o3",
+            "label": "Martin Luther King Jr. Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-18",
+      "type": "choose-one",
+      "prompt": "Which honors everyone who served in the military, living and dead?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Veterans Day"
+          },
+          {
+            "id": "o2",
+            "label": "Memorial Day"
+          },
+          {
+            "id": "o3",
+            "label": "Martin Luther King Jr. Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-19",
+      "type": "choose-one",
+      "prompt": "Which day honors the signing of our basic plan for government?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o2",
+            "label": "Constitution Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-20",
+      "type": "choose-one",
+      "prompt": "Which celebration lasts a month and honors Hispanic heritage?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hispanic Heritage Month"
+          },
+          {
+            "id": "o2",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o3",
+            "label": "Constitution Day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-21",
+      "type": "choose-one",
+      "prompt": "Which day is tied to the Declaration of Independence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Constitution Day"
+          },
+          {
+            "id": "o2",
+            "label": "Independence Day"
+          },
+          {
+            "id": "o3",
+            "label": "Hispanic Heritage Month"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-22",
+      "type": "choose-one",
+      "prompt": "What do people remember during Martin Luther King Jr. Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "People who died while serving"
+          },
+          {
+            "id": "o2",
+            "label": "The signing of a plan for government"
+          },
+          {
+            "id": "o3",
+            "label": "King’s work for equality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-23",
+      "type": "choose-one",
+      "prompt": "What do people remember during Constitution Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The signing of a plan for government"
+          },
+          {
+            "id": "o2",
+            "label": "King’s work for equality"
+          },
+          {
+            "id": "o3",
+            "label": "People who died while serving"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l07-24",
+      "type": "choose-one",
+      "prompt": "What do people remember during Memorial Day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "King’s work for equality"
+          },
+          {
+            "id": "o2",
+            "label": "The signing of a plan for government"
+          },
+          {
+            "id": "o3",
+            "label": "People who died while serving"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "people-and-events": [
+      "check-m4-l07-1",
+      "check-m4-l07-2",
+      "check-m4-l07-3",
+      "check-m4-l07-4",
+      "check-m4-l07-5",
+      "check-m4-l07-6"
+    ],
+    "service": [
+      "check-m4-l07-7",
+      "check-m4-l07-8",
+      "check-m4-l07-9",
+      "check-m4-l07-10",
+      "check-m4-l07-11",
+      "check-m4-l07-12"
+    ],
+    "heritage": [
+      "check-m4-l07-13",
+      "check-m4-l07-14",
+      "check-m4-l07-15",
+      "check-m4-l07-16",
+      "check-m4-l07-17",
+      "check-m4-l07-18"
+    ],
+    "remembrance": [
+      "check-m4-l07-19",
+      "check-m4-l07-20",
+      "check-m4-l07-21",
+      "check-m4-l07-22",
+      "check-m4-l07-23",
+      "check-m4-l07-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "people-and-events",
+          "count": 2
+        },
+        {
+          "pool": "service",
+          "count": 2
+        },
+        {
+          "pool": "heritage",
+          "count": 2
+        },
+        {
+          "pool": "remembrance",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "people-and-events",
+          "count": 1
+        },
+        {
+          "pool": "service",
+          "count": 1
+        },
+        {
+          "pool": "heritage",
+          "count": 1
+        },
+        {
+          "pool": "remembrance",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

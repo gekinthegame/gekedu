@@ -1,0 +1,503 @@
+READING SHEET   grade-1/spanish/m1-l05 version 1   "Simón dice: Following Two-Step Directions"
+folder identity (SHA-256): 30f815b961234954d8bcca2395811883fc6aaa819a6ff87f020925b893032ba6
+standard: spanish/WL.K12.NM.1.6   Follow short, simple directions.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 36, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 8 (choose-one 8)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: I can follow two short Spanish directions in order.
+  goal / goal-2 [text]: Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places.
+  teach / teach-1 [text]: Draw three cards, a sun with rays, a crescent moon and a flower. Put all three in reach. A helper can move them for you.
+  teach / teach-2 [text]: Listen for an action and a picture on each side of y luego. In our game every turn counts.
+  teach / word-1 [vocabulary]: mira [MEE-rah]: look at
+  teach / word-2 [vocabulary]: toca [TOH-kah]: touch
+  teach / word-3 [vocabulary]: señala [seh-NYAH-lah]: point to
+  teach / word-4 [vocabulary]: el sol [ehl SOHL]: the sun
+  teach / word-5 [vocabulary]: la luna [lah LOO-nah]: the moon
+  teach / word-6 [vocabulary]: la flor [lah FLOHR]: the flower
+  teach / word-7 [vocabulary]: y luego [ee LWEH-goh]: and then
+  teach / word-8 [vocabulary]: Simón dice [see-MOHN DEE-seh]: Simon says
+  worked / worked-1 [step]: Mateo hears “Mira el sol y luego toca la flor.” He looks at the sun first. Then he touches the flower.
+  worked / worked-2 [step]: Now switch the actions. Toca el sol y luego mira la flor means touch the sun and then look at the flower.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: Which move is this? “señala”
+  hint: Find one action on each side of y luego.
+  data: {"options":[{"id":"o1","label":"touch"},{"id":"o2","label":"look"},{"id":"o3","label":"point"}]}
+  answer rule: point
+  explanation: “señala” pairs with “point”.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: Which move is this? “toca”
+  hint: Find one action on each side of y luego.
+  data: {"options":[{"id":"o1","label":"touch"},{"id":"o2","label":"look"},{"id":"o3","label":"point"}]}
+  answer rule: touch
+  explanation: “toca” pairs with “touch”.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: Choose a picture. “la luna”
+  hint: Find one action on each side of y luego.
+  data: {"options":[{"id":"o1","label":"flower"},{"id":"o2","label":"moon"},{"id":"o3","label":"sun"}]}
+  answer rule: moon
+  explanation: “la luna” pairs with “moon”.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: Choose a picture. “la flor”
+  hint: Find one action on each side of y luego.
+  data: {"options":[{"id":"o1","label":"flower"},{"id":"o2","label":"moon"},{"id":"o3","label":"sun"}]}
+  answer rule: flower
+  explanation: “la flor” pairs with “flower”.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: Choose a picture. “el sol”
+  data: {"options":[{"id":"o1","label":"moon"},{"id":"o2","label":"sun"},{"id":"o3","label":"flower"}]}
+  answer rule: sun
+  explanation: “el sol” pairs with “sun”.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: Which move is this? “mira”
+  data: {"options":[{"id":"o1","label":"point"},{"id":"o2","label":"touch"},{"id":"o3","label":"look"}]}
+  answer rule: look
+  explanation: “mira” pairs with “look”.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Find the whole action. “Toca la flor.”
+  data: {"options":[{"id":"o1","label":"Point to the sun."},{"id":"o2","label":"Look at the moon."},{"id":"o3","label":"Touch the flower."}]}
+  answer rule: Touch the flower.
+  explanation: “Toca la flor.” pairs with “Touch the flower.”.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: Find the whole action. “Señala el sol.”
+  data: {"options":[{"id":"o1","label":"Look at the moon."},{"id":"o2","label":"Touch the flower."},{"id":"o3","label":"Point to the sun."}]}
+  answer rule: Point to the sun.
+  explanation: “Señala el sol.” pairs with “Point to the sun.”.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: Which pair comes in this order? “flor y luego luna”
+  data: {"options":[{"id":"o1","label":"flower then moon"},{"id":"o2","label":"sun then flower"},{"id":"o3","label":"moon then sun"}]}
+  answer rule: flower then moon
+  explanation: “flor y luego luna” pairs with “flower then moon”.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: Find the whole action. “Mira la luna.”
+  data: {"options":[{"id":"o1","label":"Point to the sun."},{"id":"o2","label":"Look at the moon."},{"id":"o3","label":"Touch the flower."}]}
+  answer rule: Look at the moon.
+  explanation: “Mira la luna.” pairs with “Look at the moon.”.
+  used in: worksheet independent 6
+
+i7   [choose-one]
+  prompt: Which pair comes in this order? “sol y luego flor”
+  data: {"options":[{"id":"o1","label":"sun then flower"},{"id":"o2","label":"flower then moon"},{"id":"o3","label":"moon then sun"}]}
+  answer rule: sun then flower
+  explanation: “sol y luego flor” pairs with “sun then flower”.
+  used in: worksheet independent 7
+
+i8   [choose-one]
+  prompt: Which pair comes in this order? “luna y luego sol”
+  data: {"options":[{"id":"o1","label":"sun then flower"},{"id":"o2","label":"moon then sun"},{"id":"o3","label":"flower then moon"}]}
+  answer rule: moon then sun
+  explanation: “luna y luego sol” pairs with “moon then sun”.
+  used in: worksheet independent 8
+
+show   [written]
+  prompt: Put the words away. Let a fluent helper say two actions with the picture cards. Show both in order. Try again with a different order.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Shows the first action and target.
+  the parent looks for: Shows the second action and target.
+  the parent looks for: Preserves the spoken order without text.
+  sample: For Señala la luna y luego toca el sol, I point to the moon first and touch the sun next.
+  used in: worksheet apply 1
+
+check-m1-l05-1   [choose-one]
+  prompt: Which picture comes first? “Señala la luna y luego mira la flor.”
+  data: {"options":[{"id":"o1","label":"flower"},{"id":"o2","label":"sun"},{"id":"o3","label":"moon"}]}
+  answer rule: moon
+  explanation: “Señala la luna y luego mira la flor.” pairs with “moon”.
+  used in: pool one
+
+check-m1-l05-2   [choose-one]
+  prompt: What do you do last? “Mira el sol y luego señala la flor.”
+  data: {"options":[{"id":"o1","label":"Look."},{"id":"o2","label":"Touch."},{"id":"o3","label":"Point."}]}
+  answer rule: Point.
+  explanation: “Mira el sol y luego señala la flor.” pairs with “Point.”.
+  used in: pool one
+
+check-m1-l05-3   [choose-one]
+  prompt: What do you do last? “Señala el sol y luego toca la flor.”
+  data: {"options":[{"id":"o1","label":"Look."},{"id":"o2","label":"Touch."},{"id":"o3","label":"Point."}]}
+  answer rule: Touch.
+  explanation: “Señala el sol y luego toca la flor.” pairs with “Touch.”.
+  used in: pool one
+
+check-m1-l05-4   [choose-one]
+  prompt: Which picture comes first? “Toca el sol y luego mira la luna.”
+  data: {"options":[{"id":"o1","label":"moon"},{"id":"o2","label":"sun"},{"id":"o3","label":"flower"}]}
+  answer rule: sun
+  explanation: “Toca el sol y luego mira la luna.” pairs with “sun”.
+  used in: pool one
+
+check-m1-l05-5   [choose-one]
+  prompt: Which picture comes first? “Mira la flor y luego toca el sol.”
+  data: {"options":[{"id":"o1","label":"flower"},{"id":"o2","label":"sun"},{"id":"o3","label":"moon"}]}
+  answer rule: flower
+  explanation: “Mira la flor y luego toca el sol.” pairs with “flower”.
+  used in: pool one
+
+check-m1-l05-6   [choose-one]
+  prompt: What do you do last? “Toca el sol y luego mira la flor.”
+  data: {"options":[{"id":"o1","label":"Look."},{"id":"o2","label":"Touch."},{"id":"o3","label":"Point."}]}
+  answer rule: Look.
+  explanation: “Toca el sol y luego mira la flor.” pairs with “Look.”.
+  used in: pool one
+
+check-m1-l05-7   [choose-one]
+  prompt: Which Spanish start fits? “First look at the moon.”
+  data: {"options":[{"id":"o1","label":"Señala la luna."},{"id":"o2","label":"Toca la luna."},{"id":"o3","label":"Mira la luna."}]}
+  answer rule: Mira la luna.
+  explanation: “First look at the moon.” pairs with “Mira la luna.”.
+  used in: pool two
+
+check-m1-l05-8   [choose-one]
+  prompt: Show the two touches in order. “Toca la flor y luego toca el sol.”
+  data: {"options":[{"id":"o1","label":"flower, sun"},{"id":"o2","label":"sun, flower"},{"id":"o3","label":"sun, moon"}]}
+  answer rule: flower, sun
+  explanation: “Toca la flor y luego toca el sol.” pairs with “flower, sun”.
+  used in: pool two
+
+check-m1-l05-9   [choose-one]
+  prompt: Which Spanish start fits? “First touch the moon.”
+  data: {"options":[{"id":"o1","label":"Señala la luna."},{"id":"o2","label":"Mira la luna."},{"id":"o3","label":"Toca la luna."}]}
+  answer rule: Toca la luna.
+  explanation: “First touch the moon.” pairs with “Toca la luna.”.
+  used in: pool two
+
+check-m1-l05-10   [choose-one]
+  prompt: Show the two touches in order. “Toca el sol y luego toca la flor.”
+  data: {"options":[{"id":"o1","label":"sun, moon"},{"id":"o2","label":"sun, flower"},{"id":"o3","label":"flower, sun"}]}
+  answer rule: sun, flower
+  explanation: “Toca el sol y luego toca la flor.” pairs with “sun, flower”.
+  used in: pool two
+
+check-m1-l05-11   [choose-one]
+  prompt: Show the two touches in order. “Toca el sol y luego toca la luna.”
+  data: {"options":[{"id":"o1","label":"sun, moon"},{"id":"o2","label":"flower, sun"},{"id":"o3","label":"sun, flower"}]}
+  answer rule: sun, moon
+  explanation: “Toca el sol y luego toca la luna.” pairs with “sun, moon”.
+  used in: pool two
+
+check-m1-l05-12   [choose-one]
+  prompt: Which Spanish start fits? “First point to the moon.”
+  data: {"options":[{"id":"o1","label":"Mira la luna."},{"id":"o2","label":"Señala la luna."},{"id":"o3","label":"Toca la luna."}]}
+  answer rule: Señala la luna.
+  explanation: “First point to the moon.” pairs with “Señala la luna.”.
+  used in: pool two
+
+check-m1-l05-13   [choose-one]
+  prompt: What comes after looking at the flower? “Mira la flor y luego toca la luna.”
+  data: {"options":[{"id":"o1","label":"Point to the moon."},{"id":"o2","label":"Touch the sun."},{"id":"o3","label":"Touch the moon."}]}
+  answer rule: Touch the moon.
+  explanation: “Mira la flor y luego toca la luna.” pairs with “Touch the moon.”.
+  used in: pool three
+
+check-m1-l05-14   [choose-one]
+  prompt: What are both moves? “Señala la flor y luego toca la flor.”
+  data: {"options":[{"id":"o1","label":"touch, point"},{"id":"o2","label":"look, touch"},{"id":"o3","label":"point, touch"}]}
+  answer rule: point, touch
+  explanation: “Señala la flor y luego toca la flor.” pairs with “point, touch”.
+  used in: pool three
+
+check-m1-l05-15   [choose-one]
+  prompt: What comes after looking at the flower? “Mira la flor y luego toca el sol.”
+  data: {"options":[{"id":"o1","label":"Touch the sun."},{"id":"o2","label":"Point to the moon."},{"id":"o3","label":"Touch the moon."}]}
+  answer rule: Touch the sun.
+  explanation: “Mira la flor y luego toca el sol.” pairs with “Touch the sun.”.
+  used in: pool three
+
+check-m1-l05-16   [choose-one]
+  prompt: What comes after looking at the flower? “Mira la flor y luego señala la luna.”
+  data: {"options":[{"id":"o1","label":"Touch the moon."},{"id":"o2","label":"Point to the moon."},{"id":"o3","label":"Touch the sun."}]}
+  answer rule: Point to the moon.
+  explanation: “Mira la flor y luego señala la luna.” pairs with “Point to the moon.”.
+  used in: pool three
+
+check-m1-l05-17   [choose-one]
+  prompt: What are both moves? “Mira la flor y luego toca la flor.”
+  data: {"options":[{"id":"o1","label":"point, touch"},{"id":"o2","label":"look, touch"},{"id":"o3","label":"touch, point"}]}
+  answer rule: look, touch
+  explanation: “Mira la flor y luego toca la flor.” pairs with “look, touch”.
+  used in: pool three
+
+check-m1-l05-18   [choose-one]
+  prompt: What are both moves? “Toca la flor y luego señala la flor.”
+  data: {"options":[{"id":"o1","label":"touch, point"},{"id":"o2","label":"look, touch"},{"id":"o3","label":"point, touch"}]}
+  answer rule: touch, point
+  explanation: “Toca la flor y luego señala la flor.” pairs with “touch, point”.
+  used in: pool three
+
+check-m1-l05-19   [choose-one]
+  prompt: Which ending finishes “Toca la luna y luego…”? “look at the sun”
+  data: {"options":[{"id":"o1","label":"señala la flor"},{"id":"o2","label":"toca la flor"},{"id":"o3","label":"mira el sol"}]}
+  answer rule: mira el sol
+  explanation: “look at the sun” pairs with “mira el sol”.
+  used in: pool four
+
+check-m1-l05-20   [choose-one]
+  prompt: Pick the full plan. “Señala la luna y luego mira el sol.”
+  data: {"options":[{"id":"o1","label":"Point to sun, look at moon."},{"id":"o2","label":"Point to moon, look at sun."},{"id":"o3","label":"Look at sun, point to moon."}]}
+  answer rule: Point to moon, look at sun.
+  explanation: “Señala la luna y luego mira el sol.” pairs with “Point to moon, look at sun.”.
+  used in: pool four
+
+check-m1-l05-21   [choose-one]
+  prompt: Pick the full plan. “Señala el sol y luego mira la luna.”
+  data: {"options":[{"id":"o1","label":"Look at sun, point to moon."},{"id":"o2","label":"Point to sun, look at moon."},{"id":"o3","label":"Point to moon, look at sun."}]}
+  answer rule: Point to sun, look at moon.
+  explanation: “Señala el sol y luego mira la luna.” pairs with “Point to sun, look at moon.”.
+  used in: pool four
+
+check-m1-l05-22   [choose-one]
+  prompt: Pick the full plan. “Mira el sol y luego señala la luna.”
+  data: {"options":[{"id":"o1","label":"Look at sun, point to moon."},{"id":"o2","label":"Point to sun, look at moon."},{"id":"o3","label":"Point to moon, look at sun."}]}
+  answer rule: Look at sun, point to moon.
+  explanation: “Mira el sol y luego señala la luna.” pairs with “Look at sun, point to moon.”.
+  used in: pool four
+
+check-m1-l05-23   [choose-one]
+  prompt: Which ending finishes “Toca la luna y luego…”? “point to the flower”
+  data: {"options":[{"id":"o1","label":"señala la flor"},{"id":"o2","label":"mira el sol"},{"id":"o3","label":"toca la flor"}]}
+  answer rule: señala la flor
+  explanation: “point to the flower” pairs with “señala la flor”.
+  used in: pool four
+
+check-m1-l05-24   [choose-one]
+  prompt: Which ending finishes “Toca la luna y luego…”? “touch the flower”
+  data: {"options":[{"id":"o1","label":"mira el sol"},{"id":"o2","label":"señala la flor"},{"id":"o3","label":"toca la flor"}]}
+  answer rule: toca la flor
+  explanation: “touch the flower” pairs with “toca la flor”.
+  used in: pool four
+
+POOLS
+  one (6): check-m1-l05-1, check-m1-l05-2, check-m1-l05-3, check-m1-l05-4, check-m1-l05-5, check-m1-l05-6
+  two (6): check-m1-l05-7, check-m1-l05-8, check-m1-l05-9, check-m1-l05-10, check-m1-l05-11, check-m1-l05-12
+  three (6): check-m1-l05-13, check-m1-l05-14, check-m1-l05-15, check-m1-l05-16, check-m1-l05-17, check-m1-l05-18
+  four (6): check-m1-l05-19, check-m1-l05-20, check-m1-l05-21, check-m1-l05-22, check-m1-l05-23, check-m1-l05-24
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [2 from pool one | 2 from pool two | 2 from pool three | 2 from pool four]
+  check review: asks 5 of 24, pass mark 80%   [1 from pool one | 1 from pool two | 1 from pool three | 2 from pool four]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  nothing listed
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    Simón dice: Following Two-Step Directions (student sheet, version 1)
+    Grade 1 Spanish · Map 1, lesson 5 · Florida WL.K12.NM.1.6
+    Simón dice: Following Two-Step Directions
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    :
+    :
+    :
+    :
+    :
+    :
+    :
+    :
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Write your answer on the lines.
+  print/parent-guide.html:
+    Simón dice: Following Two-Step Directions (parent guide and answer key, version 1)
+    [alt] Illustrative Mexican stucco archway with marigold pots and festive papel picado banners on the left beside a calm sunny sky.
+    Parent guide · keep this separate from the student sheet
+    Simón dice: Following Two-Step Directions
+    Grade 1 Spanish · Map 1, lesson 5 · Florida WL.K12.NM.1.6 · version 1
+    This lesson at a glance
+    Time:
+    Try 10 minutes at a time. Save each check for a fresh sitting.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 8
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choice tasks check recognition only. Mastery takes 6 of 8 and review 4 of 5. Read evenly without hints or feedback during checks. Keep answers private.
+    Observe the separate task below. Accept equivalent responses and note support. A helper can scribe. Leave unobserved skills pending regardless of points.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Use a fictional scene and paper props. Keep personal details offline. No recordings, visitors or physical contact needed. Read English directions aloud. Brackets suggest sounds, with the strongest syllable in capitals. Welcome regional variants.
+    2
+    Make two hidden turns. Say Toca la luna y luego señala la flor. Then say Señala el sol y luego toca la luna. Change both turns if seen. Use agreed signals for action and target when reaching is hard.
+    3
+    Ask a fluent Spanish speaker to say each new prompt slowly twice. Hide the written words. Give no translation or extra clues. If a fluent speaker is unavailable, practice today and save the listening check for another day.
+    Mistakes to watch for
+    Acting only on the last word.
+    Try this:
+    Pause during teaching and tap two spaces to hold the order.
+    Show what you can do
+    1
+    Put the words away. Let a fluent helper say two actions with the picture cards. Show both in order. Try again with a different order.
+    2
+    Change one detail for a fresh turn. Let the child respond independently.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Look for 1:
+    Shows the first action and target.
+    First try:
+    Fresh try:
+    Look for 2:
+    Shows the second action and target.
+    First try:
+    Fresh try:
+    Look for 3:
+    Preserves the spoken order without text.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    Which move is this? “señala”
+    The choice to pick
+    Why:
+    Guided practice 2
+    Which move is this? “toca”
+    The choice to pick
+    Why:
+    Guided practice 3
+    Choose a picture. “la luna”
+    The choice to pick
+    Why:
+    Guided practice 4
+    Choose a picture. “la flor”
+    The choice to pick
+    Why:
+    On your own 1
+    Choose a picture. “el sol”
+    The choice to pick
+    Why:
+    On your own 2
+    Which move is this? “mira”
+    The choice to pick
+    Why:
+    On your own 3
+    Find the whole action. “Toca la flor.”
+    The choice to pick
+    Why:
+    On your own 4
+    Find the whole action. “Señala el sol.”
+    The choice to pick
+    Why:
+    On your own 5
+    Which pair comes in this order? “flor y luego luna”
+    The choice to pick
+    Why:
+    On your own 6
+    Find the whole action. “Mira la luna.”
+    The choice to pick
+    Why:
+    On your own 7
+    Which pair comes in this order? “sol y luego flor”
+    The choice to pick
+    Why:
+    On your own 8
+    Which pair comes in this order? “luna y luego sol”
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Put the words away. Let a fluent helper say two actions with the picture cards. Show both in order. Try again with a different order.
+    What to look for in the explanation:
+    A strong answer could say:
+
+
+PRIVATE PRACTICE · Private prospective practice only. Unapplied. Keep keys and feedback out of player data.
+play-m1-l05-1
+Which card goes with “sun then flower”?
+flor y luego luna / sol y luego flor / luna y luego sol
+sol y luego flor — “sol y luego flor” pairs with “sun then flower”.
+
+play-m1-l05-2
+Which card goes with “Look at the moon.”?
+Mira la luna. / Toca la flor. / Señala el sol.
+Mira la luna. — “Mira la luna.” pairs with “Look at the moon.”.
+
+play-m1-l05-3
+Which card goes with “Touch the flower.”?
+Mira la luna. / Señala el sol. / Toca la flor.
+Toca la flor. — “Toca la flor.” pairs with “Touch the flower.”.
+
+play-m1-l05-4
+Which card goes with “Point to the sun.”?
+Toca la flor. / Mira la luna. / Señala el sol.
+Señala el sol. — “Señala el sol.” pairs with “Point to the sun.”.
+
+play-m1-l05-5
+Which card goes with “moon then sun”?
+luna y luego sol / flor y luego luna / sol y luego flor
+luna y luego sol — “luna y luego sol” pairs with “moon then sun”.
+
+play-m1-l05-6
+Which card goes with “flower then moon”?
+luna y luego sol / flor y luego luna / sol y luego flor
+flor y luego luna — “flor y luego luna” pairs with “flower then moon”.
+
+play-m1-l05-7
+Which card goes with “sun”?
+la flor / la luna / el sol
+el sol — “el sol” pairs with “sun”.
+
+play-m1-l05-8
+Which card goes with “look”?
+señala / toca / mira
+mira — “mira” pairs with “look”.
+
+play-m1-l05-9
+Which card goes with “moon”?
+la luna / el sol / la flor
+la luna — “la luna” pairs with “moon”.
+
+play-m1-l05-10
+Which card goes with “point”?
+toca / señala / mira
+señala — “señala” pairs with “point”.
+
+play-m1-l05-11
+Which card goes with “flower”?
+la luna / la flor / el sol
+la flor — “la flor” pairs with “flower”.
+
+play-m1-l05-12
+Which card goes with “touch”?
+toca / mira / señala
+toca — “toca” pairs with “touch”.

@@ -1,0 +1,977 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/spanish/m2-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "spanish",
+  "map": 2,
+  "position": 4,
+  "title": "¿Te gusta? Asking and Answering About Likes",
+  "skillId": "g1.spanish.nm.ask_answer_likes",
+  "standard": "spanish/WL.K12.NM.3.3",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.2"
+  ],
+  "theme": {
+    "themeId": "culture-spain",
+    "version": 1,
+    "manifestSha256": "a56353b895937d911e8367a50a74a176a3f58c5ac763ac5186fde58f5285f5cd"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "I can ask about a favorite and answer yes or no in Spanish."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Draw a heart for yes and a dash for no. Lucia lets a pretend pet choose a card. A different pet may disagree."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Start with ¿Te gusta…? to ask a friend. To answer for yourself use me. Listen for no before me gusta."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "¿Te gusta…? [teh GOOS-tah]",
+        "meaning": "Do you like…?"
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "Sí, me gusta [see meh GOOS-tah]",
+        "meaning": "Yes, I like it"
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "No, no me gusta [noh noh meh GOOS-tah]",
+        "meaning": "No, I don’t like it"
+      },
+      {
+        "id": "word-4",
+        "kind": "vocabulary",
+        "term": "el pan [ehl pahn]",
+        "meaning": "bread"
+      },
+      {
+        "id": "word-5",
+        "kind": "vocabulary",
+        "term": "la sopa [lah SOH-pah]",
+        "meaning": "soup"
+      },
+      {
+        "id": "word-6",
+        "kind": "vocabulary",
+        "term": "el gato [ehl GAH-toh]",
+        "meaning": "the cat"
+      },
+      {
+        "id": "word-7",
+        "kind": "vocabulary",
+        "term": "el perro [ehl PEH-rroh]",
+        "meaning": "the dog"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Lucia asks “¿Te gusta la sopa?” A heart means the guest can say “Sí, me gusta.”"
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The guest asks “¿Te gusta el pan?” Lucia picks a dash. She says “No, no me gusta.”"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "What is being asked about? “¿Te gusta el gato?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bread"
+          },
+          {
+            "id": "o2",
+            "label": "cat"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      },
+      "hint": "Find the speaker and the feeling."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "What is being asked about? “¿Te gusta la sopa?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bread"
+          },
+          {
+            "id": "o2",
+            "label": "cat"
+          },
+          {
+            "id": "o3",
+            "label": "soup"
+          }
+        ]
+      },
+      "hint": "Find the speaker and the feeling."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Pick the job. “Sí, me gusta.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "question"
+          },
+          {
+            "id": "o2",
+            "label": "no answer"
+          },
+          {
+            "id": "o3",
+            "label": "yes answer"
+          }
+        ]
+      },
+      "hint": "Find the speaker and the feeling."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Pick the job. “¿Te gusta el perro?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "question"
+          },
+          {
+            "id": "o2",
+            "label": "yes answer"
+          },
+          {
+            "id": "o3",
+            "label": "no answer"
+          }
+        ]
+      },
+      "hint": "Find the speaker and the feeling."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "What is being asked about? “¿Te gusta el pan?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bread"
+          },
+          {
+            "id": "o2",
+            "label": "soup"
+          },
+          {
+            "id": "o3",
+            "label": "cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Pick the job. “No, no me gusta.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "yes answer"
+          },
+          {
+            "id": "o2",
+            "label": "no answer"
+          },
+          {
+            "id": "o3",
+            "label": "question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Find the word group. “the bread”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el perro"
+          },
+          {
+            "id": "o2",
+            "label": "el gato"
+          },
+          {
+            "id": "o3",
+            "label": "el pan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "What is the feeling? “Me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dislikes soup"
+          },
+          {
+            "id": "o2",
+            "label": "likes soup"
+          },
+          {
+            "id": "o3",
+            "label": "likes bread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Find the word group. “the cat”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el gato"
+          },
+          {
+            "id": "o2",
+            "label": "el perro"
+          },
+          {
+            "id": "o3",
+            "label": "el pan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "What is the feeling? “No me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "likes bread"
+          },
+          {
+            "id": "o2",
+            "label": "likes soup"
+          },
+          {
+            "id": "o3",
+            "label": "dislikes soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Find the word group. “the dog”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el perro"
+          },
+          {
+            "id": "o2",
+            "label": "el gato"
+          },
+          {
+            "id": "o3",
+            "label": "el pan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "What is the feeling? “Me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "likes soup"
+          },
+          {
+            "id": "o2",
+            "label": "likes bread"
+          },
+          {
+            "id": "o3",
+            "label": "dislikes soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Ask a partner in Spanish about a food or pet. Listen to the reply. Trade places and answer a different question in Spanish as a toy.",
+      "data": {}
+    },
+    {
+      "id": "check-m2-l04-1",
+      "type": "choose-one",
+      "prompt": "Choose the next line for the toy. “The dog card has a heart.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el perro."
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta el perro."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta el perro?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-2",
+      "type": "choose-one",
+      "prompt": "Which question names this picture? “loaf”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el gato?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta el perro?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta el pan?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-3",
+      "type": "choose-one",
+      "prompt": "Which question names this picture? “kitten”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el gato?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta el perro?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta el pan?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-4",
+      "type": "choose-one",
+      "prompt": "Which question names this picture? “puppy”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el perro?"
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta el gato?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta el pan?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-5",
+      "type": "choose-one",
+      "prompt": "Choose the next line for the toy. “Ask about the dog.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No me gusta el perro."
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta el perro?"
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta el perro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-6",
+      "type": "choose-one",
+      "prompt": "Choose the next line for the toy. “The dog card has a dash.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el perro?"
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta el perro."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta el perro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-7",
+      "type": "choose-one",
+      "prompt": "Which mark fits the reply? “No me gusta el gato.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heart by cat"
+          },
+          {
+            "id": "o2",
+            "label": "Dash by bread"
+          },
+          {
+            "id": "o3",
+            "label": "Dash by cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-8",
+      "type": "choose-one",
+      "prompt": "Which speaker is this? “No, no me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Someone saying yes"
+          },
+          {
+            "id": "o2",
+            "label": "Someone saying no"
+          },
+          {
+            "id": "o3",
+            "label": "Someone asking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-9",
+      "type": "choose-one",
+      "prompt": "Which mark fits the reply? “Me gusta el gato.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dash by cat"
+          },
+          {
+            "id": "o2",
+            "label": "Dash by bread"
+          },
+          {
+            "id": "o3",
+            "label": "Heart by cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-10",
+      "type": "choose-one",
+      "prompt": "Which speaker is this? “Sí, me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Someone saying yes"
+          },
+          {
+            "id": "o2",
+            "label": "Someone asking"
+          },
+          {
+            "id": "o3",
+            "label": "Someone saying no"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-11",
+      "type": "choose-one",
+      "prompt": "Which mark fits the reply? “No me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dash by cat"
+          },
+          {
+            "id": "o2",
+            "label": "Dash by bread"
+          },
+          {
+            "id": "o3",
+            "label": "Heart by cat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-12",
+      "type": "choose-one",
+      "prompt": "Which speaker is this? “¿Te gusta la sopa?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Someone asking"
+          },
+          {
+            "id": "o2",
+            "label": "Someone saying yes"
+          },
+          {
+            "id": "o3",
+            "label": "Someone saying no"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-13",
+      "type": "choose-one",
+      "prompt": "What changes from Me gusta el pan to this line? “No me gusta el pan.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food and feeling"
+          },
+          {
+            "id": "o2",
+            "label": "Food only"
+          },
+          {
+            "id": "o3",
+            "label": "Feeling only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-14",
+      "type": "choose-one",
+      "prompt": "What changes from Me gusta el pan to this line? “Me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food only"
+          },
+          {
+            "id": "o2",
+            "label": "Food and feeling"
+          },
+          {
+            "id": "o3",
+            "label": "Feeling only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-15",
+      "type": "choose-one",
+      "prompt": "What can you tell from the exchange? ¿Te gusta el pan? Then… “¿Te gusta la sopa?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The guest dislikes bread."
+          },
+          {
+            "id": "o2",
+            "label": "The guest asks about soup."
+          },
+          {
+            "id": "o3",
+            "label": "The guest likes bread."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-16",
+      "type": "choose-one",
+      "prompt": "What changes from Me gusta el pan to this line? “No me gusta la sopa.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Food only"
+          },
+          {
+            "id": "o2",
+            "label": "Food and feeling"
+          },
+          {
+            "id": "o3",
+            "label": "Feeling only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-17",
+      "type": "choose-one",
+      "prompt": "What can you tell from the exchange? ¿Te gusta el pan? Then… “Sí, me gusta.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The guest likes bread."
+          },
+          {
+            "id": "o2",
+            "label": "The guest dislikes bread."
+          },
+          {
+            "id": "o3",
+            "label": "The guest asks about soup."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-18",
+      "type": "choose-one",
+      "prompt": "What can you tell from the exchange? ¿Te gusta el pan? Then… “No, no me gusta.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The guest asks about soup."
+          },
+          {
+            "id": "o2",
+            "label": "The guest likes bread."
+          },
+          {
+            "id": "o3",
+            "label": "The guest dislikes bread."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-19",
+      "type": "choose-one",
+      "prompt": "Which line does the exact job? “Ask if a friend likes this cat.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el gato?"
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta el gato."
+          },
+          {
+            "id": "o3",
+            "label": "Me gusta el gato."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-20",
+      "type": "choose-one",
+      "prompt": "Which line does the exact job? “Say you do not like the cat.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me gusta el gato."
+          },
+          {
+            "id": "o2",
+            "label": "No me gusta el gato."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta el gato?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-21",
+      "type": "choose-one",
+      "prompt": "Pick the spoken pair in order. “Ask about soup, then say yes.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta la sopa? No, no me gusta."
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta el pan? Sí, me gusta."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta la sopa? Sí, me gusta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-22",
+      "type": "choose-one",
+      "prompt": "Pick the spoken pair in order. “Ask about soup, then say no.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el pan? Sí, me gusta."
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta la sopa? Sí, me gusta."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta la sopa? No, no me gusta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-23",
+      "type": "choose-one",
+      "prompt": "Pick the spoken pair in order. “Ask about bread, then say yes.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el pan? Sí, me gusta."
+          },
+          {
+            "id": "o2",
+            "label": "¿Te gusta la sopa? No, no me gusta."
+          },
+          {
+            "id": "o3",
+            "label": "¿Te gusta la sopa? Sí, me gusta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l04-24",
+      "type": "choose-one",
+      "prompt": "Which line does the exact job? “Say you like the cat.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Te gusta el gato?"
+          },
+          {
+            "id": "o2",
+            "label": "Me gusta el gato."
+          },
+          {
+            "id": "o3",
+            "label": "No me gusta el gato."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "one": [
+      "check-m2-l04-1",
+      "check-m2-l04-2",
+      "check-m2-l04-3",
+      "check-m2-l04-4",
+      "check-m2-l04-5",
+      "check-m2-l04-6"
+    ],
+    "two": [
+      "check-m2-l04-7",
+      "check-m2-l04-8",
+      "check-m2-l04-9",
+      "check-m2-l04-10",
+      "check-m2-l04-11",
+      "check-m2-l04-12"
+    ],
+    "three": [
+      "check-m2-l04-13",
+      "check-m2-l04-14",
+      "check-m2-l04-15",
+      "check-m2-l04-16",
+      "check-m2-l04-17",
+      "check-m2-l04-18"
+    ],
+    "four": [
+      "check-m2-l04-19",
+      "check-m2-l04-20",
+      "check-m2-l04-21",
+      "check-m2-l04-22",
+      "check-m2-l04-23",
+      "check-m2-l04-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 1
+        },
+        {
+          "pool": "three",
+          "count": 1
+        },
+        {
+          "pool": "four",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

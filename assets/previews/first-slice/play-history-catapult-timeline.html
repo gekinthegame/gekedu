@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lanternkeep Beacon Catapult — Grade 2 History Style #10</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #141226; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #1E1B38; border-bottom: 2px solid #F59E0B;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #F59E0B; color: #141226; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #312B54; color: #F8FAFC; border: 1.5px solid #FDE68A; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .bar-btn:hover { background: #433B73; }
+    .bar-btn:focus-visible, .pad-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 2px; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .viewport-wrap { max-width: 1120px; margin: 10px auto 14px; padding: 0 12px; }
+    .canvas-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      border: 3px solid #F59E0B; background: #0F172A; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+    }
+    .canvas-frame.calm-active { aspect-ratio: auto; min-height: 520px; }
+    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+    .canvas-frame.calm-active canvas { display: none; }
+    .calm-panel {
+      display: none; padding: 20px; background: #0F172A; min-height: 520px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .canvas-frame.calm-active .calm-panel { display: flex; }
+    .calm-head {
+      display: flex; align-items: center; gap: 14px; background: #1E293B; border: 2px solid #F59E0B;
+      border-radius: 14px; padding: 12px 18px; width: 100%; max-width: 780px;
+    }
+    .calm-head img { width: 78px; height: 78px; border-radius: 12px; object-fit: cover; flex: none; }
+    .pads-row { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 12px; width: 100%; max-width: 780px; }
+    .pad-btn {
+      min-height: 92px; border-radius: 14px; border: 2.5px solid #FBBF24; background: #1E293B;
+      color: #F8FAFC; font-size: 17px; font-weight: 900; padding: 14px; cursor: pointer;
+    }
+    .pad-btn:hover { background: #1D4ED8; }
+    .aim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+      background: #1E1B38; border: 1.5px solid #475569; border-radius: 12px; padding: 10px 14px; margin-top: 8px;
+    }
+    .aim-controls label { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 6px; padding: 6px 10px; font-size: 12.5px; color: #CBD5E1;
+    }
+    @media (max-width: 680px) {
+      .pads-row { grid-template-columns: 1fr; }
+      .calm-head { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">History · Style #10 Catapult</span>
+      <span>Lanternkeep Beacon Catapult</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Quest</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="play-games-hub.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="canvas-frame" id="canvasFrame">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Lanternkeep starlight beacon catapult"></canvas>
+      <div class="calm-panel" id="calmPanel">
+        <div class="calm-head">
+          <img id="calmGuideImg" src="../../themes/medieval-times/v1/guide-idle.png" alt="Rowan of Lanternkeep"/>
+          <div>
+            <div id="calmStats" style="font-size:13.5px;font-weight:800;color:#93C5FD;">Beacon 1 / 6 · Score: 0</div>
+            <div id="calmRule" style="font-size:20px;font-weight:900;color:#FDE047;margin:4px 0;">Light the matching History Beacon!</div>
+          </div>
+        </div>
+        <div class="pads-row" id="calmPads"></div>
+        <div id="calmFeedback" aria-live="polite" style="font-size:15px;font-weight:800;color:#86EFAC;text-align:center;"></div>
+      </div>
+    </div>
+
+    <div class="aim-controls">
+      <label>Angle (<span id="angVal">45</span>°): <input type="range" id="angSlider" min="20" max="75" value="45"/></label>
+      <label>Power (<span id="powVal">68</span>%): <input type="range" id="powSlider" min="35" max="100" value="68"/></label>
+      <button type="button" class="bar-btn" id="fireBtn" style="background:#D97706;color:#0F172A;">Launch Beacon (Space)</button>
+    </div>
+
+    <div class="legend-bar">
+      <span>Arcade Controls: Up/Down Angle · Left/Right Power · Space Launch Beacon. Calm Mode gives direct 1-click beacons.</span>
+      <span>100% peaceful Starlight Beacon launches · Keys: P Pause</span>
+    </div>
+  </main>
+
+  <script src="history-catapult-timeline.js"></script>
+</body>
+</html>

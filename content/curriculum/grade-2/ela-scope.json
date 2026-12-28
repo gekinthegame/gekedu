@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "subject": "ela",
+  "subjectName": "English Language Arts",
+  "grade": 2,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 26 taught Grade 2 ELA benchmarks in the retained standards snapshot (inputs/standards, validated against CPALMS on 2026-11-22) to lessons in four maps: 28 lessons in all, because ELA.2.F.1.3 (phonics) is taught in three numbered parts and every other benchmark has one lesson. The 6 ELA habits stay parent-reflected habits outside these counts, as for math. Each lesson keeps a complete printable and on-device worksheet with a separate parent guide and key (docs/WORKSHEET_DESIGN.md).",
+    "Order: reading foundations and literary reading first, then word study and grammar, then informational reading and research, then writing for audiences and presenting. Prerequisites were written for this draft; the inputs have none for ELA. Game styles are candidates for AG; parent-reviewed missions are writing, speaking and reading-aloud tasks that a computer cannot judge."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "detectives",
+        "version": 1
+      },
+      "guide": "Nora",
+      "focus": "Decoding, fluency, context clues and story elements",
+      "why": "The Magnifier Club looks closely at clues, which fits decoding words, finding meaning from context and working out what happens in a story.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "ELA.2.F.1.3",
+          "part": {
+            "n": 1,
+            "of": 3,
+            "focus": "vowel teams and diphthongs"
+          },
+          "skill": "g2.ela.f.decode_vowel_teams_and_diphthongs",
+          "prereqs": [],
+          "game": 6,
+          "worksheet": "Magnifier Club Sound Clues, Part 1: Vowel Teams and Diphthongs"
+        },
+        {
+          "id": "M1-L02",
+          "code": "ELA.2.F.1.3",
+          "part": {
+            "n": 2,
+            "of": 3,
+            "focus": "two-syllable words, open and closed syllables, consonant-le"
+          },
+          "skill": "g2.ela.f.decode_two_syllable_and_syllable_types",
+          "prereqs": [],
+          "game": 24,
+          "worksheet": "Sound Clues, Part 2: Two-Syllable Words, Open and Closed Syllables, and -le"
+        },
+        {
+          "id": "M1-L03",
+          "code": "ELA.2.F.1.3",
+          "part": {
+            "n": 3,
+            "of": 3,
+            "focus": "prefixes, suffixes, silent letters and high-frequency words"
+          },
+          "skill": "g2.ela.f.decode_affixes_silent_letters_sight_words",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "Sound Clues, Part 3: Prefixes, Suffixes, Silent Letters and Sight Words"
+        },
+        {
+          "id": "M1-L04",
+          "code": "ELA.2.F.1.4",
+          "skill": "g2.ela.f.read_with_accuracy_and_expression",
+          "prereqs": [
+            "ELA.2.F.1.3"
+          ],
+          "game": null,
+          "mission": "Read a short grade-level passage aloud twice; the parent marks accuracy, smooth pace and expression on a checklist and notes words to practise.",
+          "worksheet": "Case-File Read-Aloud: Reading Smoothly with Expression"
+        },
+        {
+          "id": "M1-L05",
+          "code": "ELA.2.V.1.3",
+          "skill": "g2.ela.v.context_clues_for_meaning",
+          "prereqs": [],
+          "game": 17,
+          "worksheet": "Mystery Word Clues: Using Context to Find a Word's Meaning"
+        },
+        {
+          "id": "M1-L06",
+          "code": "ELA.2.R.1.1",
+          "skill": "g2.ela.r.plot_and_story_elements",
+          "prereqs": [],
+          "game": 23,
+          "worksheet": "The Case of the Missing Map: Characters, Setting and Plot"
+        },
+        {
+          "id": "M1-L07",
+          "code": "ELA.2.R.1.3",
+          "skill": "g2.ela.r.character_perspectives",
+          "prereqs": [
+            "ELA.2.R.1.1"
+          ],
+          "game": 14,
+          "worksheet": "Two Sides of the Story: How Characters See Things"
+        },
+        {
+          "id": "M1-L08",
+          "code": "ELA.2.C.1.1",
+          "skill": "g2.ela.c.legible_printing",
+          "prereqs": [],
+          "game": null,
+          "mission": "Copy and then write a short clue note by hand; the parent checks letter size, spacing and letters on the line with a checklist.",
+          "worksheet": "Clear Clue Notes: Printing Neatly"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "monsters",
+        "version": 1
+      },
+      "guide": "Bramble",
+      "focus": "Word parts, figurative language, rhyme, grammar, theme and story writing",
+      "why": "Giggle Grove's playful monsters suit word play: building words from parts, similes and idioms, rhymes and silly-but-correct grammar.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "ELA.2.V.1.2",
+          "skill": "g2.ela.v.base_words_and_affixes",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "Monster Word Builders: Base Words, Prefixes and Suffixes"
+        },
+        {
+          "id": "M2-L02",
+          "code": "ELA.2.R.3.1",
+          "skill": "g2.ela.r.similes_idioms_alliteration",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Giggle Grove Word Play: Similes, Idioms and Alliteration"
+        },
+        {
+          "id": "M2-L03",
+          "code": "ELA.2.R.1.4",
+          "skill": "g2.ela.r.rhyme_schemes",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "Rhyme Time at Giggle Grove: Marking Rhyme Schemes"
+        },
+        {
+          "id": "M2-L04",
+          "code": "ELA.2.C.3.1",
+          "skill": "g2.ela.c.grade_two_conventions",
+          "prereqs": [],
+          "game": 8,
+          "worksheet": "Bramble's Grammar Gate: Plurals, Contractions, Pronouns and Commas"
+        },
+        {
+          "id": "M2-L05",
+          "code": "ELA.2.R.1.2",
+          "skill": "g2.ela.r.theme_of_a_story",
+          "prereqs": [
+            "ELA.2.R.1.1"
+          ],
+          "game": 19,
+          "worksheet": "What the Monsters Learned: Finding a Story's Theme"
+        },
+        {
+          "id": "M2-L06",
+          "code": "ELA.2.V.1.1",
+          "skill": "g2.ela.v.use_academic_vocabulary",
+          "prereqs": [
+            "ELA.2.V.1.3"
+          ],
+          "game": null,
+          "mission": "Use five lesson words in a spoken explanation and in two written sentences; the parent checks that each word is used with the right meaning.",
+          "worksheet": "Big Words, Used Right: Academic Vocabulary in Talk and Writing"
+        },
+        {
+          "id": "M2-L07",
+          "code": "ELA.2.C.1.2",
+          "skill": "g2.ela.c.write_narratives",
+          "prereqs": [
+            "ELA.2.C.1.1",
+            "ELA.2.R.1.1"
+          ],
+          "game": null,
+          "mission": "Plan and write a short story with a beginning, middle, ending and time-order words; the parent scores it with the guide's checklist.",
+          "worksheet": "A Giggle Grove Tale: Writing a Story in Order"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "Informational reading, retelling, research and report writing",
+      "why": "Meadow and springs animals give real topics for field guides, articles and simple research, so informational reading and report writing share one world.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "ELA.2.R.2.1",
+          "skill": "g2.ela.r.text_features",
+          "prereqs": [],
+          "game": 11,
+          "worksheet": "Springs Field Guide: How Titles, Headings, Captions and Maps Help"
+        },
+        {
+          "id": "M3-L02",
+          "code": "ELA.2.R.2.2",
+          "skill": "g2.ela.r.central_idea_and_details",
+          "prereqs": [
+            "ELA.2.R.2.1"
+          ],
+          "game": 22,
+          "worksheet": "What Is It Mostly About? Central Idea and Details"
+        },
+        {
+          "id": "M3-L03",
+          "code": "ELA.2.R.2.3",
+          "skill": "g2.ela.r.authors_purpose",
+          "prereqs": [
+            "ELA.2.R.2.2"
+          ],
+          "game": 20,
+          "worksheet": "Why Did the Author Write This? Author's Purpose"
+        },
+        {
+          "id": "M3-L04",
+          "code": "ELA.2.R.3.3",
+          "skill": "g2.ela.r.compare_two_texts",
+          "prereqs": [
+            "ELA.2.R.2.2"
+          ],
+          "game": 15,
+          "worksheet": "Two Books, One Topic: Comparing and Contrasting Details"
+        },
+        {
+          "id": "M3-L05",
+          "code": "ELA.2.R.3.2",
+          "skill": "g2.ela.r.retell_literary_and_informational",
+          "prereqs": [
+            "ELA.2.R.1.1",
+            "ELA.2.R.2.2"
+          ],
+          "game": null,
+          "mission": "Retell a story using characters, setting and events in order, and retell a nonfiction text using its central idea and details; the parent checks both with the guide.",
+          "worksheet": "Tell It Back: Retelling Stories and Nonfiction"
+        },
+        {
+          "id": "M3-L06",
+          "code": "ELA.2.C.4.1",
+          "skill": "g2.ela.c.research_with_multiple_sources",
+          "prereqs": [
+            "ELA.2.R.2.1"
+          ],
+          "game": null,
+          "mission": "Answer one question about a springs animal using at least two parent-chosen sources and record a fact from each; the parent checks the sources and notes.",
+          "worksheet": "Springs Researchers: One Question, Two Sources"
+        },
+        {
+          "id": "M3-L07",
+          "code": "ELA.2.C.1.4",
+          "skill": "g2.ela.c.write_expository",
+          "prereqs": [
+            "ELA.2.C.4.1",
+            "ELA.2.R.2.2"
+          ],
+          "game": null,
+          "mission": "Write a short informational piece with an introduction, facts from a source, transitions and a conclusion; the parent scores it with the checklist.",
+          "worksheet": "My Animal Report: Writing to Inform"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "medieval-times",
+        "version": 1
+      },
+      "guide": "Rowan",
+      "focus": "Opinions with evidence, opinion writing, revising, presenting and publishing",
+      "why": "Lanternkeep's builders make things step by step, which matches planning, drafting, revising and sharing finished work.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "ELA.2.R.2.4",
+          "skill": "g2.ela.r.authors_opinion_and_evidence",
+          "prereqs": [
+            "ELA.2.R.2.3"
+          ],
+          "game": 13,
+          "worksheet": "Lanternkeep Notice Board: An Author's Opinion and Evidence"
+        },
+        {
+          "id": "M4-L02",
+          "code": "ELA.2.C.1.3",
+          "skill": "g2.ela.c.write_opinions",
+          "prereqs": [
+            "ELA.2.R.2.4"
+          ],
+          "game": null,
+          "mission": "Write an opinion about a book or topic with two reasons supported by details from a source, transitions and a conclusion; the parent scores it with the checklist.",
+          "worksheet": "Lanternkeep Debates: Writing an Opinion with Reasons"
+        },
+        {
+          "id": "M4-L03",
+          "code": "ELA.2.C.1.5",
+          "skill": "g2.ela.c.plan_revise_edit",
+          "prereqs": [
+            "ELA.2.C.1.2"
+          ],
+          "game": null,
+          "mission": "Choose one earlier piece; plan, revise and edit it with the parent's feedback, keeping both drafts so the changes can be seen.",
+          "worksheet": "Builders Fix and Polish: Planning, Revising and Editing"
+        },
+        {
+          "id": "M4-L04",
+          "code": "ELA.2.C.2.1",
+          "skill": "g2.ela.c.present_orally",
+          "prereqs": [
+            "ELA.2.V.1.1"
+          ],
+          "game": null,
+          "mission": "Present information to the family in complete sentences, at a clear volume and with clear pronunciation; the parent uses the checklist. A speech impediment is not counted against clear pronunciation.",
+          "worksheet": "Castle Hall Talk: Presenting Out Loud"
+        },
+        {
+          "id": "M4-L05",
+          "code": "ELA.2.C.5.1",
+          "skill": "g2.ela.c.add_multimedia",
+          "prereqs": [
+            "ELA.2.C.2.1"
+          ],
+          "game": null,
+          "mission": "Add a drawing, photo or recording that relates directly to a talk or piece of writing; the parent checks that it fits the task.",
+          "worksheet": "Banners and Pictures: Adding Media to a Talk or Text"
+        },
+        {
+          "id": "M4-L06",
+          "code": "ELA.2.C.5.2",
+          "skill": "g2.ela.c.publish_digitally",
+          "prereqs": [
+            "ELA.2.C.1.5"
+          ],
+          "game": null,
+          "mission": "Type and publish one finished piece with adult support in a parent-approved tool; the parent confirms it was produced with support.",
+          "worksheet": "Lanternkeep Press: Publishing Writing Digitally"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Reading passages: every reading lesson needs real texts. I plan to write original passages and poems, or use public-domain texts, rather than quote copyrighted books. Florida's B.E.S.T. ELA booklist and text-complexity guidance should be checked before lessons are written.",
+    "ELA.2.F.1.3 (phonics) is taught in three parts in Map 1 (vowel teams and diphthongs; syllable types; prefixes, suffixes, silent letters and high-frequency words), each giving evidence for the same benchmark. ELA.2.C.3.1 (conventions) also lists many skills and will probably be split the same way when its lessons are written.",
+    "Map 4 now begins with one game lesson (ELA.2.R.2.4, author's opinion and evidence), moved from Map 3 on AG's suggestion (AG0057) because it leads straight into opinion writing. The rest of Map 4 is parent-reviewed writing and speaking.",
+    "ELA.2.C.5.2 asks for digital publishing with adult support. Which tool the family uses is a parent and builder decision; nothing here assumes a particular app.",
+    "The 6 ELA habits (ELA.K12.EE.*) stay outside these counts as parent-rated reflection prompts, as for math."
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent guide and answer key — Power-Deck Fact Families: Make-10 and Related Facts Within 20 (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Parent guide and answer key</strong> — grade-2/math/m1-l06@v1</div><div class="links"><a href="student-print.html">Student sheet</a><button type="button" id="printSheetBtn">Print parent key</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Parent only · keep separate from the student sheet</div><h1>Power-Deck Fact Families: Make-10 and Related Facts Within 20</h1>
+    <p><strong>Benchmark math/MA.2.NSO.2.1:</strong> Recall addition facts with sums to 20 and related subtraction facts with automaticity. · <strong>Time:</strong> 25-35 minutes, then a few minutes of fact practice on later days</p></header>
+  <section class="section"><h2>How to teach this lesson without the game</h2><ol><li>Draw two ten-frames (two rows of five boxes each) on paper. Put 8 beans in the first and 6 in the second. Ask your child to move beans so the first frame is full, then say how many there are: 10 and 4 is 14.</li><li>Say the goal plainly: the standard asks children to know these facts quickly, without counting on fingers. The strategies in this lesson are ways to work a fact out until it is remembered.</li><li>Practise doubles out loud together (6 + 6, 7 + 7, 8 + 8, 9 + 9) before near doubles.</li><li>For subtraction, always ask the addition question first: &#39;For 15 - 8, what goes with 8 to make 15?&#39;</li><li>The standard asks for automaticity, but this worksheet has no timer. Speed comes from short, frequent practice on later days; a few minutes of fact cards is enough.</li></ol></section>
+  <section class="section"><h2>Mistakes to watch for</h2><ul><li><strong>Counting on by ones for every fact, even large ones like 9 + 8.</strong> Ask: &#39;What does 9 need to make 10?&#39; Then: &#39;What is left of the 8?&#39; Let your child say 10 + 7 out loud.</li><li><strong>Subtracting the smaller number from the larger in the wrong order, or answering 14 - 6 with 20 by adding.</strong> Read the sign together. Then ask the addition question: &#39;6 plus what makes 14?&#39;</li><li><strong>Mixing up the fact family, for example writing 8 - 6 = 2 as part of the 6, 8, 14 family.</strong> Point out that every fact in the family uses all three numbers: 6, 8 and 14, and nothing else.</li><li><strong>In 9 + 5 = 10 + ?, writing 14 in the box because it is the sum.</strong> Explain that the = sign means both sides are the same amount. 9 + 5 is 14, so 10 + ? must also be 14.</li></ul></section>
+  <section class="section"><h2>Answer key</h2><div class="card"><strong>GP1.</strong> Use make a ten to find 7 + 6. (a) How many more does 7 need to make 10? (b) Take that many from the 6. How many are left? (c) What is 7 + 6?<div class="answer">(a) 7 needs this many more to make 10: <strong>3</strong><br>(b) Left over from the 6: <strong>3</strong><br>(c) 7 + 6 = <strong>13</strong></div><p>7 needs 3 more to make 10. Taking 3 from 6 leaves 3. 10 + 3 = 13.</p></div><div class="card"><strong>GP2.</strong> Use a double to help. (a) What is 6 + 6? (b) Now use that to find 6 + 7.<div class="answer">(a) 6 + 6 = <strong>12</strong><br>(b) 6 + 7 = <strong>13</strong></div><p>6 + 6 = 12. 7 is 1 more than 6, so 6 + 7 is 1 more than 12, which is 13.</p></div><div class="card"><strong>GP3.</strong> You know that 4 + 9 = 13. Use it to find the two subtraction facts in the same family.<div class="answer">13 - 4 = <strong>9</strong><br>13 - 9 = <strong>4</strong></div><p>4, 9 and 13 are one fact family: 13 - 4 = 9 and 13 - 9 = 4.</p></div><div class="card"><strong>GP4.</strong> Find 15 - 8.<div class="answer">15 - 8 = <strong>7</strong></div><p>8 + 7 = 15, so 15 - 8 = 7.</p></div><div class="card"><strong>IP1.</strong> Find each sum.<div class="answer">(a) 9 + 4 = <strong>13</strong><br>(b) 7 + 5 = <strong>12</strong><br>(c) 8 + 8 = <strong>16</strong><br>(d) 5 + 9 = <strong>14</strong><br>(e) 10 + 7 = <strong>17</strong><br>(f) 3 + 8 = <strong>11</strong></div><p>9 + 4 = 13; 7 + 5 = 12; 8 + 8 = 16; 5 + 9 = 14; 10 + 7 = 17; 3 + 8 = 11.</p></div><div class="card"><strong>IP2.</strong> Find each difference.<div class="answer">(a) 12 - 5 = <strong>7</strong><br>(b) 17 - 8 = <strong>9</strong><br>(c) 11 - 3 = <strong>8</strong><br>(d) 14 - 7 = <strong>7</strong><br>(e) 20 - 10 = <strong>10</strong><br>(f) 15 - 6 = <strong>9</strong></div><p>12 - 5 = 7; 17 - 8 = 9; 11 - 3 = 8; 14 - 7 = 7; 20 - 10 = 10; 15 - 6 = 9.</p></div><div class="card"><strong>IP3.</strong> Find the missing number in each fact.<div class="answer">(a) 7 + ? = 16: <strong>9</strong><br>(b) ? + 8 = 15: <strong>7</strong><br>(c) 19 - ? = 10: <strong>9</strong><br>(d) ? - 9 = 9: <strong>18</strong></div><p>7 + 9 = 16; 7 + 8 = 15; 19 - 9 = 10; 18 - 9 = 9.</p></div><div class="card"><strong>IP4.</strong> Choose every fact that belongs to the same fact family as 6 + 8 = 14.<div class="answer">Correct choices: <strong>14 - 6 = 8, 8 + 6 = 14, 14 - 8 = 6</strong></div><p>8 - 6 = 2 uses the number 2, and 6 + 14 = 20 uses 20. Neither uses only 6, 8 and 14.</p></div><div class="card"><strong>IP5.</strong> Which addition fact helps you find 14 - 6?<div class="answer">Correct choice: <strong>6 + 8 = 14</strong></div><p>6 + 8 = 14 uses the same three numbers, so 14 - 6 = 8. The other facts do not have both 6 and 14 as a part and the whole.</p></div><div class="card"><strong>IP6.</strong> (a) Nova has 9 blue kites and 7 red kites. How many kites does she have? (b) There were 13 drones at the tower. 6 drones flew away. How many drones are still at the tower?<div class="answer">(a) Kites in all: <strong>16</strong><br>(b) Drones still at the tower: <strong>7</strong></div><p>9 + 7 = 16 kites. 13 - 6 = 7 drones.</p></div><div class="card"><strong>IP7.</strong> Use doubles to find each sum.<div class="answer">(a) 8 + 9 = <strong>17</strong><br>(b) 6 + 5 = <strong>11</strong><br>(c) 9 + 10 = <strong>19</strong></div><p>8 + 8 = 16, so 8 + 9 = 17. 5 + 5 = 10, so 6 + 5 = 11. 9 + 9 = 18, so 9 + 10 = 19.</p></div><div class="card"><strong>IP8.</strong> Make a ten. Write the number that makes each sentence true.<div class="answer">(a) 9 + 5 = 10 + ? <strong>4</strong><br>(b) 8 + 7 = 10 + ? <strong>5</strong><br>(c) 7 + 6 = 10 + ? <strong>3</strong></div><p>9 + 5 = 14 = 10 + 4. 8 + 7 = 15 = 10 + 5. 7 + 6 = 13 = 10 + 3.</p></div><div class="card"><strong>AE1.</strong> Captain Static says 17 - 9 = 6. Is he right? Write the correct difference, and explain how an addition fact can check it.<div class="answer">17 - 9 = <strong>8</strong></div><p>Sample explanation: Captain Static is wrong. 17 - 9 = 8. I can check with addition: 9 + 8 = 17. If his answer were right, 9 + 6 would be 17, but 9 + 6 is only 15.</p><p><strong>What to look for:</strong></p><ul><li>Writes 17 - 9 = 8 and says Captain Static is wrong.</li><li>Uses an addition fact from the same family to check, such as 9 + 8 = 17 or 8 + 9 = 17.</li><li>Optional but strong: shows that 9 + 6 = 15, not 17, so 6 cannot be right.</li></ul></div><div class="card"><strong>EXT1.</strong> Nova holds two number cards. Added together they make 15. The greater card is 3 more than the other card. What are the two cards?<div class="answer">The greater card: <strong>9</strong><br>The other card: <strong>6</strong></div><p>Pairs that make 15: 14 and 1, 13 and 2, 12 and 3, 11 and 4, 10 and 5, 9 and 6, 8 and 7. Only 9 and 6 are 3 apart.</p></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

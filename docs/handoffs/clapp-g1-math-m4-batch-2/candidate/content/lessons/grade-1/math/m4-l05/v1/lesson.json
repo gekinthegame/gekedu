@@ -1,0 +1,680 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m4-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 4,
+  "position": 5,
+  "title": "Tile and Tower Builder: Putting Shapes Together and Taking Them Apart",
+  "skillId": "g1.math.gr.compose_decompose",
+  "standard": "math/MA.1.GR.1.3",
+  "prerequisites": [
+    "math/MA.1.GR.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "medieval-times",
+    "version": 1,
+    "manifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Rowan builds floors from flat tiles and towers from solid blocks. Small shapes fit together to make bigger shapes, and big shapes can be broken into smaller ones, just like numbers."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can put flat shapes together to make a new shape, take a shape apart into smaller shapes, and do the same with solid blocks, with no gaps or overlaps."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You know the names of flat and solid shapes.",
+          "Have pattern blocks, paper shapes or building blocks nearby if you can.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Compose",
+        "meaning": "Put shapes together to make a new shape."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Decompose",
+        "meaning": "Take a shape apart into smaller shapes."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "No gaps or overlaps",
+        "meaning": "The shapes touch edge to edge, with no empty spaces between them and none on top of another."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Rowan's Building Rules"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Fit shapes edge to edge.",
+          "Leave no gaps and do not overlap.",
+          "Count the small shapes that make the big one.",
+          "Build flat shapes with flat tiles and solid shapes with solid blocks."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Pattern-block shapes fit together: 6 triangles make a hexagon, 3 triangles make a trapezoid, and 2 trapezoids make a hexagon."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Shapes can make pictures: a semi-circle on top of a triangle looks like an ice cream cone."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Cutting a shape takes it apart. One straight cut from corner to corner turns a square into 2 triangles."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Solid blocks compose too: 2 cubes side by side make a rectangular prism. A cone on top of a cylinder makes a tower with a pointed roof."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. It is like numbers: 6 can be broken into 3 and 3 and put back together, and a hexagon can be broken into 2 trapezoids and put back together."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Rowan wants to cover a hexagon tile with triangle tiles."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "He fits triangles around the center, point to point, with no gaps or overlaps."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "It takes 6 triangles to cover the hexagon."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Rowan puts 2 squares side by side with no gap."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The new shape has 4 straight sides and 4 square corners, with 2 long sides and 2 short sides."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "It is a rectangle."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "How many triangle tiles cover a hexagon tile?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Picture the triangles meeting in the middle."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which 2 shapes make a picture of an ice cream cone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a semi-circle and a triangle"
+          },
+          {
+            "id": "o2",
+            "label": "two squares"
+          },
+          {
+            "id": "o3",
+            "label": "a hexagon and a square"
+          }
+        ]
+      },
+      "hint": "Which shape is pointed like a cone?"
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "Rowan cuts a square tile from one corner to the opposite corner. How many triangles does he get?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "One cut makes how many pieces?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Rowan puts 2 squares side by side with no gap. What shape does he make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a triangle"
+          },
+          {
+            "id": "o2",
+            "label": "a hexagon"
+          },
+          {
+            "id": "o3",
+            "label": "a rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Rowan puts 2 cube blocks side by side. What solid shape does he make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a sphere"
+          },
+          {
+            "id": "o2",
+            "label": "a rectangular prism"
+          },
+          {
+            "id": "o3",
+            "label": "a cone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Mia's tiles cover a shape, but there are empty spaces between some tiles. What should she fix?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Close the gaps"
+          },
+          {
+            "id": "o2",
+            "label": "Add overlaps"
+          },
+          {
+            "id": "o3",
+            "label": "Use only one tile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Leo puts one tile on top of another tile. What is wrong?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nothing"
+          },
+          {
+            "id": "o2",
+            "label": "The tiles overlap"
+          },
+          {
+            "id": "o3",
+            "label": "There is a gap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Rowan used 6 triangles to make a hexagon. He takes 1 triangle away. How many triangles are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which of these can a square be cut into with one straight cut from corner to corner?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 triangles"
+          },
+          {
+            "id": "o2",
+            "label": "2 hexagons"
+          },
+          {
+            "id": "o3",
+            "label": "3 squares"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Rowan puts 3 squares in a row with no gaps. What shape does he make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a rectangle"
+          },
+          {
+            "id": "o2",
+            "label": "a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "a semi-circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "Rowan builds a wall of cubes 2 cubes tall and 3 cubes long. How many cubes does he use?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use pattern blocks, paper shapes you cut out, or building blocks. First make a picture, like a house or a rocket, from at least 3 flat shapes and name each shape. Then take one shape apart: cut a paper square or rectangle into smaller shapes and name them. Last, build something with solid blocks and name the blocks you used. Keep flat and solid building separate. On a screen, a grown-up may type for you. On the printed page, draw your picture and your cut shape.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Find two different ways to make a hexagon with pattern blocks: one with only triangles, and one with other shapes. Tell how many of each shape you used. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-parts-01",
+      "type": "number-entry",
+      "prompt": "How many triangle tiles make a trapezoid tile?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-02",
+      "type": "number-entry",
+      "prompt": "How many trapezoid tiles make a hexagon tile?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-03",
+      "type": "number-entry",
+      "prompt": "Rowan makes a rectangle from 3 squares in a row, then adds 2 more squares to the end of the row. How many squares are in the rectangle now?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-04",
+      "type": "number-entry",
+      "prompt": "How many semi-circles fit together to make a whole circle?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-05",
+      "type": "number-entry",
+      "prompt": "Rowan builds a block 2 cubes long, 2 cubes wide and 1 cube tall. How many cubes does he use?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-06",
+      "type": "number-entry",
+      "prompt": "Rowan builds a tower 4 cubes tall and 2 cubes wide. How many cubes does he use?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-07",
+      "type": "number-entry",
+      "prompt": "Rowan makes a hexagon from 2 trapezoids. He takes 1 trapezoid away. How many triangle tiles would cover the empty part?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-08",
+      "type": "number-entry",
+      "prompt": "A rectangle is made of 5 squares in a row. Rowan takes 2 squares away. How many squares are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-parts-09",
+      "type": "number-entry",
+      "prompt": "Rowan uses 2 trapezoids to make each hexagon. He makes 2 hexagons. How many trapezoids does he use?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-make-01",
+      "type": "choose-one",
+      "prompt": "Rowan puts 3 triangle tiles together edge to edge. Which shape can they make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a circle"
+          },
+          {
+            "id": "o2",
+            "label": "a cube"
+          },
+          {
+            "id": "o3",
+            "label": "a trapezoid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-02",
+      "type": "choose-one",
+      "prompt": "Rowan puts 2 trapezoid tiles together along their long sides. Which shape do they make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a triangle"
+          },
+          {
+            "id": "o2",
+            "label": "a hexagon"
+          },
+          {
+            "id": "o3",
+            "label": "a semi-circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-03",
+      "type": "choose-one",
+      "prompt": "Rowan puts 2 semi-circles together along their straight sides. Which shape do they make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a square"
+          },
+          {
+            "id": "o2",
+            "label": "a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "a circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-04",
+      "type": "choose-one",
+      "prompt": "Which two solid blocks make a castle tower with a pointed roof?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two cubes side by side"
+          },
+          {
+            "id": "o2",
+            "label": "a cone with a cube on top"
+          },
+          {
+            "id": "o3",
+            "label": "a cylinder with a cone on top"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-05",
+      "type": "choose-one",
+      "prompt": "Rowan stacks one rectangular prism on top of another the same size. Which solid shape does he make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a rectangular prism"
+          },
+          {
+            "id": "o2",
+            "label": "a sphere"
+          },
+          {
+            "id": "o3",
+            "label": "a cone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-06",
+      "type": "choose-one",
+      "prompt": "Rowan cuts a hexagon tile into pieces with no gaps or overlaps. Which pieces could he get?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 trapezoids"
+          },
+          {
+            "id": "o2",
+            "label": "2 circles"
+          },
+          {
+            "id": "o3",
+            "label": "2 cubes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-07",
+      "type": "choose-one",
+      "prompt": "Which picture can Rowan make from a rectangle and a semi-circle on top?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a pointed tent"
+          },
+          {
+            "id": "o2",
+            "label": "a door with a round top"
+          },
+          {
+            "id": "o3",
+            "label": "a star"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-08",
+      "type": "choose-one",
+      "prompt": "Rowan puts 2 squares on top of 2 other squares the same size, with no gaps. Which shape does he make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a bigger square"
+          },
+          {
+            "id": "o2",
+            "label": "a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "a semi-circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-make-09",
+      "type": "choose-one",
+      "prompt": "Rowan takes a rectangular prism block apart into 3 equal cubes. Which word tells what he did?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "compose"
+          },
+          {
+            "id": "o2",
+            "label": "decompose"
+          },
+          {
+            "id": "o3",
+            "label": "measure"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "how-many-parts": [
+      "c-parts-01",
+      "c-parts-02",
+      "c-parts-03",
+      "c-parts-04",
+      "c-parts-05",
+      "c-parts-06",
+      "c-parts-07",
+      "c-parts-08",
+      "c-parts-09"
+    ],
+    "which-make": [
+      "c-make-01",
+      "c-make-02",
+      "c-make-03",
+      "c-make-04",
+      "c-make-05",
+      "c-make-06",
+      "c-make-07",
+      "c-make-08",
+      "c-make-09"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "how-many-parts",
+          "count": 4
+        },
+        {
+          "pool": "which-make",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "how-many-parts",
+          "count": 2
+        },
+        {
+          "pool": "which-make",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

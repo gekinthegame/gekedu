@@ -1,0 +1,165 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-cs-m1-l04-l06-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l05/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 167.6,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798084640-82556f9e",
+    "single_hits": 2,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "which-key": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "which-word-was-typed": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "how-a-keyboard-works": {
+        "kind": "single",
+        "hits": 0,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "which-key",
+        "qid": "c-key-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 2,
+        "pool": "which-word-was-typed",
+        "qid": "c-word-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "how-a-keyboard-works",
+        "qid": "c-fact-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "which-key",
+        "qid": "c-key-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "which-word-was-typed",
+        "qid": "c-word-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "how-a-keyboard-works",
+        "qid": "c-fact-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "which-key",
+        "qid": "c-key-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "which-word-was-typed",
+        "qid": "c-word-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      }
+    ],
+    "summary": "2/8 single hits (chance 2.67), 0/0 multi hits, flagged: none"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798084808-79159332",
+    "elapsed_s": 62.3,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "ext1",
+        "issue": "Ambiguous outcome requirement: The prompt requires the student to 'Type a list,' but the instructions simultaneously state they must also 'On the printed page, write your three words.' This dual requirement (typing and physical handwriting) may be confusing or redundant for a single activity and should be clarified whether the goal is inputting data or manual transcription."
+      }
+    ]
+  },
+  "status": "ok"
+}

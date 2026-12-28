@@ -1,0 +1,957 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m3-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 3,
+  "position": 2,
+  "title": "Two Bins of Bolts: Ways to Make a Number up to 10",
+  "skillId": "gk.math.ar.ways_to_make_a_number",
+  "standard": "math/MA.K.AR.1.2",
+  "prerequisites": [
+    "math/MA.K.NSO.3.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beeper sorts bolts into two bins. There are 5 bolts. Beeper can put 4 in one bin and 1 in the other. Or 3 and 2. How many ways can Beeper do it?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find different ways to make a number up to 10 from two parts."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can put two groups together and count how many in all.",
+          "Have 10 small things and 2 cups or bowls nearby.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Part",
+        "meaning": "One of the groups that go together to make a number."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Whole",
+        "meaning": "All of it. The two parts together make the whole."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Sum",
+        "meaning": "The number you get when you add."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "One Number, Many Ways"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A number from 1 to 10 can be split into two parts in more than one way. 0 has only one way: 0 + 0.",
+          "5 is 5 + 0, 4 + 1, 3 + 2, 2 + 3, 1 + 4 and 0 + 5.",
+          "The parts change. The whole stays the same."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Here are 5 bolts. 4 are dark and 1 is a ring. 4 and 1 make 5. We write 4 + 1 = 5.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 4,
+              "ringed": 1
+            }
+          ],
+          "description": "One ten-frame, 4 filled and 1 ringed."
+        }
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Here are 5 bolts again. Now 3 are dark and 2 are rings. 3 and 2 make 5. We write 3 + 2 = 5.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 3,
+              "ringed": 2
+            }
+          ],
+          "description": "One ten-frame, 3 filled and 2 ringed."
+        }
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. It is still 5 bolts each time. Only the parts changed."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. One bin can be empty. 5 and 0 make 5. We write 5 + 0 = 5."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. To find every way, go in order. Move one bolt at a time from the first bin to the second: 5 and 0, 4 and 1, 3 and 2, 2 and 3, 1 and 4, 0 and 5."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. If you know one part, you can find the other. 7 bolts in all, and 4 are in the first bin. Count on from 4 to 7: 5, 6, 7. That is 3 more. So 3 are in the second bin."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Two empty bins show 0. 0 and 0 make 0. That is the only way to make 0. One bolt has two ways: in the first bin, 1 + 0, or in the second bin, 0 + 1."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Find a way to make 6.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 4,
+              "ringed": 2
+            }
+          ],
+          "description": "One ten-frame, 4 filled and 2 ringed."
+        }
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count the dark dots: 4. Count the ring dots: 2."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "4 and 2 make 6. One way is 4 + 2 = 6."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Beeper has 8 bolts in two bins. 5 are in the first bin. How many are in the second bin?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Start at 5 and count on to 8: 6, 7, 8. That is 3 more."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "5 and 3 make 8. There are 3 bolts in the second bin."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Which is a way to make 7: 3 + 3, 5 + 2, or 4 + 4?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "3 + 3 = 6. 5 + 2 = 7. 4 + 4 = 8."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "5 + 2 is a way to make 7."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "The dark dots and the ring dots show a way to make 6. Which way is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "5 + 1"
+          },
+          {
+            "id": "o3",
+            "label": "4 + 3"
+          }
+        ]
+      },
+      "hint": "Count the dark dots. Then count the ring dots.",
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 5,
+            "ringed": 1
+          }
+        ],
+        "description": "One ten-frame, 5 filled and 1 ringed."
+      }
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Beeper has 5 bolts in two bins. 2 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Start at 2 and count on until you reach 5. How many did you count?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 4?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 2"
+          }
+        ]
+      },
+      "hint": "Add each one. Which sum is 4?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Beeper has 4 bolts in two bins. 1 is in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Beeper has 6 bolts in two bins. 3 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Beeper has 9 bolts in two bins. 5 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Beeper has 10 bolts in two bins. 8 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 3?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 8?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "5 + 4"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 10?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "7 + 3"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which is NOT a way to make 7?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "4 + 3"
+          },
+          {
+            "id": "o3",
+            "label": "5 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Get 6 small things and 2 cups or bowls. Put all 6 in the first cup. The second cup is empty: 6 and 0. Tell a grown-up the two parts. Move one thing to the other cup and tell the new parts. Keep going, one at a time, until the first cup is empty. Count your ways. Then pick one way, draw the two cups with dots in them, and tell its expression, like 4 + 2. On a screen, a grown-up may type for you. On the printed page, you may draw, and a grown-up may write your ways on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "How many ways can you split 4 into two bins? Find them all in order and count them. Then try 5. What do you notice? On a screen, a grown-up may type for you. On the printed page, a grown-up may write your ways on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-other-3-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 3 bolts in two bins. 1 is in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-4-3",
+      "type": "number-entry",
+      "prompt": "Beeper has 4 bolts in two bins. 3 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-5-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 5 bolts in two bins. 1 is in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-6-2",
+      "type": "number-entry",
+      "prompt": "Beeper has 6 bolts in two bins. 2 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-6-5",
+      "type": "number-entry",
+      "prompt": "Beeper has 6 bolts in two bins. 5 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-7-3",
+      "type": "number-entry",
+      "prompt": "Beeper has 7 bolts in two bins. 3 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-7-6",
+      "type": "number-entry",
+      "prompt": "Beeper has 7 bolts in two bins. 6 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-8-4",
+      "type": "number-entry",
+      "prompt": "Beeper has 8 bolts in two bins. 4 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-8-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 8 bolts in two bins. 1 is in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-9-7",
+      "type": "number-entry",
+      "prompt": "Beeper has 9 bolts in two bins. 7 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-9-3",
+      "type": "number-entry",
+      "prompt": "Beeper has 9 bolts in two bins. 3 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-10-6",
+      "type": "number-entry",
+      "prompt": "Beeper has 10 bolts in two bins. 6 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-10-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 10 bolts in two bins. 1 is in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-5-5",
+      "type": "number-entry",
+      "prompt": "Beeper has 5 bolts in two bins. 5 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-1-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 1 bolt in two bins. 1 is in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-2-0",
+      "type": "number-entry",
+      "prompt": "Beeper has 2 bolts in two bins. 0 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-other-0-0",
+      "type": "number-entry",
+      "prompt": "Beeper has 0 bolts in two bins. 0 are in the first bin. How many are in the second bin?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-way-1",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 2?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 1"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-2",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 3?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "3 + 0"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-3",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 4?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 2"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 3"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-4",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 5?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "4 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-5",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 5?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2 + 2"
+          },
+          {
+            "id": "o2",
+            "label": "3 + 3"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-6",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 6?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "4 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "5 + 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-7",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 7?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "6 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "5 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-8",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 7?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "3 + 3"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-9",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 8?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + 2"
+          },
+          {
+            "id": "o2",
+            "label": "5 + 3"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-10",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 9?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "5 + 5"
+          },
+          {
+            "id": "o3",
+            "label": "4 + 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-11",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 9?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "6 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-12",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 10?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "5 + 5"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-13",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 10?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "7 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "9 + 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-14",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 6?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "3 + 2"
+          },
+          {
+            "id": "o3",
+            "label": "4 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-15",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 0?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 + 0"
+          },
+          {
+            "id": "o2",
+            "label": "0 + 0"
+          },
+          {
+            "id": "o3",
+            "label": "1 + 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-way-16",
+      "type": "choose-one",
+      "prompt": "Which is a way to make 1?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 + 1"
+          },
+          {
+            "id": "o2",
+            "label": "0 + 1"
+          },
+          {
+            "id": "o3",
+            "label": "0 + 0"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "other-part": [
+      "c-other-3-1",
+      "c-other-4-3",
+      "c-other-5-1",
+      "c-other-6-2",
+      "c-other-6-5",
+      "c-other-7-3",
+      "c-other-7-6",
+      "c-other-8-4",
+      "c-other-8-1",
+      "c-other-9-7",
+      "c-other-9-3",
+      "c-other-10-6",
+      "c-other-10-1",
+      "c-other-5-5",
+      "c-other-1-1",
+      "c-other-2-0",
+      "c-other-0-0"
+    ],
+    "which-way": [
+      "c-way-1",
+      "c-way-2",
+      "c-way-3",
+      "c-way-4",
+      "c-way-5",
+      "c-way-6",
+      "c-way-7",
+      "c-way-8",
+      "c-way-9",
+      "c-way-10",
+      "c-way-11",
+      "c-way-12",
+      "c-way-13",
+      "c-way-14",
+      "c-way-15",
+      "c-way-16"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "other-part",
+          "count": 4
+        },
+        {
+          "pool": "which-way",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "other-part",
+          "count": 2
+        },
+        {
+          "pool": "which-way",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

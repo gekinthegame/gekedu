@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "subject": "science",
+  "subjectName": "Science",
+  "grade": 2,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 30 taught Grade 2 science benchmarks in the retained standards snapshot to one lesson in one of four maps. Half of them (15) are hands-on: the child does the real investigation and the parent observes, using materials found at home. A worksheet records what was done and seen; it never replaces the activity (docs/WORKSHEET_DESIGN.md).",
+    "Order: how scientists work and how to observe and measure come first, because every later investigation uses them. Then earth materials and forces, then matter, water and the Sun's warming, then living things, seasons and weather, which build on the earlier measuring. Prerequisites were written for this draft; the inputs have none for science."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": "Beeper",
+      "focus": "How scientists work; observing and measuring properties",
+      "why": "Sprocket Lab is a place for testing ideas, so the habits of investigation are taught there before they are used in every other map.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SC.2.N.1.5",
+          "skill": "g2.science.n.observation_versus_inference",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Sprocket Lab Senses: What I Observe and What I Think"
+        },
+        {
+          "id": "M1-L02",
+          "code": "SC.2.N.1.3",
+          "skill": "g2.science.n.how_do_you_know",
+          "prereqs": [
+            "SC.2.N.1.5"
+          ],
+          "game": 14,
+          "worksheet": "How Do You Know? Backing Up Ideas with Evidence"
+        },
+        {
+          "id": "M1-L03",
+          "code": "SC.2.N.1.1",
+          "skill": "g2.science.n.ask_and_investigate",
+          "prereqs": [
+            "SC.2.N.1.5"
+          ],
+          "game": null,
+          "mission": "Choose a question about something nearby (for example, which ball bounces highest), explore it with the family, record observations in a table and write an explanation.",
+          "worksheet": "Beeper's Big Question: Asking and Investigating"
+        },
+        {
+          "id": "M1-L04",
+          "code": "SC.2.N.1.2",
+          "skill": "g2.science.n.compare_group_observations",
+          "prereqs": [
+            "SC.2.N.1.1"
+          ],
+          "game": null,
+          "mission": "Two family members measure the same objects with the same tool and compare their results; the child explains any differences.",
+          "worksheet": "Same Tools, Same Results? Comparing Observations"
+        },
+        {
+          "id": "M1-L05",
+          "code": "SC.2.N.1.4",
+          "skill": "g2.science.n.repeated_investigations_agree",
+          "prereqs": [
+            "SC.2.N.1.2"
+          ],
+          "game": 11,
+          "worksheet": "Try It Again: Why Repeated Tests Should Agree"
+        },
+        {
+          "id": "M1-L06",
+          "code": "SC.2.N.1.6",
+          "skill": "g2.science.n.scientists_solve_problems",
+          "prereqs": [
+            "SC.2.N.1.3"
+          ],
+          "game": 23,
+          "worksheet": "Inventors at Work: How Scientists Solve Problems"
+        },
+        {
+          "id": "M1-L07",
+          "code": "SC.2.P.8.1",
+          "skill": "g2.science.p.observe_measure_properties",
+          "prereqs": [
+            "SC.2.N.1.5"
+          ],
+          "game": null,
+          "mission": "Sort and measure everyday objects by size, shape, color, temperature, weight, texture, sinking or floating and attraction to a magnet; record results in the worksheet table.",
+          "worksheet": "Property Detectives: Measuring Objects Many Ways"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "dinosaurs",
+        "version": 1
+      },
+      "guide": "Trixie",
+      "focus": "Rocks and soil; pushes, pulls, gravity, magnets and energy use",
+      "why": "Dino Discovery Valley is full of rocks, fossils and soil, and moving boulders and digging tools give natural examples of pushes, pulls and falling.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SC.2.E.6.1",
+          "skill": "g2.science.e.earth_made_of_rocks",
+          "prereqs": [],
+          "game": 7,
+          "worksheet": "Dino Valley Rocks: Earth Is Made of Rocks"
+        },
+        {
+          "id": "M2-L02",
+          "code": "SC.2.E.6.2",
+          "skill": "g2.science.e.how_soil_forms",
+          "prereqs": [
+            "SC.2.E.6.1"
+          ],
+          "game": 3,
+          "worksheet": "From Rock to Soil: How Soil Forms"
+        },
+        {
+          "id": "M2-L03",
+          "code": "SC.2.E.6.3",
+          "skill": "g2.science.e.classify_soils",
+          "prereqs": [
+            "SC.2.E.6.2",
+            "SC.2.P.8.1"
+          ],
+          "game": null,
+          "mission": "Collect two or three soil samples; compare color, texture and how much water each holds, plant seeds in each to see which supports growth, and record the results.",
+          "worksheet": "Soil Lab: Comparing Soils"
+        },
+        {
+          "id": "M2-L04",
+          "code": "SC.2.P.13.3",
+          "skill": "g2.science.p.pulled_toward_ground",
+          "prereqs": [],
+          "game": 10,
+          "worksheet": "Why Things Fall: Pulled Toward the Ground"
+        },
+        {
+          "id": "M2-L05",
+          "code": "SC.2.P.13.1",
+          "skill": "g2.science.p.pushes_and_pulls",
+          "prereqs": [],
+          "game": null,
+          "mission": "Push and pull toy cars, balls and boxes across the floor and record how each one moves.",
+          "worksheet": "Push It, Pull It: Moving Objects"
+        },
+        {
+          "id": "M2-L06",
+          "code": "SC.2.P.13.4",
+          "skill": "g2.science.p.greater_force_greater_change",
+          "prereqs": [
+            "SC.2.P.13.1"
+          ],
+          "game": null,
+          "mission": "Roll the same ball with a gentle push and a strong push, measure how far it goes each time, and compare.",
+          "worksheet": "Bigger Push, Bigger Change"
+        },
+        {
+          "id": "M2-L07",
+          "code": "SC.2.P.13.2",
+          "skill": "g2.science.p.magnets_move_without_touching",
+          "prereqs": [
+            "SC.2.P.13.1"
+          ],
+          "game": null,
+          "mission": "Use a magnet to move a paper clip or toy car without touching it, including through paper or a table, and record what works.",
+          "worksheet": "Magnet Moves: Moving Things Without Touching"
+        },
+        {
+          "id": "M2-L08",
+          "code": "SC.2.P.10.1",
+          "skill": "g2.science.p.people_use_energy",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Energy at Home: Cooking, Cooling, Warming and Driving"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "ocean-explorers",
+        "version": 1
+      },
+      "guide": "Marina",
+      "focus": "Solids, liquids and gases; water; measuring temperature; the Sun's warming",
+      "why": "Coral Reef Voyagers work with water, ice and sunshine every day, which ties states of matter, evaporation and the Sun's energy together.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SC.2.P.8.2",
+          "skill": "g2.science.p.solid_liquid_gas",
+          "prereqs": [],
+          "game": 20,
+          "worksheet": "Reef States: Solid, Liquid or Gas?"
+        },
+        {
+          "id": "M3-L02",
+          "code": "SC.2.P.8.3",
+          "skill": "g2.science.p.shape_of_matter",
+          "prereqs": [
+            "SC.2.P.8.2"
+          ],
+          "game": 12,
+          "worksheet": "Shapes That Stay and Shapes That Flow"
+        },
+        {
+          "id": "M3-L03",
+          "code": "SC.2.P.8.4",
+          "skill": "g2.science.p.water_three_states",
+          "prereqs": [
+            "SC.2.P.8.2"
+          ],
+          "game": null,
+          "mission": "With an adult, observe ice melting, liquid water, and steam or drops forming on a cold glass; draw and describe each state.",
+          "worksheet": "Water's Three States"
+        },
+        {
+          "id": "M3-L04",
+          "code": "SC.2.P.8.6",
+          "skill": "g2.science.p.compare_liquid_volumes",
+          "prereqs": [
+            "SC.2.P.8.3"
+          ],
+          "game": null,
+          "mission": "Pour the same amount of water into containers of different shapes and sizes, measure with a measuring cup, and compare.",
+          "worksheet": "Same Water, Different Containers"
+        },
+        {
+          "id": "M3-L05",
+          "code": "SC.2.P.9.1",
+          "skill": "g2.science.p.altering_materials",
+          "prereqs": [
+            "SC.2.P.8.1"
+          ],
+          "game": null,
+          "mission": "Change materials by bending, tearing, cooling or wetting them (paper, clay, ice, a crayon) and record which properties change and which stay the same.",
+          "worksheet": "Change It Up: How Materials Respond"
+        },
+        {
+          "id": "M3-L06",
+          "code": "SC.2.P.8.5",
+          "skill": "g2.science.p.daily_temperatures",
+          "prereqs": [],
+          "game": null,
+          "mission": "Read an outdoor thermometer at the same time each day for a week, record the temperatures in a table and compare the days.",
+          "worksheet": "Marina's Weather Log: Same Time, Every Day"
+        },
+        {
+          "id": "M3-L07",
+          "code": "SC.2.E.7.2",
+          "skill": "g2.science.e.sun_warms_water_land_air",
+          "prereqs": [
+            "SC.2.P.8.5"
+          ],
+          "game": null,
+          "mission": "Put cups of water and soil and a thermometer for air in sun and in shade, measure before and after, and compare.",
+          "worksheet": "Sun Power: Warming Water, Land and Air"
+        },
+        {
+          "id": "M3-L08",
+          "code": "SC.2.E.7.3",
+          "skill": "g2.science.e.evaporation_open_closed",
+          "prereqs": [
+            "SC.2.P.8.4"
+          ],
+          "game": null,
+          "mission": "Leave water in an open and a closed container for several days, mark the levels, and describe what happened.",
+          "worksheet": "Where Did the Water Go? Open and Closed Containers"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "The human body; needs, habitats and life cycles; seasons, wind and severe weather",
+      "why": "The meadow and springs show living things through the seasons, so body, needs, habitats, life cycles and weather patterns share one world.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SC.2.L.14.1",
+          "skill": "g2.science.l.body_parts_and_functions",
+          "prereqs": [],
+          "game": 4,
+          "worksheet": "Pip's Body Map: Brain, Heart, Lungs, Stomach, Muscles and Skeleton"
+        },
+        {
+          "id": "M4-L02",
+          "code": "SC.2.L.17.1",
+          "skill": "g2.science.l.basic_needs",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "What Living Things Need"
+        },
+        {
+          "id": "M4-L03",
+          "code": "SC.2.L.17.2",
+          "skill": "g2.science.l.habitats_meet_needs",
+          "prereqs": [
+            "SC.2.L.17.1"
+          ],
+          "game": 18,
+          "worksheet": "Home Sweet Habitat: Where Living Things Can Live"
+        },
+        {
+          "id": "M4-L04",
+          "code": "SC.2.L.16.1",
+          "skill": "g2.science.l.life_cycles",
+          "prereqs": [],
+          "game": null,
+          "mission": "Grow bean seeds and record each stage over several weeks; use pictures to follow the stages of a butterfly; draw both life cycles.",
+          "worksheet": "Life Cycles: Beans and Butterflies"
+        },
+        {
+          "id": "M4-L05",
+          "code": "SC.2.E.7.1",
+          "skill": "g2.science.e.weather_and_season_patterns",
+          "prereqs": [
+            "SC.2.P.8.5"
+          ],
+          "game": 17,
+          "worksheet": "Weather Patterns Day to Day and Season to Season"
+        },
+        {
+          "id": "M4-L06",
+          "code": "SC.2.E.7.4",
+          "skill": "g2.science.e.air_and_wind",
+          "prereqs": [],
+          "game": null,
+          "mission": "Show that air is all around us with a balloon or bag, then make a simple wind sock or pinwheel and observe the wind outside.",
+          "worksheet": "Air All Around: Feeling the Wind"
+        },
+        {
+          "id": "M4-L07",
+          "code": "SC.2.E.7.5",
+          "skill": "g2.science.e.severe_weather_preparation",
+          "prereqs": [
+            "SC.2.E.7.1"
+          ],
+          "game": 16,
+          "worksheet": "Storm Ready: Preparing for Severe Weather and Lightning"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Fifteen hands-on missions need materials and a parent's time. I will give each a home materials list and a safety note (heat and steam, sun exposure, small magnets, handling soil). The parent should confirm this amount of hands-on work is right for launch.",
+    "Several hands-on missions run over days or weeks (daily temperatures, evaporation, bean growth). Their worksheets will need a log the family fills in over time, and a map should not wait on them.",
+    "SC.2.L.16.1 names butterflies. Raising butterflies at home is not assumed; the mission uses pictures for the butterfly and real beans for the plant.",
+    "Science and computer science share the SC.2 code prefix. Lessons are told apart by subject in every record, as the inputs already do.",
+    "Before release, current Florida science requirements should be checked against these benchmarks, as docs/STANDARDS_SCOPE.md asks; this table uses the November snapshot."
+  ]
+}

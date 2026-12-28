@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "subject": "social-studies",
+  "subjectName": "Social Studies",
+  "grade": 2,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 29 taught Grade 2 social studies benchmarks in the retained standards snapshot to one lesson in one of four maps. Where a benchmark's clarification names particular people, places, documents or observances, the lesson teaches those named items.",
+    "Order: maps, globes and simple economics first; then how we learn about the past (time words and sources) and the first peoples of North America; then colonial daily life and immigration; then government, citizenship and civic symbols. Prerequisites were written for this draft; the inputs have none for social studies. Two maps use history and culture theme kits that require an accuracy review before any art or text is released."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "western-cowboys",
+        "version": 1
+      },
+      "guide": "Sunny",
+      "focus": "Maps and globes; choices, goods and services, trade and saving",
+      "why": "Canyon Trail Rangers follow trail maps, and a trading post gives everyday examples of scarce resources, supply and demand, trade and saving.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SS.2.G.1.1",
+          "skill": "g2.social-studies.g.map_types_and_elements",
+          "prereqs": [],
+          "game": 17,
+          "worksheet": "Trail Map Basics: Political, Physical and Thematic Maps"
+        },
+        {
+          "id": "M1-L02",
+          "code": "SS.2.G.1.2",
+          "skill": "g2.social-studies.g.locate_home_state_continent_capitals",
+          "prereqs": [
+            "SS.2.G.1.1"
+          ],
+          "game": 10,
+          "worksheet": "Where Am I? Hometown, Florida, North America and Capitals"
+        },
+        {
+          "id": "M1-L03",
+          "code": "SS.2.G.1.3",
+          "skill": "g2.social-studies.g.continents_oceans_lines_poles",
+          "prereqs": [
+            "SS.2.G.1.1"
+          ],
+          "game": 4,
+          "worksheet": "Around the Globe: Continents, Oceans, Equator, Prime Meridian and Poles"
+        },
+        {
+          "id": "M1-L04",
+          "code": "SS.2.G.1.4",
+          "skill": "g2.social-studies.g.countries_of_north_america",
+          "prereqs": [
+            "SS.2.G.1.3"
+          ],
+          "game": 7,
+          "worksheet": "North American Neighbors: Canada, the United States, Mexico and the Caribbean"
+        },
+        {
+          "id": "M1-L05",
+          "code": "SS.2.E.1.1",
+          "skill": "g2.social-studies.e.choices_from_limited_resources",
+          "prereqs": [],
+          "game": 22,
+          "worksheet": "Trading Post Choices: Not Enough for Everything"
+        },
+        {
+          "id": "M1-L06",
+          "code": "SS.2.E.1.2",
+          "skill": "g2.social-studies.e.goods_services_and_demand",
+          "prereqs": [
+            "SS.2.E.1.1"
+          ],
+          "game": 5,
+          "worksheet": "What People Want: Goods, Services and Demand"
+        },
+        {
+          "id": "M1-L07",
+          "code": "SS.2.E.1.3",
+          "skill": "g2.social-studies.e.trade_with_other_nations",
+          "prereqs": [
+            "SS.2.E.1.2",
+            "SS.2.G.1.4"
+          ],
+          "game": 9,
+          "worksheet": "Trading Across Borders: The United States and Other Nations"
+        },
+        {
+          "id": "M1-L08",
+          "code": "SS.2.E.1.4",
+          "skill": "g2.social-studies.e.saving_and_spending",
+          "prereqs": [
+            "SS.2.E.1.1"
+          ],
+          "game": 24,
+          "worksheet": "Save It or Spend It? Benefits and Costs"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "culture-seminole-miccosukee",
+        "version": 1
+      },
+      "guide": "Tali",
+      "focus": "Time words, primary and secondary sources, and the first peoples of North America",
+      "why": "Florida's Seminole and Miccosukee Nations are living nations with long oral histories, a respectful starting point for how we learn about the past and for the first inhabitants of North America.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SS.2.A.3.1",
+          "skill": "g2.social-studies.a.time_sequence_terms",
+          "prereqs": [],
+          "game": 23,
+          "worksheet": "Then and Now: Words for Time"
+        },
+        {
+          "id": "M2-L02",
+          "code": "SS.2.A.1.1",
+          "skill": "g2.social-studies.a.primary_and_secondary_sources",
+          "prereqs": [
+            "SS.2.A.3.1"
+          ],
+          "game": 20,
+          "worksheet": "How Do We Know? Primary and Secondary Sources"
+        },
+        {
+          "id": "M2-L03",
+          "code": "SS.2.A.1.2",
+          "skill": "g2.social-studies.a.research_a_historical_question",
+          "prereqs": [
+            "SS.2.A.1.1"
+          ],
+          "game": null,
+          "mission": "Use the library, a parent-approved website or a family member's knowledge to answer one question about a historical topic, recording where each answer came from.",
+          "worksheet": "History Researchers: Finding Answers"
+        },
+        {
+          "id": "M2-L04",
+          "code": "SS.2.A.2.1",
+          "skill": "g2.social-studies.a.first_inhabitants",
+          "prereqs": [],
+          "game": 14,
+          "worksheet": "The First Peoples of North America"
+        },
+        {
+          "id": "M2-L05",
+          "code": "SS.2.A.2.2",
+          "skill": "g2.social-studies.a.compare_native_cultures_by_region",
+          "prereqs": [
+            "SS.2.A.2.1",
+            "SS.2.G.1.1"
+          ],
+          "game": 15,
+          "worksheet": "Many Nations, Many Homelands: Comparing Cultures by Region"
+        },
+        {
+          "id": "M2-L06",
+          "code": "SS.2.A.2.3",
+          "skill": "g2.social-studies.a.impact_of_newcomers_on_native_nations",
+          "prereqs": [
+            "SS.2.A.2.1"
+          ],
+          "game": 11,
+          "worksheet": "When Newcomers Arrived: Changes for Native Nations"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "colonial-times",
+        "version": 1
+      },
+      "guide": "Samuel",
+      "focus": "Colonial daily life and immigration, then and now",
+      "why": "Colonial daily life begins the story of people coming to America, which continues through Ellis Island to immigration today.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SS.2.A.2.4",
+          "skill": "g2.social-studies.a.colonial_daily_life_changes",
+          "prereqs": [
+            "SS.2.A.3.1"
+          ],
+          "game": 3,
+          "worksheet": "Colonial Days to Today: How Daily Life Changed"
+        },
+        {
+          "id": "M3-L02",
+          "code": "SS.2.A.2.5",
+          "skill": "g2.social-studies.a.reasons_people_came",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "Why People Came: Reasons for Coming to the United States"
+        },
+        {
+          "id": "M3-L03",
+          "code": "SS.2.A.2.6",
+          "skill": "g2.social-studies.a.ellis_island_statue_of_liberty",
+          "prereqs": [
+            "SS.2.A.2.5"
+          ],
+          "game": 16,
+          "worksheet": "Ellis Island and the Statue of Liberty, 1892 to 1954"
+        },
+        {
+          "id": "M3-L04",
+          "code": "SS.2.A.2.7",
+          "skill": "g2.social-studies.a.immigration_today",
+          "prereqs": [
+            "SS.2.A.2.5"
+          ],
+          "game": 13,
+          "worksheet": "Why People Still Come Today"
+        },
+        {
+          "id": "M3-L05",
+          "code": "SS.2.A.2.8",
+          "skill": "g2.social-studies.a.immigrant_contributions_today",
+          "prereqs": [
+            "SS.2.A.2.7"
+          ],
+          "game": 25,
+          "worksheet": "Gifts from Many Cultures: Immigrants' Contributions Today"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "superheroes",
+        "version": 2
+      },
+      "guide": "Nova",
+      "focus": "Government, rights, citizenship, patriotism and symbols; African American civic service and folktales",
+      "why": "The Skybridge Helpers are about helping a community, which fits laws, rights, responsible citizenship and people who served their country.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SS.2.CG.1.1",
+          "skill": "g2.social-studies.cg.why_governments_form",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Why People Form Governments: Rules and Laws"
+        },
+        {
+          "id": "M4-L02",
+          "code": "SS.2.CG.1.2",
+          "skill": "g2.social-studies.cg.government_protects_rights",
+          "prereqs": [
+            "SS.2.CG.1.1"
+          ],
+          "game": 11,
+          "worksheet": "Protecting Our Rights: Liberty and Equal Rights"
+        },
+        {
+          "id": "M4-L03",
+          "code": "SS.2.CG.3.1",
+          "skill": "g2.social-studies.cg.constitution_supreme_law",
+          "prereqs": [
+            "SS.2.CG.1.1"
+          ],
+          "game": 22,
+          "worksheet": "The Constitution: Supreme Law of the Land"
+        },
+        {
+          "id": "M4-L04",
+          "code": "SS.2.CG.2.1",
+          "skill": "g2.social-studies.cg.us_citizenship",
+          "prereqs": [],
+          "game": 4,
+          "worksheet": "What It Means to Be a U.S. Citizen"
+        },
+        {
+          "id": "M4-L05",
+          "code": "SS.2.CG.2.2",
+          "skill": "g2.social-studies.cg.responsible_citizenship",
+          "prereqs": [
+            "SS.2.CG.2.1"
+          ],
+          "game": 8,
+          "worksheet": "Skybridge Helpers: Responsible Citizens"
+        },
+        {
+          "id": "M4-L06",
+          "code": "SS.2.CG.2.3",
+          "skill": "g2.social-studies.cg.patriotism",
+          "prereqs": [
+            "SS.2.CG.2.1"
+          ],
+          "game": 19,
+          "worksheet": "Showing Patriotism: The Pledge and Patriotic Holidays"
+        },
+        {
+          "id": "M4-L07",
+          "code": "SS.2.CG.2.4",
+          "skill": "g2.social-studies.cg.us_symbols_people_documents",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "Symbols of the United States"
+        },
+        {
+          "id": "M4-L08",
+          "code": "SS.2.CG.2.5",
+          "skill": "g2.social-studies.cg.florida_symbols_people_documents",
+          "prereqs": [
+            "SS.2.CG.2.4",
+            "SS.2.G.1.2"
+          ],
+          "game": 15,
+          "worksheet": "Symbols of Florida"
+        },
+        {
+          "id": "M4-L09",
+          "code": "SS.2.AA.1.1",
+          "skill": "g2.social-studies.aa.african_american_civic_service",
+          "prereqs": [
+            "SS.2.CG.2.2"
+          ],
+          "game": 14,
+          "worksheet": "They Served: Colin Powell, Willa Brown, Carter G. Woodson and Hiram Revels"
+        },
+        {
+          "id": "M4-L10",
+          "code": "SS.2.AA.1.2",
+          "skill": "g2.social-studies.aa.african_american_folktales",
+          "prereqs": [
+            "SS.2.A.1.1"
+          ],
+          "game": 25,
+          "worksheet": "Stories Passed Down: African American Folktales and Oral Traditions"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Map 2 (Seminole and Miccosukee Nations) and Map 3 (Colonial America) use theme kits marked requiresAccuracyReview. Lessons about Native nations, colonial life and immigration need that review, ideally with sources from the nations themselves, before any text or picture is released.",
+    "SS.2.A.2.2 compares Native American cultures from several regions of the United States. Map 2's world is Florida's nations, but the lesson must also teach other regions (for example the Haudenosaunee of New York, which has its own theme kit) and must not present one nation as all Native Americans.",
+    "SS.2.CG.2.5's clarification names Andrew Jackson as an individual who represents Florida. Map 2 teaches about the Seminole people, whose history includes wars with Jackson. Both lessons should state facts plainly and consistently, and the accuracy review should read them together.",
+    "Map 2 has six lessons and Map 4 has ten. AA.1.2 (folktales) sits in Map 4 next to AA.1.1; it could instead go in Map 3. The parent may prefer a different balance.",
+    "Social studies is the only subject here with no hands-on missions and one parent-reviewed mission (SS.2.A.1.2). Several game lessons (civic symbols, rights) may still need short written answers for the parent.",
+    "The snapshot's social studies codes passed the November CPALMS check. Before release, current Florida requirements should be checked again, as docs/STANDARDS_SCOPE.md asks."
+  ]
+}

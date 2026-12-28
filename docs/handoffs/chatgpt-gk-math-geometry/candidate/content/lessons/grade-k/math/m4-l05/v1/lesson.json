@@ -1,0 +1,908 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m4-l05",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 4,
+  "position": 5,
+  "title": "Build It from Pieces: Putting Shapes Together",
+  "skillId": "gk.math.gr.compose_figures",
+  "standard": "math/MA.K.GR.1.5",
+  "prerequisites": [
+    "math/MA.K.GR.1.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "go-1",
+        "kind": "text",
+        "text": "A gust scattered Trixie's path tiles. I can turn flat pieces and put them together to cover a given shape."
+      },
+      {
+        "id": "go-2",
+        "kind": "text",
+        "text": "A grown-up reads aloud. You can say, point or show your answer."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "Target",
+        "meaning": "The outline you want to fill."
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "Gap",
+        "meaning": "A place left bare inside the outline."
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "Overlap",
+        "meaning": "A place where one piece covers another."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Start with a target two squares wide and one square tall. Place one square at the left. Slide another in beside it. Make the full sides touch. Trace the outside of the long rectangle."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Put two more squares in a row below that row. Trace around all four. They now make a bigger square. The lines inside show how the pieces fit."
+      },
+      {
+        "id": "teach-3",
+        "kind": "text",
+        "text": "Cutting a rectangle straight from one corner to the opposite corner makes two triangles. A grown-up can do the cutting. Turn one half until the two cut edges meet and the outside corners match the target."
+      },
+      {
+        "id": "teach-4",
+        "kind": "text",
+        "text": "Check every build. Does anything stick out? Can you see a gap? Is one piece on top of another? Slide or turn a piece and try again."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Try an L target. It has two squares along the bottom and one above the left square. Fill the bottom row with one long rectangle as big as two squares side by side."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The top left space takes one square. Leave the top right empty. Trace the L. Now replace the long piece with two squares. The outline stays the same."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Use two equal squares for a rectangle two wide and one high. How should they sit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Corner to corner only"
+          },
+          {
+            "id": "o2",
+            "label": "On top of each other in a stack"
+          },
+          {
+            "id": "o3",
+            "label": "Side by side"
+          }
+        ]
+      },
+      "hint": "Touch a whole side to a whole side."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Both squares cover the same spot. What went wrong?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Corner to corner only"
+          },
+          {
+            "id": "o2",
+            "label": "On top of each other in a stack"
+          },
+          {
+            "id": "o3",
+            "label": "Side by side"
+          }
+        ]
+      },
+      "hint": "Look for the matching slants."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Two squares meet at a single point. How are they touching?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Corner to corner only"
+          },
+          {
+            "id": "o2",
+            "label": "On top of each other in a stack"
+          },
+          {
+            "id": "o3",
+            "label": "Side by side"
+          }
+        ]
+      },
+      "hint": "Cover the bottom row. Feel for the empty space."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Two triangles touch at only one point. Which parts meet then?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two short ends"
+          },
+          {
+            "id": "o2",
+            "label": "The corner tips alone"
+          },
+          {
+            "id": "o3",
+            "label": "The slant cuts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Two triangles came from a long rectangle cut corner to opposite corner. What should meet to rebuild it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two short ends"
+          },
+          {
+            "id": "o2",
+            "label": "The corner tips alone"
+          },
+          {
+            "id": "o3",
+            "label": "The slant cuts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Half a square is bare after a cut from corner to opposite corner. What shape fits the bare half?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A square"
+          },
+          {
+            "id": "o2",
+            "label": "A triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Two long rectangles make a longer strip when joined end to end. Which parts meet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two short ends"
+          },
+          {
+            "id": "o2",
+            "label": "The slant cuts"
+          },
+          {
+            "id": "o3",
+            "label": "The corner tips alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "One space is two tiles wide and one tall. Which single piece fills it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A triangle"
+          },
+          {
+            "id": "o2",
+            "label": "A square"
+          },
+          {
+            "id": "o3",
+            "label": "A long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "The L needs two tiles below and one above the left. A long piece covers both lower spots. What fills the last spot?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A square"
+          },
+          {
+            "id": "o2",
+            "label": "A triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck1",
+      "type": "choose-one",
+      "prompt": "What fills a larger square two tiles wide and two tall?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Three squares in a step"
+          },
+          {
+            "id": "o2",
+            "label": "Four squares in two equal rows"
+          },
+          {
+            "id": "o3",
+            "label": "Two squares in a row"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck2",
+      "type": "choose-one",
+      "prompt": "Make a strip three squares wide and one high. How can three equal squares fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A row of three"
+          },
+          {
+            "id": "o2",
+            "label": "A pile in one place"
+          },
+          {
+            "id": "o3",
+            "label": "A row of two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck3",
+      "type": "choose-one",
+      "prompt": "The target is an L two tiles high and two across, missing the top right corner. Which build fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Two squares in a row"
+          },
+          {
+            "id": "o2",
+            "label": "Four squares in two equal rows"
+          },
+          {
+            "id": "o3",
+            "label": "Three squares in a step"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck4",
+      "type": "choose-one",
+      "prompt": "What fills the same space as one long tile two wide and one high?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Four squares in two equal rows"
+          },
+          {
+            "id": "o2",
+            "label": "Two squares in a row"
+          },
+          {
+            "id": "o3",
+            "label": "Three squares in a step"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck5",
+      "type": "choose-one",
+      "prompt": "What fits a strip two squares wide and one high without an extra tile?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pile in one place"
+          },
+          {
+            "id": "o2",
+            "label": "A row of three"
+          },
+          {
+            "id": "o3",
+            "label": "A row of two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck6",
+      "type": "choose-one",
+      "prompt": "Which way of putting down two tiles leaves one completely hidden?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pile in one place"
+          },
+          {
+            "id": "o2",
+            "label": "A row of three"
+          },
+          {
+            "id": "o3",
+            "label": "A row of two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck7",
+      "type": "choose-one",
+      "prompt": "Two halves came from a rectangular door shape twice as tall as wide. Join them back along the cut. What is the whole shape?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A triangle"
+          },
+          {
+            "id": "o2",
+            "label": "A long rectangle"
+          },
+          {
+            "id": "o3",
+            "label": "A square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck8",
+      "type": "choose-one",
+      "prompt": "A line goes from one corner of a square to the opposite one. What piece fits just one half?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A long rectangle"
+          },
+          {
+            "id": "o2",
+            "label": "A square"
+          },
+          {
+            "id": "o3",
+            "label": "A triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck9",
+      "type": "choose-one",
+      "prompt": "Which move would hide one matching triangle under the other?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Join the cut edges"
+          },
+          {
+            "id": "o2",
+            "label": "Keep the halves apart"
+          },
+          {
+            "id": "o3",
+            "label": "Cover one half with the other"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck10",
+      "type": "choose-one",
+      "prompt": "Which move would leave a space between the triangle halves?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep the halves apart"
+          },
+          {
+            "id": "o2",
+            "label": "Join the cut edges"
+          },
+          {
+            "id": "o3",
+            "label": "Cover one half with the other"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck11",
+      "type": "choose-one",
+      "prompt": "Join two triangle halves along their cut. Four equal outer sides meet at paper corners. What outline did you fill?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A triangle"
+          },
+          {
+            "id": "o2",
+            "label": "A long rectangle"
+          },
+          {
+            "id": "o3",
+            "label": "A square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck12",
+      "type": "choose-one",
+      "prompt": "A square splits in a straight line from corner to opposite corner. How can both triangles make the square again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Join the cut edges"
+          },
+          {
+            "id": "o2",
+            "label": "Keep the halves apart"
+          },
+          {
+            "id": "o3",
+            "label": "Cover one half with the other"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck13",
+      "type": "choose-one",
+      "prompt": "A target has only one tile spot left. Which move covers just that spot?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lay it wide"
+          },
+          {
+            "id": "o2",
+            "label": "Use one square"
+          },
+          {
+            "id": "o3",
+            "label": "Stand it tall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck14",
+      "type": "choose-one",
+      "prompt": "The bottom row of an L is empty. It is two tiles wide. How should a two-tile rectangle fit there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Use one square"
+          },
+          {
+            "id": "o2",
+            "label": "Stand it tall"
+          },
+          {
+            "id": "o3",
+            "label": "Lay it wide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck15",
+      "type": "choose-one",
+      "prompt": "Make an L with a tall left side. The bottom two squares are in place. Where does the last square go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Beside the right tile in the same row"
+          },
+          {
+            "id": "o2",
+            "label": "Above the left tile"
+          },
+          {
+            "id": "o3",
+            "label": "Above the right tile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck16",
+      "type": "choose-one",
+      "prompt": "An empty space is one tile wide and two tall. How should a two-tile rectangle fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Stand it tall"
+          },
+          {
+            "id": "o2",
+            "label": "Lay it wide"
+          },
+          {
+            "id": "o3",
+            "label": "Use one square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck17",
+      "type": "choose-one",
+      "prompt": "Make a step with the high part on the right. Two bottom squares touch. Where does the top square fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Beside the right tile in the same row"
+          },
+          {
+            "id": "o2",
+            "label": "Above the right tile"
+          },
+          {
+            "id": "o3",
+            "label": "Above the left tile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck18",
+      "type": "choose-one",
+      "prompt": "Extend two squares in a row to make a straight strip of three going right. Where should the new square sit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Beside the right tile in the same row"
+          },
+          {
+            "id": "o2",
+            "label": "Above the left tile"
+          },
+          {
+            "id": "o3",
+            "label": "Above the right tile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck19",
+      "type": "choose-one",
+      "prompt": "A target is full. A spare square lies on the finished shape. What leaves just one layer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Slide them together"
+          },
+          {
+            "id": "o2",
+            "label": "Take off the extra piece"
+          },
+          {
+            "id": "o3",
+            "label": "Turn the long piece"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck20",
+      "type": "choose-one",
+      "prompt": "A rectangle lies wide beside a matching tall slot. What should you do before sliding it in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Slide them together"
+          },
+          {
+            "id": "o2",
+            "label": "Take off the extra piece"
+          },
+          {
+            "id": "o3",
+            "label": "Turn the long piece"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck21",
+      "type": "choose-one",
+      "prompt": "Two squares fit a two-space strip. A crack shows between them. How can they meet along a side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Take off the extra piece"
+          },
+          {
+            "id": "o2",
+            "label": "Turn the long piece"
+          },
+          {
+            "id": "o3",
+            "label": "Slide them together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck22",
+      "type": "choose-one",
+      "prompt": "A tile crosses the outside line of the target. What is wrong?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A piece sticking out"
+          },
+          {
+            "id": "o2",
+            "label": "An overlap"
+          },
+          {
+            "id": "o3",
+            "label": "A gap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck23",
+      "type": "choose-one",
+      "prompt": "One tile hides part of another. What must change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An overlap"
+          },
+          {
+            "id": "o2",
+            "label": "A gap"
+          },
+          {
+            "id": "o3",
+            "label": "A piece sticking out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck24",
+      "type": "choose-one",
+      "prompt": "Trixie sees a bare strip inside her target. What must she fix?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "An overlap"
+          },
+          {
+            "id": "o2",
+            "label": "A gap"
+          },
+          {
+            "id": "o3",
+            "label": "A piece sticking out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Fill a long rectangle two squares wide and one high with its two triangle halves. Then fill an L with two squares across the bottom and one above the left. Use a long tile and a square. Show the joins. A grown-up can write or type what you say or show.",
+      "data": {}
+    },
+    {
+      "id": "try-more",
+      "type": "written",
+      "prompt": "Make the same L again with three equal squares. Tell what changed. A grown-up can write or type what you say or show.",
+      "data": {}
+    }
+  ],
+  "families": [],
+  "pools": {
+    "rows": [
+      "ck1",
+      "ck2",
+      "ck3",
+      "ck4",
+      "ck5",
+      "ck6"
+    ],
+    "halves": [
+      "ck7",
+      "ck8",
+      "ck9",
+      "ck10",
+      "ck11",
+      "ck12"
+    ],
+    "turns": [
+      "ck13",
+      "ck14",
+      "ck15",
+      "ck16",
+      "ck17",
+      "ck18"
+    ],
+    "fit": [
+      "ck19",
+      "ck20",
+      "ck21",
+      "ck22",
+      "ck23",
+      "ck24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "show"
+    ],
+    "extension": [
+      "try-more"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "rows",
+          "count": 2
+        },
+        {
+          "pool": "halves",
+          "count": 2
+        },
+        {
+          "pool": "turns",
+          "count": 2
+        },
+        {
+          "pool": "fit",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "rows",
+          "count": 1
+        },
+        {
+          "pool": "halves",
+          "count": 2
+        },
+        {
+          "pool": "turns",
+          "count": 1
+        },
+        {
+          "pool": "fit",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

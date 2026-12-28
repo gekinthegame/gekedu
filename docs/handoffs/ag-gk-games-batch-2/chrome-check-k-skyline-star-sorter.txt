@@ -1,0 +1,17 @@
+ok   fast zero-timer/zero-skip, choice h=54px, single ten-frame drawn (true), no dot count leak (true)
+ok   long hint chunked into 2 announces <=200 chars
+ok   1-tap choose-one right answer auto-advances in fast ("✓ Yay! Right. 1 of 8 stars sorted.")
+ok   0-20 tap tiles + double ten-frame (true): count=21, h=54px, submit={"number":14}
+ok   maxDigits:1 renders 0-9 tiles only (10)
+ok   canvas text min=18.75 CSS px (>=18)
+ok   countPromptDots matrix 11/11
+ok   M1-L05 pond prompt suppresses ten-frame draw (calls=0)
+ok   M4-L06 labeled/empty prompt suppresses ten-frame draw (calls=0)
+ok   boss 0/2-reload: fb===announce, "Questions finished: 2. Moon comet still glowing (0 of 2 stars).", celebrate=false, reset=(boss:0,seen:0)
+ok   boss 1/2-rm: fb===announce, "Questions finished: 2. Moon comet progress: 1 of 2 stars.", celebrate=false, reset=(boss:0,seen:0)
+ok   boss 1/2-mr: fb===announce, "Questions finished: 2. Moon comet progress: 1 of 2 stars.", celebrate=false, reset=(boss:0,seen:0)
+ok   boss 2/2-resume: fb===announce, "Questions finished: 2. Moon comet lit up (2 of 2 stars)!", celebrate=true, reset=(boss:0,seen:0)
+ok   answers-first (6x59W long prompt): ok
+ok   protocol bugs=0, errors=0
+
+no problems

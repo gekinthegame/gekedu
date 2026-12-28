@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m1-l06",
+  "version": 1,
+  "author": "clapp",
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.2.1"]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "25-35 minutes, then a few minutes of fact practice on later days",
+    "howToIntroduce": [
+      "Draw two ten-frames (two rows of five boxes each) on paper. Put 8 beans in the first and 6 in the second. Ask your child to move beans so the first frame is full, then say how many there are: 10 and 4 is 14.",
+      "Say the goal plainly: the standard asks children to know these facts quickly, without counting on fingers. The strategies in this lesson are ways to work a fact out until it is remembered.",
+      "Practise doubles out loud together (6 + 6, 7 + 7, 8 + 8, 9 + 9) before near doubles.",
+      "For subtraction, always ask the addition question first: 'For 15 - 8, what goes with 8 to make 15?'",
+      "The standard asks for automaticity, but this worksheet has no timer. Speed comes from short, frequent practice on later days; a few minutes of fact cards is enough."
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Counting on by ones for every fact, even large ones like 9 + 8.",
+        "coachingPrompt": "Ask: 'What does 9 need to make 10?' Then: 'What is left of the 8?' Let your child say 10 + 7 out loud."
+      },
+      {
+        "misconception": "Subtracting the smaller number from the larger in the wrong order, or answering 14 - 6 with 20 by adding.",
+        "coachingPrompt": "Read the sign together. Then ask the addition question: '6 plus what makes 14?'"
+      },
+      {
+        "misconception": "Mixing up the fact family, for example writing 8 - 6 = 2 as part of the 6, 8, 14 family.",
+        "coachingPrompt": "Point out that every fact in the family uses all three numbers: 6, 8 and 14, and nothing else."
+      },
+      {
+        "misconception": "In 9 + 5 = 10 + ?, writing 14 in the box because it is the sum.",
+        "coachingPrompt": "Explain that the = sign means both sides are the same amount. 9 + 5 is 14, so 10 + ? must also be 14."
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m1-l06-gp1": {
+        "fields": { "needs": 3, "left": 3, "sum": 13 },
+        "explanation": "7 needs 3 more to make 10. Taking 3 from 6 leaves 3. 10 + 3 = 13."
+      },
+      "m1-l06-gp2": {
+        "fields": { "double": 12, "near": 13 },
+        "explanation": "6 + 6 = 12. 7 is 1 more than 6, so 6 + 7 is 1 more than 12, which is 13."
+      },
+      "m1-l06-gp3": {
+        "fields": { "takeFour": 9, "takeNine": 4 },
+        "explanation": "4, 9 and 13 are one fact family: 13 - 4 = 9 and 13 - 9 = 4."
+      },
+      "m1-l06-gp4": {
+        "fields": { "difference": 7 },
+        "explanation": "8 + 7 = 15, so 15 - 8 = 7."
+      }
+    },
+    "independentPractice": {
+      "m1-l06-ip1": {
+        "fields": { "a": 13, "b": 12, "c": 16, "d": 14, "e": 17, "f": 11 },
+        "explanation": "9 + 4 = 13; 7 + 5 = 12; 8 + 8 = 16; 5 + 9 = 14; 10 + 7 = 17; 3 + 8 = 11."
+      },
+      "m1-l06-ip2": {
+        "fields": { "a": 7, "b": 9, "c": 8, "d": 7, "e": 10, "f": 9 },
+        "explanation": "12 - 5 = 7; 17 - 8 = 9; 11 - 3 = 8; 14 - 7 = 7; 20 - 10 = 10; 15 - 6 = 9."
+      },
+      "m1-l06-ip3": {
+        "fields": { "a": 9, "b": 7, "c": 9, "d": 18 },
+        "explanation": "7 + 9 = 16; 7 + 8 = 15; 19 - 9 = 10; 18 - 9 = 9."
+      },
+      "m1-l06-ip4": {
+        "correctIndices": [0, 1, 2],
+        "correctOptions": ["14 - 6 = 8", "8 + 6 = 14", "14 - 8 = 6"],
+        "whyOthersAreWrong": "8 - 6 = 2 uses the number 2, and 6 + 14 = 20 uses 20. Neither uses only 6, 8 and 14."
+      },
+      "m1-l06-ip5": {
+        "correctIndex": 1,
+        "correctOption": "6 + 8 = 14",
+        "explanation": "6 + 8 = 14 uses the same three numbers, so 14 - 6 = 8. The other facts do not have both 6 and 14 as a part and the whole."
+      },
+      "m1-l06-ip6": {
+        "fields": { "kites": 16, "drones": 7 },
+        "explanation": "9 + 7 = 16 kites. 13 - 6 = 7 drones."
+      },
+      "m1-l06-ip7": {
+        "fields": { "a": 17, "b": 11, "c": 19 },
+        "explanation": "8 + 8 = 16, so 8 + 9 = 17. 5 + 5 = 10, so 6 + 5 = 11. 9 + 9 = 18, so 9 + 10 = 19."
+      },
+      "m1-l06-ip8": {
+        "fields": { "a": 4, "b": 5, "c": 3 },
+        "explanation": "9 + 5 = 14 = 10 + 4. 8 + 7 = 15 = 10 + 5. 7 + 6 = 13 = 10 + 3."
+      }
+    },
+    "applyAndExplain": {
+      "m1-l06-ae1": {
+        "number": 8,
+        "sampleChildExplanation": "Captain Static is wrong. 17 - 9 = 8. I can check with addition: 9 + 8 = 17. If his answer were right, 9 + 6 would be 17, but 9 + 6 is only 15.",
+        "parentReviewCriteria": [
+          "Writes 17 - 9 = 8 and says Captain Static is wrong.",
+          "Uses an addition fact from the same family to check, such as 9 + 8 = 17 or 8 + 9 = 17.",
+          "Optional but strong: shows that 9 + 6 = 15, not 17, so 6 cannot be right."
+        ]
+      },
+      "m1-l06-ext1": {
+        "fields": { "greater": 9, "lesser": 6 },
+        "explanation": "Pairs that make 15: 14 and 1, 13 and 2, 12 and 3, 11 and 4, 10 and 5, 9 and 6, 8 and 7. Only 9 and 6 are 3 apart."
+      }
+    }
+  }
+}

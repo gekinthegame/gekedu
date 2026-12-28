@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Starhop Code Lab: Bot &amp; Cyber Mission — Grade 2 Computer Science Game</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0;
+      background: #070B19;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    .arcade-bar {
+      min-height: 52px;
+      background: #0F1733;
+      border-bottom: 2px solid #312E81;
+      padding: 6px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .brand-tag {
+      background: #A78BFA;
+      color: #1E1038;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .bar-btn {
+      background: #1E1B4B;
+      color: #F8FAFC;
+      border: 1.5px solid #6366F1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .bar-btn:hover { background: #312E81; border-color: #C4B5FD; }
+    .bar-btn:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
+    .bar-btn-active { background: #A78BFA; color: #1E1038; border-color: #DDD6FE; }
+    .bar-btn-calm-on { background: #0F766E; color: #FFFFFF; border-color: #5EEAD4; }
+    .viewport-wrap {
+      max-width: 1240px;
+      margin: 8px auto 12px;
+      padding: 0 12px;
+    }
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 112px);
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #A78BFA;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #070B19;
+    }
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .calm-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #070B19;
+      padding: 18px;
+      overflow-y: auto;
+      color: #0F172A;
+    }
+    .calm-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+    .calm-card {
+      background: #FFFFFF;
+      border: 3px solid #7C3AED;
+      border-radius: 16px;
+      padding: 20px 24px;
+      max-width: 860px;
+      width: 100%;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .calm-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #E2E8F0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .calm-badge {
+      background: #EDE9FE;
+      color: #5B21B6;
+      border: 1px solid #8B5CF6;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .calm-prompt {
+      font-size: 20px;
+      line-height: 1.45;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 14px;
+    }
+    .calm-grid-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .calm-grid {
+      border-collapse: collapse;
+      border: 2px solid #312E81;
+      background: #0F172A;
+      flex: none;
+    }
+    .calm-grid td {
+      width: 50px;
+      height: 50px;
+      border: 1px solid #475569;
+      text-align: center;
+      font-size: 22px;
+      color: #FFFFFF;
+    }
+    .calm-grid td.path { background: #1D4ED8; }
+    .calm-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 360px;
+    }
+    .calm-choice-btn {
+      text-align: left;
+      border: 2px solid #0F172A;
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 17.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .calm-choice-btn:hover:not(:disabled) { background: #EDE9FE; border-color: #6D28D9; }
+    .calm-choice-btn:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+    .calm-choice-btn:disabled { opacity: 0.65; cursor: default; }
+    .calm-num {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #0F172A;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .calm-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .calm-slot {
+      border: 2px dashed #64748B;
+      background: #F1F5F9;
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 76px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .calm-slot strong { display: block; color: #5B21B6; margin-bottom: 4px; font-size: 13px; }
+    .calm-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .calm-action-btn {
+      border: 2px solid #0F172A;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #0F766E;
+      color: #FFFFFF;
+    }
+    .calm-action-btn.secondary { background: #E2E8F0; color: #0F172A; }
+    .calm-action-btn:disabled { opacity: 0.45; cursor: default; }
+    .calm-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+    .calm-feedback.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .calm-feedback.warn { background: #FEF3C7; border-color: #D97706; color: #78350F; }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+    @media (max-width: 720px) {
+      .calm-slots { grid-template-columns: 1fr; }
+      .calm-prompt { font-size: 18px; }
+      .calm-choice-btn { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Grade 2 Computer Science · FL SC.2</span>
+      <span>Starhop Code Lab: Bot &amp; Cyber Mission</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn bar-btn-active" id="chapBtn0" data-chap="0">Hardware &amp; Wi-Fi</button>
+      <button type="button" class="bar-btn" id="chapBtn1" data-chap="1">Cyber Safety</button>
+      <button type="button" class="bar-btn" id="chapBtn2" data-chap="2">Block Code &amp; Loops</button>
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Mission</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="speakBtn">Read Aloud</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <button type="button" class="bar-btn" id="fsBtn">Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="canvas-frame" id="canvasFrame">
+      <canvas id="gameCanvas" aria-label="Starhop Code Lab Computer Science canvas"></canvas>
+      <section id="calmOverlay" class="calm-overlay" aria-label="Turn-based motionless Calm Mode" hidden></section>
+    </div>
+    <div class="legend-bar">
+      <span>Keys: 1–3 choose block code or step · Enter continue/submit · P pause · C calm mode · N new mission · M mute</span>
+      <span>Aligned to FL Grade 2 CS: SC.2.CO.1 · SC.2.HS.1–2 · SC.2.PE.1 &amp; PE.3 (practice passwords only)</span>
+    </div>
+  </main>
+
+  <script src="cs-starhop-code-data.js"></script>
+  <script src="cs-starhop-code.js"></script>
+</body>
+</html>

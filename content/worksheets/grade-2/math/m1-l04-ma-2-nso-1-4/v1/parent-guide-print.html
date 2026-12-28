@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent guide and answer key — Beacon Tower Number Lines: Rounding 0–100 to the Nearest Ten (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Parent guide and answer key</strong> — grade-2/math/m1-l04@v1</div><div class="links"><a href="student-print.html">Student sheet</a><button type="button" id="printSheetBtn">Print parent key</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Parent only · keep separate from the student sheet</div><h1>Beacon Tower Number Lines: Rounding 0–100 to the Nearest Ten</h1>
+    <p><strong>Benchmark math/MA.2.NSO.1.4:</strong> Round whole numbers from 0 to 100 to the nearest 10. · <strong>Time:</strong> 25-35 minutes</p></header>
+  <section class="section"><h2>How to teach this lesson without the game</h2><ol><li>Make a number line on a strip of paper from 30 to 40 with a mark for every number. Put a coin on 37 and ask your child to hop it to 30 and then to 40, counting the hops out loud. Ask which ten took fewer hops.</li><li>Say the purpose plainly: rounding gives a nearby number that is easier to use. &#39;About 40 kites&#39; is easier to picture and to add than &#39;37 kites&#39;. The rounded number is less exact, and that is fine when &#39;about&#39; is all we need.</li><li>Before using the ones-digit shortcut, have your child count jumps on a few numbers so the shortcut has a reason behind it.</li><li>For numbers with 5 ones, show that both tens are the same number of jumps away. Explain that this is a tie, and everyone agrees to round up so we all get the same answer.</li></ol></section>
+  <section class="section"><h2>Mistakes to watch for</h2><ul><li><strong>Thinking rounding always goes up (Captain Static&#39;s mistake in the Apply section).</strong> Count the jumps from 43 to 40 and from 43 to 50 together. Ask: which tower would a drone at 43 really fly to?</li><li><strong>Writing the ones digit or the tens digit alone (for example, answering 7 or 3 when rounding 37).</strong> Remind your child that the answer must be one of the beacon towers: 0, 10, 20 and so on. Ask them to point to that tower on the number line.</li><li><strong>Rounding numbers in the 90s to 90 every time, or not knowing what comes after 90.</strong> Count by tens to 100 together. Show 96 on a 90 to 100 number line and count the jumps to each end.</li><li><strong>Rounding 45 or 35 down because &#39;it is in the forties&#39; or &#39;in the thirties&#39;.</strong> Count the jumps both ways to show the tie, then restate the agreement: a tie rounds up.</li><li><strong>Changing a number that is already a ten (for example, rounding 70 to 80).</strong> Ask how many jumps 70 is from the 70 tower. Zero jumps means the drone is already there.</li></ul></section>
+  <section class="section"><h2>Answer key</h2><div class="card"><strong>GP1.</strong> A drone is flying at 53. (a) Which two tens is 53 between? (b) How many jumps is it from 53 back to the ten below, and from 53 up to the ten above? (c) Round 53 to the nearest ten.<div class="answer">Ten below 53: <strong>50</strong><br>Ten above 53: <strong>60</strong><br>Jumps back to the ten below: <strong>3</strong><br>Jumps up to the ten above: <strong>7</strong><br>53 rounded to the nearest ten: <strong>50</strong></div><p>53 is between 50 and 60. It is 3 jumps from 50 and 7 jumps from 60, so it rounds to 50.</p></div><div class="card"><strong>GP2.</strong> Round 78 to the nearest ten.<div class="answer">78 rounded to the nearest ten: <strong>80</strong></div><p>78 is between 70 and 80. It is 8 jumps from 70 and 2 jumps from 80, so it rounds to 80.</p></div><div class="card"><strong>GP3.</strong> Round 45 to the nearest ten.<div class="answer">45 rounded to the nearest ten: <strong>50</strong></div><p>45 is 5 jumps from 40 and 5 jumps from 50. It is exactly halfway, so it rounds up to 50.</p></div><div class="card"><strong>GP4.</strong> Round 98 to the nearest ten.<div class="answer">98 rounded to the nearest ten: <strong>100</strong></div><p>98 is between 90 and 100. It is 2 jumps from 100, so it rounds to 100.</p></div><div class="card"><strong>IP1.</strong> Round each number to the nearest ten.<div class="answer">(a) 21 rounds to: <strong>20</strong><br>(b) 59 rounds to: <strong>60</strong><br>(c) 14 rounds to: <strong>10</strong><br>(d) 86 rounds to: <strong>90</strong></div><p>21 is 1 jump from 20. 59 is 1 jump from 60. 14 is 4 jumps from 10. 86 is 4 jumps from 90.</p></div><div class="card"><strong>IP2.</strong> Round each number to the nearest ten. Watch for numbers at the ends and numbers that are already a ten.<div class="answer">(a) 35 rounds to: <strong>40</strong><br>(b) 70 rounds to: <strong>70</strong><br>(c) 3 rounds to: <strong>0</strong><br>(d) 95 rounds to: <strong>100</strong></div><p>35 is halfway and rounds up to 40. 70 is already a ten. 3 is closest to 0. 95 is halfway between 90 and 100 and rounds up to 100.</p></div><div class="card"><strong>IP3.</strong> Look at the number line from 20 to 30. Each jump is 1. Point P is on one of the tick marks. (a) What number is at Point P? (b) Round that number to the nearest ten.<div class="answer">Number at Point P: <strong>26</strong><br>Point P rounded to the nearest ten: <strong>30</strong></div><p>Point P is 6 jumps after 20, so it is 26. 26 is 4 jumps from 30 and 6 jumps from 20, so it rounds to 30.</p></div><div class="card"><strong>IP4.</strong> Nova only wants drones that land at the 50 tower. Choose every number that rounds to 50.<div class="answer">Correct choices: <strong>45, 49, 53</strong></div><p>44 rounds to 40. 55 is halfway between 50 and 60 and rounds up to 60. 56 rounds to 60.</p></div><div class="card"><strong>IP5.</strong> Many numbers round to 30. Write the smallest whole number that rounds to 30, and the greatest whole number that rounds to 30.<div class="answer">Smallest number that rounds to 30: <strong>25</strong><br>Greatest number that rounds to 30: <strong>34</strong></div><p>25 is halfway between 20 and 30 and rounds up to 30. 34 is 4 jumps from 30 and 6 jumps from 40. 35 would round up to 40.</p></div><div class="card"><strong>IP6.</strong> Nova counted 68 kites flying at the Skybridge festival. She wants to tell her friends about how many kites there were, to the nearest ten. What number should she say?<div class="answer">About how many kites: <strong>70</strong></div><p>68 is 2 jumps from 70 and 8 jumps from 60, so Nova should say about 70 kites.</p></div><div class="card"><strong>IP7.</strong> Three of these roundings are correct and one is wrong. Choose the one that is wrong.<div class="answer">Correct choice: <strong>61 rounds to 70</strong></div><p>61 is 1 jump from 60 and 9 jumps from 70, so 61 rounds to 60. The other three are correct.</p></div><div class="card"><strong>IP8.</strong> Two drones both land at the 40 tower. One drone was flying at a number less than 40. The other was flying at a number greater than 40. Neither drone was flying at exactly 40. Write one number that each drone could have been flying at.<div class="answer">A number less than 40 that rounds to 40: any number from <strong>35</strong> to <strong>39</strong><br>A number greater than 40 that rounds to 40: any number from <strong>41</strong> to <strong>44</strong></div><p>Any number from 35 to 39 and any number from 41 to 44 is correct. 34 rounds to 30, and 45 rounds up to 50.</p></div><div class="card"><strong>AE1.</strong> Captain Static rounded 43 to 50. He says, &quot;When you round, the number always goes up.&quot; Is he right? Write what 43 rounds to, and explain how you know. You can use a number line or count the jumps to each ten.<div class="answer">43 rounded to the nearest ten: <strong>40</strong></div><p>Sample explanation: Captain Static is wrong. 43 rounds to 40. 43 is 3 jumps from 40 and 7 jumps from 50, so 40 is the closest ten. Rounding goes to the closest ten, and sometimes that ten is smaller.</p><p><strong>What to look for:</strong></p><ul><li>Writes that 43 rounds to 40 and that Captain Static is wrong.</li><li>Explains using closeness: counts or compares the jumps to 40 and 50, or points to 43 on a number line, or uses the ones digit 3 as a reason.</li><li>Says or shows that rounding can go down as well as up.</li></ul></div><div class="card"><strong>EXT1.</strong> A mystery drone lands at the 60 tower. Its number has two digits, and its ones digit is 3 more than its tens digit. What number was the drone flying at?<div class="answer">The mystery drone&#39;s number: <strong>58</strong></div><p>Numbers that round to 60 go from 55 to 64. From 55 to 59 the tens digit is 5, so the ones digit must be 8: that gives 58. From 60 to 64 the tens digit is 6, so the ones digit would have to be 9, and 69 rounds to 70. The only answer is 58.</p></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

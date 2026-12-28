@@ -1,0 +1,530 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m3-l06",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 3,
+  "position": 6,
+  "title": "Reef Count: Collecting Data in Tally Marks and Pictographs",
+  "skillId": "g1.math.dp.collect_tally_pictograph",
+  "standard": "math/MA.1.DP.1.1",
+  "prerequisites": [
+    "math/MA.1.NSO.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Every week the Coral Reef Voyagers count the sea animals they see, so they know how the reef is doing. Marina writes down each animal, sorts them into groups, and shows the counts with tally marks or a pictograph."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can sort things into groups and show how many are in each group with tally marks or a pictograph."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count to 20 and by 5s.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Data",
+        "meaning": "Information we collect, such as which animals we saw."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Category",
+        "meaning": "A group that things are sorted into, such as crabs or fish."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Tally mark",
+        "meaning": "A short line for each thing counted. The fifth mark crosses the other four to make a group of five."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Pictograph",
+        "meaning": "A chart that uses one picture for each thing counted."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Marina's Counting Steps"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Decide the categories, one row for each.",
+          "Look at each thing once and mark it in its row.",
+          "Tally: one line for each thing. Every fifth line crosses the four before it.",
+          "Pictograph: one picture for each thing, lined up in rows."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Marina sees: crab, fish, crab, crab, fish. She makes two rows, crab and fish. Crab gets 3 marks and fish gets 2 marks."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Tally marks come in groups of five so they are easy to count. 2 groups of five and 1 single mark: 5, 10, 11. That is 11."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. To show 8 with tally marks, draw 1 group of five and 3 single marks."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. In a pictograph, each picture stands for 1 thing. Line the pictures up in each row, with the same space between them, so the rows are easy to compare."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Shapes can be sorted too. Sort by how many sides they have: triangles in the 3-sides row, squares and rectangles in the 4-sides row, circles in the no-sides row."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Cross off or point to each thing as you mark it, so you do not count anything twice or miss it."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Marina sees: turtle, eel, turtle, eel, eel, turtle, eel."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Make two rows: turtle and eel. Go through the list one at a time."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Turtle gets 3 tally marks. Eel gets 4 tally marks. 7 animals in all, and 7 marks in all."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Marina counts 14 shells. How does she show it with tally marks?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Count by fives: 5, 10. That is 2 groups of five. 14 is 4 more than 10."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "She draws 2 groups of five and 4 single marks."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Marina sees: starfish, crab, starfish, crab, crab, crab, starfish. How many tally marks go in the crab row?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count only the crabs."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "A tally row has 2 groups of five and 2 single marks. How many does it show?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count each group of five as 5."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Marina wants to show how many of each fish she saw. Which could she make?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a tally chart"
+          },
+          {
+            "id": "o2",
+            "label": "a clock"
+          },
+          {
+            "id": "o3",
+            "label": "a ruler"
+          }
+        ]
+      },
+      "hint": "Which one is for counting?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Marina sees: dolphin, seal, whale, seal, dolphin, seal, seal, seal. How many tally marks go in the seal row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "A tally row has 1 group of five and 4 single marks. How many does it show?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Marina counts 17 snails. She shows them with tally marks in groups of five. How many full groups of five does she draw?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Marina counts 17 snails with tally marks in groups of five. How many single marks are left over after the full groups?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Marina makes a pictograph. Each picture stands for 1 shell. She found these shells: pink, white, white, white, white, pink, white, white, pink. How many pictures go in the white row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Marina sorts shapes by how many sides they have: triangle, square, rectangle, square, rectangle, triangle, circle, square. How many shapes go in the 4-sides row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "In a pictograph, what does each picture stand for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 thing counted"
+          },
+          {
+            "id": "o2",
+            "label": "5 things counted"
+          },
+          {
+            "id": "o3",
+            "label": "the name of the row"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "How do you show 6 with tally marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 group of five and 1 single mark"
+          },
+          {
+            "id": "o2",
+            "label": "2 groups of five and 1 single mark"
+          },
+          {
+            "id": "o3",
+            "label": "6 groups of five"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Collect real data. Ask family members a question with 2 or 3 answers, such as \"Which do you like best: apples, bananas or grapes?\" or sort a handful of toys or blocks into 2 or 3 groups. Make a tally chart with one row for each group. Then show the same data as a pictograph with one picture for each answer. On a screen, a grown-up may type for you. On the printed page, draw your tally chart and pictograph.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Marina's tally row for fish has 4 groups of five. Leo says that is 4 fish. Is he right? Show how you know. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-tally-01",
+      "type": "number-entry",
+      "prompt": "Marina sees: clownfish, tang, tang, clownfish, tang, clownfish, clownfish, clownfish, clownfish. How many tally marks go in the clownfish row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-02",
+      "type": "number-entry",
+      "prompt": "Marina sees: octopus, squid, squid, octopus, squid, jellyfish, jellyfish, jellyfish, squid, jellyfish, squid. How many tally marks go in the jellyfish row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-03",
+      "type": "number-entry",
+      "prompt": "Marina sees: sea urchin, sea star, sea star, sea star, sea star, sea star, sea star, sea urchin, sea star. How many tally marks go in the sea star row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-04",
+      "type": "number-entry",
+      "prompt": "A tally row has 2 groups of five and 3 single marks. How many does it show?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-05",
+      "type": "number-entry",
+      "prompt": "A tally row has 3 groups of five and 1 single mark. How many does it show?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-06",
+      "type": "number-entry",
+      "prompt": "A tally row has 1 group of five and 3 single marks. How many does it show?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-07",
+      "type": "number-entry",
+      "prompt": "A tally row has 3 groups of five and 4 single marks. How many does it show?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-08",
+      "type": "number-entry",
+      "prompt": "Marina counts 14 crabs with tally marks in groups of five. How many full groups of five does she draw?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-09",
+      "type": "number-entry",
+      "prompt": "Marina counts 18 fish with tally marks in groups of five. How many single marks are left over after the full groups?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-tally-10",
+      "type": "number-entry",
+      "prompt": "Marina counts 11 eels with tally marks in groups of five. How many full groups of five does she draw?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-01",
+      "type": "number-entry",
+      "prompt": "Marina makes a pictograph with one picture for each animal she sees: seal, seal, seal, turtle, seal, turtle, seal, turtle. How many pictures go in the turtle row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-02",
+      "type": "number-entry",
+      "prompt": "Marina makes a pictograph with one picture for each animal she sees: shrimp, lobster, lobster, shrimp, crab, shrimp, lobster, shrimp, shrimp, crab, lobster, shrimp. How many pictures go in the shrimp row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-03",
+      "type": "number-entry",
+      "prompt": "Marina makes a pictograph with one picture for each shell she finds: spiral, spiral, flat, flat, spiral, spiral, spiral. How many pictures go in the spiral row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-04",
+      "type": "number-entry",
+      "prompt": "Marina makes a pictograph with one picture for each fish she sees: red, red, yellow, yellow, red, yellow, yellow, red, yellow, yellow, yellow. How many pictures go in the yellow row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-05",
+      "type": "number-entry",
+      "prompt": "Marina sorts shapes by how many sides they have: triangle, triangle, triangle, circle, square, circle, triangle, circle. How many shapes go in the 3-sides row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-06",
+      "type": "number-entry",
+      "prompt": "Marina sorts shapes by how many sides they have: rectangle, square, rectangle, rectangle, square, triangle, triangle, rectangle, triangle. How many shapes go in the 4-sides row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-07",
+      "type": "number-entry",
+      "prompt": "Marina sorts shapes by how many sides they have: square, triangle, circle, rectangle, square, triangle, circle, square, square. How many shapes go in the no-sides row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-08",
+      "type": "number-entry",
+      "prompt": "Marina sorts shapes: triangle, triangle, square, triangle, circle, circle, triangle, square, circle, triangle. In her pictograph, how many pictures go in the triangle row?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-picto-09",
+      "type": "number-entry",
+      "prompt": "Marina makes a pictograph with one picture for each bird she sees: gull, pelican, gull, pelican, gull, gull, gull, gull, pelican, gull, gull. How many pictures go in the gull row?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "tally": [
+      "c-tally-01",
+      "c-tally-02",
+      "c-tally-03",
+      "c-tally-04",
+      "c-tally-05",
+      "c-tally-06",
+      "c-tally-07",
+      "c-tally-08",
+      "c-tally-09",
+      "c-tally-10"
+    ],
+    "pictograph": [
+      "c-picto-01",
+      "c-picto-02",
+      "c-picto-03",
+      "c-picto-04",
+      "c-picto-05",
+      "c-picto-06",
+      "c-picto-07",
+      "c-picto-08",
+      "c-picto-09"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "tally",
+          "count": 4
+        },
+        {
+          "pool": "pictograph",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "tally",
+          "count": 3
+        },
+        {
+          "pool": "pictograph",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent guide and answer key — Two Sides of the Story: How Characters See Things (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Parent guide and answer key</strong> — grade-2/ela/m1-l07@v1</div><div class="links"><a href="student-print.html">Student sheet</a><button type="button" id="printSheetBtn">Print parent key</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Parent only · keep separate from the student sheet</div><h1>Two Sides of the Story: How Characters See Things</h1>
+    <p><strong>Benchmark ela/ELA.2.R.1.3:</strong> Identify different characters’ perspectives in a literary text. · <strong>Time:</strong> 25-35 minutes</p></header>
+  <section class="section"><h2>How to teach this lesson without the game</h2><ol><li>Ask your child how they feel about a rainy day, then tell how you feel. Talk about how two people can feel differently about the same thing.</li><li>Read &quot;Rain Day&quot; together. Use one voice for Nora and another for Leo.</li><li>Make a two-column chart: Nora and Leo. Under each name, write what they say and do about the rain.</li><li>Ask why each one feels that way, and point to the words in the story.</li><li>Ask: does anyone change their mind? What made it change?</li></ol></section>
+  <section class="section"><h2>Mistakes to watch for</h2><ul><li><strong>Thinking every character feels the way the reader feels.</strong> Ask: how does Nora feel? How do you know from the story, not from how you feel?</li><li><strong>Mixing up which character said what.</strong> Point to the words he said or she said after each quotation, and check the name.</li><li><strong>Naming a feeling without a reason.</strong> Ask: why does she feel that way? Find the words that tell you.</li><li><strong>Missing that a perspective changed.</strong> Compare what Nora says at the beginning and at the end.</li></ul></section>
+  <section class="section"><h2>Answer key</h2><div class="card"><strong>GP1.</strong> In &quot;Rain Day,&quot; how does Nora feel about the rain at the beginning?<div class="answer">Correct choice: <strong>Upset</strong></div><p>Nora &quot;frowned at the window&quot; and said &quot;Rain ruins everything.&quot;</p></div><div class="card"><strong>GP2.</strong> How does Leo feel about the rain?<div class="answer">Correct choice: <strong>Happy and excited</strong></div><p>Leo &quot;grinned&quot; and said &quot;Rain is the best!&quot;</p></div><div class="card"><strong>GP3.</strong> Which words show Leo&#39;s perspective?<div class="answer">Correct choice: <strong>&quot;Rain is the best!&quot;</strong></div><p>Leo says &quot;Rain is the best!&quot; Nora says the other two.</p></div><div class="card"><strong>GP4.</strong> Why is Nora upset at first?<div class="answer">Correct choice: <strong>She cannot have the picnic, and her new shoes will get muddy</strong></div><p>Nora says &quot;Now we can&#39;t have our picnic, and my new shoes will get muddy.&quot;</p></div><div class="card"><strong>IP1.</strong> Choose every sentence that shows how Nora feels at the beginning.<div class="answer">Correct choices: <strong>Nora frowned at the window., &quot;Rain ruins everything,&quot; she said., She worries that her new shoes will get muddy.</strong></div><p>&quot;Leo grinned and pulled on his boots&quot; and &quot;Rain is the best!&quot; show Leo&#39;s perspective, not Nora&#39;s.</p></div><div class="card"><strong>IP2.</strong> Who would most likely say, &quot;Let&#39;s go outside and splash!&quot;?<div class="answer">Correct choice: <strong>Leo</strong></div><p>Leo loves the rain and wants to &quot;jump in puddles.&quot;</p></div><div class="card"><strong>IP3.</strong> Who would most likely say, &quot;I wish the sun would come out&quot; at the beginning of the story?<div class="answer">Correct choice: <strong>Nora</strong></div><p>At the beginning, Nora thinks &quot;Rain ruins everything,&quot; so she would wish for sun.</p></div><div class="card"><strong>IP4.</strong> Do Nora and Leo see the rain the same way at the beginning?<div class="answer">Correct choice: <strong>No. Nora thinks it ruins things, and Leo thinks it is fun</strong></div><p>Nora says &quot;Rain ruins everything.&quot; Leo says &quot;Rain is the best!&quot;</p></div><div class="card"><strong>IP5.</strong> What helps Nora change her mind?<div class="answer">Correct choice: <strong>Leo shows her bird tracks in the mud</strong></div><p>&quot;Then Leo showed her a line of tiny tracks in the mud.&quot; After that, Nora says &quot;Maybe rain is not so bad.&quot;</p></div><div class="card"><strong>IP6.</strong> How does Nora feel about rain at the end?<div class="answer">Correct choice: <strong>It is not so bad, but she still does not want to get her new shoes muddy</strong></div><p>Nora says &quot;Maybe rain is not so bad,&quot; and &quot;But next time, I am wearing my old shoes.&quot;</p></div><div class="card"><strong>IP7.</strong> What does perspective mean?<div class="answer">Correct choice: <strong>How a character thinks or feels about something</strong></div><p>Perspective is how a character thinks or feels about something.</p></div><div class="card"><strong>IP8.</strong> Choose every word that describes how Leo feels about the rain.<div class="answer">Correct choices: <strong>excited, happy</strong></div><p>Leo &quot;grinned&quot; and said &quot;Rain is the best!&quot; Nothing in the story shows him grumpy, scared or bored.</p></div><div class="card"><strong>AE1.</strong> How many characters share their perspective about the rain in &quot;Rain Day&quot;? Then explain how their perspectives are different, and use words from the story.<div class="answer">Number of characters: <strong>2</strong></div><p>Sample explanation: Two characters, Nora and Leo. Nora thinks &quot;Rain ruins everything&quot; because she cannot have the picnic. Leo thinks &quot;Rain is the best!&quot; because he can jump in puddles and look for clues.</p><p><strong>What to look for:</strong></p><ul><li>Counts 2 characters: Nora and Leo.</li><li>Says Nora dislikes the rain at first and Leo loves it.</li><li>Uses words or actions from the story as proof. Strong answers give each reason and notice that Nora changes her mind.</li></ul></div><div class="card"><strong>EXT1.</strong> Leo gives reasons that rain is good. How many different things does Leo say you can do in the rain?<div class="answer">Number of things: <strong>3</strong></div><p>Leo says you can &quot;jump in puddles,&quot; &quot;look for worms&quot; and &quot;find clues in the mud.&quot;</p></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

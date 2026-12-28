@@ -1,0 +1,933 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l01",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 1,
+  "title": "Before the Screen Lights Up",
+  "skillId": "g1.computer-science.hs.ask_first",
+  "standard": "computer-science/SC.1.HS.1.2",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can tell why I need a grown-up’s yes before I use a device that can go online."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A device can connect to other people. A trusted grown-up checks the tool and stays to help. Ask before you touch, even for an offline game."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Name the device and the job. Wait for a clear yes for this turn. A yes for one job does not cover a new job."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper wants to draw. “May I draw on this tablet with you?” The teacher is busy. Beeper leaves it alone."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The teacher checks the drawing tool and says yes. They draw together. A new message pops up. Beeper stops and tells the teacher."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "A parent checks the tablet and says yes to draw together. How can you do that job now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      },
+      "hint": "Think about who can check this turn and what they agreed to."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "The teacher says no to using the tablet now. What respects that answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      },
+      "hint": "Think about who can check this turn and what they agreed to."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "You want to draw on a tablet. No one has asked yet. How can you request a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      },
+      "hint": "Think about who can check this turn and what they agreed to."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "The adult agreed you could listen on a phone. Now you want to play instead. Why ask again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      },
+      "hint": "Think about who can check this turn and what they agreed to."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "You asked to listen on the phone. The adult has not answered. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Why ask an adult before using a phone even when it is offline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A parent checks the phone and says yes to listen together. How can you do that job now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "The teacher says no to using the phone now. What respects that answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Why ask an adult before using a tablet even when it is offline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o2",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "The adult agreed you could draw on a tablet. Now you want to read instead. Why ask again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "You want to listen on a phone. No one has asked yet. How can you request a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "You asked to draw on the tablet. The adult has not answered. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Pretend a tablet is off. Ask to do a job with it. Show what you do if the adult is busy. Explain why you need a yes even for an offline job.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l01-1",
+      "type": "choose-one",
+      "prompt": "The teacher says no to using the laptop now. What respects that answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-2",
+      "type": "choose-one",
+      "prompt": "A parent checks the laptop and says yes to type together. How can you do that job now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-3",
+      "type": "choose-one",
+      "prompt": "Why ask an adult before using a class computer even when it is offline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "There is no clear yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-4",
+      "type": "choose-one",
+      "prompt": "You want to type on a laptop. No one has asked yet. How can you request a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Work together"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-5",
+      "type": "choose-one",
+      "prompt": "You asked to count on the class computer. The adult has not answered. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o2",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-6",
+      "type": "choose-one",
+      "prompt": "The adult agreed you could count on a class computer. Now you want to write instead. Why ask again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o2",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-7",
+      "type": "choose-one",
+      "prompt": "You asked to sing on the smart screen. The adult has not answered. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "There is no clear yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-8",
+      "type": "choose-one",
+      "prompt": "The adult agreed you could sing on a smart screen. Now you want to watch instead. Why ask again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o2",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o3",
+            "label": "There is no clear yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-9",
+      "type": "choose-one",
+      "prompt": "You want to count on a class computer. No one has asked yet. How can you request a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-10",
+      "type": "choose-one",
+      "prompt": "A parent checks the class computer and says yes to count together. How can you do that job now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-11",
+      "type": "choose-one",
+      "prompt": "The teacher says no to using the class computer now. What respects that answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-12",
+      "type": "choose-one",
+      "prompt": "Why ask an adult before using a smart screen even when it is offline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-13",
+      "type": "choose-one",
+      "prompt": "The teacher says no to using the smart screen now. What respects that answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o3",
+            "label": "Leave it alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-14",
+      "type": "choose-one",
+      "prompt": "The adult agreed you could play on a game system. Now you want to chat instead. Why ask again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-15",
+      "type": "choose-one",
+      "prompt": "You want to sing on a smart screen. No one has asked yet. How can you request a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o2",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o3",
+            "label": "Work together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-16",
+      "type": "choose-one",
+      "prompt": "Why ask an adult before using a game system even when it is offline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o2",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-17",
+      "type": "choose-one",
+      "prompt": "You asked to play on the game system. The adult has not answered. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-18",
+      "type": "choose-one",
+      "prompt": "A parent checks the smart screen and says yes to sing together. How can you do that job now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-19",
+      "type": "choose-one",
+      "prompt": "Why ask an adult before using a laptop even when it is offline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o2",
+            "label": "The job has changed"
+          },
+          {
+            "id": "o3",
+            "label": "A grown-up can check risks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-20",
+      "type": "choose-one",
+      "prompt": "You asked to type on the laptop. The adult has not answered. What is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o2",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-21",
+      "type": "choose-one",
+      "prompt": "You want to play on a game system. No one has asked yet. How can you request a turn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Work together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-22",
+      "type": "choose-one",
+      "prompt": "The adult agreed you could type on a laptop. Now you want to paint instead. Why ask again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A grown-up can check risks"
+          },
+          {
+            "id": "o2",
+            "label": "There is no clear yes"
+          },
+          {
+            "id": "o3",
+            "label": "The job has changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-23",
+      "type": "choose-one",
+      "prompt": "A parent checks the game system and says yes to play together. How can you do that job now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Work together"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Ask for this turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-24",
+      "type": "choose-one",
+      "prompt": "The teacher says no to using the game system now. What respects that answer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for this turn"
+          },
+          {
+            "id": "o2",
+            "label": "Leave it alone"
+          },
+          {
+            "id": "o3",
+            "label": "Work together"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l01-1",
+      "check-m1-l01-2",
+      "check-m1-l01-3",
+      "check-m1-l01-4",
+      "check-m1-l01-5",
+      "check-m1-l01-6"
+    ],
+    "try-b": [
+      "check-m1-l01-7",
+      "check-m1-l01-8",
+      "check-m1-l01-9",
+      "check-m1-l01-10",
+      "check-m1-l01-11",
+      "check-m1-l01-12"
+    ],
+    "try-c": [
+      "check-m1-l01-13",
+      "check-m1-l01-14",
+      "check-m1-l01-15",
+      "check-m1-l01-16",
+      "check-m1-l01-17",
+      "check-m1-l01-18"
+    ],
+    "try-d": [
+      "check-m1-l01-19",
+      "check-m1-l01-20",
+      "check-m1-l01-21",
+      "check-m1-l01-22",
+      "check-m1-l01-23",
+      "check-m1-l01-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

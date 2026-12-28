@@ -1,0 +1,930 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/spanish/m3-l03",
+  "version": 1,
+  "grade": 0,
+  "subject": "spanish",
+  "map": 3,
+  "position": 3,
+  "title": "Stand Up, Sit Down: Answering Directions",
+  "skillId": "gk.spanish.nm.k_do_directions",
+  "standard": "spanish/WL.K12.NM.3.7",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.6"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Pip invites you to a gentle Simon Says (Simón dice) round by the springs! You already practiced hearing directions in Map 1—now you will respond quickly AND answer politely with ¡Sí! or ¡Listo! (Ready!). You do not need any game for this lesson."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can understand simple Spanish directions and respond with the right action and polite ready words."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "Clear a safe small space beside your chair.",
+          "A grown-up reads each direction aloud slowly and waits for your action and reply!"
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Toca [TOH-kah]",
+        "meaning": "Touch! (Like: Toca tu cabeza = Touch your head.)"
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Señala [seh-NYAH-lah]",
+        "meaning": "Point to! (Remember ñ sounds like ny.)"
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Levanta la mano [leh-BAHN-tah lah MAH-noh]",
+        "meaning": "Raise your hand!"
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "¡Listo! / ¡Lista! [LEE-stoh / LEE-stah]",
+        "meaning": "Ready! (Say listo or lista after following a step.)"
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "¡Muy bien! [MWEE BYEHN]",
+        "meaning": "Very good! (What a helper says to cheer you on.)"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Hear, Do, and Answer!"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Action starters: Toca (touch), señala (point to), levanta la mano (raise your hand)."
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. Pair them with Map 1 body & room words: Toca tu cabeza (touch head), señala el libro (point to book), levántate (stand up), siéntate (sit down)."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Answer politely! When done, smile and say \"¡Listo!\" or \"¡Sí, gracias!\" If you need one more second, say \"Ayuda, por favor\" or \"Más despacio\" (slower)!"
+      },
+      {
+        "id": "t-4",
+        "kind": "text",
+        "text": "4. Remember: Answering a direction means DOING the matching action AND responding kindly."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Pip says \"Toca tus ojos\" [TOH-kah toos OH-hohs]. How do you respond?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Toca means touch, and ojos means eyes."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Point gently near your eyes and say \"¡Listo!\""
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: A direction feels too fast. Which polite response helps?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "It is always smart to ask for help when directions feel fast."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Say kindly: \"Más despacio, por favor\" (Slower, please) or \"Ayuda, por favor!\""
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Your helper says \"Toca tu cabeza.\" What should you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Touch your head"
+          },
+          {
+            "id": "o2",
+            "label": "Spin in circles"
+          },
+          {
+            "id": "o3",
+            "label": "Go to sleep"
+          }
+        ]
+      },
+      "hint": "Listen for the body word you learned in Map 1."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Which word politely says \"Ready!\" after finishing a direction?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Noche"
+          },
+          {
+            "id": "o2",
+            "label": "¡Listo!"
+          },
+          {
+            "id": "o3",
+            "label": "Lunes"
+          }
+        ]
+      },
+      "hint": "Pick the joyful L-word showing you are all set."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Your helper says \"Levanta la mano.\" What moves?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Your shoe"
+          },
+          {
+            "id": "o2",
+            "label": "Your knee"
+          },
+          {
+            "id": "o3",
+            "label": "Your hand"
+          }
+        ]
+      },
+      "hint": "Look for the familiar word \"mano.\""
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What does \"Señala el libro\" ask you to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Point to the book"
+          },
+          {
+            "id": "o2",
+            "label": "Stand on a chair"
+          },
+          {
+            "id": "o3",
+            "label": "Wave to the moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "If a direction is too fast, what polite phrase asks for help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hasta luego"
+          },
+          {
+            "id": "o2",
+            "label": "Más despacio"
+          },
+          {
+            "id": "o3",
+            "label": "Buenas tardes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Your helper cheers \"¡Muy bien!\" after you follow a step. What does that mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Go away"
+          },
+          {
+            "id": "o2",
+            "label": "Wait here"
+          },
+          {
+            "id": "o3",
+            "label": "Very good"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Your helper says \"Siéntate, por favor.\" Best response?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sit down kindly"
+          },
+          {
+            "id": "o2",
+            "label": "Jump on a bed"
+          },
+          {
+            "id": "o3",
+            "label": "Run outside"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "How does the ñ sound in \"señala\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Like t"
+          },
+          {
+            "id": "o2",
+            "label": "Like ny"
+          },
+          {
+            "id": "o3",
+            "label": "Like z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which command uses \"toca\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Stop walking"
+          },
+          {
+            "id": "o2",
+            "label": "Look outside"
+          },
+          {
+            "id": "o3",
+            "label": "Touch gently"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Play a 3-turn round of Simón dice with a grown-up: respond to \"Toca tu cabeza,\" \"Levanta la mano,\" and \"Señala la mesa,\" saying \"¡Listo!\" after each turn!",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Practice asking nicely when a direction is fast: say \"Más despacio, por favor\" once, then follow the slow direction!",
+      "data": {}
+    },
+    {
+      "id": "cc-01",
+      "type": "choose-one",
+      "prompt": "Which word means \"touch\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Toca"
+          },
+          {
+            "id": "o2",
+            "label": "Mira"
+          },
+          {
+            "id": "o3",
+            "label": "Para"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-02",
+      "type": "choose-one",
+      "prompt": "Which word means \"point to\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Señala"
+          },
+          {
+            "id": "o2",
+            "label": "Camina"
+          },
+          {
+            "id": "o3",
+            "label": "Escucha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-03",
+      "type": "choose-one",
+      "prompt": "Which phrase means \"raise your hand\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Toca tu cabeza"
+          },
+          {
+            "id": "o2",
+            "label": "Levanta la mano"
+          },
+          {
+            "id": "o3",
+            "label": "Señala la ventana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-04",
+      "type": "choose-one",
+      "prompt": "Which direction asks you to touch your head?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Señala la ventana"
+          },
+          {
+            "id": "o2",
+            "label": "Toca tus dos pies"
+          },
+          {
+            "id": "o3",
+            "label": "Toca tu cabeza"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-05",
+      "type": "choose-one",
+      "prompt": "Which direction asks you to point at a chair?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Levanta la mano"
+          },
+          {
+            "id": "o2",
+            "label": "Toca el corazón"
+          },
+          {
+            "id": "o3",
+            "label": "Señala la silla"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-06",
+      "type": "choose-one",
+      "prompt": "Which direction asks you to sit down?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Siéntate"
+          },
+          {
+            "id": "o2",
+            "label": "Levántate"
+          },
+          {
+            "id": "o3",
+            "label": "Aplaude"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-07",
+      "type": "choose-one",
+      "prompt": "Which direction asks you to stand up?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Siéntate"
+          },
+          {
+            "id": "o2",
+            "label": "Levántate"
+          },
+          {
+            "id": "o3",
+            "label": "Escucha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-08",
+      "type": "choose-one",
+      "prompt": "You hear \"Toca tu boca.\" You touch your:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Elbow"
+          },
+          {
+            "id": "o2",
+            "label": "Chair"
+          },
+          {
+            "id": "o3",
+            "label": "Mouth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-09",
+      "type": "choose-one",
+      "prompt": "You hear \"Señala la flor.\" You point to a:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Window"
+          },
+          {
+            "id": "o2",
+            "label": "Pencil"
+          },
+          {
+            "id": "o3",
+            "label": "Flower"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-10",
+      "type": "choose-one",
+      "prompt": "You hear \"Toca el libro.\" You touch a:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shoe"
+          },
+          {
+            "id": "o2",
+            "label": "Book"
+          },
+          {
+            "id": "o3",
+            "label": "Lamp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-11",
+      "type": "choose-one",
+      "prompt": "You hear \"Señala la luna.\" You point toward:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The moon"
+          },
+          {
+            "id": "o2",
+            "label": "The sink"
+          },
+          {
+            "id": "o3",
+            "label": "The fork"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc-12",
+      "type": "choose-one",
+      "prompt": "Sound guide for \"toca\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "TAH-lah"
+          },
+          {
+            "id": "o2",
+            "label": "TOH-kah"
+          },
+          {
+            "id": "o3",
+            "label": "TEE-soh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-01",
+      "type": "choose-one",
+      "prompt": "Word meaning \"ready\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Listo"
+          },
+          {
+            "id": "o2",
+            "label": "Nueve"
+          },
+          {
+            "id": "o3",
+            "label": "Cuatro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-02",
+      "type": "choose-one",
+      "prompt": "Phrase meaning \"very good\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Muy bien"
+          },
+          {
+            "id": "o2",
+            "label": "Por favor"
+          },
+          {
+            "id": "o3",
+            "label": "Con calma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-03",
+      "type": "choose-one",
+      "prompt": "Phrase meaning \"more slowly\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Buenas noches"
+          },
+          {
+            "id": "o2",
+            "label": "Más despacio"
+          },
+          {
+            "id": "o3",
+            "label": "Hasta mañana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-04",
+      "type": "choose-one",
+      "prompt": "When you finish a step, answer:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Pato!"
+          },
+          {
+            "id": "o2",
+            "label": "¡Listo!"
+          },
+          {
+            "id": "o3",
+            "label": "¡Gato!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-05",
+      "type": "choose-one",
+      "prompt": "When a direction feels too fast, ask:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Adiós, nos vemos pronto"
+          },
+          {
+            "id": "o2",
+            "label": "Más despacio, por favor"
+          },
+          {
+            "id": "o3",
+            "label": "Buenas tardes, mi amigo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-06",
+      "type": "choose-one",
+      "prompt": "When you did NOT catch the word, say:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ayuda, por favor"
+          },
+          {
+            "id": "o2",
+            "label": "Buenos días, señor"
+          },
+          {
+            "id": "o3",
+            "label": "Muchas gracias, Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-07",
+      "type": "choose-one",
+      "prompt": "Helper says \"¡Muy bien!\" Meaning?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sit down"
+          },
+          {
+            "id": "o2",
+            "label": "Close door"
+          },
+          {
+            "id": "o3",
+            "label": "Great job"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-08",
+      "type": "choose-one",
+      "prompt": "Helper says \"Escucha y toca.\" Steps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Listen, touch"
+          },
+          {
+            "id": "o2",
+            "label": "Sleep, sneeze"
+          },
+          {
+            "id": "o3",
+            "label": "Jump and smile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-09",
+      "type": "choose-one",
+      "prompt": "Helper says \"Levanta la mano y espera.\" First step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Clap loud"
+          },
+          {
+            "id": "o2",
+            "label": "Raise hand"
+          },
+          {
+            "id": "o3",
+            "label": "Walk home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-10",
+      "type": "choose-one",
+      "prompt": "What helps others know you heard a direction?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ignore voices"
+          },
+          {
+            "id": "o2",
+            "label": "Walk away"
+          },
+          {
+            "id": "o3",
+            "label": "Do the action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-11",
+      "type": "choose-one",
+      "prompt": "Which sound matches ñ in \"señala\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "zz sound"
+          },
+          {
+            "id": "o2",
+            "label": "kk sound"
+          },
+          {
+            "id": "o3",
+            "label": "ny sound"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pr-12",
+      "type": "choose-one",
+      "prompt": "Pronunciation guide for \"¡Listo!\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "LAH-stah"
+          },
+          {
+            "id": "o2",
+            "label": "LOO-toh"
+          },
+          {
+            "id": "o3",
+            "label": "LEE-stoh"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "classroom-commands": [
+      "cc-01",
+      "cc-02",
+      "cc-03",
+      "cc-04",
+      "cc-05",
+      "cc-06",
+      "cc-07",
+      "cc-08",
+      "cc-09",
+      "cc-10",
+      "cc-11",
+      "cc-12"
+    ],
+    "polite-responses": [
+      "pr-01",
+      "pr-02",
+      "pr-03",
+      "pr-04",
+      "pr-05",
+      "pr-06",
+      "pr-07",
+      "pr-08",
+      "pr-09",
+      "pr-10",
+      "pr-11",
+      "pr-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "classroom-commands",
+          "count": 4
+        },
+        {
+          "pool": "polite-responses",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "classroom-commands",
+          "count": 2
+        },
+        {
+          "pool": "polite-responses",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

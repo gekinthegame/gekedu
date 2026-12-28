@@ -1,0 +1,499 @@
+READING SHEET   grade-1/spanish/m2-l04 version 1   "¿Te gusta? Asking and Answering About Likes"
+folder identity (SHA-256): 7541a0683baa4ed973cea9e174dcab7a49956bf7e5087f6a7842718ddf9df646
+standard: spanish/WL.K12.NM.3.3   Ask simple questions and provide simple responses related to personal preferences.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 36, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 8 (choose-one 8)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: I can ask about a favorite and answer yes or no in Spanish.
+  goal / goal-2 [text]: Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places.
+  teach / teach-1 [text]: Draw a heart for yes and a dash for no. Lucia lets a pretend pet choose a card. A different pet may disagree.
+  teach / teach-2 [text]: Start with ¿Te gusta…? to ask a friend. To answer for yourself use me. Listen for no before me gusta.
+  teach / word-1 [vocabulary]: ¿Te gusta…? [teh GOOS-tah]: Do you like…?
+  teach / word-2 [vocabulary]: Sí, me gusta [see meh GOOS-tah]: Yes, I like it
+  teach / word-3 [vocabulary]: No, no me gusta [noh noh meh GOOS-tah]: No, I don’t like it
+  teach / word-4 [vocabulary]: el pan [ehl pahn]: bread
+  teach / word-5 [vocabulary]: la sopa [lah SOH-pah]: soup
+  teach / word-6 [vocabulary]: el gato [ehl GAH-toh]: the cat
+  teach / word-7 [vocabulary]: el perro [ehl PEH-rroh]: the dog
+  worked / worked-1 [step]: Lucia asks “¿Te gusta la sopa?” A heart means the guest can say “Sí, me gusta.”
+  worked / worked-2 [step]: The guest asks “¿Te gusta el pan?” Lucia picks a dash. She says “No, no me gusta.”
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: What is being asked about? “¿Te gusta el gato?”
+  hint: Find the speaker and the feeling.
+  data: {"options":[{"id":"o1","label":"bread"},{"id":"o2","label":"cat"},{"id":"o3","label":"soup"}]}
+  answer rule: cat
+  explanation: “¿Te gusta el gato?” pairs with “cat”.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: What is being asked about? “¿Te gusta la sopa?”
+  hint: Find the speaker and the feeling.
+  data: {"options":[{"id":"o1","label":"bread"},{"id":"o2","label":"cat"},{"id":"o3","label":"soup"}]}
+  answer rule: soup
+  explanation: “¿Te gusta la sopa?” pairs with “soup”.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: Pick the job. “Sí, me gusta.”
+  hint: Find the speaker and the feeling.
+  data: {"options":[{"id":"o1","label":"question"},{"id":"o2","label":"no answer"},{"id":"o3","label":"yes answer"}]}
+  answer rule: yes answer
+  explanation: “Sí, me gusta.” pairs with “yes answer”.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: Pick the job. “¿Te gusta el perro?”
+  hint: Find the speaker and the feeling.
+  data: {"options":[{"id":"o1","label":"question"},{"id":"o2","label":"yes answer"},{"id":"o3","label":"no answer"}]}
+  answer rule: question
+  explanation: “¿Te gusta el perro?” pairs with “question”.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: What is being asked about? “¿Te gusta el pan?”
+  data: {"options":[{"id":"o1","label":"bread"},{"id":"o2","label":"soup"},{"id":"o3","label":"cat"}]}
+  answer rule: bread
+  explanation: “¿Te gusta el pan?” pairs with “bread”.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: Pick the job. “No, no me gusta.”
+  data: {"options":[{"id":"o1","label":"yes answer"},{"id":"o2","label":"no answer"},{"id":"o3","label":"question"}]}
+  answer rule: no answer
+  explanation: “No, no me gusta.” pairs with “no answer”.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Find the word group. “the bread”
+  data: {"options":[{"id":"o1","label":"el perro"},{"id":"o2","label":"el gato"},{"id":"o3","label":"el pan"}]}
+  answer rule: el pan
+  explanation: “the bread” pairs with “el pan”.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: What is the feeling? “Me gusta la sopa.”
+  data: {"options":[{"id":"o1","label":"dislikes soup"},{"id":"o2","label":"likes soup"},{"id":"o3","label":"likes bread"}]}
+  answer rule: likes soup
+  explanation: “Me gusta la sopa.” pairs with “likes soup”.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: Find the word group. “the cat”
+  data: {"options":[{"id":"o1","label":"el gato"},{"id":"o2","label":"el perro"},{"id":"o3","label":"el pan"}]}
+  answer rule: el gato
+  explanation: “the cat” pairs with “el gato”.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: What is the feeling? “No me gusta la sopa.”
+  data: {"options":[{"id":"o1","label":"likes bread"},{"id":"o2","label":"likes soup"},{"id":"o3","label":"dislikes soup"}]}
+  answer rule: dislikes soup
+  explanation: “No me gusta la sopa.” pairs with “dislikes soup”.
+  used in: worksheet independent 6
+
+i7   [choose-one]
+  prompt: Find the word group. “the dog”
+  data: {"options":[{"id":"o1","label":"el perro"},{"id":"o2","label":"el gato"},{"id":"o3","label":"el pan"}]}
+  answer rule: el perro
+  explanation: “the dog” pairs with “el perro”.
+  used in: worksheet independent 7
+
+i8   [choose-one]
+  prompt: What is the feeling? “Me gusta el pan.”
+  data: {"options":[{"id":"o1","label":"likes soup"},{"id":"o2","label":"likes bread"},{"id":"o3","label":"dislikes soup"}]}
+  answer rule: likes bread
+  explanation: “Me gusta el pan.” pairs with “likes bread”.
+  used in: worksheet independent 8
+
+show   [written]
+  prompt: Ask a partner in Spanish about a food or pet. Listen to the reply. Trade places and answer a different question in Spanish as a toy.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Asks about a named item.
+  the parent looks for: Waits and recognizes the partner’s answer.
+  the parent looks for: Replies in Spanish in line with the toy’s choice.
+  sample: ¿Te gusta el perro? My partner answers yes. For ¿Te gusta la sopa? I show a dash and say No, no me gusta.
+  used in: worksheet apply 1
+
+check-m2-l04-1   [choose-one]
+  prompt: Choose the next line for the toy. “The dog card has a heart.”
+  data: {"options":[{"id":"o1","label":"No me gusta el perro."},{"id":"o2","label":"Me gusta el perro."},{"id":"o3","label":"¿Te gusta el perro?"}]}
+  answer rule: Me gusta el perro.
+  explanation: “The dog card has a heart.” pairs with “Me gusta el perro.”.
+  used in: pool one
+
+check-m2-l04-2   [choose-one]
+  prompt: Which question names this picture? “loaf”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el gato?"},{"id":"o2","label":"¿Te gusta el perro?"},{"id":"o3","label":"¿Te gusta el pan?"}]}
+  answer rule: ¿Te gusta el pan?
+  explanation: “loaf” pairs with “¿Te gusta el pan?”.
+  used in: pool one
+
+check-m2-l04-3   [choose-one]
+  prompt: Which question names this picture? “kitten”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el gato?"},{"id":"o2","label":"¿Te gusta el perro?"},{"id":"o3","label":"¿Te gusta el pan?"}]}
+  answer rule: ¿Te gusta el gato?
+  explanation: “kitten” pairs with “¿Te gusta el gato?”.
+  used in: pool one
+
+check-m2-l04-4   [choose-one]
+  prompt: Which question names this picture? “puppy”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el perro?"},{"id":"o2","label":"¿Te gusta el gato?"},{"id":"o3","label":"¿Te gusta el pan?"}]}
+  answer rule: ¿Te gusta el perro?
+  explanation: “puppy” pairs with “¿Te gusta el perro?”.
+  used in: pool one
+
+check-m2-l04-5   [choose-one]
+  prompt: Choose the next line for the toy. “Ask about the dog.”
+  data: {"options":[{"id":"o1","label":"No me gusta el perro."},{"id":"o2","label":"¿Te gusta el perro?"},{"id":"o3","label":"Me gusta el perro."}]}
+  answer rule: ¿Te gusta el perro?
+  explanation: “Ask about the dog.” pairs with “¿Te gusta el perro?”.
+  used in: pool one
+
+check-m2-l04-6   [choose-one]
+  prompt: Choose the next line for the toy. “The dog card has a dash.”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el perro?"},{"id":"o2","label":"Me gusta el perro."},{"id":"o3","label":"No me gusta el perro."}]}
+  answer rule: No me gusta el perro.
+  explanation: “The dog card has a dash.” pairs with “No me gusta el perro.”.
+  used in: pool one
+
+check-m2-l04-7   [choose-one]
+  prompt: Which mark fits the reply? “No me gusta el gato.”
+  data: {"options":[{"id":"o1","label":"Heart by cat"},{"id":"o2","label":"Dash by bread"},{"id":"o3","label":"Dash by cat"}]}
+  answer rule: Dash by cat
+  explanation: “No me gusta el gato.” pairs with “Dash by cat”.
+  used in: pool two
+
+check-m2-l04-8   [choose-one]
+  prompt: Which speaker is this? “No, no me gusta la sopa.”
+  data: {"options":[{"id":"o1","label":"Someone saying yes"},{"id":"o2","label":"Someone saying no"},{"id":"o3","label":"Someone asking"}]}
+  answer rule: Someone saying no
+  explanation: “No, no me gusta la sopa.” pairs with “Someone saying no”.
+  used in: pool two
+
+check-m2-l04-9   [choose-one]
+  prompt: Which mark fits the reply? “Me gusta el gato.”
+  data: {"options":[{"id":"o1","label":"Dash by cat"},{"id":"o2","label":"Dash by bread"},{"id":"o3","label":"Heart by cat"}]}
+  answer rule: Heart by cat
+  explanation: “Me gusta el gato.” pairs with “Heart by cat”.
+  used in: pool two
+
+check-m2-l04-10   [choose-one]
+  prompt: Which speaker is this? “Sí, me gusta la sopa.”
+  data: {"options":[{"id":"o1","label":"Someone saying yes"},{"id":"o2","label":"Someone asking"},{"id":"o3","label":"Someone saying no"}]}
+  answer rule: Someone saying yes
+  explanation: “Sí, me gusta la sopa.” pairs with “Someone saying yes”.
+  used in: pool two
+
+check-m2-l04-11   [choose-one]
+  prompt: Which mark fits the reply? “No me gusta el pan.”
+  data: {"options":[{"id":"o1","label":"Dash by cat"},{"id":"o2","label":"Dash by bread"},{"id":"o3","label":"Heart by cat"}]}
+  answer rule: Dash by bread
+  explanation: “No me gusta el pan.” pairs with “Dash by bread”.
+  used in: pool two
+
+check-m2-l04-12   [choose-one]
+  prompt: Which speaker is this? “¿Te gusta la sopa?”
+  data: {"options":[{"id":"o1","label":"Someone asking"},{"id":"o2","label":"Someone saying yes"},{"id":"o3","label":"Someone saying no"}]}
+  answer rule: Someone asking
+  explanation: “¿Te gusta la sopa?” pairs with “Someone asking”.
+  used in: pool two
+
+check-m2-l04-13   [choose-one]
+  prompt: What changes from Me gusta el pan to this line? “No me gusta el pan.”
+  data: {"options":[{"id":"o1","label":"Food and feeling"},{"id":"o2","label":"Food only"},{"id":"o3","label":"Feeling only"}]}
+  answer rule: Feeling only
+  explanation: “No me gusta el pan.” pairs with “Feeling only”.
+  used in: pool three
+
+check-m2-l04-14   [choose-one]
+  prompt: What changes from Me gusta el pan to this line? “Me gusta la sopa.”
+  data: {"options":[{"id":"o1","label":"Food only"},{"id":"o2","label":"Food and feeling"},{"id":"o3","label":"Feeling only"}]}
+  answer rule: Food only
+  explanation: “Me gusta la sopa.” pairs with “Food only”.
+  used in: pool three
+
+check-m2-l04-15   [choose-one]
+  prompt: What can you tell from the exchange? ¿Te gusta el pan? Then… “¿Te gusta la sopa?”
+  data: {"options":[{"id":"o1","label":"The guest dislikes bread."},{"id":"o2","label":"The guest asks about soup."},{"id":"o3","label":"The guest likes bread."}]}
+  answer rule: The guest asks about soup.
+  explanation: “¿Te gusta la sopa?” pairs with “The guest asks about soup.”.
+  used in: pool three
+
+check-m2-l04-16   [choose-one]
+  prompt: What changes from Me gusta el pan to this line? “No me gusta la sopa.”
+  data: {"options":[{"id":"o1","label":"Food only"},{"id":"o2","label":"Food and feeling"},{"id":"o3","label":"Feeling only"}]}
+  answer rule: Food and feeling
+  explanation: “No me gusta la sopa.” pairs with “Food and feeling”.
+  used in: pool three
+
+check-m2-l04-17   [choose-one]
+  prompt: What can you tell from the exchange? ¿Te gusta el pan? Then… “Sí, me gusta.”
+  data: {"options":[{"id":"o1","label":"The guest likes bread."},{"id":"o2","label":"The guest dislikes bread."},{"id":"o3","label":"The guest asks about soup."}]}
+  answer rule: The guest likes bread.
+  explanation: “Sí, me gusta.” pairs with “The guest likes bread.”.
+  used in: pool three
+
+check-m2-l04-18   [choose-one]
+  prompt: What can you tell from the exchange? ¿Te gusta el pan? Then… “No, no me gusta.”
+  data: {"options":[{"id":"o1","label":"The guest asks about soup."},{"id":"o2","label":"The guest likes bread."},{"id":"o3","label":"The guest dislikes bread."}]}
+  answer rule: The guest dislikes bread.
+  explanation: “No, no me gusta.” pairs with “The guest dislikes bread.”.
+  used in: pool three
+
+check-m2-l04-19   [choose-one]
+  prompt: Which line does the exact job? “Ask if a friend likes this cat.”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el gato?"},{"id":"o2","label":"No me gusta el gato."},{"id":"o3","label":"Me gusta el gato."}]}
+  answer rule: ¿Te gusta el gato?
+  explanation: “Ask if a friend likes this cat.” pairs with “¿Te gusta el gato?”.
+  used in: pool four
+
+check-m2-l04-20   [choose-one]
+  prompt: Which line does the exact job? “Say you do not like the cat.”
+  data: {"options":[{"id":"o1","label":"Me gusta el gato."},{"id":"o2","label":"No me gusta el gato."},{"id":"o3","label":"¿Te gusta el gato?"}]}
+  answer rule: No me gusta el gato.
+  explanation: “Say you do not like the cat.” pairs with “No me gusta el gato.”.
+  used in: pool four
+
+check-m2-l04-21   [choose-one]
+  prompt: Pick the spoken pair in order. “Ask about soup, then say yes.”
+  data: {"options":[{"id":"o1","label":"¿Te gusta la sopa? No, no me gusta."},{"id":"o2","label":"¿Te gusta el pan? Sí, me gusta."},{"id":"o3","label":"¿Te gusta la sopa? Sí, me gusta."}]}
+  answer rule: ¿Te gusta la sopa? Sí, me gusta.
+  explanation: “Ask about soup, then say yes.” pairs with “¿Te gusta la sopa? Sí, me gusta.”.
+  used in: pool four
+
+check-m2-l04-22   [choose-one]
+  prompt: Pick the spoken pair in order. “Ask about soup, then say no.”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el pan? Sí, me gusta."},{"id":"o2","label":"¿Te gusta la sopa? Sí, me gusta."},{"id":"o3","label":"¿Te gusta la sopa? No, no me gusta."}]}
+  answer rule: ¿Te gusta la sopa? No, no me gusta.
+  explanation: “Ask about soup, then say no.” pairs with “¿Te gusta la sopa? No, no me gusta.”.
+  used in: pool four
+
+check-m2-l04-23   [choose-one]
+  prompt: Pick the spoken pair in order. “Ask about bread, then say yes.”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el pan? Sí, me gusta."},{"id":"o2","label":"¿Te gusta la sopa? No, no me gusta."},{"id":"o3","label":"¿Te gusta la sopa? Sí, me gusta."}]}
+  answer rule: ¿Te gusta el pan? Sí, me gusta.
+  explanation: “Ask about bread, then say yes.” pairs with “¿Te gusta el pan? Sí, me gusta.”.
+  used in: pool four
+
+check-m2-l04-24   [choose-one]
+  prompt: Which line does the exact job? “Say you like the cat.”
+  data: {"options":[{"id":"o1","label":"¿Te gusta el gato?"},{"id":"o2","label":"Me gusta el gato."},{"id":"o3","label":"No me gusta el gato."}]}
+  answer rule: Me gusta el gato.
+  explanation: “Say you like the cat.” pairs with “Me gusta el gato.”.
+  used in: pool four
+
+POOLS
+  one (6): check-m2-l04-1, check-m2-l04-2, check-m2-l04-3, check-m2-l04-4, check-m2-l04-5, check-m2-l04-6
+  two (6): check-m2-l04-7, check-m2-l04-8, check-m2-l04-9, check-m2-l04-10, check-m2-l04-11, check-m2-l04-12
+  three (6): check-m2-l04-13, check-m2-l04-14, check-m2-l04-15, check-m2-l04-16, check-m2-l04-17, check-m2-l04-18
+  four (6): check-m2-l04-19, check-m2-l04-20, check-m2-l04-21, check-m2-l04-22, check-m2-l04-23, check-m2-l04-24
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [2 from pool one | 2 from pool two | 2 from pool three | 2 from pool four]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool one | 1 from pool two | 1 from pool three | 1 from pool four]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  nothing listed
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    ¿Te gusta? Asking and Answering About Likes (student sheet, version 1)
+    Grade 1 Spanish · Map 2, lesson 4 · Florida WL.K12.NM.3.3
+    ¿Te gusta? Asking and Answering About Likes
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    :
+    :
+    :
+    :
+    :
+    :
+    :
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Write your answer on the lines.
+  print/parent-guide.html:
+    ¿Te gusta? Asking and Answering About Likes (parent guide and answer key, version 1)
+    [alt] Illustrative Spanish courtyard archway with ceramic azulejo tile accents and orange trees on the left beside a calm blue sky.
+    Parent guide · keep this separate from the student sheet
+    ¿Te gusta? Asking and Answering About Likes
+    Grade 1 Spanish · Map 2, lesson 4 · Florida WL.K12.NM.3.3 · version 1
+    This lesson at a glance
+    Time:
+    Try 10 minutes at a time. Save each check for a fresh sitting.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 8
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choice tasks check recognition only. Mastery takes 6 of 8 and review 4 of 5. Read evenly without hints or feedback during checks. Keep answers private.
+    Observe the separate task below. Accept equivalent responses and note support. A helper can scribe. Leave unobserved skills pending regardless of points.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Use a fictional scene and paper props. Keep personal details offline. No recordings, visitors or physical contact needed. Read English directions aloud. Brackets suggest sounds, with the strongest syllable in capitals. Welcome regional variants.
+    2
+    Assign pretend likes before playing. Let the child choose any preference in free conversation. In choice questions follow the stated character clues.
+    Mistakes to watch for
+    Answering with another question.
+    Try this:
+    Pass a paper microphone from the person saying te to the one saying me.
+    Show what you can do
+    1
+    Ask a partner in Spanish about a food or pet. Listen to the reply. Trade places and answer a different question in Spanish as a toy.
+    2
+    Change one detail for a fresh turn. Let the child respond independently.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Look for 1:
+    Asks about a named item.
+    First try:
+    Fresh try:
+    Look for 2:
+    Waits and recognizes the partner’s answer.
+    First try:
+    Fresh try:
+    Look for 3:
+    Replies in Spanish in line with the toy’s choice.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    What is being asked about? “¿Te gusta el gato?”
+    The choice to pick
+    Why:
+    Guided practice 2
+    What is being asked about? “¿Te gusta la sopa?”
+    The choice to pick
+    Why:
+    Guided practice 3
+    Pick the job. “Sí, me gusta.”
+    The choice to pick
+    Why:
+    Guided practice 4
+    Pick the job. “¿Te gusta el perro?”
+    The choice to pick
+    Why:
+    On your own 1
+    What is being asked about? “¿Te gusta el pan?”
+    The choice to pick
+    Why:
+    On your own 2
+    Pick the job. “No, no me gusta.”
+    The choice to pick
+    Why:
+    On your own 3
+    Find the word group. “the bread”
+    The choice to pick
+    Why:
+    On your own 4
+    What is the feeling? “Me gusta la sopa.”
+    The choice to pick
+    Why:
+    On your own 5
+    Find the word group. “the cat”
+    The choice to pick
+    Why:
+    On your own 6
+    What is the feeling? “No me gusta la sopa.”
+    The choice to pick
+    Why:
+    On your own 7
+    Find the word group. “the dog”
+    The choice to pick
+    Why:
+    On your own 8
+    What is the feeling? “Me gusta el pan.”
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Ask a partner in Spanish about a food or pet. Listen to the reply. Trade places and answer a different question in Spanish as a toy.
+    What to look for in the explanation:
+    A strong answer could say:
+
+
+PRIVATE PRACTICE · Private prospective practice only. Unapplied. Keep keys and feedback out of player data.
+play-m2-l04-1
+Which card goes with “likes soup”?
+Me gusta la sopa. / No me gusta la sopa. / Me gusta el pan.
+Me gusta la sopa. — “Me gusta la sopa.” pairs with “likes soup”.
+
+play-m2-l04-2
+Which card goes with “likes bread”?
+Me gusta la sopa. / Me gusta el pan. / No me gusta la sopa.
+Me gusta el pan. — “Me gusta el pan.” pairs with “likes bread”.
+
+play-m2-l04-3
+Which card goes with “dislikes soup”?
+Me gusta el pan. / Me gusta la sopa. / No me gusta la sopa.
+No me gusta la sopa. — “No me gusta la sopa.” pairs with “dislikes soup”.
+
+play-m2-l04-4
+Which card goes with “el gato”?
+the bread / the dog / the cat
+the cat — “the cat” pairs with “el gato”.
+
+play-m2-l04-5
+Which card goes with “el perro”?
+the dog / the cat / the bread
+the dog — “the dog” pairs with “el perro”.
+
+play-m2-l04-6
+Which card goes with “el pan”?
+the dog / the bread / the cat
+the bread — “the bread” pairs with “el pan”.
+
+play-m2-l04-7
+Which card goes with “no answer”?
+Sí, me gusta. / ¿Te gusta el perro? / No, no me gusta.
+No, no me gusta. — “No, no me gusta.” pairs with “no answer”.
+
+play-m2-l04-8
+Which card goes with “question”?
+No, no me gusta. / ¿Te gusta el perro? / Sí, me gusta.
+¿Te gusta el perro? — “¿Te gusta el perro?” pairs with “question”.
+
+play-m2-l04-9
+Which card goes with “yes answer”?
+No, no me gusta. / ¿Te gusta el perro? / Sí, me gusta.
+Sí, me gusta. — “Sí, me gusta.” pairs with “yes answer”.
+
+play-m2-l04-10
+Which card goes with “soup”?
+¿Te gusta la sopa? / ¿Te gusta el gato? / ¿Te gusta el pan?
+¿Te gusta la sopa? — “¿Te gusta la sopa?” pairs with “soup”.
+
+play-m2-l04-11
+Which card goes with “cat”?
+¿Te gusta el gato? / ¿Te gusta la sopa? / ¿Te gusta el pan?
+¿Te gusta el gato? — “¿Te gusta el gato?” pairs with “cat”.
+
+play-m2-l04-12
+Which card goes with “bread”?
+¿Te gusta el gato? / ¿Te gusta el pan? / ¿Te gusta la sopa?
+¿Te gusta el pan? — “¿Te gusta el pan?” pairs with “bread”.

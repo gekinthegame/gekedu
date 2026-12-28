@@ -1,0 +1,65 @@
+* {box-sizing:border-box}
+[hidden], #message:empty, #choices:empty, .badge:empty {display:none}
+body {margin:0; font:700 20px/1.3 ui-rounded,"Trebuchet MS",system-ui,sans-serif; color:#132d4b; background:#f6faff; text-align:center; --accent:#095c70; --edge:#aaa}
+.train {--accent:#16634e; --edge:#418773; background:#f4fcf3}
+.reef {--accent:#075b82; --edge:#208aa0; background:#effbfc}
+.rocket {--accent:#50327f; --edge:#8664b7; background:#fcf7ff}
+header {display:flex; align-items:center; padding:5px max(12px,3vw); gap:14px; background:var(--accent); color:white}
+h1 {font-size:clamp(18px,2.65vw,28px); margin:0 auto 0 0; text-align:left; line-height:1.1}
+button {cursor:pointer; font:inherit; color:#122c4a; border:2px solid var(--edge); background:#fff; border-radius:18px; padding:7px 16px; min-height:48px; box-shadow:0 4px var(--edge); touch-action:manipulation}
+button:focus-visible, h2:focus-visible {outline:4px solid #102b56; outline-offset:3px}
+header button {border:none; box-shadow:none; border-radius:14px}
+header button:focus-visible {outline-color:#ffe279}
+button:enabled:hover {background:#fff6cb}
+button:enabled:active {transform:translateY(3px); box-shadow:none}
+button:disabled {cursor:default}
+.scene {position:relative; overflow:hidden; width:100%; height:clamp(150px,34vh,370px); background:#c4eafa; border-bottom:4px solid var(--accent)}
+.scene canvas {position:absolute; height:100%; width:100%; inset:0}
+.badge {position:absolute; top:9px; left:2%; color:#162744; background:#fff9e8; border:2px solid #344763; border-radius:22px; padding:5px 14px; font-size:clamp(18px,2vw,22px)}
+#challenge {left:auto; right:2%; background:#fff0a8}
+.play {margin:0 auto; padding:12px 16px 20px; max-width:1030px; overflow-wrap:anywhere}
+h2 {font-size:clamp(24px,3.3vw,38px); margin:0 auto; line-height:1.25; text-wrap:balance; border-radius:6px; white-space:pre-wrap}
+h2.long {font-size:clamp(20px,2.4vw,27px)}
+#message {color:var(--accent); margin:10px 0 0; white-space:pre-wrap}
+#choices {display:grid; gap:14px; margin:16px auto 0; grid-template-columns:repeat(2,minmax(0,1fr))}
+#choices button {font-size:clamp(23px,3vw,34px); min-height:74px; overflow-wrap:anywhere; line-height:1.14; padding:8px; white-space:pre-wrap}
+#choices.words button {font-size:clamp(20px,2.2vw,26px)}
+#choices.tiles {grid-template-columns:repeat(7,minmax(0,1fr)); gap:11px}
+#choices.tiles.short {grid-template-columns:repeat(5,minmax(0,1fr))}
+#choices.tiles button {min-height:56px; padding:4px; font-size:28px}
+#next,#hint {margin-top:16px; min-width:120px}
+#next {background:#ffdd73; min-height:64px; min-width:180px; font-size:28px}
+#next:hover {background:#ffecad}
+.dots {display:inline-flex; vertical-align:middle; align-items:center; flex-wrap:wrap; gap:13px; padding:7px; border-radius:14px; background:#e2eeff; max-width:100%; margin:2px 4px}
+.five {display:inline-flex; gap:4px}
+.dot {display:block; height:auto; width:clamp(15px,2vw,24px); aspect-ratio:1; border-radius:50%; background:#143a70}
+#paused {position:fixed; inset:0; margin:0; background:#123251ee; color:white; font-size:32px; padding-top:40vh}
+@media(min-width:700px) {
+  #choices.three {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #choices.four {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-height:650px) {
+  .scene {height:28vh; min-height:110px}
+  .play {padding-top:9px}
+  #choices.tiles button {min-height:54px}
+  #choices button {min-height:62px}
+  #hint {margin-top:12px}
+}
+@media(max-width:550px) {
+  .scene {height:clamp(130px,23vh,195px)}
+  .play {padding-inline:10px}
+  header {gap:8px; padding:6px 9px}
+  #progress {font-size:18px; white-space:nowrap}
+  #pause {padding:6px 10px}
+  .badge {padding:3px 9px; top:4px}
+  #choices.tiles {grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+  #choices.tiles button {font-size:24px; min-height:54px}
+  #choices.three,#choices.words {grid-template-columns:1fr}
+  .dots {gap:8px}
+}
+@media(prefers-reduced-motion:reduce) {button:enabled:active {transform:none}}
+#choices button:nth-child(4n+1):enabled:not(:hover) {background:#fff1c6}
+#choices button:nth-child(4n+2):enabled:not(:hover) {background:#d2f5ef}
+#choices button:nth-child(4n+3):enabled:not(:hover) {background:#eee3ff}
+#choices button:nth-child(4n+4):enabled:not(:hover) {background:#ffdfd7}
+#choices.tiles button:enabled:not(:hover) {background:white}

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skybridge Comics #3 — Skybridge Blimp Patrol: Plotting, Comparing &amp; Ordering to 1,000 (Full-Color Comic Worksheet)</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #1E293B;
+    color: #0F172A;
+    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.42;
+    font-size: 10.6pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%);
+    border-bottom: 3px solid #FACC15;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toolbar a, .toolbar button {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12.5px;
+  }
+  .toolbar button.btn-color-print {
+    background: #FACC15;
+    color: #0F172A;
+  }
+  .toolbar a.btn-bw-switch {
+    background: #E2E8F0;
+    color: #0F172A;
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFDF7;
+    background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    padding: 0.42in 0.48in;
+    border: 4px solid #0F172A;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+  /* Superhero Comic Issue Masthead */
+  .comic-masthead {
+    position: relative;
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.18) 1.6px, transparent 1.6px) 0 0 / 10px 10px,
+      linear-gradient(125deg, #1D4ED8 0%, #0284C7 56%, #F59E0B 100%);
+    border: 3.5px solid #0F172A;
+    box-shadow: 5px 5px 0 #0F172A;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .comic-hero-art {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+    background: radial-gradient(circle, #FEF08A 0%, rgba(254,240,138,0) 72%);
+    flex-shrink: 0;
+  }
+  .masthead-center { flex: 1; }
+  .issue-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .issue-box {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 8.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transform: rotate(-1.2deg);
+  }
+  .std- starburst, .std-pill-top {
+    background: #0F172A;
+    color: #67E8F9;
+    border: 1.5px solid #67E8F9;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 900;
+  }
+  .comic-masthead h1 {
+    margin: 2px 0 6px;
+    font-size: 16pt;
+    line-height: 1.14;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 #0F172A;
+  }
+  .student-name-bar {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    gap: 16px;
+    font-size: 9.5pt;
+    font-weight: 800;
+  }
+  .student-name-bar span {
+    flex: 1;
+    border-bottom: 1.8px dashed #64748B;
+    padding-bottom: 1px;
+  }
+
+  /* 3-Panel Opening Comic Strip */
+  .comic-strip-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .strip-panel {
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 10px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .strip-p1 { background: linear-gradient(180deg, #EDE9FE 0%, #DDD6FE 100%); }
+  .strip-p2 { background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%); }
+  .strip-p3 { background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%); }
+  .panel-caption {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 1.8px solid #0F172A;
+    padding: 1px 6px;
+    font-size: 7.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-bottom: 5px;
+  }
+  .speech-bub {
+    background: #FFFFFF;
+    border: 2px solid #0F172A;
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    line-height: 1.28;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .panel-char-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .panel-char-row img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .sfx-burst {
+    background: #F43F5E;
+    color: #FFFFFF;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 8.5pt;
+    transform: rotate(-4deg);
+  }
+
+  /* Comic Section Panels */
+  .comic-section {
+    background: #FFFFFF;
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .section-allow-break { break-inside: auto; }
+  .sec-amber { border-top: 8px solid #F59E0B; }
+  .sec-blue  { border-top: 8px solid #2563EB; }
+  .sec-teal  { border-top: 8px solid #0D9488; }
+  .sec-purple{ border-top: 8px solid #7C3AED; }
+  .sec-rose  { border-top: 8px solid #E11D48; }
+
+  .caption-ribbon {
+    display: inline-block;
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 5px;
+    padding: 2px 9px;
+    font-size: 8.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    font-weight: 900;
+    color: #0F172A;
+    margin: 2px 0 7px 0;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 900;
+    color: #1E3A8A;
+    margin: 6px 0 3px 0;
+  }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+
+  .vocab-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 12px;
+    margin-top: 7px;
+    font-size: 9.4pt;
+  }
+  .vocab-card {
+    background: #F0F9FF;
+    border: 1.8px solid #0284C7;
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  .vocab-card strong { color: #0369A1; }
+
+  .word-bank {
+    background: linear-gradient(90deg, #FEF9C3 0%, #FFEDD5 100%);
+    border: 2px dashed #D97706;
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-top: 8px;
+    font-size: 9.2pt;
+  }
+
+  .example-card, .task-card {
+    background: #FFFFFF;
+    border: 2.2px solid #0F172A;
+    box-shadow: 3px 3px 0 #CBD5E1;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-top: 10px;
+    break-inside: avoid;
+  }
+  .example-card {
+    background: #F8FAFC;
+    border-left: 6px solid #2563EB;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #EFF6FF;
+    border-bottom: 1.8px solid #BFDBFE;
+    margin: -9px -11px 7px -11px;
+    padding: 5px 11px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 900;
+    font-size: 10pt;
+    color: #1E3A8A;
+  }
+  .badge-std {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 7.8pt;
+    font-weight: 900;
+  }
+
+  /* Illustrated Leo @ HQ Speech-Bubble Clue */
+  .comic-clue {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .clue-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #0F172A;
+    background: #DBEAFE;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .clue-bubble {
+    background: #FEF9C3;
+    border: 1.8px solid #0F172A;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 9.3pt;
+    font-weight: 700;
+    color: #0F172A;
+    flex: 1;
+  }
+
+  .write-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 9.6pt;
+    font-weight: 800;
+  }
+  .write-line {
+    flex: 1;
+    height: 27px;
+    background: #FFFBEB;
+    border-bottom: 2px solid #0F172A;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 13px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+
+  /* Colorful Place-Value Chart */
+  .pv-chart {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 76px);
+    border: 2.2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+    margin: 6px 0;
+  }
+  .pv-chart div { border: 1px solid #0F172A; padding: 3px 4px; }
+  .pv-hd-h { background: #DBEAFE; color: #1E3A8A; font-size: 8.5pt; font-weight: 900; }
+  .pv-hd-t { background: #CCFBF1; color: #115E59; font-size: 8.5pt; font-weight: 900; }
+  .pv-hd-o { background: #FEF08A; color: #78350F; font-size: 8.5pt; font-weight: 900; }
+  .pv-cell { background: #FFFFFF; height: 30px; font-size: 13pt; font-weight: 900; }
+
+  .draw-box {
+    background: #F8FAFC;
+    border: 2px dashed #2563EB;
+    border-radius: 8px;
+    min-height: 76px;
+    padding: 6px 9px;
+    margin-top: 6px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #1E3A8A;
+  }
+  .choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    margin-top: 7px;
+    font-size: 9.8pt;
+  }
+  .choice-item {
+    background: #FFFBEB;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .circle-box {
+    width: 21px;
+    height: 21px;
+    background: #FACC15;
+    border: 2px solid #0F172A;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.8pt;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .square-check { border-radius: 4px; background: #BAE6FD; }
+
+  .cmp-row { display: flex; align-items: center; gap: 10px; font-size: 12pt; font-weight: 900; margin: 6px 0; }
+  .cmp-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2.5px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 50%;
+    background: #FEF08A;
+  }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 6px; }
+
+  .cutout-box {
+    background: #F0FDF4;
+    border: 2.5px dashed #15803D;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+  .cutout-title {
+    font-size: 8.8pt;
+    font-weight: 900;
+    color: #166534;
+    margin-bottom: 4px;
+  }
+
+  @page {
+    size: letter portrait;
+    margin: 0.4in;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet {
+      margin: 0;
+      padding: 0.1in;
+      max-width: none;
+      box-shadow: none;
+      border: 3px solid #0F172A;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>&#127912; SKYBRIDGE COMICS · FULL-COLOR STUDENT EDITION</strong> — grade-2/math/m1-l03@v1 (Zero Answers on Sheet)</div>
+    <div class="toolbar-actions">
+      <a href="../../../../../../assets/previews/first-slice/play-skybridge-blimp-defense.html">&#127880; Play Blimp Defense</a>
+      <a class="btn-bw-switch" href="student-print.html">&#128424; Switch to Ink-Saver B&amp;W</a>
+      <a href="parent-guide-print.html">&#128273; Parent Guide &amp; Key</a>
+      <button type="button" class="btn-color-print" onclick="window.print()">&#127912; Print Color Comic Worksheet</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="comic-masthead" style="background:radial-gradient(rgba(255,255,255,0.18) 1.6px,transparent 1.6px) 0 0/10px 10px, linear-gradient(125deg,#0F766E 0%,#0284C7 55%,#F59E0B 100%);">
+      <img class="comic-hero-art" src="../../../../../../assets/themes/superheroes/v2/guide-idle.png" alt="Nova on Skybridge Blimp Patrol"/>
+      <div class="masthead-center">
+        <div class="issue-tag-row">
+          <span class="issue-box">Skybridge Comics · Issue #3</span>
+          <span class="std-pill-top">Grade 2 Math · FL MA.2.NSO.1.3</span>
+          <span class="sfx-burst" style="background:#0D9488;">RADAR PATROL!</span>
+        </div>
+        <h1>Skybridge Blimp Patrol: Plotting, Comparing &amp; Ordering to 1,000</h1>
+        <div class="student-name-bar">
+          <span>Hero Name: </span>
+          <span style="max-width:190px;">Date: </span>
+        </div>
+      </div>
+      <img class="comic-hero-art" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo tracking blimps at HQ"/>
+    </header>
+
+    <!-- 3-Panel Opening Superhero Comic Strip -->
+    <div class="comic-strip-3" role="region" aria-label="Opening Story Comic Strip">
+      <div class="strip-panel strip-p1">
+        <span class="panel-caption">Panel 1 · Blimp Scramble!</span>
+        <div class="speech-bub">"My Blimp Fleet is sneaking past your towers with tricky numbers—89, 609, 690, and 301!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/boss-idle.png" alt="Captain Static"/>
+          <img src="../../../../../../assets/previews/first-slice/minion-cloud-10.png" alt="Teal Minion Cloud"/>
+          <span class="sfx-burst">HONK!!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p2">
+        <span class="panel-caption">Panel 2 · Radar Rule!</span>
+        <div class="speech-bub">"Plot on the Number Line first, or compare LEFT TO RIGHT: Hundreds first, then Tens, then Ones!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+          <span class="sfx-burst" style="background:#0284C7;">H &rarr; T &rarr; O!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p3">
+        <span class="panel-caption">Panel 3 · Open Mouth Wins!</span>
+        <div class="speech-bub">"And the wide open mouth of &lt; or &gt; ALWAYS points to the GREATER number! Towers ready!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/guide-dash.png" alt="Nova dashing"/>
+          <span class="sfx-burst" style="background:#16A34A;">LOCKED!</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="comic-section sec-teal">
+      <div class="caption-ribbon">Section 1 · Mission Briefing &amp; Radar Vocabulary</div>
+      <p>High above Skybridge City, numbered weather and cargo blimps cruise along the Skybridge Skyway from Mile 0 all the way to Mile 1,000! Nova uses Radar Number Lines and Comparison Filter Towers (&lt;, =, &gt;) to plot where each blimp is flying, compare two blimp numbers, and line up fleets in order from least to greatest (or greatest to least). You do not need to play any video game to learn this lesson—every strategy is taught step by step right on these pages!</p>
+      <div class="vocab-cards">
+        <div class="vocab-card"><strong>Number Line:</strong> A straight line with equally spaced tick marks where numbers grow greater as you move to the right.</div><div class="vocab-card"><strong>Less Than (&lt;):</strong> Shows the first number is smaller than the second number, like 320 &lt; 510.</div><div class="vocab-card"><strong>Greater Than (&gt;):</strong> Shows the first number is larger than the second number, like 740 &gt; 704.</div><div class="vocab-card"><strong>Equal To (=):</strong> Shows both sides have the exact same value, like 400 + 50 = 450.</div><div class="vocab-card"><strong>Least to Greatest:</strong> Ordered from the smallest number first to the largest number last.</div><div class="vocab-card"><strong>Greatest to Least:</strong> Ordered from the largest number first to the smallest number last.</div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-blue">
+      <div class="caption-ribbon">Section 2 · Three Skybridge Radar Rules</div>
+      <h2>Three Skybridge Patrol Rules: Plot, Compare &amp; Order!</h2>
+      <h3>1. Plotting on a Number Line: Check the Step Size First!</h3><p>Before plotting a dot on a number line, check the start number, the end number, and the halfway benchmark! On a 0 to 1,000 line with 10 equal jumps, each tick counts by 100s (0, 100, 200 ... 1,000). On a 300 to 400 line with 10 equal jumps, each tick counts by 10s (300, 310, 320 ... 400). Numbers to the RIGHT are always greater; numbers to the LEFT are always less!</p><h3>2. Comparing Two Numbers: Start at the Greatest Place (Hundreds -&gt; Tens -&gt; Ones)!</h3><p>Always compare from LEFT to RIGHT: (Step 1) Compare HUNDREDS first. If one number has more hundreds, it is greater right away! (Step 2) If hundreds are tied, compare TENS. (Step 3) If hundreds and tens are both tied, compare ONES. Symbol tip: the wide open mouth of &lt; or &gt; ALWAYS opens toward the GREATER number, and the tiny point points to the SMALLER number (for example, 310 &lt; 520 and 520 &gt; 310)!</p><h3>3. Ordering Three or Four Numbers Without Getting Tricked</h3><p>First check whether the question asks for LEAST to GREATEST (smallest -&gt; largest) or GREATEST to LEAST (largest -&gt; smallest)! Cross off or check each blimp number after you place it so you never skip or repeat a number.</p>
+    </section>
+
+    <section class="comic-section sec-purple section-allow-break">
+      <div class="caption-ribbon">Section 3 · Step-by-Step Radar Examples</div>
+      <h2>Watch Nova Plot, Compare &amp; Line Up Blimps!</h2>
+
+      <div class="example-card">
+        <h3>Worked Example 1: Plotting 370 and 650 on Scaled Number Lines</h3>
+        <p>Nova tracks Blimp 370 on a 300-to-400 radar line, and Blimp 650 on a 0-to-1,000 radar line:</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 84" width="100%" height="82" role="img" aria-label="Worked example number line from 300 to 400 showing 370 plotted at the 7th tick"><rect x="8" y="6" width="624" height="72" rx="10" fill="#EFF6FF" stroke="#0F172A" stroke-width="2"/><line x1="28" y1="46" x2="612" y2="46" stroke="#1D4ED8" stroke-width="3.2"/><polyline points="36,40 27,46 36,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><polyline points="604,40 613,46 604,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><line x1="44.0" y1="33" x2="44.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="20.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="44.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">300</text><line x1="99.2" y1="38.5" x2="99.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="154.4" y1="38.5" x2="154.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="209.6" y1="38.5" x2="209.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="264.8" y1="38.5" x2="264.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="320.0" y1="33" x2="320.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="296.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="320.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">350</text><line x1="375.2" y1="38.5" x2="375.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="430.4" y1="38.5" x2="430.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="485.6" y1="38.5" x2="485.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="540.8" y1="38.5" x2="540.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="596.0" y1="33" x2="596.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="572.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="596.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">400</text><circle cx="430.4" cy="46" r="6.5" fill="#F43F5E" stroke="#0F172A" stroke-width="2"/><rect x="408.4" y="12" width="44" height="19" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="1.8"/><text x="430.4" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">370</text></svg>
+        <ul><li>Line A (300 to 400 with 10 equal jumps): Each tick jump is +10. Start at the midpoint 350 and hop 2 ticks right: 360 -&gt; 370! Draw a bold dot on 370.</li><li>Line B (0 to 1,000 with 10 equal jumps): Each tick jump is +100. 650 is between 600 and 700—right at the halfway mark between tick 600 and tick 700!</li></ul>
+      </div>
+
+      <div class="example-card" style="border-left-color:#0D9488;">
+        <h3>Worked Example 2: Comparing Tricky Pairs with &lt;, &gt;, and =</h3>
+        <ul><li><strong>642  &gt;  624  (Hundreds tie at 6; compare tens: 4 tens &gt; 2 tens, so 642 is greater!)</strong></li><li><strong>708  &lt;  780  (Hundreds tie at 7; compare tens: 0 tens &lt; 8 tens—do not let the 8 ones fool you!)</strong></li><li><strong>98   &lt;  201  (98 has 0 hundreds, while 201 has 2 hundreds: 0 hundreds &lt; 2 hundreds!)</strong></li><li><strong>400 + 50  =  450  (Compose 400 + 50 into 450 first; both sides equal 450!)</strong></li></ul>
+      </div>
+
+      <div class="example-card" style="border-left-color:#D97706;">
+        <h3>Worked Example 3: Ordering 4 Blimps from Least to Greatest</h3>
+        <p>Put Blimps 582, 528, 825, and 285 in order from LEAST to GREATEST:</p>
+        <ul><li>Compare hundreds first: 285 (2 hundreds), 582 (5 hundreds), 528 (5 hundreds), 825 (8 hundreds).</li><li>Smallest hundreds is 285 (goes 1st!). Greatest hundreds is 825 (goes 4th!).</li><li>Break the tie between 528 and 582 using tens: 2 tens &lt; 8 tens, so 528 comes before 582!</li><li>Ordered Least to Greatest: 285, 528, 582, 825  (285 &lt; 528 &lt; 582 &lt; 825).</li></ul>
+      </div>
+    </section>
+
+    <section class="comic-section sec-amber section-allow-break">
+      <div class="caption-ribbon">Section 4 · Guided Radar Training (Clues Fade Out!)</div>
+      <h2>Plot, Compare &amp; Order With Leo @ HQ</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #1 · Plot Blimp 240 on the 200–300 Skyway</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Look at the Skybridge Number Line from 200 to 300 (10 equal jumps, with 250 marked in the middle). (a) How much does 1 tick jump count by? (b) Plot a dot for Blimp 240 on the exact tick mark!</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Count by 10s starting at 200: 210, 220, 230, 240—notice 240 is 1 tick to the LEFT of 250!</div>
+  </div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 84" width="100%" height="82" role="img" aria-label="Comic Skyway number line from 200 to 300 with 10 equal intervals of 10"><rect x="8" y="6" width="624" height="72" rx="10" fill="#EFF6FF" stroke="#0F172A" stroke-width="2"/><line x1="28" y1="46" x2="612" y2="46" stroke="#1D4ED8" stroke-width="3.2"/><polyline points="36,40 27,46 36,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><polyline points="604,40 613,46 604,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><line x1="44.0" y1="33" x2="44.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="20.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="44.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">200</text><line x1="99.2" y1="38.5" x2="99.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="154.4" y1="38.5" x2="154.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="209.6" y1="38.5" x2="209.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="264.8" y1="38.5" x2="264.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="320.0" y1="33" x2="320.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="296.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="320.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">250</text><line x1="375.2" y1="38.5" x2="375.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="430.4" y1="38.5" x2="430.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="485.6" y1="38.5" x2="485.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="540.8" y1="38.5" x2="540.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="596.0" y1="33" x2="596.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="572.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="596.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">300</text></svg>
+        <div class="write-row"><span>(a) 1 tick jump counts by:</span><div class="write-line" style="max-width:110px;"></div><span>&nbsp; (b) Draw &amp; label your dot for <strong>240</strong> on the line above!</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #2 · Same-Hundreds Tie-Breaker (573 vs. 537)</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Compare Blimp 573 and Blimp 537! Write &lt;, &gt;, or = in the circle, and choose which place value (hundreds, tens, or ones) broke the tie.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Both numbers start with 5 hundreds. Look at the middle digit (tens): 7 tens vs 3 tens!</div>
+  </div>
+        <div class="cmp-row"><span>573</span><span class="cmp-circle"></span><span>537</span><span style="font-size:10pt;font-weight:700;margin-left:14px;">Tie-breaker place (circle): &nbsp; Hundreds &nbsp;/&nbsp; Tens &nbsp;/&nbsp; Ones</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #3 · Zero-Tens Trap (609 vs. 690)</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Zero-Tens Trap! Compare Blimp 609 and Blimp 690 using &lt;, &gt;, or =.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Check the tens place in 609 and 690 before looking at the ones place!</div>
+  </div>
+        <div class="cmp-row"><span>609</span><span class="cmp-circle"></span><span>690</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #4 · Line Up 4 Blimps From LEAST to GREATEST</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Order these 4 Skybridge Blimps from LEAST to GREATEST:  419 ,  194 ,  491 ,  409</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-cheer.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Find the blimp with only 1 hundred first, then compare the tens digits (0 tens, 1 ten, 9 tens) of the three 400s!</div>
+  </div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 62" width="100%" height="60" role="img" aria-label="Four colorful Skybridge blimps labeled 419, 194, 491, 409"><g>
+      <polygon points="44,29 30,16 50,24" fill="#0284C7" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="44,29 30,42 50,34" fill="#0284C7" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="66" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="80" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="78" cy="29" rx="40" ry="18.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="54" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="78" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">419</text>
+    </g><g>
+      <polygon points="186,29 172,16 192,24" fill="#E11D48" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="186,29 172,42 192,34" fill="#E11D48" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="208" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="222" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="220" cy="29" rx="40" ry="18.5" fill="#FB7185" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="196" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="220" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">194</text>
+    </g><g>
+      <polygon points="328,29 314,16 334,24" fill="#059669" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="328,29 314,42 334,34" fill="#059669" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="350" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="364" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="362" cy="29" rx="40" ry="18.5" fill="#34D399" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="338" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="362" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">491</text>
+    </g><g>
+      <polygon points="470,29 456,16 476,24" fill="#7C3AED" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="470,29 456,42 476,34" fill="#7C3AED" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="492" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="506" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="504" cy="29" rx="40" ry="18.5" fill="#C084FC" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="480" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="504" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">409</text>
+    </g></svg>
+        <div class="write-row"><span>Least &rarr;</span><div class="write-line"></div><span>&lt;</span><div class="write-line"></div><span>&lt;</span><div class="write-line"></div><span>&lt;</span><div class="write-line"></div><span>&larr; Greatest</span></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-blue section-allow-break">
+      <div class="caption-ribbon">Section 5 · Solo Blimp Radar Patrol (8 Missions!)</div>
+      <h2>Your Turn at the Skybridge Radar Console!</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>1. Plot Two Blimps on the 0 to 1,000 Skybridge Line</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>On the 0 to 1,000 Skybridge Number Line (10 equal jumps of 100), plot and label TWO blimps: Blimp A at 300 and Blimp B at 800.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 84" width="100%" height="82" role="img" aria-label="Comic Skyway number line from 0 to 1000 with 10 equal intervals of 100"><rect x="8" y="6" width="624" height="72" rx="10" fill="#EFF6FF" stroke="#0F172A" stroke-width="2"/><line x1="28" y1="46" x2="612" y2="46" stroke="#1D4ED8" stroke-width="3.2"/><polyline points="36,40 27,46 36,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><polyline points="604,40 613,46 604,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><line x1="44.0" y1="33" x2="44.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="20.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="44.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">0</text><line x1="99.2" y1="38.5" x2="99.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="154.4" y1="38.5" x2="154.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="209.6" y1="38.5" x2="209.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="264.8" y1="38.5" x2="264.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="320.0" y1="33" x2="320.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="296.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="320.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">500</text><line x1="375.2" y1="38.5" x2="375.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="430.4" y1="38.5" x2="430.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="485.6" y1="38.5" x2="485.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="540.8" y1="38.5" x2="540.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="596.0" y1="33" x2="596.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="572.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="596.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">1,000</text></svg>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>2. Plot Two Blimps on the 700 to 800 Skybridge Line</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>On the 700 to 800 Skybridge Number Line (10 equal jumps of 10), plot and label TWO blimps: Blimp C at 720 and Blimp D at 790.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 84" width="100%" height="82" role="img" aria-label="Comic Skyway number line from 700 to 800 with 10 equal intervals of 10"><rect x="8" y="6" width="624" height="72" rx="10" fill="#EFF6FF" stroke="#0F172A" stroke-width="2"/><line x1="28" y1="46" x2="612" y2="46" stroke="#1D4ED8" stroke-width="3.2"/><polyline points="36,40 27,46 36,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><polyline points="604,40 613,46 604,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><line x1="44.0" y1="33" x2="44.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="20.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="44.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">700</text><line x1="99.2" y1="38.5" x2="99.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="154.4" y1="38.5" x2="154.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="209.6" y1="38.5" x2="209.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="264.8" y1="38.5" x2="264.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="320.0" y1="33" x2="320.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="296.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="320.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">750</text><line x1="375.2" y1="38.5" x2="375.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="430.4" y1="38.5" x2="430.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="485.6" y1="38.5" x2="485.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="540.8" y1="38.5" x2="540.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="596.0" y1="33" x2="596.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="572.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="596.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">800</text></svg>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>3. Read Radar Beacons P and Q (Including Halfway Midpoint!)</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Read the Radar Number Line from 400 to 500 (ticks count by 10s, with 450 in the middle): Point P sits on the 6th tick after 400, and Point Q sits halfway between the 8th tick (480) and the 9th tick (490). What whole numbers are at Point P and Point Q?</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 84" width="100%" height="82" role="img" aria-label="Comic Skyway number line from 400 to 500 with 10 equal intervals of 10"><rect x="8" y="6" width="624" height="72" rx="10" fill="#EFF6FF" stroke="#0F172A" stroke-width="2"/><line x1="28" y1="46" x2="612" y2="46" stroke="#1D4ED8" stroke-width="3.2"/><polyline points="36,40 27,46 36,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><polyline points="604,40 613,46 604,52" fill="none" stroke="#0F172A" stroke-width="2.5"/><line x1="44.0" y1="33" x2="44.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="20.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="44.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">400</text><line x1="99.2" y1="38.5" x2="99.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="154.4" y1="38.5" x2="154.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="209.6" y1="38.5" x2="209.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="264.8" y1="38.5" x2="264.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="320.0" y1="33" x2="320.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="296.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="320.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">450</text><line x1="375.2" y1="38.5" x2="375.2" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="430.4" y1="38.5" x2="430.4" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="485.6" y1="38.5" x2="485.6" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="540.8" y1="38.5" x2="540.8" y2="53.5" stroke="#2563EB" stroke-width="1.8"/><line x1="596.0" y1="33" x2="596.0" y2="59" stroke="#0F172A" stroke-width="2.8"/><rect x="572.0" y="61" width="48" height="17" rx="5" fill="#FEF08A" stroke="#0F172A" stroke-width="1.5"/><text x="596.0" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">500</text><circle cx="375.2" cy="46" r="6.5" fill="#F43F5E" stroke="#0F172A" stroke-width="2"/><rect x="353.2" y="12" width="44" height="19" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="1.8"/><text x="375.2" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">P</text><circle cx="513.2" cy="46" r="6.5" fill="#F43F5E" stroke="#0F172A" stroke-width="2"/><rect x="491.2" y="12" width="44" height="19" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="1.8"/><text x="513.2" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0F172A">Q</text></svg>
+        <div class="write-row"><span>Beacon P =</span><div class="write-line" style="max-width:120px;"></div><span>&nbsp;&nbsp;&nbsp; Beacon Q =</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>4. Compare Four Pairs Using &lt;, &gt;, or =</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Compare each pair of numbers using &lt;, &gt;, or = :</p>
+        <div class="cmp-grid">
+          <div class="cmp-row"><span>(a) &nbsp; 845</span><span class="cmp-circle"></span><span>854</span></div><div class="cmp-row"><span>(b) &nbsp; 99</span><span class="cmp-circle"></span><span>102</span></div><div class="cmp-row"><span>(c) &nbsp; 300 + 70 + 6</span><span class="cmp-circle"></span><span>376</span></div><div class="cmp-row"><span>(d) &nbsp; 1,000</span><span class="cmp-circle"></span><span>989</span></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>5. Order Blimp Fleet From LEAST to GREATEST</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Put these 4 blimps in order from LEAST to GREATEST (smallest first, largest last):  763 ,  673 ,  736 ,  637</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 62" width="100%" height="60" role="img" aria-label="Four colorful Skybridge blimps labeled 763, 673, 736, 637"><g>
+      <polygon points="44,29 30,16 50,24" fill="#0284C7" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="44,29 30,42 50,34" fill="#0284C7" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="66" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="80" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="78" cy="29" rx="40" ry="18.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="54" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="78" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">763</text>
+    </g><g>
+      <polygon points="186,29 172,16 192,24" fill="#E11D48" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="186,29 172,42 192,34" fill="#E11D48" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="208" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="222" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="220" cy="29" rx="40" ry="18.5" fill="#FB7185" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="196" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="220" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">673</text>
+    </g><g>
+      <polygon points="328,29 314,16 334,24" fill="#059669" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="328,29 314,42 334,34" fill="#059669" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="350" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="364" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="362" cy="29" rx="40" ry="18.5" fill="#34D399" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="338" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="362" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">736</text>
+    </g><g>
+      <polygon points="470,29 456,16 476,24" fill="#7C3AED" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="470,29 456,42 476,34" fill="#7C3AED" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="492" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="506" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="504" cy="29" rx="40" ry="18.5" fill="#C084FC" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="480" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="504" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">637</text>
+    </g></svg>
+        <div class="write-row"><span>Least &rarr;</span><div class="write-line"></div><span>,</span><div class="write-line"></div><span>,</span><div class="write-line"></div><span>,</span><div class="write-line"></div><span>&larr; Greatest</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>6. Careful! Order Blimp Fleet From GREATEST to LEAST</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Careful—check the direction! Put these 4 blimps in order from GREATEST to LEAST (largest first, smallest last):  508 ,  850 ,  580 ,  805</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 62" width="100%" height="60" role="img" aria-label="Four colorful Skybridge blimps labeled 508, 850, 580, 805"><g>
+      <polygon points="44,29 30,16 50,24" fill="#0284C7" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="44,29 30,42 50,34" fill="#0284C7" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="66" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="80" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="78" cy="29" rx="40" ry="18.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="54" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="78" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">508</text>
+    </g><g>
+      <polygon points="186,29 172,16 192,24" fill="#E11D48" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="186,29 172,42 192,34" fill="#E11D48" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="208" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="222" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="220" cy="29" rx="40" ry="18.5" fill="#FB7185" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="196" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="220" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">850</text>
+    </g><g>
+      <polygon points="328,29 314,16 334,24" fill="#059669" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="328,29 314,42 334,34" fill="#059669" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="350" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="364" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="362" cy="29" rx="40" ry="18.5" fill="#34D399" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="338" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="362" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">580</text>
+    </g><g>
+      <polygon points="470,29 456,16 476,24" fill="#7C3AED" stroke="#0F172A" stroke-width="1.8"/>
+      <polygon points="470,29 456,42 476,34" fill="#7C3AED" stroke="#0F172A" stroke-width="1.8"/>
+      <rect x="492" y="44" width="24" height="8" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="1.6"/>
+      <ellipse cx="506" cy="31" rx="40" ry="18.5" fill="#0F172A"/>
+      <ellipse cx="504" cy="29" rx="40" ry="18.5" fill="#C084FC" stroke="#0F172A" stroke-width="2.2"/>
+      <rect x="480" y="19" width="48" height="20" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="504" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14.5" fill="#0F172A">805</text>
+    </g></svg>
+        <div class="write-row"><span>Greatest &rarr;</span><div class="write-line"></div><span>,</span><div class="write-line"></div><span>,</span><div class="write-line"></div><span>,</span><div class="write-line"></div><span>&larr; Least</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>7. Filter-Tower Gate (Between 350 and 600!)</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Filter-Tower Challenge! Nova sets a Skybridge Filter Tower to [ ↔ BETWEEN 350 AND 600 ] (greater than 350 AND less than 600). Select ALL blimps below that get zapped by this tower!</p>
+        <div class="choice-list">
+          <div class="choice-item"><span class="circle-box square-check">A</span><span>Blimp 348</span></div><div class="choice-item"><span class="circle-box square-check">B</span><span>Blimp 365</span></div><div class="choice-item"><span class="circle-box square-check">C</span><span>Blimp 509</span></div><div class="choice-item"><span class="circle-box square-check">D</span><span>Blimp 604</span></div><div class="choice-item"><span class="circle-box square-check">E</span><span>Blimp 592</span></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>8. Word-Form Blimp Duel!</span><span class="badge-std">MA.2.NSO.1.3</span></div>
+        <p>Word-Form Blimp Duel! Write 'five hundred forty' and 'five hundred four' in standard form (digits), then compare them with &lt;, &gt;, or =.</p>
+        <div class="write-row"><span>"five hundred forty" =</span><div class="write-line" style="max-width:100px;"></div><span class="cmp-circle"></span><span>"five hundred four" =</span><div class="write-line" style="max-width:100px;"></div></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-rose">
+      <div class="caption-ribbon">Section 6 · Boss Finale: Bust Captain Static's 89 vs. 301 Trick!</div>
+      <h2>Explain Using Place Value &amp; Solve the Mystery Blimp!</h2>
+      <p>Spot the Mistake! Captain Static looks at Blimp 89 and Blimp 301 and shouts: '89 is greater than 301 because 8 is bigger than 3!' Is Captain Static right or wrong? Choose the true comparison for 89 [ ? ] 301, and explain why using hundreds, tens, and ones (or where they sit on a 0-to-1,000 number line).</p>
+      <div class="cmp-row"><span>True Comparison: &nbsp; 89</span><span class="cmp-circle"></span><span>301</span></div>
+      <div class="write-row"><span>Explain why:</span><div class="write-line"></div></div>
+      <div class="write-row"><div class="write-line"></div></div>
+      <div class="example-card" style="margin-top:10px;border-left-color:#F59E0B;background:#FFFBEB;">
+        <strong>&#127775; Optional Challenge (Mystery Radar Blimp Riddle!):</strong> Nova's radar spots ONE Mystery Blimp! Use all 4 clues to find its exact 3-digit number: (1) It is greater than 450 and less than 480. (2) Its tens digit is 6. (3) Its ones digit is greater than 7. (4) It is an EVEN number!
+        <div class="write-row"><span>Mystery Blimp Number:</span><div class="write-line" style="max-width:140px;"></div><span>How you knew:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

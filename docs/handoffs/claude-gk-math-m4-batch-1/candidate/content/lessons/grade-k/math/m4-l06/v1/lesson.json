@@ -1,0 +1,1024 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m4-l06",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 4,
+  "position": 6,
+  "title": "Trixie's Treasure Sort: Sorting, Counting and Comparing Groups",
+  "skillId": "gk.math.dp.sort_count_compare",
+  "standard": "math/MA.K.DP.1.1",
+  "prerequisites": [
+    "math/MA.K.NSO.1.1",
+    "math/MA.K.NSO.1.4"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.7.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Trixie's dig bag is full of treasures, all mixed up. Bones, shells and eggs! She sorts them into groups. Then she counts each group to see which has the most."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can sort things into groups, count each group, and tell which group has more, fewer or the same."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count up to 20 things.",
+          "You can say which of two numbers is more.",
+          "Have a handful of mixed small things nearby, such as buttons, blocks or socks.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Sort",
+        "meaning": "To put things that are alike together."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Group",
+        "meaning": "Things that belong together because they are alike in some way."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Most",
+        "meaning": "The group with the biggest number."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Fewest",
+        "meaning": "The group with the smallest number."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Sort, Count, Compare, Tell"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Sort: put things that are alike together.",
+          "Count: count each group.",
+          "Compare: which group has more? Which has fewer?",
+          "Tell: say it, write the number, or draw it."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. First choose how to sort. You can sort by kind: bones here, shells there. You can sort by color, by size or by shape."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Every thing goes in one group. Bones with bones. Shells with shells."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Count each group. Trixie has bones: ● ● ●. She has shells: ● ● ● ● ●. That is 3 bones and 5 shells."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Compare the numbers. 5 is more than 3. There are more shells than bones. There are fewer bones than shells."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. With three groups, find the most and the fewest. The most is the biggest number. The fewest is the smallest number."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Two groups can be the same. 4 eggs and 4 leaves: the groups are equal."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Tell what you found. You can say it, write the numbers, or draw a dot for each thing."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Trixie sorts her treasures. Bones: ● ● ● ●. Shells: ● ●. How many bones?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Find the bones group. Count its dots: 1, 2, 3, 4."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "There are 4 bones."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Bones: ● ● ● ●. Shells: ● ●. Eggs: ● ● ● ● ●   ●. Which group has the most?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Count each group: 4 bones, 2 shells, 6 eggs."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "6 is the biggest number. The eggs group has the most."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Trixie sorts by color. She has a red group and a green group. She finds a green leaf. Where does it go?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "She is sorting by color. The leaf is green."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "It goes in the green group."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Bones: ● ● ● ● ●. Shells: ● ● ●. How many bones? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Find the word Bones. Count the dots after it."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Leaves: ● ●. Eggs: ● ● ● ● ●   ● ●. Rocks: ● ● ● ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leaves"
+          },
+          {
+            "id": "o2",
+            "label": "Eggs"
+          },
+          {
+            "id": "o3",
+            "label": "Rocks"
+          }
+        ]
+      },
+      "hint": "Count each group. Which number is the biggest?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by color. She has these groups: red things, blue things and yellow things. She finds a blue feather. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Red things"
+          },
+          {
+            "id": "o2",
+            "label": "Blue things"
+          },
+          {
+            "id": "o3",
+            "label": "Yellow things"
+          }
+        ]
+      },
+      "hint": "What color is the feather?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Eggs: ● ● ● ● ●   ●. Leaves: ● ● ● ●. How many leaves? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Rocks: ● ● ●. Bones: ● ● ● ● ●   ● ● ●. Shells: ● ● ● ● ●. How many bones? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Teeth: ● ● ● ● ●   ● ● ● ●. Claws: (no dots). Horns: ● ●. How many claws? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Bones: ● ● ● ● ●   ●. Shells: ● ● ●. Eggs: ● ● ● ● ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bones"
+          },
+          {
+            "id": "o2",
+            "label": "Shells"
+          },
+          {
+            "id": "o3",
+            "label": "Eggs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Leaves: ● ● ● ●. Rocks: ● ● ● ● ●   ● ●. Teeth: ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leaves"
+          },
+          {
+            "id": "o2",
+            "label": "Rocks"
+          },
+          {
+            "id": "o3",
+            "label": "Teeth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Claws: ●. Horns: ● ● ● ● ●. Eggs: ● ● ● ● ●   ● ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Claws"
+          },
+          {
+            "id": "o2",
+            "label": "Horns"
+          },
+          {
+            "id": "o3",
+            "label": "Eggs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by size. She has these groups: big things and small things. She finds a tiny pebble. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Big things"
+          },
+          {
+            "id": "o2",
+            "label": "Small things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Eggs: ● ● ● ●. Leaves: ● ● ● ●. What is true?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "There are more eggs"
+          },
+          {
+            "id": "o2",
+            "label": "There are more leaves"
+          },
+          {
+            "id": "o3",
+            "label": "The groups are equal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Get a handful of mixed small things: buttons, blocks, socks or toy animals. No more than 20. Choose a way to sort them and sort them into 2 or 3 groups. Count each group. Tell a grown-up how you sorted, how many are in each group, and which group has the most and the fewest. Then write each number or draw a dot for each thing. On a screen, a grown-up may type for you. On the printed page, you may draw and write on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Sort the same things again in a NEW way. If you sorted by color, try size or kind. Count the new groups. Did the numbers change? Tell a grown-up. On a screen, a grown-up may type for you. On the printed page, a grown-up may write your words on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-count-1",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Bones: ● ●. Shells: ● ● ● ● ●   ●. How many bones? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-2",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Eggs: ● ● ● ● ●   ● ●. Leaves: ● ● ●. How many eggs? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-3",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Rocks: ● ● ● ●. Teeth: ● ● ● ● ●   ● ● ● ●. How many teeth? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-4",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Claws: ● ● ● ● ●. Horns: ●. How many horns? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-5",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Bones: ● ● ●. Eggs: ● ● ● ● ●   ● ● ●. Rocks: ● ● ● ● ●. How many eggs? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-6",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Shells: ● ● ● ● ●   ●. Leaves: ● ●. Teeth: ● ● ● ● ●   ● ● ● ● ●. How many teeth? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-7",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Horns: ● ● ● ● ●   ● ●. Claws: ● ● ● ●. Bones: ●. How many horns? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-8",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Eggs: (no dots). Rocks: ● ● ● ● ●   ●. Shells: ● ● ●. How many eggs? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-9",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Leaves: ● ● ● ● ●   ● ● ● ●. Teeth: ● ● ● ● ●. Horns: ● ●. How many teeth? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-10",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Claws: ● ● ●. Eggs: ● ● ● ●. Bones: ● ● ● ● ●   ● ●. How many bones? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-11",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Rocks: ● ● ● ● ●   ● ● ●. Shells: ● ● ● ● ●   ● ● ● ● ●. Leaves: ● ● ● ● ●   ●. How many shells? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-count-12",
+      "type": "number-entry",
+      "prompt": "Trixie sorted her treasures. Teeth: ● ●. Bones: ● ● ● ● ●   ● ● ● ●. Claws: ● ● ● ● ●   ●. How many claws? Tap the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-extreme-1",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Bones: ● ● ● ● ●   ● ●. Shells: ● ● ●. Eggs: ● ● ● ● ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bones"
+          },
+          {
+            "id": "o2",
+            "label": "Shells"
+          },
+          {
+            "id": "o3",
+            "label": "Eggs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-2",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Leaves: ● ●. Rocks: ● ● ● ● ●   ● ● ●. Teeth: ● ● ● ● ●   ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leaves"
+          },
+          {
+            "id": "o2",
+            "label": "Rocks"
+          },
+          {
+            "id": "o3",
+            "label": "Teeth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-3",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Claws: ● ● ● ●. Horns: ●. Eggs: ● ● ● ● ●   ● ● ● ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Claws"
+          },
+          {
+            "id": "o2",
+            "label": "Horns"
+          },
+          {
+            "id": "o3",
+            "label": "Eggs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-4",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Shells: ● ●. Bones: ● ● ● ● ●   ●. Rocks: ● ● ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shells"
+          },
+          {
+            "id": "o2",
+            "label": "Bones"
+          },
+          {
+            "id": "o3",
+            "label": "Rocks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-5",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Eggs: ● ● ● ● ●. Leaves: ●. Claws: ● ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Eggs"
+          },
+          {
+            "id": "o2",
+            "label": "Leaves"
+          },
+          {
+            "id": "o3",
+            "label": "Claws"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-6",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Teeth: ● ● ● ● ●   ● ● ●. Horns: ● ● ● ● ●   ●. Shells: ● ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Teeth"
+          },
+          {
+            "id": "o2",
+            "label": "Horns"
+          },
+          {
+            "id": "o3",
+            "label": "Shells"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-7",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Rocks: ● ● ● ● ●   ● ● ● ● ●. Eggs: ● ● ● ● ●   ● ● ● ●. Bones: ● ● ● ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rocks"
+          },
+          {
+            "id": "o2",
+            "label": "Eggs"
+          },
+          {
+            "id": "o3",
+            "label": "Bones"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-8",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Horns: ● ● ● ● ●. Claws: ● ● ● ● ●   ● ●. Leaves: ● ● ● ● ●   ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Horns"
+          },
+          {
+            "id": "o2",
+            "label": "Claws"
+          },
+          {
+            "id": "o3",
+            "label": "Leaves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-9",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Shells: ●. Teeth: ● ● ●. Rocks: ● ● ● ●. Which group has the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shells"
+          },
+          {
+            "id": "o2",
+            "label": "Teeth"
+          },
+          {
+            "id": "o3",
+            "label": "Rocks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-10",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Bones: (no dots). Leaves: ● ● ● ● ●. Eggs: ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bones"
+          },
+          {
+            "id": "o2",
+            "label": "Leaves"
+          },
+          {
+            "id": "o3",
+            "label": "Eggs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-11",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Claws: ● ● ● ● ●   ● ● ●. Rocks: ● ● ● ● ●. Horns: ● ● ● ● ●   ● ● ● ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Claws"
+          },
+          {
+            "id": "o2",
+            "label": "Rocks"
+          },
+          {
+            "id": "o3",
+            "label": "Horns"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-extreme-12",
+      "type": "choose-one",
+      "prompt": "Trixie sorted her treasures. Teeth: ● ● ● ● ●   ● ●. Shells: ● ● ● ● ●   ● ● ● ● ●. Bones: ● ● ● ● ●   ●. Which group has the fewest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Teeth"
+          },
+          {
+            "id": "o2",
+            "label": "Shells"
+          },
+          {
+            "id": "o3",
+            "label": "Bones"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-1",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by color. She has these groups: red things, green things and brown things. She finds a red berry. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Red things"
+          },
+          {
+            "id": "o2",
+            "label": "Green things"
+          },
+          {
+            "id": "o3",
+            "label": "Brown things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-2",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by color. She has these groups: white things, black things and green things. She finds a black rock. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "White things"
+          },
+          {
+            "id": "o2",
+            "label": "Black things"
+          },
+          {
+            "id": "o3",
+            "label": "Green things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-3",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by color. She has these groups: yellow things, blue things and brown things. She finds a brown bone. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yellow things"
+          },
+          {
+            "id": "o2",
+            "label": "Blue things"
+          },
+          {
+            "id": "o3",
+            "label": "Brown things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-4",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by size. She has these groups: big things and small things. She finds a huge log. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Big things"
+          },
+          {
+            "id": "o2",
+            "label": "Small things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-5",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by size. She has these groups: big things and small things. She finds a tiny seed. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Big things"
+          },
+          {
+            "id": "o2",
+            "label": "Small things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-6",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by kind. She has these groups: bones, shells and eggs. She finds a snail shell. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bones"
+          },
+          {
+            "id": "o2",
+            "label": "Shells"
+          },
+          {
+            "id": "o3",
+            "label": "Eggs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-7",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by kind. She has these groups: leaves, rocks and teeth. She finds a sharp tooth. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leaves"
+          },
+          {
+            "id": "o2",
+            "label": "Rocks"
+          },
+          {
+            "id": "o3",
+            "label": "Teeth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-8",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by kind. She has these groups: eggs, leaves and bones. She finds a spotted egg. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Eggs"
+          },
+          {
+            "id": "o2",
+            "label": "Leaves"
+          },
+          {
+            "id": "o3",
+            "label": "Bones"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-9",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by color. She has these groups: red things, green things and brown things. She finds a green egg. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Red things"
+          },
+          {
+            "id": "o2",
+            "label": "Green things"
+          },
+          {
+            "id": "o3",
+            "label": "Brown things"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-place-10",
+      "type": "choose-one",
+      "prompt": "Trixie sorts by kind. She has these groups: rocks, eggs and leaves. She finds a red leaf. Which group does it go in?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rocks"
+          },
+          {
+            "id": "o2",
+            "label": "Eggs"
+          },
+          {
+            "id": "o3",
+            "label": "Leaves"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "count-a-group": [
+      "c-count-1",
+      "c-count-2",
+      "c-count-3",
+      "c-count-4",
+      "c-count-5",
+      "c-count-6",
+      "c-count-7",
+      "c-count-8",
+      "c-count-9",
+      "c-count-10",
+      "c-count-11",
+      "c-count-12"
+    ],
+    "most-or-fewest": [
+      "c-extreme-1",
+      "c-extreme-2",
+      "c-extreme-3",
+      "c-extreme-4",
+      "c-extreme-5",
+      "c-extreme-6",
+      "c-extreme-7",
+      "c-extreme-8",
+      "c-extreme-9",
+      "c-extreme-10",
+      "c-extreme-11",
+      "c-extreme-12"
+    ],
+    "where-it-goes": [
+      "c-place-1",
+      "c-place-2",
+      "c-place-3",
+      "c-place-4",
+      "c-place-5",
+      "c-place-6",
+      "c-place-7",
+      "c-place-8",
+      "c-place-9",
+      "c-place-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-a-group",
+          "count": 3
+        },
+        {
+          "pool": "most-or-fewest",
+          "count": 3
+        },
+        {
+          "pool": "where-it-goes",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-a-group",
+          "count": 1
+        },
+        {
+          "pool": "most-or-fewest",
+          "count": 2
+        },
+        {
+          "pool": "where-it-goes",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

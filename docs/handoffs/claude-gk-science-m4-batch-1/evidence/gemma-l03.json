@@ -1,0 +1,162 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m4-batch-1/candidate/content/lessons/grade-k/science/m4-l03/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 40.1,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798057276-eb8284f8",
+    "single_hits": 3,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "which-record-matches": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "look-back-at-the-record": {
+        "kind": "single",
+        "hits": 0,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.0
+      },
+      "how-to-keep-a-record": {
+        "kind": "single",
+        "hits": 1,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.5
+      }
+    },
+    "flagged_pools": [
+      "which-record-matches"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "which-record-matches",
+        "qid": "c-match-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 2,
+        "pool": "look-back-at-the-record",
+        "qid": "c-read-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "how-to-keep-a-record",
+        "qid": "c-keep-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 4,
+        "pool": "which-record-matches",
+        "qid": "c-match-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "look-back-at-the-record",
+        "qid": "c-read-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "how-to-keep-a-record",
+        "qid": "c-keep-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "which-record-matches",
+        "qid": "c-match-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 8,
+        "pool": "look-back-at-the-record",
+        "qid": "c-read-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "3/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['which-record-matches']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798057316-01a2402f",
+    "elapsed_s": 52.2,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

@@ -1,0 +1,918 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/social-studies/m2-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "social-studies",
+  "map": 2,
+  "position": 5,
+  "title": "Draw Your Own Trail Map: Directions and Map Symbols",
+  "skillId": "g1.social-studies.g.construct_basic_map",
+  "standard": "social-studies/SS.1.G.1.3",
+  "prerequisites": [
+    "social-studies/SS.1.G.1.2"
+  ],
+  "theme": {
+    "themeId": "western-cowboys",
+    "version": 1,
+    "manifestSha256": "32e4b02f3cafc137738af851d3dc5d6080b504c1c210844ede617429e1d77d6e"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Now it is your turn to be the mapmaker! Sunny spreads out a blank trail sheet, grabs colored pencils, and sketches a pretend canyon park from straight above—like a bird gliding overhead. Today you will learn how to build a basic map with key parts. You do not need any game for this lesson; everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can construct a basic map using a title, compass rose with cardinal directions, simple symbols, and a matching map key."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A grown-up reads this lesson aloud with you.",
+          "Keep a blank sheet of paper and two or three crayons or pencils handy for the drawing mission."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Bird’s-eye view",
+        "meaning": "Drawing a place as it looks from straight above, like a bird looking down."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Mapmaker",
+        "meaning": "A person who plans and draws maps so others can find places."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Consistent symbol",
+        "meaning": "Using the exact same picture or color on the map AND inside the map key."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Four Steps to Draw a Clear Map"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Pick a clear bird’s-eye view and write a short title at the top—such as \"Sunny’s Pretend Meadow.\""
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. Draw a compass rose in a corner and label N, S, E, and W so readers know which way is north."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Draw simple shapes or symbols (like a green circle for a tree, a blue square for a pond, or a dotted line for a path) instead of crowded words."
+      },
+      {
+        "id": "t-4",
+        "kind": "text",
+        "text": "4. Copy EVERY symbol into a map key box in the corner and label each one clearly—making sure the color and shape match!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Maya draws a red star on her park map for a water fountain, then puts a blue circle in her key labeled \"Water.\" What needs fixing?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The shape AND color on the map do not match the shape inside the key."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Readers could get confused! Change the key so BOTH show a red star for \"Water.\""
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Which viewpoint works best when drawing a map of a pretend playground?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "A side view hides things sitting behind the slide."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "A bird’s-eye view from straight above shows every swing, slide, and path cleanly."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which view shows every bench and path on a park drawing without hiding items?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bird’s-eye view"
+          },
+          {
+            "id": "o2",
+            "label": "Ground worm view"
+          },
+          {
+            "id": "o3",
+            "label": "Closed eye view"
+          }
+        ]
+      },
+      "hint": "Think of how a hawk sees the park from high in the sky."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Sam draws a green triangle for a pine tree. What belongs inside his key?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A red letter X"
+          },
+          {
+            "id": "o2",
+            "label": "Same green shape"
+          },
+          {
+            "id": "o3",
+            "label": "A purple squiggle"
+          }
+        ]
+      },
+      "hint": "Keep the exact same color and form in both places."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "After drawing the title and symbols, which corner helper shows N, S, E, W?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A ruler stick"
+          },
+          {
+            "id": "o2",
+            "label": "A price label"
+          },
+          {
+            "id": "o3",
+            "label": "A compass rose"
+          }
+        ]
+      },
+      "hint": "Pick the star pointer that tells hikers which way to walk."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What should a mapmaker write across the top of a finished drawing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A lunch menu"
+          },
+          {
+            "id": "o2",
+            "label": "A clear title"
+          },
+          {
+            "id": "o3",
+            "label": "A shoe number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Where is the pond on a map if north faces up and the pond sits left of camp?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "West of camp"
+          },
+          {
+            "id": "o2",
+            "label": "East of camp"
+          },
+          {
+            "id": "o3",
+            "label": "North of camp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Why do mapmakers use small simple icons instead of tiny sentences?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Saves paper fold"
+          },
+          {
+            "id": "o2",
+            "label": "Keeps map clear"
+          },
+          {
+            "id": "o3",
+            "label": "Hides the grass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which set includes ALL four essentials for a basic hand-drawn map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Title, key, star, icons"
+          },
+          {
+            "id": "o2",
+            "label": "Tape, glue, song, cap"
+          },
+          {
+            "id": "o3",
+            "label": "Ink, ribbon, coin, lid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Lee puts a bench icon on the grass but forgets to explain it in the key. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keys grow taller"
+          },
+          {
+            "id": "o2",
+            "label": "Trees move east"
+          },
+          {
+            "id": "o3",
+            "label": "Readers feel lost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "On a trail sketch with N at the top, walking straight down moves which way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Headed north"
+          },
+          {
+            "id": "o2",
+            "label": "Headed south"
+          },
+          {
+            "id": "o3",
+            "label": "Headed east"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Draw a basic map of a pretend park or trail on plain paper. Include a title, a compass rose (N, S, E, W), at least three simple symbols, and a matching map key. (Do NOT include your real home address or street.)",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Ask a grown-up to put one finger on your drawn pond and trace a path to your tent. Tell which cardinal direction (N, S, E, or W) the finger traveled.",
+      "data": {}
+    },
+    {
+      "id": "mb-01",
+      "type": "choose-one",
+      "prompt": "Which view lets you show a whole yard cleanly from above?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sidewalk view"
+          },
+          {
+            "id": "o2",
+            "label": "Top-down view"
+          },
+          {
+            "id": "o3",
+            "label": "Under-log view"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-02",
+      "type": "choose-one",
+      "prompt": "What belongs first across the top edge of a new trail sketch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A lunch note"
+          },
+          {
+            "id": "o2",
+            "label": "Tiny coin"
+          },
+          {
+            "id": "o3",
+            "label": "Clear title"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-03",
+      "type": "choose-one",
+      "prompt": "Which drawing belongs in one corner to show directions?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Compass rose"
+          },
+          {
+            "id": "o2",
+            "label": "Flower garden"
+          },
+          {
+            "id": "o3",
+            "label": "Pencil holder"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-04",
+      "type": "choose-one",
+      "prompt": "Which four letters must go on a standard direction star?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A, B, C, D"
+          },
+          {
+            "id": "o2",
+            "label": "L, R, U, D"
+          },
+          {
+            "id": "o3",
+            "label": "N, S, E, W"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-05",
+      "type": "choose-one",
+      "prompt": "Where do you explain what every color or shape means?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Page borders"
+          },
+          {
+            "id": "o2",
+            "label": "Map key box"
+          },
+          {
+            "id": "o3",
+            "label": "Desk drawer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-06",
+      "type": "choose-one",
+      "prompt": "Which symbol choice works best for a small trail map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Long sentence"
+          },
+          {
+            "id": "o2",
+            "label": "Simple shape"
+          },
+          {
+            "id": "o3",
+            "label": "Tiny story"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-07",
+      "type": "choose-one",
+      "prompt": "If your drawing adds a bridge icon, what else should you update?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The legend"
+          },
+          {
+            "id": "o2",
+            "label": "Borders"
+          },
+          {
+            "id": "o3",
+            "label": "Corners"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-08",
+      "type": "choose-one",
+      "prompt": "Which shape keeps things simple for a pretend tent icon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Six long notes"
+          },
+          {
+            "id": "o2",
+            "label": "A blank folder"
+          },
+          {
+            "id": "o3",
+            "label": "Neat triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-09",
+      "type": "choose-one",
+      "prompt": "Why should a map avoid drawing your real street address?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Paper crinkle"
+          },
+          {
+            "id": "o2",
+            "label": "Privacy rule"
+          },
+          {
+            "id": "o3",
+            "label": "Marker faded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-10",
+      "type": "choose-one",
+      "prompt": "What helps a friend know which edge of your paper is north?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Color the border"
+          },
+          {
+            "id": "o2",
+            "label": "Fold one corner"
+          },
+          {
+            "id": "o3",
+            "label": "Label letter N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-11",
+      "type": "choose-one",
+      "prompt": "When sketching a pond beside swings, keep shapes what?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Easy to tell"
+          },
+          {
+            "id": "o2",
+            "label": "All identical"
+          },
+          {
+            "id": "o3",
+            "label": "Super tiny"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mb-12",
+      "type": "choose-one",
+      "prompt": "Which step finishes a neat hand-drawn park sheet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check key match"
+          },
+          {
+            "id": "o2",
+            "label": "Erase the title"
+          },
+          {
+            "id": "o3",
+            "label": "Tear the edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-01",
+      "type": "choose-one",
+      "prompt": "A blue square in a key says \"Pond.\" How should you mark a pond?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Same blue box"
+          },
+          {
+            "id": "o2",
+            "label": "Green oval"
+          },
+          {
+            "id": "o3",
+            "label": "Brown star"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-02",
+      "type": "choose-one",
+      "prompt": "Your key shows a brown dash = trail. What does that dash mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tall tree"
+          },
+          {
+            "id": "o2",
+            "label": "Hiking path"
+          },
+          {
+            "id": "o3",
+            "label": "Cold well"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-03",
+      "type": "choose-one",
+      "prompt": "Your map has a purple dot, yet no purple dot sits in the key. Fix:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wait"
+          },
+          {
+            "id": "o2",
+            "label": "Skip"
+          },
+          {
+            "id": "o3",
+            "label": "Add to legend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-04",
+      "type": "choose-one",
+      "prompt": "With N at top, camp sits right of a pond. Camp is which way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leftward"
+          },
+          {
+            "id": "o2",
+            "label": "Southward"
+          },
+          {
+            "id": "o3",
+            "label": "East side"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-05",
+      "type": "choose-one",
+      "prompt": "With N at top, a bridge sits above camp. Bridge is which way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Northward"
+          },
+          {
+            "id": "o2",
+            "label": "Southward"
+          },
+          {
+            "id": "o3",
+            "label": "West side"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-06",
+      "type": "choose-one",
+      "prompt": "With N at top, a hill sits below a tent. Hill is which way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Northward"
+          },
+          {
+            "id": "o2",
+            "label": "Southward"
+          },
+          {
+            "id": "o3",
+            "label": "East side"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-07",
+      "type": "choose-one",
+      "prompt": "With N at top, a gate sits left of a bench. Gate is which way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To the east"
+          },
+          {
+            "id": "o2",
+            "label": "To the west"
+          },
+          {
+            "id": "o3",
+            "label": "To the back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-08",
+      "type": "choose-one",
+      "prompt": "Which mistake makes a hand-drawn key hard to read?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mixed colors"
+          },
+          {
+            "id": "o2",
+            "label": "Neat word tags"
+          },
+          {
+            "id": "o3",
+            "label": "Clear map boxes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-09",
+      "type": "choose-one",
+      "prompt": "You reuse a black dot for both trees AND rocks. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Readers confuse"
+          },
+          {
+            "id": "o2",
+            "label": "Paper grows big"
+          },
+          {
+            "id": "o3",
+            "label": "Stars turn gold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-10",
+      "type": "choose-one",
+      "prompt": "What helps tell a road from a creek on a crayon map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One hue"
+          },
+          {
+            "id": "o2",
+            "label": "No marks"
+          },
+          {
+            "id": "o3",
+            "label": "Two hues"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-11",
+      "type": "choose-one",
+      "prompt": "A friend wants to trace from camp toward E. Which arrow matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "North arrow"
+          },
+          {
+            "id": "o2",
+            "label": "South arrow"
+          },
+          {
+            "id": "o3",
+            "label": "Right side"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us-12",
+      "type": "choose-one",
+      "prompt": "Which clue proves a sketch is ready for a trail helper?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Missing compass"
+          },
+          {
+            "id": "o2",
+            "label": "All keys match"
+          },
+          {
+            "id": "o3",
+            "label": "No title line"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "map-building-steps": [
+      "mb-01",
+      "mb-02",
+      "mb-03",
+      "mb-04",
+      "mb-05",
+      "mb-06",
+      "mb-07",
+      "mb-08",
+      "mb-09",
+      "mb-10",
+      "mb-11",
+      "mb-12"
+    ],
+    "using-your-symbols": [
+      "us-01",
+      "us-02",
+      "us-03",
+      "us-04",
+      "us-05",
+      "us-06",
+      "us-07",
+      "us-08",
+      "us-09",
+      "us-10",
+      "us-11",
+      "us-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "map-building-steps",
+          "count": 4
+        },
+        {
+          "pool": "using-your-symbols",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "map-building-steps",
+          "count": 2
+        },
+        {
+          "pool": "using-your-symbols",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

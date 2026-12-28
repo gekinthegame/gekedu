@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "subject": "ela",
+  "subjectName": "English Language Arts",
+  "grade": 0,
+  "author": "chatgpt",
+  "status": "Offline draft for independent review. No parent approval or release.",
+  "intro": [
+    "Florida B.E.S.T. Kindergarten ELA has 25 grade-specific benchmarks in the current CPALMS course 5010041. Four maps contain 32 lessons. Print, sound awareness and phonics each take three parts. Oral retelling takes two. Keep the six K–12 ELA expectations as shared habits. Return to earlier skills throughout the year in short sessions.",
+    "Read directions aloud, model with one example, then offer fresh material. Keep spoken sound tasks free of visible spellings. The adult reads those options in order with plain response markers. When reading is the skill, leave the target for the child. Take breaks freely. Every lesson needs a printable student sheet and a separate adult guide, observation criteria and private key. A game rehearses a related choice. The adult observes each performance mission independently, with a further chance if evidence is missing.",
+    "Catalog numbers are planning references only. Each Kindergarten v1 lesson will pin only to one of the six GK-GAME-CONTROL-V1 k-* bundles in AG’s GRADE_K_GAME_MAP.json after Chad independently passes that bundle. Use the exact approved manifest SHA-256. No Grade 2 pins. Both modes use one-tap large choices, automatic movement and unlimited response time. Keep practice, checks, parent review and release separate."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "Book handling, print tracking, letters, spoken sounds, rhyme and handwriting",
+      "why": "Pip carries a tiny book by the river. Children open the book and track words, then close it to play with spoken sounds. Alternate short listening games with real print and pencil work throughout the map.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "ELA.K.F.1.1",
+          "part": {
+            "n": 1,
+            "of": 3,
+            "focus": "Book parts, words, letters and meaning (a, b, d, g)"
+          },
+          "skill": "gk.ela.f.books_and_print",
+          "prereqs": [],
+          "game": 25,
+          "mission": "Make a tiny book. Find its front, back and title page. Point to one word, then one letter within it. Cover the picture and use a changed caption to show which message the print gives.",
+          "worksheet": "The Otter’s Little Book"
+        },
+        {
+          "id": "M1-L02",
+          "code": "ELA.K.F.1.1",
+          "part": {
+            "n": 2,
+            "of": 3,
+            "focus": "Spoken words and direction of print (c, e)"
+          },
+          "skill": "gk.ela.f.track_two_lines",
+          "prereqs": [],
+          "game": 14,
+          "mission": "An adult reads two new two-line captions. The child points once per spoken word, moving right across each line and returning to the left edge of the line below. Change the line break and repeat.",
+          "worksheet": "Follow Pip Across Two Lines"
+        },
+        {
+          "id": "M1-L03",
+          "code": "ELA.K.F.1.1",
+          "part": {
+            "n": 3,
+            "of": 3,
+            "focus": "All capital and lowercase letters (f)"
+          },
+          "skill": "gk.ela.f.both_letter_cases",
+          "prereqs": [],
+          "game": 16,
+          "mission": "Identify each of the 26 capital and 26 lowercase letters in shuffled groups across short sessions. Log each form separately, including similar shapes such as b and d. Revisit missing forms.",
+          "worksheet": "A Pocket for Every Letter"
+        },
+        {
+          "id": "M1-L04",
+          "code": "ELA.K.F.1.2",
+          "part": {
+            "n": 1,
+            "of": 3,
+            "focus": "Spoken syllables, rhyme and alliteration (a, b)"
+          },
+          "skill": "gk.ela.f.syllables_and_word_play",
+          "prereqs": [],
+          "game": 2,
+          "mission": "With pictures covered, blend and split spoken syllables. Hear a pair that rhymes and make another. Then identify two words that start alike and produce another with that sound. Use speech alone.",
+          "worksheet": "Pip’s Picnic Beats"
+        },
+        {
+          "id": "M1-L05",
+          "code": "ELA.K.F.1.2",
+          "part": {
+            "n": 2,
+            "of": 3,
+            "focus": "Onset and rime, then sound position (c, d)"
+          },
+          "skill": "gk.ela.f.onset_rime_and_positions",
+          "prereqs": [],
+          "game": 17,
+          "mission": "Orally pull a one-syllable word apart before its vowel and blend the two chunks back together. Then name the first, middle and last sound in new spoken words. Keep letters and spellings out of sight.",
+          "worksheet": "A Sound in Every Nest"
+        },
+        {
+          "id": "M1-L06",
+          "code": "ELA.K.F.1.2",
+          "part": {
+            "n": 3,
+            "of": 3,
+            "focus": "Individual sound blending, segmentation and changes (e, f)"
+          },
+          "skill": "gk.ela.f.move_one_sound",
+          "prereqs": [],
+          "game": 12,
+          "mission": "Blend individual sounds into a spoken word and segment another. Try all four sound changes aloud, adding and removing one sound at each end. Say each new word. Use one-syllable words without showing print.",
+          "worksheet": "One Sound Changes the Pond"
+        },
+        {
+          "id": "M1-L07",
+          "code": "ELA.K.R.1.4",
+          "skill": "gk.ela.r.hear_poem_rhymes",
+          "prereqs": [
+            "ELA.K.F.1.2"
+          ],
+          "game": 13,
+          "mission": "Read a new short poem aloud twice. Have the child identify a rhyming pair and locate both words in the lines, by repeating, tapping or describing where each is heard. Include one line that does not rhyme.",
+          "worksheet": "Where Do the Rhymes Land?"
+        },
+        {
+          "id": "M1-L08",
+          "code": "ELA.K.C.1.1",
+          "skill": "gk.ela.c.print_both_cases",
+          "prereqs": [
+            "ELA.K.F.1.1"
+          ],
+          "game": 20,
+          "mission": "Print name tags and a separate alphabet sampler over short sessions. Check spacing, many consonants in both cases and every vowel in both cases. Record printed letters individually. A matching game cannot supply this evidence.",
+          "worksheet": "Name Tags for Pip’s Friends"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "monsters",
+        "version": 1
+      },
+      "guide": "Bramble",
+      "focus": "Letter sounds, reading and spelling short words, instant recognition and shared stories",
+      "why": "Bramble fills a bag with three-sound words and introduces story characters. Revisit new letter patterns in short texts. Read rich stories aloud so developing decoding does not limit what children can discuss.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "ELA.K.F.1.3",
+          "part": {
+            "n": 1,
+            "of": 3,
+            "focus": "Common consonant sounds (a)"
+          },
+          "skill": "gk.ela.f.consonant_sounds",
+          "prereqs": [
+            "ELA.K.F.1.1",
+            "ELA.K.F.1.2"
+          ],
+          "game": 25,
+          "mission": "Give the most frequent sound for each consonant as the adult shows shuffled letter cards across several short visits. Use the usual qu pairing to cue q. Check each sound separately and revisit any omitted letters.",
+          "worksheet": "Bramble’s Sound Shelf"
+        },
+        {
+          "id": "M2-L02",
+          "code": "ELA.K.F.1.3",
+          "part": {
+            "n": 2,
+            "of": 3,
+            "focus": "Short and long vowel sounds (b)"
+          },
+          "skill": "gk.ela.f.short_and_long_vowels",
+          "prereqs": [
+            "ELA.K.F.1.1",
+            "ELA.K.F.1.2"
+          ],
+          "game": 16,
+          "mission": "Show a, e, i, o and u one at a time. Hear the child give a short and a long sound for each, alone or in a clear example word. Record all ten and accept consistent local pronunciations.",
+          "worksheet": "Five Vowels, Ten Sounds"
+        },
+        {
+          "id": "M2-L03",
+          "code": "ELA.K.F.1.3",
+          "part": {
+            "n": 3,
+            "of": 3,
+            "focus": "Decoding and encoding CVC words (c, d)"
+          },
+          "skill": "gk.ela.f.read_and_spell_cvc",
+          "prereqs": [
+            "ELA.K.F.1.1",
+            "ELA.K.F.1.2"
+          ],
+          "game": 14,
+          "mission": "Have the child read new regular CVC words. Hide the print and dictate different words for the child to build or spell independently. Include frequent decodable words. Check both directions.",
+          "worksheet": "Pack the Three-Sound Bag"
+        },
+        {
+          "id": "M2-L04",
+          "code": "ELA.K.F.1.4",
+          "skill": "gk.ela.f.instant_familiar_words",
+          "prereqs": [
+            "ELA.K.F.1.3"
+          ],
+          "game": 2,
+          "mission": "Use taught frequent words in shuffled lists and short lines. Listen for immediate accurate reading of regular and irregular words on fresh encounters. Teach regular parts through phonics. Record words needing another look without a speed contest.",
+          "worksheet": "Quick Looks in Giggle Grove"
+        },
+        {
+          "id": "M2-L05",
+          "code": "ELA.K.R.1.3",
+          "skill": "gk.ela.r.author_illustrator",
+          "prereqs": [
+            "ELA.K.F.1.1"
+          ],
+          "game": 20,
+          "mission": "Read an illustrated story. Have the child explain what the author wrote and the illustrator drew, and what each adds to the story. Repeat with one maker doing both jobs.",
+          "worksheet": "Two Jobs, One Little Book"
+        },
+        {
+          "id": "M2-L06",
+          "code": "ELA.K.R.1.1",
+          "skill": "gk.ela.r.story_clues",
+          "prereqs": [
+            "ELA.K.R.1.3"
+          ],
+          "game": 17,
+          "mission": "Read a short story aloud. Ask the child to describe the main character with a clue from the story, tell where it happens and describe important events. Ask about time only when the text gives it.",
+          "worksheet": "Who Hid the Green Hat?"
+        },
+        {
+          "id": "M2-L07",
+          "code": "ELA.K.R.3.1",
+          "skill": "gk.ela.r.describing_words",
+          "prereqs": [
+            "ELA.K.R.1.1"
+          ],
+          "game": 12,
+          "mission": "Find describing words in a new read-aloud and explain how each changes what the listener imagines. Replace a word and describe the change. Introduce adjective as a name adults use, without testing the label.",
+          "worksheet": "The Soft, Muddy Mitt"
+        },
+        {
+          "id": "M2-L08",
+          "code": "ELA.K.R.3.3",
+          "skill": "gk.ela.r.compare_experiences",
+          "prereqs": [
+            "ELA.K.R.1.1"
+          ],
+          "game": 19,
+          "mission": "After hearing two characters face rain, tell how their experiences are alike and how they differ. Accept events, actions or feelings tied to the text. Look for a spoken comparison on a fresh story.",
+          "worksheet": "Two Friends in the Rain"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "detectives",
+        "version": 1
+      },
+      "guide": "Nora",
+      "focus": "Word meaning, predicting and checking a topic, details, facts and oral retelling",
+      "why": "Nora collects clues from a field guide. Children check guesses against the page and explain what they remember. Use a different story and information text for the two retellings.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "ELA.K.V.1.3",
+          "skill": "gk.ela.v.sort_familiar_words",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Nora’s Sorting Trays"
+        },
+        {
+          "id": "M3-L02",
+          "code": "ELA.K.V.1.2",
+          "skill": "gk.ela.v.ask_about_a_word",
+          "prereqs": [],
+          "game": 14,
+          "mission": "Read a short new text. Have the child ask about an unfamiliar word. Explore the context together, then have the child answer a question about the word in that text. Check both asking and answering.",
+          "worksheet": "The Word Under the Lens"
+        },
+        {
+          "id": "M3-L03",
+          "code": "ELA.K.R.2.1",
+          "skill": "gk.ela.r.predict_and_check",
+          "prereqs": [
+            "ELA.K.F.1.1"
+          ],
+          "game": 16,
+          "mission": "Before reading, use the title, heading and picture to predict the topic. Then read aloud. Have the child confirm or revise the prediction using a detail. A well-supported change counts even if the first guess missed.",
+          "worksheet": "What Is in the Field Guide?"
+        },
+        {
+          "id": "M3-L04",
+          "code": "ELA.K.R.2.2",
+          "skill": "gk.ela.r.topic_and_details",
+          "prereqs": [
+            "ELA.K.R.2.1"
+          ],
+          "game": 17,
+          "worksheet": "One Label and Two Clues"
+        },
+        {
+          "id": "M3-L05",
+          "code": "ELA.K.R.2.4",
+          "skill": "gk.ela.r.facts_and_opinions",
+          "prereqs": [
+            "ELA.K.R.2.2"
+          ],
+          "game": 20,
+          "mission": "Use two statements from one read-aloud. Identify a fact and an opinion. Have the child explain aloud how to check the first and why reasonable people can feel differently about the second.",
+          "worksheet": "Can We Check That?"
+        },
+        {
+          "id": "M3-L06",
+          "code": "ELA.K.C.4.1",
+          "skill": "gk.ela.c.answer_from_memory",
+          "prereqs": [
+            "ELA.K.R.2.2"
+          ],
+          "game": 2,
+          "mission": "Ask one focused question on a familiar topic. After hearing the source and putting it away, have the child recall information and answer in their own words. Record a relevant accurate detail without offering choices.",
+          "worksheet": "Nora Closes the Notebook"
+        },
+        {
+          "id": "M3-L07",
+          "code": "ELA.K.R.3.2",
+          "part": {
+            "n": 1,
+            "of": 2,
+            "focus": "Literary retelling (a)"
+          },
+          "skill": "gk.ela.r.retell_a_story",
+          "prereqs": [
+            "ELA.K.R.1.1"
+          ],
+          "game": 12,
+          "mission": "Read a fresh story. Close the book and listen to a spoken retelling with the main characters, setting and important events. Accept the child’s own wording and a sensible order.",
+          "worksheet": "Tell the Lost-Key Story"
+        },
+        {
+          "id": "M3-L08",
+          "code": "ELA.K.R.3.2",
+          "part": {
+            "n": 2,
+            "of": 2,
+            "focus": "Informational retelling (b)"
+          },
+          "skill": "gk.ela.r.retell_information",
+          "prereqs": [
+            "ELA.K.R.2.2"
+          ],
+          "game": 21,
+          "mission": "After a short information text, ask for an oral retelling in the child’s own words. Listen for the topic and at least two accurate details. Use a new topic to separate recall from rehearsed language.",
+          "worksheet": "Tell What the Clues Show"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "medieval-times",
+        "version": 1
+      },
+      "guide": "Rowan",
+      "focus": "Conventions, school words, writing, revision, pictures and spoken presentation",
+      "why": "Rowan invites children to make a small collection of stories and fact cards. Children can draw and dictate while learning to write, revise with an adult and present an idea to a listener.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "ELA.K.C.3.1",
+          "skill": "gk.ela.c.marks_and_questions",
+          "prereqs": [
+            "ELA.K.C.1.1",
+            "ELA.K.F.1.3"
+          ],
+          "game": 16,
+          "mission": "Keep samples showing sentence starts and end marks, capitals for weekdays, months and I, oral regular plurals in -s and -es, and spoken questions using question words. Practice simple spelling as children write. Revisit each mastery item in later samples.",
+          "worksheet": "Rowan’s Calendar Notes"
+        },
+        {
+          "id": "M4-L02",
+          "code": "ELA.K.V.1.1",
+          "skill": "gk.ela.v.use_school_words",
+          "prereqs": [
+            "ELA.K.V.1.2"
+          ],
+          "game": 25,
+          "mission": "Model useful school words such as compare and describe. Listen for one in a spoken explanation and collect a written use in a new setting. Allow an adult to scribe the child’s exact words and record the support.",
+          "worksheet": "Words for the Workshop"
+        },
+        {
+          "id": "M4-L03",
+          "code": "ELA.K.C.1.2",
+          "skill": "gk.ela.c.narrative_order",
+          "prereqs": [
+            "ELA.K.R.3.2"
+          ],
+          "game": 14,
+          "mission": "Invite the child to draw, dictate, write or combine modes to create a story in time order. Have the child show which events come first and next. Judge the sequence even when the adult records the words.",
+          "worksheet": "The Day the Lantern Went Out"
+        },
+        {
+          "id": "M4-L04",
+          "code": "ELA.K.C.1.3",
+          "skill": "gk.ela.c.opinion_with_reason",
+          "prereqs": [
+            "ELA.K.R.2.4"
+          ],
+          "game": 20,
+          "mission": "Offer two possible flags or a familiar story. Invite an opinion with at least one reason that supports it. Accept speech, dictation, pictures, writing or any mix. Different preferences can each earn full credit.",
+          "worksheet": "Which Flag Would You Fly?"
+        },
+        {
+          "id": "M4-L05",
+          "code": "ELA.K.C.1.4",
+          "skill": "gk.ela.c.give_information",
+          "prereqs": [
+            "ELA.K.R.2.2",
+            "ELA.K.R.2.4",
+            "ELA.K.C.4.1"
+          ],
+          "game": 17,
+          "mission": "Make a factual card on one known topic by drawing, dictating, writing or combining them. Check information against a shared source. Keep the focus on facts even if a personal view is included.",
+          "worksheet": "A Card for a Visitor"
+        },
+        {
+          "id": "M4-L06",
+          "code": "ELA.K.C.1.5",
+          "skill": "gk.ela.c.improve_a_draft",
+          "prereqs": [
+            "ELA.K.C.1.2",
+            "ELA.K.C.1.4",
+            "ELA.K.C.3.1"
+          ],
+          "game": 2,
+          "mission": "With adult guidance, plan a new page, revise the drawing or words for clarity and edit a mark or label as needed. Keep the plan and drafts. Provide repeated chances for all three steps, one step at a time.",
+          "worksheet": "Give a Page a Second Look"
+        },
+        {
+          "id": "M4-L07",
+          "code": "ELA.K.C.5.1",
+          "skill": "gk.ela.c.add_a_related_element",
+          "prereqs": [
+            "ELA.K.C.1.2"
+          ],
+          "game": 12,
+          "mission": "Use a picture, object or sound to add to spoken or written work. Observe the child using it as part of the task. Accept a loose connection. A drawing or classroom object works without a device.",
+          "worksheet": "An Object for My Story"
+        },
+        {
+          "id": "M4-L08",
+          "code": "ELA.K.C.2.1",
+          "skill": "gk.ela.c.speak_in_sentences",
+          "prereqs": [
+            "ELA.K.C.1.4",
+            "ELA.K.V.1.1"
+          ],
+          "game": 13,
+          "mission": "Have the child present information on a familiar topic using complete spoken sentences. Listen for an idea with a subject and action or state. A prop is optional. Record what the child conveyed, without requiring a recording.",
+          "worksheet": "Tell the Lantern Club"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Can the reviewer confirm the oral-only directions, both-case letter records, short practice sessions and two separate retellings give families enough evidence without relying on game scores?",
+    "Which reviewed k-* bundle and exact manifest hash does GRADE_K_GAME_MAP.json assign to each lesson? Keep every v1 freeze pending the reviewed match. Verify that a prereader can use the sound choices without seeing written answers."
+  ]
+}

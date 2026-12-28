@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mystery Word Clues: Using Context to Find a Word&#39;s Meaning — Black-and-white student worksheet (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Student worksheet, no answers on it</strong> — grade-2/ela/m1-l05@v1 · Florida ELA.2.V.1.3</div><div class="links"><a href="../../../../../../assets/previews/first-slice/m1-l05-ela-worksheet-studio.html">On-device worksheet</a><a href="student-comic-print.html">Color comic sheet</a><a href="parent-guide-print.html">Parent guide and key</a><button type="button" id="printSheetBtn">Print this sheet</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Grade 2 ELA · GRADE-2/ELA/M1-L05 · Florida ELA.2.V.1.3</div><h1>Mystery Word Clues: Using Context to Find a Word&#39;s Meaning</h1>
+    <p>The Magnifier Club keeps finding words they have never seen. A good detective does not skip them. They look at the clues all around the word. You do not need to play any game for this lesson. Everything you need is on this page.</p><div class="name-line"><span>Name:</span><span>Date:</span></div></header>
+  <section class="section"><div class="tag">Section 1 · Goal and preparation</div>
+    <p><strong>Goal:</strong> I can figure out what a new word means by using clues in the sentences around it, and I can check a dictionary or glossary when the clues are not enough.</p>
+    <p><strong>Remember:</strong></p><ul><li>You can read long words by finding their parts.</li><li>Good readers stop when something does not make sense.</li></ul>
+    <p><strong>Words to know:</strong></p><ul><li><strong>Context clue:</strong> A hint in the words or sentences around a new word that helps you know what it means.</li><li><strong>Opposite clue:</strong> A clue word like but or not that shows the new word means the opposite of another word.</li><li><strong>Example clue:</strong> Words like such as or like that give examples of the new word.</li><li><strong>Glossary:</strong> A short dictionary at the back of a book, with its words in ABC order.</li></ul>
+    <p><strong>You need:</strong> A pencil. You can underline the clues you find.</p></section>
+  <section class="section"><div class="tag">Section 2 · Learn the idea</div>
+    <div class="with-art"><h2>Clues All Around the Word</h2></div>
+    
+    <div class="explain"><strong>1. Read around the word</strong><p>When you meet a word you do not know, read the whole sentence. Then read the sentence before it and the sentence after it. Detectives look all around for clues.</p></div><div class="explain"><strong>2. The sentence may tell you</strong><p>Sometimes the writer explains the word right away, often after a comma: &quot;Nora found a burrow, a hole an animal digs, under the tree.&quot;</p></div><div class="explain"><strong>3. Same-meaning and opposite clues</strong><p>A clue can say the same thing in easier words: &quot;The rock was heavy. It was so weighty Leo could not lift it.&quot; Words like but and not show an opposite: &quot;Leo was timid, but Nora was brave.&quot; So timid means not brave.</p></div><div class="explain"><strong>4. Example clues</strong><p>Words like such as or like are followed by examples: &quot;Nora packed provisions, such as apples, crackers and water.&quot; Provisions are things you bring to eat and drink.</p></div><div class="explain"><strong>5. Check it, or look it up</strong><p>Put your meaning in place of the word. Does the sentence still make sense? If there are not enough clues, use a dictionary or the glossary at the back of the book. You can also think about what you already know.</p></div></section>
+  <section class="section"><div class="tag">Section 3 · Worked examples</div><div class="card"><strong>Worked Example 1: famished</strong><p><em>Leo reads, &quot;The puppy was famished. It had not eaten all day, and it gobbled the whole snack.&quot;</em></p><ol><li>Read the next sentence for clues.</li><li>&quot;Had not eaten all day&quot; and &quot;gobbled the whole snack&quot; are clues.</li><li>A good guess: famished means very hungry.</li><li>Check: &quot;The puppy was very hungry.&quot; That makes sense.</li></ol><div class="why"><strong>Why it works:</strong> The sentence after the word told what the puppy did, and that showed what the word means.</div></div><div class="card"><strong>Worked Example 2: narrow</strong><p><em>Nora reads, &quot;The first path was narrow, but the second path was wide enough for a car.&quot;</em></p><ol><li>Find the clue word but. It shows an opposite.</li><li>The opposite of narrow is wide.</li><li>So narrow means not wide, or thin.</li><li>Check: &quot;The first path was thin.&quot; That makes sense.</li></ol><div class="why"><strong>Why it works:</strong> The word but told Nora that narrow and wide mean opposite things.</div></div><div class="card"><strong>Worked Example 3: ravine</strong><p><em>Nora reads, &quot;The map showed a ravine.&quot; There are no clues nearby.</em></p><ol><li>Nora reads the sentences around it. No clues.</li><li>She turns to the glossary at the back of the book.</li><li>The words are in ABC order, so she finds the r words.</li><li>The glossary says: ravine, a deep, narrow valley.</li></ol><div class="why"><strong>Why it works:</strong> When there are not enough clues, a glossary or dictionary gives the meaning.</div></div></section>
+  <section class="section"><div class="keep"><div class="tag">Section 4 · Guided practice (the hints get smaller)</div>
+    <div class="grid"><div class="card"><div><strong>GP1.</strong> Read: The kitten was drenched. Water dripped from its fur after the storm. What does drenched mean?</div><div class="hint"><em>Hint:</em> Read the next sentence. What dripped from its fur?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Very sleepy</div><div class="choice"><span class="box round"></span>Very wet</div><div class="choice"><span class="box round"></span>Very small</div></div></div><div class="card"><div><strong>GP2.</strong> Read: Leo was weary after the long hike, so he lay down to rest. What does weary mean?</div><div class="hint"><em>Hint:</em> What did Leo do after the long hike?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Happy</div><div class="choice"><span class="box round"></span>Hungry</div><div class="choice"><span class="box round"></span>Tired</div></div></div></div></div><div class="grid"><div class="card"><div><strong>GP3.</strong> Read: Nora&#39;s room was tidy, but Leo&#39;s room was messy. What does tidy mean?</div><div class="hint"><em>Hint:</em> The word but shows an opposite.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Neat</div><div class="choice"><span class="box round"></span>Big</div><div class="choice"><span class="box round"></span>Dark</div></div></div><div class="card"><div><strong>GP4.</strong> Read: The club found many insects, such as ants, beetles and bees. What are insects?</div><div class="hint"><em>Hint:</em> Look at the examples.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Kinds of birds</div><div class="choice"><span class="box round"></span>Small bugs</div><div class="choice"><span class="box round"></span>Kinds of flowers</div></div></div></div></section>
+  <section class="section"><div class="keep"><div class="tag">Section 5 · Practice on your own</div>
+    <div class="grid"><div class="card"><div><strong>IP1.</strong> Read: The tree was enormous. It was taller than the house. What does enormous mean?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Very old</div><div class="choice"><span class="box round"></span>Very big</div><div class="choice"><span class="box round"></span>Very green</div></div></div><div class="card"><div><strong>IP2.</strong> Read: The mouse scurried across the floor and quickly hid under the bed. What does scurried mean?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Slept for a long time</div><div class="choice"><span class="box round"></span>Squeaked a song</div><div class="choice"><span class="box round"></span>Ran fast with small steps</div></div></div></div></div><div class="grid"><div class="card"><div><strong>IP3.</strong> Read: The puppy was frightened. It shook, hid behind the chair and would not come out. Choose every clue that helps you know what frightened means.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>It shook.</div><div class="choice"><span class="box"></span>It hid behind the chair.</div><div class="choice"><span class="box"></span>It was a puppy.</div><div class="choice"><span class="box"></span>It would not come out.</div></div></div><div class="card"><div><strong>IP4.</strong> Read: Leo was cheerful, not grumpy like his brother. Which word is a clue that cheerful means the opposite of grumpy?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>was</div><div class="choice"><span class="box round"></span>his</div><div class="choice"><span class="box round"></span>not</div></div></div><div class="card"><div><strong>IP5.</strong> Read: The soup was scalding, so Nora waited for it to cool before she took a sip. What does scalding mean?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Very hot</div><div class="choice"><span class="box round"></span>Very cold</div><div class="choice"><span class="box round"></span>Very salty</div></div></div><div class="card"><div><strong>IP6.</strong> Read: The clue was hidden in a crevice, a narrow crack in the wall. What is a crevice?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>A big window</div><div class="choice"><span class="box round"></span>A narrow crack</div><div class="choice"><span class="box round"></span>A tall door</div></div></div><div class="card"><div><strong>IP7.</strong> There are no clues around a new word. Where can you find out what it means?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>The title of the book</div><div class="choice"><span class="box round"></span>The page number</div><div class="choice"><span class="box round"></span>A dictionary or the glossary at the back of the book</div></div></div><div class="card"><div><strong>IP8.</strong> Read: The detective had lots of gear, like a flashlight, a notebook and a magnifier. Choose every word that is an example of gear.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>flashlight</div><div class="choice"><span class="box"></span>detective</div><div class="choice"><span class="box"></span>notebook</div><div class="choice"><span class="box"></span>magnifier</div><div class="choice"><span class="box"></span>lots</div></div></div></div></section>
+  <section class="section"><div class="tag">Section 6 · Apply and explain</div>
+    <div class="card"><div><strong>AE1.</strong> Read: Nora was elated when she found the map. She jumped up and down and cheered. How many clues in the second sentence show how Nora felt? Then tell what elated means and how you know.</div><div class="fields"><div class="field"><span>Number of clues:</span><span class="blank"></span></div></div><div class="how">What does elated mean? How do you know?:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+    <div class="card"><div class="tag">Optional Challenge: Opposite Clue Hunt</div><div><strong>EXT1.</strong> How many of these sentences have an opposite clue? (1) The road was bumpy, but the path was smooth. (2) The hat was gigantic, as big as a pumpkin. (3) Leo was not sleepy; he was wide awake. (4) The bread was stale, old and hard.</div><div class="fields"><div class="field"><span>Number of sentences:</span><span class="blank"></span></div></div></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

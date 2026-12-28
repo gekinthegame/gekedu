@@ -1,0 +1,41 @@
+ok   fast zero-timer/zero-skip, choice h=54px, single ten-frame (true), no count leak (true)
+ok   long hint chunked into 2 announces <=200 chars
+ok   1-tap choose-one auto-advances in fast ("✓ Yay! Right. Right. 1 of 8 lanterns lit.")
+ok   countPromptDots matrix 11/11
+ok   M1-L05 pond prompt suppresses ten-frame (calls=0)
+ok   M4-L06 labeled/empty prompt suppresses ten-frame (calls=0)
+ok   keypad maxDigits:3 tapped 0 -> {"number":0}
+ok   keypad maxDigits:3 tapped 21 -> {"number":21}
+ok   keypad maxDigits:3 tapped 99 -> {"number":99}
+ok   keypad maxDigits:3 tapped 100 -> {"number":100}
+ok   keypad maxDigits:3 tapped 119 -> {"number":119}
+ok   keypad maxDigits:3 tapped 120 -> {"number":120}
+ok   keypad controls all >=54x54px (minW=74, minH=54)
+ok   leading zero replaced: tap 0 then 5 -> "5"
+ok   Clear resets input & readout ({"v":"","r":"Tap digits"})
+ok   empty submit blocked ("Tap digits first.")
+ok   4th digit blocked on maxDigits:3 ({"v":"123","fb":"Up to 3 digits. Tap Backspace or Clear to change."})
+ok   Backspace trims 123 -> "12"
+ok   non-digit submit blocked ("Use digits 0–9 only.")
+ok   hardware keydown 1-0-8-Backspace-0 -> "100"
+ok   typed 42 + Enter -> {"number":42}
+ok   maxDigits:1 tapped 79 -> capped 7 & submitted 7
+ok   maxDigits:2 tapped 854 -> capped 85 & submitted 85
+ok   keypad 320x640 iw=320 overflow=(0,0,0) min=94x54px
+ok   choose-one 320x640 overflow=(0,0) minH=67px
+ok   keypad 390x844 iw=390 overflow=(0,0,0) min=101x54px
+ok   choose-one 390x844 overflow=(0,0) minH=67px
+ok   keypad 1024x600 iw=1024 overflow=(0,0,0) min=74x54px
+ok   choose-one 1024x600 overflow=(0,0) minH=73px
+ok   keypad 1280x800 iw=1280 overflow=(0,0,0) min=88x54px
+ok   choose-one 1280x800 overflow=(0,0) minH=73px
+ok   answers-first active for 6x59W long options
+ok   boss 0/2-reload: fb===announce, "Questions finished: 2. Starry lanterns wait for light (0 of 2).", celebrate=false, reset=(boss:0,seen:0)
+ok   boss 1/2-rm: fb===announce, "Questions finished: 2. Starry lanterns glowing partway (1 of 2).", celebrate=false, reset=(boss:0,seen:0)
+ok   boss 1/2-mr: fb===announce, "Questions finished: 2. Starry lanterns glowing partway (1 of 2).", celebrate=false, reset=(boss:0,seen:0)
+ok   boss 2/2-resume: fb===announce, "Questions finished: 2. Starry lanterns lit up (2 of 2)!", celebrate=true, reset=(boss:0,seen:0)
+ok   canvas text min=18 CSS px (>=18)
+ok   protocol bugs=0, frame errors=0
+ok   browser errors=0
+
+no problems

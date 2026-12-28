@@ -1,0 +1,716 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m3-l03",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 3,
+  "position": 3,
+  "title": "Treasure Chest Coins: Pennies, Nickels, Dimes and Quarters",
+  "skillId": "g1.math.m.identify_coins",
+  "standard": "math/MA.1.M.2.2",
+  "prerequisites": [
+    "math/MA.1.NSO.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1"
+  ],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Marina's divers found a treasure chest full of coins on the sea floor. Before the reef shop can use them, the Voyagers have to know each coin: what it looks like on both sides and how much it is worth."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell pennies, nickels, dimes and quarters apart, write what each is worth with the ¢ symbol, and say how many of each make one dollar."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count by 1s, 5s and 10s to 100.",
+          "Have a few real coins nearby if you can.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Cent",
+        "meaning": "A unit of money. We write it with the ¢ symbol: 5¢ means 5 cents."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Dollar",
+        "meaning": "One dollar is worth 100 cents."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Heads and tails",
+        "meaning": "The front of a coin is called heads. The back is called tails."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Marina's Coin Chart"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Penny: 1¢. Copper-colored, with a smooth edge. 100 pennies make a dollar.",
+          "Nickel: 5¢. Silver, with a smooth edge. Bigger than a penny. 20 nickels make a dollar.",
+          "Dime: 10¢. Silver, with ridges on its edge. The smallest coin. 10 dimes make a dollar.",
+          "Quarter: 25¢. Silver, with ridges on its edge. The biggest of the four. 4 quarters make a dollar."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Look at the color first. The penny is the only copper-colored coin of the four. The others are silver."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Then look at the size and feel the edge. A dime is small with ridges. A quarter is big with ridges. A nickel is in between and smooth."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Look at both sides. On the front, heads, most coins show a person: most pennies show Abraham Lincoln, most nickels Thomas Jefferson, most dimes Franklin D. Roosevelt and most quarters George Washington. The back, tails, has a building, a torch or another picture. Coins are made with many different backs, so the size, color and edge are the surest clues."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Size does not tell the value. The dime is the smallest coin, but it is worth more than a penny or a nickel."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Count to a dollar: 4 quarters, 25, 50, 75, 100. 10 dimes by 10s to 100. 20 nickels by 5s to 100. 100 pennies by 1s to 100."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Marina picks up a small silver coin with ridges on its edge."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Silver, so it is not a penny. Ridges, so it is not a nickel. Small, so it is not a quarter."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "It is a dime. It is worth 10¢."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: How many quarters make one dollar?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Count by 25s: 25, 50, 75, 100."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "That is 4 counts, so 4 quarters make one dollar."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "How many cents is a penny worth?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "It is the coin worth the least."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "How many nickels make one dollar?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count by 5s to 100 and keep track of how many counts."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Marina finds a copper-colored coin with a smooth edge. Which coin is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "nickel"
+          },
+          {
+            "id": "o3",
+            "label": "dime"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      },
+      "hint": "Only one coin is not silver."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "The front of a coin shows Abraham Lincoln. Which coin is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "nickel"
+          },
+          {
+            "id": "o3",
+            "label": "dime"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "How many quarters make one dollar?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which side of a coin is called heads?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the front"
+          },
+          {
+            "id": "o2",
+            "label": "the back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which side of a coin is called tails?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the front"
+          },
+          {
+            "id": "o2",
+            "label": "the back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which shows one cent the right way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¢1"
+          },
+          {
+            "id": "o2",
+            "label": "1¢"
+          },
+          {
+            "id": "o3",
+            "label": "1$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Count by 25s: 25, 50, 75. What number comes next?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Marina says a penny and a quarter are both silver. Is she right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes"
+          },
+          {
+            "id": "o2",
+            "label": "No, a penny is copper-colored"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use real coins if you can: a penny, a nickel, a dime and a quarter. Sort them, then for each coin tell its name, what it is worth with the ¢ symbol, and one clue from each side or from its color, size or edge. Then tell how many of one coin make a dollar and count to show it. On a screen, a grown-up may type for you. On the printed page, write each coin's name and value.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Marina has 1 dime and Leo has 2 nickels. Who has more money? Show how you know. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-value-01",
+      "type": "number-entry",
+      "prompt": "How many cents is a nickel worth?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-02",
+      "type": "number-entry",
+      "prompt": "How many cents is a dime worth?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-03",
+      "type": "number-entry",
+      "prompt": "How many cents is a quarter worth?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-04",
+      "type": "number-entry",
+      "prompt": "Marina finds the smallest of the four coins. It is silver and has ridges on its edge. How many cents is it worth?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-05",
+      "type": "number-entry",
+      "prompt": "Marina finds the biggest of the four coins. It is silver and has ridges on its edge. How many cents is it worth?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-06",
+      "type": "number-entry",
+      "prompt": "Marina finds a silver coin with a smooth edge. It is bigger than a dime and smaller than a quarter. How many cents is it worth?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-07",
+      "type": "number-entry",
+      "prompt": "How many pennies make one dollar?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-value-08",
+      "type": "number-entry",
+      "prompt": "How many dimes make one dollar?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-value-09",
+      "type": "number-entry",
+      "prompt": "One dollar is worth how many cents?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-which-01",
+      "type": "choose-one",
+      "prompt": "Which coin is worth 10¢?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dime"
+          },
+          {
+            "id": "o2",
+            "label": "penny"
+          },
+          {
+            "id": "o3",
+            "label": "nickel"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-02",
+      "type": "choose-one",
+      "prompt": "Which coin is worth 5¢?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "dime"
+          },
+          {
+            "id": "o3",
+            "label": "nickel"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-03",
+      "type": "choose-one",
+      "prompt": "Which coin is worth 25¢?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "quarter"
+          },
+          {
+            "id": "o3",
+            "label": "nickel"
+          },
+          {
+            "id": "o4",
+            "label": "dime"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-04",
+      "type": "choose-one",
+      "prompt": "Which coin is the smallest of the four?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "nickel"
+          },
+          {
+            "id": "o3",
+            "label": "dime"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-05",
+      "type": "choose-one",
+      "prompt": "Which coin is the biggest of the four?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "quarter"
+          },
+          {
+            "id": "o3",
+            "label": "nickel"
+          },
+          {
+            "id": "o4",
+            "label": "dime"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-06",
+      "type": "choose-one",
+      "prompt": "Which coin is silver with a smooth edge?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "dime"
+          },
+          {
+            "id": "o3",
+            "label": "quarter"
+          },
+          {
+            "id": "o4",
+            "label": "nickel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-07",
+      "type": "choose-one",
+      "prompt": "10 of this coin make one dollar. Which coin is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "dime"
+          },
+          {
+            "id": "o3",
+            "label": "nickel"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-08",
+      "type": "choose-one",
+      "prompt": "100 of this coin make one dollar. Which coin is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "nickel"
+          },
+          {
+            "id": "o3",
+            "label": "dime"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-09",
+      "type": "choose-one",
+      "prompt": "Which coin is worth the most?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "penny"
+          },
+          {
+            "id": "o2",
+            "label": "nickel"
+          },
+          {
+            "id": "o3",
+            "label": "dime"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-10",
+      "type": "choose-one",
+      "prompt": "Which coin is worth more than a penny but less than a dime?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nickel"
+          },
+          {
+            "id": "o2",
+            "label": "penny"
+          },
+          {
+            "id": "o3",
+            "label": "dime"
+          },
+          {
+            "id": "o4",
+            "label": "quarter"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "coin-value": [
+      "c-value-01",
+      "c-value-02",
+      "c-value-03",
+      "c-value-04",
+      "c-value-05",
+      "c-value-06",
+      "c-value-07",
+      "c-value-08",
+      "c-value-09"
+    ],
+    "which-coin": [
+      "c-which-01",
+      "c-which-02",
+      "c-which-03",
+      "c-which-04",
+      "c-which-05",
+      "c-which-06",
+      "c-which-07",
+      "c-which-08",
+      "c-which-09",
+      "c-which-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "coin-value",
+          "count": 4
+        },
+        {
+          "pool": "which-coin",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "coin-value",
+          "count": 3
+        },
+        {
+          "pool": "which-coin",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frontier Mint Coin Stacker — Grade 2 Math Style #5</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #1B1410; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #2B201A; border-bottom: 2px solid #F59E0B;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #FBBF24; color: #1B1410; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #443228; color: #F8FAFC; border: 1.5px solid #FCD34D; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .bar-btn:hover { background: #5C4335; }
+    .bar-btn:focus-visible, .vault-col:focus-visible, .coin-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 2px; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .bar-btn-active { background: #FBBF24; color: #1B1410; }
+    .viewport-wrap { max-width: 1200px; margin: 10px auto 16px; padding: 0 12px; }
+    .stage {
+      position: relative; width: 100%; min-height: 590px; border-radius: 16px; overflow: hidden;
+      border: 3px solid #F59E0B; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #1B1410 url('../../themes/western-cowboys/v1/backdrop.webp') center/cover no-repeat;
+      padding: 16px; display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start;
+    }
+    .stage::before { content: ''; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.8); pointer-events: none; }
+    .stage.calm { background-image: none; background-color: #0F172A; }
+    .stage > * { position: relative; z-index: 1; }
+    .side-panel {
+      background: rgba(15, 23, 42, 0.94); border: 2px solid #F59E0B; border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center;
+    }
+    .side-panel img { width: 132px; height: 132px; border-radius: 14px; object-fit: cover; }
+    .guide-title { font-size: 18px; font-weight: 900; color: #FDE68A; }
+    .guide-msg { font-size: 14.5px; line-height: 1.45; font-weight: 700; color: #E2E8F0; min-height: 48px; }
+    .stat-row {
+      width: 100%; background: #1E293B; border: 1.5px solid #475569; border-radius: 10px;
+      padding: 8px 10px; font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-around;
+    }
+    .board-panel {
+      background: rgba(15, 23, 42, 0.94); border: 2px solid #38BDF8; border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .vaults-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .vault-col {
+      min-height: 230px; border-radius: 14px; border: 2.5px solid #38BDF8; background: #1E293B; color: #F8FAFC;
+      padding: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 8px;
+      transition: transform 0.14s ease;
+    }
+    .stage.calm .vault-col { transition: none; }
+    .vault-col:hover { transform: translateY(-2px); border-color: #FBBF24; }
+    .stage.calm .vault-col:hover { transform: none; }
+    .vault-target { font-size: 22px; font-weight: 900; color: #FDE047; }
+    .coin-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+    .mini-coin {
+      padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 900;
+      background: #E2E8F0; color: #0F172A; border: 1.5px solid #94A3B8;
+    }
+    .mini-coin.penny { background: #FDBA74; border-color: #EA580C; }
+    .tray-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .coin-btn {
+      min-width: 108px; min-height: 68px; border-radius: 999px; border: 3px solid #FCD34D;
+      background: #334155; color: #FFFFFF; font-size: 15px; font-weight: 900; padding: 8px 14px; cursor: pointer;
+    }
+    .coin-btn.penny { border-color: #FB923C; background: #7C2D12; }
+    .coin-btn.selected { box-shadow: 0 0 0 4px #38BDF8; background: #0E7490; }
+    .overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 8;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .overlay-card {
+      background: #1E293B; border: 3px solid #FBBF24; border-radius: 16px; padding: 24px;
+      max-width: 440px; width: 100%; text-align: center;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #CBD5E1;
+    }
+    @media (max-width: 820px) {
+      .stage { grid-template-columns: 1fr; }
+      .vaults-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Math · Style #5 Coin Stacker</span>
+      <span>Frontier Mint Coin Stacker</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="modeBtn">Mode: Conveyor Queue</button>
+      <button type="button" class="bar-btn" id="undoBtn">Undo Coin (U)</button>
+      <button type="button" class="bar-btn" id="newBtn">New Mint</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="../../../playable-games/00-ALL-GAMES-HUB.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <section class="stage" id="stage">
+      <aside class="side-panel">
+        <img id="guideImg" src="../../themes/western-cowboys/v1/guide-idle.png" alt="Sunny the frontier guide"/>
+        <div class="guide-title">Sunny's Coin Mint</div>
+        <div class="stat-row">
+          <span id="vaultStat">Vaults: 0 / 6</span>
+          <span id="pipStat">Pips: 3</span>
+          <span id="scoreStat">Score: 0</span>
+        </div>
+        <p class="guide-msg" id="guideMsg" aria-live="polite">
+          Pick a coin below, then click Vault A, B, or C to hit its exact cent target!
+        </p>
+      </aside>
+
+      <div class="board-panel">
+        <div class="vaults-grid" id="vaultsGrid"></div>
+        <div class="tray-row" id="coinTray"></div>
+      </div>
+
+      <div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="Game paused">
+        <div class="overlay-card">
+          <h2>Mint Paused</h2>
+          <p>Click Resume or press P to return to counting coins.</p>
+          <button type="button" class="bar-btn bar-btn-active" id="resumeBtn">Resume Mint</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="legend-bar">
+      <span>Grade 2 Coin Combinations (`MA.2.M.2.2`): Quarter 25¢ · Dime 10¢ · Nickel 5¢ · Penny 1¢</span>
+      <span>Keys: 1-4 Pick Coin · Q/W/E Drop in Vault A/B/C · U Undo · P Pause</span>
+    </div>
+  </main>
+
+  <script src="math-coin-stacker.js"></script>
+</body>
+</html>

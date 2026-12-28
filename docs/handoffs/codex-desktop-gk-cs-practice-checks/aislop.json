@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1",
+  "cliVersion": "0.16.1",
+  "version": "0.16.1",
+  "score": 100,
+  "label": "Healthy",
+  "scoreable": true,
+  "coverage": {
+    "supportedFiles": 3,
+    "unsupportedFiles": 0,
+    "dominantUnsupported": null,
+    "scoreable": true
+  },
+  "engines": {
+    "format": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 37.47800000000001
+    },
+    "lint": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 76.89800000000002
+    },
+    "code-quality": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 21.32458300000002
+    },
+    "ai-slop": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 14.241167000000019
+    },
+    "security": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 2.688874999999996
+    }
+  },
+  "engineDefinitions": {
+    "format": {
+      "label": "Formatting",
+      "description": "Whitespace, indentation, line wrapping, and import ordering"
+    },
+    "lint": {
+      "label": "Linting",
+      "description": "Static analysis for likely bugs and bad patterns"
+    },
+    "code-quality": {
+      "label": "Code Quality",
+      "description": "Complexity limits, dead code detection, and duplication checks"
+    },
+    "ai-slop": {
+      "label": "AI Slop",
+      "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+    },
+    "architecture": {
+      "label": "Architecture",
+      "description": "Project-specific import and layering rules"
+    },
+    "security": {
+      "label": "Security",
+      "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+    }
+  },
+  "diagnostics": [],
+  "findingAssessment": {
+    "rows": [],
+    "byKind": {
+      "confirmed-defect": 0,
+      "conservative-security": 0,
+      "style-policy": 0,
+      "ai-slop-indicator": 0
+    },
+    "byConfidence": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    }
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "fixable": 0,
+    "files": 3,
+    "elapsed": "78ms"
+  },
+  "files": {
+    "docs/handoffs/codex-desktop-gk-cs-practice-checks/exercise.mjs": "19c900d4b098acd6cb916c2049b14ddf0ec9f4cf7f487ed6d73493995b9322c4",
+    "docs/handoffs/codex-desktop-gk-cs-practice-checks/proof.mjs": "e115ebb2160c5834e87dc9b31ff8a021a7e9868ff3c043eedc0be29d30f83bbf",
+    "docs/handoffs/codex-desktop-gk-cs-practice-checks/build.mjs": "73c167a3db2ef42e0e5f5f453ca2523dab28e4ee0fd6e052592129b78f052ec6"
+  }
+}

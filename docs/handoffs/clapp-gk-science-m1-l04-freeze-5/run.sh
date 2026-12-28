@@ -1,0 +1,7 @@
+#!/bin/sh
+# Rebuilds and checks one lesson: sh run.sh 02
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+cd "$HERE" && python3 "l$1.py" candidate >/dev/null
+node "${SHADOW:-/private/tmp/claude-501/s/779754782090/scratchpad/shadow}/content/worksheets/_tools/lesson-print.mjs" "$HERE/candidate/content/lessons/grade-k/science/m1-l$1/v1" >/dev/null
+cd "$HERE" && node check.mjs "candidate/content/lessons/grade-k/science/m1-l$1/v1" ../claude-gk-science-scope/candidate/inputs/standards/grade-k/science-standards.json

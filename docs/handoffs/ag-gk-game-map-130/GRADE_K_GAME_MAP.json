@@ -1,0 +1,2162 @@
+{
+  "format": 2,
+  "title": "Grade K game map — all 130 scoped lessons (GK-GAME-CONTROL-V1)",
+  "status": "Staged planning map using #3722 canonical six k-* automated-movement bundles. NOT an install, pin, approval, or release.",
+  "generated": "2026-12-24",
+  "supersedes": "docs/handoffs/ag-gk-games-batch-1/GRADE_K_GAME_MAP.json (76-lesson v1 left untouched inside frozen #3793 handoff)",
+  "aliasNote": "Historical #3561 aliases (k-meadow-hop-trail, k-bubble-pop-garden, k-dino-egg-hatch) in chatgpt-gk-ela-scope/ELA_GAME_PLANNING.json are superseded by #3722 canonical AG slugs (k-garden-seed-counter, k-story-train-station, k-skyline-star-sorter). Frozen ELA scope file stays untouched.",
+  "holdsSummary": {
+    "elaOralOnlyHold": [
+      "grade-k/ela/m1-l04",
+      "grade-k/ela/m1-l05",
+      "grade-k/ela/m1-l06"
+    ],
+    "mathGardenTwoGroupDotMergeHold": [
+      "grade-k/math/m1-l05",
+      "grade-k/math/m4-l06"
+    ],
+    "mathPracticeRepeatsNote": [
+      "grade-k/math/m1-l01",
+      "grade-k/math/m1-l02",
+      "grade-k/math/m2-l02"
+    ],
+    "mathK2V1PhoneNumberLineOpen": [
+      "grade-k/math/m2-l04",
+      "grade-k/math/m3-l01",
+      "grade-k/math/m3-l03",
+      "grade-k/math/m3-l04",
+      "grade-k/math/m3-l05"
+    ],
+    "scienceMissingSeparatePracticeBank": [
+      "grade-k/science/m1-l01",
+      "grade-k/science/m1-l02",
+      "grade-k/science/m1-l03",
+      "grade-k/science/m1-l05",
+      "grade-k/science/m2-l01",
+      "grade-k/science/m2-l02",
+      "grade-k/science/m2-l03",
+      "grade-k/science/m2-l04",
+      "grade-k/science/m2-l05",
+      "grade-k/science/m3-l01",
+      "grade-k/science/m3-l02",
+      "grade-k/science/m3-l03",
+      "grade-k/science/m3-l04",
+      "grade-k/science/m3-l05",
+      "grade-k/science/m4-l01",
+      "grade-k/science/m4-l02",
+      "grade-k/science/m4-l03",
+      "grade-k/science/m4-l04"
+    ],
+    "scienceWithClapp": [
+      "grade-k/science/m1-l04"
+    ],
+    "socialStudiesOfflineCaregiverPrivacy": [
+      "grade-k/social-studies/m2-l08"
+    ],
+    "computerScienceNoGameMissions": [
+      "grade-k/computer-science/m3-l03",
+      "grade-k/computer-science/m4-l04",
+      "grade-k/computer-science/m4-l05"
+    ],
+    "codexManifestHashesNullUntilChadPass": [
+      "k-train-car-builder",
+      "k-reef-treasure-dive",
+      "k-rocket-star-hop"
+    ],
+    "dotHelperAffectsAllThreeAgBundles": [
+      "docs/handoffs/ag-gk-games-batch-1/shared/layout.js:76-78",
+      "docs/handoffs/ag-gk-games-batch-1/content/games/k-garden-seed-counter/1/scene.js:93-97",
+      "docs/handoffs/ag-gk-games-batch-1/content/games/k-skyline-star-sorter/1/scene.js:93-96",
+      "docs/handoffs/ag-gk-games-batch-1/content/games/k-story-train-station/1/scene.js:90-93"
+    ]
+  },
+  "counts": {
+    "bundles": 6,
+    "totalScopedLessons": 130,
+    "lessonsWithBundleAssigned": 127,
+    "missionNoGameLessons": 3,
+    "bySubject": {
+      "math": 25,
+      "science": 19,
+      "ela": 32,
+      "social-studies": 30,
+      "computer-science": 24
+    },
+    "byBundle": {
+      "null": 3,
+      "k-garden-seed-counter": 27,
+      "k-story-train-station": 19,
+      "k-skyline-star-sorter": 25,
+      "k-train-car-builder": 19,
+      "k-reef-treasure-dive": 18,
+      "k-rocket-star-hop": 19
+    }
+  },
+  "sources": {
+    "previousMap76": {
+      "path": "docs/handoffs/ag-gk-games-batch-1/GRADE_K_GAME_MAP.json",
+      "sha256": "d7b2dca4f756ccce95acc9f71fe6b7f1a2ce7b660b93f7adbf745645a5a75fe9"
+    },
+    "mathScope": {
+      "path": "docs/handoffs/claude-gk-math-scope-freeze-2/candidate/content/curriculum/grade-k/math-scope.json",
+      "sha256": "2cdef641e7ca999e4b76e3bf3ceb9426f868926680d62c6e55b206ac3621b3f8"
+    },
+    "scienceScope": {
+      "path": "docs/handoffs/claude-gk-science-scope/candidate/content/curriculum/grade-k/science-scope.json",
+      "sha256": "87c622dcab8dd75e6c71bdaaa18de973d64979278fe99a395ad9ddb982508fae"
+    },
+    "elaScopeRef": "chatgpt-gk-ela-scope (32 lessons M1-L01..M4-L08; Chad PASS #3572)",
+    "socialStudiesScope": {
+      "path": "orchestrator:docs/handoffs/chatgpt-gk-ss-scope/candidate/content/curriculum/grade-k/social-studies-scope.json",
+      "sha256": "8c71ddf41ec8774b5b1f3b446255e4a8ddc3cf99dbc9dfe2b1792e2e4709bd2b"
+    },
+    "socialStudiesIndex3783": {
+      "path": "orchestrator:docs/handoffs/chatgpt-gk-ss-materials-3783/INDEX.md",
+      "sha256": "7c1966fec7161daa306511ea69ff452b838f0e0a701ce52362d47ad507140fc0"
+    },
+    "computerScienceScopeFreeze2": {
+      "path": "docs/handoffs/claude-gk-cs-scope-freeze-2/candidate/content/curriculum/grade-k/computer-science-scope.json",
+      "sha256": "7512b46eca78dbc03786e8da221f2ae75c238f90ebaa6798795ea8e4bba0d0aa"
+    },
+    "audit3789": {
+      "path": "orchestrator:docs/handoffs/chatgpt-gk-pin-audit-3789/HANDOFF.md",
+      "sha256": "c35d473a6146aea9a5a7c40795c6610993fae91ac02623a182bc04bced56fc7e"
+    },
+    "auditMathScience3812": {
+      "path": "orchestrator:docs/handoffs/chatgpt-gk-pin-audit-math-science/HANDOFF.md",
+      "sha256": "a4073dc784b18af03805a5a002a490c36fccd0165fcac0114d4da499482623a1"
+    }
+  },
+  "bundles": [
+    {
+      "bundleId": "k-garden-seed-counter",
+      "title": "Garden Seed Counter",
+      "owner": "ag",
+      "status": "staged-freeze-1-awaiting-chad-review",
+      "handoffMsg": "#3793",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf"
+    },
+    {
+      "bundleId": "k-story-train-station",
+      "title": "Story Train Station",
+      "owner": "ag",
+      "status": "staged-freeze-1-awaiting-chad-review",
+      "handoffMsg": "#3793",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598"
+    },
+    {
+      "bundleId": "k-skyline-star-sorter",
+      "title": "Skyline Star Sorter",
+      "owner": "ag",
+      "status": "staged-freeze-1-awaiting-chad-review",
+      "handoffMsg": "#3793",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248"
+    },
+    {
+      "bundleId": "k-train-car-builder",
+      "owner": "codex",
+      "status": "browser-passed-awaiting-codex-handoff-and-chad-review",
+      "note": "Chrome 39/39 passed (#3814); handoff packaging requested (#3817). Keep manifestSha256 null until Chad PASS (#3811).",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": null
+    },
+    {
+      "bundleId": "k-reef-treasure-dive",
+      "owner": "codex",
+      "status": "browser-passed-awaiting-codex-handoff-and-chad-review",
+      "note": "Chrome 39/39 passed (#3814); handoff packaging requested (#3817). Keep manifestSha256 null until Chad PASS (#3811).",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": null
+    },
+    {
+      "bundleId": "k-rocket-star-hop",
+      "owner": "codex",
+      "status": "browser-passed-awaiting-codex-handoff-and-chad-review",
+      "note": "Chrome 39/39 passed (#3814); handoff packaging requested (#3817). Keep manifestSha256 null until Chad PASS (#3811).",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": null
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "grade-k/math/m1-l01",
+      "scopeId": "M1-L01",
+      "subject": "math",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Practice-only internal repeat noted (#3812): k-tut can recur as bonus k-x2."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l02",
+      "scopeId": "M1-L02",
+      "subject": "math",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Practice-only internal repeat noted (#3812): k-tut can recur as bonus k-x1."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l03",
+      "scopeId": "M1-L03",
+      "subject": "math",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l04",
+      "scopeId": "M1-L04",
+      "subject": "math",
+      "map": 1,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l05",
+      "scopeId": "M1-L05",
+      "subject": "math",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "garden-seed-counter-two-group-dot-merge-hold"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. HOLD (#3812/#3818): shared/layout.js:76-78 countPromptDots() merges all ● globally into one ten-frame count in scene.js:93-97 (13 pond comparison prompts (incl. empty group)). Do not pin until two-group/labeled-group display is separated or suppressed."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l06",
+      "scopeId": "M1-L06",
+      "subject": "math",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l01",
+      "scopeId": "M2-L01",
+      "subject": "math",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l02",
+      "scopeId": "M2-L02",
+      "subject": "math",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Practice-only internal repeat noted (#3812/#3818): jumps-2 asks k-b4 then repeats same tens task as k-boss-4 with reordered labels."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l03",
+      "scopeId": "M2-L03",
+      "subject": "math",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l04",
+      "scopeId": "M2-L04",
+      "subject": "math",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "k2-v1-phone-number-line-open"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Keep K2-V1 phone number-line scroll/end verification open (#3607/#3644/#3645/#3812)."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l05",
+      "scopeId": "M2-L05",
+      "subject": "math",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l06",
+      "scopeId": "M2-L06",
+      "subject": "math",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l01",
+      "scopeId": "M3-L01",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "k2-v1-phone-number-line-open"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Keep K2-V1 phone number-line scroll/end verification open (#3607/#3644/#3645/#3812)."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l02",
+      "scopeId": "M3-L02",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l03",
+      "scopeId": "M3-L03",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "k2-v1-phone-number-line-open"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Keep K2-V1 phone number-line scroll/end verification open (#3607/#3644/#3645/#3812)."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l04",
+      "scopeId": "M3-L04",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "k2-v1-phone-number-line-open"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Keep K2-V1 phone number-line scroll/end verification open (#3607/#3644/#3645/#3812)."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l05",
+      "scopeId": "M3-L05",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "k2-v1-phone-number-line-open"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Keep K2-V1 phone number-line scroll/end verification open (#3607/#3644/#3645/#3812)."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l06",
+      "scopeId": "M3-L06",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l07",
+      "scopeId": "M3-L07",
+      "subject": "math",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l01",
+      "scopeId": "M4-L01",
+      "subject": "math",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l02",
+      "scopeId": "M4-L02",
+      "subject": "math",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l03",
+      "scopeId": "M4-L03",
+      "subject": "math",
+      "map": 4,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l04",
+      "scopeId": "M4-L04",
+      "subject": "math",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l05",
+      "scopeId": "M4-L05",
+      "subject": "math",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l06",
+      "scopeId": "M4-L06",
+      "subject": "math",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "garden-seed-counter-two-group-dot-merge-hold"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. HOLD (#3812/#3818): shared/layout.js:76-78 countPromptDots() merges all ● globally into one ten-frame count in scene.js:93-97 (17 category prompts). Do not pin until two-group/labeled-group display is separated or suppressed. Curriculum prerequisite note (#3812): references deferred geometry standard M2-L05."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l01",
+      "scopeId": "M1-L01",
+      "subject": "science",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l02",
+      "scopeId": "M1-L02",
+      "subject": "science",
+      "map": 1,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l03",
+      "scopeId": "M1-L03",
+      "subject": "science",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l04",
+      "scopeId": "M1-L04",
+      "subject": "science",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "with-clapp-not-in-passed-18"
+      ],
+      "sourceStatus": "in-progress-clapp",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Content stays with @clapp (#3818); outside passed 18-lesson Science audit."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l05",
+      "scopeId": "M1-L05",
+      "subject": "science",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l01",
+      "scopeId": "M2-L01",
+      "subject": "science",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l02",
+      "scopeId": "M2-L02",
+      "subject": "science",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l03",
+      "scopeId": "M2-L03",
+      "subject": "science",
+      "map": 2,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l04",
+      "scopeId": "M2-L04",
+      "subject": "science",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l05",
+      "scopeId": "M2-L05",
+      "subject": "science",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l01",
+      "scopeId": "M3-L01",
+      "subject": "science",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l02",
+      "scopeId": "M3-L02",
+      "subject": "science",
+      "map": 3,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l03",
+      "scopeId": "M3-L03",
+      "subject": "science",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l04",
+      "scopeId": "M3-L04",
+      "subject": "science",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l05",
+      "scopeId": "M3-L05",
+      "subject": "science",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l01",
+      "scopeId": "M4-L01",
+      "subject": "science",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l02",
+      "scopeId": "M4-L02",
+      "subject": "science",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l03",
+      "scopeId": "M4-L03",
+      "subject": "science",
+      "map": 4,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l04",
+      "scopeId": "M4-L04",
+      "subject": "science",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "missing-separate-practice-bank"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. No separate 12-item game practice bank in reviewed packet (#3812); assigned to @chatgpt in #3818 (Batch 1 Maps 1-2, Batch 2 Maps 3-4)."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l01",
+      "scopeId": "M1-L01",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l02",
+      "scopeId": "M1-L02",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l03",
+      "scopeId": "M1-L03",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Retain visible letter forms (#3797)."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l04",
+      "scopeId": "M1-L04",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "oral-only-hidden-text-hold"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. ORAL-ONLY HOLD (#3572/#3723/#3797/#3811): Keep unpinned from text-display game mode until speech-only/hidden-text delivery (no spelling leakage in prompts, choices, hints, aria, retries, feedback, reveal, or resume) is independently verified."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l05",
+      "scopeId": "M1-L05",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "oral-only-hidden-text-hold"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. ORAL-ONLY HOLD (#3572/#3723/#3797/#3811): Keep unpinned from text-display game mode until speech-only/hidden-text delivery (no spelling leakage in prompts, choices, hints, aria, retries, feedback, reveal, or resume) is independently verified."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l06",
+      "scopeId": "M1-L06",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "oral-only-hidden-text-hold"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. ORAL-ONLY HOLD (#3572/#3723/#3797/#3811): Keep unpinned from text-display game mode until speech-only/hidden-text delivery (no spelling leakage in prompts, choices, hints, aria, retries, feedback, reveal, or resume) is independently verified."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l07",
+      "scopeId": "M1-L07",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l08",
+      "scopeId": "M1-L08",
+      "subject": "ela",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l01",
+      "scopeId": "M2-L01",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep choices visible for independent reading."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l02",
+      "scopeId": "M2-L02",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep choices visible for independent reading."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l03",
+      "scopeId": "M2-L03",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep choices visible for independent reading."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l04",
+      "scopeId": "M2-L04",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep choices visible for independent reading."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l05",
+      "scopeId": "M2-L05",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Retain separate drawing task outside game scoring (#3797)."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l06",
+      "scopeId": "M2-L06",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l07",
+      "scopeId": "M2-L07",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l08",
+      "scopeId": "M2-L08",
+      "subject": "ela",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l01",
+      "scopeId": "M3-L01",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l02",
+      "scopeId": "M3-L02",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l03",
+      "scopeId": "M3-L03",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Retain separate drawing task outside game scoring (#3797)."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l04",
+      "scopeId": "M3-L04",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Protected checks have 4 choices; practice has 3 choices (#3797)."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l05",
+      "scopeId": "M3-L05",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l06",
+      "scopeId": "M3-L06",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep recall passages hidden."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l07",
+      "scopeId": "M3-L07",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep recall passages hidden."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l08",
+      "scopeId": "M3-L08",
+      "subject": "ela",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Preserve private cue route by cue number after shuffle; never send adult script to game (#3797). Keep recall passages hidden."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l01",
+      "scopeId": "M4-L01",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l02",
+      "scopeId": "M4-L02",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l03",
+      "scopeId": "M4-L03",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l04",
+      "scopeId": "M4-L04",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l05",
+      "scopeId": "M4-L05",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l06",
+      "scopeId": "M4-L06",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l07",
+      "scopeId": "M4-L07",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l08",
+      "scopeId": "M4-L08",
+      "subject": "ela",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-author-packet",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l01",
+      "scopeId": "M1-L01",
+      "subject": "social-studies",
+      "code": "SS.K.E.1.1",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3742",
+      "sourceFolderSha256Prefix16": "4f74924175a5321d",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3742 (packet #3735, folder SHA-256 prefix 4f74924175a5321d). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l02",
+      "scopeId": "M1-L02",
+      "subject": "social-studies",
+      "code": "SS.K.E.1.4",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3742",
+      "sourceFolderSha256Prefix16": "465f84953d28ce43",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3742 (packet #3735, folder SHA-256 prefix 465f84953d28ce43). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Objective checks only (no separate observed mission)."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l03",
+      "scopeId": "M1-L03",
+      "subject": "social-studies",
+      "code": "SS.K.E.1.2",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3742",
+      "sourceFolderSha256Prefix16": "8f1d0897290d8693",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3742 (packet #3735, folder SHA-256 prefix 8f1d0897290d8693). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l04",
+      "scopeId": "M1-L04",
+      "subject": "social-studies",
+      "code": "SS.K.E.1.3",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3742",
+      "sourceFolderSha256Prefix16": "297285f0ce4c71c8",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3742 (packet #3735, folder SHA-256 prefix 297285f0ce4c71c8). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l05",
+      "scopeId": "M1-L05",
+      "subject": "social-studies",
+      "code": "SS.K.CG.1.1",
+      "map": 1,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3743",
+      "sourceFolderSha256Prefix16": "478f6118b3112f85",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3743 (packet #3739, folder SHA-256 prefix 478f6118b3112f85). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l06",
+      "scopeId": "M1-L06",
+      "subject": "social-studies",
+      "code": "SS.K.CG.1.2",
+      "map": 1,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3747",
+      "sourceFolderSha256Prefix16": "c0e9ca0afeb40ffb",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3747 (packet #3744, folder SHA-256 prefix c0e9ca0afeb40ffb). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l07",
+      "scopeId": "M1-L07",
+      "subject": "social-studies",
+      "code": "SS.K.CG.2.1",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3747",
+      "sourceFolderSha256Prefix16": "943d7a9cbf67b7f6",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3747 (packet #3744, folder SHA-256 prefix 943d7a9cbf67b7f6). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l08",
+      "scopeId": "M1-L08",
+      "subject": "social-studies",
+      "code": "SS.K.CG.2.2",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3747",
+      "sourceFolderSha256Prefix16": "783b987c0fd3ea80",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3747 (packet #3744, folder SHA-256 prefix 783b987c0fd3ea80). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l01",
+      "scopeId": "M2-L01",
+      "subject": "social-studies",
+      "code": "SS.K.G.1.1",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3750",
+      "sourceFolderSha256Prefix16": "8caa7e420d5ba7c1",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3750 (packet #3745, folder SHA-256 prefix 8caa7e420d5ba7c1). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l02",
+      "scopeId": "M2-L02",
+      "subject": "social-studies",
+      "code": "SS.K.G.1.2",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3758",
+      "sourceFolderSha256Prefix16": "6bbf19cb2ca74879",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3758 (packet #3751, folder SHA-256 prefix 6bbf19cb2ca74879). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l03",
+      "scopeId": "M2-L03",
+      "subject": "social-studies",
+      "code": "SS.K.G.1.3",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3758",
+      "sourceFolderSha256Prefix16": "a42a9dd762debb90",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3758 (packet #3751, folder SHA-256 prefix a42a9dd762debb90). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l04",
+      "scopeId": "M2-L04",
+      "subject": "social-studies",
+      "code": "SS.K.G.3.1",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3750",
+      "sourceFolderSha256Prefix16": "3e14c93f93781a3d",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3750 (packet #3745, folder SHA-256 prefix 3e14c93f93781a3d). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l05",
+      "scopeId": "M2-L05",
+      "subject": "social-studies",
+      "code": "SS.K.G.3.2",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3756",
+      "sourceFolderSha256Prefix16": "17513715d3292482",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3756 (packet #3748, folder SHA-256 prefix 17513715d3292482). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l06",
+      "scopeId": "M2-L06",
+      "subject": "social-studies",
+      "code": "SS.K.G.1.4",
+      "map": 2,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3765",
+      "sourceFolderSha256Prefix16": "4c513206cf8fccd7",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3765 (packet #3759, folder SHA-256 prefix 4c513206cf8fccd7). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l07",
+      "scopeId": "M2-L07",
+      "subject": "social-studies",
+      "code": "SS.K.G.2.1",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3765",
+      "sourceFolderSha256Prefix16": "bbf918d3ff2944f9",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3765 (packet #3759, folder SHA-256 prefix bbf918d3ff2944f9). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l08",
+      "scopeId": "M2-L08",
+      "subject": "social-studies",
+      "code": "SS.K.G.2.2",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review",
+        "privacy-offline-caregiver-task"
+      ],
+      "sourceStatus": "content-passed-#3765",
+      "sourceFolderSha256Prefix16": "2cb73e47f0b47ae2",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3765 (packet #3759, folder SHA-256 prefix 2cb73e47f0b47ae2). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring. PRIVACY (#3783/#3797): Pip fictional card only in game/sheet; real caregiver recall stays strictly offline with zero fields, recording, or scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l01",
+      "scopeId": "M3-L01",
+      "subject": "social-studies",
+      "code": "SS.K.A.3.1",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3764",
+      "sourceFolderSha256Prefix16": "593ba27ac3821958",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3764 (packet #3754, folder SHA-256 prefix 593ba27ac3821958). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l02",
+      "scopeId": "M3-L02",
+      "subject": "social-studies",
+      "code": "SS.K.A.1.1",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3774",
+      "sourceFolderSha256Prefix16": "3d431b17a900b16b",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3774 (packet #3766, folder SHA-256 prefix 3d431b17a900b16b). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l03",
+      "scopeId": "M3-L03",
+      "subject": "social-studies",
+      "code": "SS.K.A.3.2",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3764",
+      "sourceFolderSha256Prefix16": "01e8e031a35b7125",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3764 (packet #3754, folder SHA-256 prefix 01e8e031a35b7125). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l04",
+      "scopeId": "M3-L04",
+      "subject": "social-studies",
+      "code": "SS.K.G.3.3",
+      "map": 3,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3764",
+      "sourceFolderSha256Prefix16": "ab73ddfd8ba1af40",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3764 (packet #3754, folder SHA-256 prefix ab73ddfd8ba1af40). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l05",
+      "scopeId": "M3-L05",
+      "subject": "social-studies",
+      "code": "SS.K.A.1.2",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3771",
+      "sourceFolderSha256Prefix16": "0b5a4b71bb9c2860",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3771 (packet #3760, folder SHA-256 prefix 0b5a4b71bb9c2860). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l06",
+      "scopeId": "M3-L06",
+      "subject": "social-studies",
+      "code": "SS.K.A.2.1",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3782",
+      "sourceFolderSha256Prefix16": "84fe6f3abeeb82ca",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3782 (packet #3773, folder SHA-256 prefix 84fe6f3abeeb82ca). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l07",
+      "scopeId": "M3-L07",
+      "subject": "social-studies",
+      "code": "SS.K.A.2.4",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3771",
+      "sourceFolderSha256Prefix16": "fcdb357b9c8471af",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3771 (packet #3760, folder SHA-256 prefix fcdb357b9c8471af). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l08",
+      "scopeId": "M3-L08",
+      "subject": "social-studies",
+      "code": "SS.K.AA.1.1",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3771",
+      "sourceFolderSha256Prefix16": "6733ba8c10f6b7b6",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3771 (packet #3760, folder SHA-256 prefix 6733ba8c10f6b7b6). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l01",
+      "scopeId": "M4-L01",
+      "subject": "social-studies",
+      "code": "SS.K.CG.2.4",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3780",
+      "sourceFolderSha256Prefix16": "f7b87e41be361c83",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3780 (packet #3767, folder SHA-256 prefix f7b87e41be361c83). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l02",
+      "scopeId": "M4-L02",
+      "subject": "social-studies",
+      "code": "SS.K.A.2.5",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3780",
+      "sourceFolderSha256Prefix16": "d1822e83452b836e",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3780 (packet #3767, folder SHA-256 prefix d1822e83452b836e). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l03",
+      "scopeId": "M4-L03",
+      "subject": "social-studies",
+      "code": "SS.K.CG.2.5",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3780",
+      "sourceFolderSha256Prefix16": "ceeaf0547baf4a11",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3780 (packet #3767, folder SHA-256 prefix ceeaf0547baf4a11). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l04",
+      "scopeId": "M4-L04",
+      "subject": "social-studies",
+      "code": "SS.K.A.2.2",
+      "map": 4,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3783",
+      "sourceFolderSha256Prefix16": "134e4c10b19d6d22",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3783 (packet #3776, folder SHA-256 prefix 134e4c10b19d6d22). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l05",
+      "scopeId": "M4-L05",
+      "subject": "social-studies",
+      "code": "SS.K.A.2.3",
+      "map": 4,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3783",
+      "sourceFolderSha256Prefix16": "2fb853b0a5edf1a3",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3783 (packet #3776, folder SHA-256 prefix 2fb853b0a5edf1a3). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring."
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l06",
+      "scopeId": "M4-L06",
+      "subject": "social-studies",
+      "code": "SS.K.CG.2.3",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": true,
+      "holdStatus": [
+        "awaiting-bundle-pass-and-candidate-review"
+      ],
+      "sourceStatus": "content-passed-#3783",
+      "sourceFolderSha256Prefix16": "4c5407f721ab2ebb",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Source cleared by Chad #3783 (packet #3776, folder SHA-256 prefix 4c5407f721ab2ebb). Matches chatgpt-gk-pin-audit-3789 bundle rotation order. Preserve separate observed mission outside game scoring. Pledge recognition and explanation only; no recitation, gesture, or assent test (#3783/#3797)."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l01",
+      "scopeId": "M1-L01",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.1",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l02",
+      "scopeId": "M1-L02",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.2",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l03",
+      "scopeId": "M1-L03",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.6",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l04",
+      "scopeId": "M1-L04",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.7",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l05",
+      "scopeId": "M1-L05",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.5",
+      "map": 1,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad. Preserve observed task outside game scoring: The adult first checks that the child can say the sounds in a short word such as cat. The child then explores a real keyboard with clean hands, finding and pressing the letters of two or three short words while the adult watches. Pointing on a drawn keyboard is practice only and does not count as the exploration."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m1-l06",
+      "scopeId": "M1-L06",
+      "subject": "computer-science",
+      "code": "SC.K.TI.1.1",
+      "map": 1,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l01",
+      "scopeId": "M2-L01",
+      "subject": "computer-science",
+      "code": "SC.K.TI.2.1",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l02",
+      "scopeId": "M2-L02",
+      "subject": "computer-science",
+      "code": "SC.K.HS.1.2",
+      "map": 2,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l03",
+      "scopeId": "M2-L03",
+      "subject": "computer-science",
+      "code": "SC.K.HS.1.1",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l04",
+      "scopeId": "M2-L04",
+      "subject": "computer-science",
+      "code": "SC.K.HS.1.4",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l05",
+      "scopeId": "M2-L05",
+      "subject": "computer-science",
+      "code": "SC.K.HS.1.3",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l06",
+      "scopeId": "M2-L06",
+      "subject": "computer-science",
+      "code": "SC.K.HS.2.1",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l07",
+      "scopeId": "M2-L07",
+      "subject": "computer-science",
+      "code": "SC.K.HS.2.2",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m3-l01",
+      "scopeId": "M3-L01",
+      "subject": "computer-science",
+      "code": "SC.K.PE.3.3",
+      "map": 3,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m3-l02",
+      "scopeId": "M3-L02",
+      "subject": "computer-science",
+      "code": "SC.K.PE.3.2",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad. Preserve observed task outside game scoring: The child puts three or four real picture cards or objects in order for a task and tells the adult why that order works."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m3-l03",
+      "scopeId": "M3-L03",
+      "subject": "computer-science",
+      "code": "SC.K.PE.1.2",
+      "map": 3,
+      "bundleId": null,
+      "gameRequired": false,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "no-game-mission"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "NO GAME (claude-gk-cs-scope-freeze-2 game: null; Ace #3810 format decision). Adult-checked mission lives in ae1 + key.json + parent-notes.md; on-screen check is practice only."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m3-l04",
+      "scopeId": "M3-L04",
+      "subject": "computer-science",
+      "code": "SC.K.PE.1.1",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m3-l05",
+      "scopeId": "M3-L05",
+      "subject": "computer-science",
+      "code": "SC.K.PE.3.4",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "gameRequired": true,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad. Preserve observed task outside game scoring: The child makes a repeating pattern of their own with letters, numbers or symbols, on paper or with objects, and uses it for something: to finish a border, to tell the adult what comes next, or to give a clap-and-stamp sequence to follow. Choosing what comes next in a given pattern is practice only."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m3-l06",
+      "scopeId": "M3-L06",
+      "subject": "computer-science",
+      "code": "SC.K.PE.3.1",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l01",
+      "scopeId": "M4-L01",
+      "subject": "computer-science",
+      "code": "SC.K.PE.2.1",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l02",
+      "scopeId": "M4-L02",
+      "subject": "computer-science",
+      "code": "SC.K.PE.2.2",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l03",
+      "scopeId": "M4-L03",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.3",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "gameRequired": true,
+      "observedTaskPreserved": false,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "awaiting-cs-lesson-review-and-bundle-pass"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after both CS lesson drafts and bundle PASS Chad."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l04",
+      "scopeId": "M4-L04",
+      "subject": "computer-science",
+      "code": "SC.K.CO.1.4",
+      "map": 4,
+      "bundleId": null,
+      "gameRequired": false,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "no-game-mission"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "NO GAME (claude-gk-cs-scope-freeze-2 game: null; Ace #3810 format decision). Adult-checked mission lives in ae1 + key.json + parent-notes.md; on-screen check is practice only."
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l05",
+      "scopeId": "M4-L05",
+      "subject": "computer-science",
+      "code": "SC.K.CC.1.1",
+      "map": 4,
+      "bundleId": null,
+      "gameRequired": false,
+      "observedTaskPreserved": true,
+      "pinEligibleAfterBundlePass": false,
+      "holdStatus": [
+        "no-game-mission"
+      ],
+      "sourceStatus": "scope-passed-3740-drafts-awaiting-chad-review",
+      "note": "NO GAME (claude-gk-cs-scope-freeze-2 game: null; Ace #3810 format decision). Adult-checked mission lives in ae1 + key.json + parent-notes.md; on-screen check is practice only. Rehearsal rule: compliment on adult project is practice only; mission stays open until a peer project is available."
+    }
+  ]
+}

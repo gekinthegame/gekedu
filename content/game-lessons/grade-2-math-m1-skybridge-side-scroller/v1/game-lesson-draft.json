@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "draftStatus": "playable-prototype-awaiting-reaudit-host-integration-and-parent-approval",
+  "gameLessonId": "grade-2/math/m1-skybridge-side-scroller",
+  "version": 1,
+  "engineType": "canvas-2d-side-and-vertical-scroller",
+  "replacesLegacyCraneSpec": false,
+  "notes": "Executable specification for Game #2 (Skybridge Number Forge 3-Chapter Side-Scroller & Skyscraper Climb). Distinct from content/game-lessons/grade-2-math-m1-skybridge-forge/v1/game-lesson-draft.json (10-wave crane/drone constructor).",
+  "entryPoints": {
+    "prototypeHtml": "assets/previews/first-slice/play-skybridge-number-forge.html",
+    "runtimeJs": "assets/previews/first-slice/skybridge-number-forge.js",
+    "assetManifest": "assets/previews/first-slice/skybridge-number-forge-manifest.json",
+    "pairedWorksheetStudioHtml": "assets/previews/first-slice/interactive-worksheets-studio.html",
+    "pairedWorksheetStudioJs": "assets/previews/first-slice/interactive-worksheets-studio.js"
+  },
+  "pairedWorksheets": [
+    "content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/student-worksheet.json",
+    "content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/student-worksheet.json",
+    "content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/student-worksheet.json"
+  ],
+  "rewardAndReportingPolicy": {
+    "equivalentLessonPointsAcrossModes": true,
+    "lessonPointSchedule": {
+      "waveBuildFirstTryBase": 200,
+      "waveBuildFirstTryStreakBonus": 25,
+      "waveBuildRetry": 120,
+      "goldenRingFirstTryBase": 150,
+      "goldenRingFirstTryStreakBonus": 15,
+      "goldenRingRetry": 90,
+      "bossVolleyFirstTryBase": 250,
+      "bossVolleyFirstTryStreakBonus": 25,
+      "bossVolleyRetry": 150,
+      "bossKoCompletion": 1000,
+      "chapterEndingCompletion": 500,
+      "bossAndChapterCompletion": 1500,
+      "flawlessChapterBreakdown": {
+        "waveBuilds6AtStreaks1_5_9_13_17_21": 2850,
+        "goldenRings18AtRemainingStreaks1To24": 6210,
+        "bossVolleys6AtStreaks25To30": 5625,
+        "bossAndChapterCompletion": 1500
+      },
+      "flawlessChapterTotal": 16185,
+      "flawlessIndependentThreeChaptersSum": 48555,
+      "flawlessChainedThreeChaptersTotal": 99855
+    },
+    "optionalArcadeActionPoints": "Tracked separately in arcadeActionPts (motor stunts, bolt hurdles, star pickups, blaster hits); never alters Lesson Points or learning rewards.",
+    "standalonePrototypePersistence": "In-memory local tab session only; does not claim server saving or benchmark mastery without verified host integration and all 30 chapter problems solved."
+  },
+  "modes": {
+    "fast60Fps": {
+      "scrollHoldAtUnsolvedTargets": true,
+      "autoResetOnDecoyOrOverload": true,
+      "touchAndPointerSupport": ["Tap/click targets or lanes", "On-screen JUMP/VAULT, SPLIT, and RESET action buttons", "On-screen FIRE SPLIT-BEAM button in Arcade Boss", "touchcancel/pointercancel safe release"],
+      "keyboardSupport": ["WASD / Arrow keys", "Spacebar jump/vault/shoot", "S / ArrowDown Split-Beam", "R / Backspace reset clouds", "Escape closes Report Card", "Modal Tab focus containment"]
+    },
+    "turnBasedCalm": {
+      "timers": false,
+      "motion": false,
+      "autoEnabledOnPrefersReducedMotion": true,
+      "bidirectionalStateSyncWithFastMode": true,
+      "mobileScrollStartReachable": true
+    }
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "lessonId": "grade-2/math/m1-l01",
+      "standardCode": "math/MA.2.NSO.1.1",
+      "title": "Read, Write & Build Numbers 0 to 1,000",
+      "scrollDirection": "horizontal-right-to-left",
+      "waveBuilds": 6,
+      "goldenRingsPerWave": 3,
+      "bossMathVolleys": 6,
+      "requiredProblemsPerRun": 30,
+      "coverageNotes": "Covers 0, two-digit, three-digit (standard, zero-tens, zero-ones, teen vs. decade, scrambled expanded), and 1,000 using standard US word form without 'and'. Paired worksheet M1-L01 provides independent written-form production."
+    },
+    {
+      "chapter": 2,
+      "lessonId": "grade-2/math/m1-l02",
+      "standardCode": "math/MA.2.NSO.1.2",
+      "title": "City Skyline Whirlwind Defense (Compose & Decompose Many Ways)",
+      "scrollDirection": "horizontal-free-boulevard",
+      "waveBuilds": 6,
+      "goldenRingsPerWave": 3,
+      "bossMathVolleys": 6,
+      "requiredProblemsPerRun": 30,
+      "coverageNotes": "Practices Split-Beam fair trades (100 -> 10 tens, 10 -> 10 ones, trading across zero tens, composing >9 tens or >9 ones) with optional Static Freeze-Bolt jump hurdling."
+    },
+    {
+      "chapter": 3,
+      "lessonId": "grade-2/math/m1-l05",
+      "standardCode": "math/MA.2.NSO.2.2",
+      "title": "Skyscraper Climb (±10 & ±100 Mental Shifts)",
+      "scrollDirection": "vertical-upward-climb",
+      "waveBuilds": 6,
+      "goldenRingsPerWave": 3,
+      "bossMathVolleys": 6,
+      "requiredProblemsPerRun": 30,
+      "coverageNotes": "Practices +10, -10, +100, and -100 shifts across mixed Storm Clouds and Whirlwinds, including century-boundary crossings (e.g. 294 + 10 = 304, 405 - 10 = 395) with straight-up manual aim."
+    }
+  ]
+}

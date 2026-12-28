@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "gameId": "dinosaurs-fossil-run",
+  "themeId": "dinosaurs",
+  "version": 1,
+  "title": "Dino Valley Fossil Run",
+  "category": "adventure",
+  "requiresAccuracyReview": false,
+  "dependencies": {
+    "themeId": "dinosaurs",
+    "themeVersion": 1,
+    "themeManifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4",
+    "sharedGamePackId": "shared-game-hud-svgs",
+    "sharedGameVersion": 1,
+    "sharedGameManifestSha256": "10e16b650c36485e9da484a9342df988d3eec8fbc90f668a941df2d96f6f6add"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "fern-discovery-camp",
+      "title": "Stage 1: Sunlit Fern Discovery Camp",
+      "backdrop": "stage1",
+      "storyIntro": "Fossil-tablet clues are lining the Fern Camp trail! Work through each discovery question with Trixie to uncover the valley path!",
+      "calmStoryIntro": "Fossil-tablet clues are resting along the Fern Camp trail! Work through each discovery question calmly with Trixie!"
+    },
+    {
+      "stage": 2,
+      "id": "amber-canyon-ridge",
+      "title": "Stage 2: Amber Canyon Ridge",
+      "backdrop": "stage2",
+      "storyIntro": "Up onto Amber Canyon Ridge! Warm breezes ahead—keep solving each fossil clue together with Trixie!",
+      "calmStoryIntro": "Welcome to Amber Canyon Ridge! Take your time with Trixie as you solve the next set of fossil clues!"
+    },
+    {
+      "stage": 3,
+      "id": "golden-geyser-basin-boss",
+      "title": "Stage 3: Gus the Rumbling Geyser-Boulder",
+      "backdrop": "stage3Boss",
+      "storyIntro": "Rumble-splash! Friendly Gus the Geyser-Boulder is bobbing across the Golden Spring Basin! Finish the final questions together to help him settle into a rainbow mist!",
+      "calmStoryIntro": "Friendly Gus the Geyser-Boulder is waiting at the Golden Spring Basin! Work through the final questions calmly to help him settle into a rainbow mist!",
+      "victoryText": "Dino-mite! Every fossil marker is glowing bright, and Gus the Geyser-Boulder is beaming beneath a warm spring rainbow!"
+    }
+  ],
+  "celebration": {
+    "motion": "peak-burst",
+    "reducedMotion": "boss-victory.png"
+  },
+  "audio": {},
+  "sources": [],
+  "provenance": {
+    "illustrations": "original-generated",
+    "vectors": "original-svg",
+    "licensedIp": false,
+    "studentDataIncluded": false
+  },
+  "assets": {
+    "stage1": {
+      "path": "stage-1.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 252648,
+      "alt": "Stage 1 sunlit prehistoric fern discovery camp trail framed by giant cycad palms, mossy boulders, and a canvas discovery tent beneath a wide open bright sky.",
+      "sha256": "792f0691c2bf4b16205b60b45723e77e20fcffe64468c8cc5834faafbb99385c"
+    },
+    "stage2": {
+      "path": "stage-2.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 246248,
+      "alt": "Stage 2 sunlit amber sandstone canyon ridge trail framed by ammonite-patterned cliffs and palm fronds beneath a wide open turquoise-and-cream sky.",
+      "sha256": "d9243e0bd4f38552dc7af148345fbeabcd83871c4c77efcd860afe8b8e07e1d3"
+    },
+    "stage3Boss": {
+      "path": "stage-3-boss.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 238740,
+      "alt": "Stage 3 golden-hour prehistoric spring basin framed by mossy sandstone pillars, glowing amber crystals, giant ferns, and calm turquoise mineral pools.",
+      "sha256": "1e4066eeb12c1aaa813969390b53570ec702167867184a725f317b1abdf3540f"
+    },
+    "guideMove1": {
+      "path": "guide-move-1.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 196050,
+      "alt": "Trixie the teal-and-amber-spotted baby triceratops wearing a yellow explorer bandana, running right in stride frame one with empty front paws.",
+      "sha256": "ac1beda9a295593f52faed882999d12469d3c012b0ef6f5b1f7e5f95e1d63284"
+    },
+    "guideMove2": {
+      "path": "guide-move-2.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 189581,
+      "alt": "Trixie the baby triceratops running right in opposite-stride frame two with lifted near knee, reversed front-arm swing, joyful smile, and empty front paws.",
+      "sha256": "d3ce21736ca51bffc9c85271d315b62b3ebf259dc069ef2d930c9963404260a8"
+    },
+    "guideDash": {
+      "path": "guide-dash.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 184024,
+      "alt": "Trixie bounding forward to the right in a cheerful dino-hop leap with empty front paws, golden-amber star sparkles, and tiny fern wisps behind her feet.",
+      "sha256": "42d6a88d49eaa631d7e7bae63222cf62cf16f1403faa5da3e81fb55d41243f16"
+    },
+    "bossIdle": {
+      "path": "boss-idle.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 265182,
+      "alt": "Gus the Friendly Geyser-Boulder: a round terracotta-and-moss sandstone mascot in a tan explorer hat with a golden ammonite belly spiral and two pebble arms bobbing on a turquoise spring cushion.",
+      "sha256": "ad58e3c5d797b7519b569d80b8d208790553267c6ea7d54c11eb50e2f23bdd72"
+    },
+    "bossHit": {
+      "path": "boss-hit.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 272690,
+      "alt": "Gus the Geyser-Boulder in a comical delighted splash reaction with explorer hat popped upward on turquoise bubbles, wide laughing expression, and two pebble arms flung out.",
+      "sha256": "f68b456614adb87c15634575a8a8b6a649147d2f89915b4bbbb1732b10dab4c9"
+    },
+    "bossVictory": {
+      "path": "boss-victory.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 284158,
+      "alt": "Gus the Geyser-Boulder calm and beaming with happy crescent eyes, two raised cheering pebble arms, and a cheerful pastel rainbow arc above his explorer hat (Calm Mode static finale).",
+      "sha256": "6e8f11a5cb2f14f476fa3ccd5fdd407f524eec7592b5b40215d31b712bfaebc7"
+    },
+    "carrier": {
+      "path": "carrier.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1011,
+      "alt": "Warm amber sandstone and prehistoric fern fossil-tablet answer carrier.",
+      "sha256": "8d5501a0aa27de5011463749ba70e8b5cee92a2411182cc9c9b814b40c72511a"
+    },
+    "obstacle": {
+      "path": "obstacle.svg",
+      "mimeType": "image/svg+xml",
+      "width": 96,
+      "height": 96,
+      "bytes": 776,
+      "alt": "Playful bubbling warm-spring geyser puff obstacle (hidden in Calm Mode).",
+      "sha256": "159ea29388bdc782f770120637126951c4c125835ce2c53d088478ade4a55f6c"
+    },
+    "trophyBadge": {
+      "path": "trophy-badge.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 992,
+      "alt": "Golden Dino Valley Fossil Run Stage 3 champion ammonite-spiral medallion.",
+      "sha256": "93fffacc094693f2b1fe43cc5285878af686a9a22ce338b529fdd5dccbbeb3de"
+    }
+  }
+}

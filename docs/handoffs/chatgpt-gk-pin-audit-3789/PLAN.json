@@ -1,0 +1,2758 @@
+{
+  "format": 1,
+  "purpose": "Offline scenario only. No pin is approved. Keep this plan and all referenced banks private.",
+  "apply": false,
+  "request": 3789,
+  "mapClock": 3793,
+  "roots": {
+    "authorRoot": "~/.local/share/concierge/gekeducation-orchestrator",
+    "checkoutRoot": "~/Desktop/gekeducation"
+  },
+  "map": {
+    "checkoutPath": "docs/handoffs/ag-gk-games-batch-1/GRADE_K_GAME_MAP.json",
+    "sha256": "d7b2dca4f756ccce95acc9f71fe6b7f1a2ce7b660b93f7adbf745645a5a75fe9",
+    "matches": 32,
+    "provisional": 30,
+    "scope": "docs/handoffs/chatgpt-gk-ss-scope/candidate/content/curriculum/grade-k/social-studies-scope.json",
+    "scopeSha256": "8c71ddf41ec8774b5b1f3b446255e4a8ddc3cf99dbc9dfe2b1792e2e4709bd2b",
+    "provisionalRule": "Only for shadow testing. Traverse the Social Studies scope by map and lesson in file order, zero based modulo six in bundle array order. Discard these guesses when an authoritative row appears. Fail closed on any missing or ambiguous match."
+  },
+  "sources": [
+    {
+      "index": "docs/handoffs/chatgpt-gk-ela-materials-3666/INDEX.md",
+      "sha256": "6f513385e7d8309e034e53e718c6cca928b413a8b551c6c0fdd8813c1eac4137",
+      "standards": "docs/handoffs/chatgpt-gk-ela-scope/candidate/inputs/standards/grade-k/ela-standards.json",
+      "standardsSha256": "623642dbc4427887a65230fa02fe08d37e7a3e0a89b223c2a8567a96db9daf17"
+    },
+    {
+      "index": "docs/handoffs/chatgpt-gk-ss-materials-3783/INDEX.md",
+      "sha256": "7c1966fec7161daa306511ea69ff452b838f0e0a701ce52362d47ad507140fc0",
+      "standards": "docs/handoffs/chatgpt-gk-ss-scope/candidate/inputs/standards/grade-k/social-studies-standards.json",
+      "standardsSha256": "b8ca07668bfdce89e9d05a9a567cd3c70db3fa8a786cbe7fbdd3f06081c8d319"
+    }
+  ],
+  "bundles": [
+    {
+      "checkoutDir": "docs/handoffs/ag-gk-games-batch-1/content/games/k-garden-seed-counter/1",
+      "bundleId": "k-garden-seed-counter",
+      "mappedEla": 6,
+      "provisionalSS": 5,
+      "mapManifestSha256": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "shadowManifestSha256": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "audio": "optional",
+      "independentlyClearedHash": null,
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-garden-seed-counter",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "checkoutDir": "docs/handoffs/ag-gk-games-batch-1/content/games/k-story-train-station/1",
+      "bundleId": "k-story-train-station",
+      "mappedEla": 6,
+      "provisionalSS": 5,
+      "mapManifestSha256": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "shadowManifestSha256": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "audio": "optional",
+      "independentlyClearedHash": null,
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-story-train-station",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "checkoutDir": "docs/handoffs/ag-gk-games-batch-1/content/games/k-skyline-star-sorter/1",
+      "bundleId": "k-skyline-star-sorter",
+      "mappedEla": 5,
+      "provisionalSS": 5,
+      "mapManifestSha256": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "shadowManifestSha256": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "audio": "optional",
+      "independentlyClearedHash": null,
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-skyline-star-sorter",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "checkoutDir": "docs/handoffs/codex-gk-games-batch-1/content/games/k-train-car-builder/1",
+      "bundleId": "k-train-car-builder",
+      "mappedEla": 5,
+      "provisionalSS": 5,
+      "mapManifestSha256": null,
+      "shadowManifestSha256": "90422425349c653f2df340922154a0bde0512c24f09309d8b55bff571e59d0cd",
+      "audio": "none",
+      "independentlyClearedHash": null,
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-train-car-builder",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "checkoutDir": "docs/handoffs/codex-gk-games-batch-1/content/games/k-reef-treasure-dive/1",
+      "bundleId": "k-reef-treasure-dive",
+      "mappedEla": 5,
+      "provisionalSS": 5,
+      "mapManifestSha256": null,
+      "shadowManifestSha256": "87bf26a05138c68edf11abf6b392f998cd4b4d773d39e77dce2f77283d281dee",
+      "audio": "none",
+      "independentlyClearedHash": null,
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-reef-treasure-dive",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    },
+    {
+      "checkoutDir": "docs/handoffs/codex-gk-games-batch-1/content/games/k-rocket-star-hop/1",
+      "bundleId": "k-rocket-star-hop",
+      "mappedEla": 5,
+      "provisionalSS": 5,
+      "mapManifestSha256": null,
+      "shadowManifestSha256": "c62ab578e750e210efca4780d08eec90af68891eb7904624908d93e60f472c5b",
+      "audio": "none",
+      "independentlyClearedHash": null,
+      "apply": false,
+      "gameTemplate": {
+        "bundleId": "k-rocket-star-hop",
+        "version": 1,
+        "manifestSha256": null,
+        "itemTypes": [
+          "choose-one",
+          "number-entry"
+        ],
+        "roles": [
+          "tutorial",
+          "main",
+          "bonus",
+          "boss"
+        ]
+      }
+    }
+  ],
+  "poolRule": "Source names in poolSources are sorted. Copy their member ID lists in original order into fresh practice-1 to practice-N respectively. Never reuse a source name or any scored pool. Insert only the 12 practice questions and their matching private key entries in an isolated candidate. Do not copy the private bank, status, cues, written work or parent material into a player payload.",
+  "stageTemplates": {
+    "2": [
+      {
+        "name": "practice",
+        "segments": [
+          {
+            "role": "tutorial",
+            "draw": {
+              "pool": "practice-1",
+              "count": 1
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "pool": "practice-1",
+              "count": 3
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "pool": "practice-2",
+              "count": 2
+            }
+          },
+          {
+            "role": "boss",
+            "draw": {
+              "pool": "practice-2",
+              "count": 2
+            }
+          }
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "practice",
+        "segments": [
+          {
+            "role": "tutorial",
+            "draw": {
+              "pool": "practice-1",
+              "count": 1
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "pool": "practice-1",
+              "count": 1
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "pool": "practice-2",
+              "count": 2
+            }
+          },
+          {
+            "role": "main",
+            "draw": {
+              "pool": "practice-3",
+              "count": 2
+            }
+          },
+          {
+            "role": "boss",
+            "draw": {
+              "pool": "practice-4",
+              "count": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "checker": "gek-lesson-check/3",
+    "rules": 48,
+    "seeds": "shadow-3789-0 through shadow-3789-63",
+    "sittingsPerSeed": 3,
+    "allTwelveReachedEachLesson": true,
+    "exactRepeatPromptAndChoicesAgainstOriginal": 0,
+    "totals": {
+      "all": {
+        "practice": {
+          "total": 744,
+          "types": {
+            "choose-one": 744
+          },
+          "unsupported": 0,
+          "figures": 0,
+          "numberPictures": 0,
+          "invalidData": 0,
+          "overLimit": 0,
+          "maxPrompt": 162,
+          "maxAnswer": 36,
+          "maxLabel": 36,
+          "maxChoices": 3,
+          "marks": 2232,
+          "invalidKeys": 0
+        },
+        "heldout": {
+          "total": 1488,
+          "types": {
+            "choose-one": 1488
+          },
+          "unsupported": 0,
+          "figures": 0,
+          "numberPictures": 0,
+          "invalidData": 0,
+          "overLimit": 0,
+          "maxPrompt": 190,
+          "maxAnswer": 44,
+          "maxLabel": 44,
+          "maxChoices": 4,
+          "marks": 4476,
+          "invalidKeys": 0
+        }
+      },
+      "ela": {
+        "practice": {
+          "total": 384,
+          "types": {
+            "choose-one": 384
+          },
+          "unsupported": 0,
+          "figures": 0,
+          "numberPictures": 0,
+          "invalidData": 0,
+          "overLimit": 0,
+          "maxPrompt": 115,
+          "maxAnswer": 36,
+          "maxLabel": 36,
+          "maxChoices": 3,
+          "marks": 1152,
+          "invalidKeys": 0
+        },
+        "heldout": {
+          "total": 768,
+          "types": {
+            "choose-one": 768
+          },
+          "unsupported": 0,
+          "figures": 0,
+          "numberPictures": 0,
+          "invalidData": 0,
+          "overLimit": 0,
+          "maxPrompt": 190,
+          "maxAnswer": 41,
+          "maxLabel": 41,
+          "maxChoices": 4,
+          "marks": 2316,
+          "invalidKeys": 0
+        }
+      },
+      "socialStudies": {
+        "practice": {
+          "total": 360,
+          "types": {
+            "choose-one": 360
+          },
+          "unsupported": 0,
+          "figures": 0,
+          "numberPictures": 0,
+          "invalidData": 0,
+          "overLimit": 0,
+          "maxPrompt": 162,
+          "maxAnswer": 35,
+          "maxLabel": 35,
+          "maxChoices": 3,
+          "marks": 1080,
+          "invalidKeys": 0
+        },
+        "heldout": {
+          "total": 720,
+          "types": {
+            "choose-one": 720
+          },
+          "unsupported": 0,
+          "figures": 0,
+          "numberPictures": 0,
+          "invalidData": 0,
+          "overLimit": 0,
+          "maxPrompt": 162,
+          "maxAnswer": 44,
+          "maxLabel": 44,
+          "maxChoices": 3,
+          "marks": 2160,
+          "invalidKeys": 0
+        }
+      }
+    },
+    "sittingsTestedPerLesson": 192
+  },
+  "lessons": [
+    {
+      "lessonId": "grade-k/ela/m1-l01",
+      "reviewClock": 3647,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/candidate/content/lessons/grade-k/ela/m1-l01/v1",
+      "sourceIdentity": "1a09da03856ab2a66c4f4befd2f9074d34023e5f2a4db700e1d278fce810cd6b",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/private-practice/m1-l01.json",
+      "practiceSha256": "2133d4fa9504f7f4e6382d44f491b3f3238c3a634098e78fe51871387b4c52ea",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "4",
+      "poolSources": [
+        "letters",
+        "meaning",
+        "parts",
+        "words"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 95,
+        "maxLabel": 17,
+        "maxAnswer": 13,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 93,
+        "maxLabel": 17,
+        "maxAnswer": 13,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l02",
+      "reviewClock": 3620,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-batch-1/candidate/content/lessons/grade-k/ela/m1-l02/v1",
+      "sourceIdentity": "953dbcc24b7786a7651654925b5292589c56c157f2c5ac2fd9c626cafd91ecb2",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-batch-1/private-practice/m1-l02.json",
+      "practiceSha256": "cbe54782f78ac989d18bf97b00d7414c393af03ce6011c455817e38547666232",
+      "bundleId": "k-story-train-station",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "4",
+      "poolSources": [
+        "along",
+        "edges",
+        "taps",
+        "turns"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 82,
+        "maxLabel": 7,
+        "maxAnswer": 6,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 80,
+        "maxLabel": 7,
+        "maxAnswer": 7,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l03",
+      "reviewClock": 3620,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-batch-1/candidate/content/lessons/grade-k/ela/m1-l03/v1",
+      "sourceIdentity": "43be0c501f818232bf86930d784e22edf51c1fc8d359a4f6fce7a4901775531d",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-batch-1/private-practice/m1-l03.json",
+      "practiceSha256": "06072e4fe3e6df257b4e3626e500fc50e6e38f1141a2fa46739f7abb88b7835c",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "4",
+      "poolSources": [
+        "different",
+        "lower",
+        "pairs",
+        "upper"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Keep letter forms visible.",
+      "exercise": {
+        "maxPrompt": 67,
+        "maxLabel": 3,
+        "maxAnswer": 3,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 67,
+        "maxLabel": 3,
+        "maxAnswer": 3,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l04",
+      "reviewClock": 3647,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/candidate/content/lessons/grade-k/ela/m1-l04/v1",
+      "sourceIdentity": "b09c414e770b6fd96623b1bea82aebbd8226c2a96edefde1b364d091c00777bd",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/private-practice/m1-l04.json",
+      "practiceSha256": "d8740ee86aad349df5345e6ec0f4578468cbeee85e139746a8312b45bf7dd591",
+      "bundleId": "k-train-car-builder",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "hidden-oral"
+      ],
+      "template": "4",
+      "poolSources": [
+        "beats",
+        "blend",
+        "first",
+        "rhyme"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 53,
+        "maxLabel": 9,
+        "maxAnswer": 9,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 54,
+        "maxLabel": 10,
+        "maxAnswer": 10,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l05",
+      "reviewClock": 3647,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/candidate/content/lessons/grade-k/ela/m1-l05/v1",
+      "sourceIdentity": "f6567342955f0a87ca4f049d6bbba1f817a4675f76a0eed0035a992331dd52e1",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/private-practice/m1-l05.json",
+      "practiceSha256": "470f97be0013c5daaf187a1c719626131f791cc37df0c90f77be7eee2c98acca",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "hidden-oral"
+      ],
+      "template": "4",
+      "poolSources": [
+        "blend",
+        "edges",
+        "middle",
+        "split"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 50,
+        "maxLabel": 4,
+        "maxAnswer": 4,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 50,
+        "maxLabel": 5,
+        "maxAnswer": 4,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l06",
+      "reviewClock": 3620,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-batch-2/candidate/content/lessons/grade-k/ela/m1-l06/v1",
+      "sourceIdentity": "bac9d7a6efd0f28912b356da055a4352586be6648a617ea170d0e0834ee75b13",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-private-3620/m1-l06.json",
+      "practiceSha256": "c6b8f85bf14001da717d922ea06b0425097b24d9380c369deece588d4a9dcf62",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "hidden-oral"
+      ],
+      "template": "4",
+      "poolSources": [
+        "back",
+        "blend",
+        "front",
+        "split"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 59,
+        "maxLabel": 4,
+        "maxAnswer": 4,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 60,
+        "maxLabel": 5,
+        "maxAnswer": 4,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l07",
+      "reviewClock": 3647,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/candidate/content/lessons/grade-k/ela/m1-l07/v1",
+      "sourceIdentity": "113eb55c953933a816e20f4f6dafe5bc73dc125089c982b3fa01f8a21d5dddbd",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-3620-freeze-2/private-practice/m1-l07.json",
+      "practiceSha256": "c42ceceadc1b21de347fc050e1e4f7e545e6629eda51851e1b97f49b1f151fa2",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "4",
+      "poolSources": [
+        "ends",
+        "inside",
+        "lines",
+        "location"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Preserve read-aloud support and a neutral voice.",
+      "exercise": {
+        "maxPrompt": 100,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 98,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l08",
+      "reviewClock": 3620,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m1-batch-2/candidate/content/lessons/grade-k/ela/m1-l08/v1",
+      "sourceIdentity": "a907a52114562051884e960ec7bb73d1b4412596cc0585835840c8115479071d",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m1-private-3620/m1-l08.json",
+      "practiceSha256": "972c326e81939df83fdd09a2bf0aa0a8096fe3766ba20988f18b0b46d1efd279",
+      "bundleId": "k-story-train-station",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "4",
+      "poolSources": [
+        "letters",
+        "print",
+        "room",
+        "vowels"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 83,
+        "maxLabel": 25,
+        "maxAnswer": 22,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 65,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l01",
+      "reviewClock": 3648,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-3635-freeze-2/candidate/content/lessons/grade-k/ela/m2-l01/v1",
+      "sourceIdentity": "5eed306dccadf1020d77d6eebdd2d37bed6de9ede5eaa641e1bbbbae9dd1d5ff",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-3635-freeze-2/private-practice/m2-l01.json",
+      "practiceSha256": "243483a4b98133378ceec302f5068c2965038f7e6306f3717741f07bff88f6b4",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "letter",
+        "sound"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "exercise": {
+        "maxPrompt": 61,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 63,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l02",
+      "reviewClock": 3648,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-3635-freeze-2/candidate/content/lessons/grade-k/ela/m2-l02/v1",
+      "sourceIdentity": "5f763b125dda21315a749745887c063a3ff66f4778aa38a394c245183bdb050b",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-3635-freeze-2/private-practice/m2-l02.json",
+      "practiceSha256": "006e5c6d7c45a1d007c2afa7fa983ee858ec217647ee561e17bbbc982da5bd0d",
+      "bundleId": "k-train-car-builder",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "match",
+        "vowel"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "exercise": {
+        "maxPrompt": 46,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 46,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l03",
+      "reviewClock": 3648,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-3635-freeze-2/candidate/content/lessons/grade-k/ela/m2-l03/v1",
+      "sourceIdentity": "ceaa1499a4b1644b88680661432fada220280e0634eb0f0a7d092974437e49bd",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-3635-freeze-2/private-practice/m2-l03.json",
+      "practiceSha256": "d2a7cc9de2ed4c855c05de94f6ef1d5380d322401e9153b088af7da83af62eb1",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "build",
+        "read"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "safeguard": "Read the private cue only. Keep options visible for independent reading.",
+      "exercise": {
+        "maxPrompt": 53,
+        "maxLabel": 3,
+        "maxAnswer": 3,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 53,
+        "maxLabel": 3,
+        "maxAnswer": 3,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l04",
+      "reviewClock": 3635,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-batch-1/candidate/content/lessons/grade-k/ela/m2-l04/v1",
+      "sourceIdentity": "48c4c9c854541682530d4d44d1f0e3365485307f92f1d3eca857cd33bc32e684",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-batch-1/private-practice/m2-l04.json",
+      "practiceSha256": "eb18c9fbc9e28dfe2f95196cc6c16f33d2c40aa1430aa728c43f97e203b07ae2",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "card",
+        "line"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "safeguard": "Read the private cue only. Keep options visible for independent reading.",
+      "exercise": {
+        "maxPrompt": 48,
+        "maxLabel": 13,
+        "maxAnswer": 13,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 48,
+        "maxLabel": 13,
+        "maxAnswer": 13,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l05",
+      "reviewClock": 3638,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-batch-2/candidate/content/lessons/grade-k/ela/m2-l05/v1",
+      "sourceIdentity": "041bfdb579d319c665a20fa2d79e1f23def9db73834c8d7888395de4b7a9ea58",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-batch-2/private-practice/m2-l05.json",
+      "practiceSha256": "9e747c003dac1d1d534edf322dad72babfe9e0cf89cc5761b2a0f1688fb0ec63",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "clue",
+        "maker"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Use actual drawings for the separate demonstration.",
+      "exercise": {
+        "maxPrompt": 104,
+        "maxLabel": 7,
+        "maxAnswer": 7,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 103,
+        "maxLabel": 7,
+        "maxAnswer": 7,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l06",
+      "reviewClock": 3649,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-3638-freeze-2/candidate/content/lessons/grade-k/ela/m2-l06/v1",
+      "sourceIdentity": "1404fbcfc90269ad6fc673b05b535c95266d9a54a8d30f42321f7f53c73354c6",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-3638-freeze-2/private-practice/m2-l06.json",
+      "practiceSha256": "b9e5a7eb04e5a430508fb6276f6bc2d4f142790ff3a70db35e951f3b38e044e7",
+      "bundleId": "k-story-train-station",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "person",
+        "story"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 104,
+        "maxLabel": 16,
+        "maxAnswer": 15,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 98,
+        "maxLabel": 15,
+        "maxAnswer": 12,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l07",
+      "reviewClock": 3649,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-3638-freeze-2/candidate/content/lessons/grade-k/ela/m2-l07/v1",
+      "sourceIdentity": "d10e0cc273053dc41d5879db30b7b3e4c81e2dcfa7984e53f0f83783546c1ba1",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-3638-freeze-2/private-practice/m2-l07.json",
+      "practiceSha256": "5302069c8c1d4c6f741f0ad9f6a36115bf39024aa676abfc9ab767a92f3c2913",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "effect",
+        "word"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 69,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 83,
+        "maxLabel": 17,
+        "maxAnswer": 12,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l08",
+      "reviewClock": 3649,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m2-3638-freeze-2/candidate/content/lessons/grade-k/ela/m2-l08/v1",
+      "sourceIdentity": "007b51798f5d1ec63e3e687a208e8a759cf92827a7254012702b7ed0603408cd",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m2-3638-freeze-2/private-practice/m2-l08.json",
+      "practiceSha256": "6e0b3b07215a0713ab302b56c8f155e238c447fc39901572409c40e8aa0b07f5",
+      "bundleId": "k-train-car-builder",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "compare",
+        "contrast"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 101,
+        "maxLabel": 13,
+        "maxAnswer": 13,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 99,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l01",
+      "reviewClock": 3652,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-batch-1/candidate/content/lessons/grade-k/ela/m3-l01/v1",
+      "sourceIdentity": "285d774633e5842d70b52e59180ef93fcd00882e3bc220fbf7663392925121e5",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-batch-1/private-practice/m3-l01.json",
+      "practiceSha256": "653ff2d5838e64758e7f1831407bc4ac6f877325a22626c47c961353aec78bba",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "label",
+        "member"
+      ],
+      "observedMission": false,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 63,
+        "maxLabel": 15,
+        "maxAnswer": 15,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 64,
+        "maxLabel": 16,
+        "maxAnswer": 16,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l02",
+      "reviewClock": 3652,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-batch-1/candidate/content/lessons/grade-k/ela/m3-l02/v1",
+      "sourceIdentity": "3b800f00d275772f6adf7e4ba0acf05bedfa6e6101dbab4eb69697f3244292f6",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-batch-1/private-practice/m3-l02.json",
+      "practiceSha256": "da4bf4f100f3e8cd1cfb33781713d9ca8585201f8d3c97799775c231ce76751b",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "ask",
+        "meaning"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 94,
+        "maxLabel": 24,
+        "maxAnswer": 24,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 97,
+        "maxLabel": 24,
+        "maxAnswer": 24,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l03",
+      "reviewClock": 3660,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-3652-freeze-2/candidate/content/lessons/grade-k/ela/m3-l03/v1",
+      "sourceIdentity": "4b5f55e57906620dbcb8aff1d3fe8c9cdc63b409d36a8eea3d6860ba1491d578",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-3652-freeze-2/private-practice/m3-l03.json",
+      "practiceSha256": "9b4c80016d93a51f9b603d6e850d240f816f02a6638911d9a45176dc1493be83",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "check",
+        "predict"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Use actual drawings for the separate demonstration.",
+      "exercise": {
+        "maxPrompt": 106,
+        "maxLabel": 25,
+        "maxAnswer": 25,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 104,
+        "maxLabel": 25,
+        "maxAnswer": 22,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l04",
+      "reviewClock": 3660,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-3652-freeze-2/candidate/content/lessons/grade-k/ela/m3-l04/v1",
+      "sourceIdentity": "12415253ec966c804ffbd52c13bb4f972b5b8620282a5841ea4578c19e60152b",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-3652-freeze-2/private-practice/m3-l04.json",
+      "practiceSha256": "5b9c1cc090d16b87f90772cbcfeff600cbe4d261b1d4ae096e3faa4b2b4cdf40",
+      "bundleId": "k-story-train-station",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "detail",
+        "topic"
+      ],
+      "observedMission": false,
+      "privateCues": 0,
+      "safeguard": "The four-choice report cards are scored checks only. Keep all four accessible.",
+      "exercise": {
+        "maxPrompt": 78,
+        "maxLabel": 6,
+        "maxAnswer": 5,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 190,
+        "maxLabel": 41,
+        "maxAnswer": 41,
+        "maxChoices": 4,
+        "marks": 84
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l05",
+      "reviewClock": 3653,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/candidate/content/lessons/grade-k/ela/m3-l05/v1",
+      "sourceIdentity": "3a17845ec5bc4c4565faa559ec4ba850a2c9a6b95e9d5a7a5035eca5fcbd3fa3",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-private-3653/m3-l05.json",
+      "practiceSha256": "78b71c4aef7282e91b29d2f1d5364009731068dd21a3900a927748b5f86d64ec",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "claim",
+        "test"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 71,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 71,
+        "maxLabel": 16,
+        "maxAnswer": 16,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l06",
+      "reviewClock": 3653,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/candidate/content/lessons/grade-k/ela/m3-l06/v1",
+      "sourceIdentity": "17d52f175b9651519961a95be39178ec8ff7693eeb565fd86302c5218ce0ef32",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/private-practice/m3-l06.json",
+      "practiceSha256": "c5163304abaf82b0bf01707052326f44ecddf4e7fcb05347ea9c798da3cf7bd1",
+      "bundleId": "k-train-car-builder",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "object",
+        "place"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "safeguard": "Keep the passage hidden and collect independent recall first.",
+      "exercise": {
+        "maxPrompt": 32,
+        "maxLabel": 6,
+        "maxAnswer": 6,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 33,
+        "maxLabel": 6,
+        "maxAnswer": 5,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l07",
+      "reviewClock": 3653,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/candidate/content/lessons/grade-k/ela/m3-l07/v1",
+      "sourceIdentity": "8a3f7484f6b47e209ca60d15a5454d8aa25feb5b65ef18e3ab172a71c6d811bc",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/private-practice/m3-l07.json",
+      "practiceSha256": "8daac134ea9b798f542685a28fa796a94ba70c0efb2a4c46fcd42f56e1c01001",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "event",
+        "setting"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "safeguard": "Keep the passage hidden and collect independent recall first.",
+      "exercise": {
+        "maxPrompt": 38,
+        "maxLabel": 19,
+        "maxAnswer": 16,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 38,
+        "maxLabel": 19,
+        "maxAnswer": 19,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l08",
+      "reviewClock": 3653,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/candidate/content/lessons/grade-k/ela/m3-l08/v1",
+      "sourceIdentity": "b33557488f815b4cb1b105f54ee61a811e40746ad1ce1bdbee602ae1bf076bc0",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m3-batch-2/private-practice/m3-l08.json",
+      "practiceSha256": "ea86c7e437dc67eca788ab224b887a54fe7fefa3d858adf79a903fe46240b856",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "private-adult-cues"
+      ],
+      "template": "2",
+      "poolSources": [
+        "fact",
+        "subject"
+      ],
+      "observedMission": true,
+      "privateCues": 12,
+      "safeguard": "Keep the passage hidden and collect independent recall first.",
+      "exercise": {
+        "maxPrompt": 47,
+        "maxLabel": 12,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 47,
+        "maxLabel": 13,
+        "maxAnswer": 13,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l01",
+      "reviewClock": 3657,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-batch-1/candidate/content/lessons/grade-k/ela/m4-l01/v1",
+      "sourceIdentity": "19ede2ea356e90826f877e159e102ce9277ecc7dc48dc9798a9bfdb4c6bcab04",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-batch-1/private-practice/m4-l01.json",
+      "practiceSha256": "d88e359e40dd8ee7e56020509d44bb76683f361b62d997051e89c846622f4e82",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "print",
+        "talk"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 73,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 73,
+        "maxLabel": 12,
+        "maxAnswer": 12,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l02",
+      "reviewClock": 3663,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-3657-freeze-2/candidate/content/lessons/grade-k/ela/m4-l02/v1",
+      "sourceIdentity": "778f4624964edd540d23f10b1d03e602ed60e35fce45e3203ad6ac9db6fea2ec",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-3657-freeze-2/private-practice/m4-l02.json",
+      "practiceSha256": "cc432416d899fbc273be26ca348010f4f3fd595c60e8f08938085f2f8f4bb456",
+      "bundleId": "k-story-train-station",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "term",
+        "use"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 91,
+        "maxLabel": 36,
+        "maxAnswer": 36,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 94,
+        "maxLabel": 30,
+        "maxAnswer": 30,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l03",
+      "reviewClock": 3657,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-batch-1/candidate/content/lessons/grade-k/ela/m4-l03/v1",
+      "sourceIdentity": "d323de36ae74d570d536ecefa0020f0b414063c2b2e500b04625e5a7159e09bc",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-batch-1/private-practice/m4-l03.json",
+      "practiceSha256": "732150cc8fa0791982304b7e0b6a6718131a192e06fef8c947257cd10657e560",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "order",
+        "sequence"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 89,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 98,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l04",
+      "reviewClock": 3657,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-batch-1/candidate/content/lessons/grade-k/ela/m4-l04/v1",
+      "sourceIdentity": "081b8962497ebc5becafb4b6b097a4afa705520494ea11a5a76ebdd7245f1eb5",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-batch-1/private-practice/m4-l04.json",
+      "practiceSha256": "8f80e0722da6861cab993197b84bd04de3271483989d5df15f118f8a1f94ba0f",
+      "bundleId": "k-train-car-builder",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "view",
+        "why"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 115,
+        "maxLabel": 15,
+        "maxAnswer": 15,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 118,
+        "maxLabel": 15,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l05",
+      "reviewClock": 3658,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-batch-2/candidate/content/lessons/grade-k/ela/m4-l05/v1",
+      "sourceIdentity": "55175f20eeaf92aa026fc46eb236672f342dbdb6b101181049296a50fe779c96",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-batch-2/private-practice/m4-l05.json",
+      "practiceSha256": "6b2ef95dcaa958e547e11beecbb206ccdab1e4e116bc29ff0d9cd44614d57430",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "card",
+        "source"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 78,
+        "maxLabel": 19,
+        "maxAnswer": 19,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 79,
+        "maxLabel": 19,
+        "maxAnswer": 19,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l06",
+      "reviewClock": 3663,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-3657-freeze-2/candidate/content/lessons/grade-k/ela/m4-l06/v1",
+      "sourceIdentity": "1a8219c9f5bbb8561852fa2ef6599022161d945c6f7809c49451156d6b76ba05",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-3657-freeze-2/private-practice/m4-l06.json",
+      "practiceSha256": "5228c4174a410100b83a4dc2d10ce7150cbaf427cfd4b402d1ecdab28adf2a12",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "change",
+        "job"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 101,
+        "maxLabel": 23,
+        "maxAnswer": 21,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 109,
+        "maxLabel": 24,
+        "maxAnswer": 22,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l07",
+      "reviewClock": 3666,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-3663-freeze-3/candidate/content/lessons/grade-k/ela/m4-l07/v1",
+      "sourceIdentity": "26af283515ac6260665563296b02aecb22d7d91bb2712d247bbd778e1be064b5",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-3663-freeze-3/private-practice/m4-l07.json",
+      "practiceSha256": "41d82d3d9d7521ae7e2322e57219edf19b6741fdf69ff69bb3b3e96ca01deac6",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "notice",
+        "select"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 93,
+        "maxLabel": 28,
+        "maxAnswer": 25,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 92,
+        "maxLabel": 24,
+        "maxAnswer": 24,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l08",
+      "reviewClock": 3666,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ela-m4-3663-freeze-3/candidate/content/lessons/grade-k/ela/m4-l08/v1",
+      "sourceIdentity": "dd2d4c529266786fbc9d11f946dfdd420ced4fcff60f9f3ca0f5619fdb908a55",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ela-m4-3663-freeze-3/private-practice/m4-l08.json",
+      "practiceSha256": "4796229c2916223765f9a144b659567cf1e9439b72db57c07ef43b423054d8d8",
+      "bundleId": "k-story-train-station",
+      "mapping": "#3793",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access"
+      ],
+      "template": "2",
+      "poolSources": [
+        "listen",
+        "tell"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 87,
+        "maxLabel": 28,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 90,
+        "maxLabel": 28,
+        "maxAnswer": 27,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l01",
+      "reviewClock": 3742,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/candidate/content/lessons/grade-k/social-studies/m1-l01/v1",
+      "sourceIdentity": "4f74924175a5321d342bb2eee2939518a837cd33978484583c5f648edf69a007",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/private-practice/m1-l01.json",
+      "practiceSha256": "4dd79041563fa45ccef196558ba00e4f663780b79630ee6f8f7ce3cf434bef4d",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "jobs",
+        "tools"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 79,
+        "maxLabel": 12,
+        "maxAnswer": 12,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 84,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l02",
+      "reviewClock": 3742,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/candidate/content/lessons/grade-k/social-studies/m1-l02/v1",
+      "sourceIdentity": "465f84953d28ce43321bf96c411e82a6b0460372f2ce920117cd66fa5f578d9f",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/private-practice/m1-l02.json",
+      "practiceSha256": "412a58e99b319c39e9fa5d88b77707f31be1055ba10cba8e55aefaa4ebd9e452",
+      "bundleId": "k-story-train-station",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "needs",
+        "wants"
+      ],
+      "observedMission": false,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 97,
+        "maxLabel": 19,
+        "maxAnswer": 19,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 119,
+        "maxLabel": 16,
+        "maxAnswer": 16,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l03",
+      "reviewClock": 3742,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/candidate/content/lessons/grade-k/social-studies/m1-l03/v1",
+      "sourceIdentity": "8f1d0897290d8693059cdd633bcf8596485cabc0dceacd724c3e007d93fb1933",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/private-practice/m1-l03.json",
+      "practiceSha256": "2889c7aa7942878a14b74a59cb20f8771b852a00d3a4a595d11a1d02c05aaf1b",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "forms",
+        "sort"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 73,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 78,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l04",
+      "reviewClock": 3742,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/candidate/content/lessons/grade-k/social-studies/m1-l04/v1",
+      "sourceIdentity": "297285f0ce4c71c848b9368b4ea727cc6cce0bb8724dbe157c6aa187ae254350",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-1/private-practice/m1-l04.json",
+      "practiceSha256": "ca0008b5d43c9100741417367e282a619d4d4c33fc026ee29037b64051f12043",
+      "bundleId": "k-train-car-builder",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "earn",
+        "use"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 88,
+        "maxLabel": 10,
+        "maxAnswer": 10,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 98,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l05",
+      "reviewClock": 3743,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-2/candidate/content/lessons/grade-k/social-studies/m1-l05/v1",
+      "sourceIdentity": "478f6118b3112f85ebe4f82185f65e38e643264c977b81c69ed544a35aa34044",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-2/private-practice/m1-l05.json",
+      "practiceSha256": "2fd6f7230bcc9275f7dc217a19913d1b7212ef57f180098fdc3c0d72ecd43744",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "missing",
+        "purpose"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 80,
+        "maxLabel": 16,
+        "maxAnswer": 16,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 100,
+        "maxLabel": 25,
+        "maxAnswer": 25,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l06",
+      "reviewClock": 3747,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m1-l06/v1",
+      "sourceIdentity": "c0e9ca0afeb40ffbfbc0834e55be3ca1dc6fad65fa637bc2882f342ae83e736d",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-2-r1/private-practice/m1-l06.json",
+      "practiceSha256": "f6020a1d3544896ad7e9deb5b4dd4b93a2c73ccbe8923419a009c00f39436c4f",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "actions",
+        "roles"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 86,
+        "maxLabel": 17,
+        "maxAnswer": 17,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 107,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l07",
+      "reviewClock": 3747,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m1-l07/v1",
+      "sourceIdentity": "943d7a9cbf67b7f6f0d2ae47df20208235323070c9064524f8e35f604584a783",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-2-r1/private-practice/m1-l07.json",
+      "practiceSha256": "fc17113bc51fab370fef6a465e224c7d0a387c6b7ea6a4c2affc15a6ad9ebe95",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "conflict",
+        "repair"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 86,
+        "maxLabel": 19,
+        "maxAnswer": 19,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 110,
+        "maxLabel": 24,
+        "maxAnswer": 24,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m1-l08",
+      "reviewClock": 3747,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m1-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m1-l08/v1",
+      "sourceIdentity": "783b987c0fd3ea806151078401beb3d8db0df1e81bcb6410fa73d7bf79fd6d89",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m1-batch-2-r1/private-practice/m1-l08.json",
+      "practiceSha256": "bb8e785534484d51909130ca4dd950f03e3942ef8f95e0b10f723d4a81d3303a",
+      "bundleId": "k-story-train-station",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "decisions",
+        "methods"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Keep real group participation separate.",
+      "exercise": {
+        "maxPrompt": 94,
+        "maxLabel": 20,
+        "maxAnswer": 20,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 148,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l01",
+      "reviewClock": 3750,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-1/candidate/content/lessons/grade-k/social-studies/m2-l01/v1",
+      "sourceIdentity": "8caa7e420d5ba7c176c07cb33c80a7c3502622b11368c7115298096d3da377e8",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-1/private-practice/m2-l01.json",
+      "practiceSha256": "ee8a33193729613e297f24c6db13cad766095d565758e397f3478843952fb8fe",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "position",
+        "reverse"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 91,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 92,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l02",
+      "reviewClock": 3758,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-1-r1/candidate/content/lessons/grade-k/social-studies/m2-l02/v1",
+      "sourceIdentity": "6bbf19cb2ca748794ebf4246b601fa047bfdfb6a0d117be58e408ed2ff56f830",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-1-r1/private-practice/m2-l02.json",
+      "practiceSha256": "fa7d838c543587d4bedf3c3877ba8e8d290c633a6e83b1697c52cf5e25a1a9a1",
+      "bundleId": "k-train-car-builder",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "find",
+        "models"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 69,
+        "maxLabel": 17,
+        "maxAnswer": 17,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 132,
+        "maxLabel": 19,
+        "maxAnswer": 19,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l03",
+      "reviewClock": 3758,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-1-r1/candidate/content/lessons/grade-k/social-studies/m2-l03/v1",
+      "sourceIdentity": "a42a9dd762debb905a74233d0f3185e3e1355020eded62f0616c25d6b824ea72",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-1-r1/private-practice/m2-l03.json",
+      "practiceSha256": "3cd73db78bcc59a29210a359e715dc052f1076a13dfc90941d40ca40f7a7878f",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "points",
+        "turns"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 99,
+        "maxLabel": 5,
+        "maxAnswer": 5,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 91,
+        "maxLabel": 5,
+        "maxAnswer": 5,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l04",
+      "reviewClock": 3750,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-1/candidate/content/lessons/grade-k/social-studies/m2-l04/v1",
+      "sourceIdentity": "3e14c93f93781a3d06d996e3c0fac226da5466f729a042992887f4d892b70f21",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-1/private-practice/m2-l04.json",
+      "practiceSha256": "864c28905a9fa013daf691d74e8c755badb1065a185a980822bfea9fbd4c93b9",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "clues",
+        "shapes"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 67,
+        "maxLabel": 35,
+        "maxAnswer": 35,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 85,
+        "maxLabel": 31,
+        "maxAnswer": 31,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l05",
+      "reviewClock": 3756,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-2/candidate/content/lessons/grade-k/social-studies/m2-l05/v1",
+      "sourceIdentity": "17513715d329248276f01a89d3c8ef9614c9f37bf6d521e000765ae384edcbd0",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-2/private-practice/m2-l05.json",
+      "practiceSha256": "da8b975ac70e4e7ddaeb23973f37947170f69e1a88634a6c9a1d6c36e4aaacbc",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "evidence",
+        "water"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 99,
+        "maxLabel": 35,
+        "maxAnswer": 35,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 87,
+        "maxLabel": 44,
+        "maxAnswer": 44,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l06",
+      "reviewClock": 3765,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m2-l06/v1",
+      "sourceIdentity": "4c513206cf8fccd72fcabec6fa74649ac87f602dc2bb89c92bbbdbbdbff4a3b3",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-2-r1/private-practice/m2-l06.json",
+      "practiceSha256": "8d79b081eb0d5a4f32469924042337908f7c8e43bd5fbd8cc5cd608eab0724aa",
+      "bundleId": "k-story-train-station",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "find",
+        "marks"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Observe use of a new key on both map and globe.",
+      "exercise": {
+        "maxPrompt": 93,
+        "maxLabel": 10,
+        "maxAnswer": 10,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 95,
+        "maxLabel": 10,
+        "maxAnswer": 10,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l07",
+      "reviewClock": 3765,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m2-l07/v1",
+      "sourceIdentity": "bbf918d3ff2944f929a4f39d5d77d2d138eac457b19f2817d74b311eed18037b",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-2-r1/private-practice/m2-l07.json",
+      "practiceSha256": "e5f3553474ff6dba2be13b0036715b72dba0b149a5ca7e668df514e2a9ecd30c",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "school",
+        "town"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 105,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 95,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m2-l08",
+      "reviewClock": 3765,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m2-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m2-l08/v1",
+      "sourceIdentity": "2cb73e47f0b47ae208421348b2e4018fb5be17ea3b998d0983294992f0158d6f",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m2-batch-2-r1/private-practice/m2-l08.json",
+      "practiceSha256": "d47cfc724ce2fcff3cd6ce70110f0e713629bc8e60b025266756f972c409bf5d",
+      "bundleId": "k-train-car-builder",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map",
+        "fiction-only"
+      ],
+      "template": "2",
+      "poolSources": [
+        "cards",
+        "parts"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Fictional choices only. Private caregiver recall stays offline without fields, scores or storage.",
+      "exercise": {
+        "maxPrompt": 55,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 77,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l01",
+      "reviewClock": 3764,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-1/candidate/content/lessons/grade-k/social-studies/m3-l01/v1",
+      "sourceIdentity": "593ba27ac3821958c63d9f656c3550ecd8b914e27380999c8fcbfc19b93f6e82",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-1/private-practice/m3-l01.json",
+      "practiceSha256": "b49c164822c83ecc863a68e0f1419efad818bbf499fc908acc02a79c751f6431",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "change",
+        "order"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 99,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 117,
+        "maxLabel": 14,
+        "maxAnswer": 14,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l02",
+      "reviewClock": 3774,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-1-r1/candidate/content/lessons/grade-k/social-studies/m3-l02/v1",
+      "sourceIdentity": "3d431b17a900b16b8b85e20c01603679d957e2fefde7347fc3bd7c4733753f96",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-1-r1/private-practice/m3-l02.json",
+      "practiceSha256": "307f385105ff1ef5c0c055ae4ac58204844b8c8da570e1d90f1d22a2e754af9c",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "build",
+        "read"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 77,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 79,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l03",
+      "reviewClock": 3764,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-1/candidate/content/lessons/grade-k/social-studies/m3-l03/v1",
+      "sourceIdentity": "01e8e031a35b7125452649d9897f6a098636134affff5f22a56ebe2cfcbeb5de",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-1/private-practice/m3-l03.json",
+      "practiceSha256": "93441e6598a8c71b2fe7521ac6e1e606191d53450418f9452c04792d30e5c8b8",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "week",
+        "year"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 67,
+        "maxLabel": 8,
+        "maxAnswer": 8,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 77,
+        "maxLabel": 9,
+        "maxAnswer": 9,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l04",
+      "reviewClock": 3764,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-1/candidate/content/lessons/grade-k/social-studies/m3-l04/v1",
+      "sourceIdentity": "ab73ddfd8ba1af40ca16cc5b22afd7c9f8a3a9eb4eae23b0707c6d615a2ee2b5",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-1/private-practice/m3-l04.json",
+      "practiceSha256": "82ae6760ba38be5585fd4738e33a4b84d8ee4ede9d707809422d0994879dac07",
+      "bundleId": "k-story-train-station",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "effects",
+        "seasons"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 76,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 79,
+        "maxLabel": 15,
+        "maxAnswer": 15,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l05",
+      "reviewClock": 3771,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-2/candidate/content/lessons/grade-k/social-studies/m3-l05/v1",
+      "sourceIdentity": "0b5a4b71bb9c28608cca4a441047e0f5d7f1abcda3f3af452d4f4831a0ef1329",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-2/private-practice/m3-l05.json",
+      "practiceSha256": "7ebd501d02e599d50343af4045903a95bc4182fef1e3539a839e154a4b980b59",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "maker",
+        "record"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 161,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 162,
+        "maxLabel": 11,
+        "maxAnswer": 11,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l06",
+      "reviewClock": 3782,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-2-r1/candidate/content/lessons/grade-k/social-studies/m3-l06/v1",
+      "sourceIdentity": "84fe6f3abeeb82cad210a69900fee13110fea1425bc8cf7310e78318059a9202",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-2-r1/private-practice/m3-l06.json",
+      "practiceSha256": "d99d241ef188fc6ed829418195b4fee9ad57f799379a348c7f1004935c086bcf",
+      "bundleId": "k-train-car-builder",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "compare",
+        "limits"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 162,
+        "maxLabel": 22,
+        "maxAnswer": 22,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 147,
+        "maxLabel": 22,
+        "maxAnswer": 22,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l07",
+      "reviewClock": 3771,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-2/candidate/content/lessons/grade-k/social-studies/m3-l07/v1",
+      "sourceIdentity": "fcdb357b9c8471afa6fc3c20bb48dec4fe515a17293f640b710bb0882659ecba",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-2/private-practice/m3-l07.json",
+      "practiceSha256": "0524ce190fb535d22ce7486a165f441dc1402b46fa64e29325d8113a5314ff34",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "reasons",
+        "stories"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 83,
+        "maxLabel": 17,
+        "maxAnswer": 17,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 79,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m3-l08",
+      "reviewClock": 3771,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m3-batch-2/candidate/content/lessons/grade-k/social-studies/m3-l08/v1",
+      "sourceIdentity": "6733ba8c10f6b7b675d4151866ad5205b96bcb17cd6b93817cdba34c73b6f25b",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m3-batch-2/private-practice/m3-l08.json",
+      "practiceSha256": "2743b7bcc2394e29122cb4b45859a23c9ede7ab7a1877071a413ff66ab44ba91",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "people",
+        "work"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 57,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 73,
+        "maxLabel": 33,
+        "maxAnswer": 33,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l01",
+      "reviewClock": 3780,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m4-batch-1/candidate/content/lessons/grade-k/social-studies/m4-l01/v1",
+      "sourceIdentity": "f7b87e41be361c83ff6c0f7e7cf6aa1acaf5b64da9e536aabd3098b131807137",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m4-batch-1/private-practice/m4-l01.json",
+      "practiceSha256": "b141264769d85249d1c29856a1fe3b9d5e8870577b8d09e7027752743b36b006",
+      "bundleId": "k-garden-seed-counter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "clues",
+        "symbols"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 52,
+        "maxLabel": 18,
+        "maxAnswer": 18,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 78,
+        "maxLabel": 28,
+        "maxAnswer": 28,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l02",
+      "reviewClock": 3780,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m4-batch-1/candidate/content/lessons/grade-k/social-studies/m4-l02/v1",
+      "sourceIdentity": "d1822e83452b836eb049313ba12351e0ab8003b8d6dd39a620ab6384f080adfe",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m4-batch-1/private-practice/m4-l02.json",
+      "practiceSha256": "ebe8754c80b0890eb43a22a50afc7b130bbe500ce2f097704ab692767f5d619e",
+      "bundleId": "k-story-train-station",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "connections",
+        "meaning"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 58,
+        "maxLabel": 32,
+        "maxAnswer": 32,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 72,
+        "maxLabel": 28,
+        "maxAnswer": 28,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l03",
+      "reviewClock": 3780,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m4-batch-1/candidate/content/lessons/grade-k/social-studies/m4-l03/v1",
+      "sourceIdentity": "ceeaf0547baf4a1160d99da116c34802863240666fb649b8e0236e83d005a2b1",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m4-batch-1/private-practice/m4-l03.json",
+      "practiceSha256": "33bb1f944783fb953e7b08587541726742b2dcb3e02273d47fe9fa65da497e14",
+      "bundleId": "k-skyline-star-sorter",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "features",
+        "identify"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 52,
+        "maxLabel": 24,
+        "maxAnswer": 24,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 68,
+        "maxLabel": 28,
+        "maxAnswer": 28,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l04",
+      "reviewClock": 3783,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m4-batch-2/candidate/content/lessons/grade-k/social-studies/m4-l04/v1",
+      "sourceIdentity": "134e4c10b19d6d2259e0ef807204f622645583f0867795f8456d686bfb4508dc",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m4-batch-2/private-practice/m4-l04.json",
+      "practiceSha256": "8c6f63331f4a9f6d81a05154cbd7ba58183b98d439c3475d9f7e52a7291d7c3c",
+      "bundleId": "k-train-car-builder",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "holidays",
+        "purpose"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 84,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 101,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l05",
+      "reviewClock": 3783,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m4-batch-2/candidate/content/lessons/grade-k/social-studies/m4-l05/v1",
+      "sourceIdentity": "2fb853b0a5edf1a3828c769c220c1e49b834166622d0392c1d613a2578d661b7",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m4-batch-2/private-practice/m4-l05.json",
+      "practiceSha256": "9cbc2b7c3a890bb8999953ed7f142dfefa6a22e794dea7f246edf95724f00e4b",
+      "bundleId": "k-reef-treasure-dive",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "compare",
+        "days"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "exercise": {
+        "maxPrompt": 81,
+        "maxLabel": 20,
+        "maxAnswer": 20,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 121,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    },
+    {
+      "lessonId": "grade-k/social-studies/m4-l06",
+      "reviewClock": 3783,
+      "sourceDir": "docs/handoffs/chatgpt-gk-ss-m4-batch-2/candidate/content/lessons/grade-k/social-studies/m4-l06/v1",
+      "sourceIdentity": "4c5407f721ab2ebbeb3413cc1c373bfa67132a68a4f1eed385d69efa35c5240d",
+      "practiceFile": "docs/handoffs/chatgpt-gk-ss-m4-batch-2/private-practice/m4-l06.json",
+      "practiceSha256": "9406ef37426c97e35dd32792f1f26387574c79196fac331861c334fb07b8252b",
+      "bundleId": "k-rocket-star-hop",
+      "mapping": "provisional",
+      "apply": false,
+      "holds": [
+        "independent-bundle-clearance",
+        "independent-lesson-pin-review",
+        "presentation-and-access",
+        "missing-SS-map"
+      ],
+      "template": "2",
+      "poolSources": [
+        "days",
+        "loyalty"
+      ],
+      "observedMission": true,
+      "privateCues": 0,
+      "safeguard": "Recognition and explanation only. No recitation, gesture or assent.",
+      "exercise": {
+        "maxPrompt": 72,
+        "maxLabel": 21,
+        "maxAnswer": 21,
+        "maxChoices": 3,
+        "marks": 36
+      },
+      "protected": {
+        "maxPrompt": 75,
+        "maxLabel": 26,
+        "maxAnswer": 26,
+        "maxChoices": 3,
+        "marks": 72
+      }
+    }
+  ]
+}

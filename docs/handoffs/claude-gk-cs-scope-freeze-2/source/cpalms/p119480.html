@@ -1,0 +1,264 @@
+
+<div class="standard-detail-header d-none">
+    <button class="btn" onclick="PreviewSliderBack()" aria-label="back">
+        <i class="fas fa-arrow-left fa-2x"></i>
+    </button>
+</div>
+<style type="text/css">
+    .accordion-title
+    {
+        border: none !important;
+        cursor: pointer
+    }
+
+    .trim-text
+    {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .course-standard-sidecard
+    {
+        min-width: 270px !important;
+    }
+
+    .pdfGeneratorLoading
+    {
+        color: green;
+        font: 600;
+        display: inline-block;
+        border: thin solid green;
+        background-color: lightgreen;
+        padding: 2px;
+        position: inherit;
+        top: 2px;
+    }
+
+    .pdfGeneratorLoadingSlider
+    {
+        color: green;
+        font: 600;
+        display: inline-block;
+        border: thin solid green;
+        background-color: lightgreen;
+        padding: 2px;
+        position: inherit;
+        top: 2px;
+    }
+
+    .archivedStandard
+    {
+        margin-bottom: 3px;
+        margin-top: 0px;
+        padding: 3px;
+        background: #c40d00 !important;
+        color: #FFF;
+        font-weight: 400;
+        text-align: center;
+        border-radius: 30px;
+        font-size: .875rem;
+        padding: .15rem .75rem;
+        vertical-align: middle;
+    }
+
+    .CourseBlockTerminated
+    {
+        margin-bottom: 3px;
+        margin-top: 0px;
+        padding: 3px;
+        background: #c40d00 !important;
+        color: #FFF;
+        font-weight: 400;
+        text-align: center;
+        border-radius: 30px;
+        font-size: .875rem;
+        padding: .15rem .75rem;
+        vertical-align: middle;
+    }
+
+    a:focus
+    {
+        outline: 2px solid #007BFF;
+        outline-offset: 2px;
+    }
+
+    .st-information-card
+    {
+        border: 2px solid var(--standard);
+    }
+
+    .text-blue a:hover
+    {
+        color: var(--standard);
+        text-decoration: underline;
+    }
+
+    .instructional-guide-class a
+    {
+        color: var(--standard) !important;
+    }
+
+    .information-detail-section ul > li
+    {
+        list-style: disc;
+    }
+</style>
+
+    <input type="hidden" id="HdBenchmarkId_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" value="119480" />
+    <input type="hidden" id="HdIsFromBackEnd_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" value="false" />
+    <input type="hidden" id="HdUserId" value="" />
+    <div class="resource pb-4" data-standards-preview-backend="false" style='min-height: auto !important; height: auto !important;'>
+        <div class="PageTitleClass" style="display:none">
+            SC.K.CO.1.1 - Recognize components of computing devices.
+        </div>
+        <div class="p-4 gap-3 flex-md-nowrap">
+            <div class="d-flex flex-column gap-2">
+                <div class="flex-grow-1 d-flex justify-content-between align-items-center">
+
+                    <div class="standard-card-title fw-normal">
+                        <h1>
+                            SC.K.CO.1.1
+                        </h1>
+                    </div>
+                    <div class="action-buttons d-flex gap-4 align-items-center">
+                        <div class="pdfGeneratorLoading" style="display:none;">
+                            <img id="imgPdfGenerationStatus" src="/content/images/spinner.gif" alt="loading spinner" style="max-height:20px;max-width:20px;" /> <span id="lblPdfGenerationStatus"></span>
+                        </div>
+                        <div class="pdfGeneratorLoadingSlider" style="display:none;">
+                            <img id="imgPdfGenerationStatusSlider" src="/content/images/spinner.gif" alt="loading spinner" style="max-height:20px;max-width:20px;" />
+                            <span id="lblPdfGenerationStatusSlider"></span>
+                        </div>
+                        <button class="action-button" type="button" onclick="ExportFromPreview(119480, '/PreviewStandard/Export/', '/PreviewStandard/Export/', 'Benchmark_119480');">
+                            <div class="icon-circle">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <span class="small text-gray">Export</span>
+                        </button>
+                        <button class="action-button" type="button" onclick="PrintStandard(119480)">
+                            <div class="icon-circle">
+                                <i class="fas fa-print"></i>
+                            </div>
+                            <span class="small text-gray">Print</span>
+                        </button>
+                        <button class="action-button" type="button" onclick="ShareLink('119480' ,'Share Standard', 'https://www.cpalms.org/PreviewStandard/Preview/119480')">
+                            <div class="icon-circle">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <span class="small text-gray">Share</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-2 mb-2 show-bullet">
+Recognize components of computing devices.                </div>
+            </div>
+        </div>
+        <div class="resource-content">
+            <ul class="nav nav-tabs mb-3" id="second-menu" role="tablist">
+                <li class="nav-item " role="presentation">
+                    <button class="nav-link nav-link-blue active link-standard-detail-tab" id="information-tab" data-toggle="tab"
+                            data-target="#DivGeneralInformation_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" type="button" role="tab" aria-controls="information" aria-selected="false">
+                        <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Information.svg" alt="resource" style="width: auto !important;" />
+                        <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Information.svg" alt="resource" style="width: auto !important;" />
+                        Information
+                    </button>
+                </li>
+                                    <li id="tabStandardCourses_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" class="nav-item" role="presentation" data-coursesloaded="false"
+                        onclick="LoadStandardCourses('047d82bd-afa7-4f11-a7a8-70da5b63d8f3', 1 , this)">
+                        <button class="nav-link nav-link-green link-standard-detail-tab" id="related-courses-tab" data-toggle="tab"
+                                data-target="#DivRelatedCourses_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" type="button" role="tab" aria-controls="related-courses"
+                                aria-selected="false">
+                            <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Courses.svg" alt="Courses Icon" style="width: auto !important;" />
+                            <img src="/Content/themes/CPALMSNewDesign2024/img/icons/icons_Courses.svg" alt="Courses Icon" style="width: auto !important;" />
+                            Related Courses
+                            <span class="badge badge-courses d-none d-sm-block">1</span>
+                        </button>
+                    </li>
+            </ul>
+            <div class="tab-content overflow-scroll" id="myTabContent">
+                
+                <div class="tab-pane fade show active" id="DivGeneralInformation_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" role="tabpanel" aria-labelledby="information-tab">
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="d-flex gap-3 flex-column flex-md-row">
+                                
+                                <div class="search-result d-flex flex-column justify-content-between flex-md-row">
+                                    <div class="information-detail-section ">
+                                                                                    <div class="anchor-blue">
+                                                <h4>Clarifications</h4>
+                                                <div class="ml-2"><p><i>Clarification 1:</i> Instruction includes recognizing the differences between a laptop and a desk-top computer.</p></div>
+                                            </div>
+                                        
+                                        <div>
+                                            
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="general-information-card st-information-card">
+                                        <h5>General Information</h5>
+
+
+                                            <p>Subject Area: <span>Computer Science</span></p>
+
+                                            <p>Grade: <span>K</span></p>
+
+                                            <p>
+                                                Strand:
+                                                <span>
+                                                    Computing Components
+                                                </span>
+                                            </p>
+
+
+
+
+                                            <p>Standard: <span><a href="javascript:void(0)" onclick="PreviewSliderDetail('StandardDetail', 19877, false, 'idea')" style="color: var(--standard) !important;">Identify computer components.</a></span></p>
+
+                                            <p>Date Adopted or Revised: <span>07/24</span></p>
+
+
+
+
+                                            <p>Status: <span>State Board Approved</span></p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                    <div class="tab-pane fade ml-3" id="DivRelatedCourses_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" role="tabpanel" aria-labelledby="related-courses-tab">
+                        <div class="row mt-4 ml-0">
+                            <div class="col-12">
+                                <p>This benchmark is part of these courses.</p>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <div class="d-flex gap-3 flex-column flex-md-row">
+                                    <div class="search-result">
+                                        <div class="row">
+                                            <div id="DivRelatedCoursesContent_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" class="col-12">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center mt-3">
+                            <a id="aLoadMoreCourses_047d82bd-afa7-4f11-a7a8-70da5b63d8f3" onclick="LoadStandardCourses('047d82bd-afa7-4f11-a7a8-70da5b63d8f3', 1, null)" data-currentcoursespage="0" style="display:none" class="btn btn-primary mb-2" href="javascript:void(0)">Load more results</a>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+<script src="/Content/themes/CPALMSNewDesign2024/js/StandardPreview.js?v=9"></script>
+<script>
+    $(document).ready(function () {
+        initializeStandardPreviewHandlers("047d82bd-afa7-4f11-a7a8-70da5b63d8f3", "119480");
+    });
+</script>

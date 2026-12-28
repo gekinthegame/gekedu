@@ -1,0 +1,160 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m2-l02-l04-l05-freeze-3/candidate/content/lessons/grade-k/science/m2-l05/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "inconclusive",
+    "elapsed_s": 86.3,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798063490-3dfe22bb",
+    "single_hits": 0,
+    "single_total": 0,
+    "single_invalid": 8,
+    "single_items_tested": 8,
+    "single_expected_chance": 0.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 8,
+    "inconclusive": true,
+    "partial_invalid": true,
+    "by_pool": {
+      "which-part-vibrates": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 3,
+        "rate": 0.0
+      },
+      "what-happens-to-the-sound": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 3,
+        "rate": 0.0
+      },
+      "see-it-feel-it": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 2,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "which-part-vibrates",
+        "qid": "c-part-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "The triangle",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "what-happens-to-the-sound",
+        "qid": "c-sound-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "The sound stops",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "see-it-feel-it",
+        "qid": "c-tell-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Jump up and down",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "which-part-vibrates",
+        "qid": "c-part-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "The top",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "what-happens-to-the-sound",
+        "qid": "c-sound-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "A sound starts",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "see-it-feel-it",
+        "qid": "c-tell-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "Lie still",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "which-part-vibrates",
+        "qid": "c-part-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "The bell",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "what-happens-to-the-sound",
+        "qid": "c-sound-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "The sound gets louder",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      }
+    ],
+    "summary": "INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798063576-6362d423",
+    "elapsed_s": 64.2,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

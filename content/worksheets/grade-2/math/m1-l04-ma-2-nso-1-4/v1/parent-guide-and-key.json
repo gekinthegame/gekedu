@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m1-l04",
+  "version": 1,
+  "author": "clapp",
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.1.4"]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "25-35 minutes",
+    "howToIntroduce": [
+      "Make a number line on a strip of paper from 30 to 40 with a mark for every number. Put a coin on 37 and ask your child to hop it to 30 and then to 40, counting the hops out loud. Ask which ten took fewer hops.",
+      "Say the purpose plainly: rounding gives a nearby number that is easier to use. 'About 40 kites' is easier to picture and to add than '37 kites'. The rounded number is less exact, and that is fine when 'about' is all we need.",
+      "Before using the ones-digit shortcut, have your child count jumps on a few numbers so the shortcut has a reason behind it.",
+      "For numbers with 5 ones, show that both tens are the same number of jumps away. Explain that this is a tie, and everyone agrees to round up so we all get the same answer."
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Thinking rounding always goes up (Captain Static's mistake in the Apply section).",
+        "coachingPrompt": "Count the jumps from 43 to 40 and from 43 to 50 together. Ask: which tower would a drone at 43 really fly to?"
+      },
+      {
+        "misconception": "Writing the ones digit or the tens digit alone (for example, answering 7 or 3 when rounding 37).",
+        "coachingPrompt": "Remind your child that the answer must be one of the beacon towers: 0, 10, 20 and so on. Ask them to point to that tower on the number line."
+      },
+      {
+        "misconception": "Rounding numbers in the 90s to 90 every time, or not knowing what comes after 90.",
+        "coachingPrompt": "Count by tens to 100 together. Show 96 on a 90 to 100 number line and count the jumps to each end."
+      },
+      {
+        "misconception": "Rounding 45 or 35 down because 'it is in the forties' or 'in the thirties'.",
+        "coachingPrompt": "Count the jumps both ways to show the tie, then restate the agreement: a tie rounds up."
+      },
+      {
+        "misconception": "Changing a number that is already a ten (for example, rounding 70 to 80).",
+        "coachingPrompt": "Ask how many jumps 70 is from the 70 tower. Zero jumps means the drone is already there."
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m1-l04-gp1": {
+        "fields": { "lowerTen": 50, "upperTen": 60, "jumpsDown": 3, "jumpsUp": 7, "rounded": 50 },
+        "explanation": "53 is between 50 and 60. It is 3 jumps from 50 and 7 jumps from 60, so it rounds to 50."
+      },
+      "m1-l04-gp2": {
+        "fields": { "rounded": 80 },
+        "explanation": "78 is between 70 and 80. It is 8 jumps from 70 and 2 jumps from 80, so it rounds to 80."
+      },
+      "m1-l04-gp3": {
+        "fields": { "rounded": 50 },
+        "explanation": "45 is 5 jumps from 40 and 5 jumps from 50. It is exactly halfway, so it rounds up to 50."
+      },
+      "m1-l04-gp4": {
+        "fields": { "rounded": 100 },
+        "explanation": "98 is between 90 and 100. It is 2 jumps from 100, so it rounds to 100."
+      }
+    },
+    "independentPractice": {
+      "m1-l04-ip1": {
+        "fields": { "a": 20, "b": 60, "c": 10, "d": 90 },
+        "explanation": "21 is 1 jump from 20. 59 is 1 jump from 60. 14 is 4 jumps from 10. 86 is 4 jumps from 90."
+      },
+      "m1-l04-ip2": {
+        "fields": { "a": 40, "b": 70, "c": 0, "d": 100 },
+        "explanation": "35 is halfway and rounds up to 40. 70 is already a ten. 3 is closest to 0. 95 is halfway between 90 and 100 and rounds up to 100."
+      },
+      "m1-l04-ip3": {
+        "fields": { "pointP": 26, "rounded": 30 },
+        "explanation": "Point P is 6 jumps after 20, so it is 26. 26 is 4 jumps from 30 and 6 jumps from 20, so it rounds to 30."
+      },
+      "m1-l04-ip4": {
+        "correctIndices": [1, 2, 3],
+        "correctOptions": ["45", "49", "53"],
+        "whyOthersAreWrong": "44 rounds to 40. 55 is halfway between 50 and 60 and rounds up to 60. 56 rounds to 60."
+      },
+      "m1-l04-ip5": {
+        "fields": { "smallest": 25, "greatest": 34 },
+        "explanation": "25 is halfway between 20 and 30 and rounds up to 30. 34 is 4 jumps from 30 and 6 jumps from 40. 35 would round up to 40."
+      },
+      "m1-l04-ip6": {
+        "fields": { "rounded": 70 },
+        "explanation": "68 is 2 jumps from 70 and 8 jumps from 60, so Nova should say about 70 kites."
+      },
+      "m1-l04-ip7": {
+        "correctIndex": 2,
+        "correctOption": "61 rounds to 70",
+        "explanation": "61 is 1 jump from 60 and 9 jumps from 70, so 61 rounds to 60. The other three are correct."
+      },
+      "m1-l04-ip8": {
+        "acceptedRanges": { "below": [35, 39], "above": [41, 44] },
+        "explanation": "Any number from 35 to 39 and any number from 41 to 44 is correct. 34 rounds to 30, and 45 rounds up to 50.",
+        "sampleAnswer": { "below": 38, "above": 42 }
+      }
+    },
+    "applyAndExplain": {
+      "m1-l04-ae1": {
+        "number": 40,
+        "sampleChildExplanation": "Captain Static is wrong. 43 rounds to 40. 43 is 3 jumps from 40 and 7 jumps from 50, so 40 is the closest ten. Rounding goes to the closest ten, and sometimes that ten is smaller.",
+        "parentReviewCriteria": [
+          "Writes that 43 rounds to 40 and that Captain Static is wrong.",
+          "Explains using closeness: counts or compares the jumps to 40 and 50, or points to 43 on a number line, or uses the ones digit 3 as a reason.",
+          "Says or shows that rounding can go down as well as up."
+        ]
+      },
+      "m1-l04-ext1": {
+        "fields": { "mystery": 58 },
+        "explanation": "Numbers that round to 60 go from 55 to 64. From 55 to 59 the tens digit is 5, so the ones digit must be 8: that gives 58. From 60 to 64 the tens digit is 6, so the ones digit would have to be 9, and 69 rounds to 70. The only answer is 58."
+      }
+    }
+  }
+}

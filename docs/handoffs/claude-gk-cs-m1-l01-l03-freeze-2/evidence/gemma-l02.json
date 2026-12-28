@@ -1,0 +1,162 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-cs-m1-l01-l03-freeze-2/candidate/content/lessons/grade-k/computer-science/m1-l02/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 50.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798083181-0f7c01ff",
+    "single_hits": 4,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "which-sense": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "which-part-for-the-sense": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "senses-and-computers": {
+        "kind": "single",
+        "hits": 2,
+        "total": 2,
+        "invalid": 0,
+        "rate": 1.0
+      }
+    },
+    "flagged_pools": [
+      "senses-and-computers"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "which-sense",
+        "qid": "c-sense-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 2,
+        "pool": "which-part-for-the-sense",
+        "qid": "c-part-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 3,
+        "pool": "senses-and-computers",
+        "qid": "c-fact-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 4,
+        "pool": "which-sense",
+        "qid": "c-sense-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "which-part-for-the-sense",
+        "qid": "c-part-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "senses-and-computers",
+        "qid": "c-fact-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 7,
+        "pool": "which-sense",
+        "qid": "c-sense-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "which-part-for-the-sense",
+        "qid": "c-part-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "4/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['senses-and-computers']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798083231-2129ac2c",
+    "elapsed_s": 58.3,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

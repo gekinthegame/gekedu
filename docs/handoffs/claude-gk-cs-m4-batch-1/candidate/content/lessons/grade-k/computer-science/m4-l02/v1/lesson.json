@@ -1,0 +1,1243 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/computer-science/m4-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 2,
+  "title": "Tally Marks and Picture Graphs: Which Has More?",
+  "skillId": "gk.computer-science.pe.compare_data_representations",
+  "standard": "computer-science/SC.K.PE.2.2",
+  "prerequisites": [
+    "computer-science/SC.K.PE.2.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Nora wants to know which snack the Magnifier Club likes best. She asks each friend. Every time a friend says a snack, Nora makes one mark next to it. Apples get 4 marks. Crackers get 2 marks. \"I can see it right away,\" says Nora. \"Apples have more.\""
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can read tally marks and picture graphs, and use them to tell which has more, which has fewer and how many."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "Think of data: information you collect.",
+          "A grown-up reads this lesson aloud with you. Point to each mark and count."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Tally mark",
+        "meaning": "One line you make for each thing you count: |."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Picture graph",
+        "meaning": "A chart that uses one small picture for each thing. Here the picture is a star: *."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Compare",
+        "meaning": "To look at two groups and tell which has more, which has fewer, or if they are the same."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Fewer",
+        "meaning": "Not as many."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Two Ways to Show Data"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Tally marks. Apples: | | | |",
+          "Tally marks. Crackers: | |",
+          "Picture graph. Apples: * * * *",
+          "Picture graph. Crackers: * *"
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. A tally mark is one line for one thing you count. Three friends chose grapes, so grapes get three marks: | | |."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. To read a tally, count the marks. | | | | is 4."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. When people get to five, they draw the fifth mark across the other four. That makes a bundle of five. One bundle and 2 more marks is 7. Your grown-up can show you a bundle on paper."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. A picture graph uses one small picture for each thing. In this lesson the picture is a star, and each star stands for one. * * * is 3."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. To compare is to tell which has more, which has fewer, or if they are the same. The row with more marks or more stars has more."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. To find how many more, match the marks one to one and count the ones left over. 4 marks and 2 marks: 2 are left over. 4 is 2 more than 2."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Tally marks and picture graphs can show the same data. Apples | | | | and Apples * * * * both mean 4 friends chose apples."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Showing data this way helps you compare at a look. A computer can make charts like these from data too."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Nora's tally says Apples: | | | |. Crackers: | |. Which snack did more friends choose?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count the marks. Apples have 4. Crackers have 2."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "4 is more than 2. More friends chose apples."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: A picture graph says Cats: * * *. Dogs: *. Each star stands for one friend. How many more friends have cats than dogs?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Count the stars. Cats have 3. Dogs have 1."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Match one cat star to the dog star. 2 cat stars are left over. 2 more friends have cats."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Nora's tally for grapes is | | |. How does that look in a picture graph?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Count the marks: 3."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Draw one star for each: Grapes: * * *."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Count the tally marks: | | |. How many?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      },
+      "hint": "Point to each mark and count."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Red: |. Blue: | | | |. Which color has more marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Blue"
+          },
+          {
+            "id": "o2",
+            "label": "Red"
+          },
+          {
+            "id": "o3",
+            "label": "They are the same"
+          }
+        ]
+      },
+      "hint": "Count each row."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Each star stands for one bird. Robins: * *. How many robins?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      },
+      "hint": "One star is one bird."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What is a tally mark?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One line for each thing you count"
+          },
+          {
+            "id": "o2",
+            "label": "A kind of pencil"
+          },
+          {
+            "id": "o3",
+            "label": "A star in the sky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Hats: | |. Coats: | | |. Which has fewer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Coats"
+          },
+          {
+            "id": "o2",
+            "label": "They are the same"
+          },
+          {
+            "id": "o3",
+            "label": "Hats"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Each star stands for one friend. Bikes: * * * *. Scooters: * * * *. Which has more?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bikes"
+          },
+          {
+            "id": "o2",
+            "label": "They are the same"
+          },
+          {
+            "id": "o3",
+            "label": "Scooters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A tally has one bundle of five and 1 more mark. How many is that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Sun: | | | |. Rain: |. How many more marks does sun have than rain?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Nora's tally for pears is | |. Which picture graph row shows the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pears: *"
+          },
+          {
+            "id": "o2",
+            "label": "Pears: * * * *"
+          },
+          {
+            "id": "o3",
+            "label": "Pears: * *"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "What does \"compare\" mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tell which has more or fewer"
+          },
+          {
+            "id": "o2",
+            "label": "Count only one group"
+          },
+          {
+            "id": "o3",
+            "label": "Draw a star"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "In this lesson, what does each star in a picture graph stand for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Five things"
+          },
+          {
+            "id": "o2",
+            "label": "One thing"
+          },
+          {
+            "id": "o3",
+            "label": "Nothing at all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Collect real data and show it two ways, with a grown-up. One: choose two or three groups to count, such as forks, spoons and cups on the table, or the favorite fruit of people in your family. Two: make a tally. One mark for each. Three: show the same data as a picture graph. One star or one small picture for each. Four: compare. Tell which has more, which has fewer, and how many more. If you do not draw, tell your grown-up where each mark goes. A grown-up may type what you found. On the printed page, draw your tally and your picture graph.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Ask a question with your charts. Look at the tally or picture graph you made. Make up a question about it for your grown-up, such as \"Which has fewer?\" or \"How many are there in all?\" Tell them if their answer is right, and show how you know. A grown-up may type the question. On the printed page, draw the row that answers it.",
+      "data": {}
+    },
+    {
+      "id": "c-tally-1",
+      "type": "choose-one",
+      "prompt": "Nora made a tally of the pets her friends have. Cats: | | |. Dogs: | | | |. Fish: |. Which has the most marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dogs"
+          },
+          {
+            "id": "o2",
+            "label": "Cats"
+          },
+          {
+            "id": "o3",
+            "label": "Fish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-2",
+      "type": "choose-one",
+      "prompt": "Sam made a tally of the cars that went by. Red: | |. Blue: |. Gray: | | | |. Which has the fewest marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Gray"
+          },
+          {
+            "id": "o2",
+            "label": "Blue"
+          },
+          {
+            "id": "o3",
+            "label": "Red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-3",
+      "type": "choose-one",
+      "prompt": "Mia made a tally of the birds at the feeder. Robins: | | | |. Crows: |. Doves: | |. How many more marks are next to Robins than next to Crows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-4",
+      "type": "choose-one",
+      "prompt": "Ben made a tally of the weather this week. Sun: | | | |. Rain: | |. Snow: |. How many marks are next to Rain?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-5",
+      "type": "choose-one",
+      "prompt": "Ana made a tally of the shoes by the door. Boots: |. Clogs: | |. Flats: | | |. Which has the most marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Boots"
+          },
+          {
+            "id": "o2",
+            "label": "Clogs"
+          },
+          {
+            "id": "o3",
+            "label": "Flats"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-6",
+      "type": "choose-one",
+      "prompt": "Leo made a tally of the fruit in the bowl. Pears: | | |. Plums: | | | |. Limes: | |. Which has the fewest marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Limes"
+          },
+          {
+            "id": "o2",
+            "label": "Plums"
+          },
+          {
+            "id": "o3",
+            "label": "Pears"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-7",
+      "type": "choose-one",
+      "prompt": "Tam made a tally of the toys on the rug. Balls: | |. Dolls: | | | |. Bikes: | | |. Which has the most marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Balls"
+          },
+          {
+            "id": "o2",
+            "label": "Bikes"
+          },
+          {
+            "id": "o3",
+            "label": "Dolls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-8",
+      "type": "choose-one",
+      "prompt": "Nora made a tally of the hats in the lost box. Green: | | | |. White: |. Black: | | |. How many more marks are next to Green than next to Black?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-9",
+      "type": "choose-one",
+      "prompt": "Sam made a tally of his friends' favorite games. Tag: |. Hide: | | |. Race: | |. Which has the fewest marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hide"
+          },
+          {
+            "id": "o2",
+            "label": "Tag"
+          },
+          {
+            "id": "o3",
+            "label": "Race"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-10",
+      "type": "choose-one",
+      "prompt": "Mia made a tally of the bugs in the garden. Ants: | | | |. Bees: |. Flies: | |. How many marks are next to Ants?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "1"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-11",
+      "type": "choose-one",
+      "prompt": "Ben made a tally of the shapes on his page. Circles: | |. Squares: | | |. Ovals: | | | |. Which has the most marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ovals"
+          },
+          {
+            "id": "o2",
+            "label": "Circles"
+          },
+          {
+            "id": "o3",
+            "label": "Squares"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-tally-12",
+      "type": "choose-one",
+      "prompt": "Ana made a tally of the drinks at lunch. Milk: | | |. Juice: |. Water: | | | |. Which has the fewest marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Water"
+          },
+          {
+            "id": "o2",
+            "label": "Juice"
+          },
+          {
+            "id": "o3",
+            "label": "Milk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-1",
+      "type": "choose-one",
+      "prompt": "Nora made a picture graph of favorite fruits. Each star stands for one. Apples: * *. Grapes: * * * *. Melons: * * *. Which has the fewest stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Apples"
+          },
+          {
+            "id": "o2",
+            "label": "Grapes"
+          },
+          {
+            "id": "o3",
+            "label": "Melons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-2",
+      "type": "choose-one",
+      "prompt": "Sam made a picture graph of how his friends get to school. Each star stands for one. Bus: * * * *. Car: * * *. Walk: *. Which has the most stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Walk"
+          },
+          {
+            "id": "o2",
+            "label": "Car"
+          },
+          {
+            "id": "o3",
+            "label": "Bus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-3",
+      "type": "choose-one",
+      "prompt": "Mia made a picture graph of favorite colors. Each star stands for one. Pink: *. Blue: * * *. Gold: * * * *. How many stars are next to Pink?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "4"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-4",
+      "type": "choose-one",
+      "prompt": "Ben made a picture graph of the pets on his street. Each star stands for one. Dogs: * * * *. Cats: * *. Birds: *. How many more stars are next to Dogs than next to Cats?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-5",
+      "type": "choose-one",
+      "prompt": "Ana made a picture graph of the books she read. Each star stands for one. Animal books: * * *. Space books: * *. Truck books: * * * *. Which has the fewest stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Animal books"
+          },
+          {
+            "id": "o2",
+            "label": "Truck books"
+          },
+          {
+            "id": "o3",
+            "label": "Space books"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-6",
+      "type": "choose-one",
+      "prompt": "Leo made a picture graph of favorite seasons. Each star stands for one. Spring: * *. Summer: * * * *. Winter: *. Which has the most stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Winter"
+          },
+          {
+            "id": "o2",
+            "label": "Summer"
+          },
+          {
+            "id": "o3",
+            "label": "Spring"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-7",
+      "type": "choose-one",
+      "prompt": "Tam made a picture graph of the snacks her friends chose. Each star stands for one. Nuts: * * *. Figs: *. Corn: * *. Which has the fewest stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nuts"
+          },
+          {
+            "id": "o2",
+            "label": "Figs"
+          },
+          {
+            "id": "o3",
+            "label": "Corn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-8",
+      "type": "choose-one",
+      "prompt": "Nora made a picture graph of the clues she found each day. Each star stands for one. Monday: *. Tuesday: * * * *. Friday: * *. How many more stars are next to Tuesday than next to Monday?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-9",
+      "type": "choose-one",
+      "prompt": "Sam made a picture graph of the balls in the gym. Each star stands for one. Soccer: * * *. Tennis: * * * *. Beach: *. Which has the most stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Soccer"
+          },
+          {
+            "id": "o2",
+            "label": "Beach"
+          },
+          {
+            "id": "o3",
+            "label": "Tennis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-10",
+      "type": "choose-one",
+      "prompt": "Mia made a picture graph of the trees in the park. Each star stands for one. Oak: * *. Pine: * * *. Palm: * * * *. How many stars are next to Palm?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-11",
+      "type": "choose-one",
+      "prompt": "Ben made a picture graph of his stickers. Each star stands for one. Moons: * * * *. Suns: * *. Hearts: * * *. Which has the fewest stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Moons"
+          },
+          {
+            "id": "o2",
+            "label": "Suns"
+          },
+          {
+            "id": "o3",
+            "label": "Hearts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-graph-12",
+      "type": "choose-one",
+      "prompt": "Ana made a picture graph of the boats on the lake. Each star stands for one. Sail: *. Row: * *. Motor: * * *. Which has the most stars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Motor"
+          },
+          {
+            "id": "o2",
+            "label": "Row"
+          },
+          {
+            "id": "o3",
+            "label": "Sail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-1",
+      "type": "choose-one",
+      "prompt": "Nora's tally for cats is | | |. Which picture graph row shows the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cats: * * *"
+          },
+          {
+            "id": "o2",
+            "label": "Cats: * *"
+          },
+          {
+            "id": "o3",
+            "label": "Cats: * * * *"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-2",
+      "type": "choose-one",
+      "prompt": "Sam's tally for buses is |. Which picture graph row shows the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Buses: *"
+          },
+          {
+            "id": "o2",
+            "label": "Buses: * * *"
+          },
+          {
+            "id": "o3",
+            "label": "Buses: * *"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-3",
+      "type": "choose-one",
+      "prompt": "Mia's tally for plums is | | | |. Which picture graph row shows the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Plums: * * * *"
+          },
+          {
+            "id": "o2",
+            "label": "Plums: * *"
+          },
+          {
+            "id": "o3",
+            "label": "Plums: * * *"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-4",
+      "type": "choose-one",
+      "prompt": "Ben's picture graph row is Kites: * *. Which tally shows the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Kites: | | |"
+          },
+          {
+            "id": "o2",
+            "label": "Kites: | |"
+          },
+          {
+            "id": "o3",
+            "label": "Kites: |"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-5",
+      "type": "choose-one",
+      "prompt": "Ana's picture graph row is Frogs: * * * *. Which tally shows the same number?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Frogs: | | |"
+          },
+          {
+            "id": "o2",
+            "label": "Frogs: | | | |"
+          },
+          {
+            "id": "o3",
+            "label": "Frogs: |"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-6",
+      "type": "choose-one",
+      "prompt": "A tally has one bundle of five and 2 more marks. How many is that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-7",
+      "type": "choose-one",
+      "prompt": "Leo counts 5 ducks. How does he show 5 with tally marks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Five stars in a ring"
+          },
+          {
+            "id": "o2",
+            "label": "Four marks and one mark across them"
+          },
+          {
+            "id": "o3",
+            "label": "One very long mark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-8",
+      "type": "choose-one",
+      "prompt": "Why does Nora make a tally or a picture graph of her data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "So she can compare the groups at a look"
+          },
+          {
+            "id": "o2",
+            "label": "So she can stop counting forever"
+          },
+          {
+            "id": "o3",
+            "label": "So the data goes away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-9",
+      "type": "choose-one",
+      "prompt": "Tam counted 3 red cars. She wants to make a tally. What does she draw?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "| |"
+          },
+          {
+            "id": "o2",
+            "label": "| | | |"
+          },
+          {
+            "id": "o3",
+            "label": "| | |"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-both-10",
+      "type": "choose-one",
+      "prompt": "A tally says Dogs: | |. A picture graph says Dogs: * *. Do they show the same data?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. The stars show more"
+          },
+          {
+            "id": "o2",
+            "label": "No. The tally shows more"
+          },
+          {
+            "id": "o3",
+            "label": "Yes. Both show 2 dogs"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "tally-marks": [
+      "c-tally-1",
+      "c-tally-2",
+      "c-tally-3",
+      "c-tally-4",
+      "c-tally-5",
+      "c-tally-6",
+      "c-tally-7",
+      "c-tally-8",
+      "c-tally-9",
+      "c-tally-10",
+      "c-tally-11",
+      "c-tally-12"
+    ],
+    "picture-graphs": [
+      "c-graph-1",
+      "c-graph-2",
+      "c-graph-3",
+      "c-graph-4",
+      "c-graph-5",
+      "c-graph-6",
+      "c-graph-7",
+      "c-graph-8",
+      "c-graph-9",
+      "c-graph-10",
+      "c-graph-11",
+      "c-graph-12"
+    ],
+    "two-ways-to-show-data": [
+      "c-both-1",
+      "c-both-2",
+      "c-both-3",
+      "c-both-4",
+      "c-both-5",
+      "c-both-6",
+      "c-both-7",
+      "c-both-8",
+      "c-both-9",
+      "c-both-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "tally-marks",
+          "count": 3
+        },
+        {
+          "pool": "picture-graphs",
+          "count": 3
+        },
+        {
+          "pool": "two-ways-to-show-data",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "tally-marks",
+          "count": 1
+        },
+        {
+          "pool": "picture-graphs",
+          "count": 1
+        },
+        {
+          "pool": "two-ways-to-show-data",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,933 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m3-l01",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 1,
+  "title": "The Trail Robot",
+  "skillId": "g1.computer-science.pe.human_instructions",
+  "standard": "computer-science/SC.1.PE.1.1",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can follow a short program and explain where its steps came from."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A program is a set of instructions people make for a computer. Our paper robot does just the written steps in order. It cannot add a missing step because we wish it would."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Trace means follow each step and check the result. When the result surprises you, compare the plan with the steps."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Trixie wants two claps and a wave. The cards say clap, wave. The robot claps once and waves."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "A person adds a second clap before wave. Now the robot does clap, clap, wave. Changing the instructions changed the result."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "A person writes hop, turn, clap. Who acts out the list as written?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The person"
+          },
+          {
+            "id": "o2",
+            "label": "The robot"
+          },
+          {
+            "id": "o3",
+            "label": "The program"
+          }
+        ]
+      },
+      "hint": "Follow only the listed actions from the beginning."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "A person writes tap, wave, nod. Which action runs first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wave"
+          },
+          {
+            "id": "o2",
+            "label": "tap"
+          },
+          {
+            "id": "o3",
+            "label": "nod"
+          }
+        ]
+      },
+      "hint": "Follow only the listed actions from the beginning."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A person writes tap, wave, nod. Which action runs last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nod"
+          },
+          {
+            "id": "o2",
+            "label": "wave"
+          },
+          {
+            "id": "o3",
+            "label": "tap"
+          }
+        ]
+      },
+      "hint": "Follow only the listed actions from the beginning."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "A person writes tap, wave, nod. Which action runs second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap"
+          },
+          {
+            "id": "o2",
+            "label": "nod"
+          },
+          {
+            "id": "o3",
+            "label": "wave"
+          }
+        ]
+      },
+      "hint": "Follow only the listed actions from the beginning."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A person writes hop, turn, clap. What do we call the set of instructions?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The program"
+          },
+          {
+            "id": "o2",
+            "label": "The person"
+          },
+          {
+            "id": "o3",
+            "label": "The robot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "A person writes hop, turn, clap. Who chose the instructions?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The robot"
+          },
+          {
+            "id": "o2",
+            "label": "The program"
+          },
+          {
+            "id": "o3",
+            "label": "The person"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A person writes tap, wave, nod. What do we call the set of instructions?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The person"
+          },
+          {
+            "id": "o2",
+            "label": "The program"
+          },
+          {
+            "id": "o3",
+            "label": "The robot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A person writes hop, turn, clap. Which action runs second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hop"
+          },
+          {
+            "id": "o2",
+            "label": "clap"
+          },
+          {
+            "id": "o3",
+            "label": "turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A person writes tap, wave, nod. Who acts out the list as written?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The person"
+          },
+          {
+            "id": "o2",
+            "label": "The program"
+          },
+          {
+            "id": "o3",
+            "label": "The robot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "A person writes tap, wave, nod. Who chose the instructions?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The robot"
+          },
+          {
+            "id": "o2",
+            "label": "The person"
+          },
+          {
+            "id": "o3",
+            "label": "The program"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "A person writes hop, turn, clap. Which action runs first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hop"
+          },
+          {
+            "id": "o2",
+            "label": "clap"
+          },
+          {
+            "id": "o3",
+            "label": "turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "A person writes hop, turn, clap. Which action runs last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clap"
+          },
+          {
+            "id": "o2",
+            "label": "hop"
+          },
+          {
+            "id": "o3",
+            "label": "turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Give a partner three paper instructions for a pretend robot. Trace them. Leave one out and trace again. Explain who made the program and why the result changed.",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l01-1",
+      "type": "choose-one",
+      "prompt": "A robot should wave last. A person wants it to bow first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wave, bow, clap"
+          },
+          {
+            "id": "o2",
+            "label": "clap, wave, bow"
+          },
+          {
+            "id": "o3",
+            "label": "bow, clap, wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-2",
+      "type": "choose-one",
+      "prompt": "A robot should clap last. A person wants it to wave first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bow, clap, wave"
+          },
+          {
+            "id": "o2",
+            "label": "wave, bow, clap"
+          },
+          {
+            "id": "o3",
+            "label": "clap, wave, bow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-3",
+      "type": "choose-one",
+      "prompt": "A robot should bow last. A person wants it to clap first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clap, wave, bow"
+          },
+          {
+            "id": "o2",
+            "label": "wave, bow, clap"
+          },
+          {
+            "id": "o3",
+            "label": "bow, clap, wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-4",
+      "type": "choose-one",
+      "prompt": "A person writes point, tap, bow. The robot stops after tap. Which action did it skip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bow"
+          },
+          {
+            "id": "o2",
+            "label": "tap"
+          },
+          {
+            "id": "o3",
+            "label": "point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-5",
+      "type": "choose-one",
+      "prompt": "A person writes point, tap, bow. If the last card is lost, which action still comes before tap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bow"
+          },
+          {
+            "id": "o2",
+            "label": "point"
+          },
+          {
+            "id": "o3",
+            "label": "tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-6",
+      "type": "choose-one",
+      "prompt": "A person writes point, tap, bow. If the first card is lost, which action starts the program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point"
+          },
+          {
+            "id": "o2",
+            "label": "bow"
+          },
+          {
+            "id": "o3",
+            "label": "tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-7",
+      "type": "choose-one",
+      "prompt": "A robot should nod last. A person wants it to clap first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nod, clap, tap"
+          },
+          {
+            "id": "o2",
+            "label": "tap, nod, clap"
+          },
+          {
+            "id": "o3",
+            "label": "clap, tap, nod"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-8",
+      "type": "choose-one",
+      "prompt": "A person writes wave, bow, clap. The robot stops after bow. Which action did it skip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clap"
+          },
+          {
+            "id": "o2",
+            "label": "wave"
+          },
+          {
+            "id": "o3",
+            "label": "bow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-9",
+      "type": "choose-one",
+      "prompt": "A person writes wave, bow, clap. If the first card is lost, which action starts the program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wave"
+          },
+          {
+            "id": "o2",
+            "label": "clap"
+          },
+          {
+            "id": "o3",
+            "label": "bow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-10",
+      "type": "choose-one",
+      "prompt": "A robot should clap last. A person wants it to tap first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap, nod, clap"
+          },
+          {
+            "id": "o2",
+            "label": "nod, clap, tap"
+          },
+          {
+            "id": "o3",
+            "label": "clap, tap, nod"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-11",
+      "type": "choose-one",
+      "prompt": "A robot should tap last. A person wants it to nod first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap, nod, clap"
+          },
+          {
+            "id": "o2",
+            "label": "nod, clap, tap"
+          },
+          {
+            "id": "o3",
+            "label": "clap, tap, nod"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-12",
+      "type": "choose-one",
+      "prompt": "A person writes wave, bow, clap. If the last card is lost, which action still comes before bow?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bow"
+          },
+          {
+            "id": "o2",
+            "label": "wave"
+          },
+          {
+            "id": "o3",
+            "label": "clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-13",
+      "type": "choose-one",
+      "prompt": "A robot should point last. A person wants it to wave first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "turn, point, wave"
+          },
+          {
+            "id": "o2",
+            "label": "point, wave, turn"
+          },
+          {
+            "id": "o3",
+            "label": "wave, turn, point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-14",
+      "type": "choose-one",
+      "prompt": "A robot should wave last. A person wants it to turn first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point, wave, turn"
+          },
+          {
+            "id": "o2",
+            "label": "turn, point, wave"
+          },
+          {
+            "id": "o3",
+            "label": "wave, turn, point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-15",
+      "type": "choose-one",
+      "prompt": "A robot should turn last. A person wants it to point first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wave, turn, point"
+          },
+          {
+            "id": "o2",
+            "label": "point, wave, turn"
+          },
+          {
+            "id": "o3",
+            "label": "turn, point, wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-16",
+      "type": "choose-one",
+      "prompt": "A person writes nod, clap, tap. The robot stops after clap. Which action did it skip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nod"
+          },
+          {
+            "id": "o2",
+            "label": "clap"
+          },
+          {
+            "id": "o3",
+            "label": "tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-17",
+      "type": "choose-one",
+      "prompt": "A person writes nod, clap, tap. If the last card is lost, which action still comes before clap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "nod"
+          },
+          {
+            "id": "o2",
+            "label": "tap"
+          },
+          {
+            "id": "o3",
+            "label": "clap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-18",
+      "type": "choose-one",
+      "prompt": "A person writes nod, clap, tap. If the first card is lost, which action starts the program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "clap"
+          },
+          {
+            "id": "o2",
+            "label": "nod"
+          },
+          {
+            "id": "o3",
+            "label": "tap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-19",
+      "type": "choose-one",
+      "prompt": "A robot should bow last. A person wants it to point first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tap, bow, point"
+          },
+          {
+            "id": "o2",
+            "label": "bow, point, tap"
+          },
+          {
+            "id": "o3",
+            "label": "point, tap, bow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-20",
+      "type": "choose-one",
+      "prompt": "A robot should tap last. A person wants it to bow first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point, tap, bow"
+          },
+          {
+            "id": "o2",
+            "label": "bow, point, tap"
+          },
+          {
+            "id": "o3",
+            "label": "tap, bow, point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-21",
+      "type": "choose-one",
+      "prompt": "A person writes turn, point, wave. If the first card is lost, which action starts the program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point"
+          },
+          {
+            "id": "o2",
+            "label": "wave"
+          },
+          {
+            "id": "o3",
+            "label": "turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-22",
+      "type": "choose-one",
+      "prompt": "A robot should point last. A person wants it to tap first. Which program will do both?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bow, point, tap"
+          },
+          {
+            "id": "o2",
+            "label": "point, tap, bow"
+          },
+          {
+            "id": "o3",
+            "label": "tap, bow, point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-23",
+      "type": "choose-one",
+      "prompt": "A person writes turn, point, wave. The robot stops after point. Which action did it skip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wave"
+          },
+          {
+            "id": "o2",
+            "label": "point"
+          },
+          {
+            "id": "o3",
+            "label": "turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-24",
+      "type": "choose-one",
+      "prompt": "A person writes turn, point, wave. If the last card is lost, which action still comes before point?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "point"
+          },
+          {
+            "id": "o2",
+            "label": "turn"
+          },
+          {
+            "id": "o3",
+            "label": "wave"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m3-l01-1",
+      "check-m3-l01-2",
+      "check-m3-l01-3",
+      "check-m3-l01-4",
+      "check-m3-l01-5",
+      "check-m3-l01-6"
+    ],
+    "try-b": [
+      "check-m3-l01-7",
+      "check-m3-l01-8",
+      "check-m3-l01-9",
+      "check-m3-l01-10",
+      "check-m3-l01-11",
+      "check-m3-l01-12"
+    ],
+    "try-c": [
+      "check-m3-l01-13",
+      "check-m3-l01-14",
+      "check-m3-l01-15",
+      "check-m3-l01-16",
+      "check-m3-l01-17",
+      "check-m3-l01-18"
+    ],
+    "try-d": [
+      "check-m3-l01-19",
+      "check-m3-l01-20",
+      "check-m3-l01-21",
+      "check-m3-l01-22",
+      "check-m3-l01-23",
+      "check-m3-l01-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

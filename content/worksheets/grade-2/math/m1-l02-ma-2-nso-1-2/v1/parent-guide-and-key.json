@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m1-l02",
+  "version": 1,
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": ["math/MA.2.NSO.1.2"]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "25-35 minutes",
+    "howToIntroduce": [
+      "Cut out the paper Skybridge Block Tokens on Page 4 (or grab 3 sizes of household items: index cards = 100s, crayons/toothpicks = 10s, coins/beans = 1s). Standard MA.2.NSO.1.2 explicitly includes demonstrating with objects, drawings, and equations!",
+      "Build 234 together on the table (2 squares, 3 sticks, 4 beans). Lift 1 square off the table and hand your child 10 sticks in exchange. Ask: 'Did I give you a fair trade? Let's count by tens to check!'",
+      "Practice Nova's fast shorthand drawing (Square = 100, Tall Line = 10, Dot = 1) in 5-and-5 groups so your child never loses count when drawing 14 tens or 18 ones."
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Trading 1 hundred for 1 ten instead of 10 tens (writing 342 = 2 hundreds + 5 tens + 2 ones).",
+        "coachingPrompt": "Ask: 'How much is 1 Hundred-Flat worth? If we take away 100, how many Ten-Rods do we need to put back 100? Count by tens to 100 on your fingers!'"
+      },
+      {
+        "misconception": "Concatenating multi-digit place counts when composing (writing '2156' for 2 hundreds + 15 tens + 6 ones).",
+        "coachingPrompt": "Have your child write the value of each pile as an addition equation first: 200 + 150 + 6, or circle 10 of the 15 tens to turn them into 1 new hundred (3 hundreds + 5 tens + 6 ones = 356)."
+      },
+      {
+        "misconception": "Thinking there is only ONE right answer to a Jammed Chute or decomposition question.",
+        "coachingPrompt": "Celebrate any valid trade! For 426 with at most 3 hundreds, 3H + 12T + 6O, 2H + 22T + 6O, and 3H + 11T + 16O are ALL 100% mathematically right."
+      }
+    ]
+  },
+  "authoritativeDecompositionGraderSpec": {
+    "rule": "Never hardcode a single example tuple when multiple decompositions are mathematically valid! Given non-negative integers (h, t, o): check 100*h + 10*t + o === targetValue, verify any item constraint (e.g., h <= 3), verify distinctness across multi-way tuples ((h1,t1,o1) !== (h2,t2,o2)), verify stamp-pad counts match (h,t,o) when required, and verify the submitted expression/equation evaluates to targetValue using matching non-negative addends."
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m1-l02-gp1": {
+        "targetValue": 253,
+        "exactTuple": { "hundreds": 1, "tens": 15, "ones": 3 },
+        "sampleEquations": ["100 + 150 + 3 = 253", "100 + 100 + 50 + 3 = 253"]
+      },
+      "m1-l02-gp2": {
+        "standardTotal": 538,
+        "sampleEquations": ["400 + 130 + 8 = 538", "500 + 30 + 8 = 538"]
+      },
+      "m1-l02-gp3": {
+        "targetValue": 426,
+        "constraint": "h >= 0, t >= 0, o >= 0, integers, h <= 3, 100*h + 10*t + o === 426",
+        "sampleValidWays": [
+          "3 hundreds + 12 tens + 6 ones (300 + 120 + 6 = 426)",
+          "2 hundreds + 22 tens + 6 ones (200 + 220 + 6 = 426)",
+          "3 hundreds + 11 tens + 16 ones (300 + 110 + 16 = 426)",
+          "1 hundred + 32 tens + 6 ones (100 + 320 + 6 = 426)"
+        ]
+      },
+      "m1-l02-gp4": {
+        "targetValue": 308,
+        "constraint": "Any 2 distinct non-negative integer tuples (h,t,o) with 100*h + 10*t + o === 308",
+        "sampleValidWays": [
+          "3 hundreds + 0 tens + 8 ones (300 + 8 = 308)",
+          "2 hundreds + 10 tens + 8 ones (200 + 100 + 8 = 308)",
+          "2 hundreds + 9 tens + 18 ones (200 + 90 + 18 = 308)"
+        ]
+      }
+    },
+    "independentPractice": {
+      "m1-l02-ip1": {
+        "targetValue": 534,
+        "constraint": "Any 2 distinct non-negative integer tuples (h,t,o) with 100*h + 10*t + o === 534, matching drawings and equations",
+        "sampleValidWays": [
+          "Way 1: 5 hundreds + 3 tens + 4 ones -> 500 + 30 + 4 = 534",
+          "Way 2: 4 hundreds + 13 tens + 4 ones -> 400 + 130 + 4 = 534",
+          "Alternative Way: 5 hundreds + 2 tens + 14 ones -> 500 + 20 + 14 = 534"
+        ]
+      },
+      "m1-l02-ip2": {
+        "standardTotal": 274,
+        "sampleEquations": ["100 + 170 + 4 = 274", "200 + 70 + 4 = 274"]
+      },
+      "m1-l02-ip3": {
+        "standardTotal": 638,
+        "sampleEquations": ["600 + 20 + 18 = 638", "600 + 30 + 8 = 638"]
+      },
+      "m1-l02-ip4": {
+        "targetValue": 517,
+        "constraint": "h <= 3 and 100*h + 10*t + o === 517",
+        "sampleValidWays": [
+          "3 hundreds + 21 tens + 7 ones (300 + 210 + 7 = 517)",
+          "2 hundreds + 31 tens + 7 ones (200 + 310 + 7 = 517)",
+          "3 hundreds + 20 tens + 17 ones (300 + 200 + 17 = 517)"
+        ]
+      },
+      "m1-l02-ip5": {
+        "correctIndices": [0, 1, 2, 4],
+        "correctOptions": ["A (400 + 60 = 460)", "B (300 + 160 = 460)", "C (400 + 50 + 10 = 460)", "E (200 + 260 = 460)"],
+        "whyDIsWrong": "Option D is 300 + 60 + 10 = 370 (traded 1 hundred for 10 ones instead of 10 tens!)."
+      },
+      "m1-l02-ip6": {
+        "partATens": 12,
+        "partBOnes": 15,
+        "explanation": "(a) 600 + 120 + 5 = 725 (12 tens); (b) 700 + 10 + 15 = 725 (15 ones)."
+      },
+      "m1-l02-ip7": {
+        "targetValue": 604,
+        "constraint": "Any 2 distinct non-negative integer tuples (h,t,o) with 100*h + 10*t + o === 604",
+        "sampleValidWays": [
+          "Way 1: 6 hundreds + 0 tens + 4 ones -> 600 + 4 = 604",
+          "Way 2: 5 hundreds + 10 tens + 4 ones -> 500 + 100 + 4 = 604",
+          "Alternative Way: 5 hundreds + 9 tens + 14 ones -> 500 + 90 + 14 = 604"
+        ]
+      }
+    },
+    "applyAndExplain": {
+      "m1-l02-ae1": {
+        "novaTotal": 284,
+        "leoTotal": 284,
+        "sampleChildExplanation": "Captain Static is wrong! Both cores equal 284. Nova has 200 + 80 + 4 = 284, and Leo traded 1 hundred for 10 extra tens, so 100 + 180 + 4 = 284. Ten tens equals 1 hundred, so they have the exact same power!",
+        "parentReviewCriteria": [
+          "States clearly that Captain Static is wrong and both cores equal 284.",
+          "Writes valid equations or block values for both Nova (200 + 80 + 4 = 284) and Leo (100 + 180 + 4 = 284).",
+          "Explains the fair trade: 18 tens = 1 hundred + 8 tens (or Leo traded 1 hundred for 10 tens)."
+        ]
+      },
+      "m1-l02-ext1": {
+        "allThreeWays": [
+          "2 hundreds + 3 tens + 0 ones (200 + 30 = 230)",
+          "1 hundred + 13 tens + 0 ones (100 + 130 = 230)",
+          "0 hundreds + 23 tens + 0 ones (0 + 230 = 230)"
+        ],
+        "pattern": "Each time hundreds goes down by 1, tens goes up by 10! There are exactly 3 ways."
+      }
+    }
+  }
+}

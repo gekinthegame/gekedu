@@ -1,0 +1,448 @@
+:root {
+  --bg: #0f172a;
+  --light: #ffffff;
+  --hud: #1e293b;
+  --edge: #64748b;
+  --role: #6d28d9;
+  --role-edge: #ddd6fe;
+  --accent: #fde047;
+  --muted: #e2e8f0;
+  --btn: #f8fafc;
+  --btn-edge: #0f172a;
+  --chosen-edge: #ca8a04;
+  --go: #0f766e;
+  --go-edge: #115e59;
+  --ink-dark: #1e1b4b;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font: 19px/1.35 system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--light);
+}
+
+#shell {
+  box-sizing: border-box;
+  min-height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--hud);
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+
+#hud-left, #hud-right, .row, #actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#label {
+  border: 2px dashed #fde047;
+  color: #fde047;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+#badge {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+#role-badge {
+  background: var(--role);
+  color: #ffffff;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid var(--role-edge);
+}
+
+#streak {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#scene-wrap {
+  position: relative;
+}
+
+#stage-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 320;
+  border-radius: 14px;
+  border: 2px solid var(--edge);
+  cursor: pointer;
+}
+
+#paused-banner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+  font-size: 32px;
+  font-weight: 800;
+  border-radius: 14px;
+}
+
+#paused-banner[hidden], [hidden] {
+  display: none !important;
+}
+
+#status-line {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#console {
+  background: var(--light);
+  color: var(--bg);
+  border-radius: 14px;
+  padding: 8px 12px;
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+}
+
+#prompt {
+  font-size: 22px;
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--light);
+  color: var(--bg);
+  border-radius: 12px;
+}
+
+#picture-note {
+  margin: 0 0 8px;
+  font-style: italic;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.keypad-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 440px;
+}
+
+.keypad-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(54px, 1fr));
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  min-height: 54px;
+  min-width: 54px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 3px solid var(--btn-edge);
+  background: var(--btn);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 4px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.key-btn {
+  font-size: 24px;
+  padding: 6px 10px;
+}
+
+.key-util {
+  font-size: 18px;
+  background: #ede9fe;
+  border-color: #5b21b6;
+  color: var(--ink-dark);
+}
+
+.picked-number {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-dark);
+  min-width: 7ch;
+}
+
+.digit-limit {
+  color: #475569;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.choice.chosen {
+  background: var(--accent);
+  border-color: var(--chosen-edge);
+}
+
+.choice .key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--btn-edge);
+  color: var(--light);
+  font-weight: 700;
+  flex: none;
+}
+
+.primary {
+  background: var(--go);
+  border-color: var(--go-edge);
+  color: #ffffff;
+}
+
+.go-btn {
+  font-size: 22px;
+  padding: 8px 24px;
+}
+
+#number {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 800;
+  min-height: 54px;
+  width: 4.2em;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 3px solid var(--btn-edge);
+  color: var(--ink-dark);
+  text-align: center;
+}
+
+#status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+#feedback, #hint {
+  margin: 2px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.answers-first:not(.paused) #scene-wrap {
+  display: none;
+}
+
+.answers-first #console {
+  flex: none;
+  overflow: visible;
+}
+
+.answers-first .choices {
+  grid-template-columns: 1fr;
+}
+
+#console button, #console input {
+  scroll-margin-block: 12px;
+}
+
+/* Mobile choice layout baseline carried from #3908 (keep scene, type sizes and 54px minimum). */
+@media (max-width: 480px) {
+  #shell:has(#work .choice) {
+    padding: 5px 8px;
+    gap: 4px;
+  }
+
+  #shell:has(#work .choice) #hud {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  #shell:has(#work .choice) #hud-left {
+    gap: 3px 6px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  #shell:has(#work .choice) #role-badge {
+    order: -1;
+    padding-inline: 7px;
+  }
+
+  #shell:has(#work .choice) #pause-btn {
+    padding-inline: 8px;
+  }
+
+  #shell:has(#work .choice) #prompt {
+    line-height: 1.2;
+    padding: 5px 8px;
+  }
+
+  #shell:has(#work .choice) #stage-canvas {
+    box-sizing: border-box;
+  }
+
+  #shell:has(#work .choice) #status-line {
+    line-height: 1.2;
+  }
+
+  #console:has(.choice) {
+    padding: 7px 8px;
+  }
+
+  #work .choices:has(.choice) {
+    gap: 7px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #work .choice {
+    gap: 7px;
+    padding: 5px 8px;
+  }
+}
+
+/* Keypad layout matching #3908 mobile number-entry safety rules. */
+#console:has(.keypad-grid) {
+  flex: 1 0 auto;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+#work .num-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  #shell:has(.keypad-grid) {
+    padding: 4px 6px;
+    gap: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  #shell:has(.keypad-grid) #hud {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  #shell:has(.keypad-grid) #hud-left {
+    gap: 3px 6px;
+    line-height: 1.15;
+  }
+
+  #shell:has(.keypad-grid) #role-badge {
+    order: -1;
+    padding-inline: 7px;
+  }
+
+  #shell:has(.keypad-grid) #pause-btn {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+
+  #shell:has(.keypad-grid) #prompt {
+    padding: 4px 8px;
+    line-height: 1.2;
+  }
+
+  #shell:has(.keypad-grid) #stage-canvas {
+    box-sizing: border-box;
+  }
+
+  #console:has(.keypad-grid) {
+    padding: 7px;
+  }
+
+  #work .keypad-wrap {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  #work .keypad-grid {
+    gap: 6px;
+  }
+
+  #work .key-util {
+    padding-inline: 6px;
+  }
+}
+
+/* Desktop/landscape: single-row keypad so prompt, canvas, keypad and Help stay above the fold at 1024x600. */
+@media (min-width: 820px) {
+  #work .keypad-wrap {
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  #work .keypad-grid {
+    grid-template-columns: repeat(11, minmax(54px, 1fr)) minmax(76px, 1.3fr);
+    gap: 6px;
+  }
+
+  #work .key-util {
+    padding-inline: 8px;
+  }
+
+  #console:has(.keypad-grid) #status-row {
+    margin-top: 4px;
+  }
+}

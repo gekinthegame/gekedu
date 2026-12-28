@@ -1,0 +1,871 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/social-studies/m3-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "social-studies",
+  "map": 3,
+  "position": 2,
+  "title": "A Day on a Line",
+  "skillId": "gk.social-studies.a.timeline",
+  "standard": "social-studies/SS.K.A.1.1",
+  "prerequisites": [
+    "social-studies/SS.K.A.3.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Nora has three mixed-up cards. I can make and read a timeline."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "A timeline puts events in time order. Ask a helper for three objects or picture cards. Start at the left and move to the right."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Place the earliest event on the left. Put the next event in the middle. Put the last event on the right. Touch each as you tell what happened."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Time clues help us sort. Morning comes before noon. Afternoon comes after noon. When the cards are mixed up, look at the times."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "My cards say garden in the afternoon, lunch at noon and music in the morning. I start with music."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "I add lunch and then garden. I read my line from left to right. Music, lunch, garden. Now I know what happened after lunch."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which side starts our timeline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "middle"
+          },
+          {
+            "id": "o2",
+            "label": "left"
+          },
+          {
+            "id": "o3",
+            "label": "right"
+          }
+        ]
+      },
+      "hint": "Trace the line as we read."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Our timeline goes wash, eat, tidy. What is second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "eat"
+          },
+          {
+            "id": "o2",
+            "label": "wash"
+          },
+          {
+            "id": "o3",
+            "label": "tidy"
+          }
+        ]
+      },
+      "hint": "Move one step."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A timeline ends with a bus ride. What came last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "snack"
+          },
+          {
+            "id": "o2",
+            "label": "bus ride"
+          },
+          {
+            "id": "o3",
+            "label": "arrival at class"
+          }
+        ]
+      },
+      "hint": "Find the end."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Sort afternoon art, morning walk, noon lunch. Which goes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "art"
+          },
+          {
+            "id": "o2",
+            "label": "walk"
+          },
+          {
+            "id": "o3",
+            "label": "lunch"
+          }
+        ]
+      },
+      "hint": "Check each time."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Read from the left. We dug, planted, watered. What came last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "digging"
+          },
+          {
+            "id": "o2",
+            "label": "planting"
+          },
+          {
+            "id": "o3",
+            "label": "watering"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Which tells how to order cards?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "their color"
+          },
+          {
+            "id": "o2",
+            "label": "how big the cards are"
+          },
+          {
+            "id": "o3",
+            "label": "when things happened"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Reading at noon, music in the afternoon, art in the morning. Which is in the middle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "art"
+          },
+          {
+            "id": "o3",
+            "label": "reading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "After waking we ate, then walked. What starts that timeline?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "waking"
+          },
+          {
+            "id": "o2",
+            "label": "eating"
+          },
+          {
+            "id": "o3",
+            "label": "walking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Which goes last on our line?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the first event"
+          },
+          {
+            "id": "o2",
+            "label": "the biggest picture"
+          },
+          {
+            "id": "o3",
+            "label": "the latest event"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "School, park, home appear from left to right. What came right before home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "park"
+          },
+          {
+            "id": "o2",
+            "label": "school"
+          },
+          {
+            "id": "o3",
+            "label": "home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Build a timeline for three things you did today. Read it to a helper and explain how you chose the start. A helper may draw.",
+      "data": {}
+    },
+    {
+      "id": "check-read-1",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. story, music, art. Which came last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "story"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-2",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. music, art, story. Which came first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "art"
+          },
+          {
+            "id": "o3",
+            "label": "story"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-3",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. art, story, music. Which came second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "art"
+          },
+          {
+            "id": "o2",
+            "label": "music"
+          },
+          {
+            "id": "o3",
+            "label": "story"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-4",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. cooldown, warmup, dance. Which came last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cooldown"
+          },
+          {
+            "id": "o2",
+            "label": "warmup"
+          },
+          {
+            "id": "o3",
+            "label": "dance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-5",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. dance, cooldown, warmup. Which came second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cooldown"
+          },
+          {
+            "id": "o2",
+            "label": "warmup"
+          },
+          {
+            "id": "o3",
+            "label": "dance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-6",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. cleanup, wash, snack. Which came last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "snack"
+          },
+          {
+            "id": "o2",
+            "label": "wash"
+          },
+          {
+            "id": "o3",
+            "label": "cleanup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-7",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. wash, snack, cleanup. Which came first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cleanup"
+          },
+          {
+            "id": "o2",
+            "label": "wash"
+          },
+          {
+            "id": "o3",
+            "label": "snack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-8",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. rest, walk, play. Which came last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rest"
+          },
+          {
+            "id": "o2",
+            "label": "play"
+          },
+          {
+            "id": "o3",
+            "label": "walk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-9",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. snack, cleanup, wash. Which came second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "snack"
+          },
+          {
+            "id": "o2",
+            "label": "cleanup"
+          },
+          {
+            "id": "o3",
+            "label": "wash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-10",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. walk, play, rest. Which came first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "play"
+          },
+          {
+            "id": "o2",
+            "label": "rest"
+          },
+          {
+            "id": "o3",
+            "label": "walk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-11",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. play, rest, walk. Which came second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rest"
+          },
+          {
+            "id": "o2",
+            "label": "walk"
+          },
+          {
+            "id": "o3",
+            "label": "play"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-read-12",
+      "type": "choose-one",
+      "prompt": "Timeline from the left. warmup, dance, cooldown. Which came first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dance"
+          },
+          {
+            "id": "o2",
+            "label": "warmup"
+          },
+          {
+            "id": "o3",
+            "label": "cooldown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-1",
+      "type": "choose-one",
+      "prompt": "Cards to sort. afternoon play, morning rest, noon walk. What goes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rest"
+          },
+          {
+            "id": "o2",
+            "label": "play"
+          },
+          {
+            "id": "o3",
+            "label": "walk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-2",
+      "type": "choose-one",
+      "prompt": "Cards to sort. noon chores, afternoon singing, morning story. What goes second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "story"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "chores"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-3",
+      "type": "choose-one",
+      "prompt": "Cards to sort. noon art, morning math, afternoon reading. What goes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "math"
+          },
+          {
+            "id": "o3",
+            "label": "art"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-4",
+      "type": "choose-one",
+      "prompt": "Cards to sort. noon art, afternoon math, morning reading. What goes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "art"
+          },
+          {
+            "id": "o2",
+            "label": "reading"
+          },
+          {
+            "id": "o3",
+            "label": "math"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-5",
+      "type": "choose-one",
+      "prompt": "Cards to sort. afternoon play, noon rest, morning walk. What goes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "play"
+          },
+          {
+            "id": "o2",
+            "label": "rest"
+          },
+          {
+            "id": "o3",
+            "label": "walk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-6",
+      "type": "choose-one",
+      "prompt": "Cards to sort. noon game, afternoon music, morning snack. What goes second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "snack"
+          },
+          {
+            "id": "o2",
+            "label": "game"
+          },
+          {
+            "id": "o3",
+            "label": "music"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-7",
+      "type": "choose-one",
+      "prompt": "Cards to sort. afternoon art, noon math, morning reading. What goes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reading"
+          },
+          {
+            "id": "o2",
+            "label": "art"
+          },
+          {
+            "id": "o3",
+            "label": "math"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-8",
+      "type": "choose-one",
+      "prompt": "Cards to sort. afternoon chores, noon singing, morning story. What goes second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "chores"
+          },
+          {
+            "id": "o2",
+            "label": "story"
+          },
+          {
+            "id": "o3",
+            "label": "singing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-9",
+      "type": "choose-one",
+      "prompt": "Cards to sort. morning play, afternoon rest, noon walk. What goes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "walk"
+          },
+          {
+            "id": "o2",
+            "label": "play"
+          },
+          {
+            "id": "o3",
+            "label": "rest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-10",
+      "type": "choose-one",
+      "prompt": "Cards to sort. noon game, afternoon music, morning snack. What goes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "snack"
+          },
+          {
+            "id": "o3",
+            "label": "game"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-11",
+      "type": "choose-one",
+      "prompt": "Cards to sort. afternoon chores, morning singing, noon story. What goes second?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "story"
+          },
+          {
+            "id": "o2",
+            "label": "singing"
+          },
+          {
+            "id": "o3",
+            "label": "chores"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-build-12",
+      "type": "choose-one",
+      "prompt": "Cards to sort. morning game, afternoon music, noon snack. What goes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "music"
+          },
+          {
+            "id": "o2",
+            "label": "game"
+          },
+          {
+            "id": "o3",
+            "label": "snack"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "read": [
+      "check-read-1",
+      "check-read-2",
+      "check-read-3",
+      "check-read-4",
+      "check-read-5",
+      "check-read-6",
+      "check-read-7",
+      "check-read-8",
+      "check-read-9",
+      "check-read-10",
+      "check-read-11",
+      "check-read-12"
+    ],
+    "build": [
+      "check-build-1",
+      "check-build-2",
+      "check-build-3",
+      "check-build-4",
+      "check-build-5",
+      "check-build-6",
+      "check-build-7",
+      "check-build-8",
+      "check-build-9",
+      "check-build-10",
+      "check-build-11",
+      "check-build-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "read",
+          "count": 4
+        },
+        {
+          "pool": "build",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "read",
+          "count": 2
+        },
+        {
+          "pool": "build",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

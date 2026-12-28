@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "request": 3834,
+  "batch": 2,
+  "apply": false,
+  "game": null,
+  "stages": [],
+  "proposedStages": [
+    {
+      "name": "practice",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "pool": "practice-1",
+            "count": 1
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-1",
+            "count": 3
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "updatedMap": {
+    "clock": 3846,
+    "path": "docs/handoffs/ag-gk-games-batch-2/GRADE_K_GAME_MAP.json",
+    "sha256": "59f6fe31c1ec538bd41a412c8d4d795a963e47d3cfee8b573f52d59f1fc11dca"
+  },
+  "map": {
+    "clock": 3824,
+    "path": "docs/handoffs/ag-gk-game-map-130/GRADE_K_GAME_MAP.json",
+    "sha256": "4a6645d6dc2472bdbfb45348612093b24ee0c269035fab2ea49885abcf5d473e"
+  },
+  "standards": {
+    "path": "docs/handoffs/claude-gk-cs-scope-freeze-2/candidate/inputs/standards/grade-k/computer-science-standards.json",
+    "sha256": "3ad5eb3977dc690774c65c29b1e5354a73262d4987259ca9dd90d49e0be98285"
+  },
+  "note": "Game hashes are observations for tests only. Recheck after any lesson or bundle revision. No lesson or release approval.",
+  "lessons": [
+    {
+      "lessonId": "grade-k/computer-science/m4-l01",
+      "title": "Clues Are Data: Kinds of Information",
+      "standard": "computer-science/SC.K.PE.2.1",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m4-batch-1/candidate/content/lessons/grade-k/computer-science/m4-l01/v1",
+      "sourceIdentity": "6010f5408e783591a6c01c747720874d3c7e16d4e43588a4825762a60672e476",
+      "sourcePacketDigest": "12f56294fbef0ccdf3ad0ceb9d7c2a6b03bac983bfc506d4a33fd8397ed1be1a",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-garden-seed-counter",
+      "observedManifest": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "alsoTestedManifest": "1287a2d1b93ffd738f02bb99da3ec826d1fdabcd2e40a9fb9351480192c6197d",
+      "bank": {
+        "file": "private-practice/m4-l01.json",
+        "sha256": "3cf254f15634549420636175d9f23bc584efb9d1271498c6864bd8b07d90993d"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 100,
+        "label": 22,
+        "answer": 22,
+        "explanation": 72
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l02",
+      "title": "Tally Marks and Picture Graphs: Which Has More?",
+      "standard": "computer-science/SC.K.PE.2.2",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m4-batch-1/candidate/content/lessons/grade-k/computer-science/m4-l02/v1",
+      "sourceIdentity": "606391b693c7b2b6f481639cc1549935f4c746e6ddb370c775f8d273c43ae1be",
+      "sourcePacketDigest": "12f56294fbef0ccdf3ad0ceb9d7c2a6b03bac983bfc506d4a33fd8397ed1be1a",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-story-train-station",
+      "observedManifest": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "alsoTestedManifest": "0da85d9bc4695f5bc00b726bcb84fa668724e70d056d86da5774f644e221ebdc",
+      "bank": {
+        "file": "private-practice/m4-l02.json",
+        "sha256": "b794cc58b51c0cb75ac8ce24dd7eb3ee7f921b861c347ef3f1e1b40dc47a11a0"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 103,
+        "label": 5,
+        "answer": 5,
+        "explanation": 61
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m4-l03",
+      "title": "Tools for Making: Drawing, Recording and Building",
+      "standard": "computer-science/SC.K.CO.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m4-batch-1/candidate/content/lessons/grade-k/computer-science/m4-l03/v1",
+      "sourceIdentity": "d8724b73c3d3bbeafe5437ea07eb585a6e3ea732009f1221e285f2d0a2d2d084",
+      "sourcePacketDigest": "12f56294fbef0ccdf3ad0ceb9d7c2a6b03bac983bfc506d4a33fd8397ed1be1a",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-skyline-star-sorter",
+      "observedManifest": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "alsoTestedManifest": "4d475e1ec2345401642f69d6fb79f287d8074e67d3f170266b527a400e555f4e",
+      "bank": {
+        "file": "private-practice/m4-l03.json",
+        "sha256": "153fe4e40109ef9cfabc3c51ee3bd26a979359d2136c5c5848005a6e03272201"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 104,
+        "label": 18,
+        "answer": 18,
+        "explanation": 56
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    }
+  ]
+}

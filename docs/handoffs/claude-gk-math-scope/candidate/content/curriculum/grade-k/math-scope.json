@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "subjectName": "Math",
+  "grade": 0,
+  "author": "claude",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 22 Kindergarten B.E.S.T. math benchmarks (MA.K.*) to lessons in four maps: 25 lessons, 6, 6, 7 and 6 per map. Three benchmarks that hold two distinct pieces of work are taught in two parts each: MA.K.NSO.1.1 (counting to 10, then to 20 and a rearranged group), MA.K.NSO.2.1 (counting by ones, then by tens) and MA.K.NSO.3.2 (adding, then subtracting with related facts). The benchmark wording, clarifications and examples were fetched from CPALMS on 2026-12-23 (benchmark pages 15232 to 15253, all 08/20, State Board Approved); the saved pages are in this handoff's source/cpalms folder and the rows are in candidate/inputs/standards/grade-k/math-standards.json. The count by strand is NSO 9, AR 4, M 3, GR 5, DP 1.",
+    "The 7 K-12 Mathematical Thinking and Reasoning habits (MA.K12.MTR.*) are shared across grades and already live in inputs/standards/standards.json as parent-rated habits. They are not repeated here and stay outside lesson counts.",
+    "Order: counting real things and comparing groups first; then number names to 100, tens and ones, and the number line; then adding and subtracting within 10; then measurement, shapes in the world and sorting. Kindergarten is the first grade, so every prerequisite is a Kindergarten benchmark. Children this age are not expected to read on their own: lessons are read aloud by the guide or the parent, numbers stay within 20 except for saying number names to 100, and the relational symbols <, > and = for comparing are not used (MA.K.NSO.1.4 and MA.K.NSO.2.3 say so). Game styles are candidates for AG's Kindergarten game map, chosen so no style repeats within a map."
+  ],
+  "openQuestions": [
+    "Worlds: animals (Pip), space-adventures (Cosmo), robots-and-inventors (Beeper) and dinosaurs (Trixie). None needs an accuracy review. The parent or AG may prefer other pairings.",
+    "Every benchmark is classed as a game lesson, as in Grades 2 and 3, because the goal is lessons connected to games. Six benchmarks ask for work with real objects that a game alone cannot see: counting out objects (MA.K.NSO.1.2), comparing two real objects (MA.K.M.1.2), laying objects end to end (MA.K.M.1.3), finding real-world objects (MA.K.GR.1.4), collecting and sorting objects (MA.K.DP.1.1) and explaining with objects or drawings (MA.K.AR.2.1). The plan is for the game to cover the on-screen version and for the worksheet's hands-on part to ask for the real objects, checked by the parent with the guide. The parent may prefer some of these to be hands-on missions instead.",
+    "MA.K.NSO.2.1 asks a child to recite number names aloud. A game can check choosing the next number; saying the numbers aloud is checked by the parent with the guide.",
+    "MA.K.NSO.3.2 asks for procedural reliability. Two lessons give first evidence; ongoing practice in later lessons (story problems, true equations, measuring) is a later design decision.",
+    "Game styles are named by catalog number only. Which installed bundle carries each style, and which bundles are suitable for a five-year-old who cannot yet read, is for AG's Kindergarten game map and Chad's review; 18 installed bundles still have the boss-feedback issue recorded in Chad's baseline audit."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "Counting and writing numbers to 20, counting out, first to fifth, comparing groups, and naming shapes",
+      "why": "Pip the river otter counts friends at the springs: ducks in a line, turtles in a ring, frogs scattered on lily pads. Real things to touch and count come first, because every later map leans on knowing that the last number said tells how many. Naming flat and solid shapes closes the map so shape words are ready for sorting later.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "MA.K.NSO.1.1",
+          "skill": "gk.math.nso.count_write_to_10",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Pip Counts at the Springs: Counting and Writing Numbers to 10",
+          "part": {
+            "n": 1,
+            "of": 2,
+            "focus": "counting up to 10 objects, in a line, an array, a circle or scattered, and writing the numeral"
+          }
+        },
+        {
+          "id": "M1-L02",
+          "code": "MA.K.NSO.1.1",
+          "skill": "gk.math.nso.count_write_to_20",
+          "prereqs": [],
+          "game": 3,
+          "worksheet": "Lily Pad Count: Counting to 20 and Counting a Moved Group",
+          "part": {
+            "n": 2,
+            "of": 2,
+            "focus": "counting 11 to 20 objects, writing the numeral, and telling how many after the group is rearranged without recounting"
+          }
+        },
+        {
+          "id": "M1-L03",
+          "code": "MA.K.NSO.1.2",
+          "skill": "gk.math.nso.count_out_to_20",
+          "prereqs": [
+            "MA.K.NSO.1.1"
+          ],
+          "game": 12,
+          "worksheet": "Acorns for Everyone: Counting Out a Number of Objects"
+        },
+        {
+          "id": "M1-L04",
+          "code": "MA.K.NSO.1.3",
+          "skill": "gk.math.nso.positions_first_to_fifth",
+          "prereqs": [
+            "MA.K.NSO.1.1"
+          ],
+          "game": 19,
+          "worksheet": "Ducks in a Row: First, Second, Third, Fourth and Fifth"
+        },
+        {
+          "id": "M1-L05",
+          "code": "MA.K.NSO.1.4",
+          "skill": "gk.math.nso.compare_groups_to_20",
+          "prereqs": [
+            "MA.K.NSO.1.1"
+          ],
+          "game": 14,
+          "worksheet": "Which Pond Has More? Less Than, Equal To and Greater Than"
+        },
+        {
+          "id": "M1-L06",
+          "code": "MA.K.GR.1.1",
+          "skill": "gk.math.gr.identify_figures",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "Shapes at the Springs: Naming Flat and Solid Shapes"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "space-adventures",
+        "version": 1
+      },
+      "guide": "Cosmo",
+      "focus": "Number names to 100, tens and ones from 10 to 20, the number line, and comparing flat and solid shapes",
+      "why": "Cosmo and the Starhop Explorers count down to launch and count up past the stars. A countdown is counting backward from 20, star paths are number lines, and a full rocket rack of ten plus some extra ones shows the teen numbers. Sorting moon rocks and space cargo by shape practices describing how shapes are alike and different.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "MA.K.NSO.2.1",
+          "skill": "gk.math.nso.count_by_ones",
+          "prereqs": [
+            "MA.K.NSO.1.1"
+          ],
+          "game": 13,
+          "worksheet": "Starhop Countdown: Counting Forward to 100 and Backward from 20",
+          "part": {
+            "n": 1,
+            "of": 2,
+            "focus": "saying the number names by ones, counting forward from a given number within 100 and backward within 20"
+          }
+        },
+        {
+          "id": "M2-L02",
+          "code": "MA.K.NSO.2.1",
+          "skill": "gk.math.nso.count_by_tens",
+          "prereqs": [
+            "MA.K.NSO.1.1"
+          ],
+          "game": 6,
+          "worksheet": "Rocket Jumps: Counting to 100 by Tens",
+          "part": {
+            "n": 2,
+            "of": 2,
+            "focus": "saying the number names to 100 by tens"
+          }
+        },
+        {
+          "id": "M2-L03",
+          "code": "MA.K.NSO.2.2",
+          "skill": "gk.math.nso.ten_and_ones",
+          "prereqs": [
+            "MA.K.NSO.1.1",
+            "MA.K.NSO.2.1"
+          ],
+          "game": 5,
+          "worksheet": "Ten in the Rocket Rack: Numbers 10 to 20 as One Ten and Some Ones"
+        },
+        {
+          "id": "M2-L04",
+          "code": "MA.K.NSO.2.3",
+          "skill": "gk.math.nso.number_line_to_20",
+          "prereqs": [
+            "MA.K.NSO.1.4",
+            "MA.K.NSO.2.1"
+          ],
+          "game": 19,
+          "worksheet": "The Star Path: Finding, Ordering and Comparing Numbers on a Number Line"
+        },
+        {
+          "id": "M2-L05",
+          "code": "MA.K.GR.1.2",
+          "skill": "gk.math.gr.compare_sort_2d",
+          "prereqs": [
+            "MA.K.GR.1.1"
+          ],
+          "game": 20,
+          "worksheet": "Moon Rock Sort: Comparing and Sorting Flat Shapes"
+        },
+        {
+          "id": "M2-L06",
+          "code": "MA.K.GR.1.3",
+          "skill": "gk.math.gr.compare_sort_3d",
+          "prereqs": [
+            "MA.K.GR.1.1"
+          ],
+          "game": 16,
+          "worksheet": "Space Cargo Sort: Comparing and Sorting Solid Shapes"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": "Beeper",
+      "focus": "Adding and subtracting within 10, ways to make a number, making 10, story problems, and what the equal sign means",
+      "why": "Beeper builds with gears at Sprocket Lab: putting gears together is adding and taking gears off is subtracting. The map moves from exploring with objects and fingers, to breaking a number into two parts, to making 10, and then to adding and subtracting reliably. Story problems are read aloud, and the last lesson uses objects and drawings to show why an equation is true.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "MA.K.NSO.3.1",
+          "skill": "gk.math.nso.explore_add_subtract",
+          "prereqs": [
+            "MA.K.NSO.1.1",
+            "MA.K.NSO.1.2"
+          ],
+          "game": 1,
+          "worksheet": "Gears Together, Gears Apart: Exploring Adding and Taking Away"
+        },
+        {
+          "id": "M3-L02",
+          "code": "MA.K.AR.1.2",
+          "skill": "gk.math.ar.ways_to_make_a_number",
+          "prereqs": [
+            "MA.K.NSO.3.1"
+          ],
+          "game": 15,
+          "worksheet": "Two Bins of Bolts: Ways to Make a Number up to 10"
+        },
+        {
+          "id": "M3-L03",
+          "code": "MA.K.AR.1.1",
+          "skill": "gk.math.ar.make_ten",
+          "prereqs": [
+            "MA.K.AR.1.2"
+          ],
+          "game": 24,
+          "worksheet": "Fill the Ten Tray: Finding the Partner That Makes 10"
+        },
+        {
+          "id": "M3-L04",
+          "code": "MA.K.NSO.3.2",
+          "skill": "gk.math.nso.add_within_10",
+          "prereqs": [
+            "MA.K.NSO.3.1",
+            "MA.K.AR.1.2"
+          ],
+          "game": 4,
+          "worksheet": "Beeper Adds It Up: Adding with Sums to 10",
+          "part": {
+            "n": 1,
+            "of": 2,
+            "focus": "adding two one-digit numbers with sums from 0 to 10 using a method the child can rely on"
+          }
+        },
+        {
+          "id": "M3-L05",
+          "code": "MA.K.NSO.3.2",
+          "skill": "gk.math.nso.subtract_related_facts",
+          "prereqs": [
+            "MA.K.NSO.3.1",
+            "MA.K.AR.1.2"
+          ],
+          "game": 21,
+          "worksheet": "Fact Family Robots: Subtracting with Related Facts",
+          "part": {
+            "n": 2,
+            "of": 2,
+            "focus": "subtracting within 10 using the related addition fact"
+          }
+        },
+        {
+          "id": "M3-L06",
+          "code": "MA.K.AR.1.3",
+          "skill": "gk.math.ar.story_problems_within_10",
+          "prereqs": [
+            "MA.K.NSO.3.2"
+          ],
+          "game": 14,
+          "worksheet": "Sprocket Lab Stories: Adding and Subtracting Story Problems"
+        },
+        {
+          "id": "M3-L07",
+          "code": "MA.K.AR.2.1",
+          "skill": "gk.math.ar.true_equations",
+          "prereqs": [
+            "MA.K.NSO.3.2",
+            "MA.K.NSO.2.2"
+          ],
+          "game": 25,
+          "worksheet": "Is It True? Showing Why an Equation Is True"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "dinosaurs",
+        "version": 1
+      },
+      "guide": "Trixie",
+      "focus": "What can be measured, comparing length, volume and weight, measuring with objects, shapes in the real world, building shapes, and sorting and counting",
+      "why": "Trixie digs at Dino Discovery Valley, where fossils are long or short, heavy or light, and buckets hold more or less. Measuring a bone with blocks laid end to end uses counting to 20. Finding shapes in real things, building a bigger shape from smaller ones, and sorting a tray of finds into groups to count and compare bring the year together.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "MA.K.M.1.1",
+          "skill": "gk.math.m.measurable_attributes",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "What Can We Measure? Length, Volume and Weight"
+        },
+        {
+          "id": "M4-L02",
+          "code": "MA.K.M.1.2",
+          "skill": "gk.math.m.compare_directly",
+          "prereqs": [
+            "MA.K.M.1.1"
+          ],
+          "game": 7,
+          "worksheet": "Longer, Heavier, Holds More: Comparing Two Objects"
+        },
+        {
+          "id": "M4-L03",
+          "code": "MA.K.M.1.3",
+          "skill": "gk.math.m.length_nonstandard_units",
+          "prereqs": [
+            "MA.K.NSO.1.1",
+            "MA.K.M.1.2"
+          ],
+          "game": 12,
+          "worksheet": "How Many Blocks Long? Measuring a Fossil End to End"
+        },
+        {
+          "id": "M4-L04",
+          "code": "MA.K.GR.1.4",
+          "skill": "gk.math.gr.figures_in_real_world",
+          "prereqs": [
+            "MA.K.GR.1.1"
+          ],
+          "game": 16,
+          "worksheet": "Shape Hunt in the Valley: Real Things Shaped Like Figures"
+        },
+        {
+          "id": "M4-L05",
+          "code": "MA.K.GR.1.5",
+          "skill": "gk.math.gr.compose_figures",
+          "prereqs": [
+            "MA.K.GR.1.2"
+          ],
+          "game": 18,
+          "worksheet": "Build It from Pieces: Putting Shapes Together"
+        },
+        {
+          "id": "M4-L06",
+          "code": "MA.K.DP.1.1",
+          "skill": "gk.math.dp.sort_count_compare",
+          "prereqs": [
+            "MA.K.NSO.1.4",
+            "MA.K.GR.1.2"
+          ],
+          "game": 17,
+          "worksheet": "Sort the Dig Tray: Sorting, Counting and Comparing Groups"
+        }
+      ]
+    }
+  ]
+}

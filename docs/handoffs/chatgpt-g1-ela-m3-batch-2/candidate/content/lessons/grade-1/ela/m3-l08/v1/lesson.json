@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m3-l08",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 3,
+  "position": 8,
+  "title": "Two Guides to One Valley",
+  "skillId": "g1.ela.r.compare_two_texts",
+  "standard": "ela/ELA.1.R.3.3",
+  "prerequisites": [
+    "ela/ELA.1.R.2.2"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can tell how two texts on one topic are alike and how they differ."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Draw two big rings that overlap. Put a fact from both texts in the middle where the rings meet. Put a fact only one gives in its own side."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Compare what the texts say. If one leaves out a detail, it need not disagree. You can also put the facts in two columns and mark matches."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Card A says the dino trail is short. It has a gate. Card B says the trail has a bench. The path is short."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Both tell length, so short goes in the middle. Only A names a gate. Only B tells me about a bench."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "A — Our tent has a mat and a peg. B — We see a mat and a rope at our tent. Which text or texts name a mat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      },
+      "hint": "Find the detail on both cards."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "A — Our shed has a rake and a pail. B — We see a hook and a rake at our shed. Which text or texts name a rake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      },
+      "hint": "Check both cards for the same fact."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A — Our tent has a mat and a peg. B — We see a mat and a rope at our tent. Which text or texts name a peg?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      },
+      "hint": "Check what only A adds."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "A — Our shed has a rake and a pail. B — We see a hook and a rake at our shed. Which text or texts name a pail?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      },
+      "hint": "Which card alone tells this?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A — Our tent has a mat and a peg. B — We see a mat and a rope at our tent. Which text or texts name a rope?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "A — Our shed has a rake and a pail. B — We see a hook and a rake at our shed. Which text or texts name a hook?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A — Our dig has a flag and a spade. B — We see a pan and a spade at our dig. Which text or texts name a flag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A — Our cave has a web and a pool. B — We see a pool and a rock at our cave. Which text or texts name a pool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A — Our dig has a flag and a spade. B — We see a pan and a spade at our dig. Which text or texts name a spade?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "A — Our dig has a flag and a spade. B — We see a pan and a spade at our dig. Which text or texts name a pan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "A — Our cave has a web and a pool. B — We see a pool and a rock at our cave. Which text or texts name a rock?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "A — Our cave has a web and a pool. B — We see a pool and a rock at our cave. Which text or texts name a web?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "A — The dig hut has a red roof. It holds tools. B — Tools are kept in the dig hut. A ramp leads inside. Make overlapping rings or two columns. Say what is alike and what differs.",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l08-1",
+      "type": "choose-one",
+      "prompt": "A — Our camp has a fire and a stool. B — We see a log and a fire at our camp. Which text or texts name a log?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-2",
+      "type": "choose-one",
+      "prompt": "A — Our bus has a seat and a bell. B — We see a step and a seat at our bus. Which text or texts name a bell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-3",
+      "type": "choose-one",
+      "prompt": "A — Our camp has a fire and a stool. B — We see a log and a fire at our camp. Which text or texts name a fire?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-4",
+      "type": "choose-one",
+      "prompt": "A — Our camp has a fire and a stool. B — We see a log and a fire at our camp. Which text or texts name a stool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-5",
+      "type": "choose-one",
+      "prompt": "A — Our bus has a seat and a bell. B — We see a step and a seat at our bus. Which text or texts name a seat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-6",
+      "type": "choose-one",
+      "prompt": "A — Our bus has a seat and a bell. B — We see a step and a seat at our bus. Which text or texts name a step?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-7",
+      "type": "choose-one",
+      "prompt": "A — Our hall has a clock and a map. B — We see a map and a bench at our hall. Which text or texts name a map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-8",
+      "type": "choose-one",
+      "prompt": "A — Our hall has a clock and a map. B — We see a map and a bench at our hall. Which text or texts name a clock?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-9",
+      "type": "choose-one",
+      "prompt": "A — Our hall has a clock and a map. B — We see a map and a bench at our hall. Which text or texts name a bench?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-10",
+      "type": "choose-one",
+      "prompt": "A — Our lab has a jar and a scale. B — We see a sink and a scale at our lab. Which text or texts name a sink?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-11",
+      "type": "choose-one",
+      "prompt": "A — Our lab has a jar and a scale. B — We see a sink and a scale at our lab. Which text or texts name a scale?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-12",
+      "type": "choose-one",
+      "prompt": "A — Our lab has a jar and a scale. B — We see a sink and a scale at our lab. Which text or texts name a jar?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-13",
+      "type": "choose-one",
+      "prompt": "A — Our yard has a gate and a fence. B — We see a gate and a path at our yard. Which text or texts name a path?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-14",
+      "type": "choose-one",
+      "prompt": "A — Our park has a slide and a tree. B — We see a pond and a slide at our park. Which text or texts name a pond?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-15",
+      "type": "choose-one",
+      "prompt": "A — Our park has a slide and a tree. B — We see a pond and a slide at our park. Which text or texts name a slide?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-16",
+      "type": "choose-one",
+      "prompt": "A — Our yard has a gate and a fence. B — We see a gate and a path at our yard. Which text or texts name a gate?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-17",
+      "type": "choose-one",
+      "prompt": "A — Our yard has a gate and a fence. B — We see a gate and a path at our yard. Which text or texts name a fence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Both texts"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-18",
+      "type": "choose-one",
+      "prompt": "A — Our park has a slide and a tree. B — We see a pond and a slide at our park. Which text or texts name a tree?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only A"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-19",
+      "type": "choose-one",
+      "prompt": "A — Our nest has a leaf and a twig. B — We see a feather and a twig at our nest. Which text or texts name a twig?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-20",
+      "type": "choose-one",
+      "prompt": "A — Our kit has a tag and a brush. B — We see a bag and a brush at our kit. Which text or texts name a brush?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only B"
+          },
+          {
+            "id": "o3",
+            "label": "Only A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-21",
+      "type": "choose-one",
+      "prompt": "A — Our nest has a leaf and a twig. B — We see a feather and a twig at our nest. Which text or texts name a leaf?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-22",
+      "type": "choose-one",
+      "prompt": "A — Our nest has a leaf and a twig. B — We see a feather and a twig at our nest. Which text or texts name a feather?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only B"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Both texts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-23",
+      "type": "choose-one",
+      "prompt": "A — Our kit has a tag and a brush. B — We see a bag and a brush at our kit. Which text or texts name a bag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l08-24",
+      "type": "choose-one",
+      "prompt": "A — Our kit has a tag and a brush. B — We see a bag and a brush at our kit. Which text or texts name a tag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both texts"
+          },
+          {
+            "id": "o2",
+            "label": "Only A"
+          },
+          {
+            "id": "o3",
+            "label": "Only B"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m3-l08-1",
+      "check-m3-l08-2",
+      "check-m3-l08-3",
+      "check-m3-l08-4",
+      "check-m3-l08-5",
+      "check-m3-l08-6"
+    ],
+    "focus-b": [
+      "check-m3-l08-7",
+      "check-m3-l08-8",
+      "check-m3-l08-9",
+      "check-m3-l08-10",
+      "check-m3-l08-11",
+      "check-m3-l08-12"
+    ],
+    "focus-c": [
+      "check-m3-l08-13",
+      "check-m3-l08-14",
+      "check-m3-l08-15",
+      "check-m3-l08-16",
+      "check-m3-l08-17",
+      "check-m3-l08-18"
+    ],
+    "focus-d": [
+      "check-m3-l08-19",
+      "check-m3-l08-20",
+      "check-m3-l08-21",
+      "check-m3-l08-22",
+      "check-m3-l08-23",
+      "check-m3-l08-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 1
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

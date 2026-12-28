@@ -1,0 +1,914 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/social-studies/m2-l06",
+  "version": 1,
+  "grade": 1,
+  "subject": "social-studies",
+  "map": 2,
+  "position": 6,
+  "title": "Weather, Land, and Daily Life: How Our Environment Shapes Community",
+  "skillId": "g1.social-studies.g.environment_and_community_life",
+  "standard": "social-studies/SS.1.G.1.6",
+  "prerequisites": [
+    "social-studies/SS.1.G.1.4",
+    "social-studies/SS.1.G.1.5"
+  ],
+  "theme": {
+    "themeId": "western-cowboys",
+    "version": 1,
+    "manifestSha256": "32e4b02f3cafc137738af851d3dc5d6080b504c1c210844ede617429e1d77d6e"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Sunny packs very different gear for a breezy Florida beach morning than a hiker packs for a snowy mountain trail! Where a community sits—its weather, land, and nearby water—shapes what people wear, build, play, and do for work. You do not need any game for this lesson; everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can describe how location, weather, and the physical environment affect daily life in a community."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A grown-up reads this lesson aloud with you.",
+          "Notice outside your window today: what does the weather make you wear or choose to do?"
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Environment",
+        "meaning": "The natural surroundings of a place, including its land, water, weather, and plants."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Adapt",
+        "meaning": "Changing how you dress, build, or live so it fits the environment around you."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Coastal community",
+        "meaning": "A town or neighborhood located right beside an ocean, gulf, or sea."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "How Places Shape the Way People Live"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Weather changes clothing and plans: sunny hot afternoons call for hats, sunscreen, and cool shirts; rainy days call for umbrellas and indoor games; cold snowy places call for heavy coats and boots."
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. Homes adapt to the environment: in warm Florida, people use window screens, fans, shade porches, and air conditioning, and some beach houses stand on tall posts (stilts) above high water. In snowy regions, steep roofs let heavy snow slide off."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Land and water shape jobs and fun: near oceans or gulfs, people fish, guide boats, and protect beaches; on flat sunny farms, people grow citrus oranges, strawberries, and vegetables; near snowy peaks, people plow snow and ski."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: A coastal town sits right beside the warm Atlantic Ocean. Which jobs fit that environment best?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Notice the water right next to the town: an ocean!"
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Fishing, lifeguarding, and boat guiding all depend on ocean water."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Why do some homes near flat sandy Florida beaches sit on tall wooden stilts?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Storms can push high salty water across low sandy shores."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Raising a house on stilts keeps living rooms safer above rising water."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which outfit best fits a hot, sunny summer afternoon in Florida?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heavy wool parka"
+          },
+          {
+            "id": "o2",
+            "label": "Light shirt and hat"
+          },
+          {
+            "id": "o3",
+            "label": "Thick snow mittens"
+          }
+        ]
+      },
+      "hint": "Pick clothing that keeps you cool and blocks bright sunshine."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "A town sits beside wide, flat warm farmland. What work fits there well?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Citrus fruit farming"
+          },
+          {
+            "id": "o2",
+            "label": "Ice sled guiding"
+          },
+          {
+            "id": "o3",
+            "label": "Snowplow driving"
+          }
+        ]
+      },
+      "hint": "Think of food that grows on sunny trees and vines."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Why do snowy northern homes often have steeply slanted roofs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To hold big pools"
+          },
+          {
+            "id": "o2",
+            "label": "To catch hot sand"
+          },
+          {
+            "id": "o3",
+            "label": "To slide snow off"
+          }
+        ]
+      },
+      "hint": "Ask what happens to heavy white flakes sitting on a flat roof."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Why do Florida porches often have window screens around them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To keep bugs out"
+          },
+          {
+            "id": "o2",
+            "label": "To block sunlight"
+          },
+          {
+            "id": "o3",
+            "label": "To trap snowdrifts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A heavy afternoon thunderstorm rolls in. What is a smart change?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Swim farther out"
+          },
+          {
+            "id": "o2",
+            "label": "Move play indoors"
+          },
+          {
+            "id": "o3",
+            "label": "Climb a tall tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which outdoor activity fits a calm coastal beach town best?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Downhill snow ski"
+          },
+          {
+            "id": "o2",
+            "label": "Kayaking and swimming"
+          },
+          {
+            "id": "o3",
+            "label": "Ice skating outdoors"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "What does it mean when a community adapts to its weather?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Moves the ocean"
+          },
+          {
+            "id": "o2",
+            "label": "Stops every cloud"
+          },
+          {
+            "id": "o3",
+            "label": "Adjusts daily life"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which job is common beside a big harbor or gulf coast?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Boat harbor guide"
+          },
+          {
+            "id": "o2",
+            "label": "Desert camel trek"
+          },
+          {
+            "id": "o3",
+            "label": "Glacier ice tester"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Why might families in storm zones keep flashlights and water ready?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "To freeze oranges"
+          },
+          {
+            "id": "o2",
+            "label": "To stay safe ready"
+          },
+          {
+            "id": "o3",
+            "label": "To skip brushing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Tell a grown-up two ways your weather or nearby land shapes what you wear, eat, build, or play outdoors. (Keep your real address private.)",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Compare a warm coastal Florida town with a snowy mountain town. Name one clothing change and one house change between them.",
+      "data": {}
+    },
+    {
+      "id": "wl-01",
+      "type": "choose-one",
+      "prompt": "Which gear helps best during a sudden afternoon rain shower?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wool mittens"
+          },
+          {
+            "id": "o2",
+            "label": "Snow goggles"
+          },
+          {
+            "id": "o3",
+            "label": "An umbrella"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-02",
+      "type": "choose-one",
+      "prompt": "Sunny days feel very hot outside. What keeps you safe in play?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Heavy fur coat"
+          },
+          {
+            "id": "o2",
+            "label": "Wool ski mask"
+          },
+          {
+            "id": "o3",
+            "label": "Shade and water"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-03",
+      "type": "choose-one",
+      "prompt": "Which clothing fits chilly snowy mornings in the north?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Warm winter coat"
+          },
+          {
+            "id": "o2",
+            "label": "Thin tank top"
+          },
+          {
+            "id": "o3",
+            "label": "Beach sandals"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-04",
+      "type": "choose-one",
+      "prompt": "Which house part helps cool warm Florida rooms naturally?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Porch fan breeze"
+          },
+          {
+            "id": "o2",
+            "label": "Thick snow wall"
+          },
+          {
+            "id": "o3",
+            "label": "Ice block roof"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-05",
+      "type": "choose-one",
+      "prompt": "When thunder booms outside, where should recess move?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Indoors safe"
+          },
+          {
+            "id": "o2",
+            "label": "Tall oak tree"
+          },
+          {
+            "id": "o3",
+            "label": "Open pool deck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-06",
+      "type": "choose-one",
+      "prompt": "Why do some beach houses stand lifted on tall posts?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Avoid floodwater"
+          },
+          {
+            "id": "o2",
+            "label": "Catch snowflakes"
+          },
+          {
+            "id": "o3",
+            "label": "Block the sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-07",
+      "type": "choose-one",
+      "prompt": "Which roof shape sheds heavy winter snow safely?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Deep bowl flat"
+          },
+          {
+            "id": "o2",
+            "label": "Open grass top"
+          },
+          {
+            "id": "o3",
+            "label": "Steep slanted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-08",
+      "type": "choose-one",
+      "prompt": "Which word names changing daily life to match local weather?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hiding clouds"
+          },
+          {
+            "id": "o2",
+            "label": "Adapting well"
+          },
+          {
+            "id": "o3",
+            "label": "Erasing trees"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-09",
+      "type": "choose-one",
+      "prompt": "Why do families keep spare water bottles before big storms?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Daily playtime"
+          },
+          {
+            "id": "o2",
+            "label": "Storm readiness"
+          },
+          {
+            "id": "o3",
+            "label": "Sidewalk chalk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-10",
+      "type": "choose-one",
+      "prompt": "What helps kids keep sunny rays out of their eyes outside?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rain boots"
+          },
+          {
+            "id": "o2",
+            "label": "Brimmed cap"
+          },
+          {
+            "id": "o3",
+            "label": "Fleece scarf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-11",
+      "type": "choose-one",
+      "prompt": "Which change happens when winter brings freezing wind?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Swim in ponds"
+          },
+          {
+            "id": "o2",
+            "label": "Wear warm layers"
+          },
+          {
+            "id": "o3",
+            "label": "Pack sun umbrellas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wl-12",
+      "type": "choose-one",
+      "prompt": "How does cool dry morning weather change outdoor plans?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Build an igloo"
+          },
+          {
+            "id": "o2",
+            "label": "Shovel snow"
+          },
+          {
+            "id": "o3",
+            "label": "Good hike day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-01",
+      "type": "choose-one",
+      "prompt": "Which job fits best inside a sunny seaside town?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Snow clearer"
+          },
+          {
+            "id": "o2",
+            "label": "Ski patrol"
+          },
+          {
+            "id": "o3",
+            "label": "Boat captain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-02",
+      "type": "choose-one",
+      "prompt": "Which crop grows well on warm flat Florida farmland?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ice lichens"
+          },
+          {
+            "id": "o2",
+            "label": "Sweet oranges"
+          },
+          {
+            "id": "o3",
+            "label": "Arctic moss"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-03",
+      "type": "choose-one",
+      "prompt": "Which worker protects swimmers along sandy ocean shores?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ridge climber"
+          },
+          {
+            "id": "o2",
+            "label": "Beach guard"
+          },
+          {
+            "id": "o3",
+            "label": "Subway driver"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-04",
+      "type": "choose-one",
+      "prompt": "Which job fits a snowy mountain ski village best?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lift helper"
+          },
+          {
+            "id": "o2",
+            "label": "Coral diver"
+          },
+          {
+            "id": "o3",
+            "label": "Palm trimmer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-05",
+      "type": "choose-one",
+      "prompt": "Which outdoor fun fits a wide calm freshwater lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Paddle boat"
+          },
+          {
+            "id": "o2",
+            "label": "Downhill ski"
+          },
+          {
+            "id": "o3",
+            "label": "Cactus hike"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-06",
+      "type": "choose-one",
+      "prompt": "Which spot draws tourists looking for warm sandy waves?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dry canyon"
+          },
+          {
+            "id": "o2",
+            "label": "Ocean shore"
+          },
+          {
+            "id": "o3",
+            "label": "Frozen bog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-07",
+      "type": "choose-one",
+      "prompt": "Which land shape helps farmers drive tractors straight?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Flat plains"
+          },
+          {
+            "id": "o2",
+            "label": "Steep cliffs"
+          },
+          {
+            "id": "o3",
+            "label": "Deep reefs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-08",
+      "type": "choose-one",
+      "prompt": "Which product often comes from ocean-side fishing towns?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pine snowballs"
+          },
+          {
+            "id": "o2",
+            "label": "Desert rocks"
+          },
+          {
+            "id": "o3",
+            "label": "Fresh seafood"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-09",
+      "type": "choose-one",
+      "prompt": "Why do river towns often build sturdy bridges across water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Melt tall ice"
+          },
+          {
+            "id": "o2",
+            "label": "Dry the river"
+          },
+          {
+            "id": "o3",
+            "label": "Cross cleanly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-10",
+      "type": "choose-one",
+      "prompt": "Which outdoor fun suits wooded shady hills best?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Reef dive"
+          },
+          {
+            "id": "o2",
+            "label": "Nature hike"
+          },
+          {
+            "id": "o3",
+            "label": "Surf wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-11",
+      "type": "choose-one",
+      "prompt": "What shapes what jobs grow in a community?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Land and sea"
+          },
+          {
+            "id": "o2",
+            "label": "Color of pen"
+          },
+          {
+            "id": "o3",
+            "label": "Book covers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lj-12",
+      "type": "choose-one",
+      "prompt": "Which town sits RIGHT beside salty ocean waves?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mountain top"
+          },
+          {
+            "id": "o2",
+            "label": "Inland ranch"
+          },
+          {
+            "id": "o3",
+            "label": "Coast town"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "weather-and-daily-life": [
+      "wl-01",
+      "wl-02",
+      "wl-03",
+      "wl-04",
+      "wl-05",
+      "wl-06",
+      "wl-07",
+      "wl-08",
+      "wl-09",
+      "wl-10",
+      "wl-11",
+      "wl-12"
+    ],
+    "land-water-and-jobs": [
+      "lj-01",
+      "lj-02",
+      "lj-03",
+      "lj-04",
+      "lj-05",
+      "lj-06",
+      "lj-07",
+      "lj-08",
+      "lj-09",
+      "lj-10",
+      "lj-11",
+      "lj-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "weather-and-daily-life",
+          "count": 4
+        },
+        {
+          "pool": "land-water-and-jobs",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "weather-and-daily-life",
+          "count": 2
+        },
+        {
+          "pool": "land-water-and-jobs",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

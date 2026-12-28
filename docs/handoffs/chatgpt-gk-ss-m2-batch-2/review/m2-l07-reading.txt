@@ -1,0 +1,425 @@
+READING SHEET   grade-k/social-studies/m2-l07 version 1   "Find the Library Door"
+folder identity (SHA-256): cc5e545bc30d9c001c4b319ebac3479618b063b25e39bd222adb956f641a7f96
+standard: social-studies/SS.K.G.2.1   Locate and describe places in the school and community.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 34, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 6 (choose-one 6)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: Pip wants to give a visitor a clue. I can describe where a place is at school and in a town.
+  goal / goal-2 [text]: Use a pretend plan. Ask a helper to draw three boxes in a row and add the names in order. Point or say where to go.
+  teach / teach-1 [text]: A landmark helps someone find a place. It could be a door, a garden or a clock. Look for something easy to spot.
+  teach / teach-2 [text]: Face the plan. Read a row from left to right. To describe a place, use a landmark with words like between, just left of or just right of.
+  worked / worked-1 [step]: My school plan shows the office, library and gym in that order. The library is between the office and the gym.
+  worked / worked-2 [step]: The town plan shows the park, shop and pond. From the shop I look one space left to find the park.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: Left to right at school are a gate, tree and gym. What is between the others?
+  hint: Face the plan.
+  data: {"options":[{"id":"o1","label":"gate"},{"id":"o2","label":"tree"},{"id":"o3","label":"gym"}]}
+  answer rule: tree
+  explanation: The tree has a place on each side.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: What can help someone find a shop?
+  hint: Name both ends.
+  data: {"options":[{"id":"o1","label":"a snack"},{"id":"o2","label":"a day"},{"id":"o3","label":"a nearby clock tower"}]}
+  answer rule: a nearby clock tower
+  explanation: A clock tower can be a landmark.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: The lab is just right of a door. Where is the door from the lab?
+  hint: Look beside the door.
+  data: {"options":[{"id":"o1","label":"right"},{"id":"o2","label":"left"},{"id":"o3","label":"inside"}]}
+  answer rule: left
+  explanation: Look back one space to the left.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: The post office is beside the park. Which place is a useful clue for finding the post office?
+  hint: Start at the clue.
+  data: {"options":[{"id":"o1","label":"a faraway zoo"},{"id":"o2","label":"an unnamed city"},{"id":"o3","label":"park"}]}
+  answer rule: park
+  explanation: The park is beside it.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: Left to right are art, music and lunch rooms. Which is just left of music?
+  data: {"options":[{"id":"o1","label":"lunch room"},{"id":"o2","label":"music room"},{"id":"o3","label":"art room"}]}
+  answer rule: art room
+  explanation: Art comes just before music in the row.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: A town has a shop between a lake and a hill. Which place is in the middle?
+  data: {"options":[{"id":"o1","label":"lake"},{"id":"o2","label":"shop"},{"id":"o3","label":"hill"}]}
+  answer rule: shop
+  explanation: Between marks the middle.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Which helps find a reading room?
+  data: {"options":[{"id":"o1","label":"after lunch"},{"id":"o2","label":"beside the office"},{"id":"o3","label":"on Tuesday"}]}
+  answer rule: beside the office
+  explanation: The office tells where to look.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: Left to right are a bank, store and park. What is just right of the store?
+  data: {"options":[{"id":"o1","label":"park"},{"id":"o2","label":"store"},{"id":"o3","label":"bank"}]}
+  answer rule: park
+  explanation: The park follows the store.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: The gym is just left of the garden. Where is the garden from the gym?
+  data: {"options":[{"id":"o1","label":"to the right"},{"id":"o2","label":"to the left"},{"id":"o3","label":"in the gym"}]}
+  answer rule: to the right
+  explanation: Look one space right from the gym.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: Which clue locates a museum?
+  data: {"options":[{"id":"o1","label":"across from the fountain"},{"id":"o2","label":"open today"},{"id":"o3","label":"full of art"}]}
+  answer rule: across from the fountain
+  explanation: The fountain gives a position.
+  used in: worksheet independent 6
+
+show   [written]
+  prompt: Make up a school row and a town row. Describe one place in each so a helper can find it. A helper can draw.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Gives a position and landmark in the school.
+  the parent looks for: Gives a position and landmark in the community.
+  sample: The art room is right of the class door. The bus stop is between the park and the shop.
+  used in: worksheet apply 1
+
+check-school-1   [choose-one]
+  prompt: School plan, right to left. The hall, the lift, the stairs. What is just right of the stairs?
+  data: {"options":[{"id":"o1","label":"stairs"},{"id":"o2","label":"hall"},{"id":"o3","label":"lift"}]}
+  answer rule: lift
+  explanation: From the left we have the stairs, the lift, the hall. The lift is just right of the stairs.
+  used in: pool school
+
+check-school-2   [choose-one]
+  prompt: School plan, right to left. The lift, the stairs, the hall. What is just left of the stairs?
+  data: {"options":[{"id":"o1","label":"stairs"},{"id":"o2","label":"hall"},{"id":"o3","label":"lift"}]}
+  answer rule: hall
+  explanation: From the left we have the hall, the stairs, the lift. The hall is just left of the stairs.
+  used in: pool school
+
+check-school-3   [choose-one]
+  prompt: School plan, left to right. The office, the library, the gym. What is just right of the office?
+  data: {"options":[{"id":"o1","label":"library"},{"id":"o2","label":"gym"},{"id":"o3","label":"office"}]}
+  answer rule: library
+  explanation: From the left we have the office, the library, the gym. The library is just right of the office.
+  used in: pool school
+
+check-school-4   [choose-one]
+  prompt: School plan, left to right. The lift, the hall, the stairs. What is just right of the hall?
+  data: {"options":[{"id":"o1","label":"lift"},{"id":"o2","label":"hall"},{"id":"o3","label":"stairs"}]}
+  answer rule: stairs
+  explanation: From the left we have the lift, the hall, the stairs. The stairs is just right of the hall.
+  used in: pool school
+
+check-school-5   [choose-one]
+  prompt: School plan, left to right. The gym, the office, the library. What is just left of the office?
+  data: {"options":[{"id":"o1","label":"office"},{"id":"o2","label":"gym"},{"id":"o3","label":"library"}]}
+  answer rule: gym
+  explanation: From the left we have the gym, the office, the library. The gym is just left of the office.
+  used in: pool school
+
+check-school-6   [choose-one]
+  prompt: School plan, right to left. The office, the gym, the library. What is just right of the gym?
+  data: {"options":[{"id":"o1","label":"office"},{"id":"o2","label":"library"},{"id":"o3","label":"gym"}]}
+  answer rule: office
+  explanation: From the left we have the library, the gym, the office. The office is just right of the gym.
+  used in: pool school
+
+check-school-7   [choose-one]
+  prompt: School plan, right to left. The hall, the lab, the art room. What is just right of the lab?
+  data: {"options":[{"id":"o1","label":"hall"},{"id":"o2","label":"lab"},{"id":"o3","label":"art room"}]}
+  answer rule: hall
+  explanation: From the left we have the art room, the lab, the hall. The hall is just right of the lab.
+  used in: pool school
+
+check-school-8   [choose-one]
+  prompt: School plan, right to left. The tree, the slide, the bench. What is just right of the bench?
+  data: {"options":[{"id":"o1","label":"tree"},{"id":"o2","label":"bench"},{"id":"o3","label":"slide"}]}
+  answer rule: slide
+  explanation: From the left we have the bench, the slide, the tree. The slide is just right of the bench.
+  used in: pool school
+
+check-school-9   [choose-one]
+  prompt: School plan, left to right. The slide, the tree, the bench. What is just right of the tree?
+  data: {"options":[{"id":"o1","label":"tree"},{"id":"o2","label":"bench"},{"id":"o3","label":"slide"}]}
+  answer rule: bench
+  explanation: From the left we have the slide, the tree, the bench. The bench is just right of the tree.
+  used in: pool school
+
+check-school-10   [choose-one]
+  prompt: School plan, left to right. The lab, the hall, the art room. What is just left of the hall?
+  data: {"options":[{"id":"o1","label":"art room"},{"id":"o2","label":"hall"},{"id":"o3","label":"lab"}]}
+  answer rule: lab
+  explanation: From the left we have the lab, the hall, the art room. The lab is just left of the hall.
+  used in: pool school
+
+check-school-11   [choose-one]
+  prompt: School plan, right to left. The lab, the art room, the hall. What is just right of the hall?
+  data: {"options":[{"id":"o1","label":"lab"},{"id":"o2","label":"art room"},{"id":"o3","label":"hall"}]}
+  answer rule: art room
+  explanation: From the left we have the hall, the art room, the lab. The art room is just right of the hall.
+  used in: pool school
+
+check-school-12   [choose-one]
+  prompt: School plan, left to right. The tree, the bench, the slide. What is just left of the bench?
+  data: {"options":[{"id":"o1","label":"tree"},{"id":"o2","label":"bench"},{"id":"o3","label":"slide"}]}
+  answer rule: tree
+  explanation: From the left we have the tree, the bench, the slide. The tree is just left of the bench.
+  used in: pool school
+
+check-town-1   [choose-one]
+  prompt: Town plan, right to left. The shop, the pool, the tower. What is just left of the pool?
+  data: {"options":[{"id":"o1","label":"shop"},{"id":"o2","label":"tower"},{"id":"o3","label":"pool"}]}
+  answer rule: tower
+  explanation: From the left we have the tower, the pool, the shop. The tower is just left of the pool.
+  used in: pool town
+
+check-town-2   [choose-one]
+  prompt: Town plan, left to right. The cafe, the store, the pond. What is just left of the store?
+  data: {"options":[{"id":"o1","label":"store"},{"id":"o2","label":"pond"},{"id":"o3","label":"cafe"}]}
+  answer rule: cafe
+  explanation: From the left we have the cafe, the store, the pond. The cafe is just left of the store.
+  used in: pool town
+
+check-town-3   [choose-one]
+  prompt: Town plan, right to left. The bank, the clinic, the museum. What is just right of the clinic?
+  data: {"options":[{"id":"o1","label":"clinic"},{"id":"o2","label":"museum"},{"id":"o3","label":"bank"}]}
+  answer rule: bank
+  explanation: From the left we have the museum, the clinic, the bank. The bank is just right of the clinic.
+  used in: pool town
+
+check-town-4   [choose-one]
+  prompt: Town plan, right to left. The park, the bridge, the bakery. What is just right of the bridge?
+  data: {"options":[{"id":"o1","label":"park"},{"id":"o2","label":"bridge"},{"id":"o3","label":"bakery"}]}
+  answer rule: park
+  explanation: From the left we have the bakery, the bridge, the park. The park is just right of the bridge.
+  used in: pool town
+
+check-town-5   [choose-one]
+  prompt: Town plan, right to left. The cafe, the pond, the store. What is just right of the store?
+  data: {"options":[{"id":"o1","label":"store"},{"id":"o2","label":"pond"},{"id":"o3","label":"cafe"}]}
+  answer rule: pond
+  explanation: From the left we have the store, the pond, the cafe. The pond is just right of the store.
+  used in: pool town
+
+check-town-6   [choose-one]
+  prompt: Town plan, left to right. The bridge, the park, the bakery. What is just left of the park?
+  data: {"options":[{"id":"o1","label":"park"},{"id":"o2","label":"bridge"},{"id":"o3","label":"bakery"}]}
+  answer rule: bridge
+  explanation: From the left we have the bridge, the park, the bakery. The bridge is just left of the park.
+  used in: pool town
+
+check-town-7   [choose-one]
+  prompt: Town plan, left to right. The park, the bakery, the bridge. What is just right of the park?
+  data: {"options":[{"id":"o1","label":"bakery"},{"id":"o2","label":"park"},{"id":"o3","label":"bridge"}]}
+  answer rule: bakery
+  explanation: From the left we have the park, the bakery, the bridge. The bakery is just right of the park.
+  used in: pool town
+
+check-town-8   [choose-one]
+  prompt: Town plan, left to right. The clinic, the bank, the museum. What is just left of the bank?
+  data: {"options":[{"id":"o1","label":"museum"},{"id":"o2","label":"bank"},{"id":"o3","label":"clinic"}]}
+  answer rule: clinic
+  explanation: From the left we have the clinic, the bank, the museum. The clinic is just left of the bank.
+  used in: pool town
+
+check-town-9   [choose-one]
+  prompt: Town plan, left to right. The shop, the tower, the pool. What is just right of the tower?
+  data: {"options":[{"id":"o1","label":"shop"},{"id":"o2","label":"pool"},{"id":"o3","label":"tower"}]}
+  answer rule: pool
+  explanation: From the left we have the shop, the tower, the pool. The pool is just right of the tower.
+  used in: pool town
+
+check-town-10   [choose-one]
+  prompt: Town plan, right to left. The tower, the shop, the pool. What is just right of the pool?
+  data: {"options":[{"id":"o1","label":"shop"},{"id":"o2","label":"pool"},{"id":"o3","label":"tower"}]}
+  answer rule: shop
+  explanation: From the left we have the pool, the shop, the tower. The shop is just right of the pool.
+  used in: pool town
+
+check-town-11   [choose-one]
+  prompt: Town plan, right to left. The clinic, the museum, the bank. What is just right of the bank?
+  data: {"options":[{"id":"o1","label":"clinic"},{"id":"o2","label":"bank"},{"id":"o3","label":"museum"}]}
+  answer rule: museum
+  explanation: From the left we have the bank, the museum, the clinic. The museum is just right of the bank.
+  used in: pool town
+
+check-town-12   [choose-one]
+  prompt: Town plan, left to right. The pond, the cafe, the store. What is just right of the cafe?
+  data: {"options":[{"id":"o1","label":"store"},{"id":"o2","label":"pond"},{"id":"o3","label":"cafe"}]}
+  answer rule: store
+  explanation: From the left we have the pond, the cafe, the store. The store is just right of the cafe.
+  used in: pool town
+
+POOLS
+  school (12): check-school-1, check-school-2, check-school-3, check-school-4, check-school-5, check-school-6, check-school-7, check-school-8, check-school-9, check-school-10, check-school-11, check-school-12
+  town (12): check-town-1, check-town-2, check-town-3, check-town-4, check-town-5, check-town-6, check-town-7, check-town-8, check-town-9, check-town-10, check-town-11, check-town-12
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [4 from pool school | 4 from pool town]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool school | 3 from pool town]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  g1: the prompt contains an accepted answer (tree)
+  g4: the prompt contains an accepted answer (park)
+  i2: the prompt contains an accepted answer (shop)
+  i4: the prompt contains an accepted answer (park)
+  check-school-1: the prompt contains an accepted answer (lift)
+  check-school-2: the prompt contains an accepted answer (hall)
+  check-school-3: the prompt contains an accepted answer (library)
+  check-school-4: the prompt contains an accepted answer (stairs)
+  check-school-5: the prompt contains an accepted answer (gym)
+  check-school-6: the prompt contains an accepted answer (office)
+  check-school-7: the prompt contains an accepted answer (hall)
+  check-school-8: the prompt contains an accepted answer (slide)
+  check-school-9: the prompt contains an accepted answer (bench)
+  check-school-10: the prompt contains an accepted answer (lab)
+  check-school-11: the prompt contains an accepted answer (art room)
+  check-school-12: the prompt contains an accepted answer (tree)
+  check-town-1: the prompt contains an accepted answer (tower)
+  check-town-2: the prompt contains an accepted answer (cafe)
+  check-town-3: the prompt contains an accepted answer (bank)
+  check-town-4: the prompt contains an accepted answer (park)
+  check-town-5: the prompt contains an accepted answer (pond)
+  check-town-6: the prompt contains an accepted answer (bridge)
+  check-town-7: the prompt contains an accepted answer (bakery)
+  check-town-8: the prompt contains an accepted answer (clinic)
+  check-town-9: the prompt contains an accepted answer (pool)
+  check-town-10: the prompt contains an accepted answer (shop)
+  check-town-11: the prompt contains an accepted answer (museum)
+  check-town-12: the prompt contains an accepted answer (store)
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    Find the Library Door (student sheet, version 1)
+    Kindergarten Social Studies · Map 2, lesson 7 · Florida SS.K.G.2.1
+    Find the Library Door
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Use these lines or extra paper. A helper can record your answer.
+  print/parent-guide.html:
+    Find the Library Door (parent guide and answer key, version 1)
+    [alt] Sunlit freshwater spring and wooden boardwalk bridge with cypress trees and water lilies under a calm blue sky.
+    Parent guide · keep this separate from the student sheet
+    Find the Library Door
+    Kindergarten Social Studies · Map 2, lesson 7 · Florida SS.K.G.2.1 · version 1
+    This lesson at a glance
+    Time:
+    Work for 5 to 8 minutes at a time. Pause as needed and return over several short visits.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 6
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choices sample the skill. Check the activity separately before recording it as demonstrated.
+    Mastery takes 6 of 8. Review takes 4 of 5. Use fresh examples for coaching after a check.
+    Record the demonstration separately. Note help given and revisit missing evidence. A choice score alone cannot establish the performance.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Use only invented layouts. Do not name a real school, stop, address or travel route. Offer a row of labeled cards or objects for each scenario. Keep the same viewpoint.
+    2
+    Read each option in the same tone. Allow pointing, speech or a familiar way to signal a choice. Keep the guide and answer key private.
+    Mistakes to watch for
+    Gives a name without a location.
+    Try this:
+    What can I look beside?
+    Changes left and right as a figure turns.
+    Try this:
+    Keep facing the page as you point.
+    Send a visitor
+    1
+    Locate and describe one school place and one community place on fictional plans. Give a landmark for each. Keep real routes private.
+    2
+    Swap the rows and invite directions that still work with the new landmarks. A helper can move a token as directed.
+    Checklist:
+    mark each one yes, almost or not yet.
+    School clue:
+    Locates a school place and describes it relative to a landmark.
+    First try:
+    Fresh try:
+    Community clue:
+    Locates a town place and gives a usable landmark and position.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    Left to right at school are a gate, tree and gym. What is between the others?
+    The choice to pick
+    Why:
+    Guided practice 2
+    What can help someone find a shop?
+    The choice to pick
+    Why:
+    Guided practice 3
+    The lab is just right of a door. Where is the door from the lab?
+    The choice to pick
+    Why:
+    Guided practice 4
+    The post office is beside the park. Which place is a useful clue for finding the post office?
+    The choice to pick
+    Why:
+    On your own 1
+    Left to right are art, music and lunch rooms. Which is just left of music?
+    The choice to pick
+    Why:
+    On your own 2
+    A town has a shop between a lake and a hill. Which place is in the middle?
+    The choice to pick
+    Why:
+    On your own 3
+    Which helps find a reading room?
+    The choice to pick
+    Why:
+    On your own 4
+    Left to right are a bank, store and park. What is just right of the store?
+    The choice to pick
+    Why:
+    On your own 5
+    The gym is just left of the garden. Where is the garden from the gym?
+    The choice to pick
+    Why:
+    On your own 6
+    Which clue locates a museum?
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Make up a school row and a town row. Describe one place in each so a helper can find it. A helper can draw.
+    What to look for in the explanation:
+    A strong answer could say:

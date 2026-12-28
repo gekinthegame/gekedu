@@ -1,0 +1,495 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m2-l06",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 2,
+  "position": 6,
+  "title": "Find the Missing Number: Unknowns in Any Place",
+  "skillId": "g1.math.ar.unknown_any_position",
+  "standard": "math/MA.1.AR.2.3",
+  "prerequisites": [
+    "math/MA.1.AR.2.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.1.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "A storm smudged some numbers on Nova's mission board. Each equation is missing one number, and it could be anywhere. Nova uses what she knows about adding and subtracting to find each one."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find the missing number in an addition or subtraction equation, wherever the missing number is."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can add and subtract within 20.",
+          "You can restate subtraction as a missing addend.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Unknown",
+        "meaning": "A number we do not know yet. We show it with a box □ or a question mark ?."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Finding the Smudged Number"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Read the equation and find the box.",
+          "Think of the three numbers in the family.",
+          "Check by putting your number in the box."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The box can be anywhere: at the start, in the middle, at the end, or on the left of the equal sign."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. 9 + □ = 12: 9 and what make 12? Count on from 9: 10, 11, 12. That is 3."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. 17 = □ + 5: something and 5 make 17. 12 and 5 make 17, so the box is 12."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. ? − 4 = 8: what number, take away 4, leaves 8? 4 and 8 make 12, so it is 12."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. 15 − □ = 9: 15 take away what leaves 9? 9 and 6 make 15, so the box is 6."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Always check: put your number in the box and see if both sides are the same."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: □ + 6 = 13."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Something and 6 make 13. 6 and 7 make 13."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "The box is 7. Check: 7 + 6 = 13."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: 10 = 18 − □."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "18 take away what leaves 10? 10 and 8 make 18."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The box is 8. Check: 18 − 8 = 10."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 9 + □ = 12",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count on from 9 to 12."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 17 = □ + 5",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Something and 5 make 17."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "What number is the question mark? ? − 4 = 8",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "4 and 8 make what?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 15 − □ = 9",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ + 6 = 13",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 10 = 18 − □",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 4 + □ = 11",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 20 = 10 + □",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ − 9 = 9",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 14 = □ + 8",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Nova says the box in 16 − □ = 7 is 23. Is she right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, 16 and 7 make 23"
+          },
+          {
+            "id": "o2",
+            "label": "No, the box is 9"
+          },
+          {
+            "id": "o3",
+            "label": "No, the box is 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Make a smudged-number game with a grown-up. The grown-up writes 4 equations with a box in a different place each time: at the start, in the middle, at the end, and on the left of the equal sign. Find each missing number and show how you checked it, using objects, a number line or a fact you know. On a screen, a grown-up may type for you. On the printed page, write each missing number.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Write your own equation with a box on the left of the equal sign. Give it to a grown-up to solve, and tell the answer. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-add-8pbe15",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 8 + □ = 15",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-bp4e9",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ + 4 = 9",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-13e5pb",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 13 = 5 + □",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-19ebp9",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 19 = □ + 9",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-be11p6",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ = 11 + 6",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-6pbe9",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 6 + □ = 9",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-bp7e18",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ + 7 = 18",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-16e4pb",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 16 = 4 + □",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-3pbe14",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 3 + □ = 14",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-15ebp7",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 15 = □ + 7",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-bm5e7",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ − 5 = 7",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-14mbe9",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 14 − □ = 9",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-11ebm6",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 11 = □ − 6",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-8e17mb",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 8 = 17 − □",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-bm8e11",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ − 8 = 11",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-12mbe5",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 12 − □ = 5",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-6ebm5",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 6 = □ − 5",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-20mbe15",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 20 − □ = 15",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-bm3e16",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? □ − 3 = 16",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-9e13mb",
+      "type": "number-entry",
+      "prompt": "What number goes in the box? 9 = 13 − □",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "missing-in-addition": [
+      "c-add-8pbe15",
+      "c-add-bp4e9",
+      "c-add-13e5pb",
+      "c-add-19ebp9",
+      "c-add-be11p6",
+      "c-add-6pbe9",
+      "c-add-bp7e18",
+      "c-add-16e4pb",
+      "c-add-3pbe14",
+      "c-add-15ebp7"
+    ],
+    "missing-in-subtraction": [
+      "c-sub-bm5e7",
+      "c-sub-14mbe9",
+      "c-sub-11ebm6",
+      "c-sub-8e17mb",
+      "c-sub-bm8e11",
+      "c-sub-12mbe5",
+      "c-sub-6ebm5",
+      "c-sub-20mbe15",
+      "c-sub-bm3e16",
+      "c-sub-9e13mb"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "missing-in-addition",
+          "count": 4
+        },
+        {
+          "pool": "missing-in-subtraction",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "missing-in-addition",
+          "count": 3
+        },
+        {
+          "pool": "missing-in-subtraction",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

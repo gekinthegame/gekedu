@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m2-l06",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 2,
+  "position": 6,
+  "title": "The Cabin Survey",
+  "skillId": "g1.computer-science.co.finish_a_task",
+  "standard": "computer-science/SC.1.CO.1.5",
+  "prerequisites": [
+    "computer-science/SC.1.CO.1.9",
+    "computer-science/SC.1.CO.1.6"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can finish and check a task on a device."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Read the whole job. In a survey you give an answer to a question. Use pretend choices here. First find what the survey asks."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Then mark the requested answers. Last, check the number and the labels. Fix slips before you finish. Keep it offline."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Cosmo reads a cabin survey asking for one pet. Cosmo picks the fish. A second box is marked by mistake."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Cosmo clears the extra mark and checks the one choice again. The survey stays on the practice screen."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one pet choice. Where in the plan does this step go? Read the question",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Third"
+          },
+          {
+            "id": "o2",
+            "label": "First"
+          },
+          {
+            "id": "o3",
+            "label": "Second"
+          }
+        ]
+      },
+      "hint": "Think of reading, making choices and checking them."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one tool choice. Which step gives this result? A mark appears by pen",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Mark pen"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      },
+      "hint": "Think of reading, making choices and checking them."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one pet choice. Where in the plan does this step go? Mark fish",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Second"
+          },
+          {
+            "id": "o2",
+            "label": "Third"
+          },
+          {
+            "id": "o3",
+            "label": "First"
+          }
+        ]
+      },
+      "hint": "Think of reading, making choices and checking them."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one tool choice. Which step gives this result? You know what is asked",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mark pen"
+          },
+          {
+            "id": "o2",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o3",
+            "label": "Read the question"
+          }
+        ]
+      },
+      "hint": "Think of reading, making choices and checking them."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one pet choice. Where in the plan does this step go? Check the answer",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Third"
+          },
+          {
+            "id": "o2",
+            "label": "First"
+          },
+          {
+            "id": "o3",
+            "label": "Second"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one tool choice. Which step gives this result? You confirm just one correct mark",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Mark pen"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one pet choice. Which step gives this result? You know what is asked",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Read the question"
+          },
+          {
+            "id": "o3",
+            "label": "Mark fish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one tool choice. Where in the plan does this step go? Mark pen",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "First"
+          },
+          {
+            "id": "o2",
+            "label": "Third"
+          },
+          {
+            "id": "o3",
+            "label": "Second"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one pet choice. Which step gives this result? A mark appears by fish",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Read the question"
+          },
+          {
+            "id": "o3",
+            "label": "Mark fish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one tool choice. Where in the plan does this step go? Check the answer",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "First"
+          },
+          {
+            "id": "o2",
+            "label": "Third"
+          },
+          {
+            "id": "o3",
+            "label": "Second"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one pet choice. Which step gives this result? You confirm just one correct mark",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Read the question"
+          },
+          {
+            "id": "o3",
+            "label": "Mark fish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one tool choice. Where in the plan does this step go? Read the question",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "First"
+          },
+          {
+            "id": "o2",
+            "label": "Third"
+          },
+          {
+            "id": "o3",
+            "label": "Second"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "With adult permission, use a local pretend survey. Pick one cabin color and two toys from a list. Check each row, fix any slips and tell your helper how you know the job is done. Do not send it.",
+      "data": {}
+    },
+    {
+      "id": "check-m2-l06-1",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one seat choice. You read it and chose bench in your head. No box is marked. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Read the question"
+          },
+          {
+            "id": "o3",
+            "label": "Mark bench"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-2",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one seat choice. You made a choice but have not checked it. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o3",
+            "label": "Mark bench"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-3",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one toy choice. Check the work against the task. Check the answer How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "A mark appears by ball"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-4",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one seat choice. You just opened it and do not know what it asks. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Mark bench"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-5",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one toy choice. Check the work against the task. Mark ball How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "A mark appears by ball"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-6",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one toy choice. Check the work against the task. Read the question How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "A mark appears by ball"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-7",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one toy choice. You just opened it and do not know what it asks. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Mark ball"
+          },
+          {
+            "id": "o3",
+            "label": "Read the question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-8",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one toy choice. You read it and chose ball in your head. No box is marked. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mark ball"
+          },
+          {
+            "id": "o2",
+            "label": "Read the question"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-9",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one snack choice. The helper checks the plan. Read the question How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "A mark appears by pear"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-10",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one toy choice. You made a choice but have not checked it. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Read the question"
+          },
+          {
+            "id": "o3",
+            "label": "Mark ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-11",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one snack choice. The helper checks the plan. Check the answer How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mark appears by pear"
+          },
+          {
+            "id": "o2",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-12",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one snack choice. The helper checks the plan. Mark pear How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You know what is asked"
+          },
+          {
+            "id": "o2",
+            "label": "A mark appears by pear"
+          },
+          {
+            "id": "o3",
+            "label": "You confirm just one correct mark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-13",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one color choice. One job still needs doing. Read the question How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "A mark appears by blue"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-14",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one snack choice. You read it and chose pear in your head. No box is marked. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Mark pear"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-15",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one snack choice. You made a choice but have not checked it. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mark pear"
+          },
+          {
+            "id": "o2",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o3",
+            "label": "Read the question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-16",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one snack choice. You just opened it and do not know what it asks. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mark pear"
+          },
+          {
+            "id": "o2",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o3",
+            "label": "Read the question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-17",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one color choice. One job still needs doing. Check the answer How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "You know what is asked"
+          },
+          {
+            "id": "o3",
+            "label": "A mark appears by blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-18",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one color choice. One job still needs doing. Mark blue How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mark appears by blue"
+          },
+          {
+            "id": "o2",
+            "label": "You know what is asked"
+          },
+          {
+            "id": "o3",
+            "label": "You confirm just one correct mark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-19",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one seat choice. A visitor studies the work. Mark bench How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o2",
+            "label": "You know what is asked"
+          },
+          {
+            "id": "o3",
+            "label": "A mark appears by bench"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-20",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one seat choice. A visitor studies the work. Check the answer How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You know what is asked"
+          },
+          {
+            "id": "o2",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o3",
+            "label": "A mark appears by bench"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-21",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one color choice. You made a choice but have not checked it. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the answer"
+          },
+          {
+            "id": "o2",
+            "label": "Mark blue"
+          },
+          {
+            "id": "o3",
+            "label": "Read the question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-22",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one seat choice. A visitor studies the work. Read the question How can you tell this step worked?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mark appears by bench"
+          },
+          {
+            "id": "o2",
+            "label": "You confirm just one correct mark"
+          },
+          {
+            "id": "o3",
+            "label": "You know what is asked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-23",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one color choice. You just opened it and do not know what it asks. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Mark blue"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l06-24",
+      "type": "choose-one",
+      "prompt": "A toy survey needs one color choice. You read it and chose blue in your head. No box is marked. What should happen next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Read the question"
+          },
+          {
+            "id": "o2",
+            "label": "Mark blue"
+          },
+          {
+            "id": "o3",
+            "label": "Check the answer"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m2-l06-1",
+      "check-m2-l06-2",
+      "check-m2-l06-3",
+      "check-m2-l06-4",
+      "check-m2-l06-5",
+      "check-m2-l06-6"
+    ],
+    "try-b": [
+      "check-m2-l06-7",
+      "check-m2-l06-8",
+      "check-m2-l06-9",
+      "check-m2-l06-10",
+      "check-m2-l06-11",
+      "check-m2-l06-12"
+    ],
+    "try-c": [
+      "check-m2-l06-13",
+      "check-m2-l06-14",
+      "check-m2-l06-15",
+      "check-m2-l06-16",
+      "check-m2-l06-17",
+      "check-m2-l06-18"
+    ],
+    "try-d": [
+      "check-m2-l06-19",
+      "check-m2-l06-20",
+      "check-m2-l06-21",
+      "check-m2-l06-22",
+      "check-m2-l06-23",
+      "check-m2-l06-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

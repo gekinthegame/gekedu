@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "subject": "social-studies",
+  "subjectName": "Social Studies",
+  "grade": 1,
+  "author": "ag",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns all 31 Grade 1 Florida Social Studies benchmarks (Course #5021030, SS.1.A, SS.1.AA, SS.1.G, SS.1.E, SS.1.CG) across four maps: 8, 7, 8, and 8 lessons. All 31 benchmark statements, adoption/revision dates, strands, clusters, and all 20 CG clarifications were verified from live CPALMS LoadBenchmarkDetails pages on 2026-12-24 and recorded in SOURCES.json and candidate/inputs/standards/grade-1/social-studies-standards.json.",
+    "Kind assignments: 11 game-assessed (auto), 15 parent-reviewed (review), and 5 hands-on (hands-on). Every review and hands-on lesson includes an explicit adult-observed or hands-on mission AND a separate optional practice pool for game play without gating mastery or check security.",
+    "Themes and world kits: Map 1 animals (Pip), Map 2 western-cowboys (Sunny), Map 3 detectives (Nora), Map 4 robots-and-inventors (Beeper). All four kits have requiresAccuracyReview: false and zero overlap with Clapp’s Grade 1 Math worlds (monsters, superheroes, ocean-explorers, medieval-times).",
+    "Grade 1 Game Policy (Hybrid, per owner direct decision 2026-12-24 resolving #3842): Maps 1–2 reuse the 6 Kindergarten calm automated-movement k-* bundles once passed by Chad; Maps 3–4 use gentle/calm Grade 2 L5 bundles. Catalog numbers in social-studies-scope.json remain unique per-map placeholders ({2, 12..25}) to satisfy scope-tool.mjs; actual bundle pins wait for authorization and all drafted lessons keep game: null."
+  ],
+  "openQuestions": [
+    "Privacy guardrails: SS.1.G.1.5 (M2-L04, locating local community) and SS.1.A.3.2 (M3-L03, timeline of student’s life) must keep real hometowns, addresses, and personal family milestones strictly offline with the parent/caregiver; printed and on-screen examples use fictional guide stories only.",
+    "Current-officeholder freshness: SS.1.CG.2.5 (M2-L07) includes identifying the current Florida governor. Scored computer-graded items test stable facts (state motto “In God We Trust”, Pascua Florida Day, role of the governor), while identifying the current governor by name is checked with parent verification.",
+    "Patriotic observance policy: SS.1.CG.2.3 (M4-L08) teaches recognition and explanation of respectful etiquette, flag display/disposal, and national observances without requiring mandatory recitation, gesture, or personal assent.",
+    "Kindergarten prerequisites: Grade 1 prerequisites list only Grade 1 Social Studies benchmarks so scope-tool.mjs --inputs candidate passes while Kindergarten standards remain staged.",
+    "Bundle pinning: SS_GAME_PLANNING.json leaves bundleId and manifestSha256 null until Chad clears the Kindergarten k-* bundles and Grade 1 pinning is authorized."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "animals",
+        "version": 1
+      },
+      "guide": "Pip",
+      "focus": "Rules and laws in daily life, goods and services, money, buyers/sellers/producers, scarcity, opportunity cost, and saving",
+      "why": "Pip the river otter helps run Meadow & Springs Park and Market. Starting with why home, school, and community rules and laws keep us safe and fair prepares students to trade fairly at the market: sorting goods from services, exchanging money, naming buyers/sellers/producers, making choices when resources are scarce, naming opportunity cost, and saving for the future.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SS.1.CG.1.1",
+          "skill": "g1.social-studies.cg.rules_and_laws_purpose",
+          "prereqs": [],
+          "game": 12,
+          "worksheet": "Pip's Meadow Rules: Why We Have Rules and Laws",
+          "mission": "Parent-observed discussion: child names one home or school rule and one community law, explains how each helps daily life, and tells the difference between a rule and a law."
+        },
+        {
+          "id": "M1-L02",
+          "code": "SS.1.CG.1.2",
+          "skill": "g1.social-studies.cg.absence_of_rules_and_laws",
+          "prereqs": [
+            "SS.1.CG.1.1"
+          ],
+          "game": 13,
+          "worksheet": "What If Rules Vanished? Keeping Order, Fairness, and Safety",
+          "mission": "Parent-observed discussion: child gives an everyday rule/law example and explains how its absence could lead to disorder, injustice, or harm."
+        },
+        {
+          "id": "M1-L03",
+          "code": "SS.1.E.1.3",
+          "skill": "g1.social-studies.e.goods_and_services",
+          "prereqs": [],
+          "game": 14,
+          "worksheet": "Otter Market Sort: Goods and Services"
+        },
+        {
+          "id": "M1-L04",
+          "code": "SS.1.E.1.1",
+          "skill": "g1.social-studies.e.money_exchanges_goods_services",
+          "prereqs": [
+            "SS.1.E.1.3"
+          ],
+          "game": 15,
+          "worksheet": "Coins at the Spring: How Money Exchanges Goods and Services"
+        },
+        {
+          "id": "M1-L05",
+          "code": "SS.1.E.1.4",
+          "skill": "g1.social-studies.e.buyers_sellers_producers",
+          "prereqs": [
+            "SS.1.E.1.1"
+          ],
+          "game": 16,
+          "worksheet": "Who Does What at the Market? Buyers, Sellers, and Producers"
+        },
+        {
+          "id": "M1-L06",
+          "code": "SS.1.E.1.6",
+          "skill": "g1.social-studies.e.scarcity_and_choices",
+          "prereqs": [
+            "SS.1.E.1.3"
+          ],
+          "game": 18,
+          "worksheet": "Not Enough for Everything: Scarcity and Choices"
+        },
+        {
+          "id": "M1-L07",
+          "code": "SS.1.E.1.2",
+          "skill": "g1.social-studies.e.opportunity_cost",
+          "prereqs": [
+            "SS.1.E.1.6"
+          ],
+          "game": 20,
+          "worksheet": "Giving Up One for Another: Opportunity Cost"
+        },
+        {
+          "id": "M1-L08",
+          "code": "SS.1.E.1.5",
+          "skill": "g1.social-studies.e.saving_for_future_purchases",
+          "prereqs": [
+            "SS.1.E.1.1",
+            "SS.1.E.1.2"
+          ],
+          "game": 22,
+          "worksheet": "Pip's Acorn Bank: Saving Money for Future Purchases",
+          "mission": "Parent-observed goal check: child chooses a fictional or family savings goal, explains why saving over time helps afford a future purchase, and describes one spending trade-off."
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "western-cowboys",
+        "version": 1
+      },
+      "guide": "Sunny",
+      "focus": "Map and globe parts, physical features, Florida map types, locating Florida and neighboring waters, drawing a basic map, environment and community life, and Florida symbols",
+      "why": "Sunny the Canyon Trail Ranger reads trail maps and explores Florida on maps and globes. Knowing the compass rose, title, and map key comes first, followed by land and water features, Florida political/physical/cultural maps, finding Florida between the Atlantic Ocean and the Gulf of America, drawing a simple map, seeing how weather and land shape daily life, and recognizing Florida's symbols and governor.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SS.1.G.1.2",
+          "skill": "g1.social-studies.g.map_and_globe_elements",
+          "prereqs": [],
+          "game": 17,
+          "worksheet": "Sunny's Trail Guide: Compass Rose, Directions, Title, and Map Key"
+        },
+        {
+          "id": "M2-L02",
+          "code": "SS.1.G.1.4",
+          "skill": "g1.social-studies.g.physical_features_maps_globes",
+          "prereqs": [
+            "SS.1.G.1.2"
+          ],
+          "game": 19,
+          "worksheet": "Land and Water on Maps and Globes: Identifying Physical Features"
+        },
+        {
+          "id": "M2-L03",
+          "code": "SS.1.G.1.1",
+          "skill": "g1.social-studies.g.florida_map_types",
+          "prereqs": [
+            "SS.1.G.1.2",
+            "SS.1.G.1.4"
+          ],
+          "game": 21,
+          "worksheet": "Three Kinds of Florida Maps: Physical, Political, and Cultural",
+          "mission": "Hands-on map task: child uses physical, political, and cultural map examples with a parent to locate places in Florida and tell what each map shows."
+        },
+        {
+          "id": "M2-L04",
+          "code": "SS.1.G.1.5",
+          "skill": "g1.social-studies.g.locate_community_florida_waters",
+          "prereqs": [
+            "SS.1.G.1.1"
+          ],
+          "game": 23,
+          "worksheet": "Where in Florida? Community, State, Atlantic Ocean, and Gulf of America",
+          "mission": "Hands-on map/globe task (privacy boundary): using a real map or globe with a parent, child points to Florida, the Atlantic Ocean, the Gulf of America, and offline-only points to the family’s community without recording personal location details."
+        },
+        {
+          "id": "M2-L05",
+          "code": "SS.1.G.1.3",
+          "skill": "g1.social-studies.g.construct_basic_map",
+          "prereqs": [
+            "SS.1.G.1.2"
+          ],
+          "game": 24,
+          "worksheet": "Draw Your Own Trail Map: Directions and Map Symbols",
+          "mission": "Hands-on map drawing: child draws a basic map of a fictional park or trail using a title, compass rose with cardinal directions, symbols, and a map key."
+        },
+        {
+          "id": "M2-L06",
+          "code": "SS.1.G.1.6",
+          "skill": "g1.social-studies.g.environment_and_community_life",
+          "prereqs": [
+            "SS.1.G.1.4",
+            "SS.1.G.1.5"
+          ],
+          "game": 25,
+          "worksheet": "Weather, Land, and Daily Life: How Our Environment Shapes Community",
+          "mission": "Parent-observed explanation: child describes how local weather, land, or nearby water shapes clothing, homes, jobs, or outdoor activities."
+        },
+        {
+          "id": "M2-L07",
+          "code": "SS.1.CG.2.5",
+          "skill": "g1.social-studies.cg.florida_symbols_and_governor",
+          "prereqs": [
+            "SS.1.G.1.5"
+          ],
+          "game": 2,
+          "worksheet": "Sunshine State Symbols: Florida's Motto, Pascua Florida Day, and Governor",
+          "mission": "Parent-observed check: child recognizes Florida’s state motto (“In God We Trust”) and Pascua Florida Day, and identifies the current Florida governor with parent verification."
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "detectives",
+        "version": 1
+      },
+      "guide": "Nora",
+      "focus": "Time-order terms, primary sources, timelines from primary sources, media-center research, history stories, past vs. present, fact vs. fiction, and African American artists",
+      "why": "Nora of the Magnifier Club investigates clues from the past. Ordering events with time words and recognizing primary sources launch the mystery; then students build a timeline from primary sources, use media-center/reference tools, read stories of other times and places, compare life past and present, tell historical fact from fiction, and learn about four African American artists.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SS.1.A.3.1",
+          "skill": "g1.social-studies.a.time_order_terms",
+          "prereqs": [],
+          "game": 12,
+          "worksheet": "Nora's Case Calendar: Putting Events in Time Order",
+          "mission": "Parent-observed sequencing: child uses time-order words, days, and months to place three or four familiar school or community events in order."
+        },
+        {
+          "id": "M3-L02",
+          "code": "SS.1.A.1.1",
+          "skill": "g1.social-studies.a.primary_sources",
+          "prereqs": [],
+          "game": 14,
+          "worksheet": "Clues from the Past: What Is a Primary Source?",
+          "mission": "Parent-observed artifact check: child examines an example photo, letter, or everyday object from the past and explains why it is a primary source."
+        },
+        {
+          "id": "M3-L03",
+          "code": "SS.1.A.3.2",
+          "skill": "g1.social-studies.a.create_primary_source_timeline",
+          "prereqs": [
+            "SS.1.A.3.1",
+            "SS.1.A.1.1"
+          ],
+          "game": 15,
+          "worksheet": "Building a Timeline with Primary Sources",
+          "mission": "Hands-on timeline task (privacy boundary): child builds a timeline on paper using primary-source clues (either a fictional school event on paper/screen or a strictly offline family timeline kept off the app)."
+        },
+        {
+          "id": "M3-L04",
+          "code": "SS.1.A.1.2",
+          "skill": "g1.social-studies.a.media_center_historical_sources",
+          "prereqs": [
+            "SS.1.A.1.1"
+          ],
+          "game": 16,
+          "worksheet": "History Detective Toolkit: Using the Media Center and Other Sources",
+          "mission": "Hands-on inquiry task: with a parent at a library, bookshelf, or parent-approved source, child finds one answer to a question about a historical topic and names the source used."
+        },
+        {
+          "id": "M3-L05",
+          "code": "SS.1.A.2.1",
+          "skill": "g1.social-studies.a.history_stories_other_times",
+          "prereqs": [
+            "SS.1.A.1.1"
+          ],
+          "game": 18,
+          "worksheet": "Stories Across Time: People and Events of Other Times and Places",
+          "mission": "Parent-observed retelling: after reading a short historical story together, child retells who the people were, where/when the event happened, and one lesson from the past."
+        },
+        {
+          "id": "M3-L06",
+          "code": "SS.1.A.2.2",
+          "skill": "g1.social-studies.a.compare_past_and_present",
+          "prereqs": [
+            "SS.1.A.2.1"
+          ],
+          "game": 20,
+          "worksheet": "Then and Now: Comparing Life Today with Life in the Past",
+          "mission": "Parent-observed comparison: child compares one aspect of daily life (travel, school, homes, or communication) in the past with life today."
+        },
+        {
+          "id": "M3-L07",
+          "code": "SS.1.A.2.5",
+          "skill": "g1.social-studies.a.historical_fact_and_fiction",
+          "prereqs": [
+            "SS.1.A.1.2",
+            "SS.1.A.2.1"
+          ],
+          "game": 22,
+          "worksheet": "Fact or Fiction? Sorting True History from Made-Up Stories"
+        },
+        {
+          "id": "M3-L08",
+          "code": "SS.1.AA.1.1",
+          "skill": "g1.social-studies.aa.african_american_artists",
+          "prereqs": [
+            "SS.1.A.2.1"
+          ],
+          "game": 24,
+          "worksheet": "Voices, Brushes, and Words: Four African American Artists"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": "Beeper",
+      "focus": "School rights and responsibilities, school citizenship, responsible group decisions, U.S. and Florida Constitutions, U.S. symbols and leaders, character ideals, holidays, and patriotism",
+      "why": "Beeper at Sprocket Lab joins a civic crew to see how communities work together. Building on Map 1's rules and laws, students explore school rights and responsibilities, responsible vs. irresponsible citizenship, fair decision-making across perspectives, the U.S. and Florida Constitutions, U.S. symbols and leaders, historical character ideals, national celebrations and holidays, and respectful patriotism.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SS.1.CG.2.1",
+          "skill": "g1.social-studies.cg.school_rights_responsibilities",
+          "prereqs": [
+            "SS.1.CG.1.1"
+          ],
+          "game": 13,
+          "worksheet": "Sprocket School Helpers: Student Rights and Responsibilities",
+          "mission": "Parent-observed explanation: child defines rights and responsibilities in everyday words and names one student right and one student responsibility."
+        },
+        {
+          "id": "M4-L02",
+          "code": "SS.1.CG.2.2",
+          "skill": "g1.social-studies.cg.school_citizenship_traits",
+          "prereqs": [
+            "SS.1.CG.2.1"
+          ],
+          "game": 15,
+          "worksheet": "Being a Good Citizen at School: Kindness, Dignity, and Care",
+          "mission": "Parent-observed check: child gives examples of responsible citizenship (respecting property, dignity, environment, animals) and contrasts them with irresponsible behavior."
+        },
+        {
+          "id": "M4-L03",
+          "code": "SS.1.CG.3.2",
+          "skill": "g1.social-studies.cg.responsible_decision_making",
+          "prereqs": [
+            "SS.1.CG.2.2"
+          ],
+          "game": 17,
+          "worksheet": "Making Good Decisions Together: Fairness and Multiple Perspectives",
+          "mission": "Parent-observed scenario check: child listens to two different viewpoints on a shared group choice and explains a fair, responsible way to decide together."
+        },
+        {
+          "id": "M4-L04",
+          "code": "SS.1.CG.3.1",
+          "skill": "g1.social-studies.cg.us_and_florida_constitutions",
+          "prereqs": [
+            "SS.1.CG.1.1",
+            "SS.1.CG.1.2"
+          ],
+          "game": 19,
+          "worksheet": "“We the People”: The U.S. and Florida Constitutions"
+        },
+        {
+          "id": "M4-L05",
+          "code": "SS.1.CG.2.4",
+          "skill": "g1.social-studies.cg.us_symbols_and_individuals",
+          "prereqs": [
+            "SS.1.CG.3.1"
+          ],
+          "game": 21,
+          "worksheet": "Symbols and Leaders of the United States"
+        },
+        {
+          "id": "M4-L06",
+          "code": "SS.1.A.2.4",
+          "skill": "g1.social-studies.a.character_ideals_in_history",
+          "prereqs": [
+            "SS.1.A.2.1",
+            "SS.1.CG.2.2"
+          ],
+          "game": 23,
+          "worksheet": "Honesty, Courage, and Responsibility: Character Ideals from the Past",
+          "mission": "Parent-observed discussion: child names a person from the past (such as George Washington, Abraham Lincoln, Helen Keller, or Rosa Parks) and tells how they showed honesty, courage, or responsibility."
+        },
+        {
+          "id": "M4-L07",
+          "code": "SS.1.A.2.3",
+          "skill": "g1.social-studies.a.celebrations_and_national_holidays",
+          "prereqs": [
+            "SS.1.A.2.1",
+            "SS.1.A.2.4"
+          ],
+          "game": 24,
+          "worksheet": "Remembering Together: Celebrations and National Holidays",
+          "mission": "Parent-observed discussion: child names a national holiday or celebration and explains whom or what it honors and remembers."
+        },
+        {
+          "id": "M4-L08",
+          "code": "SS.1.CG.2.3",
+          "skill": "g1.social-studies.cg.patriotism_flag_and_observances",
+          "prereqs": [
+            "SS.1.CG.2.4",
+            "SS.1.A.2.3"
+          ],
+          "game": 25,
+          "worksheet": "Showing Respect and Patriotism: Flag Care, Anthems, and Observances",
+          "mission": "Parent-observed recognition check (explanation only; no mandatory gesture, recitation, or assent): child explains respectful etiquette during the Pledge/National Anthem, respectful flag care, and patriotic observances."
+        }
+      ]
+    }
+  ]
+}

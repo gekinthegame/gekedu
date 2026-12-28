@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/math/m2-l01",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "quarterMap": 2,
+  "sequenceIndex": 8,
+  "skillId": "g2.math.nso.add_sub_within_100",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1",
+    "math/MA.2.NSO.1.2"
+  ],
+  "standardCodes": {
+    "FL": [
+      "math/MA.2.NSO.2.3"
+    ]
+  },
+  "benchmarkText": "Add and subtract two whole numbers with sums up to 100 and subtract a whole number from a whole number, each no larger than 100, with procedural reliability.",
+  "title": "Quarry Sandbag Seawall: Adding & Subtracting Whole Numbers Within 100",
+  "world": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "mapTitle": "Harbor Boardwalk & Seawall",
+    "guideName": "Leo @ HQ",
+    "settingIntroForNonGamers": "Along the Coastal Boardwalk, a yellow Quarry Sandbag Truck unloads 10-Sandbag Bundles (tens) and Single Sandbags (ones) — plus 100-Sandbag Pallets for full-century loads — so crews can build a sturdy stone-and-sandbag seawall before Hurricane Super Surge rolls in! You do not need to play any video game to complete this lesson: every regrouping strategy for adding and subtracting whole numbers within 100 is taught step by step right on these pages."
+  },
+  "pairedGame": {
+    "catalogNumber": 12,
+    "engineStyleId": "quarry-sandbag-drone-seawall",
+    "gameTitle": "Quarry Sandbag Drone & Sea-Wall Defense — Waves 1–3",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": [
+      {
+        "gameAction": "Waves 1 & 3 (36 + 28 and 83 - 47): solve addition and subtraction within 100 and fly 10-Bundles and Single Sandbags into the matching Seawall Construction Trenches",
+        "printActivity": "Break numbers into tens and ones, bundle 10 ones into 1 new ten (or unbundle 1 ten into 10 ones), and check subtraction with addition",
+        "deviceActivity": "Use the interactive Sandbag Regrouping Pad or number boxes in the Quarry Seawall Worksheets Studio with instant non-spoiler feedback"
+      },
+      {
+        "gameAction": "Wave 2 (100 - 36 pre-staged on the seawall): airlift the 100-Pallet to the Unbundle Pad (100 -> 10 Bundles -> 9 Bundles + 10 Bags) and return 36 bags to the Quarry Chute",
+        "printActivity": "Trade 100 into 9 tens and 10 ones on paper so subtracting from 100 never gets stuck on double zeros",
+        "deviceActivity": "Click Unbundle 100 -> 10 Bundles and Unbundle 10 -> 10 Bags on the on-device pad to model subtracting from 100"
+      }
+    ]
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can reliably add two whole numbers with sums up to 100 and subtract whole numbers up to 100 — including bundling 10 ones into a new ten, unbundling a ten into 10 ones, and unbundling 100 into 9 tens and 10 ones!",
+      "prerequisiteReminders": [
+        "10 Single Sandbags bundle together to make 1 Ten-Bundle (10 ones = 1 ten), and 10 Ten-Bundles make 1 Hundred-Pallet (10 tens = 100).",
+        "Addition and subtraction are inverse partners: if 83 - 47 = 36, then 47 + 36 must equal 83!"
+      ],
+      "vocabulary": [
+        {
+          "term": "Compose (Bundle) a Ten",
+          "meaning": "When ones add up to 10 or more (like 6 + 8 = 14), trade 10 ones for 1 new ten and keep the leftover ones (1 ten + 4 ones)."
+        },
+        {
+          "term": "Decompose (Unbundle) a Ten",
+          "meaning": "When there are not enough ones to subtract (like 3 ones - 7 ones in 83 - 47), trade 1 ten for 10 ones (8 tens 3 ones -> 7 tens 13 ones)."
+        },
+        {
+          "term": "Unbundling 100 Across Zeros",
+          "meaning": "Trade 100 into 10 tens, then trade 1 ten into 10 ones: 100 = 9 tens + 10 ones (90 + 10)!"
+        },
+        {
+          "term": "Inverse Check",
+          "meaning": "Add your difference + the subtracted part to verify you get the starting whole."
+        }
+      ],
+      "materials": {
+        "print": "Pencil + optional paper 10-Bundle and 1-Sandbag cutout tokens at the bottom of the sheet.",
+        "onDevice": "Quarry Seawall Worksheets Studio with accessible number inputs, interactive Sandbag Regrouping Pad, and local draft auto-save."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "Three Reliable Seawall Strategies Within 100",
+      "explanations": [
+        {
+          "subheading": "1. Adding With Partial Sums & Bundling a New Ten (36 + 28)",
+          "body": "Add tens with tens (30 + 20 = 50) and ones with ones (6 + 8 = 14). Because 14 ones is 1 ten and 4 ones, bundle those 10 ones into 1 new Ten-Bundle: 50 + 10 + 4 = 64! You can also hop on an open number line: start at 36, jump +20 to 56, jump +4 to make 60, and jump +4 more to land on 64."
+        },
+        {
+          "subheading": "2. Subtracting by Unbundling 1 Ten Into 10 Ones (83 - 47)",
+          "body": "In 83 - 47, look at the ones first: we have 3 ones and need to take away 7 ones. Never flip 3 - 7 into 7 - 3! Instead, unbundle 1 of the 8 tens into 10 ones so 83 becomes 7 tens and 13 ones (70 + 13). Now subtract tens (70 - 40 = 30) and ones (13 - 7 = 6) to get 36!"
+        },
+        {
+          "subheading": "3. Subtracting From 100 Without Getting Tricked by Zeros (100 - 36)",
+          "body": "100 is 10 tens. Unbundle 1 of those 10 tens into 10 ones! That turns 100 into 9 tens and 10 ones (90 + 10). Now subtracting 36 (3 tens and 6 ones) is crystal clear: 9 tens - 3 tens = 6 tens (60), and 10 ones - 6 ones = 4 ones -> 64!"
+        }
+      ]
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: Adding Two Seawall Loads With Regrouping (36 + 28)",
+        "scenario": "West Pier needs 36 sandbags and East Steps need 28 sandbags. How many sandbags in all?",
+        "steps": [
+          "Break into tens and ones: 36 = 30 + 6, and 28 = 20 + 8.",
+          "Add tens: 30 + 20 = 50 (5 Ten-Bundles). Add ones: 6 + 8 = 14 (14 Single Sandbags).",
+          "Bundle 10 ones into 1 new Ten-Bundle: 50 + 14 = 50 + 10 + 4 = 64 sandbags!"
+        ],
+        "whyItWorks": "Trading 10 single bags for 1 Ten-Bundle keeps the exact same total while putting every place in standard form."
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: Unbundling a Ten to Subtract (83 - 47)",
+        "scenario": "The seawall trench needs 83 sandbags total. The morning crew already stacked 47. How many more bags are needed?",
+        "steps": [
+          "Check ones: 3 ones is less than 7 ones, so unbundle 8 tens 3 ones -> 7 tens and 13 ones.",
+          "Subtract tens: 7 tens - 4 tens = 3 tens (30). Subtract ones: 13 ones - 7 ones = 6 ones.",
+          "Combine: 30 + 6 = 36 sandbags! Check with addition: 47 + 36 = 70 + 13 = 83."
+        ],
+        "whyItWorks": "7 tens + 13 ones still equals 83, giving us enough ones to subtract 7 cleanly."
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: Subtracting From 100 Across Zeros (100 - 36)",
+        "scenario": "A full 100-Sandbag Pallet sits on the boardwalk. Crew sends 36 sandbags to the pier. How many stay on the seawall?",
+        "steps": [
+          "Trade 100 into 10 Ten-Bundles, then unbundle 1 Ten-Bundle into 10 Single Sandbags: 100 = 9 tens + 10 ones.",
+          "Subtract 3 tens and 6 ones: (9 tens - 3 tens) = 6 tens; (10 ones - 6 ones) = 4 ones -> 64 sandbags!"
+        ],
+        "whyItWorks": "90 + 10 = 100, so neither place has a zero blocking subtraction!"
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m2-l01-gp1",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "scaffoldLevel": "high",
+        "prompt": "Add 47 + 26 by breaking into tens and ones: write the final sum.",
+        "hint": "40 + 20 = 60, and 7 + 6 = 13 (1 new ten and 3 ones). Combine 60 + 13!"
+      },
+      {
+        "itemId": "m2-l01-gp2",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "scaffoldLevel": "medium",
+        "prompt": "Unbundle 1 ten to subtract: 74 - 38 = [ ? ]",
+        "hint": "Trade 7 tens 4 ones into 6 tens and 14 ones. Then find (6 tens - 3 tens) and (14 ones - 8 ones)."
+      },
+      {
+        "itemId": "m2-l01-gp3",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "scaffoldLevel": "light",
+        "prompt": "Unbundle 100 into 9 tens and 10 ones to solve: 100 - 58 = [ ? ]",
+        "hint": "9 tens - 5 tens = 4 tens, and 10 ones - 8 ones = 2 ones."
+      },
+      {
+        "itemId": "m2-l01-gp4",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "scaffoldLevel": "minimal",
+        "prompt": "Missing Seawall Load: 39 + [ ? ] = 85. Find the missing number of sandbags!",
+        "hint": "Count up from 39 to 85 (39 + 1 -> 40, then + 45 -> 85) or subtract 85 - 39."
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m2-l01-ip1",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Solve: 58 + 35 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l01-ip2",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Exact-Ten Sum! Solve: 29 + 41 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l01-ip3",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Full-Pallet Sum! Solve: 64 + 36 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l01-ip4",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Solve: 91 - 46 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l01-ip5",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Subtracting From a Decade! Solve: 70 - 27 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l01-ip6",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Subtracting From 100! Solve: 100 - 73 = [ ? ]"
+      },
+      {
+        "itemId": "m2-l01-ip7",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Seawall Check! Circle or select ALL expressions below that equal 64:",
+        "options": [
+          "38 + 26",
+          "92 - 28",
+          "47 + 27",
+          "100 - 36",
+          "81 - 17"
+        ]
+      },
+      {
+        "itemId": "m2-l01-ip8",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Solve & Check With Addition! (a) Find 82 - 49 = [ ? ], and (b) write the addition equation that proves your answer is right."
+      }
+    ],
+    "applyAndExplain": [
+      {
+        "itemId": "m2-l01-ae1",
+        "standardCode": "math/MA.2.NSO.2.3",
+        "skillId": "g2.math.nso.add_sub_within_100",
+        "prompt": "Spot the Mistake! Helper Pilot Sam tried to solve 72 - 38. He did 7 tens - 3 tens = 4 tens and flipped the ones to 8 - 2 = 6, writing 46. Find the true answer to 72 - 38, and explain using tens and ones why flipping 2 - 8 into 8 - 2 does not work.",
+        "gradingMode": "hybrid-auto-value-plus-parent-explanation"
+      }
+    ],
+    "optionalExtension": {
+      "itemId": "m2-l01-ext1",
+      "prompt": "Optional Seawall Challenge: Find two different 2-digit numbers that are NOT multiples of 10 (no 0 in the ones place!) whose sum is exactly 100!"
+    }
+  }
+}

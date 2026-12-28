@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clear Clue Notes: Printing Neatly — Black-and-white student worksheet (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Student worksheet, no answers on it</strong> — grade-2/ela/m1-l08@v1 · Florida ELA.2.C.1.1</div><div class="links"><a href="../../../../../../assets/previews/first-slice/m1-l08-ela-worksheet-studio.html">On-device worksheet</a><a href="student-comic-print.html">Color comic sheet</a><a href="parent-guide-print.html">Parent guide and key</a><button type="button" id="printSheetBtn">Print this sheet</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Grade 2 ELA · GRADE-2/ELA/M1-L08 · Florida ELA.2.C.1.1</div><h1>Clear Clue Notes: Printing Neatly</h1>
+    <p>A clue note is no help if nobody can read it. Today you will learn how detectives print notes so neatly that anyone can read them, and then write one of your own. You do not need to play any game for this lesson. Everything you need is on this page.</p><div class="name-line"><span>Name:</span><span>Date:</span></div></header>
+  <section class="section"><div class="tag">Section 1 · Goal and preparation</div>
+    <p><strong>Goal:</strong> I can print a note that anyone can read: letters the right size, sitting on the line, with spaces between words.</p>
+    <p><strong>Remember:</strong></p><ul><li>A sentence starts with a capital letter and ends with a mark like a period.</li><li>Names start with a capital letter.</li></ul>
+    <p><strong>Words to know:</strong></p><ul><li><strong>Tall letters:</strong> Letters that reach the top line: b, d, f, h, k, l and t, and every capital letter.</li><li><strong>Small letters:</strong> Letters that fit between the middle line and the bottom line: a, c, e, i, m, n, o, r, s, u, v, w, x and z.</li><li><strong>Tail letters:</strong> Letters with a tail that hangs below the bottom line: g, j, p, q and y.</li><li><strong>Finger space:</strong> The space between two words, about as wide as your finger.</li></ul>
+    <p><strong>You need:</strong> A sharpened pencil and lined paper.</p></section>
+  <section class="section"><div class="tag">Section 2 · Learn the idea</div>
+    <div class="with-art"><h2>Neat Notes Every Detective Can Read</h2></div>
+    
+    <div class="explain"><strong>1. Get ready</strong><p>Sit with your feet flat. Hold the pencil between your thumb and pointer finger and rest it on your middle finger. Your other hand holds the paper still. If you write with your left hand, tilt the paper the other way so you can see your letters.</p></div><div class="explain"><strong>2. Three sizes of letters</strong><p>Tall letters reach the top line. Small letters stay between the middle line and the bottom line. Tail letters drop below the bottom line. Each letter keeps its own size.</p></div><div class="explain"><strong>3. Sit on the line</strong><p>Every letter sits on the bottom line, like people standing on a floor. Only the tails hang below.</p></div><div class="explain"><strong>4. Space it out</strong><p>Leave a small space between letters and a finger space between words, so words do not run together.</p></div><div class="explain"><strong>5. Capitals and end marks</strong><p>Use a capital letter at the start of a sentence, for names like Nora, and for the word I. Put a period at the end of a telling sentence.</p></div><div class="explain"><strong>6. Shapes that are easy to read</strong><p>Close up round letters like o and a, cross your t, and dot your i and j.</p></div><div class="explain"><strong>Clue note to copy</strong><p>Meet me by the big oak tree at noon.</p><p>Bring the map and a snack.</p><p>Nora</p></div></section>
+  <section class="section"><div class="tag">Section 3 · Worked examples</div><div class="card"><strong>Worked Example 1: Printing dog</strong><p><em>Leo prints the word dog.</em></p><ol><li>d is a tall letter: it reaches the top line.</li><li>o is a small letter: it stays below the middle line.</li><li>g is a tail letter: its tail hangs below the bottom line.</li><li>All three sit on the bottom line.</li></ol><div class="why"><strong>Why it works:</strong> Knowing each letter&#39;s size keeps the word neat.</div></div><div class="card"><strong>Worked Example 2: Finger spaces</strong><p><em>Nora writes &quot;themap&quot; with no space.</em></p><ol><li>It is hard to tell where one word stops.</li><li>She puts her finger after the word the.</li><li>She writes map after her finger: the map.</li></ol><div class="why"><strong>Why it works:</strong> A finger space shows where each word starts and stops.</div></div><div class="card"><strong>Worked Example 3: Fixing a name</strong><p><em>Leo writes &quot;meet leo at the gate.&quot;</em></p><ol><li>A sentence starts with a capital: Meet.</li><li>A name starts with a capital: Leo.</li><li>He adds a period at the end: Meet Leo at the gate.</li></ol><div class="why"><strong>Why it works:</strong> Capitals and periods help a reader see where sentences and names start and stop.</div></div></section>
+  <section class="section"><div class="keep"><div class="tag">Section 4 · Guided practice (the hints get smaller)</div>
+    <div class="grid"><div class="card"><div><strong>GP1.</strong> Which letter is a tall letter?</div><div class="hint"><em>Hint:</em> Tall letters reach the top line.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>a</div><div class="choice"><span class="box round"></span>h</div><div class="choice"><span class="box round"></span>g</div></div></div><div class="card"><div><strong>GP2.</strong> Which letter has a tail that hangs below the bottom line?</div><div class="hint"><em>Hint:</em> Look for a tail letter.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>s</div><div class="choice"><span class="box round"></span>t</div><div class="choice"><span class="box round"></span>y</div></div></div></div></div><div class="grid"><div class="card"><div><strong>GP3.</strong> Which one has a finger space between the words?</div><div class="hint"><em>Hint:</em> Look at where the space is.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>themap</div><div class="choice"><span class="box round"></span>the map</div><div class="choice"><span class="box round"></span>th emap</div></div></div><div class="card"><div><strong>GP4.</strong> Which sentence is written correctly?</div><div class="hint"><em>Hint:</em> Check the first letter and the end.</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>my dog ran.</div><div class="choice"><span class="box round"></span>my Dog ran.</div><div class="choice"><span class="box round"></span>My dog ran.</div></div></div></div></section>
+  <section class="section"><div class="keep"><div class="tag">Section 5 · Practice on your own</div>
+    <div class="grid"><div class="card"><div><strong>IP1.</strong> Choose every tall letter.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>b</div><div class="choice"><span class="box"></span>e</div><div class="choice"><span class="box"></span>k</div><div class="choice"><span class="box"></span>o</div><div class="choice"><span class="box"></span>l</div><div class="choice"><span class="box"></span>u</div></div></div><div class="card"><div><strong>IP2.</strong> Choose every tail letter.</div><div class="how">Mark every correct answer.</div><div class="choices"><div class="choice"><span class="box"></span>g</div><div class="choice"><span class="box"></span>a</div><div class="choice"><span class="box"></span>p</div><div class="choice"><span class="box"></span>n</div><div class="choice"><span class="box"></span>j</div><div class="choice"><span class="box"></span>r</div></div></div></div></div><div class="grid"><div class="card"><div><strong>IP3.</strong> Count the letters in each word.</div><div class="fields"><div class="field"><span>(a) How many tall letters are in kite?</span><span class="blank"></span></div><div class="field"><span>(b) How many tail letters are in puppy?</span><span class="blank"></span></div><div class="field"><span>(c) How many small letters are in moon?</span><span class="blank"></span></div></div></div><div class="card"><div><strong>IP4.</strong> Where should every letter sit?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>On the bottom line</div><div class="choice"><span class="box round"></span>Above the top line</div><div class="choice"><span class="box round"></span>Anywhere on the page</div></div></div><div class="card"><div><strong>IP5.</strong> Which one needs a capital letter?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Every word in a sentence</div><div class="choice"><span class="box round"></span>A name, like leo</div><div class="choice"><span class="box round"></span>The last word in a sentence</div></div></div><div class="card"><div><strong>IP6.</strong> What goes at the end of a telling sentence?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>A comma (,)</div><div class="choice"><span class="box round"></span>A period (.)</div><div class="choice"><span class="box round"></span>Nothing</div></div></div><div class="card"><div><strong>IP7.</strong> How should you hold your pencil?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>In your fist, like a hammer</div><div class="choice"><span class="box round"></span>Between your thumb and pointer finger, resting on your middle finger</div><div class="choice"><span class="box round"></span>With all your fingers at the very tip</div></div></div><div class="card"><div><strong>IP8.</strong> Which note is easiest to read?</div><div class="how">Mark one answer.</div><div class="choices"><div class="choice"><span class="box round"></span>Meetmeatnoon.</div><div class="choice"><span class="box round"></span>Meet me at noon.</div><div class="choice"><span class="box round"></span>M eet m e at noo n.</div></div></div></div></section>
+  <section class="section"><div class="tag">Section 6 · Apply and explain</div>
+    <div class="card"><div><strong>AE1.</strong> How many tall letters are in the word detective? Then explain how you keep your letters the right size when you print.</div><div class="fields"><div class="field"><span>Number of tall letters in detective:</span><span class="blank"></span></div></div><div class="how">How do you keep your letters the right size?:</div><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+    <div class="card"><div class="tag">Optional Challenge: Tail Count</div><div><strong>EXT1.</strong> How many tail letters are in the words happy puppy?</div><div class="fields"><div class="field"><span>Number of tail letters:</span><span class="blank"></span></div></div></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

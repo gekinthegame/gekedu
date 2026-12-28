@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m4-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 4,
+  "position": 4,
+  "title": "A Fact File for the Club",
+  "skillId": "g1.ela.c.write_expository",
+  "standard": "ela/ELA.1.C.1.4",
+  "prerequisites": [
+    "ela/ELA.1.C.3.1",
+    "ela/ELA.1.R.2.2"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can write about one topic, use facts from a source and finish with a closing line."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Choose a topic. Read a source like a label. Tell the reader what the report is about. Put facts from the source in your own words."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Read your facts again. Cut guesses. End with a line that brings the reader back to the topic."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Label — A clue lens has a round rim. It makes tiny things look big. My topic is the clue lens."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Here is my report. We use a clue lens. It has a round edge. Small things look bigger through it. That is how the lens helps us look for clues."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Label — The bag has a flap and holds notes. Which line introduces the topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That ends our look at the bag."
+          },
+          {
+            "id": "o2",
+            "label": "It holds notes."
+          },
+          {
+            "id": "o3",
+            "label": "This file is about the bag."
+          }
+        ]
+      },
+      "hint": "Which line names the topic?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Label — The sign has an arrow and points to camp. Which line introduces the topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This file is about the sign."
+          },
+          {
+            "id": "o2",
+            "label": "It points to camp."
+          },
+          {
+            "id": "o3",
+            "label": "That ends our look at the sign."
+          }
+        ]
+      },
+      "hint": "Look for a line about the whole file."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Label — The bag has a flap and holds notes. Which line adds a fact from the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It holds notes."
+          },
+          {
+            "id": "o2",
+            "label": "That ends our look at the bag."
+          },
+          {
+            "id": "o3",
+            "label": "This file is about the bag."
+          }
+        ]
+      },
+      "hint": "What can you check on the label?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Label — The sign has an arrow and points to camp. Which line adds a fact from the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That ends our look at the sign."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the sign."
+          },
+          {
+            "id": "o3",
+            "label": "It points to camp."
+          }
+        ]
+      },
+      "hint": "Find the detail that the source gives."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Label — The bag has a flap and holds notes. Which line wraps up the report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This file is about the bag."
+          },
+          {
+            "id": "o2",
+            "label": "That ends our look at the bag."
+          },
+          {
+            "id": "o3",
+            "label": "It holds notes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Label — The sign has an arrow and points to camp. Which line wraps up the report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This file is about the sign."
+          },
+          {
+            "id": "o2",
+            "label": "That ends our look at the sign."
+          },
+          {
+            "id": "o3",
+            "label": "It points to camp."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Source — The tag has a name and marks a bag. I wrote “It marks a bag.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was made today."
+          },
+          {
+            "id": "o2",
+            "label": "It has a name."
+          },
+          {
+            "id": "o3",
+            "label": "It marks a bag."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Source — The tag has a name and marks a bag. I wrote “It has a name.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It marks a bag."
+          },
+          {
+            "id": "o2",
+            "label": "It has a name."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Source — The box has a lid and keeps chalk dry. I wrote “It has a lid.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has a lid."
+          },
+          {
+            "id": "o2",
+            "label": "It was made today."
+          },
+          {
+            "id": "o3",
+            "label": "It keeps chalk dry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Source — The tag has a name and marks a bag. Which sentence would add a guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It marks a bag."
+          },
+          {
+            "id": "o2",
+            "label": "It has a name."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Source — The box has a lid and keeps chalk dry. Which sentence would add a guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was made today."
+          },
+          {
+            "id": "o2",
+            "label": "It has a lid."
+          },
+          {
+            "id": "o3",
+            "label": "It keeps chalk dry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Source — The box has a lid and keeps chalk dry. I wrote “It keeps chalk dry.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It keeps chalk dry."
+          },
+          {
+            "id": "o2",
+            "label": "It has a lid."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Source — A clue kit holds a brush and a lens. The brush moves dust. The lens makes prints look bigger. Write a short report about the kit. Include at least two facts you read. End with a closing sentence.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l04-1",
+      "type": "choose-one",
+      "prompt": "Label — The bell has a button and calls the team. Which line introduces the topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It calls the team."
+          },
+          {
+            "id": "o2",
+            "label": "That ends our look at the bell."
+          },
+          {
+            "id": "o3",
+            "label": "This file is about the bell."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-2",
+      "type": "choose-one",
+      "prompt": "Label — The cart has four wheels and moves books. Which line adds a fact from the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That ends our look at the cart."
+          },
+          {
+            "id": "o2",
+            "label": "It moves books."
+          },
+          {
+            "id": "o3",
+            "label": "This file is about the cart."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-3",
+      "type": "choose-one",
+      "prompt": "Label — The cart has four wheels and moves books. Which line wraps up the report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This file is about the cart."
+          },
+          {
+            "id": "o2",
+            "label": "It moves books."
+          },
+          {
+            "id": "o3",
+            "label": "That ends our look at the cart."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-4",
+      "type": "choose-one",
+      "prompt": "Label — The bell has a button and calls the team. Which line adds a fact from the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It calls the team."
+          },
+          {
+            "id": "o2",
+            "label": "That ends our look at the bell."
+          },
+          {
+            "id": "o3",
+            "label": "This file is about the bell."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-5",
+      "type": "choose-one",
+      "prompt": "Label — The cart has four wheels and moves books. Which line introduces the topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It moves books."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the cart."
+          },
+          {
+            "id": "o3",
+            "label": "That ends our look at the cart."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-6",
+      "type": "choose-one",
+      "prompt": "Label — The bell has a button and calls the team. Which line wraps up the report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That ends our look at the bell."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the bell."
+          },
+          {
+            "id": "o3",
+            "label": "It calls the team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-7",
+      "type": "choose-one",
+      "prompt": "Source — The mask has a tie and covers the eyes. I wrote “It covers the eyes.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has a tie."
+          },
+          {
+            "id": "o2",
+            "label": "It covers the eyes."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-8",
+      "type": "choose-one",
+      "prompt": "Source — The jar has a lid and holds beads. Which sentence would add a guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It holds beads."
+          },
+          {
+            "id": "o2",
+            "label": "It was made today."
+          },
+          {
+            "id": "o3",
+            "label": "It has a lid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-9",
+      "type": "choose-one",
+      "prompt": "Source — The mask has a tie and covers the eyes. Which sentence would add a guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It covers the eyes."
+          },
+          {
+            "id": "o2",
+            "label": "It has a tie."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-10",
+      "type": "choose-one",
+      "prompt": "Source — The jar has a lid and holds beads. I wrote “It has a lid.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has a lid."
+          },
+          {
+            "id": "o2",
+            "label": "It was made today."
+          },
+          {
+            "id": "o3",
+            "label": "It holds beads."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-11",
+      "type": "choose-one",
+      "prompt": "Source — The mask has a tie and covers the eyes. I wrote “It has a tie.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It covers the eyes."
+          },
+          {
+            "id": "o2",
+            "label": "It has a tie."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-12",
+      "type": "choose-one",
+      "prompt": "Source — The jar has a lid and holds beads. I wrote “It holds beads.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It holds beads."
+          },
+          {
+            "id": "o2",
+            "label": "It has a lid."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-13",
+      "type": "choose-one",
+      "prompt": "Label — The rope has knots and marks the path. Which line introduces the topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That ends our look at the rope."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the rope."
+          },
+          {
+            "id": "o3",
+            "label": "It marks the path."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-14",
+      "type": "choose-one",
+      "prompt": "Label — The rope has knots and marks the path. Which line wraps up the report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It marks the path."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the rope."
+          },
+          {
+            "id": "o3",
+            "label": "That ends our look at the rope."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-15",
+      "type": "choose-one",
+      "prompt": "Label — The net has a long pole and catches leaves. Which line adds a fact from the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It catches leaves."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the net."
+          },
+          {
+            "id": "o3",
+            "label": "That ends our look at the net."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-16",
+      "type": "choose-one",
+      "prompt": "Label — The net has a long pole and catches leaves. Which line wraps up the report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It catches leaves."
+          },
+          {
+            "id": "o2",
+            "label": "This file is about the net."
+          },
+          {
+            "id": "o3",
+            "label": "That ends our look at the net."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-17",
+      "type": "choose-one",
+      "prompt": "Label — The net has a long pole and catches leaves. Which line introduces the topic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "This file is about the net."
+          },
+          {
+            "id": "o2",
+            "label": "That ends our look at the net."
+          },
+          {
+            "id": "o3",
+            "label": "It catches leaves."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-18",
+      "type": "choose-one",
+      "prompt": "Label — The rope has knots and marks the path. Which line adds a fact from the label?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "That ends our look at the rope."
+          },
+          {
+            "id": "o2",
+            "label": "It marks the path."
+          },
+          {
+            "id": "o3",
+            "label": "This file is about the rope."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-19",
+      "type": "choose-one",
+      "prompt": "Source — The pen has a cap and makes thin lines. I wrote “It makes thin lines.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was made today."
+          },
+          {
+            "id": "o2",
+            "label": "It has a cap."
+          },
+          {
+            "id": "o3",
+            "label": "It makes thin lines."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-20",
+      "type": "choose-one",
+      "prompt": "Source — The lock has a dial and keeps a box shut. I wrote “It keeps a box shut.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It was made today."
+          },
+          {
+            "id": "o2",
+            "label": "It keeps a box shut."
+          },
+          {
+            "id": "o3",
+            "label": "It has a dial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-21",
+      "type": "choose-one",
+      "prompt": "Source — The lock has a dial and keeps a box shut. I wrote “It has a dial.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It keeps a box shut."
+          },
+          {
+            "id": "o2",
+            "label": "It was made today."
+          },
+          {
+            "id": "o3",
+            "label": "It has a dial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-22",
+      "type": "choose-one",
+      "prompt": "Source — The pen has a cap and makes thin lines. I wrote “It has a cap.” Which new fact can I add?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It makes thin lines."
+          },
+          {
+            "id": "o2",
+            "label": "It has a cap."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-23",
+      "type": "choose-one",
+      "prompt": "Source — The pen has a cap and makes thin lines. Which sentence would add a guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It makes thin lines."
+          },
+          {
+            "id": "o2",
+            "label": "It was made today."
+          },
+          {
+            "id": "o3",
+            "label": "It has a cap."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l04-24",
+      "type": "choose-one",
+      "prompt": "Source — The lock has a dial and keeps a box shut. Which sentence would add a guess?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It has a dial."
+          },
+          {
+            "id": "o2",
+            "label": "It keeps a box shut."
+          },
+          {
+            "id": "o3",
+            "label": "It was made today."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m4-l04-1",
+      "check-m4-l04-2",
+      "check-m4-l04-3",
+      "check-m4-l04-4",
+      "check-m4-l04-5",
+      "check-m4-l04-6"
+    ],
+    "focus-b": [
+      "check-m4-l04-7",
+      "check-m4-l04-8",
+      "check-m4-l04-9",
+      "check-m4-l04-10",
+      "check-m4-l04-11",
+      "check-m4-l04-12"
+    ],
+    "focus-c": [
+      "check-m4-l04-13",
+      "check-m4-l04-14",
+      "check-m4-l04-15",
+      "check-m4-l04-16",
+      "check-m4-l04-17",
+      "check-m4-l04-18"
+    ],
+    "focus-d": [
+      "check-m4-l04-19",
+      "check-m4-l04-20",
+      "check-m4-l04-21",
+      "check-m4-l04-22",
+      "check-m4-l04-23",
+      "check-m4-l04-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 1
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

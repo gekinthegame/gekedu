@@ -1,0 +1,167 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l05/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 72.3,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798062817-4635b02d",
+    "single_hits": 2,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "nearest-and-farthest": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "why-it-looks-that-size": {
+        "kind": "single",
+        "hits": 0,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.0
+      },
+      "coming-and-going": {
+        "kind": "single",
+        "hits": 0,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [
+      "nearest-and-farthest"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "nearest-and-farthest",
+        "qid": "c-dist-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "why-it-looks-that-size",
+        "qid": "c-why-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "coming-and-going",
+        "qid": "c-change-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "nearest-and-farthest",
+        "qid": "c-dist-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 5,
+        "pool": "why-it-looks-that-size",
+        "qid": "c-why-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "coming-and-going",
+        "qid": "c-change-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "nearest-and-farthest",
+        "qid": "c-dist-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 8,
+        "pool": "why-it-looks-that-size",
+        "qid": "c-why-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "2/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['nearest-and-farthest']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798062889-a3597593",
+    "elapsed_s": 54.2,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "ae1 (Apply and Written Prompt)",
+        "issue": "The prompt text is truncated, specifically ending with 'Never look at the', making the intended instruction ambiguous or incomplete."
+      }
+    ]
+  },
+  "status": "ok"
+}

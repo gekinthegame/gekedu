@@ -1,0 +1,162 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l03/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 66.3,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798062262-ed289aec",
+    "single_hits": 3,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "what-did-cosmo-see": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "is-pia-right": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "moon-notebook": {
+        "kind": "single",
+        "hits": 0,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [
+      "what-did-cosmo-see"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "what-did-cosmo-see",
+        "qid": "c-saw-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 2,
+        "pool": "is-pia-right",
+        "qid": "c-says-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 3,
+        "pool": "moon-notebook",
+        "qid": "c-draw-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "what-did-cosmo-see",
+        "qid": "c-saw-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 5,
+        "pool": "is-pia-right",
+        "qid": "c-says-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o3",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "moon-notebook",
+        "qid": "c-draw-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "what-did-cosmo-see",
+        "qid": "c-saw-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "is-pia-right",
+        "qid": "c-says-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o2",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      }
+    ],
+    "summary": "3/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['what-did-cosmo-see']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798062328-00efb43e",
+    "elapsed_s": 72.3,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

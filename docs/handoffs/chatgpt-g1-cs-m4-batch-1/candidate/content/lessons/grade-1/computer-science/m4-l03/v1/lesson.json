@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m4-l03",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 4,
+  "position": 3,
+  "title": "The Toy Clue",
+  "skillId": "g1.computer-science.ti.smart_toys",
+  "standard": "computer-science/SC.1.TI.1.3",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.1",
+    "computer-science/SC.1.TI.2.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can find a clue that a smart toy uses artificial intelligence, or AI."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "One kind of AI learns patterns from examples. A toy can use patterns it learned to guess what a new drawing shows. People designed the tool. Its guess can be wrong."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "A toy may light up when pressed by following a fixed rule. A light or a name like Smart does not tell us it learned from examples. Look for a clue about how it works."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Nora reads two toy cards. Blink flashes once for each press. Scout learned from many drawings and guesses whether a new picture shows a bus."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Scout has an AI clue because it uses patterns from examples on a new picture. A wrong guess is possible. The flash alone tells little."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Toy cards for car and bus pictures. What do we call the answer before checking it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mistake"
+          },
+          {
+            "id": "o2",
+            "label": "A guess"
+          },
+          {
+            "id": "o3",
+            "label": "Examples"
+          }
+        ]
+      },
+      "hint": "Look for learning from examples and a guess on something new."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Toy cards for cat and dog pictures. Dot learned from examples and guesses new pictures. Pip blinks once per press. Zed has only a name on its box. Which toy has a fixed button rule in its description?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Dot"
+          }
+        ]
+      },
+      "hint": "Look for learning from examples and a guess on something new."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Toy cards for car and bus pictures. What are the labeled drawings used for learning?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Examples"
+          },
+          {
+            "id": "o2",
+            "label": "A guess"
+          },
+          {
+            "id": "o3",
+            "label": "A mistake"
+          }
+        ]
+      },
+      "hint": "Look for learning from examples and a guess on something new."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Toy cards for car and bus pictures. The toy says car for a bus picture. What happened?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Examples"
+          },
+          {
+            "id": "o2",
+            "label": "A guess"
+          },
+          {
+            "id": "o3",
+            "label": "A mistake"
+          }
+        ]
+      },
+      "hint": "Look for learning from examples and a guess on something new."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Toy cards for cat and dog pictures. Dot learned from examples and guesses new pictures. Pip blinks once per press. Zed has only a name on its box. Which toy has evidence of AI?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Zed"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Toy cards for cat and dog pictures. Dot learned from examples and guesses new pictures. Pip blinks once per press. Zed has only a name on its box. Which toy gives no clue at all about what it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pip"
+          },
+          {
+            "id": "o2",
+            "label": "Dot"
+          },
+          {
+            "id": "o3",
+            "label": "Zed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Toy cards for car and bus pictures. Dot blinks once per press. Pip has only a name on its box. Zed learned from examples and guesses new pictures. Which toy has a fixed button rule in its description?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Dot"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Toy cards for car and bus pictures. Dot blinks once per press. Pip has only a name on its box. Zed learned from examples and guesses new pictures. Which toy has evidence of AI?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Zed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Toy cards for cat and dog pictures. What are the labeled drawings used for learning?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mistake"
+          },
+          {
+            "id": "o2",
+            "label": "A guess"
+          },
+          {
+            "id": "o3",
+            "label": "Examples"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Toy cards for car and bus pictures. Dot blinks once per press. Pip has only a name on its box. Zed learned from examples and guesses new pictures. Which toy gives no clue at all about what it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Dot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Toy cards for cat and dog pictures. What do we call the answer before checking it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A guess"
+          },
+          {
+            "id": "o2",
+            "label": "Examples"
+          },
+          {
+            "id": "o3",
+            "label": "A mistake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Toy cards for cat and dog pictures. The toy says cat for a dog picture. What happened?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mistake"
+          },
+          {
+            "id": "o2",
+            "label": "A guess"
+          },
+          {
+            "id": "o3",
+            "label": "Examples"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Invent two pretend toys. One follows a button rule. One learned from examples and makes a guess about a new item. Explain which description gives evidence of AI. Give a mistake the toy might make.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l03-1",
+      "type": "choose-one",
+      "prompt": "Picture label is bag. The toy guesses hat. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Need the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Misses the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-2",
+      "type": "choose-one",
+      "prompt": "Toy cards for apple and pear pictures. Dot has only a name on its box. Pip learned from examples and guesses new pictures. Zed blinks once per press. Which toy has evidence of AI?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Zed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-3",
+      "type": "choose-one",
+      "prompt": "Toy cards for apple and pear pictures. Dot has only a name on its box. Pip learned from examples and guesses new pictures. Zed blinks once per press. Which toy has a fixed button rule in its description?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Dot"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-4",
+      "type": "choose-one",
+      "prompt": "Toy cards for apple and pear pictures. Dot has only a name on its box. Pip learned from examples and guesses new pictures. Zed blinks once per press. Which toy gives no clue at all about what it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Zed"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-5",
+      "type": "choose-one",
+      "prompt": "Picture label is hat. The toy guesses hat. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Need the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Misses the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-6",
+      "type": "choose-one",
+      "prompt": "The toy guesses bag and the answer card is hidden. Can you check the guess yet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Need the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-7",
+      "type": "choose-one",
+      "prompt": "Toy cards for hat and bag pictures. Dot learned from examples and guesses new pictures. Pip blinks once per press. Zed has only a name on its box. Which toy gives no clue at all about what it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Zed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-8",
+      "type": "choose-one",
+      "prompt": "Toy cards for hat and bag pictures. Dot learned from examples and guesses new pictures. Pip blinks once per press. Zed has only a name on its box. Which toy has evidence of AI?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Zed"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-9",
+      "type": "choose-one",
+      "prompt": "Toy cards for hat and bag pictures. Dot learned from examples and guesses new pictures. Pip blinks once per press. Zed has only a name on its box. Which toy has a fixed button rule in its description?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Zed"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-10",
+      "type": "choose-one",
+      "prompt": "Picture label is boat. The toy guesses fish. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Need the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-11",
+      "type": "choose-one",
+      "prompt": "Picture label is fish. The toy guesses fish. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Need the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Misses the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-12",
+      "type": "choose-one",
+      "prompt": "The toy guesses boat and the answer card is hidden. Can you check the guess yet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o2",
+            "label": "Need the label"
+          },
+          {
+            "id": "o3",
+            "label": "Matches the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-13",
+      "type": "choose-one",
+      "prompt": "Toy cards for fish and boat pictures. Dot blinks once per press. Pip has only a name on its box. Zed learned from examples and guesses new pictures. Which toy gives no clue at all about what it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Zed"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-14",
+      "type": "choose-one",
+      "prompt": "The toy guesses shoe and the answer card is hidden. Can you check the guess yet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o2",
+            "label": "Need the label"
+          },
+          {
+            "id": "o3",
+            "label": "Misses the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-15",
+      "type": "choose-one",
+      "prompt": "Picture label is sock. The toy guesses sock. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Need the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-16",
+      "type": "choose-one",
+      "prompt": "Toy cards for fish and boat pictures. Dot blinks once per press. Pip has only a name on its box. Zed learned from examples and guesses new pictures. Which toy has a fixed button rule in its description?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Dot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-17",
+      "type": "choose-one",
+      "prompt": "Picture label is shoe. The toy guesses sock. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o2",
+            "label": "Need the label"
+          },
+          {
+            "id": "o3",
+            "label": "Matches the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-18",
+      "type": "choose-one",
+      "prompt": "Toy cards for fish and boat pictures. Dot blinks once per press. Pip has only a name on its box. Zed learned from examples and guesses new pictures. Which toy has evidence of AI?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Dot"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-19",
+      "type": "choose-one",
+      "prompt": "Toy cards for sock and shoe pictures. Dot has only a name on its box. Pip learned from examples and guesses new pictures. Zed blinks once per press. Which toy has evidence of AI?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Dot"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-20",
+      "type": "choose-one",
+      "prompt": "Picture label is pear. The toy guesses apple. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Need the label"
+          },
+          {
+            "id": "o2",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o3",
+            "label": "Matches the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-21",
+      "type": "choose-one",
+      "prompt": "Toy cards for sock and shoe pictures. Dot has only a name on its box. Pip learned from examples and guesses new pictures. Zed blinks once per press. Which toy gives no clue at all about what it does?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dot"
+          },
+          {
+            "id": "o2",
+            "label": "Pip"
+          },
+          {
+            "id": "o3",
+            "label": "Zed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-22",
+      "type": "choose-one",
+      "prompt": "The toy guesses pear and the answer card is hidden. Can you check the guess yet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Misses the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Need the label"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-23",
+      "type": "choose-one",
+      "prompt": "Toy cards for sock and shoe pictures. Dot has only a name on its box. Pip learned from examples and guesses new pictures. Zed blinks once per press. Which toy has a fixed button rule in its description?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Zed"
+          },
+          {
+            "id": "o2",
+            "label": "Dot"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l03-24",
+      "type": "choose-one",
+      "prompt": "Picture label is apple. The toy guesses apple. How did it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Need the label"
+          },
+          {
+            "id": "o2",
+            "label": "Matches the label"
+          },
+          {
+            "id": "o3",
+            "label": "Misses the label"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m4-l03-1",
+      "check-m4-l03-2",
+      "check-m4-l03-3",
+      "check-m4-l03-4",
+      "check-m4-l03-5",
+      "check-m4-l03-6"
+    ],
+    "try-b": [
+      "check-m4-l03-7",
+      "check-m4-l03-8",
+      "check-m4-l03-9",
+      "check-m4-l03-10",
+      "check-m4-l03-11",
+      "check-m4-l03-12"
+    ],
+    "try-c": [
+      "check-m4-l03-13",
+      "check-m4-l03-14",
+      "check-m4-l03-15",
+      "check-m4-l03-16",
+      "check-m4-l03-17",
+      "check-m4-l03-18"
+    ],
+    "try-d": [
+      "check-m4-l03-19",
+      "check-m4-l03-20",
+      "check-m4-l03-21",
+      "check-m4-l03-22",
+      "check-m4-l03-23",
+      "check-m4-l03-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

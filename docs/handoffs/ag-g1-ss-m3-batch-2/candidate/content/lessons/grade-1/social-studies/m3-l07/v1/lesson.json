@@ -1,0 +1,919 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/social-studies/m3-l07",
+  "version": 1,
+  "grade": 1,
+  "subject": "social-studies",
+  "map": 3,
+  "position": 7,
+  "title": "Fact or Fiction? Sorting True History from Made-Up Stories",
+  "skillId": "g1.social-studies.a.historical_fact_and_fiction",
+  "standard": "social-studies/SS.1.A.2.5",
+  "prerequisites": [
+    "social-studies/SS.1.A.1.2",
+    "social-studies/SS.1.A.2.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Nora holds two books about American trains: one is a nonfiction history book with real 1869 photographs, and the other is a silly bedtime tale about a talking purple steam engine! Today you will learn to sort historical fact from made-up fiction like a sharp detective. You do not need any game for this lesson; everything you need is on these pages."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell historical fact apart from fiction using clues from books, photos, and other sources."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A grown-up reads this lesson aloud with you.",
+          "Check your shelf: can you pull one real-fact book and one pretend storybook to compare?"
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Historical fact",
+        "meaning": "Something that really happened in the past and can be proven with real sources or records."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Fiction",
+        "meaning": "A made-up story created from someone’s imagination for fun or wonder."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Verify",
+        "meaning": "Checking a claim against a trusted source, photo, or record to see if it is really true."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Four Clues That Sort Fact from Fiction"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Historical facts can be verified with real dates, photographs, artifacts, letters, or trusted nonfiction reference books."
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. Fiction uses imagination: talking animals, magic spells, flying dragons, or invented adventures that cannot be proven as real history."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Careful! Some books are \"historical fiction\"—they put a MADE-UP character inside a REAL time period! Always ask: \"Can a source prove this person or event actually happened?\""
+      },
+      {
+        "id": "t-4",
+        "kind": "text",
+        "text": "4. When unsure, NEVER guess—verify with a librarian, trusted parent, museum card, or nonfiction source!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: \"In 1969, astronauts rode Apollo 11 to the Moon, and real TV video showed them walking there.\" Fact or fiction?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Photos, TV film, NASA records, and newspapers verify Apollo 11 happened in 1969."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Because real sources prove it, this is a historical fact."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: \"Paul Bunyan was a giant lumberjack whose blue ox dug giant lakes with hoofprints.\" Fact or fiction?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Giant oxen cannot dig real lakes—no dated photo or record proves it happened."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "It is a fun tall-tale legend (fiction), NOT a historical fact."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which sentence states a real historical fact backed by records?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Planes fly by steam"
+          },
+          {
+            "id": "o2",
+            "label": "Dragons lit Boston"
+          },
+          {
+            "id": "o3",
+            "label": "Wright brothers flew"
+          }
+        ]
+      },
+      "hint": "Pick the sentence about real inventors you can prove with photos."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "What is a tall tale about a giant hero who makes canyons in one stomp?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fiction legend"
+          },
+          {
+            "id": "o2",
+            "label": "Dated artifact"
+          },
+          {
+            "id": "o3",
+            "label": "Census ledger"
+          }
+        ]
+      },
+      "hint": "Ask whether a real museum photo could possibly show that."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "What should you do if a wild story sounds unsure?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Spread it fast"
+          },
+          {
+            "id": "o2",
+            "label": "Verify a source"
+          },
+          {
+            "id": "o3",
+            "label": "Erase dates"
+          }
+        ]
+      },
+      "hint": "Think of checking proof like a careful detective."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "A story says a talking mouse signed the U.S. Constitution. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "True fact"
+          },
+          {
+            "id": "o2",
+            "label": "Pure fiction"
+          },
+          {
+            "id": "o3",
+            "label": "Primary map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A dated 1869 photo shows workers laying real railroad spikes. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tall tale"
+          },
+          {
+            "id": "o2",
+            "label": "Folk myth"
+          },
+          {
+            "id": "o3",
+            "label": "Real fact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "What is \"historical fiction\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Made-up tale in past"
+          },
+          {
+            "id": "o2",
+            "label": "Strict textbook chart"
+          },
+          {
+            "id": "o3",
+            "label": "Real 1900 photograph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which clue hints a picture book is probably FICTION?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Real date photo"
+          },
+          {
+            "id": "o2",
+            "label": "Animals talk aloud"
+          },
+          {
+            "id": "o3",
+            "label": "Museum index page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which source helps prove whether a town really held a 1920 parade?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Magic wand toy"
+          },
+          {
+            "id": "o2",
+            "label": "Joke riddle book"
+          },
+          {
+            "id": "o3",
+            "label": "Old news archive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Why do people still read fun tall tales even though they are fiction?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fun imagination"
+          },
+          {
+            "id": "o2",
+            "label": "Replace math"
+          },
+          {
+            "id": "o3",
+            "label": "Prove real years"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Write or tell one historical FACT (something provable from real life) and one FICTION sentence (something made up). Explain which clue tells them apart.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "With a grown-up, check one book cover or library card. Decide whether it belongs on the FICTION shelf or NONFICTION shelf and give one reason why.",
+      "data": {}
+    },
+    {
+      "id": "ff-01",
+      "type": "choose-one",
+      "prompt": "Astronauts walked on the Moon in 1969 with live film.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Made-up fiction"
+          },
+          {
+            "id": "o2",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o3",
+            "label": "Needs verifying"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-02",
+      "type": "choose-one",
+      "prompt": "Orville and Wilbur Wright flew a real plane in 1903.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Made-up fiction"
+          },
+          {
+            "id": "o2",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o3",
+            "label": "Historical fact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-03",
+      "type": "choose-one",
+      "prompt": "A golden spike joined a U.S. railroad line in 1869.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o2",
+            "label": "Made-up fiction"
+          },
+          {
+            "id": "o3",
+            "label": "Needs verifying"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-04",
+      "type": "choose-one",
+      "prompt": "St. Augustine preserves an old stone fort built in Florida.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Made-up fiction"
+          },
+          {
+            "id": "o2",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o3",
+            "label": "Historical fact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-05",
+      "type": "choose-one",
+      "prompt": "A giant blue ox carved ten wide lakes in one afternoon.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o2",
+            "label": "Made-up fiction"
+          },
+          {
+            "id": "o3",
+            "label": "Needs verifying"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-06",
+      "type": "choose-one",
+      "prompt": "A talking steam train begged mice to shovel gold dust.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o2",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o3",
+            "label": "Made-up fiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-07",
+      "type": "choose-one",
+      "prompt": "A wizard hid a floating castle inside a Georgia cloud.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o2",
+            "label": "Made-up fiction"
+          },
+          {
+            "id": "o3",
+            "label": "Needs verifying"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-08",
+      "type": "choose-one",
+      "prompt": "A squirrel sailed a paper boat from Maine to Mars.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o2",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o3",
+            "label": "Made-up fiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-09",
+      "type": "choose-one",
+      "prompt": "A friend claims a town built its library in 1914.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o2",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o3",
+            "label": "Made-up fiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-10",
+      "type": "choose-one",
+      "prompt": "A neighbor says her street once had brick trolley tracks.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o2",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o3",
+            "label": "Made-up fiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-11",
+      "type": "choose-one",
+      "prompt": "A poster says an old bridge opened in April 1952.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o2",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o3",
+            "label": "Made-up fiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ff-12",
+      "type": "choose-one",
+      "prompt": "A note says Florida’s oldest park opened on July 4.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Needs verifying"
+          },
+          {
+            "id": "o2",
+            "label": "Historical fact"
+          },
+          {
+            "id": "o3",
+            "label": "Made-up fiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-01",
+      "type": "choose-one",
+      "prompt": "Which word means \"check a claim with real evidence\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Invent it"
+          },
+          {
+            "id": "o2",
+            "label": "Verify it"
+          },
+          {
+            "id": "o3",
+            "label": "Write one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-02",
+      "type": "choose-one",
+      "prompt": "Which clue signals a story is fiction, not real history?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "News dates"
+          },
+          {
+            "id": "o2",
+            "label": "Old photos"
+          },
+          {
+            "id": "o3",
+            "label": "Magic wand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-03",
+      "type": "choose-one",
+      "prompt": "Which shelf holds books filled with proven past events?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fairy tales"
+          },
+          {
+            "id": "o2",
+            "label": "Funny jokes"
+          },
+          {
+            "id": "o3",
+            "label": "Nonfiction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-04",
+      "type": "choose-one",
+      "prompt": "Which shelf holds made-up pirate adventures?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Atlas shelf"
+          },
+          {
+            "id": "o2",
+            "label": "Photo shelf"
+          },
+          {
+            "id": "o3",
+            "label": "Fiction shelf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-05",
+      "type": "choose-one",
+      "prompt": "Historical fiction puts pretend characters inside:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Real past era"
+          },
+          {
+            "id": "o2",
+            "label": "No time ever"
+          },
+          {
+            "id": "o3",
+            "label": "Only future"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-06",
+      "type": "choose-one",
+      "prompt": "Which evidence best checks a 1920 opening date?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Old newspaper"
+          },
+          {
+            "id": "o2",
+            "label": "Silly cartoon"
+          },
+          {
+            "id": "o3",
+            "label": "Comic drawing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-07",
+      "type": "choose-one",
+      "prompt": "A movie shows knights texting on phones. Is that accurate?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes, true facts"
+          },
+          {
+            "id": "o2",
+            "label": "No, mixed era"
+          },
+          {
+            "id": "o3",
+            "label": "Yes, real video"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-08",
+      "type": "choose-one",
+      "prompt": "Which question catches a tall tale quickly?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Is it possible"
+          },
+          {
+            "id": "o2",
+            "label": "Is ink shiny"
+          },
+          {
+            "id": "o3",
+            "label": "Is cover blue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-09",
+      "type": "choose-one",
+      "prompt": "A photo shows a real train beside its printed year. Clue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Baseless joke"
+          },
+          {
+            "id": "o2",
+            "label": "Primary proof"
+          },
+          {
+            "id": "o3",
+            "label": "Magical spell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-10",
+      "type": "choose-one",
+      "prompt": "If a book has an index and bibliography, it is likely:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Silly stories"
+          },
+          {
+            "id": "o2",
+            "label": "Fact resource"
+          },
+          {
+            "id": "o3",
+            "label": "Giant puppets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-11",
+      "type": "choose-one",
+      "prompt": "Should kids treat pretend movies as history homework proof?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, verify first"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, always true"
+          },
+          {
+            "id": "o3",
+            "label": "Never check maps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vc-12",
+      "type": "choose-one",
+      "prompt": "Which pair matches a fact tool and a fiction clue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Diary, letter"
+          },
+          {
+            "id": "o2",
+            "label": "Atlas, pencil"
+          },
+          {
+            "id": "o3",
+            "label": "Photo, magic"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "fact-or-fiction": [
+      "ff-01",
+      "ff-02",
+      "ff-03",
+      "ff-04",
+      "ff-05",
+      "ff-06",
+      "ff-07",
+      "ff-08",
+      "ff-09",
+      "ff-10",
+      "ff-11",
+      "ff-12"
+    ],
+    "verifying-clues": [
+      "vc-01",
+      "vc-02",
+      "vc-03",
+      "vc-04",
+      "vc-05",
+      "vc-06",
+      "vc-07",
+      "vc-08",
+      "vc-09",
+      "vc-10",
+      "vc-11",
+      "vc-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "fact-or-fiction",
+          "count": 4
+        },
+        {
+          "pool": "verifying-clues",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "fact-or-fiction",
+          "count": 2
+        },
+        {
+          "pool": "verifying-clues",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

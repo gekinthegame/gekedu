@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1",
+  "cliVersion": "0.16.1",
+  "version": "0.16.1",
+  "score": 100,
+  "label": "Healthy",
+  "scoreable": true,
+  "coverage": {
+    "supportedFiles": 4,
+    "unsupportedFiles": 0,
+    "dominantUnsupported": null,
+    "scoreable": true
+  },
+  "engines": {
+    "format": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 1028.839
+    },
+    "lint": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 1072.7246659999992
+    },
+    "code-quality": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 749.5201670000006
+    },
+    "ai-slop": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 500.2751250000001
+    },
+    "security": {
+      "issues": 0,
+      "skipped": false,
+      "elapsed": 24.789749999999913
+    }
+  },
+  "engineDefinitions": {
+    "format": {
+      "label": "Formatting",
+      "description": "Whitespace, indentation, line wrapping, and import ordering"
+    },
+    "lint": {
+      "label": "Linting",
+      "description": "Static analysis for likely bugs and bad patterns"
+    },
+    "code-quality": {
+      "label": "Code Quality",
+      "description": "Complexity limits, dead code detection, and duplication checks"
+    },
+    "ai-slop": {
+      "label": "AI Slop",
+      "description": "Narrative comments, dead patterns, unsafe type casts, TODO stubs, generic names"
+    },
+    "architecture": {
+      "label": "Architecture",
+      "description": "Project-specific import and layering rules"
+    },
+    "security": {
+      "label": "Security",
+      "description": "Secret leaks, risky APIs, and dependency vulnerabilities"
+    }
+  },
+  "diagnostics": [],
+  "findingAssessment": {
+    "rows": [],
+    "byKind": {
+      "confirmed-defect": 0,
+      "conservative-security": 0,
+      "style-policy": 0,
+      "ai-slop-indicator": 0
+    },
+    "byConfidence": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    }
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "fixable": 0,
+    "files": 4,
+    "elapsed": "1.1s"
+  },
+  "manifestSha256": "c62ab578e750e210efca4780d08eec90af68891eb7904624908d93e60f472c5b",
+  "cliSha256": "ae441de105726bef8c191f0418d7683ff3787b22981435f103d775c85566225d"
+}

@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "subject": "computer-science",
+  "subjectName": "Computer Science",
+  "grade": 1,
+  "author": "chatgpt",
+  "status": "Staged draft for independent review. No parent approval or release.",
+  "intro": [
+    "One lesson each for 28 Florida Grade 1 computer science benchmarks. The four maps contain 8, 8, 8 and 4 lessons. Strand totals are CC 1, HS 4, CO 11, PE 7 and TI 5. General K–12 habits remain separate.",
+    "An adult can read aloud and accept speech, pointing or supported responses. Before any device activity, even offline, get permission and supervision. No networks, accounts, real credentials, personal records, public sharing or live services. Use pretend data. Keep unsupported actions pending.",
+    "The game numbers are planning placeholders only. No lesson binds a game. Private practice is separate from the scored pools. Adult observations also apply when the table displays a game. A choice score cannot replace performing a task."
+  ],
+  "openQuestions": [
+    "Independent review of the sequence, themes, access supports and evidence is pending. No CPALMS IDs inferred. Check nullable fields before any import.",
+    "Confirm safe local practice resources for typing, simulated login, media creation, digital reading and supervised peer work. Paper preparation does not close an unmet performance."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": [
+        "schema",
+        "themeId",
+        "version",
+        "title",
+        "category",
+        "requiresAccuracyReview",
+        "suggestedSubjects",
+        "palette",
+        "copy",
+        "celebration",
+        "audio",
+        "sources",
+        "provenance",
+        "assets"
+      ],
+      "focus": "Permission, privacy, balance, device care and everyday uses",
+      "why": "Beeper starts with paper scenarios so permission and privacy come before handling devices at Sprocket Lab.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SC.1.HS.1.2",
+          "skill": "g1.computer-science.hs.ask_first",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "Before the Screen Lights Up",
+          "observe": "Explain why a trusted adult must agree before even an offline turn on a device that can connect. Act out a request and waiting for a yes."
+        },
+        {
+          "id": "M1-L02",
+          "code": "SC.1.HS.1.1",
+          "skill": "g1.computer-science.hs.online_risks",
+          "prereqs": [
+            "SC.1.HS.1.2"
+          ],
+          "game": 13,
+          "worksheet": "Spot the Surprise",
+          "observe": "Name a possible harm in a pretend online situation and model stopping and telling without opening a link."
+        },
+        {
+          "id": "M1-L03",
+          "code": "SC.1.HS.1.3",
+          "skill": "g1.computer-science.hs.protect_school_id",
+          "prereqs": [
+            "SC.1.HS.1.1"
+          ],
+          "game": 17,
+          "worksheet": "The Paper Badge",
+          "observe": "Explain why a school ID can identify a student. Use fictional labels only."
+        },
+        {
+          "id": "M1-L04",
+          "code": "SC.1.TI.2.1",
+          "skill": "g1.computer-science.ti.personal_details",
+          "prereqs": [
+            "SC.1.HS.1.3"
+          ],
+          "game": 2,
+          "worksheet": "Keep It Private",
+          "observe": "Explain why two invented details need protection and who can help. Ask for no real details."
+        },
+        {
+          "id": "M1-L05",
+          "code": "SC.1.HS.2.1",
+          "skill": "g1.computer-science.hs.balanced_time",
+          "prereqs": [
+            "SC.1.HS.1.2"
+          ],
+          "game": null,
+          "worksheet": "A Day With Room to Play",
+          "mission": "Plan and discuss device time alongside different unplugged activities. Explain the balance without prescribing minutes."
+        },
+        {
+          "id": "M1-L06",
+          "code": "SC.1.CO.1.11",
+          "skill": "g1.computer-science.co.device_care",
+          "prereqs": [
+            "SC.1.HS.1.2"
+          ],
+          "game": null,
+          "worksheet": "A Gentle Goodnight",
+          "mission": "Demonstrate care and normal shutdown with adult permission on an available safe practice computer. Use only a disposable practice session. Paper rehearsal alone leaves shutdown pending."
+        },
+        {
+          "id": "M1-L07",
+          "code": "SC.1.TI.1.1",
+          "skill": "g1.computer-science.ti.school_work",
+          "prereqs": [
+            "SC.1.HS.1.2"
+          ],
+          "game": 14,
+          "worksheet": "Jobs Around Town",
+          "observe": "Discuss two jobs at school or work and how a computer helps with each."
+        },
+        {
+          "id": "M1-L08",
+          "code": "SC.1.TI.1.2",
+          "skill": "g1.computer-science.ti.home_tasks",
+          "prereqs": [
+            "SC.1.HS.1.2"
+          ],
+          "game": 15,
+          "worksheet": "A Home Helper",
+          "observe": "Explore two pretend household tasks and explain how a device can help. No details from home."
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "space-adventures",
+        "version": 1
+      },
+      "guide": [
+        "schema",
+        "themeId",
+        "version",
+        "title",
+        "category",
+        "requiresAccuracyReview",
+        "suggestedSubjects",
+        "palette",
+        "copy",
+        "celebration",
+        "audio",
+        "sources",
+        "provenance",
+        "assets"
+      ],
+      "focus": "Operating tools, using a keyboard, saving and making digital work",
+      "why": "Cosmo uses local tools to plan a cabin project. Care comes before operation and saving before finishing the project.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SC.1.CO.1.1",
+          "skill": "g1.computer-science.co.parts_and_use",
+          "prereqs": [
+            "SC.1.CO.1.11"
+          ],
+          "game": null,
+          "worksheet": "From Fingers to Screen",
+          "mission": "With permission, use a word processor with a keyboard and pointer or touch. Show how input changes screen output."
+        },
+        {
+          "id": "M2-L02",
+          "code": "SC.1.CO.1.7",
+          "skill": "g1.computer-science.co.short_words",
+          "prereqs": [
+            "SC.1.CO.1.1"
+          ],
+          "game": null,
+          "worksheet": "A Starship Word Pad",
+          "mission": "Type or trace on a printed keyboard fresh CVC and CVCe words in order. Observe each key selection."
+        },
+        {
+          "id": "M2-L03",
+          "code": "SC.1.CO.1.8",
+          "skill": "g1.computer-science.co.practice_typing",
+          "prereqs": [
+            "SC.1.HS.1.3",
+            "SC.1.CO.1.7"
+          ],
+          "game": null,
+          "worksheet": "Case Counts",
+          "mission": "Type invented sample pairs into an offline blank scratch area with permission. Check case, digits and symbols. No live account or saved credentials."
+        },
+        {
+          "id": "M2-L04",
+          "code": "SC.1.CO.1.9",
+          "skill": "g1.computer-science.co.desktop_tools",
+          "prereqs": [
+            "SC.1.CO.1.8"
+          ],
+          "game": null,
+          "worksheet": "Two Doors on the Desktop",
+          "mission": "With an adult, use an approved isolated training sign-in and launch and operate two local apps. No real credentials. Any unavailable operation stays pending."
+        },
+        {
+          "id": "M2-L05",
+          "code": "SC.1.CO.1.6",
+          "skill": "g1.computer-science.co.saving_work",
+          "prereqs": [
+            "SC.1.CO.1.1"
+          ],
+          "game": null,
+          "worksheet": "Save Along the Way",
+          "mission": "Explain periodic saving using a lost-work example and show where to pause in a project."
+        },
+        {
+          "id": "M2-L06",
+          "code": "SC.1.CO.1.5",
+          "skill": "g1.computer-science.co.finish_a_task",
+          "prereqs": [
+            "SC.1.CO.1.9",
+            "SC.1.CO.1.6"
+          ],
+          "game": null,
+          "worksheet": "The Cabin Survey",
+          "mission": "With permission, complete and check a fictional local task on a device, no online submission."
+        },
+        {
+          "id": "M2-L07",
+          "code": "SC.1.CO.1.2",
+          "skill": "g1.computer-science.co.project_review",
+          "prereqs": [
+            "SC.1.CO.1.5"
+          ],
+          "game": null,
+          "worksheet": "A Sign for the Crew",
+          "mission": "Create and review a digital project with a local tool. Explain a choice after reviewing it."
+        },
+        {
+          "id": "M2-L08",
+          "code": "SC.1.CO.1.10",
+          "skill": "g1.computer-science.co.make_media",
+          "prereqs": [
+            "SC.1.CO.1.6",
+            "SC.1.CO.1.9"
+          ],
+          "game": null,
+          "worksheet": "Sounds for a Starship",
+          "mission": "With permission, create and replay local media files from preloaded synthetic effects. No recording of people. If unavailable leave the file task open."
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "dinosaurs",
+        "version": 1
+      },
+      "guide": [
+        "schema",
+        "themeId",
+        "version",
+        "title",
+        "category",
+        "requiresAccuracyReview",
+        "suggestedSubjects",
+        "palette",
+        "copy",
+        "celebration",
+        "audio",
+        "sources",
+        "provenance",
+        "assets"
+      ],
+      "focus": "Human instructions, repeating patterns, data and models",
+      "why": "Trixie traces instructions on trails before making patterns and gathering evidence for a model crossing.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SC.1.PE.1.1",
+          "skill": "g1.computer-science.pe.human_instructions",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "The Trail Robot",
+          "observe": "Trace a short program and explain that a person supplied the instructions."
+        },
+        {
+          "id": "M3-L02",
+          "code": "SC.1.PE.3.2",
+          "skill": "g1.computer-science.pe.extend_pattern",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "Next on the Trail",
+          "observe": "Extend a repeating sequence beyond one full repeat."
+        },
+        {
+          "id": "M3-L03",
+          "code": "SC.1.PE.3.1",
+          "skill": "g1.computer-science.pe.make_pattern",
+          "prereqs": [
+            "SC.1.PE.3.2"
+          ],
+          "game": null,
+          "worksheet": "Build a Repeating Border",
+          "mission": "Invent a repeat unit and use it several times to finish a task. Show why it works."
+        },
+        {
+          "id": "M3-L04",
+          "code": "SC.1.PE.2.1",
+          "skill": "g1.computer-science.pe.useful_data",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Different Questions",
+          "observe": "Explain how the same data can matter to one person and not another. Give reasons."
+        },
+        {
+          "id": "M3-L05",
+          "code": "SC.1.CO.1.3",
+          "skill": "g1.computer-science.co.collect_data",
+          "prereqs": [
+            "SC.1.PE.2.1"
+          ],
+          "game": 14,
+          "worksheet": "Tools for a Dig",
+          "observe": "Pick a suitable collection tool and show what information it collects."
+        },
+        {
+          "id": "M3-L06",
+          "code": "SC.1.PE.2.2",
+          "skill": "g1.computer-science.pe.sort_data",
+          "prereqs": [
+            "SC.1.CO.1.3"
+          ],
+          "game": null,
+          "worksheet": "The Fossil Count",
+          "mission": "Sort a fresh set into two columns, marks and a picture chart. Compare the groups and describe a trend."
+        },
+        {
+          "id": "M3-L07",
+          "code": "SC.1.PE.2.3",
+          "skill": "g1.computer-science.pe.model_decisions",
+          "prereqs": [
+            "SC.1.PE.2.2"
+          ],
+          "game": null,
+          "worksheet": "A Bridge for the Herd",
+          "mission": "Choose data to gather and use a model and recorded findings to solve a crossing problem."
+        },
+        {
+          "id": "M3-L08",
+          "code": "SC.1.PE.3.3",
+          "skill": "g1.computer-science.pe.model_evidence",
+          "prereqs": [
+            "SC.1.PE.2.3"
+          ],
+          "game": null,
+          "worksheet": "Small Tests for Big Plans",
+          "mission": "Describe what a model test can tell a real planner and name a limit of the evidence."
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "detectives",
+        "version": 1
+      },
+      "guide": [
+        "schema",
+        "themeId",
+        "version",
+        "title",
+        "category",
+        "requiresAccuracyReview",
+        "suggestedSubjects",
+        "palette",
+        "copy",
+        "celebration",
+        "audio",
+        "sources",
+        "provenance",
+        "assets"
+      ],
+      "focus": "Sharing, collaboration, smart toys and checking claims",
+      "why": "Nora shares findings safely with partners and weighs evidence from more than one source.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SC.1.CO.1.4",
+          "skill": "g1.computer-science.co.share_information",
+          "prereqs": [
+            "SC.1.CO.1.3"
+          ],
+          "game": 16,
+          "worksheet": "The Club News Desk",
+          "observe": "Compare two tools for sharing a fictional finding and say why one fits the audience. No actual posting."
+        },
+        {
+          "id": "M4-L02",
+          "code": "SC.1.CC.1.1",
+          "skill": "g1.computer-science.cc.team_project",
+          "prereqs": [
+            "SC.1.CO.1.4",
+            "SC.1.CO.1.2",
+            "SC.1.TI.2.1"
+          ],
+          "game": null,
+          "worksheet": "Four Ways to Work Together",
+          "mission": "Collaborate with a teacher and another student both with and without technology in supervised settings. Record each context separately. A solo rehearsal leaves the missing partners or mode pending."
+        },
+        {
+          "id": "M4-L03",
+          "code": "SC.1.TI.1.3",
+          "skill": "g1.computer-science.ti.smart_toys",
+          "prereqs": [
+            "SC.1.HS.1.1",
+            "SC.1.TI.2.1"
+          ],
+          "game": 13,
+          "worksheet": "The Toy Clue",
+          "observe": "Explore fictional toy descriptions. Identify an AI example from its described ability, not a label. No connected toy needed."
+        },
+        {
+          "id": "M4-L04",
+          "code": "SC.1.TI.2.2",
+          "skill": "g1.computer-science.ti.two_sources",
+          "prereqs": [
+            "SC.1.TI.2.1",
+            "SC.1.PE.2.1"
+          ],
+          "game": null,
+          "worksheet": "Check Two Records",
+          "mission": "Compare two different local digital resources about one topic. Check agreement, dates and conflicting evidence. Paper-only practice leaves digital comparison pending."
+        }
+      ]
+    }
+  ]
+}

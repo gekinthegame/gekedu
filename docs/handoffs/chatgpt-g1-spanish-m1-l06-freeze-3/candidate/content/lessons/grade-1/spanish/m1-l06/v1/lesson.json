@@ -1,0 +1,983 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/spanish/m1-l06",
+  "version": 1,
+  "grade": 1,
+  "subject": "spanish",
+  "map": 1,
+  "position": 6,
+  "title": "Listen and Respond to Simple Directions",
+  "skillId": "g1.spanish.nm.respond_to_directions",
+  "standard": "spanish/WL.K12.NM.3.7",
+  "prerequisites": [
+    "spanish/WL.K12.NM.1.6"
+  ],
+  "theme": {
+    "themeId": "culture-mexico",
+    "version": 1,
+    "manifestSha256": "5332a0f8033dc920b8c21ba7f9ed89019de831073f92b8f53027060a51e9763b"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "I can respond to a Spanish direction and ask to hear it again."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Make a large paper counter. Use a book and an empty box. Play a helper at Mateo’s book stall."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Listen for the action and the object. Pon la ficha en la caja means put the counter in the box. Ask for a repeat if you missed a word."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "abre [AH-breh]",
+        "meaning": "open"
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "cierra [SYEH-rrah]",
+        "meaning": "close"
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "el libro [ehl LEE-broh]",
+        "meaning": "the book"
+      },
+      {
+        "id": "word-4",
+        "kind": "vocabulary",
+        "term": "la caja [lah KAH-hah]",
+        "meaning": "the box"
+      },
+      {
+        "id": "word-5",
+        "kind": "vocabulary",
+        "term": "pon [pohn]",
+        "meaning": "put"
+      },
+      {
+        "id": "word-6",
+        "kind": "vocabulary",
+        "term": "la ficha [lah FEE-chah]",
+        "meaning": "the counter"
+      },
+      {
+        "id": "word-7",
+        "kind": "vocabulary",
+        "term": "en [ehn]",
+        "meaning": "in"
+      },
+      {
+        "id": "word-8",
+        "kind": "vocabulary",
+        "term": "¿Otra vez, por favor? [OH-trah behs por fah-BOHR]",
+        "meaning": "Again, please"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Mateo hears “Abre la caja.” He lifts the lid. When he hears “Cierra la caja,” he puts it back."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "He misses the next word and asks “¿Otra vez, por favor?” He hears “Abre el libro” and opens the book."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Pick the meaning. “cierra”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "close"
+          },
+          {
+            "id": "o2",
+            "label": "open"
+          },
+          {
+            "id": "o3",
+            "label": "put"
+          }
+        ]
+      },
+      "hint": "What changes? Which object changes?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Pick the meaning. “abre”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "put"
+          },
+          {
+            "id": "o2",
+            "label": "close"
+          },
+          {
+            "id": "o3",
+            "label": "open"
+          }
+        ]
+      },
+      "hint": "What changes? Which object changes?"
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Find the prop. “la ficha”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "book"
+          },
+          {
+            "id": "o2",
+            "label": "counter"
+          },
+          {
+            "id": "o3",
+            "label": "box"
+          }
+        ]
+      },
+      "hint": "What changes? Which object changes?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Find the prop. “la caja”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "counter"
+          },
+          {
+            "id": "o2",
+            "label": "book"
+          },
+          {
+            "id": "o3",
+            "label": "box"
+          }
+        ]
+      },
+      "hint": "What changes? Which object changes?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Find the prop. “el libro”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "book"
+          },
+          {
+            "id": "o2",
+            "label": "counter"
+          },
+          {
+            "id": "o3",
+            "label": "box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Pick the meaning. “pon”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "close"
+          },
+          {
+            "id": "o2",
+            "label": "put"
+          },
+          {
+            "id": "o3",
+            "label": "open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "What can your partner do? “Cierra la caja.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Close the box."
+          },
+          {
+            "id": "o2",
+            "label": "Open the book."
+          },
+          {
+            "id": "o3",
+            "label": "Repeat the message."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Which word fits the job? “lift a box lid”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "abre"
+          },
+          {
+            "id": "o2",
+            "label": "cierra"
+          },
+          {
+            "id": "o3",
+            "label": "pon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Which word fits the job? “place a counter”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cierra"
+          },
+          {
+            "id": "o2",
+            "label": "pon"
+          },
+          {
+            "id": "o3",
+            "label": "abre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "What can your partner do? “¿Otra vez, por favor?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open the book."
+          },
+          {
+            "id": "o2",
+            "label": "Close the box."
+          },
+          {
+            "id": "o3",
+            "label": "Repeat the message."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Which word fits the job? “shut the cover”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "abre"
+          },
+          {
+            "id": "o2",
+            "label": "pon"
+          },
+          {
+            "id": "o3",
+            "label": "cierra"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "What can your partner do? “Abre el libro.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Repeat the message."
+          },
+          {
+            "id": "o2",
+            "label": "Open the book."
+          },
+          {
+            "id": "o3",
+            "label": "Close the box."
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Listen without looking at the words. Follow a helper’s Spanish requests with the props or direct a partner. Ask for a repeat in Spanish and then respond.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l06-1",
+      "type": "choose-one",
+      "prompt": "“Abre la caja.” Luz lifts a book cover. Paz lifts the box lid. Who follows the words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both children"
+          },
+          {
+            "id": "o2",
+            "label": "Luz alone"
+          },
+          {
+            "id": "o3",
+            "label": "Paz alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-2",
+      "type": "choose-one",
+      "prompt": "“Pon la ficha en la caja.” Luz puts a red counter in a box. Paz puts a blue one in a box. Who follows the words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Luz alone"
+          },
+          {
+            "id": "o2",
+            "label": "both children"
+          },
+          {
+            "id": "o3",
+            "label": "Paz alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-3",
+      "type": "choose-one",
+      "prompt": "“Cierra el libro.” Luz shuts her book. Paz shuts a box. Who does the right job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Luz alone"
+          },
+          {
+            "id": "o2",
+            "label": "both children"
+          },
+          {
+            "id": "o3",
+            "label": "Paz alone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-4",
+      "type": "choose-one",
+      "prompt": "The book is open. The box is shut. Mateo says “Cierra el libro.” You do what Mateo says. What is true now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both are shut."
+          },
+          {
+            "id": "o2",
+            "label": "Only the box is open."
+          },
+          {
+            "id": "o3",
+            "label": "Only the book is open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-5",
+      "type": "choose-one",
+      "prompt": "The box and book are shut. Follow “Abre la caja.” What is open now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both are shut."
+          },
+          {
+            "id": "o2",
+            "label": "Only the book is open."
+          },
+          {
+            "id": "o3",
+            "label": "Only the box is open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-6",
+      "type": "choose-one",
+      "prompt": "Both props are open. Do just this job. “Cierra la caja.” What is true now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the box is open."
+          },
+          {
+            "id": "o2",
+            "label": "Only the book is open."
+          },
+          {
+            "id": "o3",
+            "label": "Both are shut."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-7",
+      "type": "choose-one",
+      "prompt": "The story is over. Ask Mateo to shut the book. Which line works?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pon la ficha en la caja."
+          },
+          {
+            "id": "o2",
+            "label": "Cierra el libro."
+          },
+          {
+            "id": "o3",
+            "label": "Abre la caja."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-8",
+      "type": "choose-one",
+      "prompt": "A paper counter needs to go inside a box. What can you tell a friend to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pon la ficha en la caja."
+          },
+          {
+            "id": "o2",
+            "label": "Cierra el libro."
+          },
+          {
+            "id": "o3",
+            "label": "Abre la caja."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-9",
+      "type": "choose-one",
+      "prompt": "The lid is down. You want your friend to lift it. What do you say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Abre la caja."
+          },
+          {
+            "id": "o2",
+            "label": "Pon la ficha en la caja."
+          },
+          {
+            "id": "o3",
+            "label": "Cierra el libro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-10",
+      "type": "choose-one",
+      "prompt": "“Cierra la caja.” Ana lifts the lid. What must she change to get it right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both parts"
+          },
+          {
+            "id": "o2",
+            "label": "the object"
+          },
+          {
+            "id": "o3",
+            "label": "the action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-11",
+      "type": "choose-one",
+      "prompt": "“Abre el libro.” Ana shuts a box. What needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the object"
+          },
+          {
+            "id": "o2",
+            "label": "the action"
+          },
+          {
+            "id": "o3",
+            "label": "both parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-12",
+      "type": "choose-one",
+      "prompt": "“Abre la caja.” Ana opens a book. Which part needs fixing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both parts"
+          },
+          {
+            "id": "o2",
+            "label": "the object"
+          },
+          {
+            "id": "o3",
+            "label": "the action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-13",
+      "type": "choose-one",
+      "prompt": "Mateo says “Pon … en la caja.” He points to the paper counter. Which words did you miss?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la ficha"
+          },
+          {
+            "id": "o2",
+            "label": "la caja"
+          },
+          {
+            "id": "o3",
+            "label": "el libro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-14",
+      "type": "choose-one",
+      "prompt": "The story is ready. Finish “Abre …” to show the pages.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "la ficha"
+          },
+          {
+            "id": "o2",
+            "label": "el libro"
+          },
+          {
+            "id": "o3",
+            "label": "la caja"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-15",
+      "type": "choose-one",
+      "prompt": "Help put the lid back on. Which words come after “Cierra” for this job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "el libro"
+          },
+          {
+            "id": "o2",
+            "label": "la caja"
+          },
+          {
+            "id": "o3",
+            "label": "la ficha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-16",
+      "type": "choose-one",
+      "prompt": "Ask a friend to keep the counter inside by putting down the lid. Which words fit?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cierra la caja."
+          },
+          {
+            "id": "o2",
+            "label": "Abre el libro."
+          },
+          {
+            "id": "o3",
+            "label": "¿Otra vez, por favor?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-17",
+      "type": "choose-one",
+      "prompt": "You catch only the last word. How can you hear the whole message again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Abre el libro."
+          },
+          {
+            "id": "o2",
+            "label": "Cierra la caja."
+          },
+          {
+            "id": "o3",
+            "label": "¿Otra vez, por favor?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-18",
+      "type": "choose-one",
+      "prompt": "You are ready for the story. Ask your partner to show the pages. What do you say?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cierra la caja."
+          },
+          {
+            "id": "o2",
+            "label": "¿Otra vez, por favor?"
+          },
+          {
+            "id": "o3",
+            "label": "Abre el libro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-19",
+      "type": "choose-one",
+      "prompt": "The story is done. You ask for a repeat. This time you hear “Cierra el libro.” What will you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Move the counter."
+          },
+          {
+            "id": "o2",
+            "label": "Shut the book."
+          },
+          {
+            "id": "o3",
+            "label": "Lift the lid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-20",
+      "type": "choose-one",
+      "prompt": "Mateo says “Abre la caja” once more. The box is shut. How can you help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shut the book."
+          },
+          {
+            "id": "o2",
+            "label": "Move the counter."
+          },
+          {
+            "id": "o3",
+            "label": "Lift the lid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-21",
+      "type": "choose-one",
+      "prompt": "First you heard only “Pon.” Now you hear “Pon la ficha en la caja.” The box is open. What move fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shut the book."
+          },
+          {
+            "id": "o2",
+            "label": "Lift the lid."
+          },
+          {
+            "id": "o3",
+            "label": "Move the counter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-22",
+      "type": "choose-one",
+      "prompt": "“Abre el libro.” You heard it all, but your hand is on the box. How do you fix that?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Switch props."
+          },
+          {
+            "id": "o2",
+            "label": "Finish this move."
+          },
+          {
+            "id": "o3",
+            "label": "Ask for a repeat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-23",
+      "type": "choose-one",
+      "prompt": "“Pon la ficha en la caja.” You heard every word. The counter is halfway into the box. What is left to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for a repeat."
+          },
+          {
+            "id": "o2",
+            "label": "Finish this move."
+          },
+          {
+            "id": "o3",
+            "label": "Switch props."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l06-24",
+      "type": "choose-one",
+      "prompt": "A noise covers the last word of “Cierra …” Both props are open. How can you find out which to shut?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask for a repeat."
+          },
+          {
+            "id": "o2",
+            "label": "Switch props."
+          },
+          {
+            "id": "o3",
+            "label": "Finish this move."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "one": [
+      "check-m1-l06-1",
+      "check-m1-l06-2",
+      "check-m1-l06-3",
+      "check-m1-l06-4",
+      "check-m1-l06-5",
+      "check-m1-l06-6"
+    ],
+    "two": [
+      "check-m1-l06-7",
+      "check-m1-l06-8",
+      "check-m1-l06-9",
+      "check-m1-l06-10",
+      "check-m1-l06-11",
+      "check-m1-l06-12"
+    ],
+    "three": [
+      "check-m1-l06-13",
+      "check-m1-l06-14",
+      "check-m1-l06-15",
+      "check-m1-l06-16",
+      "check-m1-l06-17",
+      "check-m1-l06-18"
+    ],
+    "four": [
+      "check-m1-l06-19",
+      "check-m1-l06-20",
+      "check-m1-l06-21",
+      "check-m1-l06-22",
+      "check-m1-l06-23",
+      "check-m1-l06-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 1
+        },
+        {
+          "pool": "three",
+          "count": 1
+        },
+        {
+          "pool": "four",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

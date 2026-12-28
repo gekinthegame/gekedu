@@ -1,0 +1,965 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/spanish/m2-l02",
+  "version": 1,
+  "grade": 1,
+  "subject": "spanish",
+  "map": 2,
+  "position": 2,
+  "title": "Voice and Gestures That Clarify Meaning",
+  "skillId": "g1.spanish.nm.gestures_and_intonation",
+  "standard": "spanish/WL.K12.NM.3.6",
+  "prerequisites": [
+    "spanish/WL.K12.NM.3.1"
+  ],
+  "theme": {
+    "themeId": "culture-spain",
+    "version": 1,
+    "manifestSha256": "a56353b895937d911e8367a50a74a176a3f58c5ac763ac5186fde58f5285f5cd"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "I can help a partner tell a hello, a question and an excited message apart."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Lucia is helping a puppet find a seat. A hand gesture and the sound of a voice can help words make sense."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Try a wave with Hola. Turn a palm up and wait when asking. Open your hands with delight for good news. Choose comfortable signs that you and a partner understand."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "¡Hola! [OH-lah]",
+        "meaning": "Hello!"
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "¿Estás bien? [ehs-TAHS byen]",
+        "meaning": "Are you okay?"
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "¡Qué bien! [keh byen]",
+        "meaning": "How great!"
+      },
+      {
+        "id": "word-4",
+        "kind": "vocabulary",
+        "term": "¿Aquí? [ah-KEE]",
+        "meaning": "Here?"
+      },
+      {
+        "id": "word-5",
+        "kind": "vocabulary",
+        "term": "¡Aquí! [ah-KEE]",
+        "meaning": "Here!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Lucia points to a chair. “¿Aquí?” Her voice lifts and she waits for an answer."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The puppet points to the same chair. “¡Aquí!” The puppet has found it. Same word, different purpose."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which sign fits our puppet plan? “open hands with delight”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "greeting"
+          },
+          {
+            "id": "o2",
+            "label": "good news"
+          },
+          {
+            "id": "o3",
+            "label": "question"
+          }
+        ]
+      },
+      "hint": "Imagine whether the speaker waits for an answer."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Pick the meaning. “¡Qué bien!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How great!"
+          },
+          {
+            "id": "o2",
+            "label": "Hello!"
+          },
+          {
+            "id": "o3",
+            "label": "Are you okay?"
+          }
+        ]
+      },
+      "hint": "Imagine whether the speaker waits for an answer."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Which sign fits our puppet plan? “palm up and wait”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "good news"
+          },
+          {
+            "id": "o2",
+            "label": "greeting"
+          },
+          {
+            "id": "o3",
+            "label": "question"
+          }
+        ]
+      },
+      "hint": "Imagine whether the speaker waits for an answer."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Pick the meaning. “¿Estás bien?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Are you okay?"
+          },
+          {
+            "id": "o2",
+            "label": "Hello!"
+          },
+          {
+            "id": "o3",
+            "label": "How great!"
+          }
+        ]
+      },
+      "hint": "Imagine whether the speaker waits for an answer."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Which sign fits our puppet plan? “wave”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "good news"
+          },
+          {
+            "id": "o2",
+            "label": "question"
+          },
+          {
+            "id": "o3",
+            "label": "greeting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Pick the meaning. “¡Hola!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Are you okay?"
+          },
+          {
+            "id": "o2",
+            "label": "Hello!"
+          },
+          {
+            "id": "o3",
+            "label": "How great!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Which line fits the actor’s goal? “celebrate a win”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Qué bien!"
+          },
+          {
+            "id": "o2",
+            "label": "¿Estás bien?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Aquí?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Which line fits the actor’s goal? “check on a friend”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Qué bien!"
+          },
+          {
+            "id": "o2",
+            "label": "¿Aquí?"
+          },
+          {
+            "id": "o3",
+            "label": "¿Estás bien?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "What is the puppet doing? “¿Aquí?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Greeting a guest"
+          },
+          {
+            "id": "o2",
+            "label": "Asking about the spot"
+          },
+          {
+            "id": "o3",
+            "label": "Announcing the spot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "What is the puppet doing? “¡Aquí!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Greeting a guest"
+          },
+          {
+            "id": "o2",
+            "label": "Asking about the spot"
+          },
+          {
+            "id": "o3",
+            "label": "Announcing the spot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Which line fits the actor’s goal? “ask about a seat”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Aquí?"
+          },
+          {
+            "id": "o2",
+            "label": "¡Qué bien!"
+          },
+          {
+            "id": "o3",
+            "label": "¿Estás bien?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "What is the puppet doing? “¡Hola!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Asking about the spot"
+          },
+          {
+            "id": "o2",
+            "label": "Greeting a guest"
+          },
+          {
+            "id": "o3",
+            "label": "Announcing the spot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Play two puppets. Give a Spanish hello, ask a question and celebrate good news. Use voice and a comfortable motion to make each message clear.",
+      "data": {}
+    },
+    {
+      "id": "check-m2-l02-1",
+      "type": "choose-one",
+      "prompt": "What should a partner understand? “A puppet points and asks ¿Aquí?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A question about a place"
+          },
+          {
+            "id": "o2",
+            "label": "A welcome"
+          },
+          {
+            "id": "o3",
+            "label": "Joy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-2",
+      "type": "choose-one",
+      "prompt": "What should a partner understand? “A puppet cheers ¡Qué bien!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Joy"
+          },
+          {
+            "id": "o2",
+            "label": "A welcome"
+          },
+          {
+            "id": "o3",
+            "label": "A question about a place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-3",
+      "type": "choose-one",
+      "prompt": "What does this whole turn mean? “¿Estás bien? with a pause”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hello!"
+          },
+          {
+            "id": "o2",
+            "label": "How great!"
+          },
+          {
+            "id": "o3",
+            "label": "Are you okay?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-4",
+      "type": "choose-one",
+      "prompt": "What does this whole turn mean? “¡Hola! with a wave”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Are you okay?"
+          },
+          {
+            "id": "o2",
+            "label": "Hello!"
+          },
+          {
+            "id": "o3",
+            "label": "How great!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-5",
+      "type": "choose-one",
+      "prompt": "What should a partner understand? “A puppet waves and says Hola.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Joy"
+          },
+          {
+            "id": "o2",
+            "label": "A welcome"
+          },
+          {
+            "id": "o3",
+            "label": "A question about a place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-6",
+      "type": "choose-one",
+      "prompt": "What does this whole turn mean? “¡Qué bien! with a cheer”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Are you okay?"
+          },
+          {
+            "id": "o2",
+            "label": "Hello!"
+          },
+          {
+            "id": "o3",
+            "label": "How great!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-7",
+      "type": "choose-one",
+      "prompt": "Choose a line to match the chair scene. “I want to know if this is my seat.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Aquí!"
+          },
+          {
+            "id": "o2",
+            "label": "¿Aquí?"
+          },
+          {
+            "id": "o3",
+            "label": "¡Hola!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-8",
+      "type": "choose-one",
+      "prompt": "What does the actor do next in our plan? “Ask a friend ¿Estás bien?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Give a wave."
+          },
+          {
+            "id": "o2",
+            "label": "Show delight."
+          },
+          {
+            "id": "o3",
+            "label": "Pause for a reply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-9",
+      "type": "choose-one",
+      "prompt": "Choose a line to match the chair scene. “I found the seat and want to announce it.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Aquí?"
+          },
+          {
+            "id": "o2",
+            "label": "¡Aquí!"
+          },
+          {
+            "id": "o3",
+            "label": "¡Hola!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-10",
+      "type": "choose-one",
+      "prompt": "What does the actor do next in our plan? “Celebrate with ¡Qué bien!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Show delight."
+          },
+          {
+            "id": "o2",
+            "label": "Give a wave."
+          },
+          {
+            "id": "o3",
+            "label": "Pause for a reply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-11",
+      "type": "choose-one",
+      "prompt": "Choose a line to match the chair scene. “I want to greet the person beside me.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Aquí?"
+          },
+          {
+            "id": "o2",
+            "label": "¡Aquí!"
+          },
+          {
+            "id": "o3",
+            "label": "¡Hola!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-12",
+      "type": "choose-one",
+      "prompt": "What does the actor do next in our plan? “Greet with ¡Hola!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Give a wave."
+          },
+          {
+            "id": "o2",
+            "label": "Show delight."
+          },
+          {
+            "id": "o3",
+            "label": "Pause for a reply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-13",
+      "type": "choose-one",
+      "prompt": "How could Lucia show this feeling? “Glad about a prize”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask ¿Aquí?"
+          },
+          {
+            "id": "o2",
+            "label": "Cheer ¡Qué bien!"
+          },
+          {
+            "id": "o3",
+            "label": "Ask ¿Estás bien?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-14",
+      "type": "choose-one",
+      "prompt": "How could Lucia show this feeling? “Wondering where to sit”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ask ¿Aquí?"
+          },
+          {
+            "id": "o2",
+            "label": "Cheer ¡Qué bien!"
+          },
+          {
+            "id": "o3",
+            "label": "Ask ¿Estás bien?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-15",
+      "type": "choose-one",
+      "prompt": "Which clue changes? “¡Hola! with a wave becomes ¡Hola! with a nod in the same voice.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Voice and purpose"
+          },
+          {
+            "id": "o2",
+            "label": "Words only"
+          },
+          {
+            "id": "o3",
+            "label": "Motion only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-16",
+      "type": "choose-one",
+      "prompt": "Which clue changes? “¡Hola! becomes ¡Qué bien! with the same wave and tone.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Voice and purpose"
+          },
+          {
+            "id": "o2",
+            "label": "Motion only"
+          },
+          {
+            "id": "o3",
+            "label": "Words only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-17",
+      "type": "choose-one",
+      "prompt": "How could Lucia show this feeling? “Concern for a friend”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cheer ¡Qué bien!"
+          },
+          {
+            "id": "o2",
+            "label": "Ask ¿Estás bien?"
+          },
+          {
+            "id": "o3",
+            "label": "Ask ¿Aquí?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-18",
+      "type": "choose-one",
+      "prompt": "Which clue changes? “¡Aquí! becomes ¿Aquí? with the same point.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Voice and purpose"
+          },
+          {
+            "id": "o2",
+            "label": "Words only"
+          },
+          {
+            "id": "o3",
+            "label": "Motion only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-19",
+      "type": "choose-one",
+      "prompt": "Which sign on the page helps you plan your voice? “¿Aquí?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Exclamation marks only"
+          },
+          {
+            "id": "o2",
+            "label": "Both kinds"
+          },
+          {
+            "id": "o3",
+            "label": "Question marks only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-20",
+      "type": "choose-one",
+      "prompt": "What is the order of the messages? “¿Estás bien? ¡Qué bien!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "welcome then question"
+          },
+          {
+            "id": "o2",
+            "label": "question then delight"
+          },
+          {
+            "id": "o3",
+            "label": "welcome then delight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-21",
+      "type": "choose-one",
+      "prompt": "What is the order of the messages? “¡Hola! ¿Aquí?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "welcome then question"
+          },
+          {
+            "id": "o2",
+            "label": "welcome then delight"
+          },
+          {
+            "id": "o3",
+            "label": "question then delight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-22",
+      "type": "choose-one",
+      "prompt": "Which sign on the page helps you plan your voice? “¡Aquí!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Exclamation marks only"
+          },
+          {
+            "id": "o2",
+            "label": "Both kinds"
+          },
+          {
+            "id": "o3",
+            "label": "Question marks only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-23",
+      "type": "choose-one",
+      "prompt": "What is the order of the messages? “¡Hola! ¡Qué bien!”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "question then delight"
+          },
+          {
+            "id": "o2",
+            "label": "welcome then question"
+          },
+          {
+            "id": "o3",
+            "label": "welcome then delight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l02-24",
+      "type": "choose-one",
+      "prompt": "Which sign on the page helps you plan your voice? “¡Hola! ¿Estás bien?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Exclamation marks only"
+          },
+          {
+            "id": "o2",
+            "label": "Both kinds"
+          },
+          {
+            "id": "o3",
+            "label": "Question marks only"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "one": [
+      "check-m2-l02-1",
+      "check-m2-l02-2",
+      "check-m2-l02-3",
+      "check-m2-l02-4",
+      "check-m2-l02-5",
+      "check-m2-l02-6"
+    ],
+    "two": [
+      "check-m2-l02-7",
+      "check-m2-l02-8",
+      "check-m2-l02-9",
+      "check-m2-l02-10",
+      "check-m2-l02-11",
+      "check-m2-l02-12"
+    ],
+    "three": [
+      "check-m2-l02-13",
+      "check-m2-l02-14",
+      "check-m2-l02-15",
+      "check-m2-l02-16",
+      "check-m2-l02-17",
+      "check-m2-l02-18"
+    ],
+    "four": [
+      "check-m2-l02-19",
+      "check-m2-l02-20",
+      "check-m2-l02-21",
+      "check-m2-l02-22",
+      "check-m2-l02-23",
+      "check-m2-l02-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 1
+        },
+        {
+          "pool": "two",
+          "count": 1
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent guide and answer key — Helper Bot Twin Teams: Pairing and Doubles for Even and Odd Numbers (v1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E2E8F0; color: #000000; font-family: Georgia, "Times New Roman", serif; font-size: 11.5pt; line-height: 1.45; }
+    .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 18px; background: #0F172A; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 13px; }
+    .toolbar .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #0F172A; font: 700 13px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a:focus-visible, .toolbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+    .sheet { max-width: 8.5in; margin: 18px auto; padding: 0.5in; background: #FFFFFF; }
+    .masthead { border: 2.5px solid #000000; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .eyebrow, .tag, .how, .field, .choice { font-family: system-ui, sans-serif; }
+    .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    h1 { font-size: 16pt; margin: 4px 0 6px; line-height: 1.2; }
+    h2 { font-size: 13pt; margin: 4px 0 8px; font-family: system-ui, sans-serif; }
+    p { margin: 4px 0; }
+    ul, ol { margin: 4px 0 4px 20px; padding: 0; }
+    .name-line { display: flex; gap: 18px; margin-top: 8px; font-weight: 700; }
+    .name-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+    .section { border: 1.8px solid #000000; border-radius: 8px; padding: 10px 13px; margin-bottom: 12px; }
+    .tag { display: inline-block; border: 1.6px solid #000000; border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; font-size: 9pt; font-weight: 800; text-transform: uppercase; }
+    .explain { margin-bottom: 8px; }
+    .card.wide { grid-column: 1 / -1; }
+    .tag, h2 { break-after: avoid; page-break-after: avoid; }
+    .tag { display: block; width: fit-content; }
+    .tag + *, h2 + * { break-before: avoid; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+    .explain { break-inside: avoid; page-break-inside: avoid; }
+    .keep + .grid { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { border: 1.4px solid #000000; border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .hint, .why { margin-top: 4px; font-size: 10.5pt; }
+    .figure { margin: 8px 0; color: #000000; }
+    .number-line { width: 100%; height: auto; display: block; }
+    .fields { display: grid; gap: 8px; margin-top: 8px; }
+    .field { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5pt; }
+    .blank { flex: 0 0 90px; height: 28px; border-bottom: 1.6px solid #000000; }
+    .how { margin-top: 8px; font-size: 10pt; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+    .choice { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1.4px solid #000000; border-radius: 6px; font-size: 10.5pt; }
+    .box { width: 18px; height: 18px; border: 1.8px solid #000000; border-radius: 3px; flex-shrink: 0; }
+    .box.round { border-radius: 50%; }
+    .lines { margin-top: 4px; }
+    .line { height: 30px; border-bottom: 1.5px solid #000000; }
+    .answer { margin: 6px 0; padding: 6px 8px; border-left: 4px solid #000000; background: #F1F5F9; font-family: system-ui, sans-serif; }
+    .art { display: none; }
+    .with-art { display: flex; align-items: center; gap: 10px; }
+    @page { size: letter portrait; margin: 0.45in; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; padding: 0; max-width: none; }
+      .answer { background: none; }
+    }
+    @media (max-width: 640px) { .grid, .choices { grid-template-columns: 1fr; } .sheet { padding: 0.25in; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print"><div><strong>Parent guide and answer key</strong> — grade-2/math/m1-l07@v1</div><div class="links"><a href="student-print.html">Student sheet</a><button type="button" id="printSheetBtn">Print parent key</button></div></div>
+  <main class="sheet"><header class="masthead"><div class="eyebrow">Parent only · keep separate from the student sheet</div><h1>Helper Bot Twin Teams: Pairing and Doubles for Even and Odd Numbers</h1>
+    <p><strong>Benchmark math/MA.2.AR.3.1:</strong> Represent an even number using two equal groups or two equal addends. Represent an odd number using two equal groups with one left over or two equal addends plus 1. · <strong>Time:</strong> 25-35 minutes</p></header>
+  <section class="section"><h2>How to teach this lesson without the game</h2><ol><li>Give your child 9 beans and two small plates. Ask them to share the beans so both plates have the same number. Talk about the bean that is left over. Then try 8 beans.</li><li>Use the words of the standard: an even number makes two equal groups, or two equal addends (8 = 4 + 4). An odd number makes two equal groups with one left over, or two equal addends plus 1 (9 = 4 + 4 + 1).</li><li>Lay beans out in two rows, one in each row at a time, so your child can see whether every bean has a partner.</li><li>Count by 2s together from 0 to 24, then point out that every number you said ends in 0, 2, 4, 6 or 8.</li><li>Teach the ones-digit clue last, and ask your child to check it once with a double so it is not just a rule to remember.</li></ol></section>
+  <section class="section"><h2>Mistakes to watch for</h2><ul><li><strong>Thinking any two addends prove a number is even, for example 15 = 10 + 5 or 14 = 6 + 8.</strong> Ask: are the two addends the same? Even means two EQUAL addends. 14 = 7 + 7 shows it; 14 = 6 + 8 is true but does not.</li><li><strong>Looking at the tens digit instead of the ones digit (saying 23 is even because 2 is even).</strong> Cover the tens digit with a finger and look only at the last digit. Check by splitting into two equal groups.</li><li><strong>For an odd number, forgetting the plus 1 (writing 13 = 6 + 6).</strong> Add 6 + 6 together to see it makes 12, not 13. Ask what is still missing.</li><li><strong>Mixing up &#39;each addend&#39; with the total (writing 18 for 18 = ? + ?).</strong> Point to one box at a time. The two boxes must hold the same number and together make 18.</li></ul></section>
+  <section class="section"><h2>Answer key</h2><div class="card"><strong>GP1.</strong> Here are 10 dots drawn in pairs. (a) How many dots are in each of the two equal rows? (b) How many dots are left over? (c) Write 10 as two equal addends: 10 = ? + ?. What is each addend?<div class="answer">(a) Dots in each row: <strong>5</strong><br>(b) Dots left over: <strong>0</strong><br>(c) Each equal addend: <strong>5</strong></div><p>10 dots make 5 pairs: 5 in each row and none left over. 10 = 5 + 5, so 10 is even.</p></div><div class="card"><strong>GP2.</strong> 13 is odd. Write 13 as two equal addends plus 1: 13 = ? + ? + 1. What is each equal addend?<div class="answer">Each equal addend: <strong>6</strong></div><p>13 = 6 + 6 + 1. Taking away the 1 left over leaves 12, and 6 + 6 = 12.</p></div><div class="card"><strong>GP3.</strong> Is 16 even or odd?<div class="answer">Correct choice: <strong>Even</strong></div><p>16 ends in 6, and 16 = 8 + 8, two equal addends. So 16 is even.</p></div><div class="card"><strong>GP4.</strong> Write 18 as two equal addends: 18 = ? + ?. What is each addend?<div class="answer">Each equal addend: <strong>9</strong></div><p>18 = 9 + 9.</p></div><div class="card"><strong>IP1.</strong> Choose every even number.<div class="answer">Correct choices: <strong>14, 20, 22, 6</strong></div><p>7, 9 and 15 each make two equal groups with 1 left over: 3 + 3 + 1, 4 + 4 + 1 and 7 + 7 + 1.</p></div><div class="card"><strong>IP2.</strong> Choose every odd number.<div class="answer">Correct choices: <strong>11, 19, 23, 25</strong></div><p>4 = 2 + 2 and 10 = 5 + 5, so 4 and 10 are even.</p></div><div class="card"><strong>IP3.</strong> Each of these numbers is even. Write it as two equal addends by finding the addend.<div class="answer">(a) 8 = ? + ?   Each addend is: <strong>4</strong><br>(b) 20 = ? + ?   Each addend is: <strong>10</strong><br>(c) 24 = ? + ?   Each addend is: <strong>12</strong></div><p>8 = 4 + 4; 20 = 10 + 10; 24 = 12 + 12.</p></div><div class="card"><strong>IP4.</strong> Each of these numbers is odd. Write it as two equal addends plus 1 by finding the addend.<div class="answer">(a) 7 = ? + ? + 1   Each addend is: <strong>3</strong><br>(b) 15 = ? + ? + 1   Each addend is: <strong>7</strong><br>(c) 21 = ? + ? + 1   Each addend is: <strong>10</strong></div><p>7 = 3 + 3 + 1; 15 = 7 + 7 + 1; 21 = 10 + 10 + 1.</p></div><div class="card"><strong>IP5.</strong> Nova has 19 stickers. She shares them between two friends so that each friend gets the same number. (a) How many stickers does each friend get? (b) How many stickers are left over?<div class="answer">(a) Stickers for each friend: <strong>9</strong><br>(b) Stickers left over: <strong>1</strong></div><p>19 = 9 + 9 + 1. Each friend gets 9 and 1 sticker is left over, so 19 is odd.</p></div><div class="card"><strong>IP6.</strong> Which one shows that 14 is even?<div class="answer">Correct choice: <strong>14 = 7 + 7</strong></div><p>7 + 7 has two equal addends. 6 + 8, 10 + 4 and 12 + 2 also make 14, but their addends are not equal, so they do not show that 14 is even.</p></div><div class="card"><strong>IP7.</strong> Count by 2s and fill in the missing numbers: 12, 14, ?, ?, 20.<div class="answer">First missing number: <strong>16</strong><br>Second missing number: <strong>18</strong></div><p>12, 14, 16, 18, 20.</p></div><div class="card"><strong>IP8.</strong> Find each number.<div class="answer">(a) The odd number that comes just after 22: <strong>23</strong><br>(b) The even number that comes just before 25: <strong>24</strong><br>(c) The odd number between 10 and 12: <strong>11</strong></div><p>23 comes just after 22 and is odd. 24 comes just before 25 and is even. 11 is the only number between 10 and 12, and it is odd.</p></div><div class="card"><strong>AE1.</strong> Captain Static says, &quot;15 is even, because 15 = 10 + 5.&quot; Is he right? Write 15 as two equal addends plus 1, and explain why 15 is even or odd.<div class="answer">15 = ? + ? + 1. Each equal addend is: <strong>7</strong></div><p>Sample explanation: Captain Static is wrong. 15 = 7 + 7 + 1. When I make two equal groups of 7, there is 1 left over, so 15 is odd. 10 + 5 is true, but 10 and 5 are not equal, so it does not show 15 is even.</p><p><strong>What to look for:</strong></p><ul><li>Writes 15 = 7 + 7 + 1 (each equal addend is 7) and says 15 is odd.</li><li>Explains that two equal groups of 7 leave 1 over, or that 15 ends in 5.</li><li>Strong answers also say why 10 + 5 does not prove 15 is even: the addends are not equal.</li></ul></div><div class="card"><strong>EXT1.</strong> I am an odd number between 20 and 25. When you split me into two equal groups, one is left over, and each group has 11. What number am I?<div class="answer">The mystery number: <strong>23</strong></div><p>Two equal groups of 11 make 22, and 1 left over makes 23. 23 is odd and between 20 and 25.</p></div></section>
+  </main>
+  <script src="print-toolbar.js"></script>
+</body>
+</html>

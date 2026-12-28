@@ -1,0 +1,29 @@
+--- content/worksheets/_tools/lesson-print.mjs	2026-12-20 09:39:33
++++ /Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-print-heading/after/content/worksheets/_tools/lesson-print.mjs	2026-12-23 11:48:16
+@@ -26,6 +26,8 @@
+ };
+ const GUIDE_NAMES = { guided: 'Guided practice', independent: 'On your own', apply: 'Apply and explain', extension: 'Optional challenge' };
+ const SUBJECT_NAMES = { math: 'Math', ela: 'ELA', science: 'Science', 'social-studies': 'Social Studies', 'computer-science': 'Computer Science', spanish: 'Spanish' };
++/** How a grade is headed on paper: grade 0 is Kindergarten. */
++const gradeLabel = (grade) => (grade === 0 ? 'Kindergarten' : `Grade ${grade}`);
+ const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+ const part = (role, text, tag = 'span', more = '') => `<${tag} data-part="${role}"${more}>${esc(text)}</${tag}>`;
+ const imgAttrs = (figure, cls) => `class="${cls}" role="img" aria-label="${esc(figure.description)}" xmlns="http://www.w3.org/2000/svg"`;
+@@ -146,7 +148,7 @@
+ function studentPage(lesson) {
+   const items = itemsOf(lesson);
+   const code = lesson.standard.replace(`${lesson.subject}/`, '');
+-  const head = `<header class="masthead"><p class="eyebrow">Grade ${lesson.grade} ${SUBJECT_NAMES[lesson.subject]} · Map ${lesson.map}, lesson ${lesson.position} · Florida ${esc(code)}</p><h1>${esc(lesson.title)}</h1><p class="name-line"><span>Name:</span><span>Date:</span></p></header>`;
++  const head = `<header class="masthead"><p class="eyebrow">${gradeLabel(lesson.grade)} ${SUBJECT_NAMES[lesson.subject]} · Map ${lesson.map}, lesson ${lesson.position} · Florida ${esc(code)}</p><h1>${esc(lesson.title)}</h1><p class="name-line"><span>Name:</span><span>Date:</span></p></header>`;
+   const teaching = ['goal', 'teach', 'worked'].map((s) => section(s, lesson.teaching[s].map(block)));
+   const work = ['guided', 'independent', 'apply', 'extension'].filter((s) => s in lesson.worksheet)
+     .map((s) => section(s, lesson.worksheet[s].map((id, i) => question(items.get(id), i + 1)), s === 'guided' || s === 'independent'));
+@@ -306,7 +308,7 @@
+     return `<div class="question wide answer-card tone-${TONES[section]}" data-answer="${id}">${parts.join('')}</div>`;
+   };
+   const worksheet = ['guided', 'independent', 'apply', 'extension'].flatMap((s) => (lesson.worksheet[s] ?? []).map((id, i) => [s, id, i + 1]));
+-  const head = `<header class="masthead guide-head">${themeBanner(lesson)}<div class="head-text"><p class="eyebrow">Parent guide · keep this separate from the student sheet</p><h1>${esc(lesson.title)}</h1><p>Grade ${lesson.grade} ${SUBJECT_NAMES[lesson.subject]} · Map ${lesson.map}, lesson ${lesson.position} · Florida ${esc(lesson.standard.replace(`${lesson.subject}/`, ''))} · version ${lesson.version}</p></div></header>`;
++  const head = `<header class="masthead guide-head">${themeBanner(lesson)}<div class="head-text"><p class="eyebrow">Parent guide · keep this separate from the student sheet</p><h1>${esc(lesson.title)}</h1><p>${gradeLabel(lesson.grade)} ${SUBJECT_NAMES[lesson.subject]} · Map ${lesson.map}, lesson ${lesson.position} · Florida ${esc(lesson.standard.replace(`${lesson.subject}/`, ''))} · version ${lesson.version}</p></div></header>`;
+   const mission = missionNotes(notes);
+   const body = [head, glance(lesson, notes), keyPicture(notes), teachNotes(notes), ...(mission ? [mission] : []), `<section class="section"><h2>Answer key</h2>${worksheet.map(answer).join('')}</section>`];
+   return page(`${lesson.title} (parent guide and answer key, version ${lesson.version})`, body.join('\n'), 'guide');

@@ -1,0 +1,1244 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/computer-science/m3-l04",
+  "version": 1,
+  "grade": 0,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 4,
+  "title": "People Write the Steps: What a Computer Program Is",
+  "skillId": "gk.computer-science.pe.program_is_instructions",
+  "standard": "computer-science/SC.K.PE.1.1",
+  "prerequisites": [
+    "computer-science/SC.K.PE.1.2",
+    "computer-science/SC.K.CO.1.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The Starhop has a computer. Cosmo presses the green button and the door slides open. \"How does the ship know what to do?\" asks Cosmo. Pip the engineer smiles. \"I wrote steps for it. One step says: when the green button is pressed, open the door. The steps are called a program.\""
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell that a computer program is a set of instructions that people make to show a computer how to do a job."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "Think of the steps you made up for a grown-up to follow.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Instructions",
+        "meaning": "Steps that tell what to do."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Program",
+        "meaning": "A set of instructions that people make to show a computer how to do a job."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "App",
+        "meaning": "A program on a phone, tablet or computer, such as a game or a camera app."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Follow",
+        "meaning": "To do what the instructions say."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "What Is a Computer Program?"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "A program is a set of instructions.",
+          "People make the instructions.",
+          "The computer follows the instructions.",
+          "The instructions show the computer how to do a job."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. You made up steps for a grown-up to follow. Steps that tell what to do are called instructions."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. A computer needs instructions too. A set of instructions for a computer is called a program."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. People make programs. A person thinks about the job, writes the instructions and tests them, the way you did with your steps."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. The computer follows the instructions. It does what they say. It does not think up its own job."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Each program shows the computer how to do a job. A camera app takes photos. A drawing app makes lines where you move your finger. A game shows the game and keeps the score."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Games and apps are programs. You cannot hold a program in your hand. The screen, the keyboard and the mouse are parts you can touch. They are not programs."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. A crayon, a ball and a paper book are not programs. They have no instructions for a computer."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. Sometimes a program does the wrong thing. Then people look at the instructions, find the mistake and fix it. Pip did that, and so did you."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Pip's program says: \"When the green button is pressed, open the door.\" Cosmo presses the green button. What does the Starhop do?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The Starhop follows its instructions. The green button was pressed."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "The Starhop opens the door."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Cosmo presses the red button. The program has no instruction for the red button. What does the Starhop do?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The computer does what its instructions say. No instruction tells it what to do for the red button."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Nothing happens. If Pip wants the red button to do a job, Pip writes a new instruction."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Which one is a program: a mouse, a drawing app or a crayon?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "A mouse is a part you can touch. A crayon is not for a computer at all."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "The drawing app is a program. People wrote its instructions."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A part of a computer you can hold"
+          },
+          {
+            "id": "o2",
+            "label": "A set of instructions for a computer"
+          },
+          {
+            "id": "o3",
+            "label": "A kind of screen"
+          }
+        ]
+      },
+      "hint": "Look at the chart."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Who made the Starhop's door program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pip, a person"
+          },
+          {
+            "id": "o2",
+            "label": "The door"
+          },
+          {
+            "id": "o3",
+            "label": "Nobody. It was always there"
+          }
+        ]
+      },
+      "hint": "Who said \"I wrote steps for it\"?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A keyboard"
+          },
+          {
+            "id": "o2",
+            "label": "A ball"
+          },
+          {
+            "id": "o3",
+            "label": "A game on a tablet"
+          }
+        ]
+      },
+      "hint": "Which one is made of instructions?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What are instructions?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Steps that tell what to do"
+          },
+          {
+            "id": "o2",
+            "label": "Parts of a keyboard"
+          },
+          {
+            "id": "o3",
+            "label": "Pictures on a wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Who makes programs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Computers, all by themselves"
+          },
+          {
+            "id": "o2",
+            "label": "Nobody"
+          },
+          {
+            "id": "o3",
+            "label": "People"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "What does a computer do with a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It eats the instructions"
+          },
+          {
+            "id": "o2",
+            "label": "It follows the instructions"
+          },
+          {
+            "id": "o3",
+            "label": "It hides them from people"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Leo wants to open a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A camera app"
+          },
+          {
+            "id": "o2",
+            "label": "A screen"
+          },
+          {
+            "id": "o3",
+            "label": "A paper book"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A drawing app"
+          },
+          {
+            "id": "o2",
+            "label": "A mouse"
+          },
+          {
+            "id": "o3",
+            "label": "A game on a phone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "A program does the wrong thing. Who can fix it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nobody can ever fix it"
+          },
+          {
+            "id": "o2",
+            "label": "The crayon"
+          },
+          {
+            "id": "o3",
+            "label": "People, by fixing the instructions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "What job does a camera app show a phone how to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Take photos"
+          },
+          {
+            "id": "o2",
+            "label": "Wash dishes"
+          },
+          {
+            "id": "o3",
+            "label": "Grow plants"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "A program has no instruction for the red button. Cosmo presses it. What happens?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The ship thinks up a new job"
+          },
+          {
+            "id": "o2",
+            "label": "Nothing happens"
+          },
+          {
+            "id": "o3",
+            "label": "The ship flies home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Talk with a grown-up about a program you know. It can be a game, a camera app, a drawing app or a video call app. You do not need to open it. One: what job does the program do? Two: who made its instructions? Three: make up one instruction that might be in it. Start with \"When I tap...\" and say what the computer does. Four: if the program did the wrong thing, who could fix it, and how? A grown-up may type what you say. On the printed page, you may draw the program doing its job.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Be the program writer. Think of a job you wish a tablet could do, such as play a song when you clap. Tell a grown-up two or three instructions for it, in order. A grown-up may type what you say. On the printed page, you may draw it.",
+      "data": {}
+    },
+    {
+      "id": "c-says-1",
+      "type": "choose-one",
+      "prompt": "People wrote a program for a robot vacuum. It says: \"Go forward. When you bump something, turn.\" The vacuum bumps a chair. What does it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It turns away from the chair"
+          },
+          {
+            "id": "o2",
+            "label": "It sings to the chair"
+          },
+          {
+            "id": "o3",
+            "label": "It picks a new job it likes better"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-2",
+      "type": "choose-one",
+      "prompt": "People wrote a music app. It says: \"When the play button is tapped, play the song.\" Sam taps the play button. What does the tablet do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It thinks about what it wants to do"
+          },
+          {
+            "id": "o2",
+            "label": "It takes a photo of Sam"
+          },
+          {
+            "id": "o3",
+            "label": "It plays the song"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-3",
+      "type": "choose-one",
+      "prompt": "People wrote a drawing app. It says: \"When a finger moves on the screen, draw a line there.\" Mia moves her finger across the screen. What does the tablet do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It rings a bell"
+          },
+          {
+            "id": "o2",
+            "label": "It draws a line where her finger went"
+          },
+          {
+            "id": "o3",
+            "label": "It draws what it feels like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-4",
+      "type": "choose-one",
+      "prompt": "People wrote a timer app. It says: \"Count down. When the count gets to zero, beep.\" The count gets to zero. What does the phone do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It beeps"
+          },
+          {
+            "id": "o2",
+            "label": "It makes up its mind to wait"
+          },
+          {
+            "id": "o3",
+            "label": "It shows a cartoon about a dog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-5",
+      "type": "choose-one",
+      "prompt": "People wrote a game. It says: \"When the star is tapped, add one point.\" Ben taps the star. What does the game do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It takes all his points"
+          },
+          {
+            "id": "o2",
+            "label": "It gives points if it likes Ben"
+          },
+          {
+            "id": "o3",
+            "label": "It adds one point for Ben"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-6",
+      "type": "choose-one",
+      "prompt": "People wrote a camera app. It says: \"When the round button is tapped, take a photo.\" Ana taps the round button. What does the phone do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It waits until it wants to"
+          },
+          {
+            "id": "o2",
+            "label": "It takes a photo of what it sees"
+          },
+          {
+            "id": "o3",
+            "label": "It plays a loud song"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-7",
+      "type": "choose-one",
+      "prompt": "People wrote a reading app. It says: \"When the arrow is tapped, show the next page.\" Leo taps the arrow. What does the tablet do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It closes the book"
+          },
+          {
+            "id": "o2",
+            "label": "It shows the next page of the story"
+          },
+          {
+            "id": "o3",
+            "label": "It picks the page it likes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-8",
+      "type": "choose-one",
+      "prompt": "Pip wrote a program for the Starhop's lights. It says: \"When it gets dark, turn the lights on.\" It gets dark. What does the Starhop do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It turns the lights on"
+          },
+          {
+            "id": "o2",
+            "label": "It thinks of a plan of its own"
+          },
+          {
+            "id": "o3",
+            "label": "It opens the big door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-9",
+      "type": "choose-one",
+      "prompt": "People wrote a game. It says: \"When the frog is tapped, make the frog jump.\" Tam taps the frog. What does the game do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The frog turns into a fish"
+          },
+          {
+            "id": "o2",
+            "label": "The frog does what it wants"
+          },
+          {
+            "id": "o3",
+            "label": "The frog jumps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-10",
+      "type": "choose-one",
+      "prompt": "People wrote a program for a toy robot. It says: \"Walk three steps. Stop.\" The robot has walked three steps. What does it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "It makes up its own steps"
+          },
+          {
+            "id": "o2",
+            "label": "It walks three more steps"
+          },
+          {
+            "id": "o3",
+            "label": "It stops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-11",
+      "type": "choose-one",
+      "prompt": "People wrote a counting app. It says: \"When the plus button is tapped, show the next number.\" The screen shows 4. Sam taps the plus button. What does the app show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 again"
+          },
+          {
+            "id": "o2",
+            "label": "The number 5"
+          },
+          {
+            "id": "o3",
+            "label": "A number the app likes best"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-says-12",
+      "type": "choose-one",
+      "prompt": "People wrote a game. It only has one instruction: \"When the sun is tapped, play a chime.\" Mia taps the moon. What does the game do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nothing. No instruction is for the moon"
+          },
+          {
+            "id": "o2",
+            "label": "It thinks up a new sound"
+          },
+          {
+            "id": "o3",
+            "label": "It plays a chime"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-1",
+      "type": "choose-one",
+      "prompt": "Tam wants to find a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mouse"
+          },
+          {
+            "id": "o2",
+            "label": "A drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "A box of crayons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-2",
+      "type": "choose-one",
+      "prompt": "Leo wants to find a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A soccer ball"
+          },
+          {
+            "id": "o2",
+            "label": "A game on a tablet"
+          },
+          {
+            "id": "o3",
+            "label": "A screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-3",
+      "type": "choose-one",
+      "prompt": "Sam wants to find a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A keyboard"
+          },
+          {
+            "id": "o2",
+            "label": "A paper book"
+          },
+          {
+            "id": "o3",
+            "label": "A camera app on a phone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-4",
+      "type": "choose-one",
+      "prompt": "Mia wants to find a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A drum"
+          },
+          {
+            "id": "o2",
+            "label": "A pair of headphones"
+          },
+          {
+            "id": "o3",
+            "label": "A music app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-5",
+      "type": "choose-one",
+      "prompt": "Ben wants to find a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A video call app"
+          },
+          {
+            "id": "o2",
+            "label": "A phone's screen"
+          },
+          {
+            "id": "o3",
+            "label": "A letter in an envelope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-6",
+      "type": "choose-one",
+      "prompt": "Ana wants to find a program. Which one is a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A spoon"
+          },
+          {
+            "id": "o2",
+            "label": "A reading app that shows a story"
+          },
+          {
+            "id": "o3",
+            "label": "A touchpad"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-7",
+      "type": "choose-one",
+      "prompt": "Ana looks at three things. Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A laptop's keyboard"
+          },
+          {
+            "id": "o2",
+            "label": "A painting app"
+          },
+          {
+            "id": "o3",
+            "label": "A puzzle game on a phone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-8",
+      "type": "choose-one",
+      "prompt": "Leo looks at three things. Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A piano app on a tablet"
+          },
+          {
+            "id": "o2",
+            "label": "A photo app"
+          },
+          {
+            "id": "o3",
+            "label": "A wooden block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-9",
+      "type": "choose-one",
+      "prompt": "Tam looks at three things. Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A timer app"
+          },
+          {
+            "id": "o2",
+            "label": "A story app"
+          },
+          {
+            "id": "o3",
+            "label": "A screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-10",
+      "type": "choose-one",
+      "prompt": "Sam looks at three things. Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mouse"
+          },
+          {
+            "id": "o2",
+            "label": "A maze game"
+          },
+          {
+            "id": "o3",
+            "label": "A counting app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-11",
+      "type": "choose-one",
+      "prompt": "Mia looks at three things. Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A paintbrush"
+          },
+          {
+            "id": "o2",
+            "label": "A drawing app on a tablet"
+          },
+          {
+            "id": "o3",
+            "label": "A video call app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prog-12",
+      "type": "choose-one",
+      "prompt": "Ben looks at three things. Which one is not a program?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A game on a laptop"
+          },
+          {
+            "id": "o2",
+            "label": "A pair of headphones"
+          },
+          {
+            "id": "o3",
+            "label": "A song app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-1",
+      "type": "choose-one",
+      "prompt": "What is a program made of?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Instructions"
+          },
+          {
+            "id": "o2",
+            "label": "Glass and metal"
+          },
+          {
+            "id": "o3",
+            "label": "Paper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-2",
+      "type": "choose-one",
+      "prompt": "Who wrote the instructions in a game on a tablet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The game wrote them"
+          },
+          {
+            "id": "o2",
+            "label": "The tablet wrote them itself"
+          },
+          {
+            "id": "o3",
+            "label": "People who make programs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-3",
+      "type": "choose-one",
+      "prompt": "Why does a camera app take a photo when you tap the button?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The phone feels like it"
+          },
+          {
+            "id": "o2",
+            "label": "Its instructions say to"
+          },
+          {
+            "id": "o3",
+            "label": "The button is round"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-4",
+      "type": "choose-one",
+      "prompt": "A game adds two points when it should add one. What is wrong?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The screen is much too clean to work"
+          },
+          {
+            "id": "o2",
+            "label": "The tablet is in a very bad mood today"
+          },
+          {
+            "id": "o3",
+            "label": "A mistake in the instructions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-5",
+      "type": "choose-one",
+      "prompt": "A game adds two points when it should add one. What can the people who made it do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Find the mistake in the instructions and fix it"
+          },
+          {
+            "id": "o2",
+            "label": "Shout at the tablet"
+          },
+          {
+            "id": "o3",
+            "label": "Wait for the tablet to learn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-6",
+      "type": "choose-one",
+      "prompt": "How is making a program like the steps you made up for a grown-up?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "You have to be a robot"
+          },
+          {
+            "id": "o2",
+            "label": "You think of the job, make steps and test them"
+          },
+          {
+            "id": "o3",
+            "label": "You need a sandwich"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-7",
+      "type": "choose-one",
+      "prompt": "Can you hold a program in your hand, the way you hold a mouse?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No. A program is instructions"
+          },
+          {
+            "id": "o2",
+            "label": "Yes. It is under the keyboard keys"
+          },
+          {
+            "id": "o3",
+            "label": "Yes. It is the same as the screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-8",
+      "type": "choose-one",
+      "prompt": "What does a drawing app show a tablet how to do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Play songs when you clap"
+          },
+          {
+            "id": "o2",
+            "label": "Take photos of your dog and your cat in the yard"
+          },
+          {
+            "id": "o3",
+            "label": "Make lines where you move your finger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-9",
+      "type": "choose-one",
+      "prompt": "Does a computer think up its own job?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. It picks what is the most fun"
+          },
+          {
+            "id": "o2",
+            "label": "No. It follows its instructions"
+          },
+          {
+            "id": "o3",
+            "label": "Yes. It does every single morning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-idea-10",
+      "type": "choose-one",
+      "prompt": "Pip wants the red button to turn on the fan. What does Pip do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Write a new instruction for the red button"
+          },
+          {
+            "id": "o2",
+            "label": "Tell the fan a story"
+          },
+          {
+            "id": "o3",
+            "label": "Press the red button harder"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "what-the-program-says": [
+      "c-says-1",
+      "c-says-2",
+      "c-says-3",
+      "c-says-4",
+      "c-says-5",
+      "c-says-6",
+      "c-says-7",
+      "c-says-8",
+      "c-says-9",
+      "c-says-10",
+      "c-says-11",
+      "c-says-12"
+    ],
+    "program-or-not": [
+      "c-prog-1",
+      "c-prog-2",
+      "c-prog-3",
+      "c-prog-4",
+      "c-prog-5",
+      "c-prog-6",
+      "c-prog-7",
+      "c-prog-8",
+      "c-prog-9",
+      "c-prog-10",
+      "c-prog-11",
+      "c-prog-12"
+    ],
+    "about-programs": [
+      "c-idea-1",
+      "c-idea-2",
+      "c-idea-3",
+      "c-idea-4",
+      "c-idea-5",
+      "c-idea-6",
+      "c-idea-7",
+      "c-idea-8",
+      "c-idea-9",
+      "c-idea-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "what-the-program-says",
+          "count": 3
+        },
+        {
+          "pool": "program-or-not",
+          "count": 3
+        },
+        {
+          "pool": "about-programs",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "what-the-program-says",
+          "count": 1
+        },
+        {
+          "pool": "program-or-not",
+          "count": 2
+        },
+        {
+          "pool": "about-programs",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

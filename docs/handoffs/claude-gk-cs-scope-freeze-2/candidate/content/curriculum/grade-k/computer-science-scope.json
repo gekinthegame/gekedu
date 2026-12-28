@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "subject": "computer-science",
+  "subjectName": "Computer Science",
+  "grade": 0,
+  "author": "claude",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 24 Florida Kindergarten computer science benchmarks (SC.K.CC, CO, HS, PE and TI; adopted July 2024) to one lesson in four maps: 24 lessons, 6, 7, 6 and 5 per map. Count by strand: Communication and Collaboration 1, Computing Components 7, Personal Health and Safety 6, Programming and Software Engineering 8, Technological Impact 2. Twenty-three rows are read from CPALMS benchmark pages. SC.K.PE.1.2 has no working CPALMS page and is read from the state's adopted standards document, which lists all 24. The seven K-12 computational thinking habits (SC.K12.CTR.*) are already in the shared standards file as parent-rated habits and are not repeated or taught as lessons here.",
+    "Order: the parts of a device and how to care for one first; then rules, safety and health; then routines, order, making up steps, programs, patterns and sorting, taught away from the screen; then data, tools for making, a project and feedback.",
+    "Twenty-one benchmarks are game lessons and three are missions an adult checks: making up the steps for a task (SC.K.PE.1.2, hands-on), creating a project (SC.K.CO.1.4, parent-reviewed) and complimenting a peer's project (SC.K.CC.1.1, parent-reviewed). Three game lessons also name something the adult must see the child do, in the lesson's observe line: putting real things in order (SC.K.PE.3.2), creating and using a pattern (SC.K.PE.3.4) and exploring a real keyboard (SC.K.CO.1.5). A score on choosing answers does not stand in for any of these.",
+    "Children this age are not expected to read the lessons. An adult reads everything aloud. Most lessons need no device beyond the one showing the lesson.",
+    "Safety and privacy are written into the lessons that need them: the child asks a grown-up before using any phone, tablet or computer, whether or not it is online, and the adult models this from the first lesson of Map 1; every name, address, phone number and password in a lesson is made up, and no lesson asks a child to type, say or record a real one into the app or anywhere else; private information and passwords are shared only with a parent or guardian; devices are kept away from food, drink and magnets; headphone volume is set by an adult."
+  ],
+  "openQuestions": [
+    "Kinds: SC.K.PE.1.2 is hands-on and SC.K.CO.1.4 and SC.K.CC.1.1 are parent-reviewed, following the independent review (KCS-02). The other 21 are game lessons (auto), as in the passed Kindergarten math and science scopes. Several of those 21 still ask for discussion a screen cannot hear (care, passwords, rules: SC.K.CO.1.7, SC.K.HS.1.3, SC.K.TI.2.1); the check covers what can be chosen and the adult hears the talk in each lesson's Apply and explain task. The parent may prefer missions for more of them.",
+    "SC.K.CC.1.1's clarification expects specific compliments on peer projects. The mission needs another child's project. A compliment on an adult's project is a rehearsal and does not complete the mission, so a child with no peer available keeps this one open.",
+    "SC.K.CO.1.5 needs a real keyboard for the observed part, and depends on the child knowing letter names and sounds from Kindergarten ELA. The app's Kindergarten answer types are choose-one and a number pad, so the check asks about letters and letter order on a pictured keyboard, and the adult watches the real exploring. It sits fifth in Map 1 but a family may prefer to take it later in the year.",
+    "SC.K.PE.1.2: CPALMS id 119488, between SC.K.PE.1.1 and SC.K.PE.2.1, returns \"Invalid Page\". The benchmark is in the state's adopted standards (PDF page 17) and, per the independent review, in the state progression document. Its row has no CPALMS id or URL and carries a source line instead. If a tool later requires an id for every row, this one needs the real id from CPALMS, not a guess.",
+    "Worlds: robots-and-inventors (Beeper), superheroes (Nova), detectives (Nora) and space-adventures (Cosmo), the same four as Grade 2 computer science, in a different order. None needs an accuracy review. The parent or AG may prefer other pairings.",
+    "The catalog style numbers only keep the scope tool's check valid and are taken from the styles allowed for Kindergarten in room #3561. No Grade 2 bundle in content/games is to be pinned by a Kindergarten lesson (GK-GAME-CONTROL-V1). Which k-* bundle each game lesson pins is for the Kindergarten game map after the bundles pass. The three missions have no game.",
+    "Prerequisite order is my reading of the benchmarks, not taken from a published progression. Five links cross maps: HS.1.2 and PE.1.1 need CO.1.1; HS.2.1 needs CO.1.2; PE.2.1 needs PE.3.1; CO.1.3 needs CO.1.1."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": "Beeper",
+      "focus": "The parts of a computer, the parts we use with our eyes, ears and hands, what icons mean, caring for devices, finding letters on a keyboard, and technology in daily life",
+      "why": "Sprocket Lab is full of machines, so the parts of a computer are things Beeper can point to: a screen, a keyboard, a mouse, headphones. The year starts here because every later lesson talks about devices, and a child needs the names first. From the first lesson the adult models asking before a device is used, online or not, so the habit is in place before Map 2 teaches the reason. Care comes before the keyboard lesson so that hands-on time starts with gentle hands, no food or drink, and no magnets.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SC.K.CO.1.1",
+          "skill": "gk.computer-science.co.device_components",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "Sprocket Lab Parts: Screen, Keyboard, Mouse and More"
+        },
+        {
+          "id": "M1-L02",
+          "code": "SC.K.CO.1.2",
+          "skill": "gk.computer-science.co.components_and_senses",
+          "prereqs": [
+            "SC.K.CO.1.1"
+          ],
+          "game": 2,
+          "worksheet": "See It, Hear It, Touch It: Computer Parts and Our Senses"
+        },
+        {
+          "id": "M1-L03",
+          "code": "SC.K.CO.1.6",
+          "skill": "gk.computer-science.co.universal_icons",
+          "prereqs": [
+            "SC.K.CO.1.1"
+          ],
+          "game": 14,
+          "worksheet": "Little Pictures, Big Meanings: What Icons Tell Us"
+        },
+        {
+          "id": "M1-L04",
+          "code": "SC.K.CO.1.7",
+          "skill": "gk.computer-science.co.care_for_devices",
+          "prereqs": [
+            "SC.K.CO.1.1"
+          ],
+          "game": 12,
+          "worksheet": "Gentle Hands: Taking Care of Devices"
+        },
+        {
+          "id": "M1-L05",
+          "code": "SC.K.CO.1.5",
+          "skill": "gk.computer-science.co.keyboard_cvc_words",
+          "prereqs": [
+            "SC.K.CO.1.1",
+            "SC.K.CO.1.7"
+          ],
+          "game": 19,
+          "observe": "The adult first checks that the child can say the sounds in a short word such as cat. The child then explores a real keyboard with clean hands, finding and pressing the letters of two or three short words while the adult watches. Pointing on a drawn keyboard is practice only and does not count as the exploration.",
+          "worksheet": "Find the Letters: Cat, Dog and Other Short Words on the Keyboard"
+        },
+        {
+          "id": "M1-L06",
+          "code": "SC.K.TI.1.1",
+          "skill": "gk.computer-science.ti.technology_in_daily_life",
+          "prereqs": [
+            "SC.K.CO.1.1"
+          ],
+          "game": 13,
+          "worksheet": "Technology All Around: Tools We Use Every Day"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "superheroes",
+        "version": 1
+      },
+      "guide": "Nova",
+      "focus": "Why we have rules, asking a grown-up before using a device that can connect, the risks of talking to people online, private information, passwords, and keeping eyes, ears and body healthy around screens",
+      "why": "Nova and the Skybridge Helpers keep people safe, which is what this map is about. It opens with why rules matter, because every safety lesson after it is a rule with a reason: ask a grown-up before using a phone, tablet or computer, whether or not it is online at the time; keep private information private, keep a password between you and a parent or guardian. It closes with the body: what screens and headphones do to eyes and ears, and balancing screen time with moving and playing.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SC.K.TI.2.1",
+          "skill": "gk.computer-science.ti.importance_of_rules",
+          "prereqs": [],
+          "game": 15,
+          "worksheet": "Rules Keep Us Safe: Why We Have Them"
+        },
+        {
+          "id": "M2-L02",
+          "code": "SC.K.HS.1.2",
+          "skill": "gk.computer-science.hs.ask_adult_permission",
+          "prereqs": [
+            "SC.K.TI.2.1",
+            "SC.K.CO.1.1"
+          ],
+          "game": 16,
+          "worksheet": "Ask First: A Grown-Up Says Yes Before You Use a Device"
+        },
+        {
+          "id": "M2-L03",
+          "code": "SC.K.HS.1.1",
+          "skill": "gk.computer-science.hs.risks_of_internet",
+          "prereqs": [
+            "SC.K.HS.1.2"
+          ],
+          "game": 17,
+          "worksheet": "Who Is There? Staying Safe with People Online"
+        },
+        {
+          "id": "M2-L04",
+          "code": "SC.K.HS.1.4",
+          "skill": "gk.computer-science.hs.private_information",
+          "prereqs": [
+            "SC.K.HS.1.1"
+          ],
+          "game": 18,
+          "worksheet": "Keep It Private: Information We Do Not Share"
+        },
+        {
+          "id": "M2-L05",
+          "code": "SC.K.HS.1.3",
+          "skill": "gk.computer-science.hs.passwords_protect_privacy",
+          "prereqs": [
+            "SC.K.HS.1.4"
+          ],
+          "game": 20,
+          "worksheet": "A Password Is a Key: Keep It Between You and Your Parent"
+        },
+        {
+          "id": "M2-L06",
+          "code": "SC.K.HS.2.1",
+          "skill": "gk.computer-science.hs.technology_and_senses",
+          "prereqs": [
+            "SC.K.CO.1.2"
+          ],
+          "game": 21,
+          "worksheet": "Eyes and Ears: How Screens and Headphones Feel"
+        },
+        {
+          "id": "M2-L07",
+          "code": "SC.K.HS.2.2",
+          "skill": "gk.computer-science.hs.balance_screen_and_play",
+          "prereqs": [
+            "SC.K.HS.2.1"
+          ],
+          "game": 22,
+          "worksheet": "Screen Time and Play Time: Finding a Healthy Balance"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "space-adventures",
+        "version": 1
+      },
+      "guide": "Cosmo",
+      "focus": "Patterns in daily routines and missing steps, putting steps in order, making up the steps for a task, a program as instructions made by people, repeating patterns, and sorting information",
+      "why": "A Starhop launch happens in order: suit on, buckle in, count down, lift off. Cosmo uses routines like this to teach the thinking behind computing without a screen: notice the steps of a routine and spot a missing one, put given steps in order, make up the steps for a new task and watch a grown-up follow them exactly, see that a computer follows instructions people wrote for it, make and continue a repeating pattern, and sort things into groups.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SC.K.PE.3.3",
+          "skill": "gk.computer-science.pe.daily_patterns_and_routines",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Every Day, the Same Way: Routines and Missing Steps"
+        },
+        {
+          "id": "M3-L02",
+          "code": "SC.K.PE.3.2",
+          "skill": "gk.computer-science.pe.logical_order_sequencing",
+          "prereqs": [
+            "SC.K.PE.3.3"
+          ],
+          "game": 23,
+          "observe": "The child puts three or four real picture cards or objects in order for a task and tells the adult why that order works.",
+          "worksheet": "First, Next, Last: Putting Steps in Order"
+        },
+        {
+          "id": "M3-L03",
+          "code": "SC.K.PE.1.2",
+          "skill": "gk.computer-science.pe.develop_steps_for_a_task",
+          "prereqs": [
+            "SC.K.PE.3.2"
+          ],
+          "game": null,
+          "mission": "The child thinks up the steps for a task not practised in the lesson, such as making a sandwich, setting a place at the table or feeding a pet, and says or draws them in order. The adult writes the steps down and then follows them exactly as given, without filling gaps. Together they see whether the plan worked, and the child adds or moves a step if it did not. The adult checks that the steps were the child's own, that they were in a workable order, and that the child fixed the plan when a step was missing.",
+          "worksheet": "My Steps: Telling a Grown-Up How to Do a Job"
+        },
+        {
+          "id": "M3-L04",
+          "code": "SC.K.PE.1.1",
+          "skill": "gk.computer-science.pe.program_is_instructions",
+          "prereqs": [
+            "SC.K.PE.1.2",
+            "SC.K.CO.1.1"
+          ],
+          "game": 24,
+          "worksheet": "People Write the Steps: What a Computer Program Is"
+        },
+        {
+          "id": "M3-L05",
+          "code": "SC.K.PE.3.4",
+          "skill": "gk.computer-science.pe.repeating_patterns",
+          "prereqs": [
+            "SC.K.PE.3.3"
+          ],
+          "game": 25,
+          "observe": "The child makes a repeating pattern of their own with letters, numbers or symbols, on paper or with objects, and uses it for something: to finish a border, to tell the adult what comes next, or to give a clap-and-stamp sequence to follow. Choosing what comes next in a given pattern is practice only.",
+          "worksheet": "Again and Again: Repeating Patterns with Letters, Numbers and Symbols"
+        },
+        {
+          "id": "M3-L06",
+          "code": "SC.K.PE.3.1",
+          "skill": "gk.computer-science.pe.arrange_or_sort_information",
+          "prereqs": [],
+          "game": 17,
+          "worksheet": "Sort It Out: Arranging Things into Groups"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "detectives",
+        "version": 1
+      },
+      "guide": "Nora",
+      "focus": "What data is, comparing with tally marks and picture graphs, tools for making things, making a project that shares an idea, and giving kind, specific feedback",
+      "why": "Nora and the Magnifier Club collect clues, and clues are data. The map defines data as information we can sort and organize, then compares groups with tally marks and picture graphs. The year ends with making: the tools people use to draw, record and build, a project of the child's own, and a specific compliment on someone else's project.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SC.K.PE.2.1",
+          "skill": "gk.computer-science.pe.types_of_data",
+          "prereqs": [
+            "SC.K.PE.3.1"
+          ],
+          "game": 14,
+          "worksheet": "Clues Are Data: Kinds of Information"
+        },
+        {
+          "id": "M4-L02",
+          "code": "SC.K.PE.2.2",
+          "skill": "gk.computer-science.pe.compare_data_representations",
+          "prereqs": [
+            "SC.K.PE.2.1"
+          ],
+          "game": 18,
+          "worksheet": "Tally Marks and Picture Graphs: Which Has More?"
+        },
+        {
+          "id": "M4-L03",
+          "code": "SC.K.CO.1.3",
+          "skill": "gk.computer-science.co.tools_for_creative_expression",
+          "prereqs": [
+            "SC.K.CO.1.1"
+          ],
+          "game": 12,
+          "worksheet": "Tools for Making: Drawing, Recording and Building"
+        },
+        {
+          "id": "M4-L04",
+          "code": "SC.K.CO.1.4",
+          "skill": "gk.computer-science.co.create_a_project",
+          "prereqs": [
+            "SC.K.CO.1.3"
+          ],
+          "game": null,
+          "mission": "The child makes a project of their own that shows a thought or an idea: a drawing, a model, a recording or a picture made with a drawing tool. The child chooses the idea and the tool and tells the adult what the project shows. The adult checks that the child made it and can say what idea it expresses, and keeps it for the next lesson.",
+          "worksheet": "My Project: Showing a Thought or an Idea"
+        },
+        {
+          "id": "M4-L05",
+          "code": "SC.K.CC.1.1",
+          "skill": "gk.computer-science.cc.positive_feedback",
+          "prereqs": [
+            "SC.K.CO.1.4"
+          ],
+          "game": null,
+          "mission": "The child looks at a project made by another child, such as a brother, sister, cousin or friend, and gives a compliment that names something specific in it (\"I like how you made the roof red\"), not only \"good job\". The adult checks that the compliment was kind, was about the other child's work, and named a specific part. If no other child is available, a compliment on a project the adult made is a rehearsal: the adult records it as practice and the mission stays open until the child can do it with a peer.",
+          "worksheet": "I Like How You...: Giving a Kind, Specific Compliment"
+        }
+      ]
+    }
+  ]
+}

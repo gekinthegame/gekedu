@@ -1,0 +1,606 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m2-l02",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 2,
+  "position": 2,
+  "title": "Skybridge Sums: Adding and Subtracting Within 20",
+  "skillId": "g1.math.nso.add_subtract_within_20",
+  "standard": "math/MA.1.NSO.2.2",
+  "prerequisites": [
+    "math/MA.1.NSO.2.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The Skybridge Helpers are loading rescue packs. Some packs have more than 10 things in them. Nova shows how to add and subtract bigger numbers, up to 20, in ways you can count on every time."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can add two numbers with sums up to 20, and subtract using the matching addition facts, with a method I can do correctly every time."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You know facts with sums to 10.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Make a ten",
+        "meaning": "Break a number apart to fill a ten first: 8 + 5 is 8 + 2 + 3, which is 10 + 3."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Doubles plus one",
+        "meaning": "Use a double you know: 6 + 7 is 6 + 6 + 1."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Related fact",
+        "meaning": "An addition fact that helps with a subtraction: 7 + 6 = 13 helps with 13 − 6."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Nova's Ways to Add and Subtract"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Pick a way you can do right every time.",
+          "Make a ten, use a double, or count on from the bigger number.",
+          "For subtraction, think of the addition fact."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Make a ten: for 9 + 7, move 1 from the 7 to the 9. Now it is 10 + 6, which is 16."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Doubles plus one: 5 + 6 is 5 + 5 + 1. 5 + 5 is 10, and 1 more is 11."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Count on: for 12 + 3, start at 12 and count on 3: 13, 14, 15."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. For subtraction, think addition. 14 − 9: 9 and what make 14? 9 + 5 = 14, so 14 − 9 = 5."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Adding can mean adding to a group or putting two groups together. Subtracting can mean taking some away or comparing two groups to see how many more."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. A ten-frame helps. Fill one frame with 10, then count the rest."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: 8 + 4."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "8 needs 2 more to make 10. Take 2 from the 4. 2 is left."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "10 + 2 = 12. So 8 + 4 = 12."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: 13 − 6."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Think: 6 and what make 13? Count on from 6 to 10 is 4, and 10 to 13 is 3 more."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "4 and 3 is 7. So 13 − 6 = 7."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Nova has 10 bandages and gets 7 more. How many now?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Adding to: 10 + 7."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "10 and 7 is 17 bandages."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Nova adds 6 + 7. What is the sum?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Use the double 6 + 6."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Nova subtracts 12 − 4. What is the difference?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "4 and what make 12?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which way helps you find 9 + 5?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Make a ten: 10 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "Make a ten: 10 + 5"
+          },
+          {
+            "id": "o3",
+            "label": "Count back from 9"
+          }
+        ]
+      },
+      "hint": "9 needs 1 more to make 10."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "What is 5 + 6?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "What is 8 + 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "What is 14 − 5?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "What is 12 + 3?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "What is 16 − 7?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Nova has 15 badges and gives away 3. How many are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "Ana has 13 stickers. Ben has 6 stickers. How many more stickers does Ana have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which addition fact helps you find 12 − 8?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8 + 4 = 12"
+          },
+          {
+            "id": "o2",
+            "label": "12 + 8 = 20"
+          },
+          {
+            "id": "o3",
+            "label": "8 − 4 = 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use 20 small objects and two ten-frames (drawn or printed). A grown-up gives you one addition with a sum between 11 and 20 and one matching subtraction. Show each with the objects, filling a ten first. Tell the answer and the way you used: make a ten, a double, or counting on. On a screen, a grown-up may type for you. On the printed page, write both facts.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Find two different ways to add 9 + 7. Show each one. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-add-9-2",
+      "type": "number-entry",
+      "prompt": "What is 9 + 2?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-11-2",
+      "type": "number-entry",
+      "prompt": "What is 11 − 2?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-3-8",
+      "type": "number-entry",
+      "prompt": "What is 3 + 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-11-8",
+      "type": "number-entry",
+      "prompt": "What is 11 − 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-7-4",
+      "type": "number-entry",
+      "prompt": "What is 7 + 4?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-11-7",
+      "type": "number-entry",
+      "prompt": "What is 11 − 7?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-3-9",
+      "type": "number-entry",
+      "prompt": "What is 3 + 9?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-12-3",
+      "type": "number-entry",
+      "prompt": "What is 12 − 3?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-7-5",
+      "type": "number-entry",
+      "prompt": "What is 7 + 5?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-12-7",
+      "type": "number-entry",
+      "prompt": "What is 12 − 7?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-6-6",
+      "type": "number-entry",
+      "prompt": "What is 6 + 6?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-12-6",
+      "type": "number-entry",
+      "prompt": "What is 12 − 6?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-9-4",
+      "type": "number-entry",
+      "prompt": "What is 9 + 4?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-13-4",
+      "type": "number-entry",
+      "prompt": "What is 13 − 4?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-5-8",
+      "type": "number-entry",
+      "prompt": "What is 5 + 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-13-8",
+      "type": "number-entry",
+      "prompt": "What is 13 − 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-8-6",
+      "type": "number-entry",
+      "prompt": "What is 8 + 6?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-14-8",
+      "type": "number-entry",
+      "prompt": "What is 14 − 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-7-7",
+      "type": "number-entry",
+      "prompt": "What is 7 + 7?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-14-7",
+      "type": "number-entry",
+      "prompt": "What is 14 − 7?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-9-6",
+      "type": "number-entry",
+      "prompt": "What is 9 + 6?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-15-9",
+      "type": "number-entry",
+      "prompt": "What is 15 − 9?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-7-8",
+      "type": "number-entry",
+      "prompt": "What is 7 + 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-15-8",
+      "type": "number-entry",
+      "prompt": "What is 15 − 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-9-8",
+      "type": "number-entry",
+      "prompt": "What is 9 + 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-17-8",
+      "type": "number-entry",
+      "prompt": "What is 17 − 8?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-add-9-9",
+      "type": "number-entry",
+      "prompt": "What is 9 + 9?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sub-18-9",
+      "type": "number-entry",
+      "prompt": "What is 18 − 9?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "add-within-20": [
+      "c-add-9-2",
+      "c-add-3-8",
+      "c-add-7-4",
+      "c-add-3-9",
+      "c-add-7-5",
+      "c-add-6-6",
+      "c-add-9-4",
+      "c-add-5-8",
+      "c-add-8-6",
+      "c-add-7-7",
+      "c-add-9-6",
+      "c-add-7-8",
+      "c-add-9-8",
+      "c-add-9-9"
+    ],
+    "subtract-within-20": [
+      "c-sub-11-2",
+      "c-sub-11-8",
+      "c-sub-11-7",
+      "c-sub-12-3",
+      "c-sub-12-7",
+      "c-sub-12-6",
+      "c-sub-13-4",
+      "c-sub-13-8",
+      "c-sub-14-8",
+      "c-sub-14-7",
+      "c-sub-15-9",
+      "c-sub-15-8",
+      "c-sub-17-8",
+      "c-sub-18-9"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add-within-20",
+          "count": 4
+        },
+        {
+          "pool": "subtract-within-20",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "add-within-20",
+          "count": 3
+        },
+        {
+          "pool": "subtract-within-20",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

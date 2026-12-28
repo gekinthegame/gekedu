@@ -1,0 +1,642 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m2-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 2,
+  "position": 4,
+  "title": "Hidden Helper Numbers: Subtraction as a Missing Addend",
+  "skillId": "g1.math.ar.missing_addend",
+  "standard": "math/MA.1.AR.2.1",
+  "prerequisites": [
+    "math/MA.1.NSO.2.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "A helper is hiding behind a cloud on the Skybridge. Nova knows how many helpers there are in all and how many can be seen. To find the hidden ones, Nova turns a take-away problem into an adding problem."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can turn a subtraction problem into an addition problem with a missing number, and use it to find the answer."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You know facts with sums to 10 and can add within 20.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Missing addend",
+        "meaning": "The number you add that is not shown yet: 7 + ? = 12."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Restate",
+        "meaning": "Say the same problem a new way."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Turning Take-Away into Adding"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Subtraction: whole − part = other part.",
+          "Addition: part + other part = whole.",
+          "Same three numbers, same family."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. 12 − 7 = ? asks: start with 12 and take away 7. How many are left?"
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. The same problem can be asked another way: 7 and what make 12? We write 7 + ? = 12."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. To solve 7 + ? = 12, count on from 7 to 12: 8, 9, 10, 11, 12. That is 5. So 12 − 7 = 5."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. The number being taken away goes first in the addition. The whole goes after the equal sign."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. You can count on with fingers, a number line or a ten-frame: from the part, count up to the whole."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Restate 11 − 4 = ? as an addition."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The part taken away is 4. The whole is 11."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "4 + ? = 11. Count on from 4 to 11: that is 7. So 11 − 4 = 7."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Solve 14 − 8."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Think 8 + ? = 14. From 8 to 10 is 2, and 10 to 14 is 4."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "2 and 4 is 6. So 14 − 8 = 6."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 13 − 5 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + ? = 13"
+          },
+          {
+            "id": "o2",
+            "label": "13 + 5 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "5 − ? = 13"
+          }
+        ]
+      },
+      "hint": "Start with the number taken away."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Think 6 + ? = 10. What is 10 − 6?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count on from 6 to 10."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "Solve 15 − 8 by thinking 8 + ? = 15. What is the missing number?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count on from 8 to 15."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 17 − 9 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "17 + 9 = ?"
+          },
+          {
+            "id": "o2",
+            "label": "9 − ? = 17"
+          },
+          {
+            "id": "o3",
+            "label": "9 + ? = 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 8 − 3 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + ? = 8"
+          },
+          {
+            "id": "o2",
+            "label": "8 + 3 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 8 = ?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Think 4 + ? = 12. What is 12 − 4?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Think 7 + ? = 13. What is 13 − 7?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Solve 18 − 9. Think 9 + ? = 18.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Solve 11 − 3. Think 3 + ? = 11.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "Solve 14 − 6. Think 6 + ? = 14.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Nova writes 10 − 2 = ? as 2 + ? = 10. Is that right?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "No, it should be 10 + 2"
+          },
+          {
+            "id": "o2",
+            "label": "Yes, 2 and the answer make 10"
+          },
+          {
+            "id": "o3",
+            "label": "No, it should be 2 − 10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use 20 small objects and a cup. A grown-up puts some objects under the cup and tells you how many there are in all. You can see the rest. Write a subtraction for the hidden objects, then restate it as an addition with a missing number, and solve it. Lift the cup to check. Do it twice. On a screen, a grown-up may type for you. On the printed page, write both pairs of equations.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Write a subtraction and the addition that helps solve it for the numbers 5, 12 and 7. Then write one more subtraction in the same family. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-solve-19-9",
+      "type": "number-entry",
+      "prompt": "Solve 19 − 9. Think 9 + ? = 19.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-19-7",
+      "type": "number-entry",
+      "prompt": "Solve 19 − 7. Think 7 + ? = 19.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-16-7",
+      "type": "number-entry",
+      "prompt": "Solve 16 − 7. Think 7 + ? = 16.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-11-5",
+      "type": "number-entry",
+      "prompt": "Solve 11 − 5. Think 5 + ? = 11.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-14-9",
+      "type": "number-entry",
+      "prompt": "Solve 14 − 9. Think 9 + ? = 14.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-17-6",
+      "type": "number-entry",
+      "prompt": "Solve 17 − 6. Think 6 + ? = 17.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-13-9",
+      "type": "number-entry",
+      "prompt": "Solve 13 − 9. Think 9 + ? = 13.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-15-6",
+      "type": "number-entry",
+      "prompt": "Solve 15 − 6. Think 6 + ? = 15.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-12-3",
+      "type": "number-entry",
+      "prompt": "Solve 12 − 3. Think 3 + ? = 12.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-solve-20-6",
+      "type": "number-entry",
+      "prompt": "Solve 20 − 6. Think 6 + ? = 20.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-which-16-8",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 16 − 8 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8 + ? = 16"
+          },
+          {
+            "id": "o2",
+            "label": "8 − ? = 16"
+          },
+          {
+            "id": "o3",
+            "label": "16 + 8 = ?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-17-5",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 17 − 5 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + ? = 17"
+          },
+          {
+            "id": "o2",
+            "label": "17 + 5 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "5 − ? = 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-19-10",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 19 − 10 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "19 + 10 = ?"
+          },
+          {
+            "id": "o2",
+            "label": "10 + ? = 19"
+          },
+          {
+            "id": "o3",
+            "label": "10 − ? = 19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-19-6",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 19 − 6 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "19 + 6 = ?"
+          },
+          {
+            "id": "o2",
+            "label": "6 + ? = 19"
+          },
+          {
+            "id": "o3",
+            "label": "6 − ? = 19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-11-9",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 11 − 9 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "11 + 9 = ?"
+          },
+          {
+            "id": "o2",
+            "label": "9 − ? = 11"
+          },
+          {
+            "id": "o3",
+            "label": "9 + ? = 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-18-7",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 18 − 7 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7 − ? = 18"
+          },
+          {
+            "id": "o2",
+            "label": "18 + 7 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "7 + ? = 18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-13-4",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 13 − 4 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "13 + 4 = ?"
+          },
+          {
+            "id": "o2",
+            "label": "4 + ? = 13"
+          },
+          {
+            "id": "o3",
+            "label": "4 − ? = 13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-20-9",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 20 − 9 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9 − ? = 20"
+          },
+          {
+            "id": "o2",
+            "label": "20 + 9 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "9 + ? = 20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-which-14-5",
+      "type": "choose-one",
+      "prompt": "Which addition helps you solve 14 − 5 = ?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 + ? = 14"
+          },
+          {
+            "id": "o2",
+            "label": "5 − ? = 14"
+          },
+          {
+            "id": "o3",
+            "label": "14 + 5 = ?"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "solve-missing-addend": [
+      "c-solve-19-9",
+      "c-solve-19-7",
+      "c-solve-16-7",
+      "c-solve-11-5",
+      "c-solve-14-9",
+      "c-solve-17-6",
+      "c-solve-13-9",
+      "c-solve-15-6",
+      "c-solve-12-3",
+      "c-solve-20-6"
+    ],
+    "restate": [
+      "c-which-16-8",
+      "c-which-17-5",
+      "c-which-19-10",
+      "c-which-19-6",
+      "c-which-11-9",
+      "c-which-18-7",
+      "c-which-13-4",
+      "c-which-20-9",
+      "c-which-14-5"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "solve-missing-addend",
+          "count": 5
+        },
+        {
+          "pool": "restate",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "solve-missing-addend",
+          "count": 3
+        },
+        {
+          "pool": "restate",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

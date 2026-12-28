@@ -1,0 +1,761 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m1-l06",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 1,
+  "position": 6,
+  "title": "One More, Ten More: Bramble's Number Moves",
+  "skillId": "g1.math.nso.one_ten_more_less",
+  "standard": "math/MA.1.NSO.2.3",
+  "prerequisites": [
+    "math/MA.1.NSO.1.3"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "monsters",
+    "version": 1,
+    "manifestSha256": "f1476c35aee95f059fad1508c7460a5e726bef6d06c53d679d841996f260e68e"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Bramble plays a hopping game on the 120 chart. A small hop moves one space. A big jump moves a whole row. Each move makes a number one more, one less, ten more or ten less."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find the number that is one more, one less, ten more and ten less than a two-digit number."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can show a number as tens and ones.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "One more",
+        "meaning": "The next number when you count on. One more than 40 is 41."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "One less",
+        "meaning": "The number just before. One less than 40 is 39."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Ten more",
+        "meaning": "One more ten. Ten more than 23 is 33."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Ten less",
+        "meaning": "One ten fewer. Ten less than 23 is 13."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Bramble's Moves"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "One more or one less: the ones change.",
+          "Ten more or ten less: the tens change, and the ones stay the same.",
+          "On the 120 chart, one space right is one more and one row down is ten more."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. One more than 46 is 47. The ones go from 6 to 7."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. One less than 46 is 45. The ones go from 6 to 5."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Ten more than 46 is 56. The tens go from 4 to 5. The ones stay 6."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Ten less than 46 is 36. The tens go from 4 to 3. The ones stay 6."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. Watch a number ending in 9 or 0. One more than 39 is 40. One less than 40 is 39."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. With ten-sticks, ten more is adding one stick of ten. Ten less is taking one stick of ten away. You do not need to count by ones."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Find ten more than 58."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "58 is 5 tens and 8 ones."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "One more ten makes 6 tens and 8 ones: 68."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Find one less than 70."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Counting back from 70, the number just before is 69."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "One less than 70 is 69."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Bramble is on 34 and moves to 24. Which move was it?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "The ones stayed 4. The tens went from 3 to 2."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "That is ten less."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 27?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Change the tens. Keep the ones."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "What number is one less than 50?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count back one."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Bramble is on 62 and moves to 72. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ten more"
+          },
+          {
+            "id": "o2",
+            "label": "One more"
+          },
+          {
+            "id": "o3",
+            "label": "Ten less"
+          }
+        ]
+      },
+      "hint": "Which digit changed?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "What number is one more than 84?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 91?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 40?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "What number is one more than 69?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 35?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "What number is one less than 13?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Bramble is on 57 and moves to 56. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ten less"
+          },
+          {
+            "id": "o2",
+            "label": "One more"
+          },
+          {
+            "id": "o3",
+            "label": "One less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which number is ten more than 89?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "90"
+          },
+          {
+            "id": "o2",
+            "label": "99"
+          },
+          {
+            "id": "o3",
+            "label": "79"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use a 120 chart and a small toy as Bramble. A grown-up picks a starting number between 21 and 89. Move the toy one more, one less, ten more and ten less, and say each number. Then tell what stays the same when you move ten more. On a screen, a grown-up may type for you. On the printed page, write your four numbers.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Start at 15. Move ten more three times. What number do you land on? Tell how you know without counting by ones. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-ten-more-16",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 16?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-more-43",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 43?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-more-78",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 78?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-more-60",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 60?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-more-57",
+      "type": "number-entry",
+      "prompt": "What number is ten more than 57?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-less-52",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 52?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-less-29",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 29?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-less-74",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 74?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-less-30",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 30?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-ten-less-18",
+      "type": "number-entry",
+      "prompt": "What number is ten less than 18?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-more-39",
+      "type": "number-entry",
+      "prompt": "What number is one more than 39?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-more-55",
+      "type": "number-entry",
+      "prompt": "What number is one more than 55?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-more-90",
+      "type": "number-entry",
+      "prompt": "What number is one more than 90?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-more-21",
+      "type": "number-entry",
+      "prompt": "What number is one more than 21?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-less-60",
+      "type": "number-entry",
+      "prompt": "What number is one less than 60?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-less-47",
+      "type": "number-entry",
+      "prompt": "What number is one less than 47?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-less-81",
+      "type": "number-entry",
+      "prompt": "What number is one less than 81?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-less-42",
+      "type": "number-entry",
+      "prompt": "What number is one less than 42?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-less-33",
+      "type": "number-entry",
+      "prompt": "What number is one less than 33?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-one-more-99",
+      "type": "number-entry",
+      "prompt": "What number is one more than 99?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-move-23-24",
+      "type": "choose-one",
+      "prompt": "Bramble is on 23 and moves to 24. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One more"
+          },
+          {
+            "id": "o2",
+            "label": "Ten less"
+          },
+          {
+            "id": "o3",
+            "label": "One less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-65-55",
+      "type": "choose-one",
+      "prompt": "Bramble is on 65 and moves to 55. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ten less"
+          },
+          {
+            "id": "o2",
+            "label": "One more"
+          },
+          {
+            "id": "o3",
+            "label": "One less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-48-58",
+      "type": "choose-one",
+      "prompt": "Bramble is on 48 and moves to 58. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One less"
+          },
+          {
+            "id": "o2",
+            "label": "Ten less"
+          },
+          {
+            "id": "o3",
+            "label": "Ten more"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-71-70",
+      "type": "choose-one",
+      "prompt": "Bramble is on 71 and moves to 70. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One less"
+          },
+          {
+            "id": "o2",
+            "label": "Ten more"
+          },
+          {
+            "id": "o3",
+            "label": "Ten less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-37-47",
+      "type": "choose-one",
+      "prompt": "Bramble is on 37 and moves to 47. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One more"
+          },
+          {
+            "id": "o2",
+            "label": "One less"
+          },
+          {
+            "id": "o3",
+            "label": "Ten more"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-82-81",
+      "type": "choose-one",
+      "prompt": "Bramble is on 82 and moves to 81. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ten less"
+          },
+          {
+            "id": "o2",
+            "label": "One less"
+          },
+          {
+            "id": "o3",
+            "label": "One more"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-14-15",
+      "type": "choose-one",
+      "prompt": "Bramble is on 14 and moves to 15. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ten more"
+          },
+          {
+            "id": "o2",
+            "label": "One more"
+          },
+          {
+            "id": "o3",
+            "label": "Ten less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-96-86",
+      "type": "choose-one",
+      "prompt": "Bramble is on 96 and moves to 86. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "One more"
+          },
+          {
+            "id": "o2",
+            "label": "One less"
+          },
+          {
+            "id": "o3",
+            "label": "Ten less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-move-50-60",
+      "type": "choose-one",
+      "prompt": "Bramble is on 50 and moves to 60. Which move was it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ten less"
+          },
+          {
+            "id": "o2",
+            "label": "Ten more"
+          },
+          {
+            "id": "o3",
+            "label": "One more"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "ten-more-less": [
+      "c-ten-more-16",
+      "c-ten-more-43",
+      "c-ten-more-78",
+      "c-ten-more-60",
+      "c-ten-more-57",
+      "c-ten-less-52",
+      "c-ten-less-29",
+      "c-ten-less-74",
+      "c-ten-less-30",
+      "c-ten-less-18"
+    ],
+    "one-more-less": [
+      "c-one-more-39",
+      "c-one-more-55",
+      "c-one-more-90",
+      "c-one-more-21",
+      "c-one-less-60",
+      "c-one-less-47",
+      "c-one-less-81",
+      "c-one-less-42",
+      "c-one-less-33",
+      "c-one-more-99"
+    ],
+    "which-move": [
+      "c-move-23-24",
+      "c-move-65-55",
+      "c-move-48-58",
+      "c-move-71-70",
+      "c-move-37-47",
+      "c-move-82-81",
+      "c-move-14-15",
+      "c-move-96-86",
+      "c-move-50-60"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "ten-more-less",
+          "count": 3
+        },
+        {
+          "pool": "one-more-less",
+          "count": 3
+        },
+        {
+          "pool": "which-move",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "ten-more-less",
+          "count": 2
+        },
+        {
+          "pool": "one-more-less",
+          "count": 2
+        },
+        {
+          "pool": "which-move",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reef Treasure Dive</title>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="art.js"></script>
+  <script defer src="vehicle.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="core.js"></script>
+</head>
+<body class="reef" data-game="k-reef-treasure-dive" data-prize="pearl">
+  <header>
+    <h1>Reef Treasure Dive</h1>
+    <span id="progress"></span>
+    <button id="pause" disabled>Pause</button>
+  </header>
+  <main id="game">
+    <section class="scene" aria-label="Reef Treasure Dive">
+      <canvas width="1600" height="480" aria-hidden="true"></canvas>
+      <span id="prizes" class="badge"></span>
+      <span id="challenge" class="badge" hidden></span>
+    </section>
+    <section class="play">
+      <h2 id="prompt" tabindex="-1">Getting ready…</h2>
+      <p id="message" role="status"></p>
+      <div id="choices" role="group" aria-label="Pick an answer"></div>
+      <button id="hint" hidden>Hint</button>
+      <button id="next" hidden>Next →</button>
+    </section>
+  </main>
+  <p id="paused" role="status" hidden>Paused</p>
+</body>
+</html>

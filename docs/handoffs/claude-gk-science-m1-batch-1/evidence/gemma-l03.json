@@ -1,0 +1,160 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m1-batch-1/candidate/content/lessons/grade-k/science/m1-l03/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "inconclusive",
+    "elapsed_s": 62.2,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798055293-ff7b3414",
+    "single_hits": 0,
+    "single_total": 0,
+    "single_invalid": 8,
+    "single_items_tested": 8,
+    "single_expected_chance": 0.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 8,
+    "inconclusive": true,
+    "partial_invalid": true,
+    "by_pool": {
+      "best-way-to-find-out": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 3,
+        "rate": 0.0
+      },
+      "who-observed-with-care": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 3,
+        "rate": 0.0
+      },
+      "what-was-learned": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 2,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "best-way-to-find-out",
+        "qid": "c-find-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "Feel it gently",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "who-observed-with-care",
+        "qid": "c-who-1",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "Lulu",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "what-was-learned",
+        "qid": "c-learn-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "The leaf has tiny lines",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "best-way-to-find-out",
+        "qid": "c-find-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Feel it gently",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "who-observed-with-care",
+        "qid": "c-who-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "Ben",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "what-was-learned",
+        "qid": "c-learn-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "The leaf is fuzzy",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "best-way-to-find-out",
+        "qid": "c-find-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "Look closely and count",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "who-observed-with-care",
+        "qid": "c-who-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Ben",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      }
+    ],
+    "summary": "INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798055355-f9dc5bf6",
+    "elapsed_s": 108.3,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

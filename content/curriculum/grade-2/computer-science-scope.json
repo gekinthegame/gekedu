@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "subject": "computer-science",
+  "subjectName": "Computer Science",
+  "grade": 2,
+  "author": "clapp",
+  "status": "draft for review; not approved by the parent",
+  "intro": [
+    "This assigns each of the 31 taught Grade 2 computer science benchmarks in the retained standards snapshot to one lesson in one of four maps. The 7 computer science habits stay parent-rated reflection prompts outside these counts.",
+    "Order: devices first (hardware, software, care, typing, networks), then staying safe and healthy online, then the internet, searching, judging information and collecting data, then code, patterns, data displays and simulations. Prerequisites were written for this draft; the inputs have none for computer science."
+  ],
+  "maps": [
+    {
+      "map": 1,
+      "quarter": 1,
+      "theme": {
+        "id": "robots-and-inventors",
+        "version": 1
+      },
+      "guide": "Beeper",
+      "focus": "Hardware, software, caring for devices, typing, networks and recordings",
+      "why": "Sprocket Lab is full of machines, which makes the parts of a computer and the programs that run on it concrete.",
+      "lessons": [
+        {
+          "id": "M1-L01",
+          "code": "SC.2.CO.1.1",
+          "skill": "g2.computer-science.co.hardware_characteristics",
+          "prereqs": [],
+          "game": 7,
+          "worksheet": "Sprocket Lab Parts: What Is Hardware?"
+        },
+        {
+          "id": "M1-L02",
+          "code": "SC.2.CO.1.2",
+          "skill": "g2.computer-science.co.handle_devices_properly",
+          "prereqs": [
+            "SC.2.CO.1.1"
+          ],
+          "game": null,
+          "mission": "Show the parent how to carry a device with two hands, keep food and drinks away, and close or shut it down properly; the parent checks each step.",
+          "worksheet": "Handle with Care: Looking After Devices"
+        },
+        {
+          "id": "M1-L03",
+          "code": "SC.2.CO.1.7",
+          "skill": "g2.computer-science.co.software_characteristics",
+          "prereqs": [
+            "SC.2.CO.1.1"
+          ],
+          "game": 20,
+          "worksheet": "Hardware or Software? Programs That Run on a Computer"
+        },
+        {
+          "id": "M1-L04",
+          "code": "SC.2.CO.1.6",
+          "skill": "g2.computer-science.co.program_is_running",
+          "prereqs": [
+            "SC.2.CO.1.7"
+          ],
+          "game": 11,
+          "worksheet": "Is It Running? When a Program Starts"
+        },
+        {
+          "id": "M1-L05",
+          "code": "SC.2.CO.1.3",
+          "skill": "g2.computer-science.co.type_simple_sentences",
+          "prereqs": [
+            "SC.2.CO.1.1"
+          ],
+          "game": 22,
+          "worksheet": "Beeper's Keyboard: Typing Simple Sentences"
+        },
+        {
+          "id": "M1-L06",
+          "code": "SC.2.CO.1.8",
+          "skill": "g2.computer-science.co.network_connection_symbol",
+          "prereqs": [],
+          "game": 4,
+          "worksheet": "Am I Connected? The Network Symbol"
+        },
+        {
+          "id": "M1-L07",
+          "code": "SC.2.CO.1.9",
+          "skill": "g2.computer-science.co.network_strength_symbol",
+          "prereqs": [
+            "SC.2.CO.1.8"
+          ],
+          "game": 5,
+          "worksheet": "How Strong Is the Signal? Reading the Bars"
+        },
+        {
+          "id": "M1-L08",
+          "code": "SC.2.CO.1.4",
+          "skill": "g2.computer-science.co.make_audio_video_recording",
+          "prereqs": [
+            "SC.2.CO.1.1"
+          ],
+          "game": null,
+          "mission": "With a parent, record a short audio or video clip on a family device (for example, explaining an invention) and play it back; the parent checks it was made.",
+          "worksheet": "Lights, Camera, Record: Making a Recording"
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "quarter": 2,
+      "theme": {
+        "id": "superheroes",
+        "version": 2
+      },
+      "guide": "Nova",
+      "focus": "Safe online communication, passwords, consent, healthy screen use",
+      "why": "The Skybridge Helpers keep people safe, which fits online safety, protecting passwords and healthy habits.",
+      "lessons": [
+        {
+          "id": "M2-L01",
+          "code": "SC.2.HS.1.1",
+          "skill": "g2.computer-science.hs.safe_and_unsafe_communication",
+          "prereqs": [],
+          "game": 8,
+          "worksheet": "Safe or Not Safe? Messages Online"
+        },
+        {
+          "id": "M2-L02",
+          "code": "SC.2.HS.1.2",
+          "skill": "g2.computer-science.hs.keep_logins_private",
+          "prereqs": [],
+          "game": 13,
+          "worksheet": "Secret Keys: Why We Never Share Passwords"
+        },
+        {
+          "id": "M2-L03",
+          "code": "SC.2.HS.1.3",
+          "skill": "g2.computer-science.hs.weak_and_strong_passwords",
+          "prereqs": [
+            "SC.2.HS.1.2"
+          ],
+          "game": 12,
+          "worksheet": "Build a Strong Password (Practice Only)"
+        },
+        {
+          "id": "M2-L04",
+          "code": "SC.2.HS.1.4",
+          "skill": "g2.computer-science.hs.consent_before_posting",
+          "prereqs": [
+            "SC.2.HS.1.1"
+          ],
+          "game": 14,
+          "worksheet": "Ask First: Permission Before Posting Pictures and Videos"
+        },
+        {
+          "id": "M2-L05",
+          "code": "SC.2.HS.2.1",
+          "skill": "g2.computer-science.hs.healthy_digital_habits",
+          "prereqs": [],
+          "game": 25,
+          "worksheet": "Healthy Screen Habits: Timing My Device Use"
+        },
+        {
+          "id": "M2-L06",
+          "code": "SC.2.HS.2.2",
+          "skill": "g2.computer-science.hs.reduce_screen_time",
+          "prereqs": [
+            "SC.2.HS.2.1"
+          ],
+          "game": 22,
+          "worksheet": "Unplug and Play: Swapping Screen Time"
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "quarter": 3,
+      "theme": {
+        "id": "detectives",
+        "version": 1
+      },
+      "guide": "Nora",
+      "focus": "Communication tools, the internet, keyword searches, judging information, technology at work and home, collecting data",
+      "why": "The Magnifier Club looks for clues and checks facts, which fits searching, judging whether information is accurate and collecting data.",
+      "lessons": [
+        {
+          "id": "M3-L01",
+          "code": "SC.2.CC.1.1",
+          "skill": "g2.computer-science.cc.digital_communication_tools",
+          "prereqs": [],
+          "game": 2,
+          "worksheet": "Sending Messages: Digital Tools for Communication"
+        },
+        {
+          "id": "M3-L02",
+          "code": "SC.2.CC.1.2",
+          "skill": "g2.computer-science.cc.internet_websites_apps",
+          "prereqs": [
+            "SC.2.CC.1.1"
+          ],
+          "game": 15,
+          "worksheet": "Internet, Website or App? How They Differ"
+        },
+        {
+          "id": "M3-L03",
+          "code": "SC.2.CC.1.3",
+          "skill": "g2.computer-science.cc.keyword_searches",
+          "prereqs": [
+            "SC.2.CC.1.2"
+          ],
+          "game": 17,
+          "worksheet": "Clue Words: Basic Keyword Searches"
+        },
+        {
+          "id": "M3-L04",
+          "code": "SC.2.TI.2.1",
+          "skill": "g2.computer-science.ti.is_information_accurate",
+          "prereqs": [
+            "SC.2.CC.1.3"
+          ],
+          "game": 9,
+          "worksheet": "Real or Changed? Checking Whether Information Is Accurate"
+        },
+        {
+          "id": "M3-L05",
+          "code": "SC.2.TI.1.1",
+          "skill": "g2.computer-science.ti.technology_at_work_and_school",
+          "prereqs": [],
+          "game": 16,
+          "worksheet": "Technology at Work and School"
+        },
+        {
+          "id": "M3-L06",
+          "code": "SC.2.TI.1.2",
+          "skill": "g2.computer-science.ti.technology_at_home",
+          "prereqs": [
+            "SC.2.TI.1.1"
+          ],
+          "game": 20,
+          "worksheet": "Technology at Home"
+        },
+        {
+          "id": "M3-L07",
+          "code": "SC.2.TI.1.3",
+          "skill": "g2.computer-science.ti.ai_devices",
+          "prereqs": [
+            "SC.2.TI.1.2"
+          ],
+          "game": 1,
+          "worksheet": "Is It AI? Comparing AI Devices with Other Devices"
+        },
+        {
+          "id": "M3-L08",
+          "code": "SC.2.PE.2.1",
+          "skill": "g2.computer-science.pe.collect_data",
+          "prereqs": [],
+          "game": null,
+          "mission": "Collect data with a device or by hand (for example, birds seen at a feeder or the family's favorite fruits), sort it and total it; the parent checks the record.",
+          "worksheet": "Clue Counters: Collecting and Totaling Data"
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "quarter": 4,
+      "theme": {
+        "id": "space-adventures",
+        "version": 1
+      },
+      "guide": "Cosmo",
+      "focus": "Block code, patterns, conditionals, story plans, grouping and showing data, simulations, digital products",
+      "why": "Starhop missions need step-by-step instructions, repeated patterns and data from sensors, a natural home for coding and simulations.",
+      "lessons": [
+        {
+          "id": "M4-L01",
+          "code": "SC.2.PE.1.1",
+          "skill": "g2.computer-science.pe.block_code_segments",
+          "prereqs": [],
+          "game": 3,
+          "worksheet": "Star Path Code: Building Steps Without Typing Code"
+        },
+        {
+          "id": "M4-L02",
+          "code": "SC.2.PE.3.1",
+          "skill": "g2.computer-science.pe.repeatable_patterns",
+          "prereqs": [
+            "SC.2.PE.1.1"
+          ],
+          "game": 21,
+          "worksheet": "Repeat It: Patterns That Solve Problems"
+        },
+        {
+          "id": "M4-L03",
+          "code": "SC.2.PE.3.3",
+          "skill": "g2.computer-science.pe.conditional_logic",
+          "prereqs": [
+            "SC.2.PE.1.1"
+          ],
+          "game": 8,
+          "worksheet": "If This, Then That: Conditions in Code"
+        },
+        {
+          "id": "M4-L04",
+          "code": "SC.2.PE.3.2",
+          "skill": "g2.computer-science.pe.plan_a_story",
+          "prereqs": [
+            "SC.2.PE.3.1"
+          ],
+          "game": null,
+          "mission": "Plan a short story as a step-by-step storyboard or flowchart, like an algorithm; the parent checks that the steps are complete and in order.",
+          "worksheet": "Mission Plan: A Story, Step by Step"
+        },
+        {
+          "id": "M4-L05",
+          "code": "SC.2.PE.2.2",
+          "skill": "g2.computer-science.pe.group_like_data",
+          "prereqs": [
+            "SC.2.PE.2.1"
+          ],
+          "game": 7,
+          "worksheet": "Sort the Cargo: Putting Data into Like Groups"
+        },
+        {
+          "id": "M4-L06",
+          "code": "SC.2.PE.2.3",
+          "skill": "g2.computer-science.pe.data_visualizations",
+          "prereqs": [
+            "SC.2.PE.2.2"
+          ],
+          "game": 5,
+          "worksheet": "Show the Data: Tables, Pictographs and Bar Graphs"
+        },
+        {
+          "id": "M4-L07",
+          "code": "SC.2.CC.1.4",
+          "skill": "g2.computer-science.cc.simulation_concepts",
+          "prereqs": [],
+          "game": 18,
+          "worksheet": "What Does the Simulation Show?"
+        },
+        {
+          "id": "M4-L08",
+          "code": "SC.2.PE.3.4",
+          "skill": "g2.computer-science.pe.solve_with_models_and_data",
+          "prereqs": [
+            "SC.2.CC.1.4",
+            "SC.2.PE.2.3"
+          ],
+          "game": 19,
+          "worksheet": "Mission Questions: Solving with Models, Simulations and Data"
+        },
+        {
+          "id": "M4-L09",
+          "code": "SC.2.CO.1.5",
+          "skill": "g2.computer-science.co.create_present_digital_product",
+          "prereqs": [
+            "SC.2.CO.1.4"
+          ],
+          "game": null,
+          "mission": "Make a simple digital product (a slide, picture or short recording) about a star mission and present it to the family; the parent checks it was made and presented.",
+          "worksheet": "Mission Report: Making and Presenting a Digital Product"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Password lessons (SC.2.HS.1.2, SC.2.HS.1.3) will use made-up practice passwords only. No lesson, game or worksheet will ever ask a child to type or show a real password.",
+    "SC.2.CC.1.3 asks for keyword searches on a safe search engine. The lesson will teach with pictured search results; any live search should be done with a parent on a tool the family chooses, not inside the application.",
+    "SC.2.CO.1.3 (typing sentences) is a computer-graded game lesson in the inputs. A printed-keyboard alternative is allowed by its clarification, so the worksheet route can still be followed on paper.",
+    "SC.2.PE.2.3 (data displays) overlaps MA.2.DP.1.1 in math Map 3. The two could share one world or point to each other; nothing here links them yet.",
+    "The 7 computer science habits stay outside these counts, as for math."
+  ]
+}

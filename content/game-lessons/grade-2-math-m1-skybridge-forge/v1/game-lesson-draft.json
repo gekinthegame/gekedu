@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "draftStatus": "creative-and-content-draft-awaiting-step4-contract-and-parent-approval",
+  "gameLessonId": "grade-2/math/m1-skybridge-number-forge",
+  "version": 1,
+  "engineStyleId": "crane-forge-constructor",
+  "catalogNumber": 12,
+  "worldTheme": "superheroes@v2",
+  "gameArtPack": "assets/games/superheroes/v1",
+  "enginePropsPack": "assets/games/forge-constructor/v1",
+  "sharedManipulatives": "assets/shared/v1",
+  "pairedWorksheets": [
+    "content/worksheets/grade-2/math/m1-l01-ma-2-nso-1-1/v1/student-worksheet.json",
+    "content/worksheets/grade-2/math/m1-l02-ma-2-nso-1-2/v1/student-worksheet.json",
+    "content/worksheets/grade-2/math/m1-l05-ma-2-nso-2-2/v1/student-worksheet.json"
+  ],
+  "modes": {
+    "fastArcade": {
+      "controls": ["ArrowLeft/ArrowRight or A/D move Sky-Crane", "ArrowDown/S drops block from chute", "ArrowUp/W pulls block back", "Space triggers Split-Beam (100 <-> 10 Tens)", "Enter fires Power Core"],
+      "roundShieldPips": 3,
+      "wavePaceSeconds": 45,
+      "wrongAttemptConsequence": "Drains 1 round shield pip (never previously cleared waves, points, track, or karts) and highlights place-value mismatch."
+    },
+    "turnBasedCalm": {
+      "timers": false,
+      "motion": false,
+      "controls": ["Stationary +100/-100, +10/-10, +1/-1, Split 100->10T, Bundle 10T->100, Split 10->10O buttons", "Full Tab/Enter keyboard navigation"],
+      "equivalentLearningAndRewards": true
+    }
+  },
+  "waves": [
+    { "wave": 1, "level": 1, "standardCode": "math/MA.2.NSO.1.1", "skillId": "g2.math.nso.read_write_1000", "promptType": "standard-guided", "blueprintDisplay": "234", "targetValue": 234, "chuteCaps": { "hundreds": 10, "tens": 30, "ones": 30 }, "followUpWriteCheck": { "ask": "expanded", "prompt": "Select the expanded form of 234:", "options": ["200 + 30 + 4", "20 + 30 + 4", "200 + 34 + 40"] } },
+    { "wave": 2, "level": 1, "standardCode": "math/MA.2.NSO.1.2", "skillId": "g2.math.nso.compose_decompose_1000", "promptType": "split-beam-tutorial", "blueprintDisplay": "240 — Try Split-Beam! Max 1 Hundred", "targetValue": 240, "chuteCaps": { "hundreds": 1, "tens": 30, "ones": 30 } },
+    { "wave": 3, "level": 2, "standardCode": "math/MA.2.NSO.1.1", "skillId": "g2.math.nso.read_write_1000", "promptType": "word-to-blocks", "blueprintDisplay": "\"four hundred seven\"", "targetValue": 407, "chuteCaps": { "hundreds": 10, "tens": 30, "ones": 30 }, "followUpWriteCheck": { "ask": "standard", "prompt": "Type 4 hundreds, 0 tens, 7 ones in standard form:" } },
+    { "wave": 4, "level": 2, "standardCode": "math/MA.2.NSO.1.1", "skillId": "g2.math.nso.read_write_1000", "promptType": "scrambled-expanded", "blueprintDisplay": "50 + 600 + 8", "targetValue": 658, "chuteCaps": { "hundreds": 10, "tens": 30, "ones": 30 }, "followUpWriteCheck": { "ask": "word", "prompt": "Choose the word form for 658:", "options": ["five hundred sixty-eight", "six hundred fifty-eight", "six hundred and fifty-eight"] } },
+    { "wave": 5, "level": 2, "standardCode": "math/MA.2.NSO.1.1", "skillId": "g2.math.nso.read_write_1000", "promptType": "word-boundary-1000", "blueprintDisplay": "\"one thousand\" (Stack 10 Hundreds!)", "targetValue": 1000, "chuteCaps": { "hundreds": 10, "tens": 30, "ones": 30 } },
+    { "wave": 6, "level": 3, "standardCode": "math/MA.2.NSO.1.2", "skillId": "g2.math.nso.compose_decompose_1000", "promptType": "jammed-hundreds", "blueprintDisplay": "342 — Hundreds Chute Capped at 2!", "targetValue": 342, "chuteCaps": { "hundreds": 2, "tens": 35, "ones": 30 } },
+    { "wave": 7, "level": 3, "standardCode": "math/MA.2.NSO.1.2", "skillId": "g2.math.nso.compose_decompose_1000", "promptType": "jammed-across-zero", "blueprintDisplay": "405 — Hundreds Chute Capped at 3!", "targetValue": 405, "chuteCaps": { "hundreds": 3, "tens": 35, "ones": 30 } },
+    { "wave": 8, "level": 3, "standardCode": "math/MA.2.NSO.1.2", "skillId": "g2.math.nso.compose_decompose_1000", "promptType": "jammed-tens", "blueprintDisplay": "256 — Tens Chute Capped at 4!", "targetValue": 256, "chuteCaps": { "hundreds": 2, "tens": 4, "ones": 30 } },
+    { "wave": 9, "level": 4, "standardCode": "math/MA.2.NSO.1.1", "skillId": "g2.math.nso.read_write_1000", "promptType": "boss-word", "blueprintDisplay": "\"seven hundred nineteen\"", "targetValue": 719, "chuteCaps": { "hundreds": 10, "tens": 30, "ones": 30 }, "noHints": true },
+    { "wave": 10, "level": 4, "standardCode": "math/MA.2.NSO.1.2", "skillId": "g2.math.nso.compose_decompose_1000", "promptType": "boss-jammed", "blueprintDisplay": "523 — Spire Cap: Max 4 Hundreds!", "targetValue": 523, "chuteCaps": { "hundreds": 4, "tens": 35, "ones": 30 }, "noHints": true }
+  ]
+}

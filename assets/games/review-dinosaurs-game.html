@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GEK Education — Dino Valley Fossil Run (Dinosaurs) Complete Game Art Pack Preview</title>
+<style>
+  :root {
+    --theme-primary: #0F766E;
+    --theme-secondary: #B45309;
+    --theme-accent: #F59E0B;
+    --theme-surface: #FFFFFF;
+    --theme-surface-soft: #F0FDFA;
+    --theme-border: #99F6E4;
+    --theme-text: #134E4A;
+    --theme-text-muted: #475569;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #F1F5F9; color: #134E4A; }
+  header { background: #134E4A; color: #F8FAFC; padding: 16px 24px; }
+  header h1 { margin: 0 0 4px; font-size: 1.2rem; }
+  header p { margin: 0; color: #99F6E4; font-size: 0.9rem; }
+  main { max-width: 1200px; margin: 22px auto 60px; padding: 0 18px; display: grid; gap: 22px; }
+  section { background: #FFF; border: 1px solid #CBD5E1; border-radius: 16px; padding: 20px; }
+  h2 { margin: 0 0 14px; font-size: 1.1rem; }
+  .notice { background: #ECFDF5; border: 1px solid #10B981; color: #065F46; padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: #F0FDFA; border: 1px solid #99F6E4; }
+  .toolbar button { font: inherit; font-weight: 600; font-size: 0.875rem; padding: 7px 14px; border-radius: 8px; border: 1px solid #0F766E; background: #0F766E; color: #FFF; cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: #134E4A; border-color: #134E4A; }
+  .anim-preview { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #CBD5E1; background-color: #E2E8F0; background-image: linear-gradient(45deg, #F8FAFC 25%, transparent 25%), linear-gradient(-45deg, #F8FAFC 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #F8FAFC 75%), linear-gradient(-45deg, transparent 75%, #F8FAFC 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+  .anim-preview img { width: 88px; height: 88px; object-fit: contain; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+  .card { border: 1px solid #CBD5E1; border-radius: 12px; overflow: hidden; background: #FFF; }
+  .card img.scene { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .dual { display: grid; grid-template-columns: 1fr 1fr; }
+  .box { height: 190px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .box.light {
+    background-color: #E2E8F0;
+    background-image: linear-gradient(45deg, #F8FAFC 25%, transparent 25%), linear-gradient(-45deg, #F8FAFC 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #F8FAFC 75%), linear-gradient(-45deg, transparent 75%, #F8FAFC 75%);
+    background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .box.dark { background: #0F172A; }
+  .box img { max-width: 100%; max-height: 170px; object-fit: contain; }
+  .cap { padding: 10px 12px; font-size: 0.85rem; border-top: 1px solid #E2E8F0; }
+  .cap strong { display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dino Valley Fossil Run — Dinosaurs Game Art Pack (Draft v1 · All 12 Assets Complete)</h1>
+  <p>Dev-only local preview · Excluded from publishing · Draft ready for parent visual review (no runtime release implied)</p>
+</header>
+<main>
+  <div class="notice">
+    <strong>Complete (12 of 12 assets sealed in <code>dinosaurs/v1/game.json</code>):</strong> All 3 Dino Valley stage backdrops, all 3 Trixie the baby triceratops action poses (empty front paws, opposite-stride run), all 3 Gus the Friendly Geyser-Boulder boss poses, and all 3 custom SVGs are QA-verified on light and dark surfaces.
+  </div>
+
+  <section>
+    <h2>1. Three-Stage Gameplay Backdrops (1600×900 WebP)</h2>
+    <div class="grid-3">
+      <div class="card"><img class="scene" src="dinosaurs/v1/stage-1.webp" alt="Stage 1 Fern Camp" /><div class="cap"><strong>Stage 1 — Sunlit Fern Discovery Camp</strong><code>dinosaurs/v1/stage-1.webp</code></div></div>
+      <div class="card"><img class="scene" src="dinosaurs/v1/stage-2.webp" alt="Stage 2 Canyon Ridge" /><div class="cap"><strong>Stage 2 — Amber Canyon Ridge</strong><code>dinosaurs/v1/stage-2.webp</code></div></div>
+      <div class="card"><img class="scene" src="dinosaurs/v1/stage-3-boss.webp" alt="Stage 3 Geyser Basin" /><div class="cap"><strong>Stage 3 — Golden Geyser Basin</strong><code>dinosaurs/v1/stage-3-boss.webp</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Trixie the Baby Triceratops Action Sprites (512×512 RGBA — Empty Paws, Light &amp; Dark Check)</h2>
+    <div class="toolbar">
+      <button id="toggle-run" type="button" aria-pressed="false">Play 2-frame stride preview</button>
+      <div class="anim-preview"><img id="run-frame" src="dinosaurs/v1/guide-move-1.png" alt="Trixie stride cycle preview" /></div>
+      <span style="font-size:0.85rem;color:#475569;">96px game-scale opposite-stride check · animation starts only when requested</span>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="dual"><div class="box light"><img src="dinosaurs/v1/guide-move-1.png" alt="Trixie move 1" /></div><div class="box dark"><img src="dinosaurs/v1/guide-move-1.png" alt="Trixie move 1 dark" /></div></div><div class="cap"><strong>Move Frame 1 (Stride A)</strong><code>dinosaurs/v1/guide-move-1.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="dinosaurs/v1/guide-move-2.png" alt="Trixie move 2" /></div><div class="box dark"><img src="dinosaurs/v1/guide-move-2.png" alt="Trixie move 2 dark" /></div></div><div class="cap"><strong>Move Frame 2 (Opposite Stride B)</strong><code>dinosaurs/v1/guide-move-2.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="dinosaurs/v1/guide-dash.png" alt="Trixie dash" /></div><div class="box dark"><img src="dinosaurs/v1/guide-dash.png" alt="Trixie dash dark" /></div></div><div class="cap"><strong>Dino-Hop Fossil Bound</strong><code>dinosaurs/v1/guide-dash.png</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Gus the Rumbling Geyser-Boulder Boss (512×512 RGBA — Light &amp; Dark Check)</h2>
+    <div class="grid-3">
+      <div class="card"><div class="dual"><div class="box light"><img src="dinosaurs/v1/boss-idle.png" alt="Gus idle" /></div><div class="box dark"><img src="dinosaurs/v1/boss-idle.png" alt="Gus idle dark" /></div></div><div class="cap"><strong>Boss Idle (Bobbing Geyser Cushion)</strong><code>dinosaurs/v1/boss-idle.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="dinosaurs/v1/boss-hit.png" alt="Gus hit" /></div><div class="box dark"><img src="dinosaurs/v1/boss-hit.png" alt="Gus hit dark" /></div></div><div class="cap"><strong>Boss Hit (Popped-Hat Bubble Splash)</strong><code>dinosaurs/v1/boss-hit.png</code></div></div>
+      <div class="card"><div class="dual"><div class="box light"><img src="dinosaurs/v1/boss-victory.png" alt="Gus victory" /></div><div class="box dark"><img src="dinosaurs/v1/boss-victory.png" alt="Gus victory dark" /></div></div><div class="cap"><strong>Boss Victory (2-Arm Rainbow Mist Finale)</strong><code>dinosaurs/v1/boss-victory.png</code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Dino Valley Props &amp; Shared Arcade HUD SVGs</h2>
+    <div class="grid-5">
+      <div class="card"><div class="box light"><img src="dinosaurs/v1/carrier.svg" alt="Fossil Tablet Carrier" /></div><div class="cap"><strong>Fossil Tablet Carrier</strong><code>dinosaurs/v1/carrier.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="dinosaurs/v1/obstacle.svg" alt="Geyser Puff Obstacle" /></div><div class="cap"><strong>Geyser Puff Obstacle</strong><code>dinosaurs/v1/obstacle.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="dinosaurs/v1/trophy-badge.svg" alt="Ammonite Champion Trophy" /></div><div class="cap"><strong>Stage 3 Trophy</strong><code>dinosaurs/v1/trophy-badge.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/catcher-scoop.svg" alt="Catcher scoop" /></div><div class="cap"><strong>Shared Catcher Scoop</strong><code>shared/v1/catcher-scoop.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/peak-burst.svg" alt="Peak burst" /></div><div class="cap"><strong>Shared Peak Burst</strong><code>shared/v1/peak-burst.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/combo-badge.svg" alt="Combo badge" /></div><div class="cap"><strong>Shared Combo Badge</strong><code>shared/v1/combo-badge.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/boss-meter-frame.svg" alt="Boss meter" /></div><div class="cap"><strong>Shared 8-Segment Meter</strong><code>shared/v1/boss-meter-frame.svg</code></div></div>
+      <div class="card"><div class="box light"><img src="shared/v1/wave-pace-bar.svg" alt="Wave pace bar" /></div><div class="cap"><strong>Shared Wave Pace Bar</strong><code>shared/v1/wave-pace-bar.svg</code></div></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const btn = document.getElementById('toggle-run');
+  const img = document.getElementById('run-frame');
+  const frames = ['dinosaurs/v1/guide-move-1.png', 'dinosaurs/v1/guide-move-2.png'];
+  let idx = 0, timer = null;
+  btn.addEventListener('click', () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = 'Play 2-frame stride preview';
+      img.src = frames[0];
+    } else {
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = 'Stop 2-frame stride preview';
+      timer = setInterval(() => {
+        idx = 1 - idx;
+        img.src = frames[idx];
+      }, 220);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l04",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 4,
+  "title": "Keep It Private",
+  "skillId": "g1.computer-science.ti.personal_details",
+  "standard": "computer-science/SC.1.TI.2.1",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.3"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can explain why personal details should stay private."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Private details can tell who you are, where to find you or how to contact you. Little clues can fit together. A uniform and a street sign can give a place away."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Leave real details out of work you show. Stop and ask a trusted adult if anyone wants them. Made-up stories can use pretend places."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper draws a pretend town. A photo of a real door could show the house number."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Beeper uses a drawing of a cloud house instead. Nobody can use that drawing to find a real door."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which private number on a team sign would help someone pick out a home on a known street?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A real phone number"
+          },
+          {
+            "id": "o2",
+            "label": "A real house number"
+          },
+          {
+            "id": "o3",
+            "label": "A made-up star frog"
+          }
+        ]
+      },
+      "hint": "Think about what each clue lets a stranger do."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Which private detail on a team sign could let a stranger ring a child’s phone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up star frog"
+          },
+          {
+            "id": "o2",
+            "label": "A real phone number"
+          },
+          {
+            "id": "o3",
+            "label": "A real house number"
+          }
+        ]
+      },
+      "hint": "Think about what each clue lets a stranger do."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Which detail adds a pretend character to a team sign without giving a personal fact?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up star frog"
+          },
+          {
+            "id": "o2",
+            "label": "A real house number"
+          },
+          {
+            "id": "o3",
+            "label": "A real phone number"
+          }
+        ]
+      },
+      "hint": "Think about what each clue lets a stranger do."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "A club poster prints a child’s first and last names together. What does a reader learn directly?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Find a home"
+          },
+          {
+            "id": "o2",
+            "label": "Call someone"
+          },
+          {
+            "id": "o3",
+            "label": "Learn a full name"
+          }
+        ]
+      },
+      "hint": "Think about what each clue lets a stranger do."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A club poster lists a real phone number. What could a stranger do by dialing it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Call someone"
+          },
+          {
+            "id": "o2",
+            "label": "Learn a full name"
+          },
+          {
+            "id": "o3",
+            "label": "Find a home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "A club poster shows a real home address. What might a stranger do with that address?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Learn a full name"
+          },
+          {
+            "id": "o2",
+            "label": "Call someone"
+          },
+          {
+            "id": "o3",
+            "label": "Find a home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Which private number on a club poster would help someone pick out a home on a known street?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up moon cat"
+          },
+          {
+            "id": "o2",
+            "label": "A real house number"
+          },
+          {
+            "id": "o3",
+            "label": "A real phone number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A team sign shows a real home address. What might a stranger do with that address?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Call someone"
+          },
+          {
+            "id": "o2",
+            "label": "Learn a full name"
+          },
+          {
+            "id": "o3",
+            "label": "Find a home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Which private detail on a club poster could let a stranger ring a child’s phone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A made-up moon cat"
+          },
+          {
+            "id": "o2",
+            "label": "A real house number"
+          },
+          {
+            "id": "o3",
+            "label": "A real phone number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which detail adds a pretend character to a club poster without giving a personal fact?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A real house number"
+          },
+          {
+            "id": "o2",
+            "label": "A made-up moon cat"
+          },
+          {
+            "id": "o3",
+            "label": "A real phone number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "A team sign lists a real phone number. What could a stranger do by dialing it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Call someone"
+          },
+          {
+            "id": "o2",
+            "label": "Find a home"
+          },
+          {
+            "id": "o3",
+            "label": "Learn a full name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "A team sign prints a child’s first and last names together. What does a reader learn directly?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Learn a full name"
+          },
+          {
+            "id": "o2",
+            "label": "Call someone"
+          },
+          {
+            "id": "o3",
+            "label": "Find a home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Draw a pretend club card. Leave out two kinds of real information. Tell how someone might use each and whom you could ask for help.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l04-1",
+      "type": "choose-one",
+      "prompt": "Paz puts a real email address on a poster. What does it give readers?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pretend detail"
+          },
+          {
+            "id": "o2",
+            "label": "A clue to where they live"
+          },
+          {
+            "id": "o3",
+            "label": "A way to reach someone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-2",
+      "type": "choose-one",
+      "prompt": "Paz draws a fox living on a star on a poster. What sort of detail is the star home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A way to reach someone"
+          },
+          {
+            "id": "o2",
+            "label": "A pretend detail"
+          },
+          {
+            "id": "o3",
+            "label": "A clue to where they live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-3",
+      "type": "choose-one",
+      "prompt": "Paz draws a real street and house number on a poster. What might the drawing give away?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A clue to where they live"
+          },
+          {
+            "id": "o2",
+            "label": "A pretend detail"
+          },
+          {
+            "id": "o3",
+            "label": "A way to reach someone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-4",
+      "type": "choose-one",
+      "prompt": "After hiding all private details, Paz wants to keep a picture of a toy fox on the poster. What fits the goal?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave the toy"
+          },
+          {
+            "id": "o2",
+            "label": "Cover the badge"
+          },
+          {
+            "id": "o3",
+            "label": "Remove the street sign"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-5",
+      "type": "choose-one",
+      "prompt": "A poster shows a toy fox beside a school ID. How can Paz hide the student code?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leave the toy"
+          },
+          {
+            "id": "o2",
+            "label": "Cover the badge"
+          },
+          {
+            "id": "o3",
+            "label": "Remove the street sign"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-6",
+      "type": "choose-one",
+      "prompt": "A poster shows a toy fox under a sign with the home street name. How can Paz hide the location clue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cover the badge"
+          },
+          {
+            "id": "o2",
+            "label": "Leave the toy"
+          },
+          {
+            "id": "o3",
+            "label": "Remove the street sign"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-7",
+      "type": "choose-one",
+      "prompt": "Which details on Paz’s poster need privacy? First a real address, second a made-up fox.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both details"
+          },
+          {
+            "id": "o2",
+            "label": "Only the second"
+          },
+          {
+            "id": "o3",
+            "label": "Only the first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-8",
+      "type": "choose-one",
+      "prompt": "Which details on Paz’s poster need privacy? First a pretend fox, second a real phone number.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the second"
+          },
+          {
+            "id": "o2",
+            "label": "Only the first"
+          },
+          {
+            "id": "o3",
+            "label": "Both details"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-9",
+      "type": "choose-one",
+      "prompt": "Which details on Paz’s poster need privacy? First a real number for calls, second a real school ID.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the second"
+          },
+          {
+            "id": "o2",
+            "label": "Only the first"
+          },
+          {
+            "id": "o3",
+            "label": "Both details"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-10",
+      "type": "choose-one",
+      "prompt": "Someone Paz has never met asks for a birthday after seeing the poster. How should we describe that unknown person?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A stranger"
+          },
+          {
+            "id": "o2",
+            "label": "A trusted adult"
+          },
+          {
+            "id": "o3",
+            "label": "A pretend character"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-11",
+      "type": "choose-one",
+      "prompt": "In the poster, a talking fox walks on the moon. Who is the fox?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A stranger"
+          },
+          {
+            "id": "o2",
+            "label": "A pretend character"
+          },
+          {
+            "id": "o3",
+            "label": "A trusted adult"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-12",
+      "type": "choose-one",
+      "prompt": "Paz is unsure about sharing a poster. Who can check it with Paz before it leaves home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A stranger"
+          },
+          {
+            "id": "o2",
+            "label": "A trusted adult"
+          },
+          {
+            "id": "o3",
+            "label": "A pretend character"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-13",
+      "type": "choose-one",
+      "prompt": "Uma draws a real street and house number on a comic. What might the drawing give away?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A pretend detail"
+          },
+          {
+            "id": "o2",
+            "label": "A way to reach someone"
+          },
+          {
+            "id": "o3",
+            "label": "A clue to where they live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-14",
+      "type": "choose-one",
+      "prompt": "Uma puts a real email address on a comic. What does it give readers?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A clue to where they live"
+          },
+          {
+            "id": "o2",
+            "label": "A way to reach someone"
+          },
+          {
+            "id": "o3",
+            "label": "A pretend detail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-15",
+      "type": "choose-one",
+      "prompt": "Uma draws a bear living on a star on a comic. What sort of detail is the star home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A clue to where they live"
+          },
+          {
+            "id": "o2",
+            "label": "A pretend detail"
+          },
+          {
+            "id": "o3",
+            "label": "A way to reach someone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-16",
+      "type": "choose-one",
+      "prompt": "After hiding all private details, Uma wants to keep a picture of a toy bear on the comic. What fits the goal?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cover the badge"
+          },
+          {
+            "id": "o2",
+            "label": "Remove the street sign"
+          },
+          {
+            "id": "o3",
+            "label": "Leave the toy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-17",
+      "type": "choose-one",
+      "prompt": "A comic shows a toy bear under a sign with the home street name. How can Uma hide the location clue?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Remove the street sign"
+          },
+          {
+            "id": "o2",
+            "label": "Leave the toy"
+          },
+          {
+            "id": "o3",
+            "label": "Cover the badge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-18",
+      "type": "choose-one",
+      "prompt": "A comic shows a toy bear beside a school ID. How can Uma hide the student code?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cover the badge"
+          },
+          {
+            "id": "o2",
+            "label": "Remove the street sign"
+          },
+          {
+            "id": "o3",
+            "label": "Leave the toy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-19",
+      "type": "choose-one",
+      "prompt": "Which details on Uma’s comic need privacy? First a real address, second a made-up bear.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both details"
+          },
+          {
+            "id": "o2",
+            "label": "Only the second"
+          },
+          {
+            "id": "o3",
+            "label": "Only the first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-20",
+      "type": "choose-one",
+      "prompt": "Which details on Uma’s comic need privacy? First a real number for calls, second a real school ID.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the first"
+          },
+          {
+            "id": "o2",
+            "label": "Both details"
+          },
+          {
+            "id": "o3",
+            "label": "Only the second"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-21",
+      "type": "choose-one",
+      "prompt": "Which details on Uma’s comic need privacy? First a pretend bear, second a real phone number.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only the second"
+          },
+          {
+            "id": "o2",
+            "label": "Both details"
+          },
+          {
+            "id": "o3",
+            "label": "Only the first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-22",
+      "type": "choose-one",
+      "prompt": "In the comic, a talking bear walks on the moon. Who is the bear?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A trusted adult"
+          },
+          {
+            "id": "o2",
+            "label": "A stranger"
+          },
+          {
+            "id": "o3",
+            "label": "A pretend character"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-23",
+      "type": "choose-one",
+      "prompt": "Uma is unsure about sharing a comic. Who can check it with Uma before it leaves home?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A trusted adult"
+          },
+          {
+            "id": "o2",
+            "label": "A pretend character"
+          },
+          {
+            "id": "o3",
+            "label": "A stranger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l04-24",
+      "type": "choose-one",
+      "prompt": "Someone Uma has never met asks for a birthday after seeing the comic. How should we describe that unknown person?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A trusted adult"
+          },
+          {
+            "id": "o2",
+            "label": "A stranger"
+          },
+          {
+            "id": "o3",
+            "label": "A pretend character"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l04-1",
+      "check-m1-l04-2",
+      "check-m1-l04-3",
+      "check-m1-l04-4",
+      "check-m1-l04-5",
+      "check-m1-l04-6"
+    ],
+    "try-b": [
+      "check-m1-l04-7",
+      "check-m1-l04-8",
+      "check-m1-l04-9",
+      "check-m1-l04-10",
+      "check-m1-l04-11",
+      "check-m1-l04-12"
+    ],
+    "try-c": [
+      "check-m1-l04-13",
+      "check-m1-l04-14",
+      "check-m1-l04-15",
+      "check-m1-l04-16",
+      "check-m1-l04-17",
+      "check-m1-l04-18"
+    ],
+    "try-d": [
+      "check-m1-l04-19",
+      "check-m1-l04-20",
+      "check-m1-l04-21",
+      "check-m1-l04-22",
+      "check-m1-l04-23",
+      "check-m1-l04-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

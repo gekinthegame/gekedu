@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="skybridge-drone-top.png" type="image/png" />
+  <title>Skybridge Drone Drop — Grade 2 Addition, Subtraction &amp; Story Problems (MA.2.NSO.2.3
+    / AR.1.1 / NSO.2.4)</title>
+  <style>
+    :root {
+      --theme-primary: #1D4ED8;
+      --theme-secondary: #0E7490;
+      --theme-accent: #F59E0B;
+      --theme-text: #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      background: #070B14;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .arcade-bar {
+      min-height: 50px;
+      height: auto;
+      background: #0F172A;
+      border-bottom: 2px solid #1E293B;
+      padding: 6px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-tag {
+      background: #0284C7;
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-btn {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-btn:hover {
+      background: #334155;
+      border-color: #94A3B8;
+    }
+
+    .bar-btn:focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    .bar-btn-accent {
+      background: #F59E0B;
+      color: #0F172A;
+      border-color: #FDE68A;
+    }
+
+    .bar-btn-accent:hover {
+      background: #FBBF24;
+    }
+
+    .bar-btn-switch {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #93C5FD;
+    }
+
+    .bar-btn-calm-on {
+      background: #0F766E;
+      color: #FFFFFF;
+      border-color: #5EEAD4;
+    }
+
+    .viewport-wrap {
+      max-width: 1240px;
+      margin: 10px auto 14px;
+      padding: 0 12px;
+      position: relative;
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 82px);
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #38BDF8;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #0F172A;
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .calm-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 18px;
+      overflow-y: auto;
+      color: #0F172A;
+      z-index: 18;
+    }
+
+    .calm-overlay.active {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .calm-card {
+      background: #FFFFFF;
+      border: 3px solid #38BDF8;
+      border-radius: 16px;
+      padding: 20px 24px;
+      max-width: 760px;
+      width: 100%;
+      margin: auto;
+    }
+
+    @media (max-width: 900px),
+    (max-height: 700px) {
+      .canvas-frame.calm-open {
+        aspect-ratio: auto;
+        max-height: none;
+        min-height: 440px;
+        overflow: visible;
+      }
+
+      .canvas-frame.calm-open canvas#gameCanvas {
+        display: none;
+      }
+
+      .canvas-frame.calm-open .calm-overlay.active {
+        position: relative;
+        inset: auto;
+        padding: 12px;
+        overflow-y: visible;
+      }
+
+      .canvas-frame.calm-open .calm-card {
+        margin: 0 auto;
+        padding: 16px;
+      }
+    }
+
+    .calm-btn {
+      border: 2px solid #0F172A;
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calm-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .calm-btn-primary {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1E3A8A;
+    }
+
+    .calm-btn-launch {
+      background: #F59E0B;
+      color: #0F172A;
+      border-color: #92400E;
+      font-size: 16px;
+      padding: 10px 20px;
+    }
+
+    .drawer-wrap {
+      max-width: 1240px;
+      margin: 0 auto 36px;
+      padding: 0 12px;
+    }
+
+    details.parent-drawer {
+      background: #0F172A;
+      border: 1.5px solid #1E293B;
+      border-radius: 12px;
+      padding: 10px 16px;
+      color: #CBD5E1;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    details.parent-drawer summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: #93C5FD;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 820px) {
+      .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    pre.log-pre {
+      background: #020617;
+      color: #6EE7B7;
+      padding: 10px;
+      border-radius: 8px;
+      max-height: 200px;
+      overflow: auto;
+      font-size: 11.5px;
+      margin: 6px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Bird's-Eye 2D Drone</span>
+      <span>Skybridge Drone Drop</span>
+    </div>
+    <div class="bar-actions">
+      <a class="bar-btn bar-btn-switch" href="../../../playable-games/play-skybridge-number-forge.html">&#127939; Game #2: Side-Scroller</a>
+      <a class="bar-btn" style="background:#0D9488;border-color:#5EEAD4;"
+        href="../../../playable-games/play-skybridge-blimp-defense.html">&#128760; Game #3: UFO Skyline Defense</a>
+      <label for="lessonSelect" style="font-size:12px;color:#FDE047;font-weight:800;">Lesson:</label>
+      <select id="lessonSelect" class="bar-btn" style="padding:5px 8px;background:#1E3A8A;border-color:#93C5FD;">
+        <option value="0">M2-L01: Add &amp; Sub &le; 100 (W1&ndash;W3)</option>
+        <option value="3">M2-L04: 1- &amp; 2-Step Stories &le; 100 (W4&ndash;W6)</option>
+        <option value="6">M2-L05: 3-Digit Add &amp; Sub &le; 1,000 (W7&ndash;W10)</option>
+      </select>
+      <label for="waveSelect" style="font-size:12px;color:#94A3B8;font-weight:700;">Wave:</label>
+      <select id="waveSelect" class="bar-btn" style="padding:5px 8px;"></select>
+      <button type="button" class="bar-btn" id="newNumbersBtn"
+        style="background:#0284C7;border-color:#BAE6FD;">&#127922; New Numbers</button>
+      <button type="button" class="bar-btn" id="mathBossBtn"
+        style="background:#7C3AED;border-color:#DDD6FE;">&#9889; Math + Boss</button>
+      <button type="button" class="bar-btn" id="arcadeBossBtn"
+        style="background:#E11D48;border-color:#FDA4AF;">&#127918; Arcade Boss</button>
+      <button type="button" class="bar-btn" id="sfxBtn">&#128266; Sound: ON</button>
+      <button type="button" class="bar-btn" id="calmBtn">&#127807; Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="fullscreenBtn">&#9974; Fullscreen</button>
+      <a class="bar-btn bar-btn-accent" href="quarry-seawall-worksheets-studio.html">&#128221; Worksheets &amp;
+        Print</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="canvas-frame" id="canvasFrame">
+      <canvas id="gameCanvas" width="1280" height="720"
+        aria-label="Quarry Sandbag Bird's-Eye Drone and Harbor Sea-Wall Defense 60-FPS arcade game canvas"></canvas>
+
+      <div class="calm-overlay" id="calmOverlay" role="region" aria-label="Turn-Based Calm Mode">
+        <div class="calm-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span
+              style="background:#CCFBF1;color:#115E59;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;">Turn-Based
+              Calm Mode · No Timers or Motion</span>
+            <span id="calmStdBadge" style="font-size:12.5px;font-weight:800;color:#1E3A8A;">Wave 1/10 ·
+              math/MA.2.NSO.2.3</span>
+          </div>
+          <h2 id="calmBpTitle" style="margin:10px 0 4px;font-size:24px;color:#1D4ED8;">Sea-Wall Order: 36 + 28 Sandbags
+          </h2>
+          <p id="calmRuleText" style="margin:0 0 12px;font-size:14px;color:#475569;font-weight:700;">West Pier needs 36
+            bags &amp; East Steps need 28 bags (6 + 8 makes a new 10!)</p>
+
+          <div style="background:#F0F7FF;border:2px solid #93C5FD;border-radius:12px;padding:14px;margin-bottom:12px;">
+            <div id="calmCountsLabel" style="font-weight:900;font-size:20px;color:#0F172A;margin-bottom:6px;">Seawall
+              Total: 0 &mdash; 100s Levee: 0 &middot; 10s Levee: 0 &middot; 1s Levee: 0</div>
+            <div id="calmUnbundleTip"
+              style="font-size:13px;font-weight:700;color:#92400E;background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:8px;padding:6px 10px;margin-bottom:10px;">
+              &#128225; Leo's Unbundle Tip: Starting sandbags are already built on the seawall! Use + to add bags,
+              &minus; to remove bags, and click &#9986; Unbundle 100 &rarr; 10 Bundles or &#9986; Unbundle 10 &rarr; 10
+              Bags whenever you need smaller pieces to subtract.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="calm-btn calm-btn-primary" id="calmHPlusBtn">+100 Pallet</button>
+              <button type="button" class="calm-btn" id="calmHMinusBtn">-100</button>
+              <button type="button" class="calm-btn calm-btn-primary" id="calmTPlusBtn">+10 Bundle</button>
+              <button type="button" class="calm-btn" id="calmTMinusBtn">-10</button>
+              <button type="button" class="calm-btn calm-btn-primary" id="calmOPlusBtn">+1 Sandbag</button>
+              <button type="button" class="calm-btn" id="calmOMinusBtn">-1</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button type="button" class="calm-btn" id="calmSplit100Btn">&#9986; Unbundle 100 &rarr; 10
+                Bundles</button>
+              <button type="button" class="calm-btn" id="calmBundle10Btn">Strap 10 Bundles &rarr; 100 Pallet</button>
+              <button type="button" class="calm-btn" id="calmSplit10Btn">&#9986; Unbundle 10 &rarr; 10 Bags</button>
+              <button type="button" class="calm-btn" id="calmBundle1Btn">Strap 10 Bags &rarr; 10 Bundle</button>
+              <button type="button" class="calm-btn" id="calmClearBtn">Reset Wall</button>
+              <button type="button" class="calm-btn" id="calmNewNumbersBtn"
+                style="background:#E0F2FE;border-color:#0284C7;color:#0369A1;">&#127922; New Numbers</button>
+              <button type="button" class="calm-btn" id="calmBossBtn"
+                style="background:#F3E8FF;border-color:#7C3AED;color:#5B21B6;">&#9889; Boss Shield</button>
+              <button type="button" class="calm-btn calm-btn-launch" id="calmSubmitBtn">&#127754; Seal
+                Floodgate!</button>
+              <button type="button" class="calm-btn calm-btn-primary" id="calmRestartBtn" style="display:none;">&#8634;
+                Play Again from Wave 1</button>
+            </div>
+          </div>
+
+          <div id="calmGateBox"
+            style="display:none;background:#FFFBEB;border:2px solid #D97006;border-radius:12px;padding:12px;margin-bottom:10px;">
+          </div>
+          <div id="calmMsg" style="font-weight:800;font-size:14px;color:#1E3A8A;" role="status">Leo @ HQ: Stack Quarry
+            sandbags at your own pace to hold back Super Surge!</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="drawer-wrap">
+    <details class="parent-drawer">
+      <summary>&#128269; Parent Approval Game Sheet, Skybridge Drone Drop Controls &amp; Local Prototype Attempt
+        Inspector</summary>
+      <div class="drawer-grid">
+        <div>
+          <p style="margin:4px 0;"><strong>Story, Pre-Built Seawall &amp; Bird's-Eye 2D Drone Controls:</strong> Nova is
+            off across Skybridge City fighting other bad guys, so <strong>Leo @ HQ</strong> radios directly to
+            <strong>you</strong> at the Quarry Sky-Drone controls! Each wave starts with the initial sandbag pile
+            <strong>already built on the seawall</strong> so you physically <strong>add</strong> new bags from the
+            <strong>Quarry Sandbag Delivery Truck</strong> conveyor (<code>+</code>) or <strong>remove</strong> bags
+            into the <strong>Quarry Dump Truck</strong> bed (<code>&minus;</code>) while dodging <strong>Super
+              Surge</strong>! Fly your Sky-Drone in 2D with Mouse/Touch (or <code>WASD</code> /
+            <code>Arrow Keys</code>), <strong>Left-Click / Tap / Space</strong> over the conveyor or a Seawall Levee to
+            pick up <strong>100-Sandbag Pallets</strong>, <strong>10-Sandbag Bundles</strong>, or <strong>Single
+              Sandbags</strong>, and fly directly over the matching trench (<code>100</code> &rarr; <strong>100-Pallet
+              Levee</strong>, <code>10</code> &rarr; <strong>10-Bundle Levee</strong>, <code>1</code> &rarr;
+            <strong>1-Sandbag Levee</strong>) to drop them in. <strong>How to Unbundle (Leo's Guide):</strong> Pick up
+            any <code>[100]</code> Pallet or <code>[10]</code> Bundle, fly over the <strong>Unbundle Work
+              Station</strong> with crew workers in the center of the beach, and <strong>Click / Tap / Press
+              Space</strong> to split
+            <code>100 &rarr; ten 10-Bundles</code> or <code>10 &rarr; ten 1-Sandbags</code> (unbundling happens only
+            when dropping bags at the Unbundle Work Station; press <code>Right-Click</code> / <code>[E]</code> /
+            <code>Shift</code> anytime in flight for a <strong>Drone Evasive Maneuver</strong> to dodge Super Surge!),
+            then fly onto the
+            <strong>Floodgate Command Station Landing Pad</strong> to block the storm surge, chase and collect the
+            matching moving <strong>Golden
+              Sky-Ring</strong> target, and face <strong>Super Surge</strong> in a two-stage end-of-lesson
+            <strong>Harbor Boss Battle</strong> (<strong>Stage 1:</strong> lock 4 Golden Beacon Turbines; <strong>Stage
+              2 — 5-Bar Pure Arcade Boss:</strong> hold <code>Left-Click / Space</code> for rapid <strong>Solar
+              Bolts</strong>, press <code>Right-Click / [E]</code> to barrel-roll &amp; fire a <strong>Prismatic Solar
+              Beam</strong>, catch <strong>3X Sun-Star Powerups</strong>, and trigger recharging <strong>Corner
+              Sun-Turbines</strong> while dodging horizontal &amp; vertical cross-squalls and ricocheting whirlwinds to
+            clear all <strong>5 Stacked Life Bars</strong> — <code>200 / 275 / 350</code> Gale HP — before losing all 10
+            Shields, which resets the Arcade Boss)!
+          </p>
+          <p style="margin:6px 0;"><strong>Dedicated Lesson-Aligned Dynamic Questions (<code>D21</code>):</strong> Just
+            like Skybridge Side-Scroller, every session, replay, and <strong>&#127922; New Numbers</strong> roll
+            generates fresh questions and shuffled Golden Sky-Ring choices strictly adhering to each Quarry Seawall
+            lesson and Florida Grade 2 benchmark: <strong>M2-L01</strong> (<code>math/MA.2.NSO.2.3</code>, Waves
+            1&ndash;3: 2-digit addition with ones bundling, subtracting from <code>100</code> across zero, and 2-digit
+            regrouping subtraction with inverse addition checks, all &le; 100), <strong>M2-L04</strong>
+            (<code>math/MA.2.AR.1.1</code>, Waves 4&ndash;6 — <strong>Harbor Twin-Piers &amp; Rescue Boat
+              Dispatch</strong>: the stage evolves into the Harbor Marina with a boardwalk <strong>Harbor Supply
+              Truck</strong>, a moored <strong>Harbor Cargo Boat</strong> in the bay for returned bags, side-by-side
+            <strong>Comparison Piers</strong> with live tape-diagram bars, and live
+            <strong>2-Step Story Events</strong> where completing Step 1 on North Pier summons the <strong>Coastal
+              Rescue Boat</strong> to Pier B so you physically transfer Step 2's sandbags onto the boat, all &le; 100),
+            and <strong>M2-L05</strong>
+            (<code>math/MA.2.NSO.2.4</code>, Waves 7&ndash;10 — <strong>Outer Harbor Mega-Dam &amp; Twin Sailing Cargo
+              Ships</strong>: escalates out to open stormy sea with <strong>Twin Sailing Cargo Freighters</strong>
+            replacing the boardwalk conveyor, <strong>3 Hydraulic Mega-Dam Floodgates</strong> that live
+            <strong>auto-bundle 10 ones &rarr; 10-Bundle &amp; 10 tens &rarr; 100-Pallet</strong> on 3-digit addition,
+            an <strong>Offshore Return Crane Ship</strong> for two-place unbundling subtraction within 1,000, and
+            sweeping <strong>Outer-Sea Tidal Gust Lanes</strong> to barrel-roll evade). Companion Quarry Seawall lessons
+            &amp; printables: <a
+              style="color:#FBBF24;" href="quarry-seawall-worksheets-studio.html">Interactive Worksheets Studio</a> · <a
+              style="color:#FBBF24;"
+              href="../../../content/worksheets/grade-2/math/m2-l01-ma-2-nso-2-3/v1/student-comic-print.html"
+              target="_blank">M2-L01 Comic</a> · <a style="color:#FBBF24;"
+              href="../../../content/worksheets/grade-2/math/m2-l01-ma-2-nso-2-3/v1/student-print.html"
+              target="_blank">M2-L01 B&amp;W</a> · <a style="color:#FBBF24;"
+              href="../../../content/worksheets/grade-2/math/m2-l04-ma-2-ar-1-1/v1/student-comic-print.html"
+              target="_blank">M2-L04 Comic</a> · <a style="color:#FBBF24;"
+              href="../../../content/worksheets/grade-2/math/m2-l04-ma-2-ar-1-1/v1/student-print.html"
+              target="_blank">M2-L04 B&amp;W</a> · <a style="color:#FBBF24;"
+              href="../../../content/worksheets/grade-2/math/m2-l05-ma-2-nso-2-4/v1/student-comic-print.html"
+              target="_blank">M2-L05 Comic</a> · <a style="color:#FBBF24;"
+              href="../../../content/worksheets/grade-2/math/m2-l05-ma-2-nso-2-4/v1/student-print.html"
+              target="_blank">M2-L05 B&amp;W</a>. <em>(Standalone prototype preview: server-only assessment keys and
+              persistent grading remain host integration work.)</em></p>
+        </div>
+        <div>
+          <strong>Local Prototype Attempt Log (Latest 10 — In-Memory Preview Inspector):</strong>
+          <pre class="log-pre" id="graderLog">[]</pre>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <script src="./skybridge-crane-conveyor.js"></script>
+</body>
+
+</html>

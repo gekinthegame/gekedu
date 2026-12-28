@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../assets/previews/first-slice/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giggle Grove Four-Colors: Word Shedding — Grade 2 Reading Card Game</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; background: #140F2D; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+    .arcade-bar {
+      min-height: 52px; background: #1F1845; border-bottom: 2px solid #4338CA;
+      padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .brand-tag { background: #34D399; color: #06281E; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .bar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .bar-btn {
+      background: #2D2463; color: #F8FAFC; border: 1.5px solid #6366F1; border-radius: 8px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .bar-btn:hover { background: #3D3185; }
+    .bar-btn:focus-visible { outline: 3px solid #FBBF24; outline-offset: 2px; }
+    .bar-btn-calm-on { background: #0F766E; border-color: #5EEAD4; }
+    .bar-btn-active { background: #FBBF24; color: #140F2D; border-color: #FDE68A; }
+    .viewport-wrap { max-width: 1240px; margin: 8px auto 12px; padding: 0 12px; }
+    .stage {
+      position: relative; width: 100%; min-height: 580px; border-radius: 16px; overflow: hidden;
+      border: 3px solid #34D399; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      background: #140F2D url('../../themes/monsters/v1/backdrop.webp') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
+    }
+    .stage::before { content: ''; position: absolute; inset: 0; background: rgba(15, 12, 36, 0.72); pointer-events: none; }
+    .stage.calm { background-image: none; background-color: #0F172A; }
+    .stage > * { position: relative; z-index: 1; }
+    .top-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .guide-box {
+      display: flex; align-items: center; gap: 12px; background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #34D399; border-radius: 14px; padding: 10px 14px; flex: 1 1 380px;
+    }
+    .guide-box img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; }
+    .guide-msg { font-size: 15px; line-height: 1.4; font-weight: 700; color: #E2E8F0; }
+    .guide-name { font-size: 13px; font-weight: 900; color: #6EE7B7; text-transform: uppercase; margin-bottom: 2px; }
+    .opp-box {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #F472B6; border-radius: 14px;
+      padding: 10px 16px; text-align: center; min-width: 190px;
+    }
+    .opp-count { font-size: 26px; font-weight: 900; color: #F9A8D4; }
+    .center-table {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 26px; margin: 18px 0;
+    }
+    .deck-btn {
+      width: 156px; height: 204px; border-radius: 16px; border: 3px solid #F8FAFC;
+      background: linear-gradient(135deg, #1E1B4B, #4338CA); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; font-weight: 900; font-size: 16px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .deck-btn:hover:not(:disabled) { transform: translateY(-3px); border-color: #FBBF24; }
+    .stage.calm .deck-btn:hover:not(:disabled) { transform: none; }
+    .deck-btn:disabled { opacity: 0.5; cursor: default; }
+    .card {
+      width: 146px; min-height: 196px; border-radius: 16px; border: 3px solid #FFFFFF;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: left; color: #FFFFFF; position: relative; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .card.red { background: linear-gradient(160deg, #DC2626, #991B1B); }
+    .card.blue { background: linear-gradient(160deg, #2563EB, #1E40AF); }
+    .card.green { background: linear-gradient(160deg, #16A34A, #166534); }
+    .card.gold { background: linear-gradient(160deg, #D97706, #92400E); }
+    .card.wild { background: linear-gradient(135deg, #DC2626 0%, #2563EB 35%, #16A34A 68%, #D97706 100%); }
+    .card-cat {
+      display: inline-block; background: rgba(15, 23, 42, 0.85); color: #F8FAFC;
+      padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 900; text-transform: uppercase;
+    }
+    .card-word { font-size: 20px; font-weight: 900; text-align: center; word-break: break-word; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
+    .card-foot { font-size: 11.5px; font-weight: 800; opacity: 0.92; display: flex; justify-content: space-between; }
+    .hand-panel {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #475569; border-radius: 16px; padding: 12px 14px;
+    }
+    .hand-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 800; color: #CBD5E1; }
+    .hand-cards { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .hand-btn {
+      background: none; border: none; padding: 0; cursor: pointer; transition: transform 0.14s ease;
+    }
+    .stage.calm .hand-btn { transition: none; }
+    .hand-btn.playable .card { border-color: #FDE047; box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55); }
+    .hand-btn.playable:hover:not(:disabled) { transform: translateY(-6px); }
+    .stage.calm .hand-btn.playable:hover:not(:disabled) { transform: none; }
+    .hand-btn:not(.playable) .card { opacity: 0.56; filter: grayscale(20%); }
+    .hand-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 4px; border-radius: 16px; }
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.88);
+      display: none; align-items: center; justify-content: center; z-index: 5; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; color: #0F172A; border: 3px solid #34D399; border-radius: 16px;
+      padding: 22px 26px; max-width: 480px; width: 100%; text-align: center;
+    }
+    .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .color-pick {
+      border: 2px solid #0F172A; border-radius: 10px; padding: 12px; font-size: 16px; font-weight: 900;
+      color: #FFFFFF; cursor: pointer;
+    }
+    .color-pick.red { background: #DC2626; }
+    .color-pick.blue { background: #2563EB; }
+    .color-pick.green { background: #16A34A; }
+    .color-pick.gold { background: #D97706; }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 6px 10px; font-size: 12.5px; color: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="brand">
+      <span class="brand-tag">Reading · Style #20 Card Game</span>
+      <span>Giggle Grove Four-Colors: Word Shedding</span>
+    </div>
+    <div class="bar-actions" role="toolbar" aria-label="Game controls">
+      <button type="button" class="bar-btn" id="calmBtn" aria-pressed="false">Calm Mode: OFF</button>
+      <button type="button" class="bar-btn" id="newBtn">New Deal</button>
+      <button type="button" class="bar-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+      <button type="button" class="bar-btn" id="sfxBtn" aria-pressed="true">Sound: ON</button>
+      <a class="bar-btn" href="../../../playable-games/00-ALL-GAMES-HUB.html">All Games Hub</a>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <div class="stage" id="stage">
+      <div class="top-row">
+        <div class="guide-box">
+          <img id="guideImg" src="../../themes/monsters/v1/guide-idle.png" alt="Bramble guide"/>
+          <div>
+            <div class="guide-name">Bramble · Match Color OR Word Category</div>
+            <div class="guide-msg" id="guideMsg">Play a card matching the discard color OR grammar category (Noun, Verb, Adjective, Compound)!</div>
+          </div>
+        </div>
+        <div class="opp-box">
+          <div style="font-size:12px;font-weight:900;color:#CBD5E1;text-transform:uppercase;">Bramble's Hand</div>
+          <div class="opp-count" id="botCount">6 cards</div>
+        </div>
+      </div>
+
+      <div class="center-table">
+        <button type="button" class="deck-btn" id="drawBtn">
+          <span style="font-size:28px;">🃏</span>
+          <span>Draw Card</span>
+          <span style="font-size:12px;font-weight:700;color:#C7D2FE;" id="deckLeft">Deck: 32</span>
+        </button>
+        <div id="discardSlot" aria-live="polite"></div>
+      </div>
+
+      <div class="hand-panel">
+        <div class="hand-head">
+          <span id="turnLabel">Your Turn — Highlighted cards can be played!</span>
+          <span id="handCount">6 cards in your hand</span>
+        </div>
+        <div class="hand-cards" id="handCards"></div>
+      </div>
+
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-card" id="modalCard"></div>
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <span>Keys: 1–9 play card · D draw card · P pause · C calm mode · N new deal · M mute</span>
+      <span>Grade 2 ELA · Nouns, Verbs, Adjectives &amp; Compound Words</span>
+    </div>
+  </main>
+
+  <script src="reading-four-colors.js"></script>
+</body>
+</html>

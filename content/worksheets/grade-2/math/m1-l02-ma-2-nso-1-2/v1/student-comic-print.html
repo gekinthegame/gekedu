@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skybridge Comics #2 — Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways (Full-Color Comic Worksheet)</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #1E293B;
+    color: #0F172A;
+    font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.42;
+    font-size: 10.6pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%);
+    border-bottom: 3px solid #FACC15;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toolbar a, .toolbar button {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12.5px;
+  }
+  .toolbar button.btn-color-print {
+    background: #FACC15;
+    color: #0F172A;
+  }
+  .toolbar a.btn-bw-switch {
+    background: #E2E8F0;
+    color: #0F172A;
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFDF7;
+    background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+    padding: 0.42in 0.48in;
+    border: 4px solid #0F172A;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+  /* Superhero Comic Issue Masthead */
+  .comic-masthead {
+    position: relative;
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.18) 1.6px, transparent 1.6px) 0 0 / 10px 10px,
+      linear-gradient(125deg, #1D4ED8 0%, #0284C7 56%, #F59E0B 100%);
+    border: 3.5px solid #0F172A;
+    box-shadow: 5px 5px 0 #0F172A;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .comic-hero-art {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+    background: radial-gradient(circle, #FEF08A 0%, rgba(254,240,138,0) 72%);
+    flex-shrink: 0;
+  }
+  .masthead-center { flex: 1; }
+  .issue-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .issue-box {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 8.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transform: rotate(-1.2deg);
+  }
+  .std- starburst, .std-pill-top {
+    background: #0F172A;
+    color: #67E8F9;
+    border: 1.5px solid #67E8F9;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 900;
+  }
+  .comic-masthead h1 {
+    margin: 2px 0 6px;
+    font-size: 16pt;
+    line-height: 1.14;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 #0F172A;
+  }
+  .student-name-bar {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    gap: 16px;
+    font-size: 9.5pt;
+    font-weight: 800;
+  }
+  .student-name-bar span {
+    flex: 1;
+    border-bottom: 1.8px dashed #64748B;
+    padding-bottom: 1px;
+  }
+
+  /* 3-Panel Opening Comic Strip */
+  .comic-strip-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .strip-panel {
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 10px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .strip-p1 { background: linear-gradient(180deg, #EDE9FE 0%, #DDD6FE 100%); }
+  .strip-p2 { background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%); }
+  .strip-p3 { background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%); }
+  .panel-caption {
+    background: #FEF08A;
+    color: #0F172A;
+    border: 1.8px solid #0F172A;
+    padding: 1px 6px;
+    font-size: 7.8pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    align-self: flex-start;
+    margin-bottom: 5px;
+  }
+  .speech-bub {
+    background: #FFFFFF;
+    border: 2px solid #0F172A;
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    line-height: 1.28;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .panel-char-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .panel-char-row img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .sfx-burst {
+    background: #F43F5E;
+    color: #FFFFFF;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 8.5pt;
+    transform: rotate(-4deg);
+  }
+
+  /* Comic Section Panels */
+  .comic-section {
+    background: #FFFFFF;
+    border: 3px solid #0F172A;
+    box-shadow: 4px 4px 0 #0F172A;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .section-allow-break { break-inside: auto; }
+  .sec-amber { border-top: 8px solid #F59E0B; }
+  .sec-blue  { border-top: 8px solid #2563EB; }
+  .sec-teal  { border-top: 8px solid #0D9488; }
+  .sec-purple{ border-top: 8px solid #7C3AED; }
+  .sec-rose  { border-top: 8px solid #E11D48; }
+
+  .caption-ribbon {
+    display: inline-block;
+    background: #FEF08A;
+    color: #0F172A;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 5px;
+    padding: 2px 9px;
+    font-size: 8.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    font-weight: 900;
+    color: #0F172A;
+    margin: 2px 0 7px 0;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 900;
+    color: #1E3A8A;
+    margin: 6px 0 3px 0;
+  }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+
+  .vocab-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 12px;
+    margin-top: 7px;
+    font-size: 9.4pt;
+  }
+  .vocab-card {
+    background: #F0F9FF;
+    border: 1.8px solid #0284C7;
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  .vocab-card strong { color: #0369A1; }
+
+  .word-bank {
+    background: linear-gradient(90deg, #FEF9C3 0%, #FFEDD5 100%);
+    border: 2px dashed #D97706;
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-top: 8px;
+    font-size: 9.2pt;
+  }
+
+  .example-card, .task-card {
+    background: #FFFFFF;
+    border: 2.2px solid #0F172A;
+    box-shadow: 3px 3px 0 #CBD5E1;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-top: 10px;
+    break-inside: avoid;
+  }
+  .example-card {
+    background: #F8FAFC;
+    border-left: 6px solid #2563EB;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #EFF6FF;
+    border-bottom: 1.8px solid #BFDBFE;
+    margin: -9px -11px 7px -11px;
+    padding: 5px 11px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 900;
+    font-size: 10pt;
+    color: #1E3A8A;
+  }
+  .badge-std {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    border: 1.5px solid #0F172A;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 7.8pt;
+    font-weight: 900;
+  }
+
+  /* Illustrated Leo @ HQ Speech-Bubble Clue */
+  .comic-clue {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .clue-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #0F172A;
+    background: #DBEAFE;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .clue-bubble {
+    background: #FEF9C3;
+    border: 1.8px solid #0F172A;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 9.3pt;
+    font-weight: 700;
+    color: #0F172A;
+    flex: 1;
+  }
+
+  .write-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 9.6pt;
+    font-weight: 800;
+  }
+  .write-line {
+    flex: 1;
+    height: 27px;
+    background: #FFFBEB;
+    border-bottom: 2px solid #0F172A;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 13px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+
+  /* Colorful Place-Value Chart */
+  .pv-chart {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 76px);
+    border: 2.2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+    margin: 6px 0;
+  }
+  .pv-chart div { border: 1px solid #0F172A; padding: 3px 4px; }
+  .pv-hd-h { background: #DBEAFE; color: #1E3A8A; font-size: 8.5pt; font-weight: 900; }
+  .pv-hd-t { background: #CCFBF1; color: #115E59; font-size: 8.5pt; font-weight: 900; }
+  .pv-hd-o { background: #FEF08A; color: #78350F; font-size: 8.5pt; font-weight: 900; }
+  .pv-cell { background: #FFFFFF; height: 30px; font-size: 13pt; font-weight: 900; }
+
+  .draw-box {
+    background: #F8FAFC;
+    border: 2px dashed #2563EB;
+    border-radius: 8px;
+    min-height: 76px;
+    padding: 6px 9px;
+    margin-top: 6px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #1E3A8A;
+  }
+  .choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    margin-top: 7px;
+    font-size: 9.8pt;
+  }
+  .choice-item {
+    background: #FFFBEB;
+    border: 2px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 8px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .circle-box {
+    width: 21px;
+    height: 21px;
+    background: #FACC15;
+    border: 2px solid #0F172A;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.8pt;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .square-check { border-radius: 4px; background: #BAE6FD; }
+
+  .cmp-row { display: flex; align-items: center; gap: 10px; font-size: 12pt; font-weight: 900; margin: 6px 0; }
+  .cmp-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2.5px solid #0F172A;
+    box-shadow: 2px 2px 0 #0F172A;
+    border-radius: 50%;
+    background: #FEF08A;
+  }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 6px; }
+
+  .cutout-box {
+    background: #F0FDF4;
+    border: 2.5px dashed #15803D;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+  .cutout-title {
+    font-size: 8.8pt;
+    font-weight: 900;
+    color: #166534;
+    margin-bottom: 4px;
+  }
+
+  @page {
+    size: letter portrait;
+    margin: 0.4in;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet {
+      margin: 0;
+      padding: 0.1in;
+      max-width: none;
+      box-shadow: none;
+      border: 3px solid #0F172A;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>&#127912; SKYBRIDGE COMICS · FULL-COLOR STUDENT EDITION</strong> — grade-2/math/m1-l02@v1 (Zero Answers on Sheet)</div>
+    <div class="toolbar-actions">
+      <a href="../../../../../../assets/previews/first-slice/play-skybridge-number-forge.html">&#9889; Play Split-Beam Forge</a>
+      <a class="btn-bw-switch" href="student-print.html">&#128424; Switch to Ink-Saver B&amp;W</a>
+      <a href="parent-guide-print.html">&#128273; Parent Guide &amp; Key</a>
+      <button type="button" class="btn-color-print" onclick="window.print()">&#127912; Print Color Comic Worksheet</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="comic-masthead" style="background:radial-gradient(rgba(255,255,255,0.18) 1.6px,transparent 1.6px) 0 0/10px 10px, linear-gradient(125deg,#6D28D9 0%,#1D4ED8 55%,#F59E0B 100%);">
+      <img class="comic-hero-art" src="../../../../../../assets/themes/superheroes/v2/guide-encourage.png" alt="Nova powering up Split-Beam"/>
+      <div class="masthead-center">
+        <div class="issue-tag-row">
+          <span class="issue-box">Skybridge Comics · Issue #2</span>
+          <span class="std-pill-top">Grade 2 Math · FL MA.2.NSO.1.2</span>
+          <span class="sfx-burst" style="background:#9333EA;">SPLIT-BEAM LAB!</span>
+        </div>
+        <h1>Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways</h1>
+        <div class="student-name-bar">
+          <span>Hero Name: </span>
+          <span style="max-width:190px;">Date: </span>
+        </div>
+      </div>
+      <img class="comic-hero-art" src="../../../../../../assets/previews/first-slice/minion-cloud-split.png" alt="Purple Armored Split-Beam Minion Cloud"/>
+    </header>
+
+    <!-- 3-Panel Opening Superhero Comic Strip -->
+    <div class="comic-strip-3" role="region" aria-label="Opening Story Comic Strip">
+      <div class="strip-panel strip-p1">
+        <span class="panel-caption">Panel 1 · Armored Cloud!</span>
+        <div class="speech-bub">"Haha! I jammed your Hundreds chute and wrapped my [100] Minion Cloud in purple crystal armor!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/boss-idle.png" alt="Captain Static"/>
+          <img src="../../../../../../assets/previews/first-slice/minion-cloud-split.png" alt="Purple Split Cloud"/>
+          <span class="sfx-burst">CLANK!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p2">
+        <span class="panel-caption">Panel 2 · Mega Split-Beam!</span>
+        <div class="speech-bub">"PRISM SPLIT-BEAM! 1 Hundred (100) trades fairly into 10 Tens (100)—the total value stays EQUAL!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/games/superheroes/v1/guide-dash.png" alt="Nova firing Split-Beam"/>
+          <span class="sfx-burst" style="background:#7C3AED;">KRACKOOM!</span>
+        </div>
+      </div>
+      <div class="strip-panel strip-p3">
+        <span class="panel-caption">Panel 3 · Many Equal Ways!</span>
+        <div class="speech-bub">"And 10 Tens bundle right back into 1 Hundred! Let's build 3-digit numbers in MANY equal ways!"</div>
+        <div class="panel-char-row">
+          <img src="../../../../../../assets/previews/first-slice/hq-leo-cheer.png" alt="Leo cheering"/>
+          <span class="sfx-burst" style="background:#0D9488;">FAIR TRADE!</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="comic-section sec-purple">
+      <div class="caption-ribbon">Section 1 · Mission Goal &amp; Split-Beam Vocabulary</div>
+      <p><strong>Today's Power Goal:</strong> I can put together (compose) and break apart (decompose) three-digit numbers in more than one way using hundreds, tens, and ones—and show my thinking with objects, math drawings, and equations!</p>
+      <p style="font-size:9.4pt;color:#334155;"><strong>Materials:</strong> Pencil + hands-on objects (cut-out paper base-ten tokens from Page 4, or 3 household object sizes: large squares = 100s, toothpicks/pencils = 10s, coins/beans = 1s).</p>
+      <div class="vocab-cards">
+        <div class="vocab-card"><strong>Compose:</strong> Put hundreds, tens, and ones together to find the total number.</div><div class="vocab-card"><strong>Decompose:</strong> Break a number apart into hundreds, tens, and ones.</div><div class="vocab-card"><strong>Regroup (Fair Trade):</strong> Trade 1 hundred for 10 tens (or 1 ten for 10 ones)—or bundle 10 smaller units into 1 larger unit—without changing the total value.</div><div class="vocab-card"><strong>Equation:</strong> A math sentence with an equals sign (=) showing both sides have the same value, such as 200 + 140 + 2 = 342.</div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-teal">
+      <div class="caption-ribbon">Section 2 · Fair Trades &amp; Fast Math Shorthand</div>
+      <h2>The Split-Beam Secret: Fair Trades Keep the Same Total!</h2>
+      <div style="background:linear-gradient(90deg,#F5F3FF 0%,#ECFEFF 100%);border:2.2px solid #0F172A;border-radius:10px;padding:8px 12px;margin:6px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 68" width="348" height="64" role="img" aria-label="Split-Beam Fair Trade: 1 Purple/Blue Hundred-Flat equals 10 Teal Ten-Rods">
+          <rect x="8" y="10" width="48" height="48" rx="5" fill="#0F172A"/>
+          <rect x="6" y="8" width="48" height="48" rx="5" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2.5"/>
+          <text x="30" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#4C1D95">100</text>
+          <rect x="61" y="12" width="54" height="16" rx="4" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4"/>
+          <text x="88" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#0F172A">SPLIT-BEAM</text>
+          <path d="M64 40 L112 40 M105 34 L113 40 L105 46 M71 34 L63 40 L71 46" fill="none" stroke="#7C3AED" stroke-width="2.6"/>
+          <g>
+            <rect x="124" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="135" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="146" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="157" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="168" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="184" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="195" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="206" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="217" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/><rect x="228" y="10" width="7" height="48" rx="1.5" fill="#5EEAD4" stroke="#0F172A" stroke-width="1.4"/>
+          </g>
+          <text x="308" y="27" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#0F766E">10 Tens = 100</text>
+          <text x="308" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="10.5" fill="#B45309">1 Ten = 10 Ones</text>
+        </svg>
+        <div style="flex:1;min-width:205px;font-size:9.5pt;font-weight:700;">
+          <strong style="color:#4C1D95;">&#9999; Nova's Fast Sketch Key:</strong><br/>
+          <span style="color:#1D4ED8;">&#9633; Draw a <strong>Square</strong> = <strong>100</strong> (Hundred)</span><br/>
+          <span style="color:#0F766E;">&#9475; Draw a <strong>Tall Line</strong> = <strong>10</strong> (Ten)</span><br/>
+          <span style="color:#B45309;">&#9679; Draw a <strong>Dot</strong> = <strong>1</strong> (One)</span>
+        </div>
+      </div>
+      <h3>1. Two Fair-Trade Rules</h3><p>Whenever you trade 1 Hundred-Flat for 10 Ten-Rods, you did NOT add or lose any cubes—10 tens is still worth 100! And whenever you trade 1 Ten-Rod for 10 One-Units, 10 ones is still worth 10! You can also trade backward by bundling 10 ones into 1 ten, or 10 tens into 1 hundred.</p><h3>2. Fast Skybridge Math Shorthand Drawings</h3><p>Mathematicians do not draw 100 tiny little squares every time! Use Nova's quick shorthand: draw a Square [ ] for 100, a straight Tall Line | for 10, and a solid Dot * for 1. Group ten tall lines or ten dots in neat 5-and-5 rows so they are super easy to count!</p><h3>3. Hands-On Object Warm-Up (Do This With Objects or the Device Tray!)</h3><p>Place 2 Hundred-Squares, 3 Ten-Sticks, and 4 One-Dots on your desk (or device tray) to show 234. Now slide 1 Hundred-Square off and replace it with 10 Ten-Sticks. Count your total value: 100 + 130 + 4 = 234! Same power, brand-new way to build it!</p>
+    </section>
+
+    <section class="comic-section sec-blue section-allow-break">
+      <div class="caption-ribbon">Section 3 · Step-by-Step Split-Beam Examples</div>
+      <h2>Three Equal Ways to Build &amp; Bundle!</h2>
+      <div class="example-card">
+        <h3>Worked Example 1: Decomposing 342 in Three Different Ways</h3>
+        <p>Nova needs a 342 Power Core. Look at three equal ways to build, draw, and write 342:</p>
+        <ul>
+          <li><strong>Way A (Standard Place-Value Build):</strong> 3 hundreds + 4 tens + 2 ones · Sketch: <em>3 Squares, 4 Lines, 2 Dots</em> · Equation: <strong>300 + 40 + 2 = 342</strong></li><li><strong>Way B (Split 1 Hundred -&gt; 10 More Tens):</strong> 2 hundreds + 14 tens + 2 ones · Sketch: <em>2 Squares, 14 Lines (10 + 4), 2 Dots</em> · Equation: <strong>200 + 140 + 2 = 342</strong></li><li><strong>Way C (Split 1 Ten -&gt; 10 More Ones):</strong> 3 hundreds + 3 tens + 12 ones · Sketch: <em>3 Squares, 3 Lines, 12 Dots (10 + 2)</em> · Equation: <strong>300 + 30 + 12 = 342</strong></li>
+        </ul>
+        <p><strong>Why it works:</strong> In Way B, 14 tens is worth 140 (100 + 40), so 200 + 140 + 2 still equals 342. In Way C, 12 ones is worth 12 (10 + 2), so 300 + 30 + 12 still equals 342!</p>
+      </div>
+      <div class="example-card" style="border-left-color:#7C3AED;">
+        <h3>Worked Example 2: Composing Parts When Tens Are More Than 9</h3>
+        <p>What 3-digit number is made by 2 hundreds + 15 tens + 6 ones?</p>
+        <ul><li>15 tens is more than 9 tens! Bundle 10 of those tens into 1 Hundred-Flat: 15 tens = 1 hundred + 5 tens (150).</li><li>Combine the hundreds: 2 hundreds + 1 new hundred = 3 hundreds (300).</li><li>Put the places together: 3 hundreds + 5 tens + 6 ones -&gt; 200 + 150 + 6 = 356!</li></ul>
+      </div>
+      <div class="example-card" style="border-left-color:#0D9488;">
+        <h3>Worked Example 3: Trading Across Zero Tens (405)</h3>
+        <ul><li>Way 1 (Standard): 4 hundreds + 0 tens + 5 ones -&gt; 400 + 5 = 405.</li><li>Way 2 (Split 1 hundred into 10 tens): 3 hundreds + 10 tens + 5 ones -&gt; 300 + 100 + 5 = 405.</li><li>Way 3 (Now split 1 of those 10 tens into 10 ones!): 3 hundreds + 9 tens + 15 ones -&gt; 300 + 90 + 15 = 405.</li></ul>
+      </div>
+    </section>
+
+    <section class="comic-section sec-amber section-allow-break">
+      <div class="caption-ribbon">Section 4 · Guided Lab Training (Clues Fade Out!)</div>
+      <h2>Practice Split-Beam Trades With Leo @ HQ</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #1 · Trade 1 Hundred for 10 Tens in 253</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Start with 253 = 2 hundreds + 5 tens + 3 ones. Trade 1 hundred for 10 tens! Draw the shorthand blocks (Squares, Lines, Dots) and fill in the new decomposition and equation.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Take 1 away from 2 hundreds (leaving 1 hundred), and add 10 tens to the 5 tens (5 + 10 = 15 tens)!</div>
+  </div>
+        <div class="draw-box">&#9999; Sketch 253 using 1 Square (100), Tens Lines (|), and Ones Dots (&#9679;) here:</div>
+        <div class="write-row"><span><strong>1</strong> hundred +</span><div class="write-line" style="max-width:70px;"></div><span>tens +</span><div class="write-line" style="max-width:70px;"></div><span>ones &nbsp;|&nbsp; Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #2 · Bundle 4 Hundreds + 13 Tens + 8 Ones</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Compose! Put these blocks together to find the 3-digit number: 4 hundreds + 13 tens + 8 ones. Sketch or stamp the blocks, bundle 10 tens into 1 hundred, and write the equation and standard-form total.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> 13 tens = 10 tens + 3 tens = 1 hundred + 3 tens (130). Add that 1 hundred to the 4 hundreds!</div>
+  </div>
+        <div class="draw-box">&#9999; Sketch the blocks and circle 10 Ten-Lines to bundle 1 new Hundred:</div>
+        <div class="write-row"><span>Equation:</span><div class="write-line"></div><span>3-Digit Number:</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #3 · Jammed Chute! Max 3 Hundreds for 426</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Jammed Hundreds Chute! Build 426 using AT MOST 3 Hundred-Flats (3 or fewer hundreds). Show your hundreds, tens, and ones counts and write an equation that equals 426.</p>
+        <div class="comic-clue">
+    <img class="clue-avatar" src="../../../../../../assets/previews/first-slice/hq-leo-talk.png" alt="Leo at HQ"/>
+    <div class="clue-bubble"><strong>Leo @ HQ:</strong> Any combination of hundreds (0, 1, 2, or 3), tens, and ones that totals 426 works! Try trading 1 hundred from 4 hundreds into 10 extra tens.</div>
+  </div>
+        <div class="write-row"><div class="write-line" style="max-width:65px;"></div><span>hundreds +</span><div class="write-line" style="max-width:65px;"></div><span>tens +</span><div class="write-line" style="max-width:65px;"></div><span>ones &nbsp;|&nbsp; Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #4 · Split 308 Across Zero Tens (Two Ways!)</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Zero-Tens Split! Decompose 308 in TWO different ways using hundreds, tens, and ones, and write an expression or equation for each way.</p>
+        <div class="write-row"><span>Way 1:</span><div class="write-line" style="max-width:52px;"></div><span>hundreds +</span><div class="write-line" style="max-width:52px;"></div><span>tens +</span><div class="write-line" style="max-width:52px;"></div><span>ones &nbsp;|&nbsp; Eq:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Way 2:</span><div class="write-line" style="max-width:52px;"></div><span>hundreds +</span><div class="write-line" style="max-width:52px;"></div><span>tens +</span><div class="write-line" style="max-width:52px;"></div><span>ones &nbsp;|&nbsp; Eq:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-purple section-allow-break">
+      <div class="caption-ribbon">Section 5 · Solo Split-Beam Challenges</div>
+      <h2>Compose &amp; Decompose Like a Pro!</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>1. Show 534 in TWO Different Ways (Sketches + Counts + Equations)</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Show 534 in TWO different ways! For BOTH Way 1 and Way 2: (a) draw or stamp shorthand blocks (Squares = 100, Lines = 10, Dots = 1), (b) write how many hundreds, tens, and ones you used, and (c) write an equation equal to 534.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="draw-box"><strong>Way 1 Sketch (&#9633;, |, &#9679;):</strong></div>
+          <div class="draw-box"><strong>Way 2 Sketch (&#9633;, |, &#9679;):</strong></div>
+        </div>
+        <div class="write-row"><span>Way 1: ___ hundreds + ___ tens + ___ ones · Equation:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Way 2: ___ hundreds + ___ tens + ___ ones · Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>2. Compose Regrouped Tens (1 Hundred + 17 Tens + 4 Ones)</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Compose these Forge blocks into one 3-digit standard number and write the matching equation: 1 hundred + 17 tens + 4 ones.</p>
+        <div class="write-row"><span>Equation:</span><div class="write-line"></div><span>Standard Number:</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>3. Compose Regrouped Ones (6 Hundreds + 2 Tens + 18 Ones)</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Compose when Ones are more than 9! What 3-digit number is 6 hundreds + 2 tens + 18 ones? Write an equation and the standard-form number.</p>
+        <div class="write-row"><span>Equation:</span><div class="write-line"></div><span>Standard Number:</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>4. Jammed Chute! Build 517 With At Most 3 Hundreds</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Jammed Chute Challenge! Build 517 when the Hundreds Chute can drop AT MOST 3 Hundred-Flats (hundreds &lt;= 3). Write your hundreds, tens, and ones counts, sketch/stamp the blocks, and write an equation equal to 517.</p>
+        <div class="draw-box">&#9999; Draw your blocks for 517 (using 0, 1, 2, or 3 Squares):</div>
+        <div class="write-row"><span>Counts: ___ hundreds + ___ tens + ___ ones · Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>5. Golden Ring Check — Mark ALL Ways That Equal 460!</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Select ALL expressions below that equal 460 (more than one answer is right!).</p>
+        <div class="choice-list" style="grid-template-columns:1fr;">
+          <div class="choice-item"><span class="circle-box square-check">A</span><span>4 hundreds + 6 tens + 0 ones (400 + 60)</span></div><div class="choice-item"><span class="circle-box square-check">B</span><span>3 hundreds + 16 tens + 0 ones (300 + 160)</span></div><div class="choice-item"><span class="circle-box square-check">C</span><span>4 hundreds + 5 tens + 10 ones (400 + 50 + 10)</span></div><div class="choice-item"><span class="circle-box square-check">D</span><span>3 hundreds + 6 tens + 10 ones (300 + 60 + 10)</span></div><div class="choice-item"><span class="circle-box square-check">E</span><span>2 hundreds + 26 tens + 0 ones (200 + 260)</span></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>6. Missing Fair-Trade Part for 725</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Fill in the missing block count in each fair-trade equation for 725: (a) 725 = 6 hundreds + [ ? ] tens + 5 ones. (b) 725 = 7 hundreds + 1 ten + [ ? ] ones.</p>
+        <div class="write-row"><span>(a) 725 = 6 hundreds +</span><div class="write-line" style="max-width:85px;"></div><span>tens + 5 ones &nbsp;&nbsp; (b) 725 = 7 hundreds + 1 ten +</span><div class="write-line" style="max-width:85px;"></div><span>ones</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>7. Zero-Tens Split! Show 604 in Two Ways</span><span class="badge-std">MA.2.NSO.1.2</span></div>
+        <p>Decompose 604 in TWO different ways (use objects or shorthand drawings to help!). Write the hundreds, tens, and ones counts and an equation for each way.</p>
+        <div class="draw-box">Optional Shorthand Sketch Box for 604:</div>
+        <div class="write-row"><span>Way 1: ___ hundreds + ___ tens + ___ ones · Equation:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Way 2: ___ hundreds + ___ tens + ___ ones · Equation:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="comic-section sec-rose">
+      <div class="caption-ribbon">Section 6 · Boss Showdown: Nova vs. Leo Power Core Tie-Breaker!</div>
+      <h2>Is Captain Static Right—Or Are Both Cores Equal?</h2>
+      <p>Who Is Right? Nova built a Power Core with 2 hundreds, 8 tens, and 4 ones. Leo built his Power Core with 1 hundred, 18 tens, and 4 ones. Captain Static claims Leo's core has LESS power because Leo only used 1 Hundred-Flat! Is Captain Static right or wrong? Write equations for both cores and explain why.</p>
+      <div class="write-row"><span>Nova's Equation &amp; Total:</span><div class="write-line"></div><span>Leo's Equation &amp; Total:</span><div class="write-line"></div></div>
+      <div class="write-row"><span>Explain why Captain Static is right or wrong:</span><div class="write-line"></div></div>
+      <div class="write-row"><div class="write-line"></div></div>
+      <div class="example-card" style="margin-top:10px;border-left-color:#F59E0B;background:#FFFBEB;">
+        <strong>&#127775; Optional Split-Beam Pattern Lab:</strong> Find EVERY possible way to make 230 using ONLY Hundred-Flats and Ten-Rods (with 0 One-Units). List each way and describe the pattern you see in the hundreds and tens numbers!
+        <div class="write-row"><div class="write-line"></div></div>
+        <div class="write-row"><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <div class="cutout-box">
+    <div class="cutout-title">&#9986; BONUS HANDS-ON POWER TOKENS — Cut Out Blue [100] Girders, Teal [10] Planks &amp; Gold [1] Tiles!</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 70" width="100%" height="70" role="img" aria-label="Colorful cut-out 100-flats, 10-rods, and 1-unit paper tokens"><rect x="12" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="35" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="68" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="91" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="124" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="147" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="180" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="203" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="236" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="259" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="292" y="12" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="315" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5" fill="#1E3A8A">100</text><rect x="358" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="363.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="374" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="379.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="390" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="395.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="406" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="411.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="422" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="427.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="438" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="443.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="454" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="459.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="470" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="475.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="486" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="491.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="502" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="507.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="518" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="523.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="534" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="539.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="550" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="555.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="566" y="10" width="11" height="50" rx="2" fill="#99F6E4" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="571.5" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="7.5" fill="#134E4A">10</text><rect x="590" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="597" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="608" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="615" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="626" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="633" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="644" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="651" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="662" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="669" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="680" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="687" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="698" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="705" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="716" y="12" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="723" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="590" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="597" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="608" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="615" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="626" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="633" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="644" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="651" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="662" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="669" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="680" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="687" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="698" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="705" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text><rect x="716" y="36" width="14" height="14" rx="2" fill="#FEF08A" stroke="#B45309" stroke-width="1.6" stroke-dasharray="2 2"/>
+      <text x="723" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="8.5" fill="#78350F">1</text></svg>
+  </div>
+  </main>
+</body>
+</html>

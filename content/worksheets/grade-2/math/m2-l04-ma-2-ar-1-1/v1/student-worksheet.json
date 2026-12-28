@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "packageType": "student-worksheet",
+  "lessonId": "grade-2/math/m2-l04",
+  "version": 1,
+  "grade": 2,
+  "subject": "math",
+  "quarterMap": 2,
+  "sequenceIndex": 11,
+  "skillId": "g2.math.ar.one_two_step_word_problems",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1",
+    "math/MA.2.NSO.2.3"
+  ],
+  "standardCodes": {
+    "FL": [
+      "math/MA.2.AR.1.1"
+    ]
+  },
+  "benchmarkText": "Solve one- and two-step addition and subtraction real-world problems (sums up to 100 and related differences, including creating a real-world problem to match a given equation).",
+  "title": "Boardwalk Seawall Dispatch: One- & Two-Step Story Problems Within 100",
+  "world": {
+    "themeId": "superheroes",
+    "themeVersion": 2,
+    "mapTitle": "Harbor Boardwalk & Seawall",
+    "guideName": "Leo @ HQ",
+    "settingIntroForNonGamers": "During a coastal storm watch, Leo @ HQ tracks sandbag deliveries across the boardwalk ramps, beach steps, and stone seawall piers! Every real-world seawall dispatch stays within 100 sandbags so you can model each story with bar diagrams, solve one- and two-step unknowns in any position, and even write your own real-world story problem to match an equation — no gameplay required."
+  },
+  "pairedGame": {
+    "catalogNumber": 12,
+    "engineStyleId": "quarry-sandbag-drone-seawall",
+    "gameTitle": "Quarry Sandbag Drone & Sea-Wall Defense — Waves 4–6",
+    "supportsCalmMode": true,
+    "gameActionCrosswalk": [
+      {
+        "gameAction": "Waves 4–6 (54 + 29 more; 46 + 37 - 20; 38 + 47 - 19, all <= 100): read 1- and 2-step seawall dispatches, solve for the unknown sandbag count, and stack the seawall",
+        "printActivity": "Draw a Part-Part-Whole or Comparison Bar Model, find Step 1 before Step 2, and solve unknowns in start, change, or result positions within 100",
+        "deviceActivity": "Complete two-step story fields, equation selectors, and bar-model checks in the Quarry Seawall Worksheets Studio"
+      },
+      {
+        "gameAction": "Wave 6 Sky-Gate (\"WHICH SEAWALL STORY MATCHES 38 + 47 - 19?\"): match a real-world seawall scenario to a two-step equation",
+        "printActivity": "Match equations to stories AND write your own original real-world story problem from a given equation (MA.2.AR.1.1 Clarification 2)",
+        "deviceActivity": "Author and save your own equation-matched real-world story problem in the Studio Story Builder for parent review"
+      }
+    ]
+  },
+  "accessibilityAndEquivalence": {
+    "printBlackAndWhiteSafe": true,
+    "colorNeverSoleCue": true,
+    "noTimersOrMotion": true,
+    "noPrecisionDragging": true,
+    "saveAndResumeSupported": true,
+    "parentKeySeparated": true
+  },
+  "sections": {
+    "goalAndPrep": {
+      "childGoal": "I can solve one- and two-step addition and subtraction story problems within 100 (even when the missing number is at the start or middle!) and write my own real-world story problem to match a given equation.",
+      "prerequisiteReminders": [
+        "Keep track of every total within 100 by bundling 10 ones into 1 ten or unbundling 1 ten into 10 ones.",
+        "Never guess from a single word like \"more\" or \"left\" — read the whole story to see which bar is the bigger whole and which bars are the parts!"
+      ],
+      "vocabulary": [
+        {
+          "term": "Bar Model (Tape Diagram)",
+          "meaning": "A simple rectangle drawing showing how smaller parts join to make a whole, or how two quantities compare."
+        },
+        {
+          "term": "Two-Step Problem",
+          "meaning": "A story where you find a hidden Step 1 answer first, then use that answer in Step 2!"
+        },
+        {
+          "term": "Start / Change Unknown",
+          "meaning": "When you know the ending amount (like ? + 36 = 82) and work backward to find what started or changed."
+        },
+        {
+          "term": "Story From an Equation",
+          "meaning": "Creating a real-world story where every number has the same clear unit and the question asks for the unknown (?)."
+        }
+      ],
+      "materials": {
+        "print": "Pencil + scratch space on each card to sketch quick bar models and Step 1 / Step 2 equations.",
+        "onDevice": "Quarry Seawall Worksheets Studio with Step 1 / Step 2 boxes, equation choices, and the Story Author text box."
+      }
+    },
+    "teachTheIdea": {
+      "headline": "Modeling One-Step, Two-Step & Equation-to-Story Problems Within 100",
+      "explanations": [
+        {
+          "subheading": "1. Watch Out for Comparison Words (\"More Than\" Can Mean Add OR Subtract!)",
+          "body": "Draw two bars! If South Steps has 54 bags and North Ramp needs 29 MORE than South, North is the longer bar: 54 + 29 = 83. But if North Ramp has 63 bags and that is 25 MORE than South Steps, North is ALREADY the longer bar — so South is shorter: 63 - 25 = 38!"
+        },
+        {
+          "subheading": "2. Unlock Two-Step Stories One Action at a Time (All Totals <= 100)",
+          "body": "In a two-step dispatch like \"Truck unloaded 46 bags, then 37 more, and a wave swept 20 away,\" label Step 1 first: 46 + 37 = 83 bags on the boardwalk. Then feed 83 into Step 2: 83 - 20 = 63 bags left!"
+        },
+        {
+          "subheading": "3. How to Write a Real-World Story Problem From an Equation (MA.2.AR.1.1)",
+          "body": "To write a story for 54 + 29 = ? or 45 + 28 - 17 = ?: (1) Give every number the same sensible unit (like sandbags or seashells), (2) make \"+\" an action that joins or compares bigger and \"-\" an action that removes or separates, and (3) end with a clear question asking for \"?\" without giving away the answer inside your story!"
+        }
+      ]
+    },
+    "workedExamples": [
+      {
+        "id": "we-1",
+        "title": "Worked Example 1: One-Step Comparison Where \"More\" Means Subtract! (63 - 25)",
+        "scenario": "North Pier used 63 sandbags. North Pier used 25 MORE sandbags than South Steps. How many sandbags did South Steps use?",
+        "steps": [
+          "Ask: Which wall used MORE? North Pier (63)! That means South Steps used 25 FEWER than 63.",
+          "Write the equation: 63 - 25 = ? (or ? + 25 = 63).",
+          "Unbundle 6 tens 3 ones -> 5 tens 13 ones: 50 - 20 = 30 and 13 - 5 = 8 -> 38 sandbags!"
+        ],
+        "whyItWorks": "Checking 38 + 25 = 63 confirms North Pier (63) really has 25 more than South Steps (38)."
+      },
+      {
+        "id": "we-2",
+        "title": "Worked Example 2: Two-Step Seawall Delivery & Transfer (46 + 37 - 20)",
+        "scenario": "The Quarry Truck unloaded 46 sandbags in the morning and 37 sandbags at noon. Then helpers carried 20 of those bags to the lifeguard ramp. How many sandbags remained at the seawall?",
+        "steps": [
+          "Step 1 (Join the two deliveries): 46 + 37 = 70 + 13 = 83 sandbags total.",
+          "Step 2 (Subtract the 20 moved away): 83 - 20 = 63 sandbags remaining!"
+        ],
+        "whyItWorks": "Solving Step 1 gives the true combined pile (83) from which 20 bags were taken."
+      },
+      {
+        "id": "we-3",
+        "title": "Worked Example 3: Writing a Real-World Story From an Equation (54 + 29 = ?)",
+        "scenario": "Create a real-world story problem that can be solved by the equation 54 + 29 = ?.",
+        "steps": [
+          "Pick one matching unit for both numbers: sandbags on the beach.",
+          "Show 54 and 29 joining (or 29 more than 54): \"Crew A stacked 54 sandbags by the boardwalk stairs, and Crew B stacked 29 sandbags by the dune fence.\"",
+          "End with a question for (?): \"How many sandbags did the two crews stack altogether?\" (Solution: 54 + 29 = 83 sandbags.)"
+        ],
+        "whyItWorks": "Anyone reading the story knows the two parts (54 and 29) and must add 54 + 29 to answer the question!"
+      }
+    ],
+    "guidedPractice": [
+      {
+        "itemId": "m2-l04-gp1",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "scaffoldLevel": "high",
+        "prompt": "West Trench has 47 sandbags. East Trench needs 28 MORE sandbags than West Trench. How many sandbags does East Trench need?",
+        "hint": "East Trench is the longer bar: add 47 + 28!"
+      },
+      {
+        "itemId": "m2-l04-gp2",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "scaffoldLevel": "medium",
+        "prompt": "Start-Unknown Dispatch! Some sandbags were already on the boardwalk. After the Quarry Truck unloaded 36 more bags, there were 82 sandbags. How many sandbags were on the boardwalk at the start?",
+        "hint": "Equation: [ ? ] + 36 = 82. Subtract 82 - 36 to find the starting pile!"
+      },
+      {
+        "itemId": "m2-l04-gp3",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "scaffoldLevel": "light",
+        "prompt": "Two-Step Take-From! A boardwalk staging pile started with 95 sandbags. Helpers used 38 bags on the steps and 29 bags on the floodgate. Write (a) how many bags were left after Step 1, and (b) how many bags were left at the end.",
+        "hint": "Step 1: 95 - 38. Step 2: subtract 29 from your Step 1 answer (or add 38 + 29 = 67 used, then 95 - 67)!"
+      },
+      {
+        "itemId": "m2-l04-gp4",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "scaffoldLevel": "minimal",
+        "prompt": "Match the Equation! Which story problem matches 72 - 26 = ? (A) \"72 bags on the beach and 26 more arrive — how many now?\" or (B) \"72 bags needed for the wall and 26 are already stacked — how many more are needed?\" Also find ?.",
+        "hint": "Pick the story where 72 is the whole and 26 is one part, then compute 72 - 26!"
+      }
+    ],
+    "independentPractice": [
+      {
+        "itemId": "m2-l04-ip1",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "The seawall arch needs 90 sandbags to seal completely. The drone pilot has stacked 53 sandbags so far. How many MORE sandbags are needed?"
+      },
+      {
+        "itemId": "m2-l04-ip2",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Boardwalk Bay holds 84 sandbags and Pier Bay holds 49 sandbags. How many FEWER sandbags does Pier Bay hold than Boardwalk Bay?"
+      },
+      {
+        "itemId": "m2-l04-ip3",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Two-Step Storm Splash! Morning helpers stacked 39 sandbags and afternoon helpers stacked 46 sandbags. Before the tarp went on, a wave soaked 27 sandbags. How many dry sandbags were left?"
+      },
+      {
+        "itemId": "m2-l04-ip4",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Two-Step Truck Route! The Quarry Truck held 80 sandbags. It unloaded 34 bags at West Wall, then loaded 29 extra bags from the return cart. How many sandbags are on the truck now?"
+      },
+      {
+        "itemId": "m2-l04-ip5",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Three Beach Stairways! Stairways A, B, and C use 96 sandbags altogether. Stairway A uses 32 bags and Stairway B uses 37 bags. How many sandbags does Stairway C use?"
+      },
+      {
+        "itemId": "m2-l04-ip6",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Equation Detective! Leo had 44 sandbags, received 28 more (72 in all), and used some on a breach so 50 bags were left. Select ALL equations that find how many bags (?) Leo used:",
+        "options": [
+          "44 + 28 - ? = 50",
+          "72 - 50 = ?",
+          "44 + 28 + 50 = ?",
+          "50 + ? = 72"
+        ]
+      },
+      {
+        "itemId": "m2-l04-ip7",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Story-for-Equation Check! Solve 38 + 47 - 19 = [ ? ], and identify what the \"- 19\" represents in a seawall story where two loads of 38 and 47 bags arrive and 19 bags move to Pier B."
+      },
+      {
+        "itemId": "m2-l04-ip8",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Two-Step Compare & Combine! Dune Wall has 36 sandbags. Harbor Wall has 18 MORE sandbags than Dune Wall. How many sandbags do BOTH walls have altogether? (Hint: find Harbor Wall first, then add both walls!)"
+      }
+    ],
+    "applyAndExplain": [
+      {
+        "itemId": "m2-l04-ae1",
+        "standardCode": "math/MA.2.AR.1.1",
+        "skillId": "g2.math.ar.one_two_step_word_problems",
+        "prompt": "Author Your Own Story Problem From an Equation (MA.2.AR.1.1)! Write a complete real-world story problem (with a clear question at the end!) that matches the two-step equation 45 + 28 - 17 = ?. Then solve both steps to find ?.",
+        "gradingMode": "hybrid-auto-value-plus-parent-explanation"
+      }
+    ],
+    "optionalExtension": {
+      "itemId": "m2-l04-ext1",
+      "prompt": "Optional Mystery Dispatch: Write a one-step COMPARISON story problem using the word \"MORE\" that is actually solved by SUBTRACTING 74 - 28 = 46!"
+    }
+  }
+}

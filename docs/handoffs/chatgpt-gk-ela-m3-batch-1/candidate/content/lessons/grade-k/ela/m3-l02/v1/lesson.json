@@ -1,0 +1,869 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/ela/m3-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "ela",
+  "map": 3,
+  "position": 2,
+  "title": "The Word Under the Lens",
+  "skillId": "gk.ela.v.ask_about_a_word",
+  "standard": "ela/ELA.K.V.1.2",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Nora has a word she cannot figure out. I can ask about a new word and use a clue to answer a question about it."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "A helper can read the story and all the choices. Pause whenever a word puzzles you."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Point to the word or repeat it. Ask what it means here. Listen again to what happens near that word."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Try a familiar word in its place. Does the story still make sense? Ask for help if the clue leaves you unsure."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "“Nora peered into a dark hole. She moved close to see a tiny tail.” I ask what peered means here."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "She wanted to see the tail. I try looked closely. That fits. If someone asks how Nora looked, I can tell them she looked very carefully."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "A helper reads dashed, tiny, chilly. You know tiny and chilly. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does dashed mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does tiny mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does chilly mean?"
+          }
+        ]
+      },
+      "hint": "Which word is new?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "“Jo dashed home. Jo ran very fast.” What does dashed mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hid"
+          },
+          {
+            "id": "o2",
+            "label": "ran"
+          },
+          {
+            "id": "o3",
+            "label": "rested"
+          }
+        ]
+      },
+      "hint": "Use what happened."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A helper reads nap, tiny, strolled. You know strolled and nap. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does nap mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does strolled mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does tiny mean?"
+          }
+        ]
+      },
+      "hint": "Ask about that word."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "“The bug was tiny. It fit on a fingernail.” What does tiny mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "wet"
+          },
+          {
+            "id": "o2",
+            "label": "huge"
+          },
+          {
+            "id": "o3",
+            "label": "small"
+          }
+        ]
+      },
+      "hint": "Try the meaning."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A helper reads dim, chilly, nap. You know chilly and dim. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does dim mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does nap mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does chilly mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "“Kim took a nap. Kim slept a little.” What does nap mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "short sleep"
+          },
+          {
+            "id": "o2",
+            "label": "long walk"
+          },
+          {
+            "id": "o3",
+            "label": "big lunch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A helper reads chilly, strolled, gulped. You know gulped and strolled. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does chilly mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does strolled mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does gulped mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "“The air felt chilly. We put on coats to get warm.” What does chilly mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hot"
+          },
+          {
+            "id": "o2",
+            "label": "cold"
+          },
+          {
+            "id": "o3",
+            "label": "dark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A helper reads dim, strolled, dozed. You know dim and dozed. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does dim mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does dozed mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does strolled mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "“We strolled outside. We took a slow walk.” What does strolled mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "walked"
+          },
+          {
+            "id": "o2",
+            "label": "raced"
+          },
+          {
+            "id": "o3",
+            "label": "sang"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "“Bo tugged at the rope. He pulled it toward him.” Ask about tugged. Explain what Bo did using the clue.",
+      "data": {}
+    },
+    {
+      "id": "check-ask-1",
+      "type": "choose-one",
+      "prompt": "A helper reads soggy, gulped, dim. You know soggy and gulped. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does gulped mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does soggy mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does dim mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-2",
+      "type": "choose-one",
+      "prompt": "A helper reads gulped, dozed, grinned. You know dozed and grinned. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does grinned mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does dozed mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does gulped mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-3",
+      "type": "choose-one",
+      "prompt": "A helper reads soggy, dozed, enormous. You know enormous and soggy. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does enormous mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does dozed mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does soggy mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-4",
+      "type": "choose-one",
+      "prompt": "A helper reads hushed, grinned, soggy. You know grinned and hushed. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does soggy mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does hushed mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does grinned mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-5",
+      "type": "choose-one",
+      "prompt": "A helper reads grinned, enormous, ambled. You know ambled and enormous. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does enormous mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does grinned mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does ambled mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-6",
+      "type": "choose-one",
+      "prompt": "A helper reads hushed, enormous, mended. You know hushed and mended. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does mended mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does enormous mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does hushed mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-7",
+      "type": "choose-one",
+      "prompt": "A helper reads peeked, ambled, hushed. You know peeked and ambled. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does hushed mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does peeked mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does ambled mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-8",
+      "type": "choose-one",
+      "prompt": "A helper reads ambled, mended, sturdy. You know mended and sturdy. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does mended mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does ambled mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does sturdy mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-9",
+      "type": "choose-one",
+      "prompt": "A helper reads peeked, mended, vanished. You know vanished and peeked. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does mended mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does peeked mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does vanished mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-10",
+      "type": "choose-one",
+      "prompt": "A helper reads tossed, sturdy, peeked. You know sturdy and tossed. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does peeked mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does sturdy mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does tossed mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-11",
+      "type": "choose-one",
+      "prompt": "A helper reads sturdy, vanished, glad. You know glad and vanished. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does vanished mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does glad mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does sturdy mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ask-12",
+      "type": "choose-one",
+      "prompt": "A helper reads tossed, vanished, soared. You know tossed and soared. Ask about the new word.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "What does tossed mean?"
+          },
+          {
+            "id": "o2",
+            "label": "What does soared mean?"
+          },
+          {
+            "id": "o3",
+            "label": "What does vanished mean?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-1",
+      "type": "choose-one",
+      "prompt": "“The light was dim. I could hardly see in the room.” What does dim mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "not bright"
+          },
+          {
+            "id": "o2",
+            "label": "very bright"
+          },
+          {
+            "id": "o3",
+            "label": "very loud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-2",
+      "type": "choose-one",
+      "prompt": "“I gulped my milk. I drank it all in one swallow.” What does gulped mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sipped slowly"
+          },
+          {
+            "id": "o2",
+            "label": "drank fast"
+          },
+          {
+            "id": "o3",
+            "label": "poured out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-3",
+      "type": "choose-one",
+      "prompt": "“I dozed in bed. My eyes shut for a short sleep.” What does dozed mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stood"
+          },
+          {
+            "id": "o2",
+            "label": "shouted"
+          },
+          {
+            "id": "o3",
+            "label": "slept"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-4",
+      "type": "choose-one",
+      "prompt": "“My socks felt soggy. My socks dripped after the rain.” What does soggy mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "very wet"
+          },
+          {
+            "id": "o2",
+            "label": "quite dry"
+          },
+          {
+            "id": "o3",
+            "label": "too big"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-5",
+      "type": "choose-one",
+      "prompt": "“He grinned. A wide smile lit his face.” What does grinned mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "slept"
+          },
+          {
+            "id": "o2",
+            "label": "frowned"
+          },
+          {
+            "id": "o3",
+            "label": "smiled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-6",
+      "type": "choose-one",
+      "prompt": "“The box was enormous. The box was as big as a house.” What does enormous mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "huge"
+          },
+          {
+            "id": "o2",
+            "label": "shiny"
+          },
+          {
+            "id": "o3",
+            "label": "tiny"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-7",
+      "type": "choose-one",
+      "prompt": "“The class was hushed. We went quiet to hear the bird.” What does hushed mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "noisy"
+          },
+          {
+            "id": "o2",
+            "label": "sunny"
+          },
+          {
+            "id": "o3",
+            "label": "quiet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-8",
+      "type": "choose-one",
+      "prompt": "“Dad ambled home. Dad walked along slowly.” What does ambled mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "walked slowly"
+          },
+          {
+            "id": "o2",
+            "label": "sat still"
+          },
+          {
+            "id": "o3",
+            "label": "ran quickly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-9",
+      "type": "choose-one",
+      "prompt": "“I mended my shirt. I fixed the rip with thread.” What does mended mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lost"
+          },
+          {
+            "id": "o2",
+            "label": "tore"
+          },
+          {
+            "id": "o3",
+            "label": "fixed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-10",
+      "type": "choose-one",
+      "prompt": "“I peeked in the box. I took a quick look inside.” What does peeked mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "called"
+          },
+          {
+            "id": "o2",
+            "label": "looked"
+          },
+          {
+            "id": "o3",
+            "label": "ate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-11",
+      "type": "choose-one",
+      "prompt": "“The stool was sturdy. The stool held all the books without bending.” What does sturdy mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "empty"
+          },
+          {
+            "id": "o2",
+            "label": "strong"
+          },
+          {
+            "id": "o3",
+            "label": "weak"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-meaning-12",
+      "type": "choose-one",
+      "prompt": "“The boat vanished. The boat was gone from sight.” What does vanished mean here?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "arrived"
+          },
+          {
+            "id": "o2",
+            "label": "disappeared"
+          },
+          {
+            "id": "o3",
+            "label": "turned"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "ask": [
+      "check-ask-1",
+      "check-ask-2",
+      "check-ask-3",
+      "check-ask-4",
+      "check-ask-5",
+      "check-ask-6",
+      "check-ask-7",
+      "check-ask-8",
+      "check-ask-9",
+      "check-ask-10",
+      "check-ask-11",
+      "check-ask-12"
+    ],
+    "meaning": [
+      "check-meaning-1",
+      "check-meaning-2",
+      "check-meaning-3",
+      "check-meaning-4",
+      "check-meaning-5",
+      "check-meaning-6",
+      "check-meaning-7",
+      "check-meaning-8",
+      "check-meaning-9",
+      "check-meaning-10",
+      "check-meaning-11",
+      "check-meaning-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "ask",
+          "count": 4
+        },
+        {
+          "pool": "meaning",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "ask",
+          "count": 2
+        },
+        {
+          "pool": "meaning",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

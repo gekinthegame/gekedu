@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l07",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 7,
+  "title": "Jobs Around Town",
+  "skillId": "g1.computer-science.ti.school_work",
+  "standard": "computer-science/SC.1.TI.1.1",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.2"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can explain how a computer helps people do jobs at school and work."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Start with the job. A calendar marks days and a timer counts down. A calculator adds prices. A chart tool turns counts into bars."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "A word processor makes typed pages. A drawing tool makes pictures. A map shows routes. A photo viewer shows saved pictures and an audio player plays sounds."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper helps at a school fair. The teacher wants visitors to find the art tent. A map tool can show the path."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "A baker needs the cost of two rolls. A calculator can add the prices. The baker still checks the numbers."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "The teacher sets a timer for each actor. What does the bell give the actor?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The date of the show"
+          },
+          {
+            "id": "o2",
+            "label": "A signal to end a turn"
+          },
+          {
+            "id": "o3",
+            "label": "A picture for the show"
+          }
+        ]
+      },
+      "hint": "Picture the job. What does the person want to see, hear or find out?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Two classes bought tickets. What can the teacher use to add the two costs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A map tool"
+          },
+          {
+            "id": "o2",
+            "label": "A calculator"
+          },
+          {
+            "id": "o3",
+            "label": "A word processor"
+          }
+        ]
+      },
+      "hint": "Picture the job. What does the person want to see, hear or find out?"
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A bus driver needs the path from school to a museum. Which tool shows the way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A map tool"
+          },
+          {
+            "id": "o2",
+            "label": "A word processor"
+          },
+          {
+            "id": "o3",
+            "label": "A calculator"
+          }
+        ]
+      },
+      "hint": "Picture the job. What does the person want to see, hear or find out?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "The teacher wants to type a page of trip news. Which tool is for writing that page?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A map tool"
+          },
+          {
+            "id": "o2",
+            "label": "A calculator"
+          },
+          {
+            "id": "o3",
+            "label": "A word processor"
+          }
+        ]
+      },
+      "hint": "Picture the job. What does the person want to see, hear or find out?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A student uses a drawing app to sketch the stage. What is the result?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A picture for the show"
+          },
+          {
+            "id": "o2",
+            "label": "A signal to end a turn"
+          },
+          {
+            "id": "o3",
+            "label": "The date of the show"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "The teacher puts a star on the school calendar for Friday’s show. What does that star mark?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A picture for the show"
+          },
+          {
+            "id": "o2",
+            "label": "A signal to end a turn"
+          },
+          {
+            "id": "o3",
+            "label": "The date of the show"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "The florist buys pots and seeds. What job can a calculator do for the bill?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Write a note"
+          },
+          {
+            "id": "o2",
+            "label": "Add the prices"
+          },
+          {
+            "id": "o3",
+            "label": "Show the way"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A florist sees a path from the shop to the fair on a map. What job does the map do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add the prices"
+          },
+          {
+            "id": "o2",
+            "label": "Write a note"
+          },
+          {
+            "id": "o3",
+            "label": "Show the way"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "The florist types a thank-you message. Which job is the word processor helping with?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Add the prices"
+          },
+          {
+            "id": "o2",
+            "label": "Show the way"
+          },
+          {
+            "id": "o3",
+            "label": "Write a note"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which tool can show a saved picture of the old library?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Audio player"
+          },
+          {
+            "id": "o2",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o3",
+            "label": "Chart tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "A librarian wants bars to compare the books each class read. Which tool can turn counts into bars?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Chart tool"
+          },
+          {
+            "id": "o2",
+            "label": "Audio player"
+          },
+          {
+            "id": "o3",
+            "label": "Photo viewer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "At story time a librarian wants the class to hear a saved story. Which tool can play it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Audio player"
+          },
+          {
+            "id": "o2",
+            "label": "Photo viewer"
+          },
+          {
+            "id": "o3",
+            "label": "Chart tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Pick one school job and one job at a shop. For each, tell what a person needs, which computer tool could help and what the result would show.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l07-1",
+      "type": "choose-one",
+      "prompt": "A teacher circles the trip date on a calendar. What can a student learn from the circle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How to reach the gate"
+          },
+          {
+            "id": "o2",
+            "label": "How many came each day"
+          },
+          {
+            "id": "o3",
+            "label": "Which day to visit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-2",
+      "type": "choose-one",
+      "prompt": "A guide marks a path from the pond on a zoo map. It ends at the gate. What can walkers learn?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How many came each day"
+          },
+          {
+            "id": "o2",
+            "label": "How to reach the gate"
+          },
+          {
+            "id": "o3",
+            "label": "Which day to visit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-3",
+      "type": "choose-one",
+      "prompt": "A zoo worker makes a bar graph of visitor counts. What can the worker compare?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How many came each day"
+          },
+          {
+            "id": "o2",
+            "label": "Which day to visit"
+          },
+          {
+            "id": "o3",
+            "label": "How to reach the gate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-4",
+      "type": "choose-one",
+      "prompt": "The school race moves from Tuesday to Thursday. Where should the coach mark the new day?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A calendar"
+          },
+          {
+            "id": "o2",
+            "label": "A timer"
+          },
+          {
+            "id": "o3",
+            "label": "A chart tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-5",
+      "type": "choose-one",
+      "prompt": "Three teams ran different numbers of laps. Which tool can show a bar for each team?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A calendar"
+          },
+          {
+            "id": "o2",
+            "label": "A chart tool"
+          },
+          {
+            "id": "o3",
+            "label": "A timer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-6",
+      "type": "choose-one",
+      "prompt": "The school race lasts two minutes. What can ring when the run is over?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A chart tool"
+          },
+          {
+            "id": "o2",
+            "label": "A calendar"
+          },
+          {
+            "id": "o3",
+            "label": "A timer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-7",
+      "type": "choose-one",
+      "prompt": "Who has a tool for adding the scores from two rounds?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A coach with a drawing app"
+          },
+          {
+            "id": "o2",
+            "label": "A coach with a word processor"
+          },
+          {
+            "id": "o3",
+            "label": "A coach with a calculator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-8",
+      "type": "choose-one",
+      "prompt": "The class imagines a bird with four wings. How could a drawing app help?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sketch a new picture."
+          },
+          {
+            "id": "o2",
+            "label": "Play the saved sound."
+          },
+          {
+            "id": "o3",
+            "label": "Open the saved photo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-9",
+      "type": "choose-one",
+      "prompt": "A bird guide wants a class to hear a robin. What should the guide do with an audio player?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sketch a new picture."
+          },
+          {
+            "id": "o2",
+            "label": "Open the saved photo."
+          },
+          {
+            "id": "o3",
+            "label": "Play the saved sound."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-10",
+      "type": "choose-one",
+      "prompt": "The guide wants to show an old picture of the nest exactly as it was taken. What should the guide do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open the saved photo."
+          },
+          {
+            "id": "o2",
+            "label": "Play the saved sound."
+          },
+          {
+            "id": "o3",
+            "label": "Sketch a new picture."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-11",
+      "type": "choose-one",
+      "prompt": "Who has a tool made for sketching where the players stand on the field?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A coach with a word processor"
+          },
+          {
+            "id": "o2",
+            "label": "A coach with a drawing app"
+          },
+          {
+            "id": "o3",
+            "label": "A coach with a calculator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-12",
+      "type": "choose-one",
+      "prompt": "Who has a tool for typing a full page of game rules?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A coach with a calculator"
+          },
+          {
+            "id": "o2",
+            "label": "A coach with a word processor"
+          },
+          {
+            "id": "o3",
+            "label": "A coach with a drawing app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-13",
+      "type": "choose-one",
+      "prompt": "A school secretary puts field day on the office calendar. What changed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The total is shown."
+          },
+          {
+            "id": "o2",
+            "label": "The message is ready to read."
+          },
+          {
+            "id": "o3",
+            "label": "The date is marked."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-14",
+      "type": "choose-one",
+      "prompt": "A shop sign made in a word processor spells “milk” as “mil.” Which part needs a check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the route drawn."
+          },
+          {
+            "id": "o2",
+            "label": "Check the words typed."
+          },
+          {
+            "id": "o3",
+            "label": "Check the numbers entered."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-15",
+      "type": "choose-one",
+      "prompt": "A cashier gets a strange total on a calculator. What should the cashier compare with the prices first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the words typed."
+          },
+          {
+            "id": "o2",
+            "label": "Check the numbers entered."
+          },
+          {
+            "id": "o3",
+            "label": "Check the route drawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-16",
+      "type": "choose-one",
+      "prompt": "A secretary enters the cost of paper plus the cost of pens and presses equals. What appears?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The date is marked."
+          },
+          {
+            "id": "o2",
+            "label": "The message is ready to read."
+          },
+          {
+            "id": "o3",
+            "label": "The total is shown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-17",
+      "type": "choose-one",
+      "prompt": "The office finishes typing a welcome letter. What result can a word processor give the class?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The message is ready to read."
+          },
+          {
+            "id": "o2",
+            "label": "The date is marked."
+          },
+          {
+            "id": "o3",
+            "label": "The total is shown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-18",
+      "type": "choose-one",
+      "prompt": "A delivery map ends at the wrong shop. What should the driver look over?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Check the route drawn."
+          },
+          {
+            "id": "o2",
+            "label": "Check the numbers entered."
+          },
+          {
+            "id": "o3",
+            "label": "Check the words typed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-19",
+      "type": "choose-one",
+      "prompt": "A librarian compares books borrowed on Monday and Friday in a bar graph. What does each bar show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sound to hear"
+          },
+          {
+            "id": "o2",
+            "label": "A picture to see"
+          },
+          {
+            "id": "o3",
+            "label": "A count to compare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-20",
+      "type": "choose-one",
+      "prompt": "The art teacher uses a photo viewer to show a clay pot. What appears on the screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A count to compare"
+          },
+          {
+            "id": "o2",
+            "label": "A picture to see"
+          },
+          {
+            "id": "o3",
+            "label": "A sound to hear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-21",
+      "type": "choose-one",
+      "prompt": "The music teacher opens a saved handclap in an audio player. What does the player give the class?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A sound to hear"
+          },
+          {
+            "id": "o2",
+            "label": "A picture to see"
+          },
+          {
+            "id": "o3",
+            "label": "A count to compare"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-22",
+      "type": "choose-one",
+      "prompt": "At a fair, a worker must end each game after a minute and add ticket prices. Which pair fits both jobs?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map tool and timer"
+          },
+          {
+            "id": "o2",
+            "label": "Calculator and map tool"
+          },
+          {
+            "id": "o3",
+            "label": "Timer and calculator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-23",
+      "type": "choose-one",
+      "prompt": "A seller adds the costs of two boxes and finds a road to the market. Which pair helps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Calculator and map tool"
+          },
+          {
+            "id": "o2",
+            "label": "Map tool and timer"
+          },
+          {
+            "id": "o3",
+            "label": "Timer and calculator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l07-24",
+      "type": "choose-one",
+      "prompt": "A helper must find the game tent and signal when a round ends. Which pair fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Timer and calculator"
+          },
+          {
+            "id": "o2",
+            "label": "Map tool and timer"
+          },
+          {
+            "id": "o3",
+            "label": "Calculator and map tool"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l07-1",
+      "check-m1-l07-2",
+      "check-m1-l07-3",
+      "check-m1-l07-4",
+      "check-m1-l07-5",
+      "check-m1-l07-6"
+    ],
+    "try-b": [
+      "check-m1-l07-7",
+      "check-m1-l07-8",
+      "check-m1-l07-9",
+      "check-m1-l07-10",
+      "check-m1-l07-11",
+      "check-m1-l07-12"
+    ],
+    "try-c": [
+      "check-m1-l07-13",
+      "check-m1-l07-14",
+      "check-m1-l07-15",
+      "check-m1-l07-16",
+      "check-m1-l07-17",
+      "check-m1-l07-18"
+    ],
+    "try-d": [
+      "check-m1-l07-19",
+      "check-m1-l07-20",
+      "check-m1-l07-21",
+      "check-m1-l07-22",
+      "check-m1-l07-23",
+      "check-m1-l07-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m2-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 2,
+  "position": 5,
+  "title": "Save Along the Way",
+  "skillId": "g1.computer-science.co.saving_work",
+  "standard": "computer-science/SC.1.CO.1.6",
+  "prerequisites": [
+    "computer-science/SC.1.CO.1.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can explain when to save and why it matters."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Saving keeps a copy of your work. Some tools save for you. Check with an adult. In our pretend tool you must choose Save each time."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Save early, after useful changes and before closing. If the tool stops, work after the last save might be lost."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Cosmo types a title and saves. Cosmo adds a moon but forgets to save. The pretend tool stops."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The title is in the saved copy. The moon is missing. Saving again after the moon would have kept both."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "You save a house halfway through the picture. When is this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "At the end"
+          },
+          {
+            "id": "o2",
+            "label": "During work"
+          },
+          {
+            "id": "o3",
+            "label": "Before starting"
+          }
+        ]
+      },
+      "hint": "Trace work up to the last save. Imagine no automatic saving."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a rocket, then add a star. Save only after the first drawing. What is saved?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Just the rocket"
+          },
+          {
+            "id": "o3",
+            "label": "Neither part"
+          }
+        ]
+      },
+      "hint": "Trace work up to the last save. Imagine no automatic saving."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a rocket, then add a star. Save after the last change. What is saved?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the rocket"
+          }
+        ]
+      },
+      "hint": "Trace work up to the last save. Imagine no automatic saving."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "The house is finished. When is the final save before closing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Before starting"
+          },
+          {
+            "id": "o2",
+            "label": "During work"
+          },
+          {
+            "id": "o3",
+            "label": "At the end"
+          }
+        ]
+      },
+      "hint": "Trace work up to the last save. Imagine no automatic saving."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "You check how to save before drawing a house. When did you check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Before starting"
+          },
+          {
+            "id": "o2",
+            "label": "During work"
+          },
+          {
+            "id": "o3",
+            "label": "At the end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a rocket, then add a star. Skip every save. What is saved?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Just the rocket"
+          },
+          {
+            "id": "o3",
+            "label": "Neither part"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a house, then add a roof. Skip every save. What is saved?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "You check how to save before drawing a rocket. When did you check?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "During work"
+          },
+          {
+            "id": "o2",
+            "label": "At the end"
+          },
+          {
+            "id": "o3",
+            "label": "Before starting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a house, then add a roof. Save only after the first drawing. What is saved?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Neither part"
+          },
+          {
+            "id": "o2",
+            "label": "Both parts"
+          },
+          {
+            "id": "o3",
+            "label": "Just the house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a house, then add a roof. Save after the last change. What is saved?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Neither part"
+          },
+          {
+            "id": "o2",
+            "label": "Both parts"
+          },
+          {
+            "id": "o3",
+            "label": "Just the house"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "You save a rocket halfway through the picture. When is this?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "During work"
+          },
+          {
+            "id": "o2",
+            "label": "Before starting"
+          },
+          {
+            "id": "o3",
+            "label": "At the end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "The rocket is finished. When is the final save before closing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "At the end"
+          },
+          {
+            "id": "o2",
+            "label": "Before starting"
+          },
+          {
+            "id": "o3",
+            "label": "During work"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Act out making a three-part sign in a tool with no automatic saving. Point to two or more times to save. Pretend the tool stops. What would stay? Why save along the way?",
+      "data": {}
+    },
+    {
+      "id": "check-m2-l05-1",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a flag, then add a stripe. Save only after the first drawing. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-2",
+      "type": "choose-one",
+      "prompt": "A picture needs a tail and a cat. Only the cat was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the cat"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the tail"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-3",
+      "type": "choose-one",
+      "prompt": "A picture needs a tail and a cat. Only the tail was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the cat"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the tail"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-4",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a flag, then add a stripe. Save after the last change. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-5",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a flag, then add a stripe. Skip every save. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the flag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-6",
+      "type": "choose-one",
+      "prompt": "A picture needs a tail and a cat. Both were saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the cat"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the tail"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-7",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a cat, then add a tail. Skip every save. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Just the cat"
+          },
+          {
+            "id": "o2",
+            "label": "Both parts"
+          },
+          {
+            "id": "o3",
+            "label": "Neither part"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-8",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a cat, then add a tail. Save only after the first drawing. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Just the cat"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Both parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-9",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a cat, then add a tail. Save after the last change. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Just the cat"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Both parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-10",
+      "type": "choose-one",
+      "prompt": "A picture needs a wheel and a wagon. Only the wagon was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the wheel"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the wagon"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-11",
+      "type": "choose-one",
+      "prompt": "A picture needs a wheel and a wagon. Only the wheel was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo nothing"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the wagon"
+          },
+          {
+            "id": "o3",
+            "label": "Redo the wheel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-12",
+      "type": "choose-one",
+      "prompt": "A picture needs a wheel and a wagon. Both were saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the wheel"
+          },
+          {
+            "id": "o2",
+            "label": "Redo nothing"
+          },
+          {
+            "id": "o3",
+            "label": "Redo the wagon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-13",
+      "type": "choose-one",
+      "prompt": "A picture needs a ray and a sun. Both were saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the sun"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the ray"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-14",
+      "type": "choose-one",
+      "prompt": "A picture needs a ray and a sun. Only the ray was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo nothing"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the sun"
+          },
+          {
+            "id": "o3",
+            "label": "Redo the ray"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-15",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a wagon, then add a wheel. Save after the last change. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Just the wagon"
+          },
+          {
+            "id": "o2",
+            "label": "Both parts"
+          },
+          {
+            "id": "o3",
+            "label": "Neither part"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-16",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a wagon, then add a wheel. Save only after the first drawing. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the wagon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-17",
+      "type": "choose-one",
+      "prompt": "A picture needs a ray and a sun. Only the sun was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the ray"
+          },
+          {
+            "id": "o2",
+            "label": "Redo nothing"
+          },
+          {
+            "id": "o3",
+            "label": "Redo the sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-18",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a wagon, then add a wheel. Skip every save. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Neither part"
+          },
+          {
+            "id": "o2",
+            "label": "Just the wagon"
+          },
+          {
+            "id": "o3",
+            "label": "Both parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-19",
+      "type": "choose-one",
+      "prompt": "A picture needs a stripe and a flag. Both were saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the stripe"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the flag"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-20",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a sun, then add a ray. Skip every save. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both parts"
+          },
+          {
+            "id": "o2",
+            "label": "Neither part"
+          },
+          {
+            "id": "o3",
+            "label": "Just the sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-21",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a sun, then add a ray. Save only after the first drawing. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Just the sun"
+          },
+          {
+            "id": "o2",
+            "label": "Both parts"
+          },
+          {
+            "id": "o3",
+            "label": "Neither part"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-22",
+      "type": "choose-one",
+      "prompt": "Manual saves only. Draw a sun, then add a ray. Save after the last change. The tool stops and loses unsaved work. What can you reopen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Neither part"
+          },
+          {
+            "id": "o2",
+            "label": "Just the sun"
+          },
+          {
+            "id": "o3",
+            "label": "Both parts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-23",
+      "type": "choose-one",
+      "prompt": "A picture needs a stripe and a flag. Only the stripe was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the flag"
+          },
+          {
+            "id": "o2",
+            "label": "Redo nothing"
+          },
+          {
+            "id": "o3",
+            "label": "Redo the stripe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m2-l05-24",
+      "type": "choose-one",
+      "prompt": "A picture needs a stripe and a flag. Only the flag was saved. Any unsaved parts are lost. What needs doing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Redo the flag"
+          },
+          {
+            "id": "o2",
+            "label": "Redo the stripe"
+          },
+          {
+            "id": "o3",
+            "label": "Redo nothing"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m2-l05-1",
+      "check-m2-l05-2",
+      "check-m2-l05-3",
+      "check-m2-l05-4",
+      "check-m2-l05-5",
+      "check-m2-l05-6"
+    ],
+    "try-b": [
+      "check-m2-l05-7",
+      "check-m2-l05-8",
+      "check-m2-l05-9",
+      "check-m2-l05-10",
+      "check-m2-l05-11",
+      "check-m2-l05-12"
+    ],
+    "try-c": [
+      "check-m2-l05-13",
+      "check-m2-l05-14",
+      "check-m2-l05-15",
+      "check-m2-l05-16",
+      "check-m2-l05-17",
+      "check-m2-l05-18"
+    ],
+    "try-d": [
+      "check-m2-l05-19",
+      "check-m2-l05-20",
+      "check-m2-l05-21",
+      "check-m2-l05-22",
+      "check-m2-l05-23",
+      "check-m2-l05-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

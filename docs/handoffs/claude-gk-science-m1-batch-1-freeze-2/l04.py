@@ -1,0 +1,174 @@
+"""Kindergarten Science M1-L04, SC.K.N.1.4: python3 l04.py <candidate root>."""
+import sys
+from gksci import Lesson, places, put
+
+L = Lesson(1, 4, "Draw What You See: A Picture with the Main Parts",
+           {"skill": 'gk.science.n.draw_major_features', "standard": 'SC.K.N.1.4', "prerequisites": ['SC.K.N.1.2']})
+
+L.text('goal', 'g-world', "Marina sees a crab on the sand. She wants to show her friends, but the crab will walk away. So Marina looks closely and draws it: a round shell, two big claws, eight legs and two eyes. Now her friends can see what the crab looked like.")
+L.text('goal', 'g-goal', "Goal: I can observe a thing and draw a picture that shows its main parts.")
+L.items('goal', 'g-before', ["You can observe a thing with your senses and say what you notice.", "Have blank paper and a pencil or crayons.", "Have one real thing to draw that has three parts or more you can see or feel, such as a shoe, a toy car, a cup with a handle or a leaf with its stem.", "A grown-up reads this lesson aloud with you."])
+L.word('g-word1', 'Observe', "To use your senses to find out about something.")
+L.word('g-word2', 'Main parts', "The big, important parts of a thing. A bird's main parts are its wings, beak, legs and tail.")
+L.word('g-word3', 'Science picture', "A drawing that shows what a thing really looks like.")
+L.word('g-word4', 'Label', "A word next to a picture that tells the name of a part.")
+
+L.text('teach', 't-head', "Look, Draw, Look Again")
+L.items('teach', 't-chart', [
+    "Look closely at the real thing.",
+    "Draw its big shape first.",
+    "Add the main parts you see.",
+    "Look again. Did you leave out a main part? Did you add something that is not there?",
+])
+L.text('teach', 't-idea1', "1. Scientists draw pictures of what they observe. A picture helps you remember, and it shows other people what you saw.")
+L.text('teach', 't-idea2', "2. A science picture shows what is really there. It is not a pretend picture. If the bird has no hat, do not draw a hat.")
+L.text('teach', 't-idea3', "3. Every thing has main parts. A fish has fins, a tail, eyes and a mouth. A tree has a trunk, branches and leaves. A flower has petals, a stem and leaves.")
+L.text('teach', 't-idea4', "4. Look before you draw, and keep looking while you draw. If you forget what a part looks like, look again.")
+L.text('teach', 't-idea5', "5. Use the colors you see. If the leaf is green, color it green, even if you like purple best.")
+L.text('teach', 't-idea6', "6. Your picture does not have to be fancy. It is a good science picture if someone can tell what the thing is and can find its main parts.")
+L.text('teach', 't-idea7', "7. You can point to a part and say its name. A grown-up can write the name next to it. That word is a label.")
+
+L.text('worked', 'w1-intro', "Worked Example 1: Marina looks at a fish and draws it. Which is a main part of a fish: fins, wheels or petals?")
+L.step('w1-s1', "Wheels are on a bike. Petals are on a flower.")
+L.step('w1-s2', "A fish has fins. Her picture should show the fins.")
+L.text('worked', 'w2-intro', "Worked Example 2: Kai's picture of a tree is one green dot. Lulu's picture of the tree shows a trunk, branches and leaves. Whose picture shows the main parts?")
+L.step('w2-s1', "A dot does not show any part of a tree.")
+L.step('w2-s2', "Lulu's picture shows the main parts.")
+L.text('worked', 'w3-intro', "Worked Example 3: Marina is drawing a flower. She cannot remember what shape its leaves are. What should she do?")
+L.step('w3-s1', "A science picture shows what is really there, so she should not make it up.")
+L.step('w3-s2', "She should look at the flower again, then draw the leaves.")
+
+
+def main(id, thing, right, wrongs, place, where, **more):
+    a = 'an' if thing[0] in 'aeiou' else 'a'
+    L.one(id, f"Marina looks at {a} {thing} and draws it. Which one is a main part of {a} {thing}?", put(right, wrongs, place), place,
+          f"{right} {'are' if right.endswith('s') and not right.startswith('A ') else 'is'} a main part of {a} {thing}, so the picture should show {'them' if right.endswith('s') and not right.startswith('A ') else 'it'}. The other two are parts of other things.", where, **more)
+
+
+def best(id, thing, told, name, place, why, where, **more):
+    others = [x for x in ['Kai', 'Lulu', 'Ben'] if x != name]
+    a = 'an' if thing[0] in 'aeiou' else 'a'
+    L.one(id, f"Three friends look at a real {thing} and draw it. {' '.join(told)} Whose picture shows what {a} {thing} really looks like?", put(name, others, place), place, why, where, **more)
+
+
+def how(id, prompt, right, wrongs, place, why, where, **more):
+    L.one(id, prompt, put(right, wrongs, place), place, why, where, **more)
+
+
+main('gp1', 'butterfly', "Wings", ["Wheels", "Petals"], 1, 'guided', hint="Which one does a real butterfly have?")
+best('gp2', 'cat', ["Kai's cat has ears, whiskers, four legs and a tail.", "Lulu's cat is a brown scribble.", "Ben's cat has wings and a horn."], 'Kai', 2,
+     "Kai's picture has the main parts of a cat and nothing that is not there. A scribble shows no parts. A real cat has no wings or horn.", 'guided', hint="Whose picture has the real parts, and no pretend parts?")
+how('gp3', "Marina wants to draw a shell. What should she do first?", "Look closely at the shell", ["Close her eyes", "Pick her best crayon"], 3,
+    "You have to look closely before you can draw what you see.", 'guided', hint="A science picture shows what you see.")
+
+main('ip1', 'tree', "A trunk", ["A tail", "Fins"], 2, 'independent')
+main('ip2', 'wagon', "Wheels", ["Petals", "A beak"], 3, 'independent')
+best('ip3', 'fish', ["Kai's fish has legs and shoes.", "Lulu's fish is a blue line.", "Ben's fish has fins, a tail, an eye and a mouth."], 'Ben', 3,
+     "Ben's picture has the main parts of a fish. A real fish has no legs or shoes, and a line shows no parts.", 'independent')
+best('ip4', 'bike', ["Kai's bike is a red dot.", "Lulu's bike has two wheels, a seat and handlebars.", "Ben's bike has a sail and a chimney."], 'Lulu', 1,
+     "Lulu's picture has the main parts of a bike. A dot shows no parts, and a real bike has no sail or chimney.", 'independent')
+how('ip5', "Marina forgets what the crab's legs look like. What should she do?", "Look at the crab again", ["Leave the legs out", "Draw wheels in their place"], 2,
+    "Looking again shows her what the legs really look like.", 'independent')
+how('ip6', "Marina draws a gull. She adds a funny hat. The gull had no hat. Is this a good science picture?", "No. It should show only what she saw", ["Yes. Hats make pictures better", "Yes. All gulls have hats"], 1,
+    "A science picture shows what is really there. The gull had no hat.", 'independent')
+how('ip7', "Why do scientists draw what they observe?", "To remember it and show other people", ["To make it look nicer than it is", "To use up paper"], 3,
+    "A picture helps you remember what you saw, and it shows other people.", 'independent')
+how('ip8', "Marina wants her friends to know which part of her drawing is the claw. What can she do?", "Add a label that says \"claw\"", ["Color over it", "Tear the page"], 2,
+    "A label is a word next to a picture that tells the name of a part.", 'independent')
+
+L.written('ae1', "A grown-up gives you one real thing with three parts or more, such as a shoe, a toy car, a cup with a handle or a leaf with its stem. Look at it closely. On blank paper, draw what you see. Draw its big shape first. Then add its main parts. Look again and fix your picture. Show a grown-up. Point to each main part and say its name. On a screen, a grown-up may type the parts you name. On the printed page, a grown-up may write them on the lines.",
+          ["Looks at the real thing before drawing, and looks back at it while drawing.", "The picture can be told apart from a scribble: it has the big shape of the thing.",
+           "The picture shows at least three main parts that the real thing has.", "Nothing pretend is added, such as a face on a shoe.",
+           "Points to each main part in the picture and names it. Neat drawing is not needed."],
+          "I drew my shoe. This is the bottom. These are the laces. This is the hole for my foot. This is the strap.", 'apply')
+L.written('ext1', "Start a science notebook. Each day this week, observe one thing outside or at a window, such as a tree, a bird, a cloud or a bug. Draw it on a new page with its main parts. Ask a grown-up to write the day and the name of the thing. Tell a grown-up about today's page. On a screen, a grown-up may type for you. On the printed page, a grown-up may write your words on the lines.",
+          ["Draws one real thing that was observed today.", "The picture shows its main parts.", "The page has the day and the name of the thing, written by the grown-up or the child."],
+          "Today I drew the tree by the fence. It has a trunk, branches and green leaves. Mom wrote Monday and tree.", 'extension')
+
+# Each right answer is offered as a wrong answer in another question, so no part name is always right.
+MAIN = [('crab', "Claws", ["Wings", "Petals"]),
+        ('bird', "Wings", ["Fins", "Roots"]),
+        ('fish', "Fins", ["Branches", "Long ears"]),
+        ('tree', "Branches", ["Claws", "Wheels"]),
+        ('flower', "Petals", ["Feathers", "A shell"]),
+        ('cat', "Whiskers", ["Petals", "Fins"]),
+        ('bike', "Wheels", ["Roots", "Feathers"]),
+        ('snail', "A shell", ["Wheels", "Wings"]),
+        ('rabbit', "Long ears", ["A beak", "Branches"]),
+        ('duck', "A beak", ["Whiskers", "Petals"])]
+for n, ((thing, right, wrongs), place) in enumerate(zip(MAIN, places(len(MAIN), 3, 41)), 1):
+    main(f'c-main-{n}', thing, right, wrongs if n % 2 else wrongs[::-1], place, 'pool:main-parts')
+
+# Kai, Lulu and Ben each have the true picture three times, told first, second and third once each. A wrong picture
+# leaves out a main part, adds a part that is not there, or shows no parts. The true picture has the longest telling
+# three times, the middle one three times and the shortest three times, so a long list of parts is not a clue.
+BEST = [('crab', 'Kai', ["Kai's crab has a shell, claws and legs.", "Lulu's crab has a round shell, two big claws, eight legs and a pair of wings.", "Ben's crab has a round shell and eight legs. He left the two big claws off."],
+         "A real crab has a shell, claws and legs. It has no wings, and a crab with no claws is missing a main part."),
+        ('tree', 'Lulu', ["Ben's tree has a thick trunk, long branches, green leaves and four wheels.", "Lulu's tree has a trunk, branches and leaves.", "Kai's tree is a dot."],
+         "A real tree has a trunk, branches and leaves. It has no wheels, and a dot shows no parts."),
+        ('bird', 'Ben', ["Lulu's bird is a line.", "Kai's bird has a horn.", "Ben's bird has two wings, a beak, two legs and a tail."],
+         "A real bird has wings, a beak, legs and a tail. A line shows no parts, and a bird has no horn."),
+        ('flower', 'Lulu', ["Lulu's flower has petals, a stem and leaves.", "Kai's flower has red petals, a green stem, two leaves, a smiling face and two arms.", "Ben's flower is a dot."],
+         "A real flower has petals, a stem and leaves. It has no face or arms, and a dot shows no parts."),
+        ('fish', 'Ben', ["Kai's fish has fins, a tail, an eye, a mouth and four legs.", "Ben's fish has fins, a tail and an eye.", "Lulu's fish has an eye, a mouth and a tail. She left all the fins off."],
+         "A real fish has fins, a tail and eyes. It has no legs, and a fish with no fins is missing a main part."),
+        ('snail', 'Kai', ["Ben's snail has wings.", "Lulu's snail is a gray smudge.", "Kai's snail has a curly shell, a soft body and two feelers."],
+         "A real snail has a shell, a soft body and feelers. It has no wings, and a smudge shows no parts."),
+        ('wagon', 'Ben', ["Ben's wagon has four wheels, a box and a long handle.", "Kai's wagon is a red square.", "Lulu's wagon has a box and fins."],
+         "A real wagon has wheels, a box to carry things and a handle. A plain square shows no parts, and a wagon has no fins."),
+        ('butterfly', 'Kai', ["Lulu's butterfly has four wings, a thin body, two feelers and a long trunk with roots.", "Kai's butterfly has wings, a body and feelers.", "Ben's butterfly has a thin body and two feelers. He left all four wings off."],
+         "A real butterfly has wings, a body and feelers. It has no trunk or roots, and a butterfly with no wings is missing a main part."),
+        ('rabbit', 'Lulu', ["Kai's rabbit is a blob.", "Ben's rabbit has long ears, four legs, a pink nose, a short tail and a big beak.", "Lulu's rabbit has long ears, four legs and a short tail."],
+         "A real rabbit has long ears, legs and a short tail. A blob shows no parts, and a rabbit has no beak.")]
+for n, ((thing, name, told, why), place) in enumerate(zip(BEST, places(len(BEST), 3, 42)), 1):
+    best(f'c-best-{n}', thing, told, name, place, f"{name}'s picture shows the main parts. {why}", 'pool:whose-picture-is-true')
+
+# Three sets of three choices. Each choice in a set is right for one question of the set, so the choices alone do not
+# give the answer.
+SET_A = ["Look at it closely", "Add a label", "Hold the picture next to the real thing"]
+SET_B = ["Look at the real thing again", "Draw its big shape", "Use the color she sees"]
+SET_C = ["Add the part to her picture", "Take the part out of her picture", "Leave her picture as it is"]
+HOW = [("Marina wants to draw a starfish. She has not looked at it yet. What should she do first?", SET_A, 0, "You look closely first, so you can draw what you see."),
+       ("Marina wants her friends to know which part of her drawing is the fin. What should she do?", SET_A, 1, "A label tells the name of a part."),
+       ("Marina has finished her drawing of a shell. How can she check it?", SET_A, 2, "Looking at the real thing and the picture side by side shows what is missing."),
+       ("Marina is drawing a gull. She forgets what its feet look like. What should she do?", SET_B, 0, "Looking again shows her what the feet really look like."),
+       ("Marina has looked closely at a crab. She picks up her pencil. What should she do first?", SET_B, 1, "Draw the big shape first, then add the main parts."),
+       ("Marina is coloring her picture of a leaf. The leaf is green, but she likes purple best. What should she do?", SET_B, 2, "A science picture uses the colors you see."),
+       ("Marina's picture of a tree has a trunk and branches. She looks at the tree again and sees leaves. What should she do?", SET_C, 0, "Leaves are a main part of the tree she sees, so they belong in the picture."),
+       ("Marina's picture of a fish has a crown on its head. She looks at the fish again. It has no crown. What should she do?", SET_C, 1, "A science picture shows only what is really there."),
+       ("Marina's picture of a snail has a shell, a body and two feelers. She looks at the snail again. Those are all the main parts, and nothing extra is in her picture. What should she do?", SET_C, 2, "The picture shows the main parts she sees and nothing extra, so it is done.")]
+for n, ((prompt, choices, k, why), place) in enumerate(zip(HOW, places(len(HOW), 3, 43)), 1):
+    wrongs = [c for c in choices if c != choices[k]]
+    how(f'c-how-{n}', prompt, choices[k], wrongs if n % 2 else wrongs[::-1], place, why, 'pool:how-to-draw-what-you-see')
+L.check({"main-parts": 3, "whose-picture-is-true": 3, "how-to-draw-what-you-see": 2}, {"main-parts": 1, "whose-picture-is-true": 1, "how-to-draw-what-you-see": 2},
+        ['main-parts', 'whose-picture-is-true', 'how-to-draw-what-you-see'])
+
+NOTES = {
+    "estimatedTimeMinutes": "20 to 25 minutes, in one or two short sittings, with about 10 minutes of drawing",
+    "howToIntroduce": [
+        "Read every part of this lesson aloud. Your child is not expected to read it alone.",
+        "You need blank paper, a pencil or crayons, and one real thing with at least three clear parts your child can see or feel: a shoe, a toy car, a cup with a handle or a leaf with its stem.",
+        "Before drawing, ask your child to point to the parts of the real thing and name them. Give the name for any part your child does not know.",
+        "Coach with \"Look again\". Do not draw for your child and do not fix the picture. A wobbly picture with the real parts is a good science picture.",
+        "If your child adds a face, a rainbow or a hat, say that it is a fine pretend picture, and ask for one more that shows only what is there.",
+        "The questions on the screen cannot see the drawing. \"Apply and explain\" is where you see it. The app keeps what is typed and does not mark it. Tick each line of the answer key as you see it, and keep the drawing.",
+        "A child who cannot hold a pencil can build the picture from cut paper shapes or tell you where to draw each part. Draw just what your child tells you. Do not choose the parts or correct them. A child who is blind or has low vision finds the parts by touch.",
+        "The science notebook in the extension starts a habit used in later lessons: a short picture record with the day written on it.",
+    ],
+    "commonMisconceptions": [
+        {"misconception": "Drawing from memory or imagination and not looking at the thing.", "coachingPrompt": "Look at the real one. What do you see at the top? Now draw that."},
+        {"misconception": "Adding pretend parts such as faces and hats.", "coachingPrompt": "Does the real shoe have a face? This picture shows only what is there."},
+        {"misconception": "Leaving out a main part.", "coachingPrompt": "Point to the laces on the real shoe. Now find them in your picture."},
+        {"misconception": "Thinking the picture is no good because it is not neat.", "coachingPrompt": "I can find the wheels, the seat and the handlebars. That is what a science picture needs."},
+    ],
+    "checkCoverage": [
+        "Each mastery check has 8 questions. Your child passes with no more than 2 wrong. Read each question and its choices aloud.",
+        "Three questions name a thing Marina draws and ask which of three parts is one of its main parts. The other two are parts of other things.",
+        "Three questions tell what three children drew and ask whose picture shows what the thing really looks like. A wrong picture leaves out a main part, adds a part that is not there, or shows no parts at all. The picture with the longest list of parts is not always the true one.",
+        "Two questions ask what to do when you draw what you see. All three choices are good things to do at some time, so your child has to think about which one fits.",
+        "The check shows that your child knows what belongs in a science picture. It cannot see a drawing. Observing a real thing and drawing its main parts is for you to see in \"Apply and explain\".",
+    ],
+}
+
+if __name__ == '__main__':
+    print(L.write(sys.argv[1], NOTES, None))

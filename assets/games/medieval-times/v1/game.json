@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "gameId": "medieval-times-crane-builder",
+  "themeId": "medieval-times",
+  "version": 1,
+  "title": "Lanternkeep Crane Builder",
+  "category": "adventure",
+  "requiresAccuracyReview": false,
+  "dependencies": {
+    "themeId": "medieval-times",
+    "themeVersion": 1,
+    "themeManifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee",
+    "sharedGamePackId": "shared-game-hud-svgs",
+    "sharedGameVersion": 1,
+    "sharedGameManifestSha256": "10e16b650c36485e9da484a9342df988d3eec8fbc90f668a941df2d96f6f6add"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "lanternkeep-courtyard",
+      "title": "Stage 1: Sunlit Lanternkeep Courtyard",
+      "backdrop": "stage1",
+      "storyIntro": "Carved crane blocks are lowering into the Courtyard! Work through each blueprint question with Rowan to build the tower!",
+      "calmStoryIntro": "Carved crane blocks are lined up in the Courtyard! Work through each blueprint question calmly with Rowan!"
+    },
+    {
+      "stage": 2,
+      "id": "high-tower-scaffolding",
+      "title": "Stage 2: High Tower Scaffolding",
+      "backdrop": "stage2",
+      "storyIntro": "Up on the High Tower Scaffolding! Steady breezes ahead\u2014keep solving each builder clue together with Rowan!",
+      "calmStoryIntro": "Welcome to the High Tower Scaffolding! Take your time with Rowan as you place the next set of tower blocks!"
+    },
+    {
+      "stage": 3,
+      "id": "windmill-gatehouse-boss",
+      "title": "Stage 3: Breezy the Runaway Windmill-Keep",
+      "backdrop": "stage3Boss",
+      "storyIntro": "Whoosh! Playful Breezy the Windmill-Keep is spinning up a gust on the Gatehouse Plaza! Finish the final questions together to steady its sails!",
+      "calmStoryIntro": "Playful Breezy the Windmill-Keep is waiting on the Gatehouse Plaza! Work through the final questions calmly to steady its sails!",
+      "victoryText": "Huzzah! Every Lanternkeep beacon is shining warm, and Breezy the Windmill-Keep is beaming under a rainbow arch!"
+    }
+  ],
+  "celebration": {
+    "motion": "peak-burst",
+    "reducedMotion": "boss-victory.png"
+  },
+  "audio": {},
+  "sources": [],
+  "provenance": {
+    "illustrations": "original-generated",
+    "vectors": "original-svg",
+    "licensedIp": false,
+    "studentDataIncluded": false
+  },
+  "assets": {
+    "stage1": {
+      "path": "stage-1.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 117306,
+      "alt": "Stage 1 sunlit Lanternkeep limestone courtyard framed by ivy-draped turret walls, wooden builder workbenches, brass lanterns, and blue-and-gold pennants.",
+      "sha256": "446fa5caed12479f6ed62506e84ee226a3610ab8b1427027c111a947270f6ec4"
+    },
+    "stage2": {
+      "path": "stage-2.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 122910,
+      "alt": "Stage 2 elevated sunlit tower construction deck framed by wooden crane frames, pulley hooks, blue-and-gold flags, and stone battlements over rolling hills.",
+      "sha256": "59e96e0adeb846f1f85b717663fa73674fba9a2b6a0483ed389e82abe0076e67"
+    },
+    "stage3Boss": {
+      "path": "stage-3-boss.webp",
+      "mimeType": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 85520,
+      "alt": "Stage 3 golden-hour sunset Lanternkeep gatehouse plaza framed by a wooden windmill tower, glowing brass lanterns, star garlands, and stone bridge.",
+      "sha256": "e571e051d6eb56abee71475d3683adc09ad4e8bdf1361f1f6894769ae645c6df"
+    },
+    "guideMove1": {
+      "path": "guide-move-1.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 162515,
+      "alt": "Rowan the young Lanternkeep builder in a royal-blue gold-trimmed tunic and crossbody satchel running right in stride frame one with empty hands.",
+      "sha256": "965c34f7c08654167b19be2099c67a3769e95721fff4089f8f86a8044282abfb"
+    },
+    "guideMove2": {
+      "path": "guide-move-2.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 194066,
+      "alt": "Rowan running right in high-knee stride frame two with open reaching hand, joyful smile, and empty hands.",
+      "sha256": "408be0148d3ca49a789597d005f6c8e0febd0a2acfba7127d9d68f130fd1eafe"
+    },
+    "guideDash": {
+      "path": "guide-dash.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 201342,
+      "alt": "Rowan leaping joyfully forward to the right with empty hands reaching ahead and golden lantern-star sparkles near his boots.",
+      "sha256": "6ec059dfb0863791ea74633d269dd859559f0dd9790cc89eeb4b3edf466dd33e"
+    },
+    "bossIdle": {
+      "path": "boss-idle.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 216357,
+      "alt": "Breezy the Whimsical Windmill-Keep Mascot: a plump warm-limestone mini tower with royal-blue turret cap, 4-blade blue-and-gold windmill pinwheel crest, and two timber arms on its sides.",
+      "sha256": "d794f31f922b8e80c44f6c513f411b3ecc2f92a5d9fb9bf7fccf01d0d2d4d121"
+    },
+    "bossHit": {
+      "path": "boss-hit.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 248545,
+      "alt": "Breezy the Windmill-Keep Mascot in a delighted surprise reaction with wide sparkling eyes, laughing mouth, two timber arms flung wide, and golden star sparkles.",
+      "sha256": "0cbcfee30ba3df32ec7ae834158196cd6fd13185758ba0bbbbdfffd6bdd2921e"
+    },
+    "bossVictory": {
+      "path": "boss-victory.png",
+      "mimeType": "image/png",
+      "width": 512,
+      "height": 512,
+      "bytes": 282592,
+      "alt": "Breezy the Windmill-Keep Mascot calm and beaming with happy crescent eyes, two raised cheering timber arms, and a pastel rainbow arc with golden stars above its turret cap (Calm Mode static finale).",
+      "sha256": "a66100af6c4477f4841bf21edb77eb4c7e95142bb5c55b5acf703618dd559240"
+    },
+    "carrier": {
+      "path": "carrier.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 898,
+      "alt": "Lanternkeep royal-blue and warm-stone crane block answer carrier.",
+      "sha256": "9520f18d8005e17d35cd22fb3eb9cd53c73cf06230651c68670dff8aaf150da8"
+    },
+    "obstacle": {
+      "path": "obstacle.svg",
+      "mimeType": "image/svg+xml",
+      "width": 96,
+      "height": 96,
+      "bytes": 992,
+      "alt": "Playful spinning royal-blue and gold wooden windmill pinwheel obstacle (hidden in Calm Mode).",
+      "sha256": "ebdb36fa7ffe522c44d6275e714ccf6ffad36c1f4bdc65e1253cc3894132724d"
+    },
+    "trophyBadge": {
+      "path": "trophy-badge.svg",
+      "mimeType": "image/svg+xml",
+      "width": 128,
+      "height": 128,
+      "bytes": 1126,
+      "alt": "Golden Lanternkeep Crane Builder Stage 3 champion beacon-tower medallion.",
+      "sha256": "39d71d96df4385d9c255dbae87d0a9fccfcb41400271d60cc265d1aed00cbf7e"
+    }
+  }
+}

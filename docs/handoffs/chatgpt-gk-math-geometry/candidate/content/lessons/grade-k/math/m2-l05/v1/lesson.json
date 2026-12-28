@@ -1,0 +1,908 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m2-l05",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 2,
+  "position": 5,
+  "title": "Moon Rock Sort: Comparing and Sorting Flat Shapes",
+  "skillId": "gk.math.gr.compare_sort_2d",
+  "standard": "math/MA.K.GR.1.2",
+  "prerequisites": [
+    "math/MA.K.GR.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "go-1",
+        "kind": "text",
+        "text": "Cosmo needs to sort flat moon patches for a space suit. I can tell what matches, what differs and where a patch sits."
+      },
+      {
+        "id": "go-2",
+        "kind": "text",
+        "text": "A grown-up reads aloud. You can say, point or show your answer."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "Sort",
+        "meaning": "Put things together by a rule."
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "Between",
+        "meaning": "In the middle of two other things."
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "Square corner",
+        "meaning": "A turn that fits a paper corner."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Trace a circle. It has no corners. Trace a triangle. It has three straight sides and three corners. Turn it upside down. The same three corners come around again."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Put a square by a long rectangle. Both have four straight sides and four square corners. A square is a special rectangle. All four of its sides are the same length. A long rectangle has two longer sides."
+      },
+      {
+        "id": "teach-3",
+        "kind": "text",
+        "text": "Try two sorting rules. First put all shapes with corners together. Leave the circle out. Now keep only shapes with four corners. Move the triangle out too."
+      },
+      {
+        "id": "teach-4",
+        "kind": "text",
+        "text": "Sit side by side. Put the circle above the square on the page. The square is below the circle. Slide one patch. Tell what moved and what stayed the same."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Cosmo lines up a small triangle, a big circle and a turned square in that order. The circle is between the others."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Cosmo wants only patches with straight sides. Slide the triangle and square together. Their sizes differ. Count three sides on one and four on the other. Both still fit the rule."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "What do a triangle and a square both have?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A curved rim"
+          },
+          {
+            "id": "o2",
+            "label": "Straight sides"
+          },
+          {
+            "id": "o3",
+            "label": "Four corners"
+          }
+        ]
+      },
+      "hint": "Run your finger around each patch."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "What do a long rectangle and a square have that a triangle lacks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Straight sides"
+          },
+          {
+            "id": "o2",
+            "label": "A curved rim"
+          },
+          {
+            "id": "o3",
+            "label": "Four corners"
+          }
+        ]
+      },
+      "hint": "Try counting the corners."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "What does a circle have that a square lacks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A curved rim"
+          },
+          {
+            "id": "o2",
+            "label": "Straight sides"
+          },
+          {
+            "id": "o3",
+            "label": "Four corners"
+          }
+        ]
+      },
+      "hint": "Glide a finger around each shape. Does it ever turn a corner?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which has one fewer corner than a long rectangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Circle"
+          },
+          {
+            "id": "o2",
+            "label": "Triangle"
+          },
+          {
+            "id": "o3",
+            "label": "Square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "A row goes circle, long rectangle, square. Where is the long rectangle in the row?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Above"
+          },
+          {
+            "id": "o2",
+            "label": "Between"
+          },
+          {
+            "id": "o3",
+            "label": "Below"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Keep only shapes with no straight sides. Which stays?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Circle"
+          },
+          {
+            "id": "o2",
+            "label": "Square"
+          },
+          {
+            "id": "o3",
+            "label": "Triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "A triangle is over a square. Where is the square compared with the triangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Above"
+          },
+          {
+            "id": "o2",
+            "label": "Between"
+          },
+          {
+            "id": "o3",
+            "label": "Below"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "The star is under the round patch. Where is that patch compared with the star?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Between"
+          },
+          {
+            "id": "o2",
+            "label": "Below"
+          },
+          {
+            "id": "o3",
+            "label": "Above"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which patch has four equal straight sides and four corners that fit a paper corner?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Square"
+          },
+          {
+            "id": "o2",
+            "label": "Triangle"
+          },
+          {
+            "id": "o3",
+            "label": "Circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck1",
+      "type": "choose-one",
+      "prompt": "Which is true of a triangle and a long rectangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both have a curved edge"
+          },
+          {
+            "id": "o2",
+            "label": "Both have straight sides"
+          },
+          {
+            "id": "o3",
+            "label": "Both have equal sides all around"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck2",
+      "type": "choose-one",
+      "prompt": "Which is true of two squares but false for a square paired with a long rectangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both have straight sides"
+          },
+          {
+            "id": "o2",
+            "label": "Both have a curved edge"
+          },
+          {
+            "id": "o3",
+            "label": "Both have equal sides all around"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck3",
+      "type": "choose-one",
+      "prompt": "What do a small circle and a large circle share?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Three corners"
+          },
+          {
+            "id": "o2",
+            "label": "No corners"
+          },
+          {
+            "id": "o3",
+            "label": "Four corners"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck4",
+      "type": "choose-one",
+      "prompt": "Which is true of two circles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Both have straight sides"
+          },
+          {
+            "id": "o2",
+            "label": "Both have a curved edge"
+          },
+          {
+            "id": "o3",
+            "label": "Both have equal sides all around"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck5",
+      "type": "choose-one",
+      "prompt": "What do a wide triangle and a thin triangle share?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Three corners"
+          },
+          {
+            "id": "o2",
+            "label": "Four corners"
+          },
+          {
+            "id": "o3",
+            "label": "No corners"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck6",
+      "type": "choose-one",
+      "prompt": "What do a tall rectangle and a turned square share?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Three corners"
+          },
+          {
+            "id": "o2",
+            "label": "Four corners"
+          },
+          {
+            "id": "o3",
+            "label": "No corners"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck7",
+      "type": "choose-one",
+      "prompt": "Which has four matching sides, unlike a wide, short rectangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A square"
+          },
+          {
+            "id": "o2",
+            "label": "A triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck8",
+      "type": "choose-one",
+      "prompt": "Compared with a long rectangle, which has as many corners but no longer pair of sides?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Circle"
+          },
+          {
+            "id": "o2",
+            "label": "Square"
+          },
+          {
+            "id": "o3",
+            "label": "Triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck9",
+      "type": "choose-one",
+      "prompt": "Which has fewer than four corners but more than a circle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A square"
+          },
+          {
+            "id": "o2",
+            "label": "A triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck10",
+      "type": "choose-one",
+      "prompt": "Compared with a triangle, which has no corners at all?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Triangle"
+          },
+          {
+            "id": "o2",
+            "label": "Circle"
+          },
+          {
+            "id": "o3",
+            "label": "Square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck11",
+      "type": "choose-one",
+      "prompt": "Compared with a square, which shape has exactly one fewer side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Square"
+          },
+          {
+            "id": "o2",
+            "label": "Circle"
+          },
+          {
+            "id": "o3",
+            "label": "Triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck12",
+      "type": "choose-one",
+      "prompt": "Which has two long sides and two short ones, unlike a square?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A long rectangle"
+          },
+          {
+            "id": "o2",
+            "label": "A triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck13",
+      "type": "choose-one",
+      "prompt": "Pick a pair for the four straight sides group.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A square and a long rectangle"
+          },
+          {
+            "id": "o2",
+            "label": "A circle and a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A triangle and a square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck14",
+      "type": "choose-one",
+      "prompt": "From these pairs, keep the one with fewer than four corners on each patch.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A circle and a triangle"
+          },
+          {
+            "id": "o2",
+            "label": "A triangle and a square"
+          },
+          {
+            "id": "o3",
+            "label": "A square and a long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck15",
+      "type": "choose-one",
+      "prompt": "Keep the pair with three corners on one patch and four on the other.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A triangle and a square"
+          },
+          {
+            "id": "o2",
+            "label": "A circle and a triangle"
+          },
+          {
+            "id": "o3",
+            "label": "A square and a long rectangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck16",
+      "type": "choose-one",
+      "prompt": "The tray holds long rectangles. Add a patch with just as many square corners.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Small square"
+          },
+          {
+            "id": "o2",
+            "label": "Large circle"
+          },
+          {
+            "id": "o3",
+            "label": "Thin triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck17",
+      "type": "choose-one",
+      "prompt": "Wide triangles are in a bin. Add another shape with the same number of sides.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Small square"
+          },
+          {
+            "id": "o2",
+            "label": "Large circle"
+          },
+          {
+            "id": "o3",
+            "label": "Thin triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck18",
+      "type": "choose-one",
+      "prompt": "Little round dots are in a pile. Sort by the curved rim only. What joins them?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Large circle"
+          },
+          {
+            "id": "o2",
+            "label": "Small square"
+          },
+          {
+            "id": "o3",
+            "label": "Thin triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck19",
+      "type": "choose-one",
+      "prompt": "Move the circle to a spot below a square. Where is it now compared with the square?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Over it"
+          },
+          {
+            "id": "o2",
+            "label": "Next to it"
+          },
+          {
+            "id": "o3",
+            "label": "Under it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck20",
+      "type": "choose-one",
+      "prompt": "Two patches sit side by side. Where is one compared with the other?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Under it"
+          },
+          {
+            "id": "o2",
+            "label": "Next to it"
+          },
+          {
+            "id": "o3",
+            "label": "Over it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck21",
+      "type": "choose-one",
+      "prompt": "Cosmo draws a square. A circle is above it and a triangle below it. Which is highest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The square"
+          },
+          {
+            "id": "o2",
+            "label": "The triangle"
+          },
+          {
+            "id": "o3",
+            "label": "The circle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck22",
+      "type": "choose-one",
+      "prompt": "A circle sits on top of the page. A square is just below it. The triangle is above the circle. Which is lowest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The circle"
+          },
+          {
+            "id": "o2",
+            "label": "The triangle"
+          },
+          {
+            "id": "o3",
+            "label": "The square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck23",
+      "type": "choose-one",
+      "prompt": "A tall rectangle sits higher on the page than a triangle. Where is the rectangle compared with the triangle?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Next to it"
+          },
+          {
+            "id": "o2",
+            "label": "Under it"
+          },
+          {
+            "id": "o3",
+            "label": "Over it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ck24",
+      "type": "choose-one",
+      "prompt": "A line goes square, triangle, circle. Which has a neighbor on each side?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The circle"
+          },
+          {
+            "id": "o2",
+            "label": "The square"
+          },
+          {
+            "id": "o3",
+            "label": "The triangle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Place a circle between a triangle and a square. Tell where it is. Add a long rectangle. Sort all four by corners. Change the rule and sort again. A grown-up can write or type what you say or show.",
+      "data": {}
+    },
+    {
+      "id": "try-more",
+      "type": "written",
+      "prompt": "Turn a patch, then swap its place with another. Say one thing that changed and one that stayed the same. A grown-up can write or type what you say or show.",
+      "data": {}
+    }
+  ],
+  "families": [],
+  "pools": {
+    "alike": [
+      "ck1",
+      "ck2",
+      "ck3",
+      "ck4",
+      "ck5",
+      "ck6"
+    ],
+    "different": [
+      "ck7",
+      "ck8",
+      "ck9",
+      "ck10",
+      "ck11",
+      "ck12"
+    ],
+    "sort": [
+      "ck13",
+      "ck14",
+      "ck15",
+      "ck16",
+      "ck17",
+      "ck18"
+    ],
+    "place": [
+      "ck19",
+      "ck20",
+      "ck21",
+      "ck22",
+      "ck23",
+      "ck24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "show"
+    ],
+    "extension": [
+      "try-more"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "alike",
+          "count": 2
+        },
+        {
+          "pool": "different",
+          "count": 2
+        },
+        {
+          "pool": "sort",
+          "count": 2
+        },
+        {
+          "pool": "place",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "alike",
+          "count": 1
+        },
+        {
+          "pool": "different",
+          "count": 2
+        },
+        {
+          "pool": "sort",
+          "count": 1
+        },
+        {
+          "pool": "place",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

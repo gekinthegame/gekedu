@@ -1,0 +1,375 @@
+{
+  "format": 1,
+  "request": 3834,
+  "batch": 1,
+  "apply": false,
+  "game": null,
+  "stages": [],
+  "proposedStages": [
+    {
+      "name": "practice",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "pool": "practice-1",
+            "count": 1
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-1",
+            "count": 3
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "updatedMap": {
+    "clock": 3846,
+    "path": "docs/handoffs/ag-gk-games-batch-2/GRADE_K_GAME_MAP.json",
+    "sha256": "59f6fe31c1ec538bd41a412c8d4d795a963e47d3cfee8b573f52d59f1fc11dca"
+  },
+  "map": {
+    "clock": 3824,
+    "path": "docs/handoffs/ag-gk-game-map-130/GRADE_K_GAME_MAP.json",
+    "sha256": "4a6645d6dc2472bdbfb45348612093b24ee0c269035fab2ea49885abcf5d473e"
+  },
+  "standards": {
+    "path": "docs/handoffs/claude-gk-cs-scope-freeze-2/candidate/inputs/standards/grade-k/computer-science-standards.json",
+    "sha256": "3ad5eb3977dc690774c65c29b1e5354a73262d4987259ca9dd90d49e0be98285"
+  },
+  "note": "Game hashes are observations for tests only. Recheck after any lesson or bundle revision. No lesson or release approval.",
+  "lessons": [
+    {
+      "lessonId": "grade-k/computer-science/m2-l01",
+      "title": "Rules Keep Us Safe: Why We Have Them",
+      "standard": "computer-science/SC.K.TI.2.1",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-1/candidate/content/lessons/grade-k/computer-science/m2-l01/v1",
+      "sourceIdentity": "abf20d97c62c94fe809cd786427096d63b8d9ede527a70f7c37bcfd1d6994828",
+      "sourcePacketDigest": "e18fbf120ba5ace3c4bc2a34b32f7e28774fe706e974304a8b34ebaddb6a8b73",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-garden-seed-counter",
+      "observedManifest": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "alsoTestedManifest": "1287a2d1b93ffd738f02bb99da3ec826d1fdabcd2e40a9fb9351480192c6197d",
+      "bank": {
+        "file": "private-practice/m2-l01.json",
+        "sha256": "d4c0ae20a9dcef475673891e64dacdb7a3f2c83422d265e57b4d0133931af8ef"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 95,
+        "label": 23,
+        "answer": 23,
+        "explanation": 59
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l02",
+      "title": "Ask First: A Grown-Up Says Yes Before You Use a Device",
+      "standard": "computer-science/SC.K.HS.1.2",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-1/candidate/content/lessons/grade-k/computer-science/m2-l02/v1",
+      "sourceIdentity": "12e4873625e1070438632a1a663897cdab2e192155f4d862c8e408c4c8c7b289",
+      "sourcePacketDigest": "e18fbf120ba5ace3c4bc2a34b32f7e28774fe706e974304a8b34ebaddb6a8b73",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-story-train-station",
+      "observedManifest": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "alsoTestedManifest": "0da85d9bc4695f5bc00b726bcb84fa668724e70d056d86da5774f644e221ebdc",
+      "bank": {
+        "file": "private-practice/m2-l02.json",
+        "sha256": "04d68340760be91d083b2f4b73c4600219eed82c76673f2227a1d3ba50cd69eb"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 114,
+        "label": 27,
+        "answer": 27,
+        "explanation": 66
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l03",
+      "title": "Who Is There? Staying Safe with People Online",
+      "standard": "computer-science/SC.K.HS.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-1/candidate/content/lessons/grade-k/computer-science/m2-l03/v1",
+      "sourceIdentity": "7fd2b5c09503f3a9fdc7208793e2bc3d0c45a65c1794bf99e4f8ffeaf4d66f5f",
+      "sourcePacketDigest": "e18fbf120ba5ace3c4bc2a34b32f7e28774fe706e974304a8b34ebaddb6a8b73",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-skyline-star-sorter",
+      "observedManifest": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "alsoTestedManifest": "4d475e1ec2345401642f69d6fb79f287d8074e67d3f170266b527a400e555f4e",
+      "bank": {
+        "file": "private-practice/m2-l03.json",
+        "sha256": "e056451bfa33ab79cf182ce5fc830dc79803491a474f1b57b26806520c860a17"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 114,
+        "label": 28,
+        "answer": 28,
+        "explanation": 78
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l04",
+      "title": "Keep It Private: Information We Do Not Share",
+      "standard": "computer-science/SC.K.HS.1.4",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-2/candidate/content/lessons/grade-k/computer-science/m2-l04/v1",
+      "sourceIdentity": "f843cfc3d04a3ca791edb7ae6abe7af1c033f2f15585563def64cd9cfe2d6423",
+      "sourcePacketDigest": "d40a35462612700a94195d44f3c8f43e0a2a334ca16c20cdbd283de5b1a59b12",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-train-car-builder",
+      "observedManifest": "90422425349c653f2df340922154a0bde0512c24f09309d8b55bff571e59d0cd",
+      "alsoTestedManifest": null,
+      "bank": {
+        "file": "private-practice/m2-l04.json",
+        "sha256": "1035e947589430fb69e3ff9f63314f4f2b238b3a820ca49f10e7b53212280884"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 102,
+        "label": 23,
+        "answer": 23,
+        "explanation": 77
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l05",
+      "title": "A Password Is a Key: Keep It Between You and Your Parent",
+      "standard": "computer-science/SC.K.HS.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-2/candidate/content/lessons/grade-k/computer-science/m2-l05/v1",
+      "sourceIdentity": "f318591ef80491f6fec4f5a105e11c689c0c81448f039ebf5768484f7f372ff9",
+      "sourcePacketDigest": "d40a35462612700a94195d44f3c8f43e0a2a334ca16c20cdbd283de5b1a59b12",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-reef-treasure-dive",
+      "observedManifest": "87bf26a05138c68edf11abf6b392f998cd4b4d773d39e77dce2f77283d281dee",
+      "alsoTestedManifest": null,
+      "bank": {
+        "file": "private-practice/m2-l05.json",
+        "sha256": "354cd62f755bba174c46534c815f5fc30d975e474d6054824d861b39baae46e0"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 122,
+        "label": 23,
+        "answer": 23,
+        "explanation": 98
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l06",
+      "title": "Eyes and Ears: How Screens and Headphones Feel",
+      "standard": "computer-science/SC.K.HS.2.1",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-3/candidate/content/lessons/grade-k/computer-science/m2-l06/v1",
+      "sourceIdentity": "373d06d355eef4ab528a1f6e79155692e7e0b2fd20ae8a8e4375cd23328858c4",
+      "sourcePacketDigest": "ee062266093e85655963929b01659cca60b1dd8c2908884b527afebdc9f6e609",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-rocket-star-hop",
+      "observedManifest": "c62ab578e750e210efca4780d08eec90af68891eb7904624908d93e60f472c5b",
+      "alsoTestedManifest": null,
+      "bank": {
+        "file": "private-practice/m2-l06.json",
+        "sha256": "267cfc816c56d7f2faecc36a882f734baf1410e5aff5a3b894b30476af1dae2d"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 100,
+        "label": 20,
+        "answer": 20,
+        "explanation": 68
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    },
+    {
+      "lessonId": "grade-k/computer-science/m2-l07",
+      "title": "Screen Time and Play Time: Finding a Healthy Balance",
+      "standard": "computer-science/SC.K.HS.2.2",
+      "sourceDir": "docs/handoffs/claude-gk-cs-m2-batch-3/candidate/content/lessons/grade-k/computer-science/m2-l07/v1",
+      "sourceIdentity": "152f40a29d2d0e0b14b81cae8bc0d3bb102ceb9fcbe975311ec2636a792cff4b",
+      "sourcePacketDigest": "ee062266093e85655963929b01659cca60b1dd8c2908884b527afebdc9f6e609",
+      "sourceReviewAtAudit": "requires verdict at this identity",
+      "bundleId": "k-garden-seed-counter",
+      "observedManifest": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "alsoTestedManifest": "1287a2d1b93ffd738f02bb99da3ec826d1fdabcd2e40a9fb9351480192c6197d",
+      "bank": {
+        "file": "private-practice/m2-l07.json",
+        "sha256": "5c28e2ab9e16e4551151d43298861a5c48fe2c09504ab0d91752f672ade80ddc"
+      },
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        4
+      ],
+      "maximumCharacters": {
+        "prompt": 112,
+        "label": 24,
+        "answer": 24,
+        "explanation": 71
+      },
+      "optionsMarked": 36,
+      "distinctPracticeSeen": 12,
+      "roleReach": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      },
+      "sittings": 300,
+      "gameItems": 800,
+      "checkSeparateControlRejected": true
+    }
+  ]
+}

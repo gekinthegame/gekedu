@@ -1,0 +1,911 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/ela/m1-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "ela",
+  "map": 1,
+  "position": 2,
+  "title": "Follow Pip Across Two Lines",
+  "skillId": "gk.ela.f.track_two_lines",
+  "standard": "ela/ELA.K.F.1.1",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Pip’s paw keeps slipping off the page. Help him find the next word."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can point to each word as I hear it. I can find my way to the next line."
+      },
+      {
+        "id": "goal-3",
+        "kind": "text",
+        "text": "You need a finger or a paper pointer and someone to read aloud. A word can be long or short. A line is a row of print."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Start at the left of the top line. When you hear a word, rest your pointer under that whole word. Move right once for each new word."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "When a line ends, lift your pointer. Go down one line and back to the left. That is where the next word starts."
+      },
+      {
+        "id": "teach-3",
+        "kind": "text",
+        "text": "A long word can have several beats. Keep your pointer on the same word until the next word starts. A dot at the end is a stop, with no extra word to touch."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Try the two lines below. Your helper reads. You point."
+      },
+      {
+        "id": "worked-2",
+        "kind": "list",
+        "items": [
+          "Pip sees a",
+          "little green frog."
+        ]
+      },
+      {
+        "id": "worked-3",
+        "kind": "step",
+        "text": "I start at Pip. I move to sees, then a. That tiny a is a word all by itself."
+      },
+      {
+        "id": "worked-4",
+        "kind": "step",
+        "text": "I lift my pointer after a. I land on little at the left of the next line. I keep it there for both beats of little, then touch green and frog. I touched six words."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Top line reads We see. Bottom line reads a duck. Which word do you touch first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "duck"
+          },
+          {
+            "id": "o2",
+            "label": "We"
+          },
+          {
+            "id": "o3",
+            "label": "see"
+          }
+        ]
+      },
+      "hint": "Start at the top. Find its left edge."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Top line reads I spy. Bottom line reads two fish. What comes just after spy?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fish"
+          },
+          {
+            "id": "o2",
+            "label": "I"
+          },
+          {
+            "id": "o3",
+            "label": "two"
+          }
+        ]
+      },
+      "hint": "Move down and back to the left."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Read Mud is soft. Which word does your pointer touch after Mud?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "is"
+          },
+          {
+            "id": "o2",
+            "label": "Mud"
+          },
+          {
+            "id": "o3",
+            "label": "soft"
+          }
+        ]
+      },
+      "hint": "One move for one word."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Your helper reads A rabbit hops. How many word touches for rabbit alone?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two"
+          },
+          {
+            "id": "o2",
+            "label": "one"
+          },
+          {
+            "id": "o3",
+            "label": "three"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Top line reads Otters like. Bottom line reads smooth rocks. Where do you begin?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Otters"
+          },
+          {
+            "id": "o2",
+            "label": "rocks"
+          },
+          {
+            "id": "o3",
+            "label": "smooth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "In Up we go, what comes right before go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Up"
+          },
+          {
+            "id": "o2",
+            "label": "go"
+          },
+          {
+            "id": "o3",
+            "label": "we"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Top line reads Here is. Bottom line reads my shell. What follows is?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "shell"
+          },
+          {
+            "id": "o2",
+            "label": "Here"
+          },
+          {
+            "id": "o3",
+            "label": "my"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Touch each word in A turtle swims. How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "four"
+          },
+          {
+            "id": "o2",
+            "label": "three"
+          },
+          {
+            "id": "o3",
+            "label": "two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Top line reads A fin. Bottom line reads pops up. Which word do you reach last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "pops"
+          },
+          {
+            "id": "o3",
+            "label": "fin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Your partner reads Fish eat. What should your pointer touch for the dot?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "eat again"
+          },
+          {
+            "id": "o2",
+            "label": "no extra word"
+          },
+          {
+            "id": "o3",
+            "label": "Fish again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Your helper writes Sun on one line and warms Pip. below it. Show the path as your helper reads. Tell where your pointer goes after Sun. Ask your helper to record what you do.",
+      "data": {}
+    },
+    {
+      "id": "check-edges-1",
+      "type": "choose-one",
+      "prompt": "Top line: Frogs climb. Next line: tall reeds. Which word starts your reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "reeds"
+          },
+          {
+            "id": "o2",
+            "label": "Frogs"
+          },
+          {
+            "id": "o3",
+            "label": "tall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-edges-2",
+      "type": "choose-one",
+      "prompt": "Top line: Two. Next line: birds sit still. Point to the word you reach last.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "still"
+          },
+          {
+            "id": "o2",
+            "label": "Two"
+          },
+          {
+            "id": "o3",
+            "label": "birds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-edges-3",
+      "type": "choose-one",
+      "prompt": "Top line: Red bugs eat. Next line: leaves. Point to the word you reach last.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Red"
+          },
+          {
+            "id": "o2",
+            "label": "eat"
+          },
+          {
+            "id": "o3",
+            "label": "leaves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-edges-4",
+      "type": "choose-one",
+      "prompt": "Top line: Small feet. Next line: make tracks. Which word starts your reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tracks"
+          },
+          {
+            "id": "o2",
+            "label": "make"
+          },
+          {
+            "id": "o3",
+            "label": "Small"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-edges-5",
+      "type": "choose-one",
+      "prompt": "Top line: A. Next line: bee buzzes by. Point to the word you reach last.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by"
+          },
+          {
+            "id": "o2",
+            "label": "A"
+          },
+          {
+            "id": "o3",
+            "label": "bee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-edges-6",
+      "type": "choose-one",
+      "prompt": "Top line: The snail moves. Next line: slowly. Which word starts your reading?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "slowly"
+          },
+          {
+            "id": "o2",
+            "label": "The"
+          },
+          {
+            "id": "o3",
+            "label": "moves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-1",
+      "type": "choose-one",
+      "prompt": "Top line: Pip can. Next line: swim well. Where do you land just after can?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "can"
+          },
+          {
+            "id": "o2",
+            "label": "well"
+          },
+          {
+            "id": "o3",
+            "label": "swim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-2",
+      "type": "choose-one",
+      "prompt": "Top line: Bats. Next line: sleep in caves. Where do you land just after Bats?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "caves"
+          },
+          {
+            "id": "o2",
+            "label": "Bats"
+          },
+          {
+            "id": "o3",
+            "label": "sleep"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-3",
+      "type": "choose-one",
+      "prompt": "Top line: Soft rain taps. Next line: lightly. Where do you land just after taps?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "lightly"
+          },
+          {
+            "id": "o2",
+            "label": "taps"
+          },
+          {
+            "id": "o3",
+            "label": "Soft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-4",
+      "type": "choose-one",
+      "prompt": "Top line: The log. Next line: floats away. Where do you land just after log?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "log"
+          },
+          {
+            "id": "o2",
+            "label": "floats"
+          },
+          {
+            "id": "o3",
+            "label": "away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-5",
+      "type": "choose-one",
+      "prompt": "Top line: Birds. Next line: sing at dawn. Where do you land just after Birds?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sing"
+          },
+          {
+            "id": "o2",
+            "label": "dawn"
+          },
+          {
+            "id": "o3",
+            "label": "Birds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-6",
+      "type": "choose-one",
+      "prompt": "Top line: A frog hops. Next line: away. Where do you land just after hops?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hops"
+          },
+          {
+            "id": "o2",
+            "label": "away"
+          },
+          {
+            "id": "o3",
+            "label": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-along-1",
+      "type": "choose-one",
+      "prompt": "Follow the words in “Two birds build nests”. What follows Two?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "build"
+          },
+          {
+            "id": "o2",
+            "label": "nests"
+          },
+          {
+            "id": "o3",
+            "label": "birds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-along-2",
+      "type": "choose-one",
+      "prompt": "Follow the words in “A frog jumps high”. What follows frog?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "high"
+          },
+          {
+            "id": "o2",
+            "label": "jumps"
+          },
+          {
+            "id": "o3",
+            "label": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-along-3",
+      "type": "choose-one",
+      "prompt": "Follow the words in “Bunnies hop over logs”. What follows Bunnies?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hop"
+          },
+          {
+            "id": "o2",
+            "label": "logs"
+          },
+          {
+            "id": "o3",
+            "label": "over"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-along-4",
+      "type": "choose-one",
+      "prompt": "Follow the words in “I see a rabbit”. What follows a?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rabbit"
+          },
+          {
+            "id": "o2",
+            "label": "I"
+          },
+          {
+            "id": "o3",
+            "label": "see"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-along-5",
+      "type": "choose-one",
+      "prompt": "Follow the words in “Three fish swim past”. What follows fish?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "past"
+          },
+          {
+            "id": "o2",
+            "label": "Three"
+          },
+          {
+            "id": "o3",
+            "label": "swim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-along-6",
+      "type": "choose-one",
+      "prompt": "Follow the words in “Pip pets his pup”. What follows his?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pets"
+          },
+          {
+            "id": "o2",
+            "label": "pup"
+          },
+          {
+            "id": "o3",
+            "label": "Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-taps-1",
+      "type": "choose-one",
+      "prompt": "Point once per word. “Little ducks swim.” How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-taps-2",
+      "type": "choose-one",
+      "prompt": "Point once per word. “We jump.” How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3"
+          },
+          {
+            "id": "o2",
+            "label": "2"
+          },
+          {
+            "id": "o3",
+            "label": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-taps-3",
+      "type": "choose-one",
+      "prompt": "Point once per word. “A bunny hops away.” How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "5"
+          },
+          {
+            "id": "o3",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-taps-4",
+      "type": "choose-one",
+      "prompt": "Point once per word. “Butterflies land.” How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-taps-5",
+      "type": "choose-one",
+      "prompt": "Point once per word. “My hat sails away.” How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-taps-6",
+      "type": "choose-one",
+      "prompt": "Point once per word. “The turtle rests.” How many touches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4"
+          },
+          {
+            "id": "o2",
+            "label": "3"
+          },
+          {
+            "id": "o3",
+            "label": "2"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "edges": [
+      "check-edges-1",
+      "check-edges-2",
+      "check-edges-3",
+      "check-edges-4",
+      "check-edges-5",
+      "check-edges-6"
+    ],
+    "turns": [
+      "check-turns-1",
+      "check-turns-2",
+      "check-turns-3",
+      "check-turns-4",
+      "check-turns-5",
+      "check-turns-6"
+    ],
+    "along": [
+      "check-along-1",
+      "check-along-2",
+      "check-along-3",
+      "check-along-4",
+      "check-along-5",
+      "check-along-6"
+    ],
+    "taps": [
+      "check-taps-1",
+      "check-taps-2",
+      "check-taps-3",
+      "check-taps-4",
+      "check-taps-5",
+      "check-taps-6"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "edges",
+          "count": 2
+        },
+        {
+          "pool": "turns",
+          "count": 2
+        },
+        {
+          "pool": "along",
+          "count": 2
+        },
+        {
+          "pool": "taps",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "edges",
+          "count": 1
+        },
+        {
+          "pool": "turns",
+          "count": 2
+        },
+        {
+          "pool": "along",
+          "count": 1
+        },
+        {
+          "pool": "taps",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

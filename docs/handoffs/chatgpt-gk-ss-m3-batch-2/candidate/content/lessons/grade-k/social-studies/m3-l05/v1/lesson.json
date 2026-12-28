@@ -1,0 +1,869 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/social-studies/m3-l05",
+  "version": 1,
+  "grade": 0,
+  "subject": "social-studies",
+  "map": 3,
+  "position": 5,
+  "title": "The Note in the Box",
+  "skillId": "gk.social-studies.a.primary_sources",
+  "standard": "social-studies/SS.K.A.1.2",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Nora finds a note in a box. I can look for who made a record, when it was made and what it shows."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "A record can be a note, drawing or photograph. Listen for the person who was there. The class stories are pretend. A subject is what a record is about."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A primary source gives a first-hand clue about the past. Someone who was there may have made a record. Ask who made it and what that person saw."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "A picture can show a moment. It may leave questions. A guess from a visitor who missed the event cannot tell us what that visitor saw there."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Imagine a note signed by Kit on Monday. It says, “I counted two birds at the feeder today.” Kit was there and made a record that day."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Now we know what Kit counted on Monday. The note alone cannot tell us how many birds came on Tuesday."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Kit made a note at the feeder. Who made that record?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a bird"
+          },
+          {
+            "id": "o2",
+            "label": "a visitor"
+          },
+          {
+            "id": "o3",
+            "label": "Kit"
+          }
+        ]
+      },
+      "hint": "Who was there?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "The note says Monday. When was it made?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tuesday"
+          },
+          {
+            "id": "o2",
+            "label": "every day"
+          },
+          {
+            "id": "o3",
+            "label": "Monday"
+          }
+        ]
+      },
+      "hint": "Listen for the day."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Kit counted two birds. What did the note report?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "two birds"
+          },
+          {
+            "id": "o2",
+            "label": "ten birds"
+          },
+          {
+            "id": "o3",
+            "label": "two cats"
+          }
+        ]
+      },
+      "hint": "Use the note."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "What is missing from that note?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the maker"
+          },
+          {
+            "id": "o2",
+            "label": "Monday’s count"
+          },
+          {
+            "id": "o3",
+            "label": "Tuesday’s count"
+          }
+        ]
+      },
+      "hint": "What is missing?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "A child draws a tower while building it. Which is a first-hand record of that tower?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a fairy tale"
+          },
+          {
+            "id": "o2",
+            "label": "the child’s drawing"
+          },
+          {
+            "id": "o3",
+            "label": "a guess from far away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Which helps us know when a photo was taken?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "its frame size"
+          },
+          {
+            "id": "o2",
+            "label": "a date on it"
+          },
+          {
+            "id": "o3",
+            "label": "a new envelope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "A drawing shows one side of a house. What might it leave out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "every drawn line"
+          },
+          {
+            "id": "o2",
+            "label": "the side it shows"
+          },
+          {
+            "id": "o3",
+            "label": "the other side"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Can a drawing you make today help us remember tomorrow?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "yes"
+          },
+          {
+            "id": "o2",
+            "label": "only if very old"
+          },
+          {
+            "id": "o3",
+            "label": "never"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Which question checks who made a record?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "How big is it?"
+          },
+          {
+            "id": "o2",
+            "label": "Who drew it?"
+          },
+          {
+            "id": "o3",
+            "label": "What color is it?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "A note says rain fell at noon. What does it support?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "rain at noon"
+          },
+          {
+            "id": "o2",
+            "label": "rain next month"
+          },
+          {
+            "id": "o3",
+            "label": "rain all week"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Pretend Jo drew a red kite on Friday while watching it fly. Tell who made the record, when, and one thing it shows. A helper can write.",
+      "data": {}
+    },
+    {
+      "id": "check-maker-1",
+      "type": "choose-one",
+      "prompt": "Sam wrote about an imaginary race. Rae wrote about the race while there. Lee wrote about the race from a friend’s story. Who made a first-hand record of the race?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rae"
+          },
+          {
+            "id": "o2",
+            "label": "Lee"
+          },
+          {
+            "id": "o3",
+            "label": "Sam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-2",
+      "type": "choose-one",
+      "prompt": "Ida drew the picnic while there. Max drew the picnic from a friend’s story. Uma drew an imaginary picnic. Who made a first-hand record of the picnic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Max"
+          },
+          {
+            "id": "o2",
+            "label": "Ida"
+          },
+          {
+            "id": "o3",
+            "label": "Uma"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-3",
+      "type": "choose-one",
+      "prompt": "Sam wrote about the race while there. Rae wrote about the race from a friend’s story. Lee wrote about an imaginary race. Who made a first-hand record of the race?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rae"
+          },
+          {
+            "id": "o2",
+            "label": "Lee"
+          },
+          {
+            "id": "o3",
+            "label": "Sam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-4",
+      "type": "choose-one",
+      "prompt": "Ida drew an imaginary picnic. Max drew the picnic while there. Uma drew the picnic from a friend’s story. Who made a first-hand record of the picnic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ida"
+          },
+          {
+            "id": "o2",
+            "label": "Uma"
+          },
+          {
+            "id": "o3",
+            "label": "Max"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-5",
+      "type": "choose-one",
+      "prompt": "Tim sketched an imaginary fair. Nia sketched the fair while there. Rui sketched the fair from a friend’s story. Who made a first-hand record of the fair?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nia"
+          },
+          {
+            "id": "o2",
+            "label": "Tim"
+          },
+          {
+            "id": "o3",
+            "label": "Rui"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-6",
+      "type": "choose-one",
+      "prompt": "Ada took a photo of the game while there. Kai photographed a toy instead. Bo missed the game and guessed. Who made a first-hand record of the game?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bo"
+          },
+          {
+            "id": "o2",
+            "label": "Kai"
+          },
+          {
+            "id": "o3",
+            "label": "Ada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-7",
+      "type": "choose-one",
+      "prompt": "Tim sketched the fair from a friend’s story. Nia sketched an imaginary fair. Rui sketched the fair while there. Who made a first-hand record of the fair?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Nia"
+          },
+          {
+            "id": "o2",
+            "label": "Rui"
+          },
+          {
+            "id": "o3",
+            "label": "Tim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-8",
+      "type": "choose-one",
+      "prompt": "Tim sketched the fair while there. Nia sketched the fair from a friend’s story. Rui sketched an imaginary fair. Who made a first-hand record of the fair?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rui"
+          },
+          {
+            "id": "o2",
+            "label": "Nia"
+          },
+          {
+            "id": "o3",
+            "label": "Tim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-9",
+      "type": "choose-one",
+      "prompt": "Sam wrote about the race from a friend’s story. Rae wrote about an imaginary race. Lee wrote about the race while there. Who made a first-hand record of the race?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lee"
+          },
+          {
+            "id": "o2",
+            "label": "Rae"
+          },
+          {
+            "id": "o3",
+            "label": "Sam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-10",
+      "type": "choose-one",
+      "prompt": "Ada photographed a toy instead. Kai missed the game and guessed. Bo took a photo of the game while there. Who made a first-hand record of the game?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ada"
+          },
+          {
+            "id": "o2",
+            "label": "Bo"
+          },
+          {
+            "id": "o3",
+            "label": "Kai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-11",
+      "type": "choose-one",
+      "prompt": "Ada missed the game and guessed. Kai took a photo of the game while there. Bo photographed a toy instead. Who made a first-hand record of the game?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Kai"
+          },
+          {
+            "id": "o2",
+            "label": "Bo"
+          },
+          {
+            "id": "o3",
+            "label": "Ada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maker-12",
+      "type": "choose-one",
+      "prompt": "Ida drew the picnic from a friend’s story. Max drew an imaginary picnic. Uma drew the picnic while there. Who made a first-hand record of the picnic?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ida"
+          },
+          {
+            "id": "o2",
+            "label": "Uma"
+          },
+          {
+            "id": "o3",
+            "label": "Max"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-1",
+      "type": "choose-one",
+      "prompt": "A photo label says “made on Monday” and “shows a picnic.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the subject"
+          },
+          {
+            "id": "o2",
+            "label": "the maker"
+          },
+          {
+            "id": "o3",
+            "label": "the day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-2",
+      "type": "choose-one",
+      "prompt": "A photo label says “Uma made it” and “made on Friday.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the maker"
+          },
+          {
+            "id": "o2",
+            "label": "the day"
+          },
+          {
+            "id": "o3",
+            "label": "the subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-3",
+      "type": "choose-one",
+      "prompt": "A photo label says “shows a picnic” and “Max made it.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the maker"
+          },
+          {
+            "id": "o2",
+            "label": "the subject"
+          },
+          {
+            "id": "o3",
+            "label": "the day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-4",
+      "type": "choose-one",
+      "prompt": "A photo label says “Sam made it” and “shows a race.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day"
+          },
+          {
+            "id": "o2",
+            "label": "the maker"
+          },
+          {
+            "id": "o3",
+            "label": "the subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-5",
+      "type": "choose-one",
+      "prompt": "A photo label says “Nia made it” and “shows a fair.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day"
+          },
+          {
+            "id": "o2",
+            "label": "the subject"
+          },
+          {
+            "id": "o3",
+            "label": "the maker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-6",
+      "type": "choose-one",
+      "prompt": "A photo label says “made on Friday” and “Rui made it.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the subject"
+          },
+          {
+            "id": "o2",
+            "label": "the maker"
+          },
+          {
+            "id": "o3",
+            "label": "the day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-7",
+      "type": "choose-one",
+      "prompt": "A photo label says “shows a game” and “Bo made it.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the maker"
+          },
+          {
+            "id": "o2",
+            "label": "the day"
+          },
+          {
+            "id": "o3",
+            "label": "the subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-8",
+      "type": "choose-one",
+      "prompt": "A photo label says “made on Monday” and “shows a game.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the maker"
+          },
+          {
+            "id": "o2",
+            "label": "the day"
+          },
+          {
+            "id": "o3",
+            "label": "the subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-9",
+      "type": "choose-one",
+      "prompt": "A photo label says “shows a fair” and “made on Monday.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day"
+          },
+          {
+            "id": "o2",
+            "label": "the maker"
+          },
+          {
+            "id": "o3",
+            "label": "the subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-10",
+      "type": "choose-one",
+      "prompt": "A photo label says “shows a race” and “made on Monday.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day"
+          },
+          {
+            "id": "o2",
+            "label": "the subject"
+          },
+          {
+            "id": "o3",
+            "label": "the maker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-11",
+      "type": "choose-one",
+      "prompt": "A photo label says “Ada made it” and “made on Friday.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the maker"
+          },
+          {
+            "id": "o2",
+            "label": "the subject"
+          },
+          {
+            "id": "o3",
+            "label": "the day"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-record-12",
+      "type": "choose-one",
+      "prompt": "A photo label says “made on Friday” and “Rae made it.” Which clue is missing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the day"
+          },
+          {
+            "id": "o2",
+            "label": "the maker"
+          },
+          {
+            "id": "o3",
+            "label": "the subject"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "maker": [
+      "check-maker-1",
+      "check-maker-2",
+      "check-maker-3",
+      "check-maker-4",
+      "check-maker-5",
+      "check-maker-6",
+      "check-maker-7",
+      "check-maker-8",
+      "check-maker-9",
+      "check-maker-10",
+      "check-maker-11",
+      "check-maker-12"
+    ],
+    "record": [
+      "check-record-1",
+      "check-record-2",
+      "check-record-3",
+      "check-record-4",
+      "check-record-5",
+      "check-record-6",
+      "check-record-7",
+      "check-record-8",
+      "check-record-9",
+      "check-record-10",
+      "check-record-11",
+      "check-record-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "maker",
+          "count": 4
+        },
+        {
+          "pool": "record",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "maker",
+          "count": 2
+        },
+        {
+          "pool": "record",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "planning-manifest-unrecorded-awaiting-d14-d15",
+  "ownerDecisions": {
+    "D14": "Open — voices undecided by parent (2026-12-03). No synthetic/TTS voice is final or approved.",
+    "D15": "Open — site allowlist admits no audio/video extension and caps files at 2,000,000 bytes; storage, serving, and backup design remain open."
+  },
+  "policy": [
+    "Listening benchmarks (WL.K12.NM.1.*) MUST use real spoken Spanish audio from a fluent speaker (or live adult/fluent-speaker delivery) before families who do not speak Spanish can complete listening checks validly.",
+    "Printed transcripts alone do NOT count as interpretive listening evidence.",
+    "No external audio hosting URLs or unlicensed recordings may be embedded without a separately reviewed decision."
+  ],
+  "pilotPronunciationItems": [
+    {"id": "k-m1-l01-hola", "lesson": "grade-k/spanish/m1-l01", "es": "¡Hola!", "en": "Hello!", "soundGuide": "OH-lah", "variantNote": "Silent h.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-buenos-dias", "lesson": "grade-k/spanish/m1-l01", "es": "Buenos días", "en": "Good morning", "soundGuide": "BWEH-nohs DEE-ahs", "variantNote": "Unambiguous morning greeting.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-buenas-tardes", "lesson": "grade-k/spanish/m1-l01", "es": "Buenas tardes", "en": "Good afternoon", "soundGuide": "BWEH-nahs TAR-dehs", "variantNote": "Shift time varies by region; model late afternoon.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-buenas-noches", "lesson": "grade-k/spanish/m1-l01", "es": "Buenas noches", "en": "Good evening / Good night", "soundGuide": "BWEH-nahs NOH-chehs", "variantNote": "Used after dark and at bedtime.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-me-llamo", "lesson": "grade-k/spanish/m1-l01", "es": "Me llamo ___", "en": "My name is ___", "soundGuide": "meh YAH-moh", "variantNote": "ll as y (note sh in Argentina/Uruguay).", "file": null, "recorded": false},
+    {"id": "k-m1-l01-como-te-llamas", "lesson": "grade-k/spanish/m1-l01", "es": "¿Cómo te llamas?", "en": "What is your name? (friendly)", "soundGuide": "KOH-moh teh YAH-mahs", "variantNote": "Friendly tú form for peers/toys; model rising question tone.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-mucho-gusto", "lesson": "grade-k/spanish/m1-l01", "es": "Mucho gusto", "en": "Nice to meet you", "soundGuide": "MOO-choh GOO-stoh", "variantNote": "Used when meeting someone new.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-igualmente", "lesson": "grade-k/spanish/m1-l01", "es": "Igualmente", "en": "Likewise / Same to you", "soundGuide": "ee-gwahl-MEHN-teh", "variantNote": "Polite reply to mucho gusto.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-adios", "lesson": "grade-k/spanish/m1-l01", "es": "Adiós", "en": "Goodbye", "soundGuide": "ah-DYOHS", "variantNote": "Chao/chau also valid in many countries.", "file": null, "recorded": false},
+    {"id": "k-m1-l01-hasta-luego", "lesson": "grade-k/spanish/m1-l01", "es": "Hasta luego", "en": "See you later", "soundGuide": "AH-stah LWEH-goh", "variantNote": "Silent h.", "file": null, "recorded": false}
+  ],
+  "listeningLessonsRequiringAudio": [
+    {"grade": "k", "lesson": "M1-L03", "code": "WL.K12.NM.1.1", "audioKind": "single-word-and-short-phrase-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "k", "lesson": "M1-L05", "code": "WL.K12.NM.1.6", "audioKind": "slow-clear-action-direction-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "k", "lesson": "M2-L01", "code": "WL.K12.NM.1.2", "audioKind": "everyday-polite-expression-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "k", "lesson": "M3-L01", "code": "WL.K12.NM.1.5", "audioKind": "rights-cleared-rhymes-songs-read-alouds", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "k", "lesson": "M3-L02", "code": "WL.K12.NM.1.4", "audioKind": "visual-paired-short-fact-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "1", "lesson": "M1-L03", "code": "WL.K12.NM.1.1", "audioKind": "short-phrase-and-question-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "1", "lesson": "M1-L05", "code": "WL.K12.NM.1.6", "audioKind": "two-step-direction-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "1", "lesson": "M2-L01", "code": "WL.K12.NM.1.2", "audioKind": "repeated-daily-need-expression-clips", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "1", "lesson": "M3-L01", "code": "WL.K12.NM.1.5", "audioKind": "rights-cleared-songs-poems-read-alouds", "requiredBeforeFamilyRelease": true, "recorded": false},
+    {"grade": "1", "lesson": "M3-L02", "code": "WL.K12.NM.1.4", "audioKind": "visual-paired-short-story-clips", "requiredBeforeFamilyRelease": true, "recorded": false}
+  ],
+  "speakingAndModelLessonsRecommendedAudio": [
+    {"grade": "k", "lesson": "M1-L01", "code": "WL.K12.NM.3.1", "note": "Optional pronunciation model pack; parent-observed mission works with sound guides."},
+    {"grade": "k", "lesson": "M1-L04", "code": "WL.K12.NM.3.5", "note": "Number and day pronunciation clips."},
+    {"grade": "k", "lesson": "M2-L02", "code": "WL.K12.NM.3.6", "note": "Question vs. greeting vs. exclamation intonation models."},
+    {"grade": "k", "lesson": "M2-L04", "code": "WL.K12.NM.4.1", "note": "Self-introduction starter phrase models."},
+    {"grade": "k", "lesson": "M2-L05", "code": "WL.K12.NM.4.3", "note": "Me gusta / no me gusta pronunciation models."},
+    {"grade": "1", "lesson": "M1-L01", "code": "WL.K12.NM.3.1", "note": "Greeting/introduction model pack (including polite usted)."},
+    {"grade": "1", "lesson": "M2-L04", "code": "WL.K12.NM.3.3", "note": "¿Te gusta? Q&A intonation models."},
+    {"grade": "1", "lesson": "M4-L05", "code": "WL.K12.NM.4.5", "note": "Rights-cleared short poem/song recitation models."}
+  ]
+}

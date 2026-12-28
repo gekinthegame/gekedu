@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "packageType": "parent-guide-and-key",
+  "lessonId": "grade-2/math/m2-l05",
+  "version": 1,
+  "pairedStudentWorksheet": "student-worksheet.json",
+  "standardCodes": {
+    "FL": [
+      "math/MA.2.NSO.2.4"
+    ]
+  },
+  "teachingWithoutGamesGuide": {
+    "estimatedTimeMinutes": "30-40 minutes",
+    "howToIntroduce": [
+      "Florida MA.2.NSO.2.4 is an exploration benchmark: let your child draw quick shorthand math symbols (big squares for 100s, vertical lines for 10s, dots for 1s) or write partial sums (200 + 110 + 15) rather than forcing a rushed standard algorithm with tiny carried digits.",
+      "When subtracting 312 - 145 with drawings, draw 3 squares, 1 line, and 2 dots. Cross out the 1 line to draw 10 extra dots (12 dots total), then cross out 1 square to draw 10 lines — your child sees visually that 200 + 100 + 12 is still 312!",
+      "Show the Open Number Line \"Count Up\" trick for across-zero problems like 605 - 247: start at 247, hop +3 to 250, +50 to 300, +300 to 600, and +5 to 605 -> 3 + 50 + 300 + 5 = 358!"
+    ],
+    "commonMisconceptions": [
+      {
+        "misconception": "Trading 1 hundred into BOTH 10 tens and 10 ones simultaneously on across-zero problems (turning 503 into 4 hundreds + 10 tens + 13 ones = 513, which inflates the answer by 10).",
+        "coachingPrompt": "Remind your child: \"First 1 hundred becomes 10 tens. Then 1 of THOSE 10 tens becomes 10 ones — leaving 9 tens (400 + 90 + 13 = 503)!\""
+      },
+      {
+        "misconception": "Losing track of a newly composed hundred when both ones and tens regroup (e.g., turning 168 + 157 into 225 or 315 instead of 325).",
+        "coachingPrompt": "Write the three partial sums on three clean lines (200, 110, 15) before combining: 200 + 110 = 310, and 310 + 15 = 325."
+      }
+    ]
+  },
+  "answerKey": {
+    "guidedPractice": {
+      "m2-l05-gp1": {
+        "answer": 383,
+        "explanation": "300 + 70 + 13 = 383."
+      },
+      "m2-l05-gp2": {
+        "answer": 634,
+        "explanation": "500 + 120 + 14 = 634."
+      },
+      "m2-l05-gp3": {
+        "answer": 423,
+        "explanation": "542 = 500 + 30 + 12; 500 - 100 = 400, 30 - 10 = 20, 12 - 9 = 3 -> 423."
+      },
+      "m2-l05-gp4": {
+        "answer": 366,
+        "explanation": "624 = 500 + 110 + 14; 500 - 200 = 300, 110 - 50 = 60, 14 - 8 = 6 -> 366."
+      }
+    },
+    "independentPractice": {
+      "m2-l05-ip1": {
+        "answer": 585,
+        "explanation": "500 + 70 + 15 = 585."
+      },
+      "m2-l05-ip2": {
+        "answer": 744,
+        "explanation": "600 + 130 + 14 = 744."
+      },
+      "m2-l05-ip3": {
+        "answer": 1000,
+        "explanation": "900 + 90 + 10 = 1,000."
+      },
+      "m2-l05-ip4": {
+        "answer": 334,
+        "explanation": "583 = 500 + 70 + 13 -> 334."
+      },
+      "m2-l05-ip5": {
+        "answer": 366,
+        "explanation": "731 = 600 + 120 + 11 -> 366."
+      },
+      "m2-l05-ip6": {
+        "answer": 358,
+        "explanation": "605 = 500 + 90 + 15; 500 - 200 = 300, 90 - 40 = 50, 15 - 7 = 8 -> 358."
+      },
+      "m2-l05-ip7": {
+        "correctIndices": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "correctOptions": [
+          "A (265 + 158 = 423)",
+          "B (542 - 119 = 423)",
+          "C (300 + 110 + 13 = 423)",
+          "E (510 - 87 = 423)"
+        ],
+        "whyOthersAreWrong": "Option D (600 - 187) equals 413, not 423."
+      },
+      "m2-l05-ip8": {
+        "partials": "200 + 110 + 15",
+        "answer": 325
+      }
+    },
+    "applyAndExplain": {
+      "m2-l05-ae1": {
+        "correctValue": 256,
+        "sampleChildExplanation": "503 - 247 is 256! When Mia traded 1 hundred into 10 tens, she had 4 hundreds and 10 tens. Next, trading 1 of those 10 tens into 10 ones leaves 9 tens (400 + 90 + 13 = 503), NOT 10 tens (400 + 100 + 13 = 513)! Subtracting 247 from 4 hundreds, 9 tens, 13 ones gives 256 (check: 256 + 247 = 503).",
+        "parentReviewCriteria": [
+          "Finds the exact difference 256.",
+          "Explains that trading 1 of the 10 tens for 10 ones leaves 9 tens (4 hundreds + 9 tens + 13 ones = 503).",
+          "Identifies why keeping 10 tens added an extra 10 (513 instead of 503)."
+        ]
+      },
+      "m2-l05-ext1": {
+        "answer": 364,
+        "explanation": "650 - 286 = 364 sandbags (check: 364 + 286 = 500 + 140 + 10 = 650)."
+      }
+    }
+  }
+}

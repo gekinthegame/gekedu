@@ -1,0 +1,165 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m1-batch-1/candidate/content/lessons/grade-k/science/m1-l04/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "inconclusive",
+    "elapsed_s": 34.1,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798055464-68055a19",
+    "single_hits": 0,
+    "single_total": 0,
+    "single_invalid": 8,
+    "single_items_tested": 8,
+    "single_expected_chance": 0.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 8,
+    "inconclusive": true,
+    "partial_invalid": true,
+    "by_pool": {
+      "main-parts": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 3,
+        "rate": 0.0
+      },
+      "whose-picture-is-true": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 3,
+        "rate": 0.0
+      },
+      "how-to-draw-what-you-see": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 2,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "main-parts",
+        "qid": "c-main-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Wings",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "whose-picture-is-true",
+        "qid": "c-best-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Lulu",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "how-to-draw-what-you-see",
+        "qid": "c-how-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Look at it closely",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "main-parts",
+        "qid": "c-main-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Wings",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "whose-picture-is-true",
+        "qid": "c-best-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Lulu",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "how-to-draw-what-you-see",
+        "qid": "c-how-2",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "Hold the picture next to the real thing",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "main-parts",
+        "qid": "c-main-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "Fins",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "whose-picture-is-true",
+        "qid": "c-best-3",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "Kai",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      }
+    ],
+    "summary": "INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798055498-a771ede4",
+    "elapsed_s": 72.2,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "parent_mission",
+        "issue": "The 'parent_mission' section is entirely null, despite both student prompts ('ae1' and 'ext1') requiring consistent guidance, material checks, and accountability steps from a grown-up."
+      }
+    ]
+  },
+  "status": "ok"
+}

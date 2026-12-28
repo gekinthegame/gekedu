@@ -1,0 +1,928 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/spanish/m3-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "spanish",
+  "map": 3,
+  "position": 2,
+  "title": "Look and Hear: Picture Clues in Spanish",
+  "skillId": "gk.spanish.nm.k_picture_facts",
+  "standard": "spanish/WL.K12.NM.1.4",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Pip opens a nature picture card set beside the springs! Even when you do not know every word in a Spanish sentence, pictures plus one key word you DO know help you figure out what is happening! Note: recorded audio clips are pending D14/D15, so your grown-up reads the Spanish cues aloud first."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can understand simple spoken Spanish facts by pairing key words I know with helpful picture clues."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "A grown-up reads each short Spanish fact aloud slowly while you listen for the ONE big clue word!",
+          "Point to the weather or animal picture card that matches."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Grande [GRAHN-deh] / Pequeño [peh-KEH-nyoh]",
+        "meaning": "Big / Small."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Pez [PEHS] / Pájaro [PAH-hah-roh]",
+        "meaning": "Fish / Bird."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Árbol [AR-bohl] / Flor [FLOHR]",
+        "meaning": "Tree / Flower."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Hace sol [AH-seh SOHL] / Llueve [YWEH-beh]",
+        "meaning": "It is sunny / It is raining (double l = y!)."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Nube [NOO-beh]",
+        "meaning": "Cloud."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Be a Picture-and-Sound Detective!"
+      },
+      {
+        "id": "t-1",
+        "kind": "text",
+        "text": "1. Spot the size clue: grande (big—arms wide!) vs. pequeño (small—pinch fingers close!)."
+      },
+      {
+        "id": "t-2",
+        "kind": "text",
+        "text": "2. Spot the nature clue: pez (fish), pájaro (bird—j says soft h!), árbol (tree), flor (flower)."
+      },
+      {
+        "id": "t-3",
+        "kind": "text",
+        "text": "3. Spot the weather clue: hace sol (sunny—silent h!), llueve (it is raining—double l says y!), nube (cloud)."
+      },
+      {
+        "id": "t-4",
+        "kind": "text",
+        "text": "4. Detective trick: You do NOT need to know every tiny word! Hear \"El ___ es grande\" + see a tall tree? You caught the whole fact!"
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: You hear \"El árbol es grande\" while looking at a picture card. Which clue matches?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Árbol means tree, and grande means big."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Pick the picture of a BIG tree!"
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: You hear \"Hoy llueve\" [YWEH-beh] on a weather poster. What should you grab?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Hace sol means sunny; llueve means it is raining."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Grab an umbrella picture—it is raining!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "You hear \"grande\" with arms stretched wide. What size is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Big"
+          },
+          {
+            "id": "o2",
+            "label": "Tiny"
+          },
+          {
+            "id": "o3",
+            "label": "Soft"
+          }
+        ]
+      },
+      "hint": "Notice it sounds a little like \"grand\" or huge."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "You hear \"pájaro\" beside a wing picture. Which animal is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A fish"
+          },
+          {
+            "id": "o2",
+            "label": "A bird"
+          },
+          {
+            "id": "o3",
+            "label": "A frog"
+          }
+        ]
+      },
+      "hint": "Picture feathers flapping high above a tree."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "You hear \"llueve\" beside a gray sky card. What is the weather?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sunny"
+          },
+          {
+            "id": "o2",
+            "label": "Windy"
+          },
+          {
+            "id": "o3",
+            "label": "Rainy"
+          }
+        ]
+      },
+      "hint": "Think of raindrops falling from a cloud."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Which picture card matches \"flor\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A flower"
+          },
+          {
+            "id": "o2",
+            "label": "A cloud"
+          },
+          {
+            "id": "o3",
+            "label": "A rock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Which picture card matches \"pez\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A bird"
+          },
+          {
+            "id": "o2",
+            "label": "A fish"
+          },
+          {
+            "id": "o3",
+            "label": "A leaf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Which picture card matches \"nube\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The sun"
+          },
+          {
+            "id": "o2",
+            "label": "A tree"
+          },
+          {
+            "id": "o3",
+            "label": "A cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Which size word matches a tiny ladybug?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pequeño"
+          },
+          {
+            "id": "o2",
+            "label": "Grande"
+          },
+          {
+            "id": "o3",
+            "label": "Árbol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "You hear \"Hace sol.\" What should you wear outdoors?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rain boots"
+          },
+          {
+            "id": "o2",
+            "label": "Sun hat"
+          },
+          {
+            "id": "o3",
+            "label": "Snow coat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "What is the BEST clue trick when hearing a long Spanish sentence?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Guess blindly"
+          },
+          {
+            "id": "o2",
+            "label": "Close ears"
+          },
+          {
+            "id": "o3",
+            "label": "Listen for key words"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Draw a quick meadow scene with one big tree (árbol grande), one small flower (flor pequeña), and either sun (hace sol) or rain (llueve). Point as your grown-up calls each clue aloud!",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Look outside a window with a grown-up. Choose \"Hace sol\" or \"Llueve\" or \"Nube\" to match today’s real sky!",
+      "data": {}
+    },
+    {
+      "id": "ns-01",
+      "type": "choose-one",
+      "prompt": "Which word names a fish?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Flor"
+          },
+          {
+            "id": "o2",
+            "label": "Pez"
+          },
+          {
+            "id": "o3",
+            "label": "Sol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-02",
+      "type": "choose-one",
+      "prompt": "Which word names a bird?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sol"
+          },
+          {
+            "id": "o2",
+            "label": "Pájaro"
+          },
+          {
+            "id": "o3",
+            "label": "Nube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-03",
+      "type": "choose-one",
+      "prompt": "Which word names a tree?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Pez"
+          },
+          {
+            "id": "o2",
+            "label": "Árbol"
+          },
+          {
+            "id": "o3",
+            "label": "Nube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-04",
+      "type": "choose-one",
+      "prompt": "Which word names a flower?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Flor"
+          },
+          {
+            "id": "o2",
+            "label": "Árbol"
+          },
+          {
+            "id": "o3",
+            "label": "Pez"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-05",
+      "type": "choose-one",
+      "prompt": "Which word means \"big\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Grande"
+          },
+          {
+            "id": "o2",
+            "label": "Ventana"
+          },
+          {
+            "id": "o3",
+            "label": "Flor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-06",
+      "type": "choose-one",
+      "prompt": "Which word means \"small\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Estrella"
+          },
+          {
+            "id": "o2",
+            "label": "Flor"
+          },
+          {
+            "id": "o3",
+            "label": "Pequeño"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-07",
+      "type": "choose-one",
+      "prompt": "Picture shows a giant oak. Size word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Big"
+          },
+          {
+            "id": "o2",
+            "label": "Tiny"
+          },
+          {
+            "id": "o3",
+            "label": "Wet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-08",
+      "type": "choose-one",
+      "prompt": "Picture shows a tiny ant. Size word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Small"
+          },
+          {
+            "id": "o2",
+            "label": "Loud"
+          },
+          {
+            "id": "o3",
+            "label": "Cold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-09",
+      "type": "choose-one",
+      "prompt": "You hear \"un pez pequeño.\" Picture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tall tree"
+          },
+          {
+            "id": "o2",
+            "label": "Big cloud"
+          },
+          {
+            "id": "o3",
+            "label": "Small fish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-10",
+      "type": "choose-one",
+      "prompt": "You hear \"un árbol grande.\" Picture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tiny duck"
+          },
+          {
+            "id": "o2",
+            "label": "Big tree"
+          },
+          {
+            "id": "o3",
+            "label": "Blue hat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-11",
+      "type": "choose-one",
+      "prompt": "You hear \"una flor.\" Where does it grow?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "On rooftops"
+          },
+          {
+            "id": "o2",
+            "label": "In shoes"
+          },
+          {
+            "id": "o3",
+            "label": "In gardens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-12",
+      "type": "choose-one",
+      "prompt": "How does \"j\" sound inside \"pájaro\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Strong k"
+          },
+          {
+            "id": "o2",
+            "label": "Buzzy z"
+          },
+          {
+            "id": "o3",
+            "label": "Soft h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-01",
+      "type": "choose-one",
+      "prompt": "Which phrase means \"It is sunny\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Es grande"
+          },
+          {
+            "id": "o2",
+            "label": "Es pequeño"
+          },
+          {
+            "id": "o3",
+            "label": "Hace sol"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-02",
+      "type": "choose-one",
+      "prompt": "Which word means \"It is raining\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Llueve"
+          },
+          {
+            "id": "o2",
+            "label": "Pequeño"
+          },
+          {
+            "id": "o3",
+            "label": "Canción"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-03",
+      "type": "choose-one",
+      "prompt": "Which word names a cloud?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Flor"
+          },
+          {
+            "id": "o2",
+            "label": "Pez"
+          },
+          {
+            "id": "o3",
+            "label": "Nube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-04",
+      "type": "choose-one",
+      "prompt": "Picture shows umbrellas and puddles. Weather?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Snow fall"
+          },
+          {
+            "id": "o2",
+            "label": "Rainy day"
+          },
+          {
+            "id": "o3",
+            "label": "Windy fog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-05",
+      "type": "choose-one",
+      "prompt": "Picture shows sunglasses and bright rays. Weather?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sunny day"
+          },
+          {
+            "id": "o2",
+            "label": "Rain drop"
+          },
+          {
+            "id": "o3",
+            "label": "Windy fog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-06",
+      "type": "choose-one",
+      "prompt": "Picture shows fluffy white puffs in sky. Object?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "White cloud"
+          },
+          {
+            "id": "o2",
+            "label": "Black rock"
+          },
+          {
+            "id": "o3",
+            "label": "Yellow leaf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-07",
+      "type": "choose-one",
+      "prompt": "How is the \"h\" in \"hace sol\" pronounced?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sharp"
+          },
+          {
+            "id": "o2",
+            "label": "Silent"
+          },
+          {
+            "id": "o3",
+            "label": "Noisy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-08",
+      "type": "choose-one",
+      "prompt": "How is \"ll\" in \"llueve\" usually pronounced?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Like b"
+          },
+          {
+            "id": "o2",
+            "label": "Like y"
+          },
+          {
+            "id": "o3",
+            "label": "Like z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-09",
+      "type": "choose-one",
+      "prompt": "You hear one known word plus a photo. Strategy?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ignore photos"
+          },
+          {
+            "id": "o2",
+            "label": "Use both clues"
+          },
+          {
+            "id": "o3",
+            "label": "Skip listening"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-10",
+      "type": "choose-one",
+      "prompt": "Video card shows a soaring falcon. Key word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Llueve"
+          },
+          {
+            "id": "o2",
+            "label": "Pequeño"
+          },
+          {
+            "id": "o3",
+            "label": "Pájaro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-11",
+      "type": "choose-one",
+      "prompt": "Photo shows a trout swimming. Key word?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Sol"
+          },
+          {
+            "id": "o2",
+            "label": "Tres"
+          },
+          {
+            "id": "o3",
+            "label": "Pez"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm-12",
+      "type": "choose-one",
+      "prompt": "Pronunciation guide for \"pequeño\"?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "peh-KEH-nyoh"
+          },
+          {
+            "id": "o2",
+            "label": "pah-KOO-nah"
+          },
+          {
+            "id": "o3",
+            "label": "pee-KAH-loh"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "nature-and-size-clues": [
+      "ns-01",
+      "ns-02",
+      "ns-03",
+      "ns-04",
+      "ns-05",
+      "ns-06",
+      "ns-07",
+      "ns-08",
+      "ns-09",
+      "ns-10",
+      "ns-11",
+      "ns-12"
+    ],
+    "weather-and-media-clues": [
+      "wm-01",
+      "wm-02",
+      "wm-03",
+      "wm-04",
+      "wm-05",
+      "wm-06",
+      "wm-07",
+      "wm-08",
+      "wm-09",
+      "wm-10",
+      "wm-11",
+      "wm-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "nature-and-size-clues",
+          "count": 4
+        },
+        {
+          "pool": "weather-and-media-clues",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "nature-and-size-clues",
+          "count": 2
+        },
+        {
+          "pool": "weather-and-media-clues",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

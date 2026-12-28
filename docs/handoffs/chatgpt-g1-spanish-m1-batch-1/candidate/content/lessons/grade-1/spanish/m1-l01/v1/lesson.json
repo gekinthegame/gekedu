@@ -1,0 +1,987 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/spanish/m1-l01",
+  "version": 1,
+  "grade": 1,
+  "subject": "spanish",
+  "map": 1,
+  "position": 1,
+  "title": "¡Hola, amigo! Greetings and Introductions",
+  "skillId": "g1.spanish.nm.greetings_and_introductions",
+  "standard": "spanish/WL.K12.NM.3.1",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "culture-mexico",
+    "version": 1,
+    "manifestSha256": "5332a0f8033dc920b8c21ba7f9ed89019de831073f92b8f53027060a51e9763b"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "I can greet a new friend, introduce two people and say goodbye."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Work with a helper. Point, speak or use your usual way to choose. You can stop and take a break. Use pretend people and places."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Mateo sets two paper birds beside his toy bus. One is Sol. One is Ana. Pretend you are Sol."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Use a greeting for the time of day. Say your own name first. To introduce a friend, use Te presento a and the friend’s name."
+      },
+      {
+        "id": "word-1",
+        "kind": "vocabulary",
+        "term": "Hola [OH-lah]",
+        "meaning": "Hello"
+      },
+      {
+        "id": "word-2",
+        "kind": "vocabulary",
+        "term": "Buenos días [BWEH-nohs DEE-ahs]",
+        "meaning": "Good morning"
+      },
+      {
+        "id": "word-3",
+        "kind": "vocabulary",
+        "term": "Buenas tardes [BWEH-nahs TAR-dehs]",
+        "meaning": "Good afternoon"
+      },
+      {
+        "id": "word-4",
+        "kind": "vocabulary",
+        "term": "Buenas noches [BWEH-nahs NOH-chehs]",
+        "meaning": "Good evening or good night"
+      },
+      {
+        "id": "word-5",
+        "kind": "vocabulary",
+        "term": "Me llamo [meh YAH-moh]",
+        "meaning": "My name is"
+      },
+      {
+        "id": "word-6",
+        "kind": "vocabulary",
+        "term": "Te presento a [teh preh-SEN-toh ah]",
+        "meaning": "Let me introduce you to"
+      },
+      {
+        "id": "word-7",
+        "kind": "vocabulary",
+        "term": "¿Cómo te llamas? [KOH-moh teh YAH-mahs]",
+        "meaning": "What is your name?"
+      },
+      {
+        "id": "word-8",
+        "kind": "vocabulary",
+        "term": "Mucho gusto [MOO-choh GOOS-toh]",
+        "meaning": "Nice to meet you"
+      },
+      {
+        "id": "word-9",
+        "kind": "vocabulary",
+        "term": "Adiós [ah-DYOHS]",
+        "meaning": "Goodbye"
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "At breakfast Sol says, “Buenos días. Me llamo Sol. Te presento a Ana.” Sol names herself and then her friend."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Mateo answers, “Mucho gusto.” As the bus rolls away, Sol calls, “¡Adiós!”"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which line does this job? “say my name”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Sol."
+          },
+          {
+            "id": "o2",
+            "label": "¿Cómo te llamas?"
+          },
+          {
+            "id": "o3",
+            "label": "Te presento a Sol."
+          }
+        ]
+      },
+      "hint": "Listen for the time or whose name comes next."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Pick the greeting that names this time. “early morning”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Buenas tardes"
+          },
+          {
+            "id": "o2",
+            "label": "Buenos días"
+          },
+          {
+            "id": "o3",
+            "label": "Buenas noches"
+          }
+        ]
+      },
+      "hint": "Listen for the time or whose name comes next."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Pick the greeting that names this time. “nighttime arrival”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Buenas noches"
+          },
+          {
+            "id": "o2",
+            "label": "Buenos días"
+          },
+          {
+            "id": "o3",
+            "label": "Buenas tardes"
+          }
+        ]
+      },
+      "hint": "Listen for the time or whose name comes next."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Pick the greeting that names this time. “late afternoon”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Buenos días"
+          },
+          {
+            "id": "o2",
+            "label": "Buenas noches"
+          },
+          {
+            "id": "o3",
+            "label": "Buenas tardes"
+          }
+        ]
+      },
+      "hint": "Listen for the time or whose name comes next."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Which line does this job? “introduce Sol to you”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¿Cómo te llamas?"
+          },
+          {
+            "id": "o2",
+            "label": "Te presento a Sol."
+          },
+          {
+            "id": "o3",
+            "label": "Me llamo Sol."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Which line does this job? “ask your name”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Sol."
+          },
+          {
+            "id": "o2",
+            "label": "Te presento a Sol."
+          },
+          {
+            "id": "o3",
+            "label": "¿Cómo te llamas?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Whose name is given? “Te presento a Ana.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "My friend is Ana."
+          },
+          {
+            "id": "o2",
+            "label": "I ask for your name."
+          },
+          {
+            "id": "o3",
+            "label": "I am Ana."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Whose name is given? “¿Cómo te llamas?”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "My friend is Ana."
+          },
+          {
+            "id": "o2",
+            "label": "I am Ana."
+          },
+          {
+            "id": "o3",
+            "label": "I ask for your name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Whose name is given? “Me llamo Ana.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "My friend is Ana."
+          },
+          {
+            "id": "o2",
+            "label": "I am Ana."
+          },
+          {
+            "id": "o3",
+            "label": "I ask for your name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "What do the words mean? “Mucho gusto”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Goodbye"
+          },
+          {
+            "id": "o2",
+            "label": "Hello"
+          },
+          {
+            "id": "o3",
+            "label": "Nice to meet you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "What do the words mean? “Adiós”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Goodbye"
+          },
+          {
+            "id": "o2",
+            "label": "Nice to meet you"
+          },
+          {
+            "id": "o3",
+            "label": "Hello"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "What do the words mean? “Hola”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Goodbye"
+          },
+          {
+            "id": "o2",
+            "label": "Hello"
+          },
+          {
+            "id": "o3",
+            "label": "Nice to meet you"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Play a guest at a morning puppet show. Greet the host in Spanish for that time, give your pretend name, introduce a puppet by name and say goodbye. A helper can write down your words.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l01-1",
+      "type": "choose-one",
+      "prompt": "Pick the time for “Buenos días”.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A visit at four in the afternoon"
+          },
+          {
+            "id": "o2",
+            "label": "A visit at breakfast"
+          },
+          {
+            "id": "o3",
+            "label": "A visit after dark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-2",
+      "type": "choose-one",
+      "prompt": "Leo says “Te presento a Paz”. What job does that line do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shows pleasure at meeting"
+          },
+          {
+            "id": "o2",
+            "label": "Introduces Paz"
+          },
+          {
+            "id": "o3",
+            "label": "Names himself"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-3",
+      "type": "choose-one",
+      "prompt": "Pick the time for “Buenas noches”.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A visit at breakfast"
+          },
+          {
+            "id": "o2",
+            "label": "A visit at four in the afternoon"
+          },
+          {
+            "id": "o3",
+            "label": "A visit after dark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-4",
+      "type": "choose-one",
+      "prompt": "Pick the time for “Buenas tardes”.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A visit at four in the afternoon"
+          },
+          {
+            "id": "o2",
+            "label": "A visit at breakfast"
+          },
+          {
+            "id": "o3",
+            "label": "A visit after dark"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-5",
+      "type": "choose-one",
+      "prompt": "Leo says “Me llamo Leo”. What job does that line do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shows pleasure at meeting"
+          },
+          {
+            "id": "o2",
+            "label": "Introduces Paz"
+          },
+          {
+            "id": "o3",
+            "label": "Names himself"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-6",
+      "type": "choose-one",
+      "prompt": "Leo says “Mucho gusto”. What job does that line do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Shows pleasure at meeting"
+          },
+          {
+            "id": "o2",
+            "label": "Introduces Paz"
+          },
+          {
+            "id": "o3",
+            "label": "Names himself"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-7",
+      "type": "choose-one",
+      "prompt": "Which word completes “Buenas … at bedtime”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "noches"
+          },
+          {
+            "id": "o2",
+            "label": "días"
+          },
+          {
+            "id": "o3",
+            "label": "tardes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-8",
+      "type": "choose-one",
+      "prompt": "Which word completes “Buenas … at an afternoon visit”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tardes"
+          },
+          {
+            "id": "o2",
+            "label": "noches"
+          },
+          {
+            "id": "o3",
+            "label": "días"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-9",
+      "type": "choose-one",
+      "prompt": "Paz is the speaker. Find her line for this part. “Paz gives her own name”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Te presento a Sol."
+          },
+          {
+            "id": "o2",
+            "label": "Me llamo Paz."
+          },
+          {
+            "id": "o3",
+            "label": "Te presento a Leo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-10",
+      "type": "choose-one",
+      "prompt": "Paz is the speaker. Find her line for this part. “Paz introduces Sol”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Paz."
+          },
+          {
+            "id": "o2",
+            "label": "Te presento a Leo."
+          },
+          {
+            "id": "o3",
+            "label": "Te presento a Sol."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-11",
+      "type": "choose-one",
+      "prompt": "Which word completes “Buenos …”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tardes"
+          },
+          {
+            "id": "o2",
+            "label": "días"
+          },
+          {
+            "id": "o3",
+            "label": "noches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-12",
+      "type": "choose-one",
+      "prompt": "Paz is the speaker. Find her line for this part. “Paz brings Leo into the chat”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Me llamo Paz."
+          },
+          {
+            "id": "o2",
+            "label": "Te presento a Sol."
+          },
+          {
+            "id": "o3",
+            "label": "Te presento a Leo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-13",
+      "type": "choose-one",
+      "prompt": "Mateo hears “Te presento a Luna.”. Which action fits the words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Meet Luna"
+          },
+          {
+            "id": "o2",
+            "label": "Wave goodbye"
+          },
+          {
+            "id": "o3",
+            "label": "Give a name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-14",
+      "type": "choose-one",
+      "prompt": "At the toy theater, which line fits? “ask a guest’s name”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "¡Hola!"
+          },
+          {
+            "id": "o2",
+            "label": "Mucho gusto."
+          },
+          {
+            "id": "o3",
+            "label": "¿Cómo te llamas?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-15",
+      "type": "choose-one",
+      "prompt": "Mateo hears “¿Cómo te llamas?”. Which action fits the words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Meet Luna"
+          },
+          {
+            "id": "o2",
+            "label": "Wave goodbye"
+          },
+          {
+            "id": "o3",
+            "label": "Give a name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-16",
+      "type": "choose-one",
+      "prompt": "Mateo hears “Adiós, Mateo.”. Which action fits the words?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Give a name"
+          },
+          {
+            "id": "o2",
+            "label": "Wave goodbye"
+          },
+          {
+            "id": "o3",
+            "label": "Meet Luna"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-17",
+      "type": "choose-one",
+      "prompt": "At the toy theater, which line fits? “greet the crowd without naming a time”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mucho gusto."
+          },
+          {
+            "id": "o2",
+            "label": "¡Hola!"
+          },
+          {
+            "id": "o3",
+            "label": "¿Cómo te llamas?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-18",
+      "type": "choose-one",
+      "prompt": "At the toy theater, which line fits? “say it is nice to meet someone”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mucho gusto."
+          },
+          {
+            "id": "o2",
+            "label": "¿Cómo te llamas?"
+          },
+          {
+            "id": "o3",
+            "label": "¡Hola!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-19",
+      "type": "choose-one",
+      "prompt": "Sol says “Te presento a Ana.”. Who is introduced to the listener?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ana"
+          },
+          {
+            "id": "o2",
+            "label": "Leo"
+          },
+          {
+            "id": "o3",
+            "label": "Paz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-20",
+      "type": "choose-one",
+      "prompt": "What are the two jobs in order? “Me llamo Ana. Te presento a Leo.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Name myself, then introduce a friend"
+          },
+          {
+            "id": "o2",
+            "label": "Say nice to meet you, then goodbye"
+          },
+          {
+            "id": "o3",
+            "label": "Greet, then name myself"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-21",
+      "type": "choose-one",
+      "prompt": "Sol says “Te presento a Paz.”. Who is introduced to the listener?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Leo"
+          },
+          {
+            "id": "o2",
+            "label": "Paz"
+          },
+          {
+            "id": "o3",
+            "label": "Ana"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-22",
+      "type": "choose-one",
+      "prompt": "What are the two jobs in order? “Mucho gusto. Adiós.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Greet, then name myself"
+          },
+          {
+            "id": "o2",
+            "label": "Name myself, then introduce a friend"
+          },
+          {
+            "id": "o3",
+            "label": "Say nice to meet you, then goodbye"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-23",
+      "type": "choose-one",
+      "prompt": "Sol says “Te presento a Leo.”. Who is introduced to the listener?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Paz"
+          },
+          {
+            "id": "o2",
+            "label": "Ana"
+          },
+          {
+            "id": "o3",
+            "label": "Leo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l01-24",
+      "type": "choose-one",
+      "prompt": "What are the two jobs in order? “Hola. Me llamo Ana.”",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Say nice to meet you, then goodbye"
+          },
+          {
+            "id": "o2",
+            "label": "Greet, then name myself"
+          },
+          {
+            "id": "o3",
+            "label": "Name myself, then introduce a friend"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "one": [
+      "check-m1-l01-1",
+      "check-m1-l01-2",
+      "check-m1-l01-3",
+      "check-m1-l01-4",
+      "check-m1-l01-5",
+      "check-m1-l01-6"
+    ],
+    "two": [
+      "check-m1-l01-7",
+      "check-m1-l01-8",
+      "check-m1-l01-9",
+      "check-m1-l01-10",
+      "check-m1-l01-11",
+      "check-m1-l01-12"
+    ],
+    "three": [
+      "check-m1-l01-13",
+      "check-m1-l01-14",
+      "check-m1-l01-15",
+      "check-m1-l01-16",
+      "check-m1-l01-17",
+      "check-m1-l01-18"
+    ],
+    "four": [
+      "check-m1-l01-19",
+      "check-m1-l01-20",
+      "check-m1-l01-21",
+      "check-m1-l01-22",
+      "check-m1-l01-23",
+      "check-m1-l01-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 2
+        },
+        {
+          "pool": "two",
+          "count": 2
+        },
+        {
+          "pool": "three",
+          "count": 2
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "one",
+          "count": 1
+        },
+        {
+          "pool": "two",
+          "count": 1
+        },
+        {
+          "pool": "three",
+          "count": 1
+        },
+        {
+          "pool": "four",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

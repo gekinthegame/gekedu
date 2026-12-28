@@ -1,0 +1,871 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/ela/m3-l06",
+  "version": 1,
+  "grade": 0,
+  "subject": "ela",
+  "map": 3,
+  "position": 6,
+  "title": "Nora Closes the Notebook",
+  "skillId": "gk.ela.c.answer_from_memory",
+  "standard": "ela/ELA.K.C.4.1",
+  "prerequisites": [
+    "ela/ELA.K.R.2.2"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Nora closes the notebook. I can remember something that answers a question."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Ask a helper to read each little report. Hide the report before you answer."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Listen for what the question wants. Where asks for a place. What color asks about a color."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Make a picture in your head. Tell just the part that answers. If you are unsure, ask for another reading instead of adding a guess."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Where did we put our class shells? I listen. “Our shells are white. They sit on a blue tray.”"
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "I close my eyes. White tells a color. I picture the blue tray. That is where our shells are."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Listen 1. Where is the pen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hook"
+          },
+          {
+            "id": "o2",
+            "label": "shelf"
+          },
+          {
+            "id": "o3",
+            "label": "desk"
+          }
+        ]
+      },
+      "hint": "Listen for the question word."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Listen 2. What is by the shelf?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "book"
+          },
+          {
+            "id": "o2",
+            "label": "cap"
+          },
+          {
+            "id": "o3",
+            "label": "pen"
+          }
+        ]
+      },
+      "hint": "Hold the picture."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Listen 3. Where is the cap?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "box"
+          },
+          {
+            "id": "o2",
+            "label": "bed"
+          },
+          {
+            "id": "o3",
+            "label": "hook"
+          }
+        ]
+      },
+      "hint": "What was asked?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Listen 4. What is by the hook?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "doll"
+          },
+          {
+            "id": "o2",
+            "label": "shoe"
+          },
+          {
+            "id": "o3",
+            "label": "cap"
+          }
+        ]
+      },
+      "hint": "Think back."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Listen 5. Where is the ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "box"
+          },
+          {
+            "id": "o2",
+            "label": "rug"
+          },
+          {
+            "id": "o3",
+            "label": "chair"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Listen 6. What is by the rug?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ball"
+          },
+          {
+            "id": "o2",
+            "label": "hat"
+          },
+          {
+            "id": "o3",
+            "label": "doll"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Listen 7. Where is the bag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "step"
+          },
+          {
+            "id": "o2",
+            "label": "tray"
+          },
+          {
+            "id": "o3",
+            "label": "chair"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Listen 8. What is by the chair?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cup"
+          },
+          {
+            "id": "o2",
+            "label": "hat"
+          },
+          {
+            "id": "o3",
+            "label": "bag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Listen 9. Where is the cup?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "table"
+          },
+          {
+            "id": "o2",
+            "label": "tray"
+          },
+          {
+            "id": "o3",
+            "label": "porch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Listen 10. What is by the table?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "kite"
+          },
+          {
+            "id": "o2",
+            "label": "jug"
+          },
+          {
+            "id": "o3",
+            "label": "cup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Have your helper read the secret note about lunch. Then tell what was in the basket without looking.",
+      "data": {}
+    },
+    {
+      "id": "check-place-1",
+      "type": "choose-one",
+      "prompt": "Listen 11. Where is the kite?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "desk"
+          },
+          {
+            "id": "o2",
+            "label": "lawn"
+          },
+          {
+            "id": "o3",
+            "label": "porch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-2",
+      "type": "choose-one",
+      "prompt": "Listen 12. Where is the bell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "desk"
+          },
+          {
+            "id": "o2",
+            "label": "bench"
+          },
+          {
+            "id": "o3",
+            "label": "dish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-3",
+      "type": "choose-one",
+      "prompt": "Listen 13. Where is the plum?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "shelf"
+          },
+          {
+            "id": "o2",
+            "label": "bag"
+          },
+          {
+            "id": "o3",
+            "label": "dish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-4",
+      "type": "choose-one",
+      "prompt": "Listen 14. Where is the bell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "shelf"
+          },
+          {
+            "id": "o2",
+            "label": "pan"
+          },
+          {
+            "id": "o3",
+            "label": "drawer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-5",
+      "type": "choose-one",
+      "prompt": "Listen 15. Where is the cake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pan"
+          },
+          {
+            "id": "o2",
+            "label": "plate"
+          },
+          {
+            "id": "o3",
+            "label": "chair"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-6",
+      "type": "choose-one",
+      "prompt": "Listen 16. Where is the shoe?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "chair"
+          },
+          {
+            "id": "o2",
+            "label": "stool"
+          },
+          {
+            "id": "o3",
+            "label": "desk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-7",
+      "type": "choose-one",
+      "prompt": "Listen 17. Where is the map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "desk"
+          },
+          {
+            "id": "o2",
+            "label": "bin"
+          },
+          {
+            "id": "o3",
+            "label": "table"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-8",
+      "type": "choose-one",
+      "prompt": "Listen 18. Where is the ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "box"
+          },
+          {
+            "id": "o2",
+            "label": "bag"
+          },
+          {
+            "id": "o3",
+            "label": "bin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-9",
+      "type": "choose-one",
+      "prompt": "Listen 19. Where is the brush?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tray"
+          },
+          {
+            "id": "o2",
+            "label": "sink"
+          },
+          {
+            "id": "o3",
+            "label": "bag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-10",
+      "type": "choose-one",
+      "prompt": "Listen 20. Where is the spoon?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "mat"
+          },
+          {
+            "id": "o2",
+            "label": "bed"
+          },
+          {
+            "id": "o3",
+            "label": "tray"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-11",
+      "type": "choose-one",
+      "prompt": "Listen 21. Where is the sheet?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "chair"
+          },
+          {
+            "id": "o2",
+            "label": "bed"
+          },
+          {
+            "id": "o3",
+            "label": "shelf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-place-12",
+      "type": "choose-one",
+      "prompt": "Listen 22. Where is the pot?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sink"
+          },
+          {
+            "id": "o2",
+            "label": "shelf"
+          },
+          {
+            "id": "o3",
+            "label": "door"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-1",
+      "type": "choose-one",
+      "prompt": "Listen 23. What is by the porch?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "kite"
+          },
+          {
+            "id": "o2",
+            "label": "bat"
+          },
+          {
+            "id": "o3",
+            "label": "drum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-2",
+      "type": "choose-one",
+      "prompt": "Listen 24. What is by the bench?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "drum"
+          },
+          {
+            "id": "o2",
+            "label": "bell"
+          },
+          {
+            "id": "o3",
+            "label": "pear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-3",
+      "type": "choose-one",
+      "prompt": "Listen 25. What is by the dish?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pear"
+          },
+          {
+            "id": "o2",
+            "label": "plum"
+          },
+          {
+            "id": "o3",
+            "label": "bell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-4",
+      "type": "choose-one",
+      "prompt": "Listen 26. What is by the drawer?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "cake"
+          },
+          {
+            "id": "o2",
+            "label": "key"
+          },
+          {
+            "id": "o3",
+            "label": "bell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-5",
+      "type": "choose-one",
+      "prompt": "Listen 27. What is by the pan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sock"
+          },
+          {
+            "id": "o2",
+            "label": "cake"
+          },
+          {
+            "id": "o3",
+            "label": "pie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-6",
+      "type": "choose-one",
+      "prompt": "Listen 28. What is by the stool?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "shoe"
+          },
+          {
+            "id": "o2",
+            "label": "book"
+          },
+          {
+            "id": "o3",
+            "label": "sock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-7",
+      "type": "choose-one",
+      "prompt": "Listen 29. What is by the desk?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "book"
+          },
+          {
+            "id": "o2",
+            "label": "ball"
+          },
+          {
+            "id": "o3",
+            "label": "map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-8",
+      "type": "choose-one",
+      "prompt": "Listen 30. What is by the box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "brush"
+          },
+          {
+            "id": "o2",
+            "label": "ball"
+          },
+          {
+            "id": "o3",
+            "label": "car"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-9",
+      "type": "choose-one",
+      "prompt": "Listen 31. What is by the bag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "comb"
+          },
+          {
+            "id": "o2",
+            "label": "fork"
+          },
+          {
+            "id": "o3",
+            "label": "brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-10",
+      "type": "choose-one",
+      "prompt": "Listen 32. What is by the mat?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "quilt"
+          },
+          {
+            "id": "o2",
+            "label": "spoon"
+          },
+          {
+            "id": "o3",
+            "label": "fork"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-11",
+      "type": "choose-one",
+      "prompt": "Listen 33. What is by the bed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "sheet"
+          },
+          {
+            "id": "o2",
+            "label": "pot"
+          },
+          {
+            "id": "o3",
+            "label": "quilt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-object-12",
+      "type": "choose-one",
+      "prompt": "Listen 34. What is by the sink?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "pot"
+          },
+          {
+            "id": "o2",
+            "label": "note"
+          },
+          {
+            "id": "o3",
+            "label": "pan"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "place": [
+      "check-place-1",
+      "check-place-2",
+      "check-place-3",
+      "check-place-4",
+      "check-place-5",
+      "check-place-6",
+      "check-place-7",
+      "check-place-8",
+      "check-place-9",
+      "check-place-10",
+      "check-place-11",
+      "check-place-12"
+    ],
+    "object": [
+      "check-object-1",
+      "check-object-2",
+      "check-object-3",
+      "check-object-4",
+      "check-object-5",
+      "check-object-6",
+      "check-object-7",
+      "check-object-8",
+      "check-object-9",
+      "check-object-10",
+      "check-object-11",
+      "check-object-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 4
+        },
+        {
+          "pool": "object",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "place",
+          "count": 2
+        },
+        {
+          "pool": "object",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

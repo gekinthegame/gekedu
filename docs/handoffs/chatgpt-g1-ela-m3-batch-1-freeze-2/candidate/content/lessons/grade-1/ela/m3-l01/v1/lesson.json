@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m3-l01",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 3,
+  "position": 1,
+  "title": "Trixie’s Field Guide",
+  "skillId": "g1.ela.r.informational_text_features",
+  "standard": "ela/ELA.1.R.2.1",
+  "prerequisites": [
+    "ela/ELA.1.F.1.1"
+  ],
+  "theme": {
+    "themeId": "dinosaurs",
+    "version": 1,
+    "manifestSha256": "64b88a2474b47fe4f4ab954149252aaf941a94ed2fa845581d2da29051c6a2d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can use the parts of an information book to find an answer."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A title names the whole book. A heading tells about one part. A caption explains a picture. Look at the picture for details too."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "A map shows where things are. A graph can show how many. Read its key. A glossary tells what a word means."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Title — A Day at the Dig. Heading — Our Tools. Picture — two brushes. Caption — We brush dust off rocks."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "To learn what the brushes do, read the caption. To find that part again, look for Our Tools. To count the brushes, study the picture."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Title — Valley Book 1. Heading — Our Shells. Caption — These shells are ribbed. What book should you ask for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Valley Book 1"
+          },
+          {
+            "id": "o2",
+            "label": "Our Shells"
+          },
+          {
+            "id": "o3",
+            "label": "These shells are ribbed."
+          }
+        ]
+      },
+      "hint": "Look for the whole book."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Map — Models beside Gate. Graph — Models • (each dot means one). Glossary — copy means a thing made to look like another. Which shows how to find the models?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Glossary"
+          },
+          {
+            "id": "o2",
+            "label": "Graph"
+          },
+          {
+            "id": "o3",
+            "label": "Map"
+          }
+        ]
+      },
+      "hint": "Look for a place."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Title — Valley Book 1. Heading — Our Shells. Caption — These shells are ribbed. Which part should you open to read about shells?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Valley Book 1"
+          },
+          {
+            "id": "o2",
+            "label": "Our Shells"
+          },
+          {
+            "id": "o3",
+            "label": "These shells are ribbed."
+          }
+        ]
+      },
+      "hint": "Which line starts one part?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Map — Models beside Gate. Graph — Models • (each dot means one). Glossary — copy means a thing made to look like another. Which shows there is one item?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Glossary"
+          },
+          {
+            "id": "o2",
+            "label": "Map"
+          },
+          {
+            "id": "o3",
+            "label": "Graph"
+          }
+        ]
+      },
+      "hint": "Find the key and count the marks."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Title — Valley Book 1. Heading — Our Shells. Caption — These shells are ribbed. Which line explains the picture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "These shells are ribbed."
+          },
+          {
+            "id": "o2",
+            "label": "Valley Book 1"
+          },
+          {
+            "id": "o3",
+            "label": "Our Shells"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "Map — Models beside Gate. Graph — Models • (each dot means one). Glossary — copy means a thing made to look like another. Which helps you learn what “copy” means?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map"
+          },
+          {
+            "id": "o2",
+            "label": "Glossary"
+          },
+          {
+            "id": "o3",
+            "label": "Graph"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Map — Skulls beside Desk. Graph — Skulls • • (each dot means one). Glossary — tiny means very small. Which helps you learn what “tiny” means?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Map"
+          },
+          {
+            "id": "o2",
+            "label": "Graph"
+          },
+          {
+            "id": "o3",
+            "label": "Glossary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Title — Valley Book 2. Heading — Our Teeth. Caption — These teeth are curved. Which part should you open to read about teeth?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Our Teeth"
+          },
+          {
+            "id": "o2",
+            "label": "Valley Book 2"
+          },
+          {
+            "id": "o3",
+            "label": "These teeth are curved."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Title — Valley Book 2. Heading — Our Teeth. Caption — These teeth are curved. What book should you ask for?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "These teeth are curved."
+          },
+          {
+            "id": "o2",
+            "label": "Valley Book 2"
+          },
+          {
+            "id": "o3",
+            "label": "Our Teeth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Title — Valley Book 2. Heading — Our Teeth. Caption — These teeth are curved. Which line explains the picture?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Our Teeth"
+          },
+          {
+            "id": "o2",
+            "label": "These teeth are curved."
+          },
+          {
+            "id": "o3",
+            "label": "Valley Book 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "Map — Skulls beside Desk. Graph — Skulls • • (each dot means one). Glossary — tiny means very small. Which shows there are 2 items?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Graph"
+          },
+          {
+            "id": "o2",
+            "label": "Map"
+          },
+          {
+            "id": "o3",
+            "label": "Glossary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "Map — Skulls beside Desk. Graph — Skulls • • (each dot means one). Glossary — tiny means very small. Which shows how to find the skulls?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Glossary"
+          },
+          {
+            "id": "o2",
+            "label": "Graph"
+          },
+          {
+            "id": "o3",
+            "label": "Map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make a page with a helper. Title — My Dig. Heading — My Finds. Draw two dots. Caption — The dots mark two stones. Add a map with a box by a gate. Tell what the dots mean, where the box is and which part helped each time.",
+      "data": {}
+    },
+    {
+      "id": "check-m3-l01-1",
+      "type": "choose-one",
+      "prompt": "Cover “Trail Book”. One part starts “Our Finds”. Under a photo it says “We found rocks.” Which words tell what the photo shows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Trail Book"
+          },
+          {
+            "id": "o2",
+            "label": "Our Finds"
+          },
+          {
+            "id": "o3",
+            "label": "We found rocks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-2",
+      "type": "choose-one",
+      "prompt": "Cover “Trail Book”. One part starts “Our Finds”. Under a photo it says “We found rocks.” Which heading could help you find this part again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We found rocks."
+          },
+          {
+            "id": "o2",
+            "label": "Trail Book"
+          },
+          {
+            "id": "o3",
+            "label": "Our Finds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-3",
+      "type": "choose-one",
+      "prompt": "Cover “Trail Book”. One part starts “Our Finds”. Under a photo it says “We found rocks.” What should go on a list of book titles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Our Finds"
+          },
+          {
+            "id": "o2",
+            "label": "Trail Book"
+          },
+          {
+            "id": "o3",
+            "label": "We found rocks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-4",
+      "type": "choose-one",
+      "prompt": "Trail Book. A graph has 3 dots for rocks, one per find. A map puts them by a tent. The glossary says rim means edge. What does the dot key help you work out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 finds"
+          },
+          {
+            "id": "o2",
+            "label": "edge"
+          },
+          {
+            "id": "o3",
+            "label": "Near a tent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-5",
+      "type": "choose-one",
+      "prompt": "Trail Book. A graph has 3 dots for rocks, one per find. A map puts them by a tent. The glossary says rim means edge. Which idea explains “rim”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "edge"
+          },
+          {
+            "id": "o2",
+            "label": "3 finds"
+          },
+          {
+            "id": "o3",
+            "label": "Near a tent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-6",
+      "type": "choose-one",
+      "prompt": "Trail Book. A graph has 3 dots for rocks, one per find. A map puts them by a tent. The glossary says rim means edge. What can you tell from the map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "edge"
+          },
+          {
+            "id": "o2",
+            "label": "Near a tent"
+          },
+          {
+            "id": "o3",
+            "label": "3 finds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-7",
+      "type": "choose-one",
+      "prompt": "Cover “River Life”. One part starts “On the Bank”. Under a photo it says “We found shells.” Which words tell what the photo shows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "River Life"
+          },
+          {
+            "id": "o2",
+            "label": "We found shells."
+          },
+          {
+            "id": "o3",
+            "label": "On the Bank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-8",
+      "type": "choose-one",
+      "prompt": "Cover “River Life”. One part starts “On the Bank”. Under a photo it says “We found shells.” What should go on a list of book titles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We found shells."
+          },
+          {
+            "id": "o2",
+            "label": "River Life"
+          },
+          {
+            "id": "o3",
+            "label": "On the Bank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-9",
+      "type": "choose-one",
+      "prompt": "Cover “River Life”. One part starts “On the Bank”. Under a photo it says “We found shells.” Which heading could help you find this part again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "River Life"
+          },
+          {
+            "id": "o2",
+            "label": "We found shells."
+          },
+          {
+            "id": "o3",
+            "label": "On the Bank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-10",
+      "type": "choose-one",
+      "prompt": "River Life. A graph has 2 dots for shells, one per find. A map puts them by a dock. The glossary says bank means land beside water. What does the dot key help you work out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "land beside water"
+          },
+          {
+            "id": "o2",
+            "label": "Near a dock"
+          },
+          {
+            "id": "o3",
+            "label": "2 finds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-11",
+      "type": "choose-one",
+      "prompt": "River Life. A graph has 2 dots for shells, one per find. A map puts them by a dock. The glossary says bank means land beside water. What can you tell from the map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Near a dock"
+          },
+          {
+            "id": "o2",
+            "label": "2 finds"
+          },
+          {
+            "id": "o3",
+            "label": "land beside water"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-12",
+      "type": "choose-one",
+      "prompt": "River Life. A graph has 2 dots for shells, one per find. A map puts them by a dock. The glossary says bank means land beside water. Which idea explains “bank”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "land beside water"
+          },
+          {
+            "id": "o2",
+            "label": "Near a dock"
+          },
+          {
+            "id": "o3",
+            "label": "2 finds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-13",
+      "type": "choose-one",
+      "prompt": "Cover “Tall Trees”. One part starts “Under a Tree”. Under a photo it says “We found cones.” Which heading could help you find this part again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tall Trees"
+          },
+          {
+            "id": "o2",
+            "label": "Under a Tree"
+          },
+          {
+            "id": "o3",
+            "label": "We found cones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-14",
+      "type": "choose-one",
+      "prompt": "Cover “Tall Trees”. One part starts “Under a Tree”. Under a photo it says “We found cones.” Which words tell what the photo shows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Under a Tree"
+          },
+          {
+            "id": "o2",
+            "label": "Tall Trees"
+          },
+          {
+            "id": "o3",
+            "label": "We found cones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-15",
+      "type": "choose-one",
+      "prompt": "Cover “Tall Trees”. One part starts “Under a Tree”. Under a photo it says “We found cones.” What should go on a list of book titles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Under a Tree"
+          },
+          {
+            "id": "o2",
+            "label": "Tall Trees"
+          },
+          {
+            "id": "o3",
+            "label": "We found cones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-16",
+      "type": "choose-one",
+      "prompt": "Tall Trees. A graph has 5 dots for cones, one per find. A map puts them by a pond. The glossary says bark means tree covering. What can you tell from the map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tree covering"
+          },
+          {
+            "id": "o2",
+            "label": "5 finds"
+          },
+          {
+            "id": "o3",
+            "label": "Near a pond"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-17",
+      "type": "choose-one",
+      "prompt": "Tall Trees. A graph has 5 dots for cones, one per find. A map puts them by a pond. The glossary says bark means tree covering. What does the dot key help you work out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 finds"
+          },
+          {
+            "id": "o2",
+            "label": "Near a pond"
+          },
+          {
+            "id": "o3",
+            "label": "tree covering"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-18",
+      "type": "choose-one",
+      "prompt": "Tall Trees. A graph has 5 dots for cones, one per find. A map puts them by a pond. The glossary says bark means tree covering. Which idea explains “bark”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "tree covering"
+          },
+          {
+            "id": "o2",
+            "label": "Near a pond"
+          },
+          {
+            "id": "o3",
+            "label": "5 finds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-19",
+      "type": "choose-one",
+      "prompt": "Cover “Beach Walk”. One part starts “Near the Dunes”. Under a photo it says “We found tracks.” Which words tell what the photo shows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We found tracks."
+          },
+          {
+            "id": "o2",
+            "label": "Beach Walk"
+          },
+          {
+            "id": "o3",
+            "label": "Near the Dunes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-20",
+      "type": "choose-one",
+      "prompt": "Cover “Beach Walk”. One part starts “Near the Dunes”. Under a photo it says “We found tracks.” Which heading could help you find this part again?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "We found tracks."
+          },
+          {
+            "id": "o2",
+            "label": "Beach Walk"
+          },
+          {
+            "id": "o3",
+            "label": "Near the Dunes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-21",
+      "type": "choose-one",
+      "prompt": "Cover “Beach Walk”. One part starts “Near the Dunes”. Under a photo it says “We found tracks.” What should go on a list of book titles?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Beach Walk"
+          },
+          {
+            "id": "o2",
+            "label": "Near the Dunes"
+          },
+          {
+            "id": "o3",
+            "label": "We found tracks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-22",
+      "type": "choose-one",
+      "prompt": "Beach Walk. A graph has 4 dots for tracks, one per find. A map puts them by a hut. The glossary says dune means hill of sand. What does the dot key help you work out?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hill of sand"
+          },
+          {
+            "id": "o2",
+            "label": "4 finds"
+          },
+          {
+            "id": "o3",
+            "label": "Near a hut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-23",
+      "type": "choose-one",
+      "prompt": "Beach Walk. A graph has 4 dots for tracks, one per find. A map puts them by a hut. The glossary says dune means hill of sand. Which idea explains “dune”?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 finds"
+          },
+          {
+            "id": "o2",
+            "label": "hill of sand"
+          },
+          {
+            "id": "o3",
+            "label": "Near a hut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m3-l01-24",
+      "type": "choose-one",
+      "prompt": "Beach Walk. A graph has 4 dots for tracks, one per find. A map puts them by a hut. The glossary says dune means hill of sand. What can you tell from the map?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "hill of sand"
+          },
+          {
+            "id": "o2",
+            "label": "4 finds"
+          },
+          {
+            "id": "o3",
+            "label": "Near a hut"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m3-l01-1",
+      "check-m3-l01-2",
+      "check-m3-l01-3",
+      "check-m3-l01-4",
+      "check-m3-l01-5",
+      "check-m3-l01-6"
+    ],
+    "focus-b": [
+      "check-m3-l01-7",
+      "check-m3-l01-8",
+      "check-m3-l01-9",
+      "check-m3-l01-10",
+      "check-m3-l01-11",
+      "check-m3-l01-12"
+    ],
+    "focus-c": [
+      "check-m3-l01-13",
+      "check-m3-l01-14",
+      "check-m3-l01-15",
+      "check-m3-l01-16",
+      "check-m3-l01-17",
+      "check-m3-l01-18"
+    ],
+    "focus-d": [
+      "check-m3-l01-19",
+      "check-m3-l01-20",
+      "check-m3-l01-21",
+      "check-m3-l01-22",
+      "check-m3-l01-23",
+      "check-m3-l01-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 1
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

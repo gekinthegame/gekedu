@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways — Printable Student Worksheet (v1)</title>
+  <style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #E2E8F0;
+    color: #000000;
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.42;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+  }
+  .toolbar button, .toolbar a {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #FFFFFF;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFFFF;
+    padding: 0.5in 0.55in;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+  }
+  .header-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 2.5px solid #000000;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .header-meta {
+    flex: 1;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .eyebrow {
+    font-size: 9pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h1 {
+    font-size: 15.5pt;
+    margin: 2px 0 4px 0;
+    line-height: 1.18;
+  }
+  .student-line {
+    display: flex;
+    gap: 18px;
+    margin-top: 6px;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+  .student-line span {
+    flex: 1;
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 2px;
+  }
+  .section-box {
+    border: 1.8px solid #000000;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+  .section-allow-break {
+    break-inside: auto;
+  }
+  .section-tag {
+    display: inline-block;
+    border: 1.6px solid #000000;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  h2 {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12.5pt;
+    margin: 2px 0 6px 0;
+  }
+  h3 {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10.5pt;
+    margin: 6px 0 3px 0;
+  }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    font-size: 9.8pt;
+    margin-top: 6px;
+  }
+  .word-bank {
+    border: 1.4px dashed #000000;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 9.2pt;
+  }
+  .example-card, .task-card {
+    border: 1.4px solid #000000;
+    border-radius: 7px;
+    padding: 9px 11px;
+    margin-top: 9px;
+    break-inside: avoid;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 10.2pt;
+    margin-bottom: 4px;
+  }
+  .badge-outline {
+    border: 1.2px solid #000000;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .hint-strip {
+    border-left: 3px solid #000000;
+    padding-left: 8px;
+    margin: 5px 0;
+    font-size: 9.6pt;
+    font-style: italic;
+  }
+  .write-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 9.8pt;
+    font-weight: 600;
+  }
+  .write-line {
+    flex: 1;
+    height: 28px;
+    border-bottom: 1.6px solid #000000;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+  .pv-chart {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 72px);
+    border: 1.8px solid #000000;
+    text-align: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 6px 0;
+  }
+  .pv-chart div {
+    border: 0.9px solid #000000;
+    padding: 3px 4px;
+  }
+  .pv-chart .pv-hd {
+    font-size: 8.5pt;
+    font-weight: 800;
+  }
+  .pv-chart .pv-cell {
+    height: 30px;
+    font-size: 13pt;
+    font-weight: 700;
+  }
+  .draw-box {
+    border: 1.5px dashed #000000;
+    border-radius: 6px;
+    min-height: 76px;
+    padding: 5px 8px;
+    margin-top: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.5pt;
+  }
+  .choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    margin-top: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10pt;
+  }
+  .choice-item {
+    border: 1.4px solid #000000;
+    border-radius: 6px;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .circle-box {
+    width: 18px;
+    height: 18px;
+    border: 1.6px solid #000000;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .square-check {
+    border-radius: 3px;
+  }
+  .cutout-box {
+    border: 2px dashed #000000;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 12px;
+    break-inside: avoid;
+  }
+  .cutout-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.8pt;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  table.key-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 9.8pt;
+  }
+  table.key-table th, table.key-table td {
+    border: 1.3px solid #000000;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.key-table th {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+  }
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet {
+      margin: 0;
+      padding: 0;
+      max-width: none;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>GEK Education · Student Printable Lesson (B&amp;W)</strong> — grade-2/math/m1-l02@v1 · Zero answers on this sheet</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="student-comic-print.html" style="background:#FEF08A;">&#127912; Switch to Colorful Comic Edition</a>
+      <a href="parent-guide-print.html">Open Separate Parent Guide &amp; Answer Key</a>
+      <button type="button" onclick="window.print()">Print Student Worksheet (B&amp;W)</button>
+    </div>
+  </div>
+  <main class="sheet">
+    <header class="header-banner">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 82" width="96" height="72" role="img" aria-label="Skybridge Helpers Forge Crest in black and white line art">
+    <rect x="4" y="4" width="102" height="74" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="2.5"/>
+    <path d="M12 64 Q55 34 98 64" fill="none" stroke="#000000" stroke-width="2.5"/>
+    <line x1="30" y1="53" x2="30" y2="66" stroke="#000000" stroke-width="2"/>
+    <line x1="55" y1="48" x2="55" y2="66" stroke="#000000" stroke-width="2"/>
+    <line x1="80" y1="53" x2="80" y2="66" stroke="#000000" stroke-width="2"/>
+    <rect x="38" y="10" width="34" height="11" rx="4" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <line x1="55" y1="21" x2="55" y2="30" stroke="#000000" stroke-width="2"/>
+    <path d="M47 30 L41 39 M63 30 L69 39" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="55,26 58,33 65,33 59,37 61,44 55,40 49,44 51,37 45,33 52,33" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/>
+  </svg>
+      <div class="header-meta">
+        <div class="eyebrow">Grade 2 Math · Map 1: Skybridge City · Lesson M1-L02 (FL MA.2.NSO.1.2 · v1)</div>
+        <h1>Skybridge Split-Beam Lab: Making 3-Digit Numbers Many Ways</h1>
+        <div style="font-size:9.5pt;"><strong>Guide:</strong> Nova · <strong>Paired Game Style:</strong> #12 Crane &amp; Forge — Split-Beam Mode (Complete lesson—no gameplay required!)</div>
+        <div class="student-line">
+          <span>Helper Name: </span>
+          <span style="max-width:190px;">Date: </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section-box">
+      <div class="section-tag">Section 1 · Goal, Story &amp; Materials</div>
+      <p><strong>Inside the Split-Beam Lab!</strong> Inside the East Wing of Skybridge City's Number Forge sits Nova's favorite invention: the Split-Beam! Sometimes a supply chute is jammed and cannot drop enough Hundred-Flats. With the Split-Beam, Nova trades 1 Hundred-Flat for 10 Ten-Rods (or 1 Ten-Rod for 10 One-Units) so the total power stays the exact same! Everything you need to learn this skill—with objects, quick math drawings, and equations—is taught step by step right here.</p>
+      <p><strong>Today's Learning Goal:</strong> I can put together (compose) and break apart (decompose) three-digit numbers in more than one way using hundreds, tens, and ones—and show my thinking with objects, math drawings, and equations!</p>
+      <p><strong>Materials:</strong> Pencil + hands-on objects (cut-out paper base-ten tokens from Page 4, or 3 household object sizes: large squares = 100s, toothpicks/pencils = 10s, coins/beans = 1s).</p>
+      <div class="vocab-grid">
+        <div><strong>Compose:</strong> Put hundreds, tens, and ones together to find the total number.</div><div><strong>Decompose:</strong> Break a number apart into hundreds, tens, and ones.</div><div><strong>Regroup (Fair Trade):</strong> Trade 1 hundred for 10 tens (or 1 ten for 10 ones)—or bundle 10 smaller units into 1 larger unit—without changing the total value.</div><div><strong>Equation:</strong> A math sentence with an equals sign (=) showing both sides have the same value, such as 200 + 140 + 2 = 342.</div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-tag">Section 2 · Teach the Idea (Objects, Shorthand Drawings &amp; Equations)</div>
+      <h2>The Split-Beam Secret: Fair Trades Keep the Same Total!</h2>
+      <div style="border:1.5px solid #000;border-radius:7px;padding:8px 12px;margin:6px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 66" width="340" height="62" role="img" aria-label="Split-Beam Fair Trade: 1 Hundred-Flat equals 10 Ten-Rods">
+          <rect x="6" y="8" width="48" height="48" rx="3" fill="#FFF" stroke="#000" stroke-width="2"/>
+          <text x="30" y="36" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13">100</text>
+          <text x="84" y="29" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11">FAIR TRADE</text>
+          <path d="M64 38 L104 38 M98 33 L105 38 L98 43 M70 33 L63 38 L70 43" fill="none" stroke="#000" stroke-width="2"/>
+          <g stroke="#000" stroke-width="2">
+            <line x1="120" y1="10" x2="120" y2="56"/><line x1="130" y1="10" x2="130" y2="56"/><line x1="140" y1="10" x2="140" y2="56"/><line x1="150" y1="10" x2="150" y2="56"/><line x1="160" y1="10" x2="160" y2="56"/>
+            <line x1="174" y1="10" x2="174" y2="56"/><line x1="184" y1="10" x2="184" y2="56"/><line x1="194" y1="10" x2="194" y2="56"/><line x1="204" y1="10" x2="204" y2="56"/><line x1="214" y1="10" x2="214" y2="56"/>
+          </g>
+          <text x="290" y="26" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10">10 Ten-Rods = 100</text>
+          <text x="290" y="44" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10">1 Ten-Rod = 10 Dots</text>
+        </svg>
+        <div style="flex:1;min-width:210px;font-family:system-ui,sans-serif;font-size:9.5pt;">
+          <strong>Nova's Fast Math Shorthand Key:</strong><br/>
+          &#9633; Draw a <strong>Square</strong> = <strong>100</strong> (1 Hundred)<br/>
+          &#9475; Draw a <strong>Tall Line</strong> = <strong>10</strong> (1 Ten)<br/>
+          &#9679; Draw a <strong>Dot</strong> = <strong>1</strong> (1 One)
+        </div>
+      </div>
+      <h3>1. Two Fair-Trade Rules</h3><p>Whenever you trade 1 Hundred-Flat for 10 Ten-Rods, you did NOT add or lose any cubes—10 tens is still worth 100! And whenever you trade 1 Ten-Rod for 10 One-Units, 10 ones is still worth 10! You can also trade backward by bundling 10 ones into 1 ten, or 10 tens into 1 hundred.</p><h3>2. Fast Skybridge Math Shorthand Drawings</h3><p>Mathematicians do not draw 100 tiny little squares every time! Use Nova's quick shorthand: draw a Square [ ] for 100, a straight Tall Line | for 10, and a solid Dot * for 1. Group ten tall lines or ten dots in neat 5-and-5 rows so they are super easy to count!</p><h3>3. Hands-On Object Warm-Up (Do This With Objects or the Device Tray!)</h3><p>Place 2 Hundred-Squares, 3 Ten-Sticks, and 4 One-Dots on your desk (or device tray) to show 234. Now slide 1 Hundred-Square off and replace it with 10 Ten-Sticks. Count your total value: 100 + 130 + 4 = 234! Same power, brand-new way to build it!</p>
+    </section>
+
+    <section class="section-box section-allow-break">
+      <div class="section-tag">Section 3 · Worked Examples</div>
+      <h2>Three Equal Ways to Build &amp; Trade</h2>
+      <div class="example-card">
+        <h3>Worked Example 1: Decomposing 342 in Three Different Ways</h3>
+        <p>Nova needs a 342 Power Core. Look at three equal ways to build, draw, and write 342:</p>
+        <ul>
+          <li><strong>Way A (Standard Place-Value Build):</strong> 3 hundreds + 4 tens + 2 ones · Drawing: <em>3 Squares, 4 Lines, 2 Dots</em> · Equation: <strong>300 + 40 + 2 = 342</strong></li><li><strong>Way B (Split 1 Hundred -&gt; 10 More Tens):</strong> 2 hundreds + 14 tens + 2 ones · Drawing: <em>2 Squares, 14 Lines (10 + 4), 2 Dots</em> · Equation: <strong>200 + 140 + 2 = 342</strong></li><li><strong>Way C (Split 1 Ten -&gt; 10 More Ones):</strong> 3 hundreds + 3 tens + 12 ones · Drawing: <em>3 Squares, 3 Lines, 12 Dots (10 + 2)</em> · Equation: <strong>300 + 30 + 12 = 342</strong></li>
+        </ul>
+        <p><strong>Why it works:</strong> In Way B, 14 tens is worth 140 (100 + 40), so 200 + 140 + 2 still equals 342. In Way C, 12 ones is worth 12 (10 + 2), so 300 + 30 + 12 still equals 342!</p>
+      </div>
+      <div class="example-card">
+        <h3>Worked Example 2: Composing Parts When Tens Are More Than 9</h3>
+        <p>What 3-digit number is made by 2 hundreds + 15 tens + 6 ones?</p>
+        <ul><li>15 tens is more than 9 tens! Bundle 10 of those tens into 1 Hundred-Flat: 15 tens = 1 hundred + 5 tens (150).</li><li>Combine the hundreds: 2 hundreds + 1 new hundred = 3 hundreds (300).</li><li>Put the places together: 3 hundreds + 5 tens + 6 ones -&gt; 200 + 150 + 6 = 356!</li></ul>
+      </div>
+      <div class="example-card">
+        <h3>Worked Example 3: Trading Across Zero Tens (405)</h3>
+        <ul><li>Way 1 (Standard): 4 hundreds + 0 tens + 5 ones -&gt; 400 + 5 = 405.</li><li>Way 2 (Split 1 hundred into 10 tens): 3 hundreds + 10 tens + 5 ones -&gt; 300 + 100 + 5 = 405.</li><li>Way 3 (Now split 1 of those 10 tens into 10 ones!): 3 hundreds + 9 tens + 15 ones -&gt; 300 + 90 + 15 = 405.</li></ul>
+      </div>
+    </section>
+
+    <section class="section-box section-allow-break">
+      <div class="section-tag">Section 4 · Guided Practice (Fading Scaffolds)</div>
+      <h2>Practice Split-Beam Trades &amp; Bundling</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #1 (Trade 1 Hundred for 10 Tens in 253)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Start with 253 = 2 hundreds + 5 tens + 3 ones. Trade 1 hundred for 10 tens! Draw the shorthand blocks (Squares, Lines, Dots) and fill in the new decomposition and equation.</p>
+        <div class="hint-strip">Nova's Clue: Take 1 away from 2 hundreds (leaving 1 hundred), and add 10 tens to the 5 tens (5 + 10 = 15 tens)!</div>
+        <div class="draw-box">Draw 253 using 1 Square (100), Tens Lines (|), and Ones Dots (&#9679;) here:</div>
+        <div class="write-row"><span><strong>1</strong> hundred +</span><div class="write-line" style="max-width:70px;"></div><span>tens +</span><div class="write-line" style="max-width:70px;"></div><span>ones &nbsp;|&nbsp; Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #2 (Compose 4 Hundreds + 13 Tens + 8 Ones)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Compose! Put these blocks together to find the 3-digit number: 4 hundreds + 13 tens + 8 ones. Sketch or stamp the blocks, bundle 10 tens into 1 hundred, and write the equation and standard-form total.</p>
+        <div class="hint-strip">Nova's Clue: 13 tens = 10 tens + 3 tens = 1 hundred + 3 tens (130). Add that 1 hundred to the 4 hundreds!</div>
+        <div class="draw-box">Sketch the blocks and circle 10 Ten-Lines to bundle 1 new Hundred:</div>
+        <div class="write-row"><span>Equation:</span><div class="write-line"></div><span>3-Digit Number:</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #3 (Jammed Hundreds Chute — Max 3 Hundreds for 426)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Jammed Hundreds Chute! Build 426 using AT MOST 3 Hundred-Flats (3 or fewer hundreds). Show your hundreds, tens, and ones counts and write an equation that equals 426.</p>
+        <div class="hint-strip">Nova's Clue: Any combination of hundreds (0, 1, 2, or 3), tens, and ones that totals 426 works! Try trading 1 hundred from 4 hundreds into 10 extra tens.</div>
+        <div class="write-row"><div class="write-line" style="max-width:65px;"></div><span>hundreds +</span><div class="write-line" style="max-width:65px;"></div><span>tens +</span><div class="write-line" style="max-width:65px;"></div><span>ones &nbsp;|&nbsp; Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #4 (Decompose 308 in Two Different Ways)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Zero-Tens Split! Decompose 308 in TWO different ways using hundreds, tens, and ones, and write an expression or equation for each way.</p>
+        <div class="write-row"><span>Way 1:</span><div class="write-line" style="max-width:55px;"></div><span>H +</span><div class="write-line" style="max-width:55px;"></div><span>T +</span><div class="write-line" style="max-width:55px;"></div><span>O &nbsp;|&nbsp; Equation:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Way 2:</span><div class="write-line" style="max-width:55px;"></div><span>H +</span><div class="write-line" style="max-width:55px;"></div><span>T +</span><div class="write-line" style="max-width:55px;"></div><span>O &nbsp;|&nbsp; Equation:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="section-box section-allow-break">
+      <div class="section-tag">Section 5 · Independent Practice</div>
+      <h2>Compose &amp; Decompose on Your Own</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>1. Show 534 in TWO Different Ways (Drawings + Counts + Equations)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Show 534 in TWO different ways! For BOTH Way 1 and Way 2: (a) draw or stamp shorthand blocks (Squares = 100, Lines = 10, Dots = 1), (b) write how many hundreds, tens, and ones you used, and (c) write an equation equal to 534.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="draw-box"><strong>Way 1 Drawing (&#9633;, |, &#9679;):</strong></div>
+          <div class="draw-box"><strong>Way 2 Drawing (&#9633;, |, &#9679;):</strong></div>
+        </div>
+        <div class="write-row"><span>Way 1: ___ H + ___ T + ___ O · Equation:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Way 2: ___ H + ___ T + ___ O · Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>2. Compose Regrouped Tens (1 Hundred + 17 Tens + 4 Ones)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Compose these Forge blocks into one 3-digit standard number and write the matching equation: 1 hundred + 17 tens + 4 ones.</p>
+        <div class="write-row"><span>Equation:</span><div class="write-line"></div><span>Standard Number:</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>3. Compose Regrouped Ones (6 Hundreds + 2 Tens + 18 Ones)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Compose when Ones are more than 9! What 3-digit number is 6 hundreds + 2 tens + 18 ones? Write an equation and the standard-form number.</p>
+        <div class="write-row"><span>Equation:</span><div class="write-line"></div><span>Standard Number:</span><div class="write-line" style="max-width:120px;"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>4. Jammed Chute Challenge (Build 517 With At Most 3 Hundreds)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Jammed Chute Challenge! Build 517 when the Hundreds Chute can drop AT MOST 3 Hundred-Flats (hundreds &lt;= 3). Write your hundreds, tens, and ones counts, sketch/stamp the blocks, and write an equation equal to 517.</p>
+        <div class="draw-box">Draw your blocks for 517 (using 0, 1, 2, or 3 Squares):</div>
+        <div class="write-row"><span>Counts: ___ H + ___ T + ___ O · Equation:</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>5. Check ALL Ways That Equal 460</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Select ALL expressions below that equal 460 (more than one answer is right!).</p>
+        <div class="choice-list" style="grid-template-columns:1fr;">
+          <div class="choice-item"><span class="circle-box square-check">A</span><span>4 hundreds + 6 tens + 0 ones (400 + 60)</span></div><div class="choice-item"><span class="circle-box square-check">B</span><span>3 hundreds + 16 tens + 0 ones (300 + 160)</span></div><div class="choice-item"><span class="circle-box square-check">C</span><span>4 hundreds + 5 tens + 10 ones (400 + 50 + 10)</span></div><div class="choice-item"><span class="circle-box square-check">D</span><span>3 hundreds + 6 tens + 10 ones (300 + 60 + 10)</span></div><div class="choice-item"><span class="circle-box square-check">E</span><span>2 hundreds + 26 tens + 0 ones (200 + 260)</span></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>6. Missing Fair-Trade Part for 725</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Fill in the missing block count in each fair-trade equation for 725: (a) 725 = 6 hundreds + [ ? ] tens + 5 ones. (b) 725 = 7 hundreds + 1 ten + [ ? ] ones.</p>
+        <div class="write-row"><span>(a) 725 = 6 hundreds +</span><div class="write-line" style="max-width:90px;"></div><span>tens + 5 ones &nbsp;&nbsp; (b) 725 = 7 hundreds + 1 ten +</span><div class="write-line" style="max-width:90px;"></div><span>ones</span></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>7. Zero-Tens Split (604 in Two Ways)</span><span class="badge-outline">MA.2.NSO.1.2</span></div>
+        <p>Decompose 604 in TWO different ways (use objects or shorthand drawings to help!). Write the hundreds, tens, and ones counts and an equation for each way.</p>
+        <div class="draw-box">Optional Shorthand Sketch Box for 604:</div>
+        <div class="write-row"><span>Way 1: ___ H + ___ T + ___ O · Equation:</span><div class="write-line"></div></div>
+        <div class="write-row"><span>Way 2: ___ H + ___ T + ___ O · Equation:</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-tag">Section 6 · Apply, Explain &amp; Optional Pattern Lab</div>
+      <h2>Who Has More Power—Or Is It a Tie?</h2>
+      <p>Who Is Right? Nova built a Power Core with 2 hundreds, 8 tens, and 4 ones. Leo built his Power Core with 1 hundred, 18 tens, and 4 ones. Captain Static claims Leo's core has LESS power because Leo only used 1 Hundred-Flat! Is Captain Static right or wrong? Write equations for both cores and explain why.</p>
+      <div class="write-row"><span>Nova's Equation &amp; Total:</span><div class="write-line"></div><span>Leo's Equation &amp; Total:</span><div class="write-line"></div></div>
+      <div class="write-row"><span>Explain why Captain Static is right or wrong:</span><div class="write-line"></div></div>
+      <div class="write-row"><div class="write-line"></div></div>
+      <div class="example-card" style="margin-top:10px;">
+        <strong>&#9733; Optional Split-Beam Pattern Lab:</strong> Find EVERY possible way to make 230 using ONLY Hundred-Flats and Ten-Rods (with 0 One-Units). List each way and describe the pattern you see in the hundreds and tens numbers!
+        <div class="write-row"><div class="write-line"></div></div>
+        <div class="write-row"><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <div class="cutout-box">
+    <div class="cutout-title">&#9986; Optional Hands-On Paper Skybridge Block Tokens (Cut Along Dashed Lines for Tabletop Practice!)</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 70" width="100%" height="70" role="img" aria-label="Printable cut-out 100-flats, 10-rods, and 1-unit paper tokens"><rect x="12" y="12" width="46" height="46" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="35" y="39" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#000000">100</text><rect x="68" y="12" width="46" height="46" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="91" y="39" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#000000">100</text><rect x="124" y="12" width="46" height="46" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="147" y="39" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#000000">100</text><rect x="180" y="12" width="46" height="46" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="203" y="39" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#000000">100</text><rect x="236" y="12" width="46" height="46" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="259" y="39" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#000000">100</text><rect x="292" y="12" width="46" height="46" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="315" y="39" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#000000">100</text><rect x="358" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="363.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="374" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="379.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="390" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="395.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="406" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="411.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="422" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="427.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="438" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="443.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="454" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="459.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="470" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="475.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="486" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="491.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="502" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="507.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="518" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="523.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="534" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="539.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="550" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="555.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="566" y="10" width="11" height="50" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="571.5" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="7.5" fill="#000000">10</text><rect x="590" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="597" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="608" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="615" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="626" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="633" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="644" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="651" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="662" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="669" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="680" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="687" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="698" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="705" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="716" y="12" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="723" y="22.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="590" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="597" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="608" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="615" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="626" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="633" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="644" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="651" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="662" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="669" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="680" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="687" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="698" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="705" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text><rect x="716" y="36" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="723" y="46.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="8" fill="#000000">1</text></svg>
+  </div>
+  </main>
+</body>
+</html>

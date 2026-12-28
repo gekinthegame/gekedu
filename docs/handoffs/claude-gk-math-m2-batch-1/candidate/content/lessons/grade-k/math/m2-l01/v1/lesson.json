@@ -1,0 +1,931 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m2-l01",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 2,
+  "position": 1,
+  "title": "Starhop Countdown: Counting Forward to 100 and Backward from 20",
+  "skillId": "gk.math.nso.count_by_ones",
+  "standard": "math/MA.K.NSO.2.1",
+  "prerequisites": [
+    "math/MA.K.NSO.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.5.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Cosmo and the Starhop Explorers are ready to fly. First they count down to launch: 5, 4, 3, 2, 1, liftoff! Then they count the stars going by, higher and higher."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can say the numbers in order to 100. I can count forward from any number. I can count backward from 20."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count up to 20 things.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Count forward",
+        "meaning": "To say the numbers going up. Each number is one more."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Count backward",
+        "meaning": "To say the numbers going down. Each number is one less."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Countdown",
+        "meaning": "Counting backward to get ready, such as 3, 2, 1, go!"
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Counting Up and Counting Down"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Forward: each number is one more. 7, 8, 9.",
+          "Backward: each number is one less. 9, 8, 7.",
+          "After a number that ends in 9, a new ten starts: 29, 30. 49, 50."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Count forward by hopping to the right on the number line. Each hop is one more: 3, 4, 5, 6.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. You do not have to start at 1. Start at 14 and count forward: 14, 15, 16, 17.",
+        "figure": {
+          "kind": "number-line",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "labels": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "description": "A number line from 10 to 20, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Count backward by hopping to the left. Each hop is one less: 20, 19, 18, 17."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. After 20, the numbers keep going with the same pattern: 21, 22, 23, 24, 25, 26, 27, 28, 29. Then comes 30."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. The tens have names: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. After 99 comes one hundred. We write 100."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Listen for the 9. After 39 comes 40. After 59 comes 60. After 89 comes 90."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Cosmo counts stars: 45, 46, 47. What number comes next?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Cosmo is counting forward. The next number is one more."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "After 47 comes 48."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Cosmo counts stars: 67, 68, 69. What number comes next?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "69 ends in 9. A new ten starts."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "After the sixties come the seventies. After 69 comes 70."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: The countdown says: 13, 12, 11. What number comes next?",
+        "figure": {
+          "kind": "number-line",
+          "min": 5,
+          "max": 15,
+          "step": 1,
+          "labels": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "description": "A number line from 5 to 15, with a mark at every number."
+        }
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "A countdown goes backward. The next number is one less."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Hop one to the left of 11. The next number is 10."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 24, 25, 26. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "26"
+          },
+          {
+            "id": "o2",
+            "label": "27"
+          },
+          {
+            "id": "o3",
+            "label": "28"
+          }
+        ]
+      },
+      "hint": "Say the three numbers aloud. What do you say next?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 37, 38, 39. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "30"
+          },
+          {
+            "id": "o2",
+            "label": "40"
+          },
+          {
+            "id": "o3",
+            "label": "50"
+          }
+        ]
+      },
+      "hint": "39 ends in 9. Which ten comes after the thirties?"
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "The countdown says: 9, 8, 7. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Going backward, each number is one less.",
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 12, 13, 14. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "15"
+          },
+          {
+            "id": "o2",
+            "label": "16"
+          },
+          {
+            "id": "o3",
+            "label": "14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 31, 32, 33. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "43"
+          },
+          {
+            "id": "o2",
+            "label": "34"
+          },
+          {
+            "id": "o3",
+            "label": "35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 57, 58, 59. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "50"
+          },
+          {
+            "id": "o2",
+            "label": "70"
+          },
+          {
+            "id": "o3",
+            "label": "60"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 83, 84, 85. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "86"
+          },
+          {
+            "id": "o2",
+            "label": "87"
+          },
+          {
+            "id": "o3",
+            "label": "85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 97, 98, 99. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "100"
+          },
+          {
+            "id": "o2",
+            "label": "90"
+          },
+          {
+            "id": "o3",
+            "label": "98"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "The countdown says: 20, 19, 18. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "The countdown says: 15, 14, 13. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "number-entry",
+      "prompt": "The countdown says: 6, 5, 4. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Count aloud for a grown-up, starting at 1. Go as far as you can, up to 100. Then count backward from 20 down to 0. A grown-up writes the last number you said going forward. On a screen, a grown-up may type for you. On the printed page, a grown-up writes on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "A grown-up says a number between 1 and 90. Start at that number and count forward ten more numbers. Do it three times with new numbers. Then a grown-up says a number between 5 and 20, and you count backward from it to 0. On a screen, a grown-up may type for you. On the printed page, a grown-up writes the starting numbers on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-next-8",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 8, 9, 10. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "11"
+          },
+          {
+            "id": "o2",
+            "label": "12"
+          },
+          {
+            "id": "o3",
+            "label": "13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-17",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 17, 18, 19. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "19"
+          },
+          {
+            "id": "o2",
+            "label": "20"
+          },
+          {
+            "id": "o3",
+            "label": "30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-26",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 26, 27, 28. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "27"
+          },
+          {
+            "id": "o2",
+            "label": "28"
+          },
+          {
+            "id": "o3",
+            "label": "29"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-33",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 33, 34, 35. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "36"
+          },
+          {
+            "id": "o2",
+            "label": "37"
+          },
+          {
+            "id": "o3",
+            "label": "38"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-47",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 47, 48, 49. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "40"
+          },
+          {
+            "id": "o2",
+            "label": "60"
+          },
+          {
+            "id": "o3",
+            "label": "50"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-52",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 52, 53, 54. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "53"
+          },
+          {
+            "id": "o2",
+            "label": "54"
+          },
+          {
+            "id": "o3",
+            "label": "55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-64",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 64, 65, 66. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "68"
+          },
+          {
+            "id": "o2",
+            "label": "67"
+          },
+          {
+            "id": "o3",
+            "label": "69"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-77",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 77, 78, 79. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "80"
+          },
+          {
+            "id": "o2",
+            "label": "70"
+          },
+          {
+            "id": "o3",
+            "label": "90"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-71",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 71, 72, 73. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "74"
+          },
+          {
+            "id": "o2",
+            "label": "47"
+          },
+          {
+            "id": "o3",
+            "label": "73"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-87",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 87, 88, 89. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "80"
+          },
+          {
+            "id": "o2",
+            "label": "90"
+          },
+          {
+            "id": "o3",
+            "label": "100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-93",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 93, 94, 95. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "97"
+          },
+          {
+            "id": "o2",
+            "label": "96"
+          },
+          {
+            "id": "o3",
+            "label": "98"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-97",
+      "type": "choose-one",
+      "prompt": "Cosmo counts stars: 97, 98, 99. What number comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "90"
+          },
+          {
+            "id": "o2",
+            "label": "99"
+          },
+          {
+            "id": "o3",
+            "label": "100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-back-20",
+      "type": "number-entry",
+      "prompt": "The countdown says: 20, 19, 18. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-19",
+      "type": "number-entry",
+      "prompt": "The countdown says: 19, 18, 17. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-18",
+      "type": "number-entry",
+      "prompt": "The countdown says: 18, 17, 16. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-17",
+      "type": "number-entry",
+      "prompt": "The countdown says: 17, 16, 15. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-16",
+      "type": "number-entry",
+      "prompt": "The countdown says: 16, 15, 14. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-14",
+      "type": "number-entry",
+      "prompt": "The countdown says: 14, 13, 12. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-12",
+      "type": "number-entry",
+      "prompt": "The countdown says: 12, 11, 10. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-10",
+      "type": "number-entry",
+      "prompt": "The countdown says: 10, 9, 8. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-8",
+      "type": "number-entry",
+      "prompt": "The countdown says: 8, 7, 6. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-5",
+      "type": "number-entry",
+      "prompt": "The countdown says: 5, 4, 3. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-4",
+      "type": "number-entry",
+      "prompt": "The countdown says: 4, 3, 2. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-back-3",
+      "type": "number-entry",
+      "prompt": "The countdown says: 3, 2, 1. What number comes next?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "count-forward": [
+      "c-next-8",
+      "c-next-17",
+      "c-next-26",
+      "c-next-33",
+      "c-next-47",
+      "c-next-52",
+      "c-next-64",
+      "c-next-77",
+      "c-next-71",
+      "c-next-87",
+      "c-next-93",
+      "c-next-97"
+    ],
+    "count-backward": [
+      "c-back-20",
+      "c-back-19",
+      "c-back-18",
+      "c-back-17",
+      "c-back-16",
+      "c-back-14",
+      "c-back-12",
+      "c-back-10",
+      "c-back-8",
+      "c-back-5",
+      "c-back-4",
+      "c-back-3"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-forward",
+          "count": 4
+        },
+        {
+          "pool": "count-backward",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-forward",
+          "count": 2
+        },
+        {
+          "pool": "count-backward",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

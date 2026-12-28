@@ -1,0 +1,153 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-math-m2-batch-1/candidate/content/lessons/grade-k/math/m2-l03/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "inconclusive",
+    "elapsed_s": 100.4,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798046639-e24c99bc",
+    "single_hits": 0,
+    "single_total": 0,
+    "single_invalid": 8,
+    "single_items_tested": 8,
+    "single_expected_chance": 0.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 8,
+    "inconclusive": true,
+    "partial_invalid": true,
+    "by_pool": {
+      "ten-and-ones": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 4,
+        "rate": 0.0
+      },
+      "equation": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 4,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "ten-and-ones",
+        "qid": "c-which-11",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "11",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "equation",
+        "qid": "c-eq-11",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "10 + 1",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "ten-and-ones",
+        "qid": "c-which-12",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "2",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "equation",
+        "qid": "c-eq-12",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "1 + 2",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "ten-and-ones",
+        "qid": "c-which-13",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "3",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "equation",
+        "qid": "c-eq-13",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "10 + 13",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "ten-and-ones",
+        "qid": "c-which-14",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "41",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "equation",
+        "qid": "c-eq-14",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "10 + 4",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      }
+    ],
+    "summary": "INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798046739-2034103e",
+    "elapsed_s": 213.7,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

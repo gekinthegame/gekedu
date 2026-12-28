@@ -1,0 +1,398 @@
+READING SHEET   grade-k/social-studies/m2-l05 version 1   "Where the River Goes"
+folder identity (SHA-256): 17513715d329248276f01a89d3c8ef9614c9f37bf6d521e000765ae384edcbd0
+standard: social-studies/SS.K.G.3.2   Identify basic bodies of water.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 34, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 6 (choose-one 6)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: Pip follows a drop of water. I can tell a river, a lake and an ocean apart.
+  goal / goal-2 [text]: Trace the shapes in the air as a helper reads. Later, look for the same clues on models or in pictures.
+  teach / teach-1 [text]: A river flows along a path between banks. A lake fills a low place surrounded by land. A river can flow into or out of a lake.
+  teach / teach-2 [text]: An ocean is a huge body of salt water between continents. A continent is a very large area of land. A river can reach the ocean too.
+  worked / worked-1 [step]: I see a long bend of water. I trace its flow between banks to a much wider pool. The bend is part of a river.
+  worked / worked-2 [step]: I follow the shore of the pool all the way around on the map. Land surrounds it. It is a lake. A boat alone would not tell me.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: Which water flows in a long channel between banks?
+  hint: Trace the path.
+  data: {"options":[{"id":"o1","label":"ocean"},{"id":"o2","label":"lake"},{"id":"o3","label":"river"}]}
+  answer rule: river
+  explanation: A river follows a channel.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: Which is a large inland pool with land around it?
+  hint: Look all around.
+  data: {"options":[{"id":"o1","label":"trail"},{"id":"o2","label":"ocean"},{"id":"o3","label":"lake"}]}
+  answer rule: lake
+  explanation: The land surrounds a lake.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: Which is huge salt water between continents?
+  hint: Think about size.
+  data: {"options":[{"id":"o1","label":"ocean"},{"id":"o2","label":"river"},{"id":"o3","label":"garden"}]}
+  answer rule: ocean
+  explanation: An ocean stretches between continents.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: What would help you spot a river?
+  hint: Find the banks.
+  data: {"options":[{"id":"o1","label":"a boat"},{"id":"o2","label":"flow between banks"},{"id":"o3","label":"a dock"}]}
+  answer rule: flow between banks
+  explanation: Many waters have boats. A channel helps identify a river.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: Which evidence points to a lake?
+  data: {"options":[{"id":"o1","label":"a long dry road"},{"id":"o2","label":"land around a broad pool"},{"id":"o3","label":"a path along a hill"}]}
+  answer rule: land around a broad pool
+  explanation: A lake fills an inland basin.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: What can reach an ocean after flowing past a town in a channel?
+  data: {"options":[{"id":"o1","label":"a field"},{"id":"o2","label":"a river"},{"id":"o3","label":"a rock wall"}]}
+  answer rule: a river
+  explanation: A river can flow to an ocean.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Which stretches between continents?
+  data: {"options":[{"id":"o1","label":"a wet patch"},{"id":"o2","label":"a path to a pond"},{"id":"o3","label":"the ocean"}]}
+  answer rule: the ocean
+  explanation: The ocean is very large.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: You see just a boat. What would help you name the water?
+  data: {"options":[{"id":"o1","label":"a wider view"},{"id":"o2","label":"the boat name"},{"id":"o3","label":"the sail color"}]}
+  answer rule: a wider view
+  explanation: Look for the shore or channel.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: Can a river flow into a lake?
+  data: {"options":[{"id":"o1","label":"only at night"},{"id":"o2","label":"never"},{"id":"o3","label":"yes"}]}
+  answer rule: yes
+  explanation: A river can carry water into a lake.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: Which can have waves when wind blows?
+  data: {"options":[{"id":"o1","label":"both lake and ocean"},{"id":"o2","label":"only a lake"},{"id":"o3","label":"only an ocean"}]}
+  answer rule: both lake and ocean
+  explanation: Wind can raise waves on both.
+  used in: worksheet independent 6
+
+show   [written]
+  prompt: Draw or describe a river going into a lake. What tells you which part is which? A helper can write.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: Shows water flowing in a channel.
+  the parent looks for: Shows a wider basin enclosed by land with an opening for the river.
+  sample: A long stream flows between two banks. It reaches a wide lake with land all around.
+  used in: worksheet apply 1
+
+check-water-1   [choose-one]
+  prompt: On a model Pip spots flow past a town in a long channel. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a lake"},{"id":"o3","label":"a river"}]}
+  answer rule: a river
+  explanation: A river flows along a channel with banks.
+  used in: pool water
+
+check-water-2   [choose-one]
+  prompt: In a book Pip spots a large pool inside a ring of hills. What is it?
+  data: {"options":[{"id":"o1","label":"a lake"},{"id":"o2","label":"a river"},{"id":"o3","label":"an ocean"}]}
+  answer rule: a lake
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool water
+
+check-water-3   [choose-one]
+  prompt: On a model Pip spots the vast salty stretch between Asia and North America. What is it?
+  data: {"options":[{"id":"o1","label":"a lake"},{"id":"o2","label":"an ocean"},{"id":"o3","label":"a river"}]}
+  answer rule: an ocean
+  explanation: An ocean stretches between continents.
+  used in: pool water
+
+check-water-4   [choose-one]
+  prompt: In a photo Pip spots the huge water between Africa and South America. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a river"},{"id":"o3","label":"a lake"}]}
+  answer rule: an ocean
+  explanation: An ocean stretches between continents.
+  used in: pool water
+
+check-water-5   [choose-one]
+  prompt: On a map Pip spots vast salt water between continents. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a lake"},{"id":"o3","label":"a river"}]}
+  answer rule: an ocean
+  explanation: An ocean stretches between continents.
+  used in: pool water
+
+check-water-6   [choose-one]
+  prompt: On a model Pip spots a wide inland pool with land all around. What is it?
+  data: {"options":[{"id":"o1","label":"a river"},{"id":"o2","label":"an ocean"},{"id":"o3","label":"a lake"}]}
+  answer rule: a lake
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool water
+
+check-water-7   [choose-one]
+  prompt: On a map Pip spots a broad pool ringed by land. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a river"},{"id":"o3","label":"a lake"}]}
+  answer rule: a lake
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool water
+
+check-water-8   [choose-one]
+  prompt: In a book Pip spots the huge salty expanse between Australia and Africa. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a river"},{"id":"o3","label":"a lake"}]}
+  answer rule: an ocean
+  explanation: An ocean stretches between continents.
+  used in: pool water
+
+check-water-9   [choose-one]
+  prompt: In a photo Pip spots water running from a mountain between banks. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a river"},{"id":"o3","label":"a lake"}]}
+  answer rule: a river
+  explanation: A river flows along a channel with banks.
+  used in: pool water
+
+check-water-10   [choose-one]
+  prompt: In a book Pip spots a winding flow along a narrow bed. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a lake"},{"id":"o3","label":"a river"}]}
+  answer rule: a river
+  explanation: A river flows along a channel with banks.
+  used in: pool water
+
+check-water-11   [choose-one]
+  prompt: On a map Pip spots a twisting channel between banks. What is it?
+  data: {"options":[{"id":"o1","label":"a lake"},{"id":"o2","label":"a river"},{"id":"o3","label":"an ocean"}]}
+  answer rule: a river
+  explanation: A river flows along a channel with banks.
+  used in: pool water
+
+check-water-12   [choose-one]
+  prompt: In a photo Pip spots an inland basin filled with water. What is it?
+  data: {"options":[{"id":"o1","label":"an ocean"},{"id":"o2","label":"a lake"},{"id":"o3","label":"a river"}]}
+  answer rule: a lake
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool water
+
+check-evidence-1   [choose-one]
+  prompt: What could we use to find an ocean?
+  data: {"options":[{"id":"o1","label":"huge waters separating continents"},{"id":"o2","label":"water flowing through a winding channel"},{"id":"o3","label":"a large pool enclosed by land"}]}
+  answer rule: huge waters separating continents
+  explanation: An ocean stretches between continents.
+  used in: pool evidence
+
+check-evidence-2   [choose-one]
+  prompt: What would help us spot an ocean?
+  data: {"options":[{"id":"o1","label":"a channel running to a bay"},{"id":"o2","label":"a broad basin of water inland"},{"id":"o3","label":"the vast salty water around continents"}]}
+  answer rule: the vast salty water around continents
+  explanation: An ocean stretches between continents.
+  used in: pool evidence
+
+check-evidence-3   [choose-one]
+  prompt: Which clue points to a river?
+  data: {"options":[{"id":"o1","label":"a bowl of water inland"},{"id":"o2","label":"a current confined by two banks"},{"id":"o3","label":"the wide sea between two continents"}]}
+  answer rule: a current confined by two banks
+  explanation: A river flows along a channel with banks.
+  used in: pool evidence
+
+check-evidence-4   [choose-one]
+  prompt: What would help us spot a river?
+  data: {"options":[{"id":"o1","label":"the vast salty water around continents"},{"id":"o2","label":"a channel running to a bay"},{"id":"o3","label":"a broad basin of water inland"}]}
+  answer rule: a channel running to a bay
+  explanation: A river flows along a channel with banks.
+  used in: pool evidence
+
+check-evidence-5   [choose-one]
+  prompt: What could we use to find a river?
+  data: {"options":[{"id":"o1","label":"a large pool enclosed by land"},{"id":"o2","label":"huge waters separating continents"},{"id":"o3","label":"water flowing through a winding channel"}]}
+  answer rule: water flowing through a winding channel
+  explanation: A river flows along a channel with banks.
+  used in: pool evidence
+
+check-evidence-6   [choose-one]
+  prompt: What could we use to find a lake?
+  data: {"options":[{"id":"o1","label":"water flowing through a winding channel"},{"id":"o2","label":"a large pool enclosed by land"},{"id":"o3","label":"huge waters separating continents"}]}
+  answer rule: a large pool enclosed by land
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool evidence
+
+check-evidence-7   [choose-one]
+  prompt: Which clue points to an ocean?
+  data: {"options":[{"id":"o1","label":"a bowl of water inland"},{"id":"o2","label":"the wide sea between two continents"},{"id":"o3","label":"a current confined by two banks"}]}
+  answer rule: the wide sea between two continents
+  explanation: An ocean stretches between continents.
+  used in: pool evidence
+
+check-evidence-8   [choose-one]
+  prompt: Which detail shows a lake?
+  data: {"options":[{"id":"o1","label":"a round pool among hills"},{"id":"o2","label":"a long bend between two banks"},{"id":"o3","label":"salt water spanning a gap between continents"}]}
+  answer rule: a round pool among hills
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool evidence
+
+check-evidence-9   [choose-one]
+  prompt: Which detail shows an ocean?
+  data: {"options":[{"id":"o1","label":"salt water spanning a gap between continents"},{"id":"o2","label":"a long bend between two banks"},{"id":"o3","label":"a round pool among hills"}]}
+  answer rule: salt water spanning a gap between continents
+  explanation: An ocean stretches between continents.
+  used in: pool evidence
+
+check-evidence-10   [choose-one]
+  prompt: Which clue points to a lake?
+  data: {"options":[{"id":"o1","label":"a current confined by two banks"},{"id":"o2","label":"the wide sea between two continents"},{"id":"o3","label":"a bowl of water inland"}]}
+  answer rule: a bowl of water inland
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool evidence
+
+check-evidence-11   [choose-one]
+  prompt: What would help us spot a lake?
+  data: {"options":[{"id":"o1","label":"a broad basin of water inland"},{"id":"o2","label":"the vast salty water around continents"},{"id":"o3","label":"a channel running to a bay"}]}
+  answer rule: a broad basin of water inland
+  explanation: A lake fills a low place surrounded by land.
+  used in: pool evidence
+
+check-evidence-12   [choose-one]
+  prompt: Which detail shows a river?
+  data: {"options":[{"id":"o1","label":"a round pool among hills"},{"id":"o2","label":"salt water spanning a gap between continents"},{"id":"o3","label":"a long bend between two banks"}]}
+  answer rule: a long bend between two banks
+  explanation: A river flows along a channel with banks.
+  used in: pool evidence
+
+POOLS
+  water (12): check-water-1, check-water-2, check-water-3, check-water-4, check-water-5, check-water-6, check-water-7, check-water-8, check-water-9, check-water-10, check-water-11, check-water-12
+  evidence (12): check-evidence-1, check-evidence-2, check-evidence-3, check-evidence-4, check-evidence-5, check-evidence-6, check-evidence-7, check-evidence-8, check-evidence-9, check-evidence-10, check-evidence-11, check-evidence-12
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [4 from pool water | 4 from pool evidence]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool water | 3 from pool evidence]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  nothing listed
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    Where the River Goes (student sheet, version 1)
+    Kindergarten Social Studies · Map 2, lesson 5 · Florida SS.K.G.3.2
+    Where the River Goes
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Use these lines or extra paper. A helper can record your answer.
+  print/parent-guide.html:
+    Where the River Goes (parent guide and answer key, version 1)
+    [alt] Sunlit freshwater spring and wooden boardwalk bridge with cypress trees and water lilies under a calm blue sky.
+    Parent guide · keep this separate from the student sheet
+    Where the River Goes
+    Kindergarten Social Studies · Map 2, lesson 5 · Florida SS.K.G.3.2 · version 1
+    This lesson at a glance
+    Time:
+    Work for 5 to 8 minutes at a time. Pause as needed and return over several short visits.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 6
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choices sample the skill. Check the activity separately before recording it as demonstrated.
+    Mastery takes 6 of 8. Review takes 4 of 5. Use fresh examples for coaching after a check.
+    Record the demonstration separately. Note help given and revisit missing evidence. A choice score alone cannot establish the performance.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Include photographs with a wider view or models of all three. A single wave, boat or patch of blue is inconclusive. Accept a request for a better view.
+    2
+    Read each option in the same tone. Allow pointing, speech or a familiar way to signal a choice. Keep the guide and answer key private.
+    Mistakes to watch for
+    Thinks a lake cannot have a river flowing into it.
+    Try this:
+    Can you trace what happens where they meet?
+    Uses waves alone.
+    Try this:
+    Could wind make waves on a lake too?
+    Water detective
+    1
+    Identify a river, lake and ocean using pictures or models. Point to evidence such as flowing water or land around a lake.
+    2
+    Compare a close view of a boat with a wider view of the shore. Invite the learner to choose the more useful view and explain.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Names the water:
+    Identifies all three in new scenes.
+    First try:
+    Fresh try:
+    Uses evidence:
+    Explains a path, enclosure or scale clue for each.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    Which water flows in a long channel between banks?
+    The choice to pick
+    Why:
+    Guided practice 2
+    Which is a large inland pool with land around it?
+    The choice to pick
+    Why:
+    Guided practice 3
+    Which is huge salt water between continents?
+    The choice to pick
+    Why:
+    Guided practice 4
+    What would help you spot a river?
+    The choice to pick
+    Why:
+    On your own 1
+    Which evidence points to a lake?
+    The choice to pick
+    Why:
+    On your own 2
+    What can reach an ocean after flowing past a town in a channel?
+    The choice to pick
+    Why:
+    On your own 3
+    Which stretches between continents?
+    The choice to pick
+    Why:
+    On your own 4
+    You see just a boat. What would help you name the water?
+    The choice to pick
+    Why:
+    On your own 5
+    Can a river flow into a lake?
+    The choice to pick
+    Why:
+    On your own 6
+    Which can have waves when wind blows?
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Draw or describe a river going into a lake. What tells you which part is which? A helper can write.
+    What to look for in the explanation:
+    A strong answer could say:

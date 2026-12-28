@@ -1,0 +1,1243 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/computer-science/m3-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "computer-science",
+  "map": 3,
+  "position": 2,
+  "title": "First, Next, Last: Putting Steps in Order",
+  "skillId": "gk.computer-science.pe.logical_order_sequencing",
+  "standard": "computer-science/SC.K.PE.3.2",
+  "prerequisites": [
+    "computer-science/SC.K.PE.3.3"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The Starhop crew has three picture cards for today's job: \"Pour the star juice.\" \"Drink the star juice.\" \"Get a cup.\" The cards are mixed up. Cosmo laughs. \"I cannot pour before I have a cup! Get a cup is first.\""
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can put the steps of a job in an order that works, and tell why."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "Think of a routine and its steps.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Order",
+        "meaning": "Which step comes first, which comes next and which comes last."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "First",
+        "meaning": "Before all the other steps."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Next",
+        "meaning": "Right after the step before."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Last",
+        "meaning": "After all the other steps."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "First, Next, Last"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "First: get a cup.",
+          "Next: pour the juice.",
+          "Last: drink the juice.",
+          "Check: can I do this step yet? What has to happen before it?"
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Many jobs have steps. The order of the steps is which one comes first, which comes next and which comes last."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Order matters. You put on socks before shoes. If you put on shoes first, the socks cannot go on."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Some steps need another step to happen before them. You cannot pour juice until you have a cup. You cannot drink until the juice is poured."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. To find the first step, ask, \"Which step does not need any other step before it?\" For the juice, that is \"get a cup.\""
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. To find the last step, ask, \"Which step needs all the others to be done?\" For the juice, that is \"drink the juice.\""
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. To check an order, act it out or say it out loud. At each step ask, \"Can I do this step yet?\" If the answer is no, a step is in the wrong place."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Order matters on a computer too. To take a photo with a tablet, you open the camera first, next you point it, and last you tap the button."
+      },
+      {
+        "id": "t-idea8",
+        "kind": "text",
+        "text": "8. If the order does not work, move a step and check again. That is how you solve the problem."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Three steps are mixed up: \"put on shoes,\" \"tie the laces,\" \"put on socks.\" Which step comes first?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Ask, \"Which step does not need any other step before it?\" Shoes go over socks. Laces are on the shoes."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "\"Put on socks\" comes first. Next is \"put on shoes.\" Last is \"tie the laces.\""
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Cosmo's order is: \"drink the juice, get a cup, pour the juice.\" Does this order work?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Act it out. Step one: drink the juice. Can Cosmo do this step yet? No. There is no cup and no juice."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The order does not work. Move \"drink the juice\" to the end: get a cup, pour the juice, drink the juice."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Tam wants to take a photo with a tablet. She opens the camera. She points it at her dog. What comes next?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "The camera is open and it is pointing at the dog."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "Next, Tam taps the button to take the photo."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "Which do you put on first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Socks"
+          },
+          {
+            "id": "o2",
+            "label": "Shoes"
+          },
+          {
+            "id": "o3",
+            "label": "Laces tied in a bow"
+          }
+        ]
+      },
+      "hint": "Which one goes under the other?"
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Cosmo wants a drink of juice. The steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Get a cup"
+          },
+          {
+            "id": "o2",
+            "label": "Pour the juice"
+          },
+          {
+            "id": "o3",
+            "label": "Drink the juice"
+          }
+        ]
+      },
+      "hint": "Which step needs all the others to be done?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Sam's order is: \"eat the toast, put bread in the toaster.\" Does it work?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Yes. Any order works"
+          },
+          {
+            "id": "o2",
+            "label": "No. The bread is not toast yet"
+          },
+          {
+            "id": "o3",
+            "label": "Yes. Eating is always first"
+          }
+        ]
+      },
+      "hint": "Act it out. Can Sam do step one yet?"
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "What does \"first\" mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After all the other steps"
+          },
+          {
+            "id": "o2",
+            "label": "Before all the other steps"
+          },
+          {
+            "id": "o3",
+            "label": "In the middle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "What does \"last\" mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "After all the other steps"
+          },
+          {
+            "id": "o2",
+            "label": "Before all the other steps"
+          },
+          {
+            "id": "o3",
+            "label": "Right now"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "choose-one",
+      "prompt": "Mia wants to mail a letter. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put it in the mailbox"
+          },
+          {
+            "id": "o2",
+            "label": "Put it in the envelope"
+          },
+          {
+            "id": "o3",
+            "label": "Write the letter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Ben builds a tower of three blocks. Which block goes on last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The top block"
+          },
+          {
+            "id": "o2",
+            "label": "The bottom block"
+          },
+          {
+            "id": "o3",
+            "label": "The middle block"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Tam opens the camera on a tablet. She points it at a flower. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "She opens the camera"
+          },
+          {
+            "id": "o2",
+            "label": "She taps the button to take the photo"
+          },
+          {
+            "id": "o3",
+            "label": "She shows the photo to her mom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "How can you check if an order works?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Mix the steps up again"
+          },
+          {
+            "id": "o2",
+            "label": "Pick the longest step"
+          },
+          {
+            "id": "o3",
+            "label": "Act it out, one step at a time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Ana wants to plant a seed. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cover the seed with soil"
+          },
+          {
+            "id": "o2",
+            "label": "Dig a hole"
+          },
+          {
+            "id": "o3",
+            "label": "Drop the seed in the hole"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "An order does not work. What can you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Do it the same way again"
+          },
+          {
+            "id": "o2",
+            "label": "Move a step and check again"
+          },
+          {
+            "id": "o3",
+            "label": "Give up on the job"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Do this with real things, with a grown-up watching. Your grown-up gives you three or four picture cards or objects for one job, all mixed up. The job can be getting dressed, making a snack or brushing teeth. One: put them in an order that works. Two: tell why that order works. What has to happen before what? Three: do it again with a new job. If you cannot move the cards yourself, tell or show your grown-up where each one goes. On a screen, a grown-up may type what you did. On the printed page, you may draw your cards in order.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make a mixed-up story for someone else. On three pieces of paper, draw the three steps of a job you know, one step on each. Mix them up. Ask someone in your family to put them in order. Tell them if their order works, and why. On a screen, a grown-up may type what happened. On the printed page, draw your three steps.",
+      "data": {}
+    },
+    {
+      "id": "c-first-1",
+      "type": "choose-one",
+      "prompt": "Sam wants a drink of water. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Get a cup"
+          },
+          {
+            "id": "o2",
+            "label": "Fill the cup with water"
+          },
+          {
+            "id": "o3",
+            "label": "Drink"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-2",
+      "type": "choose-one",
+      "prompt": "Mia wants to give her friend a card. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Hand it to her friend"
+          },
+          {
+            "id": "o2",
+            "label": "Make the card"
+          },
+          {
+            "id": "o3",
+            "label": "Put it in an envelope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-3",
+      "type": "choose-one",
+      "prompt": "Ben builds a snowman. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put the head on top"
+          },
+          {
+            "id": "o2",
+            "label": "Put a hat on the head"
+          },
+          {
+            "id": "o3",
+            "label": "Roll a big ball of snow for the bottom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-4",
+      "type": "choose-one",
+      "prompt": "Tam makes a jam sandwich. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Get the bread"
+          },
+          {
+            "id": "o2",
+            "label": "Eat"
+          },
+          {
+            "id": "o3",
+            "label": "Spread jam on the bread"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-5",
+      "type": "choose-one",
+      "prompt": "Ana takes a bath. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wash"
+          },
+          {
+            "id": "o2",
+            "label": "Fill the tub with water"
+          },
+          {
+            "id": "o3",
+            "label": "Dry off with a towel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-6",
+      "type": "choose-one",
+      "prompt": "Leo paints a picture. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Paint the paper"
+          },
+          {
+            "id": "o2",
+            "label": "Dip the brush in the paint"
+          },
+          {
+            "id": "o3",
+            "label": "Open the paint"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-7",
+      "type": "choose-one",
+      "prompt": "Sam gets his feet ready to go out. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put on socks"
+          },
+          {
+            "id": "o2",
+            "label": "Tie the laces"
+          },
+          {
+            "id": "o3",
+            "label": "Put on shoes over them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-8",
+      "type": "choose-one",
+      "prompt": "Mia wraps a present. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Tie a bow"
+          },
+          {
+            "id": "o2",
+            "label": "Put the present in a box"
+          },
+          {
+            "id": "o3",
+            "label": "Wrap the box in paper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-9",
+      "type": "choose-one",
+      "prompt": "Ben and his dad make a cake. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Bake it in the oven"
+          },
+          {
+            "id": "o2",
+            "label": "Eat a slice"
+          },
+          {
+            "id": "o3",
+            "label": "Mix the batter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-10",
+      "type": "choose-one",
+      "prompt": "Cosmo gets ready to fly. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Lift off into space"
+          },
+          {
+            "id": "o2",
+            "label": "Buckle in"
+          },
+          {
+            "id": "o3",
+            "label": "Climb into the Starhop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-11",
+      "type": "choose-one",
+      "prompt": "Tam reads a book. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Open the book"
+          },
+          {
+            "id": "o2",
+            "label": "Read the pages"
+          },
+          {
+            "id": "o3",
+            "label": "Close the book at the end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-first-12",
+      "type": "choose-one",
+      "prompt": "Ana wants to play a game on the tablet. Her dad said yes. The three steps are mixed up. Which step comes first?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Play the game for a while"
+          },
+          {
+            "id": "o2",
+            "label": "Turn the tablet on"
+          },
+          {
+            "id": "o3",
+            "label": "Tap the game"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-1",
+      "type": "choose-one",
+      "prompt": "Leo washes a plate. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Scrub it with soap"
+          },
+          {
+            "id": "o2",
+            "label": "Rinse off the soap"
+          },
+          {
+            "id": "o3",
+            "label": "Dry it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-2",
+      "type": "choose-one",
+      "prompt": "Sam brushes his teeth. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rinse his mouth"
+          },
+          {
+            "id": "o2",
+            "label": "Brush"
+          },
+          {
+            "id": "o3",
+            "label": "Put toothpaste on the brush"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-3",
+      "type": "choose-one",
+      "prompt": "Mia walks her dog. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Clip the leash on"
+          },
+          {
+            "id": "o2",
+            "label": "Take the leash off at home"
+          },
+          {
+            "id": "o3",
+            "label": "Walk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-4",
+      "type": "choose-one",
+      "prompt": "Ben helps with the laundry. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Dry the wet clothes"
+          },
+          {
+            "id": "o2",
+            "label": "Wash the clothes"
+          },
+          {
+            "id": "o3",
+            "label": "Fold the dry clothes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-5",
+      "type": "choose-one",
+      "prompt": "Tam builds a tower of three blocks. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Put down the bottom block"
+          },
+          {
+            "id": "o2",
+            "label": "Put on the top block"
+          },
+          {
+            "id": "o3",
+            "label": "Add one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-6",
+      "type": "choose-one",
+      "prompt": "Ana helps cook an egg. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cook the egg in the pan"
+          },
+          {
+            "id": "o2",
+            "label": "Eat the egg"
+          },
+          {
+            "id": "o3",
+            "label": "Crack the egg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-7",
+      "type": "choose-one",
+      "prompt": "Leo wants some juice. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Drink it"
+          },
+          {
+            "id": "o2",
+            "label": "Open the carton"
+          },
+          {
+            "id": "o3",
+            "label": "Pour it into a cup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-8",
+      "type": "choose-one",
+      "prompt": "Sam goes to bed. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Fall asleep"
+          },
+          {
+            "id": "o2",
+            "label": "Pull up the blanket"
+          },
+          {
+            "id": "o3",
+            "label": "Get in bed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-9",
+      "type": "choose-one",
+      "prompt": "Mia rides the bus to school. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Wait at the bus stop"
+          },
+          {
+            "id": "o2",
+            "label": "Get off at school"
+          },
+          {
+            "id": "o3",
+            "label": "Get on"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-10",
+      "type": "choose-one",
+      "prompt": "Ben washes his hands. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Rinse"
+          },
+          {
+            "id": "o2",
+            "label": "Rub them with soap"
+          },
+          {
+            "id": "o3",
+            "label": "Dry them on a towel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-11",
+      "type": "choose-one",
+      "prompt": "Tam goes for a bike ride. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Ride away"
+          },
+          {
+            "id": "o2",
+            "label": "Put on her helmet"
+          },
+          {
+            "id": "o3",
+            "label": "Get on the bike seat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-last-12",
+      "type": "choose-one",
+      "prompt": "Ana takes a photo with a tablet. The three steps are mixed up. Which step comes last?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Point it"
+          },
+          {
+            "id": "o2",
+            "label": "Open the camera"
+          },
+          {
+            "id": "o3",
+            "label": "Tap the button to take the photo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-1",
+      "type": "choose-one",
+      "prompt": "Sam presses the button to turn the tablet on. The screen lights up. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "He taps the game his mom picked"
+          },
+          {
+            "id": "o2",
+            "label": "He turns the tablet on"
+          },
+          {
+            "id": "o3",
+            "label": "He tells his mom his score"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-2",
+      "type": "choose-one",
+      "prompt": "Mia opens the camera on the tablet. She points it at her cat. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "She looks at the photo of her cat"
+          },
+          {
+            "id": "o2",
+            "label": "She opens the camera"
+          },
+          {
+            "id": "o3",
+            "label": "She taps the button"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-3",
+      "type": "choose-one",
+      "prompt": "Ben's dad taps Grandma's name for a video call. The call rings. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Grandma answers and they say hello"
+          },
+          {
+            "id": "o2",
+            "label": "Dad taps Grandma's name"
+          },
+          {
+            "id": "o3",
+            "label": "They say goodbye"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-4",
+      "type": "choose-one",
+      "prompt": "Tam puts on her socks. Then she puts on her shoes. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "She takes her shoes off at bedtime"
+          },
+          {
+            "id": "o2",
+            "label": "She puts on her socks"
+          },
+          {
+            "id": "o3",
+            "label": "She ties the laces"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-5",
+      "type": "choose-one",
+      "prompt": "Leo pours cereal into a bowl. He pours milk on it. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "He eats it with a spoon"
+          },
+          {
+            "id": "o2",
+            "label": "He pours the cereal"
+          },
+          {
+            "id": "o3",
+            "label": "He washes the empty bowl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-6",
+      "type": "choose-one",
+      "prompt": "Cosmo puts on the space suit. Cosmo buckles in. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Cosmo lands on the moon"
+          },
+          {
+            "id": "o2",
+            "label": "Cosmo counts down"
+          },
+          {
+            "id": "o3",
+            "label": "Cosmo puts on the suit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-7",
+      "type": "choose-one",
+      "prompt": "Mia writes a letter. She puts it in an envelope. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "She mails it"
+          },
+          {
+            "id": "o2",
+            "label": "She writes the letter"
+          },
+          {
+            "id": "o3",
+            "label": "Her friend reads the letter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-8",
+      "type": "choose-one",
+      "prompt": "Ben digs a hole. He drops a seed into it. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "He picks the flower"
+          },
+          {
+            "id": "o2",
+            "label": "He covers the seed with soil"
+          },
+          {
+            "id": "o3",
+            "label": "He digs the hole"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-9",
+      "type": "choose-one",
+      "prompt": "Ana gets two slices of bread. She spreads jam on one. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "She gets the bread"
+          },
+          {
+            "id": "o2",
+            "label": "She washes her plate"
+          },
+          {
+            "id": "o3",
+            "label": "She puts the slices together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-next-10",
+      "type": "choose-one",
+      "prompt": "Sam fills the tub. He gets in and washes. What comes next?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "He goes to sleep in his bed"
+          },
+          {
+            "id": "o2",
+            "label": "He gets out and dries off"
+          },
+          {
+            "id": "o3",
+            "label": "He fills the tub"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "which-step-is-first": [
+      "c-first-1",
+      "c-first-2",
+      "c-first-3",
+      "c-first-4",
+      "c-first-5",
+      "c-first-6",
+      "c-first-7",
+      "c-first-8",
+      "c-first-9",
+      "c-first-10",
+      "c-first-11",
+      "c-first-12"
+    ],
+    "which-step-is-last": [
+      "c-last-1",
+      "c-last-2",
+      "c-last-3",
+      "c-last-4",
+      "c-last-5",
+      "c-last-6",
+      "c-last-7",
+      "c-last-8",
+      "c-last-9",
+      "c-last-10",
+      "c-last-11",
+      "c-last-12"
+    ],
+    "what-comes-next": [
+      "c-next-1",
+      "c-next-2",
+      "c-next-3",
+      "c-next-4",
+      "c-next-5",
+      "c-next-6",
+      "c-next-7",
+      "c-next-8",
+      "c-next-9",
+      "c-next-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "which-step-is-first",
+          "count": 3
+        },
+        {
+          "pool": "which-step-is-last",
+          "count": 3
+        },
+        {
+          "pool": "what-comes-next",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "which-step-is-first",
+          "count": 1
+        },
+        {
+          "pool": "which-step-is-last",
+          "count": 1
+        },
+        {
+          "pool": "what-comes-next",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

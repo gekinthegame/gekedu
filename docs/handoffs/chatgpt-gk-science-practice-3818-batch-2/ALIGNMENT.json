@@ -1,0 +1,556 @@
+{
+  "format": 1,
+  "thresholdArithmeticOnly": [
+    {
+      "draw": 8,
+      "percent": 75,
+      "need": 6,
+      "booleanPatterns": 256,
+      "passingPatterns": 37
+    },
+    {
+      "draw": 4,
+      "percent": 75,
+      "need": 3,
+      "booleanPatterns": 16,
+      "passingPatterns": 5
+    },
+    {
+      "draw": 4,
+      "percent": 80,
+      "need": 4,
+      "booleanPatterns": 16,
+      "passingPatterns": 1
+    }
+  ],
+  "request": 3818,
+  "batch": 2,
+  "apply": false,
+  "game": null,
+  "stages": [],
+  "proposedStages": [
+    {
+      "name": "practice",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "pool": "practice-1",
+            "count": 1
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-1",
+            "count": 3
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "pool": "practice-2",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "sourcePlan": {
+    "path": "docs/handoffs/chatgpt-gk-pin-audit-math-science/PLAN.json",
+    "sha256": "7c88cf912156b2058cc8115ad54797eb45b7079aa55e5b97e0c95dbecf3e070f"
+  },
+  "map": {
+    "clock": 3824,
+    "path": "docs/handoffs/ag-gk-game-map-130/GRADE_K_GAME_MAP.json",
+    "sha256": "4a6645d6dc2472bdbfb45348612093b24ee0c269035fab2ea49885abcf5d473e"
+  },
+  "standards": {
+    "path": "docs/handoffs/claude-gk-science-scope/candidate/inputs/standards/grade-k/science-standards.json",
+    "sha256": "e63d49abd7a5b1536e920935fdcbc46dd9f0bf52d2e3802b57f6bae4a280c5b0"
+  },
+  "checker": {
+    "name": "gek-lesson-check/3",
+    "path": "tools/lesson/check.mjs",
+    "sha256": "2b105a2fd1f9161351d02d281db04c48448df4274c49458523416eeb10c0b636",
+    "rules": 48
+  },
+  "observationsOnly": [
+    {
+      "id": "k-skyline-star-sorter",
+      "checkoutDirectory": "docs/handoffs/ag-gk-games-batch-1/content/games/k-skyline-star-sorter/1",
+      "mapHashOrNull": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248",
+      "observedForComparisonOnly": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248"
+    },
+    {
+      "id": "k-story-train-station",
+      "checkoutDirectory": "docs/handoffs/ag-gk-games-batch-1/content/games/k-story-train-station/1",
+      "mapHashOrNull": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598",
+      "observedForComparisonOnly": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598"
+    },
+    {
+      "id": "k-garden-seed-counter",
+      "checkoutDirectory": "docs/handoffs/ag-gk-games-batch-1/content/games/k-garden-seed-counter/1",
+      "mapHashOrNull": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf",
+      "observedForComparisonOnly": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf"
+    },
+    {
+      "id": "k-reef-treasure-dive",
+      "checkoutDirectory": "docs/handoffs/codex-gk-games-batch-1/content/games/k-reef-treasure-dive/1",
+      "mapHashOrNull": null,
+      "observedForComparisonOnly": "87bf26a05138c68edf11abf6b392f998cd4b4d773d39e77dce2f77283d281dee"
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "grade-k/science/m3-l01",
+      "title": "Day, Night, Day, Night: A Pattern That Repeats",
+      "standard": "science/SC.K.E.5.2",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l01/v1",
+      "sourceIdentity": "02dda3d098ecaa73fa1b706307f01816285a02baff866baa0f1c11e528b87af0",
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l01",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-skyline-star-sorter",
+      "bank": "private-practice/m3-l01.json",
+      "worksheet": 13,
+      "protectedUnique": 32,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "maximumCharacters": [
+        103,
+        20,
+        58
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m3-l02",
+      "title": "Where Is the Sun? Only in the Daytime Sky",
+      "standard": "science/SC.K.E.5.3",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l02/v1",
+      "sourceIdentity": "b88288904ee4fc035b3979c29d61069e003ae2b4755d1d36626dc1ddbae6005d",
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l02",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-story-train-station",
+      "bank": "private-practice/m3-l02.json",
+      "worksheet": 13,
+      "protectedUnique": 34,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        3,
+        4,
+        2
+      ],
+      "maximumCharacters": [
+        89,
+        20,
+        77
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m3-l03",
+      "title": "Moon Watch: Sometimes at Night, Sometimes in the Day",
+      "standard": "science/SC.K.E.5.4",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l03/v1",
+      "sourceIdentity": "d4f4d78a90fc5ab3613776990fdbd0aee1629318c0620b7ed0e3842c9774c8b0",
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l03",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-garden-seed-counter",
+      "bank": "private-practice/m3-l03.json",
+      "worksheet": 13,
+      "protectedUnique": 36,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "maximumCharacters": [
+        93,
+        23,
+        99
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m3-l04",
+      "title": "Big and Small: How Things Look from Earth",
+      "standard": "science/SC.K.E.5.5",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-l04-print-fix/candidate/content/lessons/grade-k/science/m3-l04/v1",
+      "sourceIdentity": "c8fda0fa8825a207e9242b51535f9f01d314479c8460eed61fcc3bbce4fd3801",
+      "contentVerdict": 3705,
+      "printVerdict": 3712,
+      "printDir": "docs/handoffs/claude-print-3709/gk-science-m3-l04",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-reef-treasure-dive",
+      "bank": "private-practice/m3-l04.json",
+      "worksheet": 13,
+      "protectedUnique": 36,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "maximumCharacters": [
+        102,
+        27,
+        75
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m3-l05",
+      "title": "Near and Far: Why Far Things Look Small",
+      "standard": "science/SC.K.E.5.6",
+      "sourceDir": "docs/handoffs/claude-gk-science-m3-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m3-l05/v1",
+      "sourceIdentity": "8e00fba27901841d18f543314fe67cb3aa927171bfd2fd6852939be6b7c8ce65",
+      "contentVerdict": 3696,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m3-l05",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-skyline-star-sorter",
+      "bank": "private-practice/m3-l05.json",
+      "worksheet": 13,
+      "protectedUnique": 32,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "maximumCharacters": [
+        100,
+        19,
+        83
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m4-l01",
+      "title": "Alike and Different: How Plants and Animals Look and What They Do",
+      "standard": "science/SC.K.L.14.3",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-l01-freeze-3/candidate/content/lessons/grade-k/science/m4-l01/v1",
+      "sourceIdentity": "2ca8dacc85636ebf2368aa38b9105e8df397eea1e74078aaf7b882e4572e2324",
+      "contentVerdict": 3689,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l01",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-story-train-station",
+      "bank": "private-practice/m4-l01.json",
+      "worksheet": 13,
+      "protectedUnique": 36,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        3,
+        4,
+        5,
+        5
+      ],
+      "maximumCharacters": [
+        84,
+        17,
+        81
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m4-l02",
+      "title": "Real or Pretend? Animals and Plants in Stories",
+      "standard": "science/SC.K.L.14.2",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m4-l02/v1",
+      "sourceIdentity": "7c0a748af5ead5ba6d5fe47b97f67f3876e040ab1a262568b89c2a720ed65cf2",
+      "contentVerdict": 3681,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l02",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [],
+      "missingDirect": [],
+      "bundleId": "k-garden-seed-counter",
+      "bank": "private-practice/m4-l02.json",
+      "worksheet": 13,
+      "protectedUnique": 36,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        5,
+        4,
+        3
+      ],
+      "maximumCharacters": [
+        112,
+        26,
+        75
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m4-l03",
+      "title": "My Science Notebook: Keeping Picture Records",
+      "standard": "science/SC.K.N.1.3",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m4-l03/v1",
+      "sourceIdentity": "5011f063bc67399988a527f3493f7707ff64675aec8c95b077fd0367b2c7ce33",
+      "contentVerdict": 3681,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l03",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [
+        "grade-k/science/m1-l04"
+      ],
+      "missingDirect": [
+        {
+          "standard": "science/SC.K.N.1.4",
+          "missing": [
+            "grade-k/science/m1-l04"
+          ]
+        }
+      ],
+      "bundleId": "k-reef-treasure-dive",
+      "bank": "private-practice/m4-l03.json",
+      "worksheet": 13,
+      "protectedUnique": 33,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "maximumCharacters": [
+        103,
+        23,
+        61
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    },
+    {
+      "lessonId": "grade-k/science/m4-l04",
+      "title": "Science Partners: Collecting Information Together",
+      "standard": "science/SC.K.N.1.1",
+      "sourceDir": "docs/handoffs/claude-gk-science-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m4-l04/v1",
+      "sourceIdentity": "64341b9c50327afd862357d13a3aa23a6a0a11845a714f934ce3fa8bc5278f5c",
+      "contentVerdict": 3681,
+      "printVerdict": 3708,
+      "printDir": "docs/handoffs/claude-print-3703/gk-science-m4-l04",
+      "observedOutsideGame": [
+        "ae1",
+        "ext1"
+      ],
+      "unresolvedUpstream": [
+        "grade-k/science/m1-l04"
+      ],
+      "missingDirect": [],
+      "bundleId": "k-skyline-star-sorter",
+      "bank": "private-practice/m4-l04.json",
+      "worksheet": 13,
+      "protectedUnique": 33,
+      "practice": 12,
+      "positionCounts": [
+        4,
+        4,
+        4
+      ],
+      "lengthCueCounts": [
+        4,
+        4,
+        1,
+        3
+      ],
+      "maximumCharacters": [
+        91,
+        22,
+        63
+      ],
+      "sourceProblems": 0,
+      "unboundAdditionProblems": 0,
+      "proposalProblems": 0,
+      "review80OnlyProblems": [],
+      "checkSeparateControlRejected": true,
+      "distinctPracticeSeen": 12,
+      "roleReachObserved": {
+        "tutorial": 6,
+        "main": 12,
+        "boss": 6
+      }
+    }
+  ]
+}

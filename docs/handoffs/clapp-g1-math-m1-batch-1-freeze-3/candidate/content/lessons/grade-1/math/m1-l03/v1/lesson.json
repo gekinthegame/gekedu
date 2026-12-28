@@ -1,0 +1,764 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m1-l03",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 1,
+  "position": 3,
+  "title": "Monster Name Tags: Reading and Writing Numbers to 100",
+  "skillId": "g1.math.nso.read_write_to_100",
+  "standard": "math/MA.1.NSO.1.2",
+  "prerequisites": [
+    "math/MA.1.NSO.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "monsters",
+    "version": 1,
+    "manifestSha256": "f1476c35aee95f059fad1508c7460a5e726bef6d06c53d679d841996f260e68e"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Every monster in Giggle Grove wears a name tag with a number. Some tags show the number with digits, some show tens plus ones, and some spell the number in words. Bramble needs help reading all the tags!"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can read numbers to 100 written three ways, and write numbers to 100 two ways."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count to 100.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Standard form",
+        "meaning": "A number written with digits, such as 75."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Expanded form",
+        "meaning": "A number written as tens plus ones, such as 70 + 5."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Word form",
+        "meaning": "A number written in words, such as seventy-five."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Three Ways to Show a Number"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Standard form: 75.",
+          "Expanded form: 70 + 5.",
+          "Word form: seventy-five."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. In a two-digit number, the left digit tells the tens and the right digit tells the ones. In 75, the 7 means 7 tens, which is 70, and the 5 means 5 ones."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Expanded form shows the value of each digit: 75 is 70 + 5."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Word form says the tens word, then the ones word, joined by a dash: seventy-five."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. A number with 0 ones has just a tens word and just the tens in expanded form: 40 is forty."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. The teen numbers have their own words: eleven, twelve, thirteen, up to nineteen. 16 is 10 + 6."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Order matters. 45 and 54 use the same digits but are different numbers: forty-five is 40 + 5, fifty-four is 50 + 4."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. 100 is one hundred: ten tens."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: A tag says sixty-three. Write it in standard form and expanded form."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Sixty means 6 tens, which is 60. Three means 3 ones."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Standard form: 63. Expanded form: 60 + 3."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: A tag says 80 + 9. Read it."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "80 is eighty. 9 is nine."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The number is 89, eighty-nine."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: A tag says 50. Write it in expanded form."
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "50 has 5 tens and 0 ones."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "In expanded form it is just 50. We do not write 50 + 0."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "A tag says forty-two. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Forty is the tens. Two is the ones."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "A tag says 30 + 8. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "30 is 3 tens."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which is 57 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "50 + 7"
+          },
+          {
+            "id": "o2",
+            "label": "5 + 7"
+          },
+          {
+            "id": "o3",
+            "label": "70 + 5"
+          }
+        ]
+      },
+      "hint": "What is the 5 worth?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "A tag says ninety-one. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "A tag says 60 + 4. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "A tag says seventeen. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Write 85 in expanded form: 80 + ?. What number goes in the box?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "A tag says seventy. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which words name 29?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ninety-two"
+          },
+          {
+            "id": "o2",
+            "label": "twenty-nine"
+          },
+          {
+            "id": "o3",
+            "label": "two-nine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which is 46 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "60 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "4 + 6"
+          },
+          {
+            "id": "o3",
+            "label": "40 + 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which number is one hundred?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1,000"
+          },
+          {
+            "id": "o2",
+            "label": "100"
+          },
+          {
+            "id": "o3",
+            "label": "10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Make three name tags for three monsters. A grown-up says three numbers between 10 and 100. Write each number in standard form and in expanded form on its tag. Then read each tag out loud, using the word form. On a screen, a grown-up may type for you. On the printed page, write each tag on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Bramble wrote 60 + 7 = 76. Is Bramble right? Tell how you know. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-word-23",
+      "type": "number-entry",
+      "prompt": "A tag says twenty-three. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-58",
+      "type": "number-entry",
+      "prompt": "A tag says fifty-eight. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-66",
+      "type": "number-entry",
+      "prompt": "A tag says sixty-six. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-74",
+      "type": "number-entry",
+      "prompt": "A tag says seventy-four. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-12",
+      "type": "number-entry",
+      "prompt": "A tag says twelve. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-99",
+      "type": "number-entry",
+      "prompt": "A tag says ninety-nine. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-81",
+      "type": "number-entry",
+      "prompt": "A tag says eighty-one. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-35",
+      "type": "number-entry",
+      "prompt": "A tag says thirty-five. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-50",
+      "type": "number-entry",
+      "prompt": "A tag says fifty. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-19",
+      "type": "number-entry",
+      "prompt": "A tag says nineteen. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-word-48",
+      "type": "number-entry",
+      "prompt": "A tag says forty-eight. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-26",
+      "type": "number-entry",
+      "prompt": "A tag says 20 + 6. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-73",
+      "type": "number-entry",
+      "prompt": "A tag says 70 + 3. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-56",
+      "type": "number-entry",
+      "prompt": "A tag says 50 + 6. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-14",
+      "type": "number-entry",
+      "prompt": "A tag says 10 + 4. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-97",
+      "type": "number-entry",
+      "prompt": "A tag says 90 + 7. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-41",
+      "type": "number-entry",
+      "prompt": "A tag says 40 + 1. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-68",
+      "type": "number-entry",
+      "prompt": "A tag says 60 + 8. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-exp-32",
+      "type": "number-entry",
+      "prompt": "A tag says 30 + 2. Write it with digits.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-form-65",
+      "type": "choose-one",
+      "prompt": "Which is 65 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "50 + 6"
+          },
+          {
+            "id": "o2",
+            "label": "60 + 5"
+          },
+          {
+            "id": "o3",
+            "label": "6 + 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-72",
+      "type": "choose-one",
+      "prompt": "Which is 72 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7 + 2"
+          },
+          {
+            "id": "o2",
+            "label": "20 + 7"
+          },
+          {
+            "id": "o3",
+            "label": "70 + 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-39",
+      "type": "choose-one",
+      "prompt": "Which is 39 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "90 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "3 + 9"
+          },
+          {
+            "id": "o3",
+            "label": "30 + 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-94",
+      "type": "choose-one",
+      "prompt": "Which is 94 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "90 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "9 + 4"
+          },
+          {
+            "id": "o3",
+            "label": "40 + 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-27",
+      "type": "choose-one",
+      "prompt": "Which is 27 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "70 + 2"
+          },
+          {
+            "id": "o2",
+            "label": "20 + 7"
+          },
+          {
+            "id": "o3",
+            "label": "2 + 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-53",
+      "type": "choose-one",
+      "prompt": "Which is 53 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "50 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "30 + 5"
+          },
+          {
+            "id": "o3",
+            "label": "5 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-47",
+      "type": "choose-one",
+      "prompt": "Which is 47 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "70 + 4"
+          },
+          {
+            "id": "o2",
+            "label": "4 + 7"
+          },
+          {
+            "id": "o3",
+            "label": "40 + 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-86",
+      "type": "choose-one",
+      "prompt": "Which is 86 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8 + 6"
+          },
+          {
+            "id": "o2",
+            "label": "80 + 6"
+          },
+          {
+            "id": "o3",
+            "label": "60 + 8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-form-13",
+      "type": "choose-one",
+      "prompt": "Which is 13 in expanded form?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10 + 3"
+          },
+          {
+            "id": "o2",
+            "label": "30 + 1"
+          },
+          {
+            "id": "o3",
+            "label": "1 + 3"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "word-to-digits": [
+      "c-word-23",
+      "c-word-58",
+      "c-word-66",
+      "c-word-74",
+      "c-word-12",
+      "c-word-99",
+      "c-word-81",
+      "c-word-35",
+      "c-word-50",
+      "c-word-19",
+      "c-word-48"
+    ],
+    "expanded-to-digits": [
+      "c-exp-26",
+      "c-exp-73",
+      "c-exp-56",
+      "c-exp-14",
+      "c-exp-97",
+      "c-exp-41",
+      "c-exp-68",
+      "c-exp-32"
+    ],
+    "choose-expanded": [
+      "c-form-65",
+      "c-form-72",
+      "c-form-39",
+      "c-form-94",
+      "c-form-27",
+      "c-form-53",
+      "c-form-47",
+      "c-form-86",
+      "c-form-13"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "word-to-digits",
+          "count": 3
+        },
+        {
+          "pool": "expanded-to-digits",
+          "count": 3
+        },
+        {
+          "pool": "choose-expanded",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "word-to-digits",
+          "count": 2
+        },
+        {
+          "pool": "expanded-to-digits",
+          "count": 1
+        },
+        {
+          "pool": "choose-expanded",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

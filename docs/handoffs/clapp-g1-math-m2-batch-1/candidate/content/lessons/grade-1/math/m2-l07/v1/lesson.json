@@ -1,0 +1,514 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m2-l07",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 2,
+  "position": 7,
+  "title": "Rescue Stories: Solving Addition and Subtraction Problems",
+  "skillId": "g1.math.ar.story_problems_within_20",
+  "standard": "math/MA.1.AR.1.2",
+  "prerequisites": [
+    "math/MA.1.NSO.2.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1"
+  ],
+  "theme": {
+    "themeId": "superheroes",
+    "version": 2,
+    "manifestSha256": "bd74fa8cc244a87fd35d72b806aa16b51e650965e840053e8838f11b803cb9d4"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Every day the Skybridge Helpers solve problems for the people of Skybridge City. A grown-up reads each story to you. You listen for what is happening, show it with objects or a drawing, and find the answer."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can solve addition and subtraction story problems within 20, using objects, drawings or equations to show the story."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can add and subtract within 20.",
+          "A grown-up reads every story aloud. You are not expected to read it yourself."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Story problem",
+        "meaning": "A short story with numbers and a question."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Equation",
+        "meaning": "A number sentence with an equal sign, such as 8 + 5 = 13."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "How Nova Solves a Story"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Listen to the whole story.",
+          "Ask: what is happening? Who has how many?",
+          "Show it with objects, a drawing or an equation.",
+          "Answer the question with a number and a word."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Adding to: something is added to a group. \"Nova has 8 badges. She gets 5 more.\" 8 + 5 = 13."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Putting together: two groups join. \"6 red capes and 7 blue capes. How many capes?\" 6 + 7 = 13."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. Taking from: some go away. \"12 balloons, 4 float away. How many are left?\" 12 − 4 = 8."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Comparing: how many more or fewer. \"Max has 9 stars and Lin has 6. How many more does Max have?\" 9 − 6 = 3."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. A drawing can be simple: circles for things, a line to cross out the ones that go away."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Check: does the answer make sense in the story? After some go away, there should be fewer."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Nova saw 11 birds. 3 more birds came. How many birds now?"
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Birds were added. Show 11 circles and 3 more."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "11 + 3 = 14. There are 14 birds."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: There were 15 rescue kits. Helpers took 7. How many kits are left?"
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Kits were taken away. 15 − 7."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Think 7 + 8 = 15, so 15 − 7 = 8. There are 8 kits left."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Nova has 8 badges. She gets 5 more. How many badges does she have now?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Start at 8 and count on 5."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "There are 12 balloons. 4 float away. How many balloons are left?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Show 12 and cross out 4."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Max has 9 stars. Lin has 6 stars. Which equation tells how many more stars Max has?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9 − 6 = ?"
+          },
+          {
+            "id": "o2",
+            "label": "9 + 6 = ?"
+          },
+          {
+            "id": "o3",
+            "label": "6 − 9 = ?"
+          }
+        ]
+      },
+      "hint": "How many more means compare."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "There are 6 red capes and 7 blue capes. How many capes are there?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Nova had 14 stickers. She gave 9 to friends. How many stickers does she have left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "10 helpers are on the bridge. 6 more come. How many helpers are on the bridge now?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Ana has 14 shells. Ben has 8 shells. How many more shells does Ana have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "There are 5 cats and 9 dogs at the shelter. How many animals are there?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "A box had 16 crayons. Some were lost. Now there are 10. How many were lost?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "number-entry",
+      "prompt": "Nova reads 4 books on Monday and 4 books on Tuesday. How many books does she read?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "11 kids are at the park. 2 kids go home. Which equation shows the story?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "11 + 2 = 13"
+          },
+          {
+            "id": "o2",
+            "label": "11 − 2 = 9"
+          },
+          {
+            "id": "o3",
+            "label": "2 − 11 = 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "A grown-up reads you two story problems: one about adding and one about taking away or comparing, within 20. For each, show the story with objects or a drawing, write an equation, and tell the answer with a number and a word. Then make up your own story for 7 + 5 and tell it. On a screen, a grown-up may type for you. On the printed page, write your two equations and your story.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Lin has 3 more marbles than Max. Max has 8 marbles. How many marbles does Lin have? Show how you know. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-join-01",
+      "type": "number-entry",
+      "prompt": "Nova has 9 shields. She finds 8 more. How many shields does she have now?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-02",
+      "type": "number-entry",
+      "prompt": "There are 7 apples and 7 pears in a basket. How many pieces of fruit are there?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-03",
+      "type": "number-entry",
+      "prompt": "12 kids are on the bus. 5 more get on. How many kids are on the bus now?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-04",
+      "type": "number-entry",
+      "prompt": "Sam has 3 toy cars. He gets 9 more. How many toy cars does he have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-05",
+      "type": "number-entry",
+      "prompt": "There are 11 boats and 4 kayaks on the lake. How many are there in all?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-06",
+      "type": "number-entry",
+      "prompt": "A helper paints 6 signs in the morning and 5 in the afternoon. How many signs does she paint?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-07",
+      "type": "number-entry",
+      "prompt": "Eli has 2 kites. His mom gives him 8 more. How many kites does he have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-08",
+      "type": "number-entry",
+      "prompt": "There are 13 red flowers and 6 yellow flowers. How many flowers are there?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-09",
+      "type": "number-entry",
+      "prompt": "Nova counted 10 stars. Then she counted 9 more. How many stars did she count?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-join-10",
+      "type": "number-entry",
+      "prompt": "Mia has 5 rocks. She finds 3 more. How many rocks does she have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-01",
+      "type": "number-entry",
+      "prompt": "There were 18 cookies. The class ate 9. How many cookies are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-02",
+      "type": "number-entry",
+      "prompt": "Kim has 11 pencils. Leo has 5 pencils. How many more pencils does Kim have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-03",
+      "type": "number-entry",
+      "prompt": "A tree had 15 birds. 6 flew away. How many birds are still in the tree?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-04",
+      "type": "number-entry",
+      "prompt": "There are 13 frogs on a log. 3 jump into the water. How many frogs are on the log now?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-05",
+      "type": "number-entry",
+      "prompt": "Nova has 20 stickers. She gives away 10. How many stickers does she have left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-06",
+      "type": "number-entry",
+      "prompt": "Tia has 9 beads. Raj has 16 beads. How many fewer beads does Tia have?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-07",
+      "type": "number-entry",
+      "prompt": "There were 12 rescue ropes. Helpers used 7. How many ropes are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-08",
+      "type": "number-entry",
+      "prompt": "Ana had 19 coins. She spent some. Now she has 12. How many did she spend?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-09",
+      "type": "number-entry",
+      "prompt": "A shelf holds 17 books. 8 are taken out. How many books are on the shelf?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-sep-10",
+      "type": "number-entry",
+      "prompt": "Ben has 14 grapes. Zoe has 11 grapes. How many more grapes does Ben have?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "add-stories": [
+      "c-join-01",
+      "c-join-02",
+      "c-join-03",
+      "c-join-04",
+      "c-join-05",
+      "c-join-06",
+      "c-join-07",
+      "c-join-08",
+      "c-join-09",
+      "c-join-10"
+    ],
+    "subtract-stories": [
+      "c-sep-01",
+      "c-sep-02",
+      "c-sep-03",
+      "c-sep-04",
+      "c-sep-05",
+      "c-sep-06",
+      "c-sep-07",
+      "c-sep-08",
+      "c-sep-09",
+      "c-sep-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add-stories",
+          "count": 4
+        },
+        {
+          "pool": "subtract-stories",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "add-stories",
+          "count": 2
+        },
+        {
+          "pool": "subtract-stories",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

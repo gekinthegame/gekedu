@@ -1,0 +1,872 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/social-studies/m2-l03",
+  "version": 1,
+  "grade": 0,
+  "subject": "social-studies",
+  "map": 2,
+  "position": 3,
+  "title": "Follow the North Arrow",
+  "skillId": "gk.social-studies.g.cardinal_directions",
+  "standard": "social-studies/SS.K.G.1.3",
+  "prerequisites": [
+    "social-studies/SS.K.G.1.1",
+    "social-studies/SS.K.G.1.2"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Pip has a map with an arrow marked N. I can find north, south, east and west even if the map turns."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "A helper can make a plus sign with an arrow on one arm and N at its tip. Turn the paper as needed. Point from the center."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A compass rose marks directions. Put N at the top to start. The other arms point east on the right, south at the bottom and west on the left."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "North and south are opposites. East and west are opposites. Turn the whole rose. The letters travel with it. Going around like clock hands, say north, east, south, west."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "My north arrow points up the page. A shell is left of the center. It is west of the center."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "Now I turn the page halfway. N points down toward me. East has moved to my left. South now points up."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "With N at the top, what is at the bottom?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "west"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "east"
+          }
+        ]
+      },
+      "hint": "Find N first."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "With N at the top, which way is east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "right"
+          },
+          {
+            "id": "o2",
+            "label": "down"
+          },
+          {
+            "id": "o3",
+            "label": "left"
+          }
+        ]
+      },
+      "hint": "Use the opposite arm."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "What is opposite east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "north"
+          },
+          {
+            "id": "o2",
+            "label": "west"
+          },
+          {
+            "id": "o3",
+            "label": "south"
+          }
+        ]
+      },
+      "hint": "Turn the page."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "Which letter marks north?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "W"
+          },
+          {
+            "id": "o2",
+            "label": "S"
+          },
+          {
+            "id": "o3",
+            "label": "N"
+          }
+        ]
+      },
+      "hint": "Check the rose."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "What is opposite south?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "west"
+          },
+          {
+            "id": "o2",
+            "label": "east"
+          },
+          {
+            "id": "o3",
+            "label": "north"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "North points down. Where is south?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Which letter marks east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "S"
+          },
+          {
+            "id": "o2",
+            "label": "E"
+          },
+          {
+            "id": "o3",
+            "label": "N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "North points right. Which way is west?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "down"
+          },
+          {
+            "id": "o3",
+            "label": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "With north up, which direction points left?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "south"
+          },
+          {
+            "id": "o2",
+            "label": "east"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Where is west when N points down?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "right"
+          },
+          {
+            "id": "o2",
+            "label": "left"
+          },
+          {
+            "id": "o3",
+            "label": "up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make a compass rose with four directions. Turn it and show someone where the directions went. A helper may mark your choices.",
+      "data": {}
+    },
+    {
+      "id": "check-points-1",
+      "type": "choose-one",
+      "prompt": "The N arrow points down. From the center go right to the shell. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "west"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "east"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-2",
+      "type": "choose-one",
+      "prompt": "The N arrow points right. From the center go down to the boat. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "east"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "north"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-3",
+      "type": "choose-one",
+      "prompt": "The N arrow points left. From the center go right to the boat. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "south"
+          },
+          {
+            "id": "o2",
+            "label": "east"
+          },
+          {
+            "id": "o3",
+            "label": "north"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-4",
+      "type": "choose-one",
+      "prompt": "The N arrow points left. From the center go down to the pond. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "north"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-5",
+      "type": "choose-one",
+      "prompt": "The N arrow points right. From the center go right to the camp. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "east"
+          },
+          {
+            "id": "o2",
+            "label": "west"
+          },
+          {
+            "id": "o3",
+            "label": "north"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-6",
+      "type": "choose-one",
+      "prompt": "The N arrow points left. From the center go up to the camp. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "west"
+          },
+          {
+            "id": "o2",
+            "label": "north"
+          },
+          {
+            "id": "o3",
+            "label": "east"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-7",
+      "type": "choose-one",
+      "prompt": "The N arrow points down. From the center go up to the pond. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "north"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-8",
+      "type": "choose-one",
+      "prompt": "The N arrow points up. From the center go right to the shell. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "east"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-9",
+      "type": "choose-one",
+      "prompt": "The N arrow points up. From the center go left to the camp. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "north"
+          },
+          {
+            "id": "o2",
+            "label": "east"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-10",
+      "type": "choose-one",
+      "prompt": "The N arrow points up. From the center go up to the pond. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "south"
+          },
+          {
+            "id": "o2",
+            "label": "north"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-11",
+      "type": "choose-one",
+      "prompt": "The N arrow points down. From the center go down to the boat. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "east"
+          },
+          {
+            "id": "o2",
+            "label": "north"
+          },
+          {
+            "id": "o3",
+            "label": "south"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-points-12",
+      "type": "choose-one",
+      "prompt": "The N arrow points right. From the center go left to the shell. Which direction did you go?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "east"
+          },
+          {
+            "id": "o2",
+            "label": "south"
+          },
+          {
+            "id": "o3",
+            "label": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-1",
+      "type": "choose-one",
+      "prompt": "The N arrow points left. From the camp at the center, which way on the page is east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "left"
+          },
+          {
+            "id": "o3",
+            "label": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-2",
+      "type": "choose-one",
+      "prompt": "The N arrow points left. From the boat at the center, which way on the page is south?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "down"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-3",
+      "type": "choose-one",
+      "prompt": "The N arrow points down. From the boat at the center, which way on the page is south?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "down"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-4",
+      "type": "choose-one",
+      "prompt": "The N arrow points right. From the camp at the center, which way on the page is north?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "left"
+          },
+          {
+            "id": "o3",
+            "label": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-5",
+      "type": "choose-one",
+      "prompt": "The N arrow points up. From the camp at the center, which way on the page is west?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-6",
+      "type": "choose-one",
+      "prompt": "The N arrow points left. From the shell at the center, which way on the page is west?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "left"
+          },
+          {
+            "id": "o2",
+            "label": "right"
+          },
+          {
+            "id": "o3",
+            "label": "down"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-7",
+      "type": "choose-one",
+      "prompt": "The N arrow points down. From the pond at the center, which way on the page is north?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "left"
+          },
+          {
+            "id": "o2",
+            "label": "down"
+          },
+          {
+            "id": "o3",
+            "label": "up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-8",
+      "type": "choose-one",
+      "prompt": "The N arrow points up. From the shell at the center, which way on the page is east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "right"
+          },
+          {
+            "id": "o2",
+            "label": "down"
+          },
+          {
+            "id": "o3",
+            "label": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-9",
+      "type": "choose-one",
+      "prompt": "The N arrow points right. From the pond at the center, which way on the page is south?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "left"
+          },
+          {
+            "id": "o2",
+            "label": "up"
+          },
+          {
+            "id": "o3",
+            "label": "down"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-10",
+      "type": "choose-one",
+      "prompt": "The N arrow points down. From the shell at the center, which way on the page is east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "left"
+          },
+          {
+            "id": "o2",
+            "label": "down"
+          },
+          {
+            "id": "o3",
+            "label": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-11",
+      "type": "choose-one",
+      "prompt": "The N arrow points right. From the boat at the center, which way on the page is east?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "up"
+          },
+          {
+            "id": "o2",
+            "label": "down"
+          },
+          {
+            "id": "o3",
+            "label": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-turns-12",
+      "type": "choose-one",
+      "prompt": "The N arrow points up. From the pond at the center, which way on the page is north?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "down"
+          },
+          {
+            "id": "o2",
+            "label": "up"
+          },
+          {
+            "id": "o3",
+            "label": "left"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "points": [
+      "check-points-1",
+      "check-points-2",
+      "check-points-3",
+      "check-points-4",
+      "check-points-5",
+      "check-points-6",
+      "check-points-7",
+      "check-points-8",
+      "check-points-9",
+      "check-points-10",
+      "check-points-11",
+      "check-points-12"
+    ],
+    "turns": [
+      "check-turns-1",
+      "check-turns-2",
+      "check-turns-3",
+      "check-turns-4",
+      "check-turns-5",
+      "check-turns-6",
+      "check-turns-7",
+      "check-turns-8",
+      "check-turns-9",
+      "check-turns-10",
+      "check-turns-11",
+      "check-turns-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "points",
+          "count": 4
+        },
+        {
+          "pool": "turns",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "points",
+          "count": 2
+        },
+        {
+          "pool": "turns",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

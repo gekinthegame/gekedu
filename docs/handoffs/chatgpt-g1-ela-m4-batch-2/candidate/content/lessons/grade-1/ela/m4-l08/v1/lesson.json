@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/ela/m4-l08",
+  "version": 1,
+  "grade": 1,
+  "subject": "ela",
+  "map": 4,
+  "position": 8,
+  "title": "Nora Gives the Club Report",
+  "skillId": "g1.ela.c.oral_presentation",
+  "standard": "ela/ELA.1.C.2.1",
+  "prerequisites": [
+    "ela/ELA.1.C.5.1"
+  ],
+  "theme": {
+    "themeId": "detectives",
+    "version": 1,
+    "manifestSha256": "479d9022f85dd1ecedf7d7c9e1adf6b6cf9cbe8c8f049440baa16a2283f2deed"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Have paper and a pencil ready. Read with a helper. You may point to a choice or say it. Take breaks whenever you need them."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can share information in whole sentences at a volume that works for my listener."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Pick two facts. Name who or what each fact is about. Add what happened or what is true. Say the words together as a complete thought."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Face a comfortable way. Use a voice that reaches your listener without shouting. Ask if the sound is right. If needed, adjust and try one line again."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "“By the door” leaves me wondering what is there. I try “A blue box sits by the door. It has a silver lock.”"
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "My helper says the last words were hard to hear. I speak a bit louder and repeat the last line. Now my helper hears it easily."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "You give a report on a map. Your listener says “Your voice is too soft to hear.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o2",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit louder."
+          }
+        ]
+      },
+      "hint": "Listen to what your partner needs."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Which line is a complete sentence about a book?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The book"
+          },
+          {
+            "id": "o2",
+            "label": "on the shelf"
+          },
+          {
+            "id": "o3",
+            "label": "The book is on the shelf."
+          }
+        ]
+      },
+      "hint": "Which line gives a whole thought?"
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "You give a report on a map. Your listener says “That sounds too loud for me.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o3",
+            "label": "Keep this volume."
+          }
+        ]
+      },
+      "hint": "What if the sound is too strong?"
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "The book is on the shelf. Which part tells just where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The book is on the shelf."
+          },
+          {
+            "id": "o2",
+            "label": "on the shelf"
+          },
+          {
+            "id": "o3",
+            "label": "The book"
+          }
+        ]
+      },
+      "hint": "What tells only the place?"
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "You give a report on a map. Your listener says “I hear you well. That feels just right.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "The book is on the shelf. Which part names only the thing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The book"
+          },
+          {
+            "id": "o2",
+            "label": "The book is on the shelf."
+          },
+          {
+            "id": "o3",
+            "label": "on the shelf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "The box is by the wall. Which part names only the thing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by the wall"
+          },
+          {
+            "id": "o2",
+            "label": "The box is by the wall."
+          },
+          {
+            "id": "o3",
+            "label": "The box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "You give a report on a hat. Your listener says “The words are clear but too quiet.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "The box is by the wall. Which part tells just where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "by the wall"
+          },
+          {
+            "id": "o2",
+            "label": "The box"
+          },
+          {
+            "id": "o3",
+            "label": "The box is by the wall."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which line is a complete sentence about a box?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The box"
+          },
+          {
+            "id": "o2",
+            "label": "The box is by the wall."
+          },
+          {
+            "id": "o3",
+            "label": "by the wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "You give a report on a hat. Your listener says “The sound is comfortable and clear.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Keep this volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "You give a report on a hat. Your listener says “You can turn your voice down a bit.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o2",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit louder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Give a short spoken report to a helper. Tell two facts about a toy or a drawing. Use whole sentences. Check whether the helper can hear you comfortably. Adjust if needed.",
+      "data": {}
+    },
+    {
+      "id": "check-m4-l08-1",
+      "type": "choose-one",
+      "prompt": "Which line is a complete sentence about a drum?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at the park"
+          },
+          {
+            "id": "o2",
+            "label": "The drum"
+          },
+          {
+            "id": "o3",
+            "label": "The drum is at the park."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-2",
+      "type": "choose-one",
+      "prompt": "The drum is at the park. Which part names only the thing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The drum is at the park."
+          },
+          {
+            "id": "o2",
+            "label": "The drum"
+          },
+          {
+            "id": "o3",
+            "label": "at the park"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-3",
+      "type": "choose-one",
+      "prompt": "You give a report on a key. Your listener says “From this seat I can barely hear you.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Keep this volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-4",
+      "type": "choose-one",
+      "prompt": "You give a report on a key. Your listener says “I can hear from here and it feels good.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-5",
+      "type": "choose-one",
+      "prompt": "The drum is at the park. Which part tells just where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "at the park"
+          },
+          {
+            "id": "o2",
+            "label": "The drum"
+          },
+          {
+            "id": "o3",
+            "label": "The drum is at the park."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-6",
+      "type": "choose-one",
+      "prompt": "You give a report on a key. Your listener says “That hurts my ears. Please be quieter.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o2",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-7",
+      "type": "choose-one",
+      "prompt": "You give a report on a bag. Your listener says “That shout was too much for this room.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Keep this volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-8",
+      "type": "choose-one",
+      "prompt": "Which line is a complete sentence about a shell?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The shell"
+          },
+          {
+            "id": "o2",
+            "label": "The shell is in the sand."
+          },
+          {
+            "id": "o3",
+            "label": "in the sand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-9",
+      "type": "choose-one",
+      "prompt": "You give a report on a bag. Your listener says “I missed the end because it was too quiet.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-10",
+      "type": "choose-one",
+      "prompt": "You give a report on a bag. Your listener says “I heard the last words well. No need to change.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit louder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-11",
+      "type": "choose-one",
+      "prompt": "The shell is in the sand. Which part tells just where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The shell"
+          },
+          {
+            "id": "o2",
+            "label": "The shell is in the sand."
+          },
+          {
+            "id": "o3",
+            "label": "in the sand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-12",
+      "type": "choose-one",
+      "prompt": "The shell is in the sand. Which part names only the thing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The shell is in the sand."
+          },
+          {
+            "id": "o2",
+            "label": "in the sand"
+          },
+          {
+            "id": "o3",
+            "label": "The shell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-13",
+      "type": "choose-one",
+      "prompt": "You give a report on a pen. Your listener says “Every word came through at a good level.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-14",
+      "type": "choose-one",
+      "prompt": "You give a report on a pen. Your listener says “That is much louder than I need.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o2",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-15",
+      "type": "choose-one",
+      "prompt": "The lamp is on the table. Which part tells just where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the table"
+          },
+          {
+            "id": "o2",
+            "label": "The lamp"
+          },
+          {
+            "id": "o3",
+            "label": "The lamp is on the table."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-16",
+      "type": "choose-one",
+      "prompt": "Which line is a complete sentence about a lamp?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the table"
+          },
+          {
+            "id": "o2",
+            "label": "The lamp is on the table."
+          },
+          {
+            "id": "o3",
+            "label": "The lamp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-17",
+      "type": "choose-one",
+      "prompt": "You give a report on a pen. Your listener says “Could you use a little more sound?” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o2",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit louder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-18",
+      "type": "choose-one",
+      "prompt": "The lamp is on the table. Which part names only the thing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on the table"
+          },
+          {
+            "id": "o2",
+            "label": "The lamp"
+          },
+          {
+            "id": "o3",
+            "label": "The lamp is on the table."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-19",
+      "type": "choose-one",
+      "prompt": "The cart is near the shed. Which part names only the thing?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The cart is near the shed."
+          },
+          {
+            "id": "o2",
+            "label": "The cart"
+          },
+          {
+            "id": "o3",
+            "label": "near the shed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-20",
+      "type": "choose-one",
+      "prompt": "You give a report on a card. Your listener says “Try less sound here beside me.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o2",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-21",
+      "type": "choose-one",
+      "prompt": "Which line is a complete sentence about a cart?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "near the shed"
+          },
+          {
+            "id": "o2",
+            "label": "The cart is near the shed."
+          },
+          {
+            "id": "o3",
+            "label": "The cart"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-22",
+      "type": "choose-one",
+      "prompt": "The cart is near the shed. Which part tells just where?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "The cart"
+          },
+          {
+            "id": "o2",
+            "label": "The cart is near the shed."
+          },
+          {
+            "id": "o3",
+            "label": "near the shed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-23",
+      "type": "choose-one",
+      "prompt": "You give a report on a card. Your listener says “The whisper is hard to hear.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit softer."
+          },
+          {
+            "id": "o3",
+            "label": "Keep this volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m4-l08-24",
+      "type": "choose-one",
+      "prompt": "You give a report on a card. Your listener says “That is a good voice for this spot.” What could you do?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Keep this volume."
+          },
+          {
+            "id": "o2",
+            "label": "Speak a bit louder."
+          },
+          {
+            "id": "o3",
+            "label": "Speak a bit softer."
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "focus-a": [
+      "check-m4-l08-1",
+      "check-m4-l08-2",
+      "check-m4-l08-3",
+      "check-m4-l08-4",
+      "check-m4-l08-5",
+      "check-m4-l08-6"
+    ],
+    "focus-b": [
+      "check-m4-l08-7",
+      "check-m4-l08-8",
+      "check-m4-l08-9",
+      "check-m4-l08-10",
+      "check-m4-l08-11",
+      "check-m4-l08-12"
+    ],
+    "focus-c": [
+      "check-m4-l08-13",
+      "check-m4-l08-14",
+      "check-m4-l08-15",
+      "check-m4-l08-16",
+      "check-m4-l08-17",
+      "check-m4-l08-18"
+    ],
+    "focus-d": [
+      "check-m4-l08-19",
+      "check-m4-l08-20",
+      "check-m4-l08-21",
+      "check-m4-l08-22",
+      "check-m4-l08-23",
+      "check-m4-l08-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 2
+        },
+        {
+          "pool": "focus-c",
+          "count": 2
+        },
+        {
+          "pool": "focus-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "focus-a",
+          "count": 2
+        },
+        {
+          "pool": "focus-b",
+          "count": 1
+        },
+        {
+          "pool": "focus-c",
+          "count": 1
+        },
+        {
+          "pool": "focus-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

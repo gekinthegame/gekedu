@@ -1,0 +1,2052 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m2-l04",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 2,
+  "position": 4,
+  "title": "The Star Path: Finding, Ordering and Comparing Numbers on a Number Line",
+  "skillId": "gk.math.nso.number_line_to_20",
+  "standard": "math/MA.K.NSO.2.3",
+  "prerequisites": [
+    "math/MA.K.NSO.1.4",
+    "math/MA.K.NSO.2.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1"
+  ],
+  "theme": {
+    "themeId": "space-adventures",
+    "version": 1,
+    "manifestSha256": "61db44e1380c7df315ed40cbe9bb86de9d333a00091efc0d7b046d154c9fe356"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The Star Path is a line of stars, and every star has a number. Cosmo hops along it from 0 to 20. Some numbers have rubbed off! Can you help put them back?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can find numbers from 0 to 20 on a number line. I can put numbers in order and compare them."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count forward and backward within 20.",
+          "You know the words less than, equal to and greater than.",
+          "Have 21 cards or sticky notes and a pen nearby.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Number line",
+        "meaning": "A line with marks for numbers in counting order, from left to right."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Order",
+        "meaning": "To put numbers in a row from least to greatest."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Least",
+        "meaning": "The smallest number in a group."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Greatest",
+        "meaning": "The biggest number in a group."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Numbers on a Line"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Numbers go in counting order from left to right.",
+          "A number farther right is greater.",
+          "A number farther left is less."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. This is a number line. Count the marks from left to right: 0, 1, 2, 3, and on to 10. Each hop to the right is one more.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. One number is missing at point B. Count from the left: 0, 1, 2, 3, 4. Then comes 5. Point B is 5.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, 4, blank, 6, 7, 8, 9, 10. Point B is 1 jump right of 4.",
+          "point": {
+            "name": "B",
+            "at": 5
+          }
+        }
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. This number line goes from 10 to 20.",
+        "figure": {
+          "kind": "number-line",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "labels": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "description": "A number line from 10 to 20, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. To compare two numbers, find both on the same number line. 12 is to the left of 17. So 12 is less than 17. And 17 is greater than 12."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. If two numbers are at the same mark, they are equal. 8 is equal to 8."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. To put numbers in order, find each one on the number line. Then read them from left to right. That is least to greatest."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: What number belongs at point C?",
+        "figure": {
+          "kind": "number-line",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "labels": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, 14, 15, blank, 17, 18, 19, 20. Point C is 1 jump right of 15.",
+          "point": {
+            "name": "C",
+            "at": 16
+          }
+        }
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count from the left: 10, 11, 12, 13, 14, 15."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "The next number is 16. Point C is 16."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Compare 9 and 4. Find both on the number line.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number."
+        }
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "9 is to the right of 4."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "A number farther right is greater. 9 is greater than 4."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Put 15, 11 and 18 in order from least to greatest.",
+        "figure": {
+          "kind": "number-line",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "labels": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "description": "A number line from 10 to 20, with a mark at every number."
+        }
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "Find each number on the line. From left to right you meet 11, then 15, then 18."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "In order: 11, 15, 18."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count the marks from the left: 0, 1, 2, and so on.",
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, blank, 5, 6, 7, 8, 9, 10."
+      }
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Find 6 and 9 on the number line. 6 is ___ 9.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "hint": "Which number is farther to the right?",
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 7, 2 and 5 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7, 5, 2"
+          },
+          {
+            "id": "o2",
+            "label": "2, 5, 7"
+          },
+          {
+            "id": "o3",
+            "label": "2, 7, 5"
+          }
+        ]
+      },
+      "hint": "Find each number. Read them from left to right.",
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, 4, 5, 6, 7, blank, 9, 10."
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, blank, 14, 15, 16, 17, 18, 19, 20."
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, 14, 15, 16, 17, 18, blank, 20."
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "Find 3 and 1 on the number line. 3 is ___ 1.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "Find 14 and 18 on the number line. 14 is ___ 18.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Find 16 and 16 on the number line. 16 is ___ 16.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 10, 4 and 8 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4, 8, 10"
+          },
+          {
+            "id": "o2",
+            "label": "10, 8, 4"
+          },
+          {
+            "id": "o3",
+            "label": "4, 10, 8"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 17, 20 and 12 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "12, 20, 17"
+          },
+          {
+            "id": "o2",
+            "label": "20, 17, 12"
+          },
+          {
+            "id": "o3",
+            "label": "12, 17, 20"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Make a number line with a grown-up. Write the numbers 0 to 20 on cards or sticky notes and put them in a line on the floor. Close your eyes while a grown-up takes 3 cards away. Say which numbers are missing and put them back. Then pick any 2 cards and say which number is greater and which is less. On a screen, a grown-up may type for you. On the printed page, a grown-up may write your words on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Pick 4 number cards from 0 to 20 without looking. Put them in order from least to greatest. Tell a grown-up the order. Do it 2 more times. On a screen, a grown-up may type for you. On the printed page, a grown-up may write your numbers on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-missing-1",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, blank, 2, 3, 4, 5, 6, 7, 8, 9, 10."
+      }
+    },
+    {
+      "id": "c-missing-2",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, blank, 3, 4, 5, 6, 7, 8, 9, 10."
+      }
+    },
+    {
+      "id": "c-missing-3",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, blank, 4, 5, 6, 7, 8, 9, 10."
+      }
+    },
+    {
+      "id": "c-missing-5",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, 4, blank, 6, 7, 8, 9, 10."
+      }
+    },
+    {
+      "id": "c-missing-6",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, 4, 5, blank, 7, 8, 9, 10."
+      }
+    },
+    {
+      "id": "c-missing-7",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, 4, 5, 6, blank, 8, 9, 10."
+      }
+    },
+    {
+      "id": "c-missing-9",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 0 to 10. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number. The labels are 0, 1, 2, 3, 4, 5, 6, 7, 8, blank, 10."
+      }
+    },
+    {
+      "id": "c-missing-11",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, blank, 12, 13, 14, 15, 16, 17, 18, 19, 20."
+      }
+    },
+    {
+      "id": "c-missing-12",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, blank, 13, 14, 15, 16, 17, 18, 19, 20."
+      }
+    },
+    {
+      "id": "c-missing-14",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, blank, 15, 16, 17, 18, 19, 20."
+      }
+    },
+    {
+      "id": "c-missing-15",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, 14, blank, 16, 17, 18, 19, 20."
+      }
+    },
+    {
+      "id": "c-missing-16",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, 14, 15, blank, 17, 18, 19, 20."
+      }
+    },
+    {
+      "id": "c-missing-17",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, 14, 15, 16, blank, 18, 19, 20."
+      }
+    },
+    {
+      "id": "c-missing-18",
+      "type": "number-entry",
+      "prompt": "Look at the number line from 10 to 20. One number is missing. What number is missing?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number. The labels are 10, 11, 12, 13, 14, 15, 16, 17, blank, 19, 20."
+      }
+    },
+    {
+      "id": "c-compare-2-7",
+      "type": "choose-one",
+      "prompt": "Find 2 and 7 on the number line. 2 is ___ 7.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-9-5",
+      "type": "choose-one",
+      "prompt": "Find 9 and 5 on the number line. 9 is ___ 5.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-4-4",
+      "type": "choose-one",
+      "prompt": "Find 4 and 4 on the number line. 4 is ___ 4.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-0-6",
+      "type": "choose-one",
+      "prompt": "Find 0 and 6 on the number line. 0 is ___ 6.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-10-3",
+      "type": "choose-one",
+      "prompt": "Find 10 and 3 on the number line. 10 is ___ 3.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-11-15",
+      "type": "choose-one",
+      "prompt": "Find 11 and 15 on the number line. 11 is ___ 15.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-19-13",
+      "type": "choose-one",
+      "prompt": "Find 19 and 13 on the number line. 19 is ___ 13.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-17-17",
+      "type": "choose-one",
+      "prompt": "Find 17 and 17 on the number line. 17 is ___ 17.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-12-20",
+      "type": "choose-one",
+      "prompt": "Find 12 and 20 on the number line. 12 is ___ 20.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-18-14",
+      "type": "choose-one",
+      "prompt": "Find 18 and 14 on the number line. 18 is ___ 14.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-8-13",
+      "type": "choose-one",
+      "prompt": "Find 8 and 13 on the number line. 8 is ___ 13.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 0 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-compare-16-7",
+      "type": "choose-one",
+      "prompt": "Find 16 and 7 on the number line. 16 is ___ 7.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Less than"
+          },
+          {
+            "id": "o2",
+            "label": "Equal to"
+          },
+          {
+            "id": "o3",
+            "label": "Greater than"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 0 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-5-1-9",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 5, 1 and 9 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1, 5, 9"
+          },
+          {
+            "id": "o2",
+            "label": "9, 5, 1"
+          },
+          {
+            "id": "o3",
+            "label": "1, 9, 5"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-8-3-6",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 8, 3 and 6 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8, 6, 3"
+          },
+          {
+            "id": "o2",
+            "label": "3, 6, 8"
+          },
+          {
+            "id": "o3",
+            "label": "3, 8, 6"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-4-10-0",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 4, 10 and 0 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "0, 10, 4"
+          },
+          {
+            "id": "o2",
+            "label": "10, 4, 0"
+          },
+          {
+            "id": "o3",
+            "label": "0, 4, 10"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "description": "A number line from 0 to 10, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-13-19-11",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 13, 19 and 11 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "11, 13, 19"
+          },
+          {
+            "id": "o2",
+            "label": "11, 19, 13"
+          },
+          {
+            "id": "o3",
+            "label": "19, 13, 11"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-20-14-16",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 20, 14 and 16 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "14, 20, 16"
+          },
+          {
+            "id": "o2",
+            "label": "14, 16, 20"
+          },
+          {
+            "id": "o3",
+            "label": "20, 16, 14"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-18-12-15",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 18, 12 and 15 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "18, 15, 12"
+          },
+          {
+            "id": "o2",
+            "label": "12, 18, 15"
+          },
+          {
+            "id": "o3",
+            "label": "12, 15, 18"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 10,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 10 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-6-15-9",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 6, 15 and 9 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6, 9, 15"
+          },
+          {
+            "id": "o2",
+            "label": "15, 9, 6"
+          },
+          {
+            "id": "o3",
+            "label": "6, 15, 9"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 0 to 20, with a mark at every number."
+      }
+    },
+    {
+      "id": "c-order-17-2-11",
+      "type": "choose-one",
+      "prompt": "Use the number line. Which list puts 17, 2 and 11 in order from least to greatest?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "2, 17, 11"
+          },
+          {
+            "id": "o2",
+            "label": "2, 11, 17"
+          },
+          {
+            "id": "o3",
+            "label": "17, 11, 2"
+          }
+        ]
+      },
+      "figure": {
+        "kind": "number-line",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "description": "A number line from 0 to 20, with a mark at every number."
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "missing-number": [
+      "c-missing-1",
+      "c-missing-2",
+      "c-missing-3",
+      "c-missing-5",
+      "c-missing-6",
+      "c-missing-7",
+      "c-missing-9",
+      "c-missing-11",
+      "c-missing-12",
+      "c-missing-14",
+      "c-missing-15",
+      "c-missing-16",
+      "c-missing-17",
+      "c-missing-18"
+    ],
+    "compare-on-line": [
+      "c-compare-2-7",
+      "c-compare-9-5",
+      "c-compare-4-4",
+      "c-compare-0-6",
+      "c-compare-10-3",
+      "c-compare-11-15",
+      "c-compare-19-13",
+      "c-compare-17-17",
+      "c-compare-12-20",
+      "c-compare-18-14",
+      "c-compare-8-13",
+      "c-compare-16-7"
+    ],
+    "order": [
+      "c-order-5-1-9",
+      "c-order-8-3-6",
+      "c-order-4-10-0",
+      "c-order-13-19-11",
+      "c-order-20-14-16",
+      "c-order-18-12-15",
+      "c-order-6-15-9",
+      "c-order-17-2-11"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "missing-number",
+          "count": 3
+        },
+        {
+          "pool": "compare-on-line",
+          "count": 3
+        },
+        {
+          "pool": "order",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "missing-number",
+          "count": 2
+        },
+        {
+          "pool": "compare-on-line",
+          "count": 1
+        },
+        {
+          "pool": "order",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

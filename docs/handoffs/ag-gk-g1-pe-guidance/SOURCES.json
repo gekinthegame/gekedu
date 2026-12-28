@@ -1,0 +1,576 @@
+{
+  "checked": "2026-12-27",
+  "author": "ag",
+  "tag": "[AG-SS]",
+  "task": "GK-G1-PE-GUIDANCE",
+  "status": "staged draft reference only; not installed into inputs/standards/, PLAN.md untouched, not parent-approved",
+  "pePolicyNote": "Per PLAN.md Step 3 & Step 8 and MARKETING_PLAN.md, PE has NO taught lessons, NO games, NO computer-graded quizzes, and NO mastery checks. It provides grade-level guidance and a parent activity log for the portfolio. All staged rows carry kind: \"hands-on\" and peMode: \"guidance-and-parent-log-only\".",
+  "stateObligationDisclaimer": "PE activity logging is NOT a claim that every state's PE or reporting obligations are satisfied. New York PE obligations and whether a parent log suffices remain UNVERIFIED (docs/PLAN_DECISIONS.md D10).",
+  "courses": [
+    {
+      "grade": 0,
+      "label": "Kindergarten",
+      "courseNumber": "5015020",
+      "courseTitle": "Physical Education - Grade Kindergarten",
+      "accessCourseNumber": "7715020",
+      "currentVersion": "2024 and beyond (current)",
+      "dateAdoptedOrRevised": "02/14",
+      "benchmarkCount": 40,
+      "livePrintStandardCount": 26,
+      "searchVerifiedIdPendingCount": 14,
+      "strands": {
+        "Movement Competency": 13,
+        "Cognitive Abilities": 8,
+        "Lifetime Fitness": 13,
+        "Responsible Behaviors and Values": 6
+      }
+    },
+    {
+      "grade": 1,
+      "label": "Grade 1",
+      "courseNumber": "5015030",
+      "courseTitle": "Physical Education - Grade 1",
+      "accessCourseNumber": "7715025",
+      "currentVersion": "2024 and beyond (current)",
+      "dateAdoptedOrRevised": "02/14",
+      "benchmarkCount": 43,
+      "livePrintStandardCount": 43,
+      "searchVerifiedIdPendingCount": 0,
+      "strands": {
+        "Movement Competency": 14,
+        "Cognitive Abilities": 9,
+        "Lifetime Fitness": 14,
+        "Responsible Behaviors and Values": 6
+      }
+    }
+  ],
+  "schemaCompatibility": {
+    "matchesGrade2PeFormat": "inputs/standards/standards.json (44 PE.2.* reference rows)",
+    "sharedKeys": [
+      "key",
+      "subject",
+      "subjectName",
+      "code",
+      "text",
+      "kind",
+      "strand",
+      "cluster",
+      "clarifications",
+      "examples",
+      "cpalmsId",
+      "cpalmsUrl"
+    ],
+    "addedSafetyKeys": [
+      "peMode",
+      "verification"
+    ],
+    "inputsStandardsTouched": false
+  },
+  "method": "Fetched 69 static CPALMS PrintStandard/<id> pages via concierge_browse on 2026-12-27 (PE.K.C.2.2..8, PE.K.L.3.1..7, PE.K.L.4.1..6, PE.K.R.5.1..3, PE.K.R.6.1..3, and ALL 43 PE.1.* benchmarks). Course print shell PrintCourse/5015020 returned empty JS shell, and the 14 remaining PE.K benchmarks (PE.K.M.1.1..13, PE.K.C.2.1) were outside the contiguous 77xx/79xx/80xx/81xx PrintStandard ID blocks; their texts were cross-checked via CPALMS/FLDOE indexed search results and their cpalmsId fields are honestly left null pending interactive browser lookup.",
+  "pendingInteractiveCpalmsIdLookup": [
+    "PE.K.M.1.1",
+    "PE.K.M.1.2",
+    "PE.K.M.1.3",
+    "PE.K.M.1.4",
+    "PE.K.M.1.5",
+    "PE.K.M.1.6",
+    "PE.K.M.1.7",
+    "PE.K.M.1.8",
+    "PE.K.M.1.9",
+    "PE.K.M.1.10",
+    "PE.K.M.1.11",
+    "PE.K.M.1.12",
+    "PE.K.M.1.13",
+    "PE.K.C.2.1"
+  ],
+  "wordingReviewNotes": [
+    "PE.K.M.1.10: CPALMS indexed search returned archived 2008 wording (\"clear beginning shape, at least one movement concept, and a clear ending shape\") alongside a 2014/district variant referencing \"beginning balance\". Confirm verbatim active text in Course #5015020 during interactive review.",
+    "Uncited web search drift rejected during authoring: an uncited summary misstated PE.K.M.1.4 (catching) and PE.K.M.1.6 (jump rope); both were corrected against direct cpalms.org/fldoe.org citations before saving.",
+    "PE.K.M.1.14 does not exist on CPALMS; Kindergarten Movement Competency ends at PE.K.M.1.13 (Grade 1 adds PE.1.M.1.14)."
+  ],
+  "liveVerifiedEntries": [
+    {
+      "code": "PE.K.C.2.2",
+      "cpalmsId": 7925,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7925",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7925",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.C.2.3",
+      "cpalmsId": 7926,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7926",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7926",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.C.2.4",
+      "cpalmsId": 7927,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7927",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7927",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.C.2.5",
+      "cpalmsId": 7928,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7928",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7928",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.C.2.6",
+      "cpalmsId": 7929,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7929",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7929",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.C.2.7",
+      "cpalmsId": 7930,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7930",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7930",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.C.2.8",
+      "cpalmsId": 7931,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7931",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7931",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.1",
+      "cpalmsId": 8041,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8041",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8041",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.2",
+      "cpalmsId": 8042,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8042",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8042",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.3",
+      "cpalmsId": 8043,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8043",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8043",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.4",
+      "cpalmsId": 8044,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8044",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8044",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.5",
+      "cpalmsId": 8045,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8045",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8045",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.6",
+      "cpalmsId": 8046,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8046",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8046",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.3.7",
+      "cpalmsId": 8047,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8047",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8047",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.4.1",
+      "cpalmsId": 8084,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8084",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8084",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.4.2",
+      "cpalmsId": 8085,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8085",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8085",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.4.3",
+      "cpalmsId": 8086,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8086",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8086",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.4.4",
+      "cpalmsId": 8087,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8087",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8087",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.4.5",
+      "cpalmsId": 8088,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8088",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8088",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.L.4.6",
+      "cpalmsId": 8089,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8089",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8089",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.R.5.1",
+      "cpalmsId": 8134,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8134",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8134",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.R.5.2",
+      "cpalmsId": 8135,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8135",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8135",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.R.5.3",
+      "cpalmsId": 8136,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8136",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8136",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.R.6.1",
+      "cpalmsId": 8153,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8153",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8153",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.R.6.2",
+      "cpalmsId": 8154,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8154",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8154",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.K.R.6.3",
+      "cpalmsId": 8155,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8155",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8155",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.1",
+      "cpalmsId": 7757,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7757",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7757",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.2",
+      "cpalmsId": 7758,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7758",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7758",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.3",
+      "cpalmsId": 7759,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7759",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7759",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.4",
+      "cpalmsId": 7760,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7760",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7760",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.5",
+      "cpalmsId": 7763,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7763",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7763",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.6",
+      "cpalmsId": 7765,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7765",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7765",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.7",
+      "cpalmsId": 7766,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7766",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7766",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.8",
+      "cpalmsId": 7770,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7770",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7770",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.9",
+      "cpalmsId": 7772,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7772",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7772",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.10",
+      "cpalmsId": 7774,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7774",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7774",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.11",
+      "cpalmsId": 7775,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7775",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7775",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.12",
+      "cpalmsId": 7777,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7777",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7777",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.13",
+      "cpalmsId": 7780,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7780",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7780",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.M.1.14",
+      "cpalmsId": 7782,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7782",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7782",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.1",
+      "cpalmsId": 7932,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7932",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7932",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.2",
+      "cpalmsId": 7933,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7933",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7933",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.3",
+      "cpalmsId": 7934,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7934",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7934",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.4",
+      "cpalmsId": 7935,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7935",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7935",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.5",
+      "cpalmsId": 7936,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7936",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7936",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.6",
+      "cpalmsId": 7937,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7937",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7937",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.7",
+      "cpalmsId": 7938,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7938",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7938",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.8",
+      "cpalmsId": 7939,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7939",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7939",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.C.2.9",
+      "cpalmsId": 7940,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/7940",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/7940",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.1",
+      "cpalmsId": 8048,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8048",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8048",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.2",
+      "cpalmsId": 8049,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8049",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8049",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.3",
+      "cpalmsId": 8050,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8050",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8050",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.4",
+      "cpalmsId": 8051,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8051",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8051",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.5",
+      "cpalmsId": 8052,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8052",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8052",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.6",
+      "cpalmsId": 8053,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8053",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8053",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.3.7",
+      "cpalmsId": 8054,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8054",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8054",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.1",
+      "cpalmsId": 8090,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8090",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8090",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.2",
+      "cpalmsId": 8091,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8091",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8091",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.3",
+      "cpalmsId": 8092,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8092",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8092",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.4",
+      "cpalmsId": 8093,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8093",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8093",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.5",
+      "cpalmsId": 8094,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8094",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8094",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.6",
+      "cpalmsId": 8095,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8095",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8095",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.L.4.7",
+      "cpalmsId": 8096,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8096",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8096",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.R.5.1",
+      "cpalmsId": 8137,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8137",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8137",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.R.5.2",
+      "cpalmsId": 8138,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8138",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8138",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.R.5.3",
+      "cpalmsId": 8139,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8139",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8139",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.R.6.1",
+      "cpalmsId": 8156,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8156",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8156",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.R.6.2",
+      "cpalmsId": 8157,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8157",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8157",
+      "status": "State Board Approved"
+    },
+    {
+      "code": "PE.1.R.6.3",
+      "cpalmsId": 8158,
+      "printUrl": "https://www.cpalms.org/PreviewStandard/PrintStandard/8158",
+      "previewUrl": "https://www.cpalms.org/PreviewStandard/Preview/8158",
+      "status": "State Board Approved"
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More &amp; 100 Less — Printable Student Worksheet (v1)</title>
+  <style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #E2E8F0;
+    color: #000000;
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.42;
+    font-size: 11pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+  }
+  .toolbar button, .toolbar a {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 2px solid #FFFFFF;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 18px auto;
+    background: #FFFFFF;
+    padding: 0.5in 0.55in;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+  }
+  .header-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 2.5px solid #000000;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .header-meta { flex: 1; font-family: system-ui, -apple-system, sans-serif; }
+  .eyebrow { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  h1 { font-size: 15pt; margin: 2px 0 4px 0; line-height: 1.18; }
+  .student-line { display: flex; gap: 18px; margin-top: 6px; font-size: 10pt; font-weight: 600; }
+  .student-line span { flex: 1; border-bottom: 1.5px solid #000000; padding-bottom: 2px; }
+  .section-box {
+    border: 1.8px solid #000000;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+  .section-allow-break { break-inside: auto; }
+  .section-tag {
+    display: inline-block;
+    border: 1.6px solid #000000;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+  h2 { font-family: system-ui, -apple-system, sans-serif; font-size: 12.5pt; margin: 2px 0 6px 0; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 9.8pt; margin-top: 6px; }
+  .example-card, .task-card {
+    border: 1.4px solid #000000;
+    border-radius: 7px;
+    padding: 9px 11px;
+    margin-top: 9px;
+    break-inside: avoid;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 10.2pt;
+    margin-bottom: 4px;
+  }
+  .badge-outline { border: 1.2px solid #000000; border-radius: 999px; padding: 1px 8px; font-size: 8pt; font-weight: 700; }
+  .hint-strip { border-left: 3px solid #000000; padding-left: 8px; margin: 5px 0; font-size: 9.6pt; font-style: italic; }
+  .write-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 9.8pt;
+    font-weight: 600;
+  }
+  .write-line {
+    flex: 1;
+    height: 27px;
+    border-bottom: 1.6px solid #000000;
+    position: relative;
+  }
+  .write-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 13px;
+    border-bottom: 1px dashed #94A3B8;
+  }
+  .compass-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 148px);
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    margin: 8px auto;
+    text-align: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .compass-box { border: 1.5px solid #000000; border-radius: 6px; padding: 5px 7px; font-size: 8.8pt; font-weight: 700; }
+  .compass-center { border: 2.4px solid #000000; font-size: 13pt; font-weight: 900; padding: 8px 6px; }
+  .chain-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 10pt;
+  }
+  .chain-blank { display: inline-block; min-width: 72px; height: 27px; border: 1.6px solid #000000; border-radius: 5px; }
+  .choice-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    margin-top: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10pt;
+  }
+  .choice-item { border: 1.4px solid #000000; border-radius: 6px; padding: 5px 9px; display: flex; align-items: center; gap: 8px; }
+  .square-check { width: 17px; height: 17px; border: 1.6px solid #000000; border-radius: 3px; flex-shrink: 0; }
+  .cutout-box { border: 2px dashed #000000; border-radius: 8px; padding: 8px 10px; margin-top: 12px; break-inside: avoid; }
+  @page { size: letter portrait; margin: 0.45in; }
+  @media print {
+    body { background: #FFFFFF; }
+    .no-print { display: none !important; }
+    .sheet { margin: 0; padding: 0; max-width: none; box-shadow: none; }
+  }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>INK-SAVER B&amp;W STUDENT WORKSHEET</strong> — grade-2/math/m1-l05@v1 (Zero Answers on Sheet)</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="student-comic-print.html" style="background:#FEF08A;">&#127912; Switch to Color Comic Edition</a>
+      <a href="parent-guide-print.html">Parent Guide &amp; Key</a>
+      <button type="button" onclick="window.print()">Print B&amp;W Student Sheet</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="header-banner">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 84" width="84" height="76" role="img" aria-label="Skybridge Skyscraper Crest in black and white line art">
+        <rect x="4" y="4" width="84" height="76" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2.4"/>
+        <rect x="28" y="18" width="36" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="2.2"/>
+        <line x1="46" y1="8" x2="46" y2="18" stroke="#000000" stroke-width="2.2"/>
+        <line x1="28" y1="32" x2="64" y2="32" stroke="#000000" stroke-width="1.6"/>
+        <line x1="28" y1="46" x2="64" y2="46" stroke="#000000" stroke-width="1.6"/>
+        <line x1="28" y1="60" x2="64" y2="60" stroke="#000000" stroke-width="1.6"/>
+        <path d="M15 48 L15 28 M11 33 L15 27 L19 33" fill="none" stroke="#000000" stroke-width="2"/>
+        <path d="M77 28 L77 48 M73 43 L77 49 L81 43" fill="none" stroke="#000000" stroke-width="2"/>
+      </svg>
+      <div class="header-meta">
+        <div class="eyebrow">Grade 2 Math · Map 1 Lesson M1-L05 · FL MA.2.NSO.2.2 (v1)</div>
+        <h1>Skybridge Skyscraper Climb: 10 More, 10 Less, 100 More &amp; 100 Less</h1>
+        <div class="student-line">
+          <span>Student Name: </span>
+          <span style="max-width:190px;">Date: </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section-box">
+      <div class="section-tag">Section 1 &amp; 2 · Goal, Vocabulary &amp; Mental-Math Rules</div>
+      <h2>Three Skyscraper Elevator Rules for &plusmn;10 and &plusmn;100</h2>
+      <p><strong>Goal:</strong> I can mentally identify the number that is <strong>10 more</strong>, <strong>10 less</strong>, <strong>100 more</strong>, and <strong>100 less</strong> than any given three-digit number.</p>
+      <div class="vocab-grid">
+        <div><strong>1. +100 / -100:</strong> Changes ONLY the hundreds digit! Tens and ones stay the same (<code>436 + 100 = 536</code>, <code>436 - 100 = 336</code>).</div>
+        <div><strong>2. +10 / -10:</strong> Adds or subtracts 1 ten. The ones digit NEVER changes (<code>436 + 10 = 446</code>, <code>436 - 10 = 426</code>).</div>
+        <div><strong>3. Crossing Up Across 90s:</strong> Read total tens! <code>294</code> has <strong>29 tens</strong> and 4 ones &rarr; +1 ten makes <strong>30 tens</strong> and 4 ones = <code>304</code>.</div>
+        <div><strong>4. Crossing Down Across 00s:</strong> Read total tens! <code>405</code> has <strong>40 tens</strong> and 5 ones &rarr; -1 ten makes <strong>39 tens</strong> and 5 ones = <code>395</code>.</div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-tag">Section 3 · Step-by-Step Worked Examples</div>
+      <div class="example-card">
+        <strong>Worked Example 1 (Compass Around 436):</strong> 100 more = <code>536</code> · 100 less = <code>336</code> · 10 more = <code>446</code> · 10 less = <code>426</code>.
+      </div>
+      <div class="example-card">
+        <strong>Worked Example 2 (Century Crossings):</strong> 10 more than <code>294</code> = <code>304</code> (29 tens &rarr; 30 tens) · 10 less than <code>405</code> = <code>395</code> (40 tens &rarr; 39 tens).
+      </div>
+      <div class="example-card">
+        <strong>Worked Example 3 (Step Chain):</strong> <code>382</code> &rarr; (+10) &rarr; <code>392</code> &rarr; (+10) &rarr; <code>402</code> &rarr; (+100) &rarr; <code>502</code> &rarr; (-10) &rarr; <code>492</code>.
+      </div>
+    </section>
+
+    <section class="section-box section-allow-break">
+      <div class="section-tag">Section 4 · Guided Practice (Fading Help)</div>
+      <h2>Try These With Clues</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #1: Complete the Four-Way Skyscraper Compass for <code>547</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="hint-strip">Clue: 547 has 5 hundreds, 4 tens, and 7 ones. Keep the 7 ones in all four boxes!</div>
+        <div class="compass-grid">
+          <div></div>
+          <div class="compass-box">&#9650; 100 MORE (+100)<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9664; 10 LESS (-10)<div class="write-line"></div></div>
+          <div class="compass-box compass-center">547</div>
+          <div class="compass-box">10 MORE (+10) &#9654;<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9660; 100 LESS (-100)<div class="write-line"></div></div>
+          <div></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #2: Century-Up Boost from <code>396</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="hint-strip">Clue: 396 has 39 tens and 6 ones. Adding 1 more ten makes 40 tens and 6 ones!</div>
+        <div class="write-row"><span>(a) 10 more than 396 =</span><div class="write-line"></div><span>(b) 100 more than 396 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #3: Century-Down Drop from <code>603</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="hint-strip">Clue: 603 has 60 tens and 3 ones. What is 1 ten less than 60 tens?</div>
+        <div class="write-row"><span>(a) 10 less than 603 =</span><div class="write-line"></div><span>(b) 100 less than 603 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>Guided #4: Follow the 3-Jump Chain from <code>275</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="chain-row">
+          <span>275</span><span>&mdash;(+100)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(+10)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(-100)&rarr;</span><span class="chain-blank"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-box section-allow-break">
+      <div class="section-tag">Section 5 · Independent Practice</div>
+      <h2>Solve All 8 Skyscraper Challenges</h2>
+
+      <div class="task-card">
+        <div class="task-head"><span>1. Complete the Four-Way Skyscraper Compass for <code>728</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="compass-grid">
+          <div></div>
+          <div class="compass-box">&#9650; 100 MORE (+100)<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9664; 10 LESS (-10)<div class="write-line"></div></div>
+          <div class="compass-box compass-center">728</div>
+          <div class="compass-box">10 MORE (+10) &#9654;<div class="write-line"></div></div>
+          <div></div>
+          <div class="compass-box">&#9660; 100 LESS (-100)<div class="write-line"></div></div>
+          <div></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>2. Century-Up Shifts</span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 10 more than 492 =</span><div class="write-line"></div><span>(b) 10 more than 799 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>3. Century-Down Shifts</span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 10 less than 508 =</span><div class="write-line"></div><span>(b) 10 less than 300 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>4. Bottom &amp; Summit Boundary Shifts</span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 100 less than 164 =</span><div class="write-line"></div><span>(b) 100 more than 900 =</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>5. Complete the 4-Jump Climb Chain Starting at <code>486</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="chain-row">
+          <span>486</span><span>&mdash;(+10)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(+10)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(+100)&rarr;</span><span class="chain-blank"></span>
+          <span>&mdash;(-10)&rarr;</span><span class="chain-blank"></span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>6. Write Which Jump Happened (<code>+10</code>, <code>-10</code>, <code>+100</code>, or <code>-100</code>)</span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>(a) 641 &rarr; 741 :</span><div class="write-line"></div><span>(b) 513 &rarr; 503 :</span><div class="write-line"></div></div>
+        <div class="write-row"><span>(c) 804 &rarr; 794 :</span><div class="write-line"></div><span>(d) 359 &rarr; 259 :</span><div class="write-line"></div></div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>7. Check ALL Clues That Equal <code>510</code></span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="choice-list">
+          <div class="choice-item"><span class="square-check"></span><span>A) 10 more than 500</span></div>
+          <div class="choice-item"><span class="square-check"></span><span>B) 100 less than 610</span></div>
+          <div class="choice-item"><span class="square-check"></span><span>C) 10 less than 520</span></div>
+          <div class="choice-item"><span class="square-check"></span><span>D) 100 more than 400</span></div>
+          <div class="choice-item"><span class="square-check"></span><span>E) 100 more than 410</span></div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-head"><span>8. Two-Step Rooftop Beacon: Start at <code>695</code>, Climb 10 More, Then Drop 100 Less</span><span class="badge-outline">MA.2.NSO.2.2</span></div>
+        <div class="write-row"><span>After Step 1 (10 more than 695):</span><div class="write-line"></div><span>Final Floor (100 less):</span><div class="write-line"></div></div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-tag">Section 6 · Apply, Explain &amp; Optional Riddle</div>
+      <h2>Spot the Mistake &amp; Explain</h2>
+      <p>Two helper drones tried to find <strong>10 more than <code>297</code></strong>. Drone A wrote <code>2,107</code> and Drone B wrote <code>207</code>. Write the true answer and explain using tens and hundreds why both drones are wrong.</p>
+      <div class="write-row"><span>True number that is 10 more than 297:</span><div class="write-line" style="max-width:160px;"></div></div>
+      <div class="write-row"><span>Explanation:</span><div class="write-line"></div></div>
+      <div class="write-row"><div class="write-line"></div></div>
+
+      <div class="cutout-box">
+        <strong>&#9733; Optional Rooftop Riddle:</strong> <em>"I am a 3-digit floor. 10 more than me is 504. What floor am I, and what is 100 more than me?"</em>
+        <div class="write-row"><span>Mystery Floor =</span><div class="write-line"></div><span>100 more than me =</span><div class="write-line"></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

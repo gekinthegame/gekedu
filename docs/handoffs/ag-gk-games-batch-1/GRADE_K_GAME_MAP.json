@@ -1,0 +1,630 @@
+{
+  "format": 1,
+  "title": "Grade K game map (GK-GAME-CONTROL-V1)",
+  "status": "Planning map using #3722 canonical six k-* automated-movement bundles. NOT an install, pin, or approval.",
+  "generated": "2026-12-23",
+  "aliasNote": "Historical #3561 aliases (k-meadow-hop-trail, k-bubble-pop-garden, k-dino-egg-hatch) in chatgpt-gk-ela-scope/ELA_GAME_PLANNING.json are superseded by #3722 canonical AG slugs (k-garden-seed-counter, k-story-train-station, k-skyline-star-sorter). Frozen ELA scope file stays untouched.",
+  "counts": {
+    "bundles": 6,
+    "mappedLessons": 76,
+    "bySubject": {
+      "math": 25,
+      "science": 19,
+      "ela": 32
+    },
+    "pendingScopes": [
+      "social-studies (chatgpt #3723)",
+      "computer-science (claude #3722)"
+    ]
+  },
+  "sources": {
+    "mathScope": {
+      "path": "docs/handoffs/claude-gk-math-scope-freeze-2/candidate/content/curriculum/grade-k/math-scope.json",
+      "sha256": "2cdef641e7ca999e4b76e3bf3ceb9426f868926680d62c6e55b206ac3621b3f8"
+    },
+    "scienceScope": {
+      "path": "docs/handoffs/claude-gk-science-scope/candidate/content/curriculum/grade-k/science-scope.json",
+      "sha256": "87c622dcab8dd75e6c71bdaaa18de973d64979278fe99a395ad9ddb982508fae"
+    },
+    "elaScopeRef": "chatgpt-gk-ela-scope (32 lessons M1-L01..M4-L08; Chad PASS #3572)"
+  },
+  "bundles": [
+    {
+      "bundleId": "k-garden-seed-counter",
+      "title": "Garden Seed Counter",
+      "owner": "ag",
+      "status": "staged-freeze-1-awaiting-chad-review",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": "1c87e7c61c92c7dbb61aee4be3ba144034c77017cb2823b7002581e9bdbe29bf"
+    },
+    {
+      "bundleId": "k-story-train-station",
+      "title": "Story Train Station",
+      "owner": "ag",
+      "status": "staged-freeze-1-awaiting-chad-review",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": "8bee9b2e6e1bfc9393d44b0805b93d2899c1fe93d8b92d0b12334cc26b88c598"
+    },
+    {
+      "bundleId": "k-skyline-star-sorter",
+      "title": "Skyline Star Sorter",
+      "owner": "ag",
+      "status": "staged-freeze-1-awaiting-chad-review",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": "7cf447aba46d3d9c91c3ae33937fc0710f746e2eae47d52b2f71ea3b4ec54248"
+    },
+    {
+      "bundleId": "k-train-car-builder",
+      "owner": "codex",
+      "status": "in-progress-codex-gk-games-batch-1",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": null
+    },
+    {
+      "bundleId": "k-reef-treasure-dive",
+      "owner": "codex",
+      "status": "in-progress-codex-gk-games-batch-1",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": null
+    },
+    {
+      "bundleId": "k-rocket-star-hop",
+      "owner": "codex",
+      "status": "in-progress-codex-gk-games-batch-1",
+      "itemTypes": [
+        "choose-one",
+        "number-entry"
+      ],
+      "manifestSha256": null
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "grade-k/math/m1-l01",
+      "scopeId": "M1-L01",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l02",
+      "scopeId": "M1-L02",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l03",
+      "scopeId": "M1-L03",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l04",
+      "scopeId": "M1-L04",
+      "map": 1,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l05",
+      "scopeId": "M1-L05",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m1-l06",
+      "scopeId": "M1-L06",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l01",
+      "scopeId": "M2-L01",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l02",
+      "scopeId": "M2-L02",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l03",
+      "scopeId": "M2-L03",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l04",
+      "scopeId": "M2-L04",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l05",
+      "scopeId": "M2-L05",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m2-l06",
+      "scopeId": "M2-L06",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l01",
+      "scopeId": "M3-L01",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l02",
+      "scopeId": "M3-L02",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l03",
+      "scopeId": "M3-L03",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l04",
+      "scopeId": "M3-L04",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l05",
+      "scopeId": "M3-L05",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l06",
+      "scopeId": "M3-L06",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m3-l07",
+      "scopeId": "M3-L07",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l01",
+      "scopeId": "M4-L01",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l02",
+      "scopeId": "M4-L02",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l03",
+      "scopeId": "M4-L03",
+      "map": 4,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l04",
+      "scopeId": "M4-L04",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l05",
+      "scopeId": "M4-L05",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/math/m4-l06",
+      "scopeId": "M4-L06",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l01",
+      "scopeId": "M1-L01",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l02",
+      "scopeId": "M1-L02",
+      "map": 1,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l03",
+      "scopeId": "M1-L03",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l04",
+      "scopeId": "M1-L04",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m1-l05",
+      "scopeId": "M1-L05",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l01",
+      "scopeId": "M2-L01",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l02",
+      "scopeId": "M2-L02",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l03",
+      "scopeId": "M2-L03",
+      "map": 2,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l04",
+      "scopeId": "M2-L04",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m2-l05",
+      "scopeId": "M2-L05",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l01",
+      "scopeId": "M3-L01",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l02",
+      "scopeId": "M3-L02",
+      "map": 3,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l03",
+      "scopeId": "M3-L03",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l04",
+      "scopeId": "M3-L04",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m3-l05",
+      "scopeId": "M3-L05",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l01",
+      "scopeId": "M4-L01",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l02",
+      "scopeId": "M4-L02",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l03",
+      "scopeId": "M4-L03",
+      "map": 4,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/science/m4-l04",
+      "scopeId": "M4-L04",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l01",
+      "scopeId": "M1-L01",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l02",
+      "scopeId": "M1-L02",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l03",
+      "scopeId": "M1-L03",
+      "map": 1,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l04",
+      "scopeId": "M1-L04",
+      "map": 1,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Audio or adult delivery required with text/spellings hidden through feedback and retries (#3572/#3723)."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l05",
+      "scopeId": "M1-L05",
+      "map": 1,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Audio or adult delivery required with text/spellings hidden through feedback and retries (#3572/#3723)."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l06",
+      "scopeId": "M1-L06",
+      "map": 1,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS. Audio or adult delivery required with text/spellings hidden through feedback and retries (#3572/#3723)."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l07",
+      "scopeId": "M1-L07",
+      "map": 1,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m1-l08",
+      "scopeId": "M1-L08",
+      "map": 1,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l01",
+      "scopeId": "M2-L01",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l02",
+      "scopeId": "M2-L02",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l03",
+      "scopeId": "M2-L03",
+      "map": 2,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l04",
+      "scopeId": "M2-L04",
+      "map": 2,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l05",
+      "scopeId": "M2-L05",
+      "map": 2,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l06",
+      "scopeId": "M2-L06",
+      "map": 2,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l07",
+      "scopeId": "M2-L07",
+      "map": 2,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m2-l08",
+      "scopeId": "M2-L08",
+      "map": 2,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l01",
+      "scopeId": "M3-L01",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l02",
+      "scopeId": "M3-L02",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l03",
+      "scopeId": "M3-L03",
+      "map": 3,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l04",
+      "scopeId": "M3-L04",
+      "map": 3,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l05",
+      "scopeId": "M3-L05",
+      "map": 3,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l06",
+      "scopeId": "M3-L06",
+      "map": 3,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l07",
+      "scopeId": "M3-L07",
+      "map": 3,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m3-l08",
+      "scopeId": "M3-L08",
+      "map": 3,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l01",
+      "scopeId": "M4-L01",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l02",
+      "scopeId": "M4-L02",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l03",
+      "scopeId": "M4-L03",
+      "map": 4,
+      "bundleId": "k-skyline-star-sorter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l04",
+      "scopeId": "M4-L04",
+      "map": 4,
+      "bundleId": "k-train-car-builder",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l05",
+      "scopeId": "M4-L05",
+      "map": 4,
+      "bundleId": "k-reef-treasure-dive",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l06",
+      "scopeId": "M4-L06",
+      "map": 4,
+      "bundleId": "k-rocket-star-hop",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l07",
+      "scopeId": "M4-L07",
+      "map": 4,
+      "bundleId": "k-garden-seed-counter",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    },
+    {
+      "lessonId": "grade-k/ela/m4-l08",
+      "scopeId": "M4-L08",
+      "map": 4,
+      "bundleId": "k-story-train-station",
+      "note": "GK-GAME-CONTROL-V1 automated-movement bundle (#3722 canonical slugs). Pin manifestSha256 only after Chad PASS."
+    }
+  ]
+}

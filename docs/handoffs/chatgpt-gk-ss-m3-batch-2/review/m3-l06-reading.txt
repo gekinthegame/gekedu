@@ -1,0 +1,405 @@
+READING SHEET   grade-k/social-studies/m3-l06 version 1   "Games Then and Now"
+folder identity (SHA-256): 8a218b00eb64cb0266ebdc35a2dde53ddc1063afe035541d5a121c914858b29e
+standard: social-studies/SS.K.A.2.1   Compare children and families of today with those in the past.
+game: none (a worksheet and check lesson)
+This sheet lists. It does not judge whether a question makes sense or teaches; that is for the people who read it.
+
+WHAT WAS READ
+  questions by type: choose-one 34, written 1
+  worksheet guided: 4 (choose-one 4)
+  worksheet independent: 6 (choose-one 6)
+  worksheet apply: 1 (written 1)
+  check mastery: asks 8 of 24 (choose-one 24)
+  check review: asks 5 of 24 (choose-one 24)
+
+TEACHING BLOCKS
+  goal / goal-1 [text]: Nora looks at two game scenes. I can tell how children and families then and now can be alike and different.
+  goal / goal-2 [text]: A source is a clue we can use. Our first scene comes from a real old photo. Our second is a made-up example of today.
+  teach / teach-1 [text]: A picture in a magazine in 1934 shows a father with two children at a checkerboard. They are looking at the pieces together.
+  teach / teach-2 [text]: Imagine a child and an aunt playing a matching game with paper cards today. Look for something true in both scenes. Then find something different.
+  worked / worked-1 [step]: In both scenes a child and a grown-up spend time together with a game. The first scene uses a board. The second uses cards.
+  worked / worked-2 [step]: The picture cannot tell us about every family long ago. People can still play checkers now. A made-up story cannot prove what a real family does.
+
+EVERY QUESTION A CHILD COULD MEET
+g1   [choose-one]
+  prompt: What did the 1934 family have in the picture?
+  hint: Find the old scene.
+  data: {"options":[{"id":"o1","label":"a tablet"},{"id":"o2","label":"a checkerboard"},{"id":"o3","label":"a kite"}]}
+  answer rule: a checkerboard
+  explanation: The photograph shows the board.
+  used in: worksheet guided 1
+
+g2   [choose-one]
+  prompt: In today’s made-up scene what did the child use?
+  hint: Listen for today.
+  data: {"options":[{"id":"o1","label":"a ball"},{"id":"o2","label":"a train"},{"id":"o3","label":"paper cards"}]}
+  answer rule: paper cards
+  explanation: The story describes a card game.
+  used in: worksheet guided 2
+
+g3   [choose-one]
+  prompt: Who is with a grown-up in both scenes?
+  hint: Try it in both.
+  data: {"options":[{"id":"o1","label":"a child"},{"id":"o2","label":"only a pet"},{"id":"o3","label":"only an adult"}]}
+  answer rule: a child
+  explanation: Both scenes include a child.
+  used in: worksheet guided 3
+
+g4   [choose-one]
+  prompt: What is different about the games?
+  hint: Compare game pieces.
+  data: {"options":[{"id":"o1","label":"both use cards"},{"id":"o2","label":"board or cards"},{"id":"o3","label":"both use a board"}]}
+  answer rule: board or cards
+  explanation: The game materials differ.
+  used in: worksheet guided 4
+
+i1   [choose-one]
+  prompt: Which is the source for the past scene?
+  data: {"options":[{"id":"o1","label":"a future plan"},{"id":"o2","label":"a guess"},{"id":"o3","label":"a photograph"}]}
+  answer rule: a photograph
+  explanation: The old picture gives a clue.
+  used in: worksheet independent 1
+
+i2   [choose-one]
+  prompt: Can we tell how every family played from one photo?
+  data: {"options":[{"id":"o1","label":"no"},{"id":"o2","label":"only at night"},{"id":"o3","label":"yes"}]}
+  answer rule: no
+  explanation: One photo shows only one example.
+  used in: worksheet independent 2
+
+i3   [choose-one]
+  prompt: Which is the made-up example?
+  data: {"options":[{"id":"o1","label":"both photos"},{"id":"o2","label":"the 1934 photo"},{"id":"o3","label":"the card game today"}]}
+  answer rule: the card game today
+  explanation: We imagined the present game.
+  used in: worksheet independent 3
+
+i4   [choose-one]
+  prompt: Which comparison uses both scenes?
+  data: {"options":[{"id":"o1","label":"only the father"},{"id":"o2","label":"father there and aunt here"},{"id":"o3","label":"only the aunt"}]}
+  answer rule: father there and aunt here
+  explanation: It compares the adults in both.
+  used in: worksheet independent 4
+
+i5   [choose-one]
+  prompt: Could a family play checkers today?
+  data: {"options":[{"id":"o1","label":"yes"},{"id":"o2","label":"only in 1934"},{"id":"o3","label":"never"}]}
+  answer rule: yes
+  explanation: Games can continue across time.
+  used in: worksheet independent 5
+
+i6   [choose-one]
+  prompt: Which is a careful claim?
+  data: {"options":[{"id":"o1","label":"these families played games"},{"id":"o2","label":"nobody plays now"},{"id":"o3","label":"all games used boards"}]}
+  answer rule: these families played games
+  explanation: Stay with these examples.
+  used in: worksheet independent 6
+
+show   [written]
+  prompt: Compare the two game scenes. Give one way the children and adults are alike and one difference. A helper can write.
+  answer: never marked; the parent reviews the child's words
+  the parent looks for: States a similarity supported by both scenes.
+  the parent looks for: Contrasts one detail from each without a claim about all families.
+  sample: Children spend time with grown-ups in both. The father and children have a board. The child and aunt have cards.
+  used in: worksheet apply 1
+
+check-compare-1   [choose-one]
+  prompt: A family uses a rope to play now. A family used a ball to play long ago. What appears in the later scene?
+  data: {"options":[{"id":"o1","label":"a ball"},{"id":"o2","label":"both things"},{"id":"o3","label":"a rope"}]}
+  answer rule: a rope
+  explanation: The later pair uses a rope.
+  used in: pool compare
+
+check-compare-2   [choose-one]
+  prompt: A family uses a pencil to draw now. A family used chalk to draw long ago. What appears in the later scene?
+  data: {"options":[{"id":"o1","label":"a pencil"},{"id":"o2","label":"both things"},{"id":"o3","label":"chalk"}]}
+  answer rule: a pencil
+  explanation: The later pair uses a pencil.
+  used in: pool compare
+
+check-compare-3   [choose-one]
+  prompt: A family uses a tablet to read now. A family used a book to read long ago. What appears in the earlier scene?
+  data: {"options":[{"id":"o1","label":"both things"},{"id":"o2","label":"a tablet"},{"id":"o3","label":"a book"}]}
+  answer rule: a book
+  explanation: The earlier pair used a book.
+  used in: pool compare
+
+check-compare-4   [choose-one]
+  prompt: A family used chalk to draw long ago. A family uses a pencil to draw now. What appears in the earlier scene?
+  data: {"options":[{"id":"o1","label":"a pencil"},{"id":"o2","label":"chalk"},{"id":"o3","label":"both things"}]}
+  answer rule: chalk
+  explanation: The earlier pair used chalk.
+  used in: pool compare
+
+check-compare-5   [choose-one]
+  prompt: A family uses a bus to travel now. A family used a wagon to travel long ago. What belongs on a list that includes one item from each scene?
+  data: {"options":[{"id":"o1","label":"both things"},{"id":"o2","label":"a bus"},{"id":"o3","label":"a wagon"}]}
+  answer rule: both things
+  explanation: The two scenes give us a wagon and a bus.
+  used in: pool compare
+
+check-compare-6   [choose-one]
+  prompt: A family used a wagon to travel long ago. A family uses a bus to travel now. What appears in the later scene?
+  data: {"options":[{"id":"o1","label":"a wagon"},{"id":"o2","label":"a bus"},{"id":"o3","label":"both things"}]}
+  answer rule: a bus
+  explanation: The later pair uses a bus.
+  used in: pool compare
+
+check-compare-7   [choose-one]
+  prompt: A family used chalk to draw long ago. A family uses a pencil to draw now. What belongs on a list that includes one item from each scene?
+  data: {"options":[{"id":"o1","label":"chalk"},{"id":"o2","label":"a pencil"},{"id":"o3","label":"both things"}]}
+  answer rule: both things
+  explanation: The two scenes give us chalk and a pencil.
+  used in: pool compare
+
+check-compare-8   [choose-one]
+  prompt: A family uses a tablet to read now. A family used a book to read long ago. What belongs on a list that includes one item from each scene?
+  data: {"options":[{"id":"o1","label":"a tablet"},{"id":"o2","label":"a book"},{"id":"o3","label":"both things"}]}
+  answer rule: both things
+  explanation: The two scenes give us a book and a tablet.
+  used in: pool compare
+
+check-compare-9   [choose-one]
+  prompt: A family used a ball to play long ago. A family uses a rope to play now. What appears in the earlier scene?
+  data: {"options":[{"id":"o1","label":"both things"},{"id":"o2","label":"a ball"},{"id":"o3","label":"a rope"}]}
+  answer rule: a ball
+  explanation: The earlier pair used a ball.
+  used in: pool compare
+
+check-compare-10   [choose-one]
+  prompt: A family uses a bus to travel now. A family used a wagon to travel long ago. What appears in the earlier scene?
+  data: {"options":[{"id":"o1","label":"a wagon"},{"id":"o2","label":"both things"},{"id":"o3","label":"a bus"}]}
+  answer rule: a wagon
+  explanation: The earlier pair used a wagon.
+  used in: pool compare
+
+check-compare-11   [choose-one]
+  prompt: A family used a ball to play long ago. A family uses a rope to play now. What belongs on a list that includes one item from each scene?
+  data: {"options":[{"id":"o1","label":"a ball"},{"id":"o2","label":"both things"},{"id":"o3","label":"a rope"}]}
+  answer rule: both things
+  explanation: The two scenes give us a ball and a rope.
+  used in: pool compare
+
+check-compare-12   [choose-one]
+  prompt: A family used a book to read long ago. A family uses a tablet to read now. What appears in the later scene?
+  data: {"options":[{"id":"o1","label":"a tablet"},{"id":"o2","label":"both things"},{"id":"o3","label":"a book"}]}
+  answer rule: a tablet
+  explanation: The later pair uses a tablet.
+  used in: pool compare
+
+check-limits-1   [choose-one]
+  prompt: Past scene. A child and an adult eat bread. Today a child and adult eat rice. Where do we see bread?
+  data: {"options":[{"id":"o1","label":"both scenes"},{"id":"o2","label":"the later scene only"},{"id":"o3","label":"the earlier scene only"}]}
+  answer rule: the earlier scene only
+  explanation: Bread appears in the older scene.
+  used in: pool limits
+
+check-limits-2   [choose-one]
+  prompt: Past scene. A child and an adult paint with a sponge. Today a child and adult paint with a brush. Where do we see a child and an adult together?
+  data: {"options":[{"id":"o1","label":"the later scene only"},{"id":"o2","label":"both scenes"},{"id":"o3","label":"the earlier scene only"}]}
+  answer rule: both scenes
+  explanation: Both scenes show a child and an adult.
+  used in: pool limits
+
+check-limits-3   [choose-one]
+  prompt: Past scene. A child and an adult eat bread. Today a child and adult eat rice. Where do we see a child and an adult together?
+  data: {"options":[{"id":"o1","label":"the earlier scene only"},{"id":"o2","label":"both scenes"},{"id":"o3","label":"the later scene only"}]}
+  answer rule: both scenes
+  explanation: Both scenes show a child and an adult.
+  used in: pool limits
+
+check-limits-4   [choose-one]
+  prompt: Today a child and adult plant peas. Past scene. A child and an adult plant beans. Where do we see beans?
+  data: {"options":[{"id":"o1","label":"the earlier scene only"},{"id":"o2","label":"the later scene only"},{"id":"o3","label":"both scenes"}]}
+  answer rule: the earlier scene only
+  explanation: Beans appears in the older scene.
+  used in: pool limits
+
+check-limits-5   [choose-one]
+  prompt: Past scene. A child and an adult plant beans. Today a child and adult plant peas. Where do we see peas?
+  data: {"options":[{"id":"o1","label":"both scenes"},{"id":"o2","label":"the later scene only"},{"id":"o3","label":"the earlier scene only"}]}
+  answer rule: the later scene only
+  explanation: Peas appears in the newer scene.
+  used in: pool limits
+
+check-limits-6   [choose-one]
+  prompt: Today a child and adult play with a board game. Past scene. A child and an adult play with a puzzle. Where do we see a puzzle?
+  data: {"options":[{"id":"o1","label":"the later scene only"},{"id":"o2","label":"both scenes"},{"id":"o3","label":"the earlier scene only"}]}
+  answer rule: the earlier scene only
+  explanation: A puzzle appears in the older scene.
+  used in: pool limits
+
+check-limits-7   [choose-one]
+  prompt: Today a child and adult plant peas. Past scene. A child and an adult plant beans. Where do we see a child and an adult together?
+  data: {"options":[{"id":"o1","label":"both scenes"},{"id":"o2","label":"the earlier scene only"},{"id":"o3","label":"the later scene only"}]}
+  answer rule: both scenes
+  explanation: Both scenes show a child and an adult.
+  used in: pool limits
+
+check-limits-8   [choose-one]
+  prompt: Today a child and adult play with a board game. Past scene. A child and an adult play with a puzzle. Where do we see a child and an adult together?
+  data: {"options":[{"id":"o1","label":"the later scene only"},{"id":"o2","label":"the earlier scene only"},{"id":"o3","label":"both scenes"}]}
+  answer rule: both scenes
+  explanation: Both scenes show a child and an adult.
+  used in: pool limits
+
+check-limits-9   [choose-one]
+  prompt: Today a child and adult paint with a brush. Past scene. A child and an adult paint with a sponge. Where do we see a brush?
+  data: {"options":[{"id":"o1","label":"the later scene only"},{"id":"o2","label":"the earlier scene only"},{"id":"o3","label":"both scenes"}]}
+  answer rule: the later scene only
+  explanation: A brush appears in the newer scene.
+  used in: pool limits
+
+check-limits-10   [choose-one]
+  prompt: Past scene. A child and an adult paint with a sponge. Today a child and adult paint with a brush. Where do we see a sponge?
+  data: {"options":[{"id":"o1","label":"the earlier scene only"},{"id":"o2","label":"both scenes"},{"id":"o3","label":"the later scene only"}]}
+  answer rule: the earlier scene only
+  explanation: A sponge appears in the older scene.
+  used in: pool limits
+
+check-limits-11   [choose-one]
+  prompt: Past scene. A child and an adult play with a puzzle. Today a child and adult play with a board game. Where do we see a board game?
+  data: {"options":[{"id":"o1","label":"the earlier scene only"},{"id":"o2","label":"the later scene only"},{"id":"o3","label":"both scenes"}]}
+  answer rule: the later scene only
+  explanation: A board game appears in the newer scene.
+  used in: pool limits
+
+check-limits-12   [choose-one]
+  prompt: Today a child and adult eat rice. Past scene. A child and an adult eat bread. Where do we see rice?
+  data: {"options":[{"id":"o1","label":"the earlier scene only"},{"id":"o2","label":"both scenes"},{"id":"o3","label":"the later scene only"}]}
+  answer rule: the later scene only
+  explanation: Rice appears in the newer scene.
+  used in: pool limits
+
+POOLS
+  compare (12): check-compare-1, check-compare-2, check-compare-3, check-compare-4, check-compare-5, check-compare-6, check-compare-7, check-compare-8, check-compare-9, check-compare-10, check-compare-11, check-compare-12
+  limits (12): check-limits-1, check-limits-2, check-limits-3, check-limits-4, check-limits-5, check-limits-6, check-limits-7, check-limits-8, check-limits-9, check-limits-10, check-limits-11, check-limits-12
+
+STAGES AND CHECKS
+  check mastery: asks 8 of 24, pass mark 75%   [4 from pool compare | 4 from pool limits]
+  check review: asks 5 of 24, pass mark 80%   [2 from pool compare | 3 from pool limits]
+
+TO READ IN CONTEXT (advisory, never a refusal)
+  check-compare-1: the prompt contains an accepted answer (a rope)
+  check-compare-2: the prompt contains an accepted answer (a pencil)
+  check-compare-3: the prompt contains an accepted answer (a book)
+  check-compare-4: the prompt contains an accepted answer (chalk)
+  check-compare-6: the prompt contains an accepted answer (a bus)
+  check-compare-9: the prompt contains an accepted answer (a ball)
+  check-compare-10: the prompt contains an accepted answer (a wagon)
+  check-compare-12: the prompt contains an accepted answer (a tablet)
+
+PRINT TEXT THAT NO RULE COMPARES (titles, name lines, decoration)
+  print/student.html:
+    Games Then and Now (student sheet, version 1)
+    Kindergarten Social Studies · Map 3, lesson 6 · Florida SS.K.A.2.1
+    Games Then and Now
+    Name:
+    Date:
+    Section 1 · Goal and preparation
+    Section 2 · Learn the idea
+    Section 3 · Worked examples
+    Section 4 · Guided practice (the hints get smaller)
+    Hint:
+    Hint:
+    Hint:
+    Hint:
+    Section 5 · Practice on your own
+    Section 6 · Apply and explain
+    Use these lines or extra paper. A helper can record your answer.
+  print/parent-guide.html:
+    Games Then and Now (parent guide and answer key, version 1)
+    [alt] Cozy detective desk with brass magnifying glass, stacks of storybooks, and clue notebook on the left beside calm sky.
+    Parent guide · keep this separate from the student sheet
+    Games Then and Now
+    Kindergarten Social Studies · Map 3, lesson 6 · Florida SS.K.A.2.1 · version 1
+    This lesson at a glance
+    Time:
+    Work for 5 to 8 minutes at a time. Pause as needed and return over several short visits.
+    Worksheet questions:
+    Guided practice: 4
+    On your own: 6
+    Apply and explain: 1
+    Mastery check
+    : 8 questions. Passing is 6 right (75%).
+    [aria-label] 6 of 8 questions shaded: the number right needed to pass.
+    Review check
+    : 5 questions. Passing is 4 right (80%).
+    [aria-label] 4 of 5 questions shaded: the number right needed to pass.
+    The choices sample the skill. Check the activity separately before recording it as demonstrated.
+    Mastery takes 6 of 8. Review takes 4 of 5. Use fresh examples for coaching after a check.
+    Record the demonstration separately. Note help given and revisit missing evidence. A choice score alone cannot establish the performance.
+    The checks use different questions from the worksheet and have no hints, so they show what your child can do alone.
+    How to teach this lesson without the game
+    1
+    Use the sourced checkerboard photo or its description and observe a present-day game with a child and trusted adult if available. No names, images or family disclosures needed. Check pairs in the questions are imaginary.
+    2
+    Read each option in the same tone. Allow pointing, speech or a familiar way to signal a choice. Keep the guide and answer key private.
+    Mistakes to watch for
+    Assumes everyone did the same thing.
+    Try this:
+    How many families can this picture show us?
+    Thinks an old game vanished.
+    Try this:
+    Could someone play that game now?
+    Look closely at play
+    1
+    Use paired sources to give one similarity and one difference for children and families then and now. Avoid claims about every family.
+    2
+    Compare the 1934 photograph with a real current game observation. Point to a clue in each. If only invented scenes are available, keep the real comparison open.
+    Checklist:
+    mark each one yes, almost or not yet.
+    Common ground:
+    Explains one way children and adults in both examples are alike.
+    First try:
+    Fresh try:
+    Difference:
+    Gives a supported contrast and limits it to those examples.
+    First try:
+    Fresh try:
+    Try again with:
+    Answer key
+    Guided practice 1
+    What did the 1934 family have in the picture?
+    The choice to pick
+    Why:
+    Guided practice 2
+    In today’s made-up scene what did the child use?
+    The choice to pick
+    Why:
+    Guided practice 3
+    Who is with a grown-up in both scenes?
+    The choice to pick
+    Why:
+    Guided practice 4
+    What is different about the games?
+    The choice to pick
+    Why:
+    On your own 1
+    Which is the source for the past scene?
+    The choice to pick
+    Why:
+    On your own 2
+    Can we tell how every family played from one photo?
+    The choice to pick
+    Why:
+    On your own 3
+    Which is the made-up example?
+    The choice to pick
+    Why:
+    On your own 4
+    Which comparison uses both scenes?
+    The choice to pick
+    Why:
+    On your own 5
+    Could a family play checkers today?
+    The choice to pick
+    Why:
+    On your own 6
+    Which is a careful claim?
+    The choice to pick
+    Why:
+    Apply and explain 1
+    Compare the two game scenes. Give one way the children and adults are alike and one difference. A helper can write.
+    What to look for in the explanation:
+    A strong answer could say:

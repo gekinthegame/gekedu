@@ -1,0 +1,519 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m3-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 3,
+  "position": 5,
+  "title": "Reef Shop Bills: Counting One, Five and Ten Dollar Bills to $100",
+  "skillId": "g1.math.m.count_bills",
+  "standard": "math/MA.1.M.2.3",
+  "prerequisites": [
+    "math/MA.1.M.2.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.3.1"
+  ],
+  "theme": {
+    "themeId": "ocean-explorers",
+    "version": 1,
+    "manifestSha256": "71eb5d3c54a4eb0e7a767b0af2aacae714061e3fefe5e141aa8b92e50e413798"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Bigger things at the reef shop, like snorkels and fins, are paid for with dollar bills. Marina counts the bills to see how many dollars a customer paid."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can name one, five and ten dollar bills and find the value of a group of them up to $100, writing it with the $ symbol."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count by 10s, 5s and 1s.",
+          "You have counted coins with the ¢ symbol.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Dollar bill",
+        "meaning": "Paper money. A one-dollar bill is worth $1."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Dollar sign",
+        "meaning": "The $ symbol. It goes before the number: $5 means five dollars."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Marina's Bill Counting Steps"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Find the number in the corners of each bill: 1, 5 or 10.",
+          "Sort the bills: tens, then fives, then ones.",
+          "Count the tens by 10s, count on the fives by 5s, then the ones by 1s.",
+          "Write the total with the $ symbol in front."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Every bill shows its value in its corners. A one-dollar bill shows 1, a five-dollar bill shows 5 and a ten-dollar bill shows 10. The bills are about the same size, so the number tells you which bill it is."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Ten-dollar bills are like tens and one-dollar bills are like ones: 3 ten-dollar bills and 4 one-dollar bills are $34."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. 2 ten-dollar bills, 1 five-dollar bill and 2 one-dollar bills: $10, $20, then $25, then $26, $27. That is $27."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Cents and dollars use different signs. The ¢ sign goes after the number, 25¢. The $ sign goes before the number, $25."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. 10 ten-dollar bills are $100. Grade 1 groups of bills stay at $100 or less."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: A customer pays for fins with 4 ten-dollar bills and 3 five-dollar bills."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Count the tens: $10, $20, $30, $40."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Count on the fives: $45, $50, $55. The customer paid $55."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: 5 one-dollar bills and 1 ten-dollar bill."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Sort: the ten first. $10."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Count on the ones: $11, $12, $13, $14, $15. That is $15."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Marina has 3 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count by 10s."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Marina has 2 five-dollar bills and 4 one-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count the fives by 5s, then count on the ones."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Which shows twelve dollars the right way?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "12$"
+          },
+          {
+            "id": "o2",
+            "label": "$12"
+          },
+          {
+            "id": "o3",
+            "label": "12¢"
+          }
+        ]
+      },
+      "hint": "The dollar sign comes first."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Marina has 7 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Marina has 1 ten-dollar bill, 1 five-dollar bill and 3 one-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Marina has 4 ten-dollar bills and 2 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Marina has 5 one-dollar bills and 2 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Marina has 10 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 ten-dollar bill and 6 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which bill shows the number 5 in its corners?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one-dollar bill"
+          },
+          {
+            "id": "o2",
+            "label": "five-dollar bill"
+          },
+          {
+            "id": "o3",
+            "label": "ten-dollar bill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Which is worth more: 1 ten-dollar bill or 8 one-dollar bills?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 ten-dollar bill"
+          },
+          {
+            "id": "o2",
+            "label": "8 one-dollar bills"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use play money or bills you draw: one-dollar, five-dollar and ten-dollar bills. A grown-up hands you a mixed group worth $100 or less. Name each kind of bill, sort them, count out loud and tell the total with the $ symbol. Then make a group worth $36 yourself. On a screen, a grown-up may type for you. On the printed page, write each total.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Marina has $20 in bills. Find two different groups of bills she could have. On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-two-01",
+      "type": "number-entry",
+      "prompt": "A customer pays with 6 one-dollar bills and 3 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-02",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 five-dollar bill and 5 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-03",
+      "type": "number-entry",
+      "prompt": "A customer pays with 7 one-dollar bills and 2 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-04",
+      "type": "number-entry",
+      "prompt": "A customer pays with 6 ten-dollar bills and 2 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-05",
+      "type": "number-entry",
+      "prompt": "A customer pays with 9 one-dollar bills and 1 ten-dollar bill. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-06",
+      "type": "number-entry",
+      "prompt": "A customer pays with 4 five-dollar bills and 3 one-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-07",
+      "type": "number-entry",
+      "prompt": "A customer pays with 8 ten-dollar bills and 1 five-dollar bill. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-08",
+      "type": "number-entry",
+      "prompt": "A customer pays with 7 ten-dollar bills and 4 one-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-09",
+      "type": "number-entry",
+      "prompt": "A customer pays with 8 one-dollar bills and 3 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-two-10",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 five-dollar bills and 9 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "c-thr-01",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 one-dollar bill, 1 five-dollar bill and 1 ten-dollar bill. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-02",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 five-dollar bill, 3 one-dollar bills and 2 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-03",
+      "type": "number-entry",
+      "prompt": "A customer pays with 3 ten-dollar bills, 1 one-dollar bill and 2 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-04",
+      "type": "number-entry",
+      "prompt": "A customer pays with 4 ten-dollar bills, 1 five-dollar bill and 4 one-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-05",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 one-dollar bills, 3 five-dollar bills and 5 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-06",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 five-dollar bill, 6 one-dollar bills and 6 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-07",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 ten-dollar bill, 2 one-dollar bills and 4 five-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-08",
+      "type": "number-entry",
+      "prompt": "A customer pays with 2 ten-dollar bills, 3 five-dollar bills and 5 one-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-09",
+      "type": "number-entry",
+      "prompt": "A customer pays with 3 one-dollar bills, 2 five-dollar bills and 7 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-thr-10",
+      "type": "number-entry",
+      "prompt": "A customer pays with 1 five-dollar bill, 5 one-dollar bills and 8 ten-dollar bills. How many dollars is that?",
+      "data": {
+        "maxDigits": 2
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "bills-two-kinds": [
+      "c-two-01",
+      "c-two-02",
+      "c-two-03",
+      "c-two-04",
+      "c-two-05",
+      "c-two-06",
+      "c-two-07",
+      "c-two-08",
+      "c-two-09",
+      "c-two-10"
+    ],
+    "bills-three-kinds": [
+      "c-thr-01",
+      "c-thr-02",
+      "c-thr-03",
+      "c-thr-04",
+      "c-thr-05",
+      "c-thr-06",
+      "c-thr-07",
+      "c-thr-08",
+      "c-thr-09",
+      "c-thr-10"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "bills-two-kinds",
+          "count": 4
+        },
+        {
+          "pool": "bills-three-kinds",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "bills-two-kinds",
+          "count": 2
+        },
+        {
+          "pool": "bills-three-kinds",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

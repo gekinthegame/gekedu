@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gekeducation.local/schemas/pe-parent-activity-log/v1",
+  "title": "GEK PE Parent Activity Log Entry (Step 8 Portfolio Export Draft)",
+  "description": "Draft schema for parent-entered Kindergarten and Grade 1 Physical Education activity log records exported in Step 8 portfolio archives. Guidance and logging only — NOT a mastery check, grade, or claim that every state's PE obligations are met (D10 New York remains unverified).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "entryId",
+    "learnerGrade",
+    "activityDate",
+    "category",
+    "activityTitle",
+    "durationMinutes",
+    "intensity",
+    "setting",
+    "equipment",
+    "adultSupervised",
+    "benchmarkCodes",
+    "parentConfirmed",
+    "recordedAt",
+    "recordState"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "learnerGrade": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "0 = Kindergarten, 1 = Grade 1. Extensible to 2-5 in future versions."
+    },
+    "activityDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Calendar date the activity occurred (YYYY-MM-DD)."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "locomotor-gross-motor",
+        "manipulative-ball-skills",
+        "balance-rolling-weight-transfer",
+        "creative-movement-dance",
+        "water-safety-and-skills",
+        "home-and-roadway-safety",
+        "active-play-cardio-fitness",
+        "flexibility-strength-warmup-cooldown",
+        "healthy-habits-fuel-hydration",
+        "cooperation-respect-sportsmanship"
+      ]
+    },
+    "activityTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Short description without third-party names, school names, or home addresses."
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 360
+    },
+    "intensity": {
+      "type": "string",
+      "enum": ["light", "moderate", "vigorous"]
+    },
+    "setting": {
+      "type": "string",
+      "enum": [
+        "home-indoor",
+        "home-yard-or-porch",
+        "public-park-or-trail",
+        "pool-lifeguard-or-certified-lesson",
+        "dry-land-safety-talk",
+        "community-program-parent-led",
+        "other-safe-setting"
+      ]
+    },
+    "equipment": {
+      "type": "string",
+      "enum": ["none", "household-soft-items", "basic-sports-gear", "adaptive-equipment"]
+    },
+    "adultSupervised": {
+      "type": "boolean",
+      "const": true,
+      "description": "Parent/trusted adult supervision is required for logged K-1 physical activities, especially water and roadway safety."
+    },
+    "waterSafetyCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional; recommended whenever category is water-safety-and-skills.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["dry-land-discussion", "arms-reach-supervised-pool", "certified-swim-lesson"]
+        },
+        "lifeguardPresent": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "benchmarkCodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^PE\\.(K|1)\\.(M|C|L|R)\\.[1-6]\\.[0-9]{1,2}$"
+      },
+      "description": "Optional cross-reference to official Florida PE.K.* or PE.1.* reference rows; not a mastery claim."
+    },
+    "adaptationsUsed": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Optional inclusive/sensory/mobility modification notes (e.g., seated tossing, foam ball, visual cue cards, Access Points Pa/Su/In)."
+    },
+    "learnerReflection": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Optional child-dictated feeling or favorite part (supports PE.K.R.6.1 and PE.1.R.6.2 without private identifiers)."
+    },
+    "parentNotes": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "attachmentRefs": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relativePath", "sha256", "mediaType"],
+        "properties": {
+          "relativePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Bundle-relative path inside private Step 8 export archive (never a public URL)."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": ["image/jpeg", "image/png", "image/webp", "application/pdf", "text/plain"]
+          }
+        }
+      },
+      "description": "Optional private attachments exported as actual files in Step 8 portfolio archives. Never required."
+    },
+    "parentConfirmed": {
+      "type": "boolean",
+      "const": true
+    },
+    "recordedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "recordState": {
+      "type": "string",
+      "enum": ["active", "superseded", "voided"],
+      "description": "Supports append-only redo/correction history for Step 8 portfolio integrity (never silently delete prior dated records)."
+    },
+    "supersedesEntryId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "illustrativeExample": {
+      "type": "boolean",
+      "description": "Set true ONLY on documentation sample rows; omit or false on real family entries."
+    }
+  }
+}

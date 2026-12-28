@@ -1,0 +1,935 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/computer-science/m1-l05",
+  "version": 1,
+  "grade": 1,
+  "subject": "computer-science",
+  "map": 1,
+  "position": 5,
+  "title": "A Day With Room to Play",
+  "skillId": "g1.computer-science.hs.balanced_time",
+  "standard": "computer-science/SC.1.HS.2.1",
+  "prerequisites": [
+    "computer-science/SC.1.HS.1.2"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Ask a trusted adult first. Wait for yes and work together before using any device, even offline. Use made-up details only. You may listen, talk, sign or point."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "I can make room for screen time and time away from screens."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "An unplugged activity needs no digital device. Read a paper book, play a sport, do a puzzle or play outside. A tablet story still uses a screen."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Balance means making space for different needs, such as moving, resting and being with people. Pick a stopping place with an adult."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "Beeper plans a short drawing turn. After one picture, Beeper puts the tablet away and plays catch."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "If the screen turn would crowd out rest, Beeper saves the picture for later. A helpful plan can change."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Choose a quiet unplugged task. Will you draw on a tablet, draw on paper or roll a ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "draw on a tablet"
+          },
+          {
+            "id": "o2",
+            "label": "draw on paper"
+          },
+          {
+            "id": "o3",
+            "label": "roll a ball"
+          }
+        ]
+      },
+      "hint": "Look for a change that makes room for the missing activity."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "A pair of friends will read a book on paper and then dance with a friend. What kind of time is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      },
+      "hint": "Look for a change that makes room for the missing activity."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "A child will watch a dance clip, pause and then dance with a friend. What kind of time does this plan include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o3",
+            "label": "Only unplugged time"
+          }
+        ]
+      },
+      "hint": "Look for a change that makes room for the missing activity."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "The plan is to watch a dance clip twice and do nothing else. What fills the plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o2",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      },
+      "hint": "Look for a change that makes room for the missing activity."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Friends want to draw on a tablet, draw on paper and roll a ball. Which job needs a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "draw on a tablet"
+          },
+          {
+            "id": "o2",
+            "label": "draw on paper"
+          },
+          {
+            "id": "o3",
+            "label": "roll a ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "For active play away from screens, will you draw on a tablet, draw on paper or roll a ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "draw on a tablet"
+          },
+          {
+            "id": "o2",
+            "label": "draw on paper"
+          },
+          {
+            "id": "o3",
+            "label": "roll a ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Choose a quiet unplugged task. Will you dance with a friend, read a book on paper or watch a dance clip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dance with a friend"
+          },
+          {
+            "id": "o2",
+            "label": "read a book on paper"
+          },
+          {
+            "id": "o3",
+            "label": "watch a dance clip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "A child will draw on a tablet, pause and then roll a ball. What kind of time does this plan include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o2",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o3",
+            "label": "A mix of both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "A pair of friends will draw on paper and then roll a ball. What kind of time is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o3",
+            "label": "Only unplugged time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Friends want to dance with a friend, watch a dance clip and read a book on paper. Which job needs a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dance with a friend"
+          },
+          {
+            "id": "o2",
+            "label": "watch a dance clip"
+          },
+          {
+            "id": "o3",
+            "label": "read a book on paper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i7",
+      "type": "choose-one",
+      "prompt": "For active play away from screens, will you dance with a friend, read a book on paper or watch a dance clip?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dance with a friend"
+          },
+          {
+            "id": "o2",
+            "label": "read a book on paper"
+          },
+          {
+            "id": "o3",
+            "label": "watch a dance clip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i8",
+      "type": "choose-one",
+      "prompt": "The plan is to draw on a tablet twice and do nothing else. What fills the plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o3",
+            "label": "Only unplugged time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Plan a pretend day with one screen job and two different unplugged activities. Where will you stop? Explain how your plan makes room for different needs.",
+      "data": {}
+    },
+    {
+      "id": "check-m1-l05-1",
+      "type": "choose-one",
+      "prompt": "Choose a quiet unplugged task. Will you use a puzzle app, play catch or fit puzzle pieces?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "use a puzzle app"
+          },
+          {
+            "id": "o2",
+            "label": "play catch"
+          },
+          {
+            "id": "o3",
+            "label": "fit puzzle pieces"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-2",
+      "type": "choose-one",
+      "prompt": "Friends want to fit puzzle pieces, use a puzzle app and play catch. Which job needs a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "fit puzzle pieces"
+          },
+          {
+            "id": "o2",
+            "label": "use a puzzle app"
+          },
+          {
+            "id": "o3",
+            "label": "play catch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-3",
+      "type": "choose-one",
+      "prompt": "A child will watch a bird video, pause and then walk outdoors. What kind of time does this plan include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o3",
+            "label": "Only unplugged time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-4",
+      "type": "choose-one",
+      "prompt": "For active play away from screens, will you play catch, use a puzzle app or fit puzzle pieces?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "play catch"
+          },
+          {
+            "id": "o2",
+            "label": "use a puzzle app"
+          },
+          {
+            "id": "o3",
+            "label": "fit puzzle pieces"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-5",
+      "type": "choose-one",
+      "prompt": "A pair of friends will sketch a bird in a notebook and then walk outdoors. What kind of time is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "A mix of both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-6",
+      "type": "choose-one",
+      "prompt": "The plan is to watch a bird video twice and do nothing else. What fills the plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-7",
+      "type": "choose-one",
+      "prompt": "Choose a quiet unplugged task. Will you watch a bird video, walk outdoors or sketch a bird in a notebook?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "watch a bird video"
+          },
+          {
+            "id": "o2",
+            "label": "walk outdoors"
+          },
+          {
+            "id": "o3",
+            "label": "sketch a bird in a notebook"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-8",
+      "type": "choose-one",
+      "prompt": "The plan is to type a story twice and do nothing else. What fills the plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o3",
+            "label": "Only unplugged time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-9",
+      "type": "choose-one",
+      "prompt": "A child will type a story, pause and then play tag. What kind of time does this plan include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "A mix of both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-10",
+      "type": "choose-one",
+      "prompt": "For active play away from screens, will you walk outdoors, sketch a bird in a notebook or watch a bird video?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "walk outdoors"
+          },
+          {
+            "id": "o2",
+            "label": "sketch a bird in a notebook"
+          },
+          {
+            "id": "o3",
+            "label": "watch a bird video"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-11",
+      "type": "choose-one",
+      "prompt": "Friends want to walk outdoors, watch a bird video and sketch a bird in a notebook. Which job needs a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "walk outdoors"
+          },
+          {
+            "id": "o2",
+            "label": "watch a bird video"
+          },
+          {
+            "id": "o3",
+            "label": "sketch a bird in a notebook"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-12",
+      "type": "choose-one",
+      "prompt": "A pair of friends will tell a story aloud and then play tag. What kind of time is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-13",
+      "type": "choose-one",
+      "prompt": "The plan is to watch a ball game twice and do nothing else. What fills the plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o2",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-14",
+      "type": "choose-one",
+      "prompt": "Friends want to play tag, type a story and tell a story aloud. Which job needs a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "play tag"
+          },
+          {
+            "id": "o2",
+            "label": "type a story"
+          },
+          {
+            "id": "o3",
+            "label": "tell a story aloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-15",
+      "type": "choose-one",
+      "prompt": "Choose a quiet unplugged task. Will you type a story, tell a story aloud or play tag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "type a story"
+          },
+          {
+            "id": "o2",
+            "label": "tell a story aloud"
+          },
+          {
+            "id": "o3",
+            "label": "play tag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-16",
+      "type": "choose-one",
+      "prompt": "For active play away from screens, will you type a story, tell a story aloud or play tag?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "type a story"
+          },
+          {
+            "id": "o2",
+            "label": "tell a story aloud"
+          },
+          {
+            "id": "o3",
+            "label": "play tag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-17",
+      "type": "choose-one",
+      "prompt": "A pair of friends will build with blocks and then kick a ball. What kind of time is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o2",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-18",
+      "type": "choose-one",
+      "prompt": "A child will watch a ball game, pause and then kick a ball. What kind of time does this plan include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "Only screen time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-19",
+      "type": "choose-one",
+      "prompt": "For active play away from screens, will you watch a ball game, build with blocks or kick a ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "watch a ball game"
+          },
+          {
+            "id": "o2",
+            "label": "build with blocks"
+          },
+          {
+            "id": "o3",
+            "label": "kick a ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-20",
+      "type": "choose-one",
+      "prompt": "A pair of friends will fit puzzle pieces and then play catch. What kind of time is planned?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "A mix of both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-21",
+      "type": "choose-one",
+      "prompt": "Choose a quiet unplugged task. Will you build with blocks, watch a ball game or kick a ball?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "build with blocks"
+          },
+          {
+            "id": "o2",
+            "label": "watch a ball game"
+          },
+          {
+            "id": "o3",
+            "label": "kick a ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-22",
+      "type": "choose-one",
+      "prompt": "A child will use a puzzle app, pause and then play catch. What kind of time does this plan include?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "Only unplugged time"
+          },
+          {
+            "id": "o3",
+            "label": "A mix of both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-23",
+      "type": "choose-one",
+      "prompt": "The plan is to use a puzzle app twice and do nothing else. What fills the plan?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Only screen time"
+          },
+          {
+            "id": "o2",
+            "label": "A mix of both"
+          },
+          {
+            "id": "o3",
+            "label": "Only unplugged time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-m1-l05-24",
+      "type": "choose-one",
+      "prompt": "Friends want to build with blocks, watch a ball game and kick a ball. Which job needs a screen?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "build with blocks"
+          },
+          {
+            "id": "o2",
+            "label": "watch a ball game"
+          },
+          {
+            "id": "o3",
+            "label": "kick a ball"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "try-a": [
+      "check-m1-l05-1",
+      "check-m1-l05-2",
+      "check-m1-l05-3",
+      "check-m1-l05-4",
+      "check-m1-l05-5",
+      "check-m1-l05-6"
+    ],
+    "try-b": [
+      "check-m1-l05-7",
+      "check-m1-l05-8",
+      "check-m1-l05-9",
+      "check-m1-l05-10",
+      "check-m1-l05-11",
+      "check-m1-l05-12"
+    ],
+    "try-c": [
+      "check-m1-l05-13",
+      "check-m1-l05-14",
+      "check-m1-l05-15",
+      "check-m1-l05-16",
+      "check-m1-l05-17",
+      "check-m1-l05-18"
+    ],
+    "try-d": [
+      "check-m1-l05-19",
+      "check-m1-l05-20",
+      "check-m1-l05-21",
+      "check-m1-l05-22",
+      "check-m1-l05-23",
+      "check-m1-l05-24"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 2
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 2
+        },
+        {
+          "pool": "try-d",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "try-a",
+          "count": 1
+        },
+        {
+          "pool": "try-b",
+          "count": 2
+        },
+        {
+          "pool": "try-c",
+          "count": 1
+        },
+        {
+          "pool": "try-d",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

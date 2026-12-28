@@ -1,0 +1,1029 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m3-l01",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 3,
+  "position": 1,
+  "title": "Gears Together, Gears Apart: Exploring Adding and Taking Away",
+  "skillId": "gk.math.nso.explore_add_subtract",
+  "standard": "math/MA.K.NSO.3.1",
+  "prerequisites": [
+    "math/MA.K.NSO.1.1",
+    "math/MA.K.NSO.1.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "Beeper the robot builds machines at Sprocket Lab. Sometimes Beeper puts more gears on. Sometimes Beeper takes gears off. How many gears are there now?"
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can put two groups together to add. I can take some away to subtract."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count up to 20 things.",
+          "You can count out a number of things.",
+          "Have 10 small things nearby, such as blocks or beans.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Add",
+        "meaning": "To put groups together and find how many in all."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Subtract",
+        "meaning": "To take some away and find how many are left."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Plus",
+        "meaning": "The sign + means add. 3 + 2 is \"three plus two\"."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Minus",
+        "meaning": "The sign - means subtract. 5 - 2 is \"five minus two\"."
+      },
+      {
+        "id": "g-word5",
+        "kind": "vocabulary",
+        "term": "Equals",
+        "meaning": "The sign = means \"is the same as\"."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Putting Together and Taking Away"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Add: put together. Count them all, or count on.",
+          "Subtract: take away. Count what is left.",
+          "You can show it with things, fingers, a drawing, a number line or an equation."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. Beeper has 3 gears. The dark dots show them. Beeper gets 2 more. The ring dots show them. Count all the dots: 1, 2, 3, 4, 5. There are 5 gears in all.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 3,
+              "ringed": 2
+            }
+          ],
+          "description": "One ten-frame, 3 filled and 2 ringed."
+        }
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. We write: 3 + 2 = 5. We say: three plus two equals five."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. You can count on. Start at 3. Hop 2 times to the right: 4, 5. You land on 5.",
+        "figure": {
+          "kind": "number-line",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "labels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "description": "A number line from 0 to 10, with a mark at every number."
+        }
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Now Beeper has 5 gears and takes 2 off. The ring dots show the 2 gears that come off. Count the dark dots that are left: 1, 2, 3.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 3,
+              "ringed": 2
+            }
+          ],
+          "description": "One ten-frame, 3 filled and 2 ringed."
+        }
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. We write: 5 - 2 = 3. We say: five minus two equals three."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. Look again. The same picture shows 3 + 2 = 5 and 5 - 2 = 3. Adding puts the parts together. Subtracting takes a part away again."
+      },
+      {
+        "id": "t-idea7",
+        "kind": "text",
+        "text": "7. Fingers work too. Hold up 4 fingers on one hand and 1 on the other. Count them all: 5. Put 1 down: 4 are left."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: Beeper has 4 gears and gets 3 more. How many gears in all?",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 4,
+              "ringed": 3
+            }
+          ],
+          "description": "One ten-frame, 4 filled and 3 ringed."
+        }
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The dark dots are the 4 gears. The ring dots are the 3 more."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Count them all: 1, 2, 3, 4, 5, 6, 7. Or count on from 4: 5, 6, 7."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "4 + 3 = 7. There are 7 gears in all."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: Beeper has 6 gears and takes 2 off. How many gears are left?",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 4,
+              "ringed": 2
+            }
+          ],
+          "description": "One ten-frame, 4 filled and 2 ringed."
+        }
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "There are 6 dots in all. The 2 ring dots are the gears that come off."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "Count the dark dots that are left: 1, 2, 3, 4."
+      },
+      {
+        "id": "w2-s3",
+        "kind": "step",
+        "text": "6 - 2 = 4. There are 4 gears left."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Beeper has 5 bolts and gets 0 more. How many bolts in all?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "0 more means nothing is added."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "5 + 0 = 5. There are still 5 bolts."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "The dark dots show 2 gears. The ring dots show 3 more. How many gears in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count every dot, dark and ring.",
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 2,
+            "ringed": 3
+          }
+        ],
+        "description": "One ten-frame, 2 filled and 3 ringed."
+      }
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Beeper has 5 gears. The ring dots show the 1 that Beeper takes away. How many gears are left?",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Count only the dark dots.",
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 4,
+            "ringed": 1
+          }
+        ],
+        "description": "One ten-frame, 4 filled and 1 ringed."
+      }
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Beeper has 4 bolts and gets 2 more. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "4 + 2 = 6"
+          },
+          {
+            "id": "o2",
+            "label": "4 - 2 = 2"
+          },
+          {
+            "id": "o3",
+            "label": "6 - 2 = 4"
+          }
+        ]
+      },
+      "hint": "Does Beeper end up with more bolts or fewer?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "The dark dots show 1 bolt. The ring dots show 4 more. How many bolts in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 1,
+            "ringed": 4
+          }
+        ],
+        "description": "One ten-frame, 1 filled and 4 ringed."
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "The dark dots show 5 gears. The ring dots show 3 more. How many gears in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 5,
+            "ringed": 3
+          }
+        ],
+        "description": "One ten-frame, 5 filled and 3 ringed."
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "The dark dots show 6 wheels. The ring dots show 4 more. How many wheels in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 6,
+            "ringed": 4
+          }
+        ],
+        "description": "One ten-frame, 6 filled and 4 ringed."
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Beeper has 4 bolts: ● ● ○ ○. The rings show the 2 that Beeper takes away. How many bolts are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Beeper has 7 gears: ● ● ● ● ○   ○ ○. The rings show the 3 that Beeper takes away. How many gears are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Beeper has 9 wheels: ● ● ● ● ●   ○ ○ ○ ○. The rings show the 4 that Beeper takes away. How many wheels are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Beeper has 8 gears and takes 3 off. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8 + 3 = 11"
+          },
+          {
+            "id": "o2",
+            "label": "8 - 3 = 5"
+          },
+          {
+            "id": "o3",
+            "label": "5 - 3 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Beeper puts 3 red wheels and 3 blue wheels together. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 - 3 = 0"
+          },
+          {
+            "id": "o2",
+            "label": "6 - 3 = 3"
+          },
+          {
+            "id": "o3",
+            "label": "3 + 3 = 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Get 10 small things, such as blocks. Show 4 + 3 with them and tell a grown-up how many in all. Then show 7 - 3 with the same things and tell how many are left. Show each one a second way: with fingers, with a drawing, or with hops on a number line. On a screen, a grown-up may type for you. On the printed page, you may draw, and a grown-up may write your words on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Make up your own gear story for 2 + 6. Then make up a take-away story for 8 - 6. Tell both to a grown-up and show them with things. What do you notice about the numbers? On a screen, a grown-up may type for you. On the printed page, a grown-up may write your words on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-add-1-2",
+      "type": "number-entry",
+      "prompt": "The dark dots show 1 gear. The ring dots show 2 more. How many gears in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 1,
+            "ringed": 2
+          }
+        ],
+        "description": "One ten-frame, 1 filled and 2 ringed."
+      }
+    },
+    {
+      "id": "c-add-2-2",
+      "type": "number-entry",
+      "prompt": "The dark dots show 2 bolts. The ring dots show 2 more. How many bolts in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 2,
+            "ringed": 2
+          }
+        ],
+        "description": "One ten-frame, 2 filled and 2 ringed."
+      }
+    },
+    {
+      "id": "c-add-3-1",
+      "type": "number-entry",
+      "prompt": "The dark dots show 3 wheels. The ring dots show 1 more. How many wheels in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 3,
+            "ringed": 1
+          }
+        ],
+        "description": "One ten-frame, 3 filled and 1 ringed."
+      }
+    },
+    {
+      "id": "c-add-2-4",
+      "type": "number-entry",
+      "prompt": "The dark dots show 2 gears. The ring dots show 4 more. How many gears in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 2,
+            "ringed": 4
+          }
+        ],
+        "description": "One ten-frame, 2 filled and 4 ringed."
+      }
+    },
+    {
+      "id": "c-add-4-4",
+      "type": "number-entry",
+      "prompt": "The dark dots show 4 bolts. The ring dots show 4 more. How many bolts in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 4,
+            "ringed": 4
+          }
+        ],
+        "description": "One ten-frame, 4 filled and 4 ringed."
+      }
+    },
+    {
+      "id": "c-add-5-2",
+      "type": "number-entry",
+      "prompt": "The dark dots show 5 wheels. The ring dots show 2 more. How many wheels in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 5,
+            "ringed": 2
+          }
+        ],
+        "description": "One ten-frame, 5 filled and 2 ringed."
+      }
+    },
+    {
+      "id": "c-add-3-6",
+      "type": "number-entry",
+      "prompt": "The dark dots show 3 gears. The ring dots show 6 more. How many gears in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 3,
+            "ringed": 6
+          }
+        ],
+        "description": "One ten-frame, 3 filled and 6 ringed."
+      }
+    },
+    {
+      "id": "c-add-6-1",
+      "type": "number-entry",
+      "prompt": "The dark dots show 6 bolts. The ring dots show 1 more. How many bolts in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 6,
+            "ringed": 1
+          }
+        ],
+        "description": "One ten-frame, 6 filled and 1 ringed."
+      }
+    },
+    {
+      "id": "c-add-7-3",
+      "type": "number-entry",
+      "prompt": "The dark dots show 7 wheels. The ring dots show 3 more. How many wheels in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 7,
+            "ringed": 3
+          }
+        ],
+        "description": "One ten-frame, 7 filled and 3 ringed."
+      }
+    },
+    {
+      "id": "c-add-5-5",
+      "type": "number-entry",
+      "prompt": "The dark dots show 5 gears. The ring dots show 5 more. How many gears in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 5,
+            "ringed": 5
+          }
+        ],
+        "description": "One ten-frame, 5 filled and 5 ringed."
+      }
+    },
+    {
+      "id": "c-add-8-1",
+      "type": "number-entry",
+      "prompt": "The dark dots show 8 bolts. The ring dots show 1 more. How many bolts in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 8,
+            "ringed": 1
+          }
+        ],
+        "description": "One ten-frame, 8 filled and 1 ringed."
+      }
+    },
+    {
+      "id": "c-add-3-4",
+      "type": "number-entry",
+      "prompt": "The dark dots show 3 wheels. The ring dots show 4 more. How many wheels in all?",
+      "data": {
+        "maxDigits": 2
+      },
+      "figure": {
+        "kind": "ten-frames",
+        "frames": [
+          {
+            "filled": 3,
+            "ringed": 4
+          }
+        ],
+        "description": "One ten-frame, 3 filled and 4 ringed."
+      }
+    },
+    {
+      "id": "c-take-3-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 3 gears: ● ● ○. The rings show the 1 that Beeper takes away. How many gears are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-4-3",
+      "type": "number-entry",
+      "prompt": "Beeper has 4 bolts: ● ○ ○ ○. The rings show the 3 that Beeper takes away. How many bolts are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-5-2",
+      "type": "number-entry",
+      "prompt": "Beeper has 5 wheels: ● ● ● ○ ○. The rings show the 2 that Beeper takes away. How many wheels are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-6-1",
+      "type": "number-entry",
+      "prompt": "Beeper has 6 gears: ● ● ● ● ●   ○. The rings show the 1 that Beeper takes away. How many gears are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-6-4",
+      "type": "number-entry",
+      "prompt": "Beeper has 6 bolts: ● ● ○ ○ ○   ○. The rings show the 4 that Beeper takes away. How many bolts are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-7-5",
+      "type": "number-entry",
+      "prompt": "Beeper has 7 wheels: ● ● ○ ○ ○   ○ ○. The rings show the 5 that Beeper takes away. How many wheels are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-8-2",
+      "type": "number-entry",
+      "prompt": "Beeper has 8 gears: ● ● ● ● ●   ● ○ ○. The rings show the 2 that Beeper takes away. How many gears are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-8-6",
+      "type": "number-entry",
+      "prompt": "Beeper has 8 bolts: ● ● ○ ○ ○   ○ ○ ○. The rings show the 6 that Beeper takes away. How many bolts are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-9-3",
+      "type": "number-entry",
+      "prompt": "Beeper has 9 wheels: ● ● ● ● ●   ● ○ ○ ○. The rings show the 3 that Beeper takes away. How many wheels are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-10-4",
+      "type": "number-entry",
+      "prompt": "Beeper has 10 gears: ● ● ● ● ●   ● ○ ○ ○ ○. The rings show the 4 that Beeper takes away. How many gears are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-10-7",
+      "type": "number-entry",
+      "prompt": "Beeper has 10 bolts: ● ● ● ○ ○   ○ ○ ○ ○ ○. The rings show the 7 that Beeper takes away. How many bolts are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-take-9-8",
+      "type": "number-entry",
+      "prompt": "Beeper has 9 wheels: ● ○ ○ ○ ○   ○ ○ ○ ○. The rings show the 8 that Beeper takes away. How many wheels are left?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-match-1",
+      "type": "choose-one",
+      "prompt": "Beeper has 3 gears and gets 4 more. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3 + 4 = 7"
+          },
+          {
+            "id": "o2",
+            "label": "4 - 3 = 1"
+          },
+          {
+            "id": "o3",
+            "label": "7 - 4 = 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-2",
+      "type": "choose-one",
+      "prompt": "Beeper has 6 bolts and takes 1 away. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6 + 1 = 7"
+          },
+          {
+            "id": "o2",
+            "label": "6 - 1 = 5"
+          },
+          {
+            "id": "o3",
+            "label": "5 - 1 = 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-3",
+      "type": "choose-one",
+      "prompt": "Beeper has 9 wheels and takes 5 away. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "9 + 5 = 14"
+          },
+          {
+            "id": "o2",
+            "label": "5 - 4 = 1"
+          },
+          {
+            "id": "o3",
+            "label": "9 - 5 = 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-4",
+      "type": "choose-one",
+      "prompt": "Beeper puts 2 big gears and 5 small gears together. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 - 2 = 3"
+          },
+          {
+            "id": "o2",
+            "label": "2 + 5 = 7"
+          },
+          {
+            "id": "o3",
+            "label": "7 - 5 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-5",
+      "type": "choose-one",
+      "prompt": "Beeper has 7 bolts. 2 bolts roll away. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7 - 2 = 5"
+          },
+          {
+            "id": "o2",
+            "label": "7 + 2 = 9"
+          },
+          {
+            "id": "o3",
+            "label": "5 - 2 = 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-6",
+      "type": "choose-one",
+      "prompt": "Beeper has 5 wheels and finds 5 more. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5 - 5 = 0"
+          },
+          {
+            "id": "o2",
+            "label": "10 - 5 = 5"
+          },
+          {
+            "id": "o3",
+            "label": "5 + 5 = 10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-7",
+      "type": "choose-one",
+      "prompt": "Beeper has 10 gears and gives 3 to a friend. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10 + 3 = 13"
+          },
+          {
+            "id": "o2",
+            "label": "10 - 3 = 7"
+          },
+          {
+            "id": "o3",
+            "label": "7 - 3 = 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-match-8",
+      "type": "choose-one",
+      "prompt": "Beeper has 1 bolt and gets 8 more. Which equation matches?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1 + 8 = 9"
+          },
+          {
+            "id": "o2",
+            "label": "8 - 1 = 7"
+          },
+          {
+            "id": "o3",
+            "label": "9 - 8 = 1"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "put-together": [
+      "c-add-1-2",
+      "c-add-2-2",
+      "c-add-3-1",
+      "c-add-2-4",
+      "c-add-4-4",
+      "c-add-5-2",
+      "c-add-3-6",
+      "c-add-6-1",
+      "c-add-7-3",
+      "c-add-5-5",
+      "c-add-8-1",
+      "c-add-3-4"
+    ],
+    "take-away": [
+      "c-take-3-1",
+      "c-take-4-3",
+      "c-take-5-2",
+      "c-take-6-1",
+      "c-take-6-4",
+      "c-take-7-5",
+      "c-take-8-2",
+      "c-take-8-6",
+      "c-take-9-3",
+      "c-take-10-4",
+      "c-take-10-7",
+      "c-take-9-8"
+    ],
+    "which-equation": [
+      "c-match-1",
+      "c-match-2",
+      "c-match-3",
+      "c-match-4",
+      "c-match-5",
+      "c-match-6",
+      "c-match-7",
+      "c-match-8"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "put-together",
+          "count": 3
+        },
+        {
+          "pool": "take-away",
+          "count": 3
+        },
+        {
+          "pool": "which-equation",
+          "count": 2
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "put-together",
+          "count": 2
+        },
+        {
+          "pool": "take-away",
+          "count": 1
+        },
+        {
+          "pool": "which-equation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

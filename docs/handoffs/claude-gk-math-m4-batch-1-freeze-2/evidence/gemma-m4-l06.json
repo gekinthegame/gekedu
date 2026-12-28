@@ -1,0 +1,158 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-math-m4-batch-1-freeze-2/candidate/content/lessons/grade-k/math/m4-l06/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "inconclusive",
+    "elapsed_s": 106.3,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798051940-c1a3c4ab",
+    "single_hits": 0,
+    "single_total": 0,
+    "single_invalid": 8,
+    "single_items_tested": 8,
+    "single_expected_chance": 0.0,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 8,
+    "inconclusive": true,
+    "partial_invalid": true,
+    "by_pool": {
+      "most-or-fewest": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 4,
+        "rate": 0.0
+      },
+      "where-it-goes": {
+        "kind": "single",
+        "hits": 0,
+        "total": 0,
+        "invalid": 4,
+        "rate": 0.0
+      }
+    },
+    "flagged_pools": [],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "most-or-fewest",
+        "qid": "c-extreme-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Shells",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 2,
+        "pool": "where-it-goes",
+        "qid": "c-place-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Red things",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "most-or-fewest",
+        "qid": "c-extreme-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "Rocks",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 4,
+        "pool": "where-it-goes",
+        "qid": "c-place-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "Green things",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "most-or-fewest",
+        "qid": "c-extreme-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "Horns",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 6,
+        "pool": "where-it-goes",
+        "qid": "c-place-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "Brown things",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "most-or-fewest",
+        "qid": "c-extreme-4",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Shells",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "where-it-goes",
+        "qid": "c-place-4",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "Small things",
+        "valid": false,
+        "invalid_reason": "unknown_option_id",
+        "hit": false
+      }
+    ],
+    "summary": "INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798052046-1b149ec4",
+    "elapsed_s": 72.2,
+    "rubric_ok": false,
+    "flags": [
+      {
+        "where": "apply_and_written.ext1",
+        "issue": "Contradiction: Prompt AE1 establishes the initial group sizes as 2 circles, 3 triangles, and 4 rectangles (total 9 items). The sample answer provided for EXT1 ('4 big and 5 little') suggests a count of 4 and 5 items when sorting by size, which is mathematically inconsistent with the original fixed count of 2, 3, and 4 shapes."
+      }
+    ]
+  },
+  "status": "ok"
+}

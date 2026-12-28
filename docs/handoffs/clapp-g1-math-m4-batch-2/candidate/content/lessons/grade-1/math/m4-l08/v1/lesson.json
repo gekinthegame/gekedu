@@ -1,0 +1,843 @@
+{
+  "format": 1,
+  "lessonId": "grade-1/math/m4-l08",
+  "version": 1,
+  "grade": 1,
+  "subject": "math",
+  "map": 4,
+  "position": 8,
+  "title": "The Tower Clock: Telling Time to the Hour and Half Hour",
+  "skillId": "g1.math.m.time_hours_half_hours",
+  "standard": "math/MA.1.M.2.1",
+  "prerequisites": [
+    "math/MA.1.FR.1.1"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.4.1"
+  ],
+  "theme": {
+    "themeId": "medieval-times",
+    "version": 1,
+    "manifestSha256": "7d93be82aa5e5fe20f2b8070c69aebc915435dc4b081de576c55c2b4b72534ee"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "The great clock on Lanternkeep's tower tells the whole town when to open the market, ring the bells and start the feast. Rowan keeps it running, and checks it against the little digital clock in his workshop."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can tell and write time to the hour and half hour on a clock with hands and on a digital clock."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count to 12 and by 5s.",
+          "You know what one half is.",
+          "Have a clock with hands nearby if you can.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Hour hand",
+        "meaning": "The short hand. It shows the hour."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Minute hand",
+        "meaning": "The long hand. It shows the minutes."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "O'clock",
+        "meaning": "On the hour. The minute hand points to 12. 4 o'clock is written 4:00."
+      },
+      {
+        "id": "g-word4",
+        "kind": "vocabulary",
+        "term": "Half past",
+        "meaning": "Half an hour after the hour. The minute hand points to 6. Half past 4 is written 4:30."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Rowan's Clock Rules"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "Look at the short hour hand first.",
+          "Minute hand on 12: o'clock, written :00.",
+          "Minute hand on 6: half past, written :30.",
+          "At half past, the hour hand is halfway between two numbers. Say the number it has passed."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. At 3 o'clock, the minute hand points to 12 and the hour hand points to 3. A digital clock shows 3:00."
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. In one hour, the minute hand goes all the way around once. In half an hour, it goes halfway around, from 12 to 6, just like cutting a circle into halves. Half an hour is 30 minutes."
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. At half past 7, the minute hand points to 6 and the hour hand is halfway between 7 and 8. It has passed 7, so the time is 7:30."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. On a digital clock, the number before the two dots is the hour and the number after them is the minutes: 7:30 is 7 hours and 30 minutes."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: The tower clock's minute hand points to 12 and its hour hand points to 3."
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "Minute hand on 12 means o'clock. The hour hand says 3."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "It is 3 o'clock, written 3:00."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: The minute hand points to 6 and the hour hand is halfway between 7 and 8."
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "Minute hand on 6 means half past. The hour hand has passed 7 but not reached 8."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "It is half past 7, written 7:30."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 9. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8:00"
+          },
+          {
+            "id": "o2",
+            "label": "9:00"
+          },
+          {
+            "id": "o3",
+            "label": "12:09"
+          }
+        ]
+      },
+      "hint": "Read the short hour hand first."
+    },
+    {
+      "id": "gp2",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 4:30. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half past four"
+          },
+          {
+            "id": "o2",
+            "label": "four o'clock"
+          },
+          {
+            "id": "o3",
+            "label": "half past five"
+          }
+        ]
+      },
+      "hint": "What do the numbers after the dots tell you?"
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "At half past any hour, where does the minute hand point?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "to 12"
+          },
+          {
+            "id": "o2",
+            "label": "to 6"
+          },
+          {
+            "id": "o3",
+            "label": "to 3"
+          }
+        ]
+      },
+      "hint": "Half of the way around."
+    },
+    {
+      "id": "ip1",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 2 and 3. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "3:30"
+          },
+          {
+            "id": "o2",
+            "label": "2:30"
+          },
+          {
+            "id": "o3",
+            "label": "2:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 11:00. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ten o'clock"
+          },
+          {
+            "id": "o2",
+            "label": "half past eleven"
+          },
+          {
+            "id": "o3",
+            "label": "eleven o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "In one hour, how many times does the minute hand go all the way around the clock?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 6. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6:00"
+          },
+          {
+            "id": "o2",
+            "label": "12:06"
+          },
+          {
+            "id": "o3",
+            "label": "6:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "choose-one",
+      "prompt": "At 8:30, where is the hour hand?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "on 8"
+          },
+          {
+            "id": "o2",
+            "label": "halfway between 8 and 9"
+          },
+          {
+            "id": "o3",
+            "label": "on 9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "choose-one",
+      "prompt": "Which clock shows 10:30?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "minute hand on 6, hour hand halfway between 10 and 11"
+          },
+          {
+            "id": "o2",
+            "label": "minute hand on 12, hour hand on 10"
+          },
+          {
+            "id": "o3",
+            "label": "minute hand on 10, hour hand on 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Which digital time is five o'clock?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5:30"
+          },
+          {
+            "id": "o2",
+            "label": "12:05"
+          },
+          {
+            "id": "o3",
+            "label": "5:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "When the minute hand goes from 12 halfway around to 6, how much time has passed?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half an hour"
+          },
+          {
+            "id": "o2",
+            "label": "one hour"
+          },
+          {
+            "id": "o3",
+            "label": "6 hours"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Use a clock with hands, a toy clock, or draw a clock face with numbers 1 to 12. A grown-up says four times: two o'clock times and two half past times, such as 4 o'clock and half past 9. Show each time with the hands, then write it the digital way. Then tell one thing you do at a time on the hour and one thing you do at half past. On a screen, a grown-up may type for you. On the printed page, draw the hands and write each time.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Leo says a clock shows 4:30 because the hour hand is between 4 and 5. Mia says it shows 5:30. Who is right, and why? On a screen, a grown-up may type for you.",
+      "data": {}
+    },
+    {
+      "id": "c-clock-01",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 4. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5:00"
+          },
+          {
+            "id": "o2",
+            "label": "6:00"
+          },
+          {
+            "id": "o3",
+            "label": "4:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-02",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 3 and 4. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "1:30"
+          },
+          {
+            "id": "o2",
+            "label": "3:30"
+          },
+          {
+            "id": "o3",
+            "label": "4:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-03",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 7. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "5:00"
+          },
+          {
+            "id": "o2",
+            "label": "6:00"
+          },
+          {
+            "id": "o3",
+            "label": "7:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-04",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 5 and 6. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6:30"
+          },
+          {
+            "id": "o2",
+            "label": "5:30"
+          },
+          {
+            "id": "o3",
+            "label": "7:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-05",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 8. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "8:00"
+          },
+          {
+            "id": "o2",
+            "label": "6:00"
+          },
+          {
+            "id": "o3",
+            "label": "9:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-06",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 6 and 7. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "6:30"
+          },
+          {
+            "id": "o2",
+            "label": "4:30"
+          },
+          {
+            "id": "o3",
+            "label": "5:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-07",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 10. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10:00"
+          },
+          {
+            "id": "o2",
+            "label": "11:00"
+          },
+          {
+            "id": "o3",
+            "label": "12:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-clock-08",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 9 and 10. What time is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7:30"
+          },
+          {
+            "id": "o2",
+            "label": "9:30"
+          },
+          {
+            "id": "o3",
+            "label": "10:30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-minutes-01",
+      "type": "number-entry",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 5 and 6. How many minutes past five o'clock is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-minutes-02",
+      "type": "number-entry",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 12 and 1. How many minutes past twelve o'clock is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-minutes-03",
+      "type": "number-entry",
+      "prompt": "The minute hand points to 12 and the hour hand points to 7. How many minutes past seven o'clock is it?",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-say-01",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 12:00. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "twelve o'clock"
+          },
+          {
+            "id": "o2",
+            "label": "eleven o'clock"
+          },
+          {
+            "id": "o3",
+            "label": "half past twelve"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-02",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 1:30. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "one o'clock"
+          },
+          {
+            "id": "o2",
+            "label": "half past two"
+          },
+          {
+            "id": "o3",
+            "label": "half past one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-03",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 11:30. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half past twelve"
+          },
+          {
+            "id": "o2",
+            "label": "half past eleven"
+          },
+          {
+            "id": "o3",
+            "label": "eleven o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-04",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 2:00. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half past two"
+          },
+          {
+            "id": "o2",
+            "label": "two o'clock"
+          },
+          {
+            "id": "o3",
+            "label": "one o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-05",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 12 and 1. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half past one"
+          },
+          {
+            "id": "o2",
+            "label": "half past twelve"
+          },
+          {
+            "id": "o3",
+            "label": "twelve o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-06",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 12 and the hour hand points to 1. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "twelve o'clock"
+          },
+          {
+            "id": "o2",
+            "label": "half past one"
+          },
+          {
+            "id": "o3",
+            "label": "one o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-07",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 8:00. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half past eight"
+          },
+          {
+            "id": "o2",
+            "label": "seven o'clock"
+          },
+          {
+            "id": "o3",
+            "label": "eight o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-08",
+      "type": "choose-one",
+      "prompt": "The minute hand points to 6 and the hour hand is halfway between 9 and 10. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "half past nine"
+          },
+          {
+            "id": "o2",
+            "label": "half past ten"
+          },
+          {
+            "id": "o3",
+            "label": "nine o'clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-say-09",
+      "type": "choose-one",
+      "prompt": "Rowan's digital clock shows 10:00. Which words tell the time?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ten o'clock"
+          },
+          {
+            "id": "o2",
+            "label": "half past ten"
+          },
+          {
+            "id": "o3",
+            "label": "nine o'clock"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "clock-to-digital": [
+      "c-clock-01",
+      "c-clock-02",
+      "c-clock-03",
+      "c-clock-04",
+      "c-clock-05",
+      "c-clock-06",
+      "c-clock-07",
+      "c-clock-08",
+      "c-minutes-01",
+      "c-minutes-02",
+      "c-minutes-03"
+    ],
+    "say-time": [
+      "c-say-01",
+      "c-say-02",
+      "c-say-03",
+      "c-say-04",
+      "c-say-05",
+      "c-say-06",
+      "c-say-07",
+      "c-say-08",
+      "c-say-09"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "clock-to-digital",
+          "count": 4
+        },
+        {
+          "pool": "say-time",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "clock-to-digital",
+          "count": 3
+        },
+        {
+          "pool": "say-time",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

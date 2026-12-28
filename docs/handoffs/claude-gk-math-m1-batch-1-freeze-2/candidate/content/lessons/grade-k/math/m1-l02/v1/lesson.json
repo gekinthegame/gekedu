@@ -1,0 +1,692 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/math/m1-l02",
+  "version": 1,
+  "grade": 0,
+  "subject": "math",
+  "map": 1,
+  "position": 2,
+  "title": "Lily Pad Count: Counting to 20 and Counting a Moved Group",
+  "skillId": "gk.math.nso.count_write_to_20",
+  "standard": "math/MA.K.NSO.1.1",
+  "prerequisites": [],
+  "habits": [
+    "math/MA.K12.MTR.2.1"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "g-world",
+        "kind": "text",
+        "text": "So many frogs are on the lily pads today! There are more than 10. Pip needs bigger numbers to count them all."
+      },
+      {
+        "id": "g-goal",
+        "kind": "text",
+        "text": "Goal: I can count up to 20 things and write the number. I know the number stays the same when the things are moved."
+      },
+      {
+        "id": "g-before",
+        "kind": "list",
+        "items": [
+          "You can count up to 10 things and write the number.",
+          "A grown-up reads this lesson aloud with you."
+        ]
+      },
+      {
+        "id": "g-word1",
+        "kind": "vocabulary",
+        "term": "Full ten-frame",
+        "meaning": "A ten-frame with a dot in every space. It holds 10."
+      },
+      {
+        "id": "g-word2",
+        "kind": "vocabulary",
+        "term": "Count on",
+        "meaning": "To keep counting from a number you already know, such as 10, 11, 12."
+      },
+      {
+        "id": "g-word3",
+        "kind": "vocabulary",
+        "term": "Rearrange",
+        "meaning": "To move things into a new place or shape."
+      }
+    ],
+    "teach": [
+      {
+        "id": "t-head",
+        "kind": "text",
+        "text": "Counting Past 10"
+      },
+      {
+        "id": "t-chart",
+        "kind": "list",
+        "items": [
+          "After 10 come 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.",
+          "A full ten-frame is 10. Count on from 10.",
+          "Moving things does not change how many there are."
+        ]
+      },
+      {
+        "id": "t-idea1",
+        "kind": "text",
+        "text": "1. The first ten-frame is full. That is 10. Count on with the next dots: 11, 12, 13. There are 13.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 10,
+              "ringed": 0
+            },
+            {
+              "filled": 3,
+              "ringed": 0
+            }
+          ],
+          "description": "Two ten-frames. First frame: 10 filled. Second frame: 3 filled."
+        }
+      },
+      {
+        "id": "t-idea2",
+        "kind": "text",
+        "text": "2. Two full ten-frames are 20.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 10,
+              "ringed": 0
+            },
+            {
+              "filled": 10,
+              "ringed": 0
+            }
+          ],
+          "description": "Two ten-frames. First frame: 10 filled. Second frame: 10 filled."
+        }
+      },
+      {
+        "id": "t-idea3",
+        "kind": "text",
+        "text": "3. We write these numbers with two digits: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20."
+      },
+      {
+        "id": "t-idea4",
+        "kind": "text",
+        "text": "4. Pip counts 12 shells in a line. Then he pushes them into a ring. He did not add any. He did not take any away. There are still 12."
+      },
+      {
+        "id": "t-idea5",
+        "kind": "text",
+        "text": "5. So after you count a group, you can move it and still know how many. You do not need to count again."
+      },
+      {
+        "id": "t-idea6",
+        "kind": "text",
+        "text": "6. To count more than 10 things, put them in a line, in rows or in a ring first. Then each one is easy to count one time."
+      }
+    ],
+    "worked": [
+      {
+        "id": "w1-intro",
+        "kind": "text",
+        "text": "Worked Example 1: How many frogs? Each dot is one frog.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 10,
+              "ringed": 0
+            },
+            {
+              "filled": 5,
+              "ringed": 0
+            }
+          ],
+          "description": "Two ten-frames. First frame: 10 filled. Second frame: 5 filled."
+        }
+      },
+      {
+        "id": "w1-s1",
+        "kind": "step",
+        "text": "The first ten-frame is full. That is 10."
+      },
+      {
+        "id": "w1-s2",
+        "kind": "step",
+        "text": "Count on: 11, 12, 13, 14, 15."
+      },
+      {
+        "id": "w1-s3",
+        "kind": "step",
+        "text": "The last number is 15. There are 15 frogs. Write 15."
+      },
+      {
+        "id": "w2-intro",
+        "kind": "text",
+        "text": "Worked Example 2: How many bees? Each dot is one bee.",
+        "figure": {
+          "kind": "ten-frames",
+          "frames": [
+            {
+              "filled": 10,
+              "ringed": 0
+            },
+            {
+              "filled": 8,
+              "ringed": 0
+            }
+          ],
+          "description": "Two ten-frames. First frame: 10 filled. Second frame: 8 filled."
+        }
+      },
+      {
+        "id": "w2-s1",
+        "kind": "step",
+        "text": "The first ten-frame is full: 10. Count on: 11, 12, 13, 14, 15, 16, 17, 18."
+      },
+      {
+        "id": "w2-s2",
+        "kind": "step",
+        "text": "The last number is 18. There are 18 bees. Write 18."
+      },
+      {
+        "id": "w3-intro",
+        "kind": "text",
+        "text": "Worked Example 3: Pip counts 16 acorns in two rows. Then he pushes them into a ring. How many acorns are in the ring?"
+      },
+      {
+        "id": "w3-s1",
+        "kind": "step",
+        "text": "No acorn was added. No acorn was taken away."
+      },
+      {
+        "id": "w3-s2",
+        "kind": "step",
+        "text": "The acorns only moved. There are still 16 acorns."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Each dot is one frog. Count the frogs: ● ● ● ● ●   ● ● ● ● ●   ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Each full group has 5. Two full groups are 10. Count on from 10."
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Each dot is one fish. Count the fish: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      },
+      "hint": "Two full groups are 10. Count on."
+    },
+    {
+      "id": "gp3",
+      "type": "choose-one",
+      "prompt": "Pip counts 14 ducks in a line. The ducks swim into a ring. How many ducks are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "13"
+          },
+          {
+            "id": "o2",
+            "label": "14"
+          },
+          {
+            "id": "o3",
+            "label": "15"
+          }
+        ]
+      },
+      "hint": "Did any ducks come or go?"
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Each dot is one turtle. Count the turtles: ● ● ● ● ●   ● ● ● ● ●   ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Each dot is one bird. Count the birds: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Each dot is one snail. Count the snails: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Each dot is one bee. Count the bees: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Each dot is one crab. Count the crabs: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Each dot is one duck. Count the ducks: ● ● ● ● ●   ● ● ● ● ●   ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-one",
+      "prompt": "Pip counts 18 shells in two rows. He puts them all in one long line. How many shells are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "18"
+          },
+          {
+            "id": "o2",
+            "label": "17"
+          },
+          {
+            "id": "o3",
+            "label": "20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "choose-one",
+      "prompt": "Pip counts 11 leaves in a ring. He puts them in a line. How many leaves are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "10"
+          },
+          {
+            "id": "o2",
+            "label": "12"
+          },
+          {
+            "id": "o3",
+            "label": "11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "written",
+      "prompt": "Get more than 10 small things, such as beans or blocks. Use 20 or fewer. Put them in a line or in rows. Count them and write the number. Now move the same things into a ring. Do not count again. Tell a grown-up how many there are now and how you know. On a screen, a grown-up may type for you. On the printed page, write the number, and a grown-up writes what you said on the lines.",
+      "data": {}
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Count 12 small things. Put them in a line. Now make 2 rows with them. Now make a ring. Each time, tell a grown-up how many there are. What stays the same? On a screen, a grown-up may type for you. On the printed page, write the number on the lines.",
+      "data": {}
+    },
+    {
+      "id": "c-dots-11",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-12",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-13",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-14",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-15",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-16",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-17",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-18",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-19",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-dots-20",
+      "type": "number-entry",
+      "prompt": "Count the dots: ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●   ● ● ● ● ●. Write the number.",
+      "data": {
+        "maxDigits": 2
+      }
+    },
+    {
+      "id": "c-moved-12",
+      "type": "choose-one",
+      "prompt": "Pip counts 12 frogs in a line. Then the frogs hop into a ring. How many frogs are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "12"
+          },
+          {
+            "id": "o2",
+            "label": "13"
+          },
+          {
+            "id": "o3",
+            "label": "14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-15",
+      "type": "choose-one",
+      "prompt": "Pip counts 15 ducks in two rows. Then the ducks swim into one long line. How many ducks are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "14"
+          },
+          {
+            "id": "o2",
+            "label": "15"
+          },
+          {
+            "id": "o3",
+            "label": "16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-17",
+      "type": "choose-one",
+      "prompt": "Pip counts 17 shells in two rows. Then the shells are pushed into a ring. How many shells are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "15"
+          },
+          {
+            "id": "o2",
+            "label": "16"
+          },
+          {
+            "id": "o3",
+            "label": "17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-20",
+      "type": "choose-one",
+      "prompt": "Pip counts 20 acorns in a ring. Then the acorns are put in two rows. How many acorns are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "19"
+          },
+          {
+            "id": "o2",
+            "label": "20"
+          },
+          {
+            "id": "o3",
+            "label": "18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-13",
+      "type": "choose-one",
+      "prompt": "Pip counts 13 bees in a line. Then the bees fly into two rows. How many bees are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "13"
+          },
+          {
+            "id": "o2",
+            "label": "14"
+          },
+          {
+            "id": "o3",
+            "label": "15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-19",
+      "type": "choose-one",
+      "prompt": "Pip counts 19 leaves in a ring. Then the leaves are put in a line. How many leaves are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "20"
+          },
+          {
+            "id": "o2",
+            "label": "19"
+          },
+          {
+            "id": "o3",
+            "label": "18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-16",
+      "type": "choose-one",
+      "prompt": "Pip counts 16 fish in two rows. Then the fish swim into a ring. How many fish are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "14"
+          },
+          {
+            "id": "o2",
+            "label": "15"
+          },
+          {
+            "id": "o3",
+            "label": "16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-moved-11",
+      "type": "choose-one",
+      "prompt": "Pip counts 11 snails in a ring. Then the snails move into a line. How many snails are there now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "12"
+          },
+          {
+            "id": "o2",
+            "label": "13"
+          },
+          {
+            "id": "o3",
+            "label": "11"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "count-dots": [
+      "c-dots-11",
+      "c-dots-12",
+      "c-dots-13",
+      "c-dots-14",
+      "c-dots-15",
+      "c-dots-16",
+      "c-dots-17",
+      "c-dots-18",
+      "c-dots-19",
+      "c-dots-20"
+    ],
+    "moved-group": [
+      "c-moved-12",
+      "c-moved-15",
+      "c-moved-17",
+      "c-moved-20",
+      "c-moved-13",
+      "c-moved-19",
+      "c-moved-16",
+      "c-moved-11"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-dots",
+          "count": 5
+        },
+        {
+          "pool": "moved-group",
+          "count": 3
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "count-dots",
+          "count": 2
+        },
+        {
+          "pool": "moved-group",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "homestead-gemma-preflight/1",
+  "advisory_only": true,
+  "replaces_deterministic_checks": false,
+  "replaces_independent_review": false,
+  "lesson_credit": 0,
+  "lesson_dir": "/Users/quinonesfam/Desktop/gekeducation/docs/handoffs/claude-gk-science-m1-batch-1-freeze-2/candidate/content/lessons/grade-k/science/m1-l05/v1",
+  "resident": "auditor",
+  "mode": "both",
+  "blind": {
+    "status": "ok",
+    "elapsed_s": 78.5,
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-probe-1798058017-74cd2433",
+    "single_hits": 4,
+    "single_total": 8,
+    "single_invalid": 0,
+    "single_items_tested": 8,
+    "single_expected_chance": 2.67,
+    "multi_hits": 0,
+    "multi_total": 0,
+    "multi_invalid": 0,
+    "multi_items_tested": 0,
+    "invalid_samples": 0,
+    "inconclusive": false,
+    "partial_invalid": false,
+    "by_pool": {
+      "how-did-she-sort": {
+        "kind": "single",
+        "hits": 1,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.333
+      },
+      "which-one-belongs": {
+        "kind": "single",
+        "hits": 2,
+        "total": 3,
+        "invalid": 0,
+        "rate": 0.667
+      },
+      "how-are-they-alike": {
+        "kind": "single",
+        "hits": 1,
+        "total": 2,
+        "invalid": 0,
+        "rate": 0.5
+      }
+    },
+    "flagged_pools": [
+      "which-one-belongs"
+    ],
+    "details": [
+      {
+        "idx": 1,
+        "pool": "how-did-she-sort",
+        "qid": "c-prop-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 2,
+        "pool": "which-one-belongs",
+        "qid": "c-belong-1",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 3,
+        "pool": "how-are-they-alike",
+        "qid": "c-alike-1",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 4,
+        "pool": "how-did-she-sort",
+        "qid": "c-prop-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 5,
+        "pool": "which-one-belongs",
+        "qid": "c-belong-2",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      },
+      {
+        "idx": 6,
+        "pool": "how-are-they-alike",
+        "qid": "c-alike-2",
+        "kind": "single",
+        "expected": "o2",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 7,
+        "pool": "how-did-she-sort",
+        "qid": "c-prop-3",
+        "kind": "single",
+        "expected": "o3",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": false
+      },
+      {
+        "idx": 8,
+        "pool": "which-one-belongs",
+        "qid": "c-belong-3",
+        "kind": "single",
+        "expected": "o1",
+        "expected_count": 1,
+        "got": "o1",
+        "valid": true,
+        "invalid_reason": null,
+        "hit": true
+      }
+    ],
+    "summary": "4/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['which-one-belongs']"
+  },
+  "rubric": {
+    "status": "ok",
+    "model": "gemma4:e4b-mlx",
+    "task_id": "gemma-rubric-1798058095-beb9b94a",
+    "elapsed_s": 132.6,
+    "rubric_ok": true,
+    "flags": []
+  },
+  "status": "ok"
+}

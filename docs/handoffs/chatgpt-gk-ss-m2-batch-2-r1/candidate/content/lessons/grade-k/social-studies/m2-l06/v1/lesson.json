@@ -1,0 +1,873 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/social-studies/m2-l06",
+  "version": 1,
+  "grade": 0,
+  "subject": "social-studies",
+  "map": 2,
+  "position": 6,
+  "title": "Read the Map Key",
+  "skillId": "gk.social-studies.g.land_and_water",
+  "standard": "social-studies/SS.K.G.1.4",
+  "prerequisites": [
+    "social-studies/SS.K.G.1.2",
+    "social-studies/SS.K.G.3.1",
+    "social-studies/SS.K.G.3.2"
+  ],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Pip finds stripes on a map. I can read a key to find land and water on maps and globes."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "A key explains marks. A helper can say the marks or let you feel dots and lines."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "Some maps show blue water and green or brown land. Always check the key. Dots might mean land on one map and water on another."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "Look at the place, find its mark and match the mark to the key. Try the same steps on a globe. A hill is land. A lake is water."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "My map key says stripes mean water and dots mean land. The island has dots. It is land even though it has water around it."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "The next globe key says stripes mean land. I feel stripes by a hill. On this globe they tell me I found land."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "What tells you what map marks mean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a date"
+          },
+          {
+            "id": "o2",
+            "label": "a title"
+          },
+          {
+            "id": "o3",
+            "label": "a key"
+          }
+        ]
+      },
+      "hint": "What explains the marks?"
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Dots mean water. A globe patch has dots. What is there?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "no clue"
+          },
+          {
+            "id": "o2",
+            "label": "water"
+          },
+          {
+            "id": "o3",
+            "label": "land"
+          }
+        ]
+      },
+      "hint": "Match the mark."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Lines mean land here. This spot has lines. What does it show?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "land"
+          },
+          {
+            "id": "o2",
+            "label": "neither"
+          },
+          {
+            "id": "o3",
+            "label": "water"
+          }
+        ]
+      },
+      "hint": "Try the new key."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "A lake needs a mark. Loops mean water. Dots mean land. Which fits?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both"
+          },
+          {
+            "id": "o2",
+            "label": "dots"
+          },
+          {
+            "id": "o3",
+            "label": "loops"
+          }
+        ]
+      },
+      "hint": "Think of a lake."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "What is an island in the ocean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "land"
+          },
+          {
+            "id": "o2",
+            "label": "only water"
+          },
+          {
+            "id": "o3",
+            "label": "sky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "On a globe, bumps mean land and waves mean water. What marks a hill?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bumps"
+          },
+          {
+            "id": "o2",
+            "label": "waves"
+          },
+          {
+            "id": "o3",
+            "label": "neither"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Map key says dots are land and stripes are water. Find a river mark.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dots"
+          },
+          {
+            "id": "o2",
+            "label": "stripes"
+          },
+          {
+            "id": "o3",
+            "label": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "Dots meant water before. Now they mean land. What do dots show now?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water"
+          },
+          {
+            "id": "o2",
+            "label": "the date"
+          },
+          {
+            "id": "o3",
+            "label": "land"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "What if two maps use different colors?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "guess from color"
+          },
+          {
+            "id": "o2",
+            "label": "read each key"
+          },
+          {
+            "id": "o3",
+            "label": "use the first key twice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which is water even with land around it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a lake"
+          },
+          {
+            "id": "o2",
+            "label": "an island"
+          },
+          {
+            "id": "o3",
+            "label": "a plain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Make a pretend key with two marks. Show where a hill and a lake go. Explain how your helper can tell them apart.",
+      "data": {}
+    },
+    {
+      "id": "check-find-1",
+      "type": "choose-one",
+      "prompt": "Map key. Dots mean land, bars mean water. A has dots. B has bars. Where is water shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A and B"
+          },
+          {
+            "id": "o2",
+            "label": "B only"
+          },
+          {
+            "id": "o3",
+            "label": "A only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-2",
+      "type": "choose-one",
+      "prompt": "Map key. Loops mean water, stars mean land. Q has stars. P has stars. Where is land shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Q only"
+          },
+          {
+            "id": "o2",
+            "label": "P and Q"
+          },
+          {
+            "id": "o3",
+            "label": "P only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-3",
+      "type": "choose-one",
+      "prompt": "Globe key. Loops mean land, stars mean water. Q has stars. P has loops. Where is land shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "P and Q"
+          },
+          {
+            "id": "o2",
+            "label": "P only"
+          },
+          {
+            "id": "o3",
+            "label": "Q only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-4",
+      "type": "choose-one",
+      "prompt": "Globe key. Rings mean land, stripes mean water. K has rings. J has rings. Where is land shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "J only"
+          },
+          {
+            "id": "o2",
+            "label": "K only"
+          },
+          {
+            "id": "o3",
+            "label": "J and K"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-5",
+      "type": "choose-one",
+      "prompt": "Globe key. Loops mean water, stars mean land. Q has stars. P has loops. Where is land shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "Q only"
+          },
+          {
+            "id": "o2",
+            "label": "P only"
+          },
+          {
+            "id": "o3",
+            "label": "P and Q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-6",
+      "type": "choose-one",
+      "prompt": "Globe key. Waves mean water, bumps mean land. D has bumps. E has waves. Where is water shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "D and E"
+          },
+          {
+            "id": "o2",
+            "label": "D only"
+          },
+          {
+            "id": "o3",
+            "label": "E only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-7",
+      "type": "choose-one",
+      "prompt": "Map key. Waves mean water, bumps mean land. D has waves. E has waves. Where is water shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "D and E"
+          },
+          {
+            "id": "o2",
+            "label": "D only"
+          },
+          {
+            "id": "o3",
+            "label": "E only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-8",
+      "type": "choose-one",
+      "prompt": "Globe key. Waves mean land, bumps mean water. D has bumps. E has waves. Where is water shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "D and E"
+          },
+          {
+            "id": "o2",
+            "label": "E only"
+          },
+          {
+            "id": "o3",
+            "label": "D only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-9",
+      "type": "choose-one",
+      "prompt": "Map key. Dots mean water, bars mean land. A has dots. B has bars. Where is water shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "B only"
+          },
+          {
+            "id": "o2",
+            "label": "A and B"
+          },
+          {
+            "id": "o3",
+            "label": "A only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-10",
+      "type": "choose-one",
+      "prompt": "Globe key. Dots mean land, bars mean water. A has bars. B has bars. Where is water shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "A and B"
+          },
+          {
+            "id": "o2",
+            "label": "B only"
+          },
+          {
+            "id": "o3",
+            "label": "A only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-11",
+      "type": "choose-one",
+      "prompt": "Map key. Rings mean land, stripes mean water. K has rings. J has stripes. Where is land shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "K only"
+          },
+          {
+            "id": "o2",
+            "label": "J and K"
+          },
+          {
+            "id": "o3",
+            "label": "J only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-find-12",
+      "type": "choose-one",
+      "prompt": "Map key. Rings mean water, stripes mean land. K has rings. J has stripes. Where is land shown?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "K only"
+          },
+          {
+            "id": "o2",
+            "label": "J only"
+          },
+          {
+            "id": "o3",
+            "label": "J and K"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-1",
+      "type": "choose-one",
+      "prompt": "Map key. Rings mean land, stripes mean water. Mark the island and the hill. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stripes"
+          },
+          {
+            "id": "o2",
+            "label": "both marks"
+          },
+          {
+            "id": "o3",
+            "label": "rings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-2",
+      "type": "choose-one",
+      "prompt": "Map key. Loops mean land, stars mean water. Mark the plain and the ocean. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stars"
+          },
+          {
+            "id": "o2",
+            "label": "both marks"
+          },
+          {
+            "id": "o3",
+            "label": "loops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-3",
+      "type": "choose-one",
+      "prompt": "Map key. Rings mean water, stripes mean land. Mark the island and the hill. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stripes"
+          },
+          {
+            "id": "o2",
+            "label": "rings"
+          },
+          {
+            "id": "o3",
+            "label": "both marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-4",
+      "type": "choose-one",
+      "prompt": "Globe key. Loops mean land, stars mean water. Mark the plain and the island. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both marks"
+          },
+          {
+            "id": "o2",
+            "label": "stars"
+          },
+          {
+            "id": "o3",
+            "label": "loops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-5",
+      "type": "choose-one",
+      "prompt": "Map key. Dots mean land, bars mean water. Mark the lake and the river. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bars"
+          },
+          {
+            "id": "o2",
+            "label": "dots"
+          },
+          {
+            "id": "o3",
+            "label": "both marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-6",
+      "type": "choose-one",
+      "prompt": "Globe key. Rings mean land, stripes mean water. Mark the island and the lake. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "stripes"
+          },
+          {
+            "id": "o2",
+            "label": "both marks"
+          },
+          {
+            "id": "o3",
+            "label": "rings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-7",
+      "type": "choose-one",
+      "prompt": "Globe key. Loops mean water, stars mean land. Mark the plain and the island. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both marks"
+          },
+          {
+            "id": "o2",
+            "label": "loops"
+          },
+          {
+            "id": "o3",
+            "label": "stars"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-8",
+      "type": "choose-one",
+      "prompt": "Globe key. Waves mean water, bumps mean land. Mark the lake and the river. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "waves"
+          },
+          {
+            "id": "o2",
+            "label": "both marks"
+          },
+          {
+            "id": "o3",
+            "label": "bumps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-9",
+      "type": "choose-one",
+      "prompt": "Globe key. Waves mean land, bumps mean water. Mark the lake and the river. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "waves"
+          },
+          {
+            "id": "o2",
+            "label": "bumps"
+          },
+          {
+            "id": "o3",
+            "label": "both marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-10",
+      "type": "choose-one",
+      "prompt": "Globe key. Dots mean water, bars mean land. Mark the lake and the plain. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dots"
+          },
+          {
+            "id": "o2",
+            "label": "bars"
+          },
+          {
+            "id": "o3",
+            "label": "both marks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-11",
+      "type": "choose-one",
+      "prompt": "Map key. Waves mean water, bumps mean land. Mark the lake and the plain. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "bumps"
+          },
+          {
+            "id": "o2",
+            "label": "both marks"
+          },
+          {
+            "id": "o3",
+            "label": "waves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks-12",
+      "type": "choose-one",
+      "prompt": "Map key. Dots mean water, bars mean land. Mark the lake and the river. What do you need?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "dots"
+          },
+          {
+            "id": "o2",
+            "label": "bars"
+          },
+          {
+            "id": "o3",
+            "label": "both marks"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "find": [
+      "check-find-1",
+      "check-find-2",
+      "check-find-3",
+      "check-find-4",
+      "check-find-5",
+      "check-find-6",
+      "check-find-7",
+      "check-find-8",
+      "check-find-9",
+      "check-find-10",
+      "check-find-11",
+      "check-find-12"
+    ],
+    "marks": [
+      "check-marks-1",
+      "check-marks-2",
+      "check-marks-3",
+      "check-marks-4",
+      "check-marks-5",
+      "check-marks-6",
+      "check-marks-7",
+      "check-marks-8",
+      "check-marks-9",
+      "check-marks-10",
+      "check-marks-11",
+      "check-marks-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "find",
+          "count": 4
+        },
+        {
+          "pool": "marks",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "find",
+          "count": 2
+        },
+        {
+          "pool": "marks",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gekeducation.local/schemas/pe-parent-activity-log/v1.1",
+  "title": "GEK PE Parent Activity Log Entry (Step 8 Portfolio Export Draft — Freeze 3)",
+  "description": "Draft schema for parent-entered Kindergarten and Grade 1 Physical Education activity log records exported in Step 8 portfolio archives. Guidance and logging only — NOT a mastery check, grade, or claim that every state's PE obligations are met (D10 New York remains unverified). Enforces published grade-matched benchmark codes and format-validated UTC timestamps in JSON Schema (Ajv Draft 2020-12 strict-compatible). Pair with validate_log.mjs for cross-field self-reference (supersedesEntryId !== entryId), runtime calendar validation when JSON Schema format assertions are off, and double-counting prevention: portfolio totals count only recordState \"active\" entries, every target referenced by a non-voided entry's supersedesEntryId must have recordState \"superseded\", and at most one non-voided entry may supersede any given entryId (linear chains, no forks).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "entryId",
+    "learnerGrade",
+    "activityDate",
+    "category",
+    "activityTitle",
+    "durationMinutes",
+    "intensity",
+    "setting",
+    "equipment",
+    "adultSupervised",
+    "benchmarkCodes",
+    "parentConfirmed",
+    "recordedAt",
+    "recordState"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "learnerGrade": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "0 = Kindergarten, 1 = Grade 1. Extensible to 2-5 in future versions."
+    },
+    "activityDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "description": "Calendar-valid date the activity occurred (YYYY-MM-DD). Validate with format assertions and validate_log.mjs."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "locomotor-gross-motor",
+        "manipulative-ball-skills",
+        "balance-rolling-weight-transfer",
+        "creative-movement-dance",
+        "water-safety-and-skills",
+        "home-and-roadway-safety",
+        "active-play-cardio-fitness",
+        "flexibility-strength-warmup-cooldown",
+        "healthy-habits-fuel-hydration",
+        "cooperation-respect-sportsmanship"
+      ]
+    },
+    "activityTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Short description without third-party names, school names, or home addresses."
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 360
+    },
+    "intensity": {
+      "type": "string",
+      "enum": [
+        "light",
+        "moderate",
+        "vigorous"
+      ]
+    },
+    "setting": {
+      "type": "string",
+      "enum": [
+        "home-indoor",
+        "home-yard-or-porch",
+        "public-park-or-trail",
+        "pool-lifeguard-or-certified-lesson",
+        "dry-land-safety-talk",
+        "community-program-parent-led",
+        "other-safe-setting"
+      ]
+    },
+    "equipment": {
+      "type": "string",
+      "enum": [
+        "none",
+        "household-soft-items",
+        "basic-sports-gear",
+        "adaptive-equipment"
+      ]
+    },
+    "adultSupervised": {
+      "type": "boolean",
+      "const": true,
+      "description": "Parent/trusted adult supervision is required for logged K-1 physical activities, especially water and roadway safety."
+    },
+    "waterSafetyCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional; recommended whenever category is water-safety-and-skills.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "dry-land-discussion",
+            "arms-reach-supervised-pool",
+            "certified-swim-lesson"
+          ]
+        },
+        "lifeguardPresent": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "benchmarkCodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "PE.K.M.1.1",
+          "PE.K.M.1.2",
+          "PE.K.M.1.3",
+          "PE.K.M.1.4",
+          "PE.K.M.1.5",
+          "PE.K.M.1.6",
+          "PE.K.M.1.7",
+          "PE.K.M.1.8",
+          "PE.K.M.1.9",
+          "PE.K.M.1.10",
+          "PE.K.M.1.11",
+          "PE.K.M.1.12",
+          "PE.K.M.1.13",
+          "PE.K.C.2.1",
+          "PE.K.C.2.2",
+          "PE.K.C.2.3",
+          "PE.K.C.2.4",
+          "PE.K.C.2.5",
+          "PE.K.C.2.6",
+          "PE.K.C.2.7",
+          "PE.K.C.2.8",
+          "PE.K.L.3.1",
+          "PE.K.L.3.2",
+          "PE.K.L.3.3",
+          "PE.K.L.3.4",
+          "PE.K.L.3.5",
+          "PE.K.L.3.6",
+          "PE.K.L.3.7",
+          "PE.K.L.4.1",
+          "PE.K.L.4.2",
+          "PE.K.L.4.3",
+          "PE.K.L.4.4",
+          "PE.K.L.4.5",
+          "PE.K.L.4.6",
+          "PE.K.R.5.1",
+          "PE.K.R.5.2",
+          "PE.K.R.5.3",
+          "PE.K.R.6.1",
+          "PE.K.R.6.2",
+          "PE.K.R.6.3",
+          "PE.1.M.1.1",
+          "PE.1.M.1.2",
+          "PE.1.M.1.3",
+          "PE.1.M.1.4",
+          "PE.1.M.1.5",
+          "PE.1.M.1.6",
+          "PE.1.M.1.7",
+          "PE.1.M.1.8",
+          "PE.1.M.1.9",
+          "PE.1.M.1.10",
+          "PE.1.M.1.11",
+          "PE.1.M.1.12",
+          "PE.1.M.1.13",
+          "PE.1.M.1.14",
+          "PE.1.C.2.1",
+          "PE.1.C.2.2",
+          "PE.1.C.2.3",
+          "PE.1.C.2.4",
+          "PE.1.C.2.5",
+          "PE.1.C.2.6",
+          "PE.1.C.2.7",
+          "PE.1.C.2.8",
+          "PE.1.C.2.9",
+          "PE.1.L.3.1",
+          "PE.1.L.3.2",
+          "PE.1.L.3.3",
+          "PE.1.L.3.4",
+          "PE.1.L.3.5",
+          "PE.1.L.3.6",
+          "PE.1.L.3.7",
+          "PE.1.L.4.1",
+          "PE.1.L.4.2",
+          "PE.1.L.4.3",
+          "PE.1.L.4.4",
+          "PE.1.L.4.5",
+          "PE.1.L.4.6",
+          "PE.1.L.4.7",
+          "PE.1.R.5.1",
+          "PE.1.R.5.2",
+          "PE.1.R.5.3",
+          "PE.1.R.6.1",
+          "PE.1.R.6.2",
+          "PE.1.R.6.3"
+        ]
+      },
+      "description": "Required cross-reference to 1–6 published Florida PE.K.* (learnerGrade: 0) or PE.1.* (learnerGrade: 1) reference codes; NOT a mastery claim. Grade matching is enforced via allOf/if/then/else."
+    },
+    "adaptationsUsed": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Optional inclusive/sensory/mobility modification notes (e.g., seated tossing, foam ball, visual cue cards, Access Points Pa/Su/In)."
+    },
+    "learnerReflection": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "Optional child-dictated feeling or favorite part (supports PE.K.R.6.1 and PE.1.R.6.2 without private identifiers)."
+    },
+    "parentNotes": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "attachmentRefs": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relativePath",
+          "sha256",
+          "mediaType"
+        ],
+        "properties": {
+          "relativePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Bundle-relative path inside private Step 8 export archive (never a public URL)."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "application/pdf",
+              "text/plain"
+            ]
+          }
+        }
+      },
+      "description": "Optional private attachments exported as actual files in Step 8 portfolio archives. Never required."
+    },
+    "parentConfirmed": {
+      "type": "boolean",
+      "const": true
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\dZ$",
+      "description": "Calendar-valid RFC 3339 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ). Validate with format assertions (e.g. Ajv formats) and validate_log.mjs."
+    },
+    "recordState": {
+      "type": "string",
+      "enum": [
+        "active",
+        "superseded",
+        "voided"
+      ],
+      "description": "Supports append-only redo/correction history for Step 8 portfolio integrity (never silently delete prior dated records). Only recordState \"active\" entries count toward portfolio totals and durations; any record targeted by a non-voided correction must be marked \"superseded\"."
+    },
+    "supersedesEntryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Optional prior entryId replaced by this record. Must NOT equal entryId; must reference an existing entry of the same learnerGrade with no cycle; for non-voided records the target must have recordState \"superseded\" and at most one non-voided record may supersede the same target (enforced by validate_log.mjs to prevent double counting). To replace a voided record, add a new active entry without supersedesEntryId."
+    },
+    "illustrativeExample": {
+      "type": "boolean",
+      "description": "Set true ONLY on documentation sample rows; omit or false on real family entries."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "learnerGrade": {
+            "const": 0
+          }
+        },
+        "required": [
+          "learnerGrade"
+        ]
+      },
+      "then": {
+        "properties": {
+          "benchmarkCodes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PE.K.M.1.1",
+                "PE.K.M.1.2",
+                "PE.K.M.1.3",
+                "PE.K.M.1.4",
+                "PE.K.M.1.5",
+                "PE.K.M.1.6",
+                "PE.K.M.1.7",
+                "PE.K.M.1.8",
+                "PE.K.M.1.9",
+                "PE.K.M.1.10",
+                "PE.K.M.1.11",
+                "PE.K.M.1.12",
+                "PE.K.M.1.13",
+                "PE.K.C.2.1",
+                "PE.K.C.2.2",
+                "PE.K.C.2.3",
+                "PE.K.C.2.4",
+                "PE.K.C.2.5",
+                "PE.K.C.2.6",
+                "PE.K.C.2.7",
+                "PE.K.C.2.8",
+                "PE.K.L.3.1",
+                "PE.K.L.3.2",
+                "PE.K.L.3.3",
+                "PE.K.L.3.4",
+                "PE.K.L.3.5",
+                "PE.K.L.3.6",
+                "PE.K.L.3.7",
+                "PE.K.L.4.1",
+                "PE.K.L.4.2",
+                "PE.K.L.4.3",
+                "PE.K.L.4.4",
+                "PE.K.L.4.5",
+                "PE.K.L.4.6",
+                "PE.K.R.5.1",
+                "PE.K.R.5.2",
+                "PE.K.R.5.3",
+                "PE.K.R.6.1",
+                "PE.K.R.6.2",
+                "PE.K.R.6.3"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "benchmarkCodes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PE.1.M.1.1",
+                "PE.1.M.1.2",
+                "PE.1.M.1.3",
+                "PE.1.M.1.4",
+                "PE.1.M.1.5",
+                "PE.1.M.1.6",
+                "PE.1.M.1.7",
+                "PE.1.M.1.8",
+                "PE.1.M.1.9",
+                "PE.1.M.1.10",
+                "PE.1.M.1.11",
+                "PE.1.M.1.12",
+                "PE.1.M.1.13",
+                "PE.1.M.1.14",
+                "PE.1.C.2.1",
+                "PE.1.C.2.2",
+                "PE.1.C.2.3",
+                "PE.1.C.2.4",
+                "PE.1.C.2.5",
+                "PE.1.C.2.6",
+                "PE.1.C.2.7",
+                "PE.1.C.2.8",
+                "PE.1.C.2.9",
+                "PE.1.L.3.1",
+                "PE.1.L.3.2",
+                "PE.1.L.3.3",
+                "PE.1.L.3.4",
+                "PE.1.L.3.5",
+                "PE.1.L.3.6",
+                "PE.1.L.3.7",
+                "PE.1.L.4.1",
+                "PE.1.L.4.2",
+                "PE.1.L.4.3",
+                "PE.1.L.4.4",
+                "PE.1.L.4.5",
+                "PE.1.L.4.6",
+                "PE.1.L.4.7",
+                "PE.1.R.5.1",
+                "PE.1.R.5.2",
+                "PE.1.R.5.3",
+                "PE.1.R.6.1",
+                "PE.1.R.6.2",
+                "PE.1.R.6.3"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

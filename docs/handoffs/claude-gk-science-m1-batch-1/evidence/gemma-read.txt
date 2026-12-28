@@ -1,0 +1,15 @@
+m1-l01: tool says: 2/8 single hits (chance 2.67), 0/0 multi hits, flagged: none
+  read here: 2 of 8 right; which-sense 1/3, body-part 1/3, what-it-tells 0/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: True; flags: []
+m1-l02: tool says: INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded
+  read here: 2 of 8 right; which-sense-told 0/3, what-can-she-observe 1/3, how-to-observe 1/2; answers given as words and mapped: 8; not mapped: 0
+  rubric ok: True; flags: []
+m1-l03: tool says: INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded
+  read here: 3 of 8 right; best-way-to-find-out 1/3, who-observed-with-care 1/3, what-was-learned 1/2; answers given as words and mapped: 8; not mapped: 0
+  rubric ok: True; flags: []
+m1-l04: tool says: INCONCLUSIVE: 0/0 single hits (chance 0.0), 0/0 multi hits, flagged: none, 8 invalid sample(s) excluded
+  read here: 4 of 8 right; main-parts 2/3, whose-picture-is-true 1/3, how-to-draw-what-you-see 1/2; answers given as words and mapped: 8; not mapped: 0
+  rubric ok: False; flags: [{"where": "parent_mission", "issue": "The 'parent_mission' section is entirely null, despite both student prompts ('ae1' and 'ext1') requiring consistent guidance, material checks, and accountability steps from a grown-up."}]
+m1-l05: tool says: 4/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['how-did-she-sort']
+  read here: 4 of 8 right; how-did-she-sort 2/3, which-one-belongs 1/3, how-are-they-alike 1/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: True; flags: []

@@ -1,0 +1,9 @@
+m3-l04: tool says: 3/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['program-or-not']
+  read here: 3 of 8 right; what-the-program-says 0/3, program-or-not 3/3, about-programs 0/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: True; flags: []
+m3-l05: tool says: 4/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['what-comes-next']
+  read here: 4 of 8 right; what-comes-next 2/3, the-repeating-part 1/3, make-and-use-patterns 1/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: False; flags: [{"where": "parent_mission", "issue": "The parent mission segment is null for steps, checklist, and materials. While the apply_and_written sections mention materials (cards, printing), the parent_mission section fails to provide a definitive materials list for the guardian to prepare, which is required for a complete advisory preflight audit."}]
+m3-l06: tool says: 3/8 single hits (chance 2.67), 0/0 multi hits, flagged: ['arrange-and-use']
+  read here: 3 of 8 right; where-does-it-go 0/3, what-is-the-rule 1/3, arrange-and-use 2/2; answers given as words and mapped: 0; not mapped: 0
+  rubric ok: False; flags: [{"where": "ae1", "issue": "Prompt is incomplete. The sentence 'If you cannot move the things yourself, tell or show y' is truncated."}]

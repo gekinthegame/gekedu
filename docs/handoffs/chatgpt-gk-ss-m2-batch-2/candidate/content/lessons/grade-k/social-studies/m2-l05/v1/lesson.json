@@ -1,0 +1,869 @@
+{
+  "format": 1,
+  "lessonId": "grade-k/social-studies/m2-l05",
+  "version": 1,
+  "grade": 0,
+  "subject": "social-studies",
+  "map": 2,
+  "position": 5,
+  "title": "Where the River Goes",
+  "skillId": "gk.social-studies.g.bodies_of_water",
+  "standard": "social-studies/SS.K.G.3.2",
+  "prerequisites": [],
+  "theme": {
+    "themeId": "animals",
+    "version": 1,
+    "manifestSha256": "6f25ef934a1ae9d888df36c53bf1be8bf5aef4e7d595ae939059a44666d1c071"
+  },
+  "game": null,
+  "video": null,
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal-1",
+        "kind": "text",
+        "text": "Pip follows a drop of water. I can tell a river, a lake and an ocean apart."
+      },
+      {
+        "id": "goal-2",
+        "kind": "text",
+        "text": "Trace the shapes in the air as a helper reads. Later, look for the same clues on models or in pictures."
+      }
+    ],
+    "teach": [
+      {
+        "id": "teach-1",
+        "kind": "text",
+        "text": "A river flows along a path between banks. A lake fills a low place surrounded by land. A river can flow into or out of a lake."
+      },
+      {
+        "id": "teach-2",
+        "kind": "text",
+        "text": "An ocean is a huge body of salt water between continents. A continent is a very large area of land. A river can reach the ocean too."
+      }
+    ],
+    "worked": [
+      {
+        "id": "worked-1",
+        "kind": "step",
+        "text": "I see a long bend of water. I trace its flow between banks to a much wider pool. The bend is part of a river."
+      },
+      {
+        "id": "worked-2",
+        "kind": "step",
+        "text": "I follow the shore of the pool all the way around on the map. Land surrounds it. It is a lake. A boat alone would not tell me."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "g1",
+      "type": "choose-one",
+      "prompt": "Which water flows in a long channel between banks?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ocean"
+          },
+          {
+            "id": "o2",
+            "label": "lake"
+          },
+          {
+            "id": "o3",
+            "label": "river"
+          }
+        ]
+      },
+      "hint": "Trace the path."
+    },
+    {
+      "id": "g2",
+      "type": "choose-one",
+      "prompt": "Which is a large inland pool with land around it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "trail"
+          },
+          {
+            "id": "o2",
+            "label": "ocean"
+          },
+          {
+            "id": "o3",
+            "label": "lake"
+          }
+        ]
+      },
+      "hint": "Look all around."
+    },
+    {
+      "id": "g3",
+      "type": "choose-one",
+      "prompt": "Which is huge salt water between continents?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "ocean"
+          },
+          {
+            "id": "o2",
+            "label": "river"
+          },
+          {
+            "id": "o3",
+            "label": "garden"
+          }
+        ]
+      },
+      "hint": "Think about size."
+    },
+    {
+      "id": "g4",
+      "type": "choose-one",
+      "prompt": "What would help you spot a river?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a boat"
+          },
+          {
+            "id": "o2",
+            "label": "flow between banks"
+          },
+          {
+            "id": "o3",
+            "label": "a dock"
+          }
+        ]
+      },
+      "hint": "Find the banks."
+    },
+    {
+      "id": "i1",
+      "type": "choose-one",
+      "prompt": "Which evidence points to a lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a long dry road"
+          },
+          {
+            "id": "o2",
+            "label": "land around a broad pool"
+          },
+          {
+            "id": "o3",
+            "label": "a path along a hill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "type": "choose-one",
+      "prompt": "What can reach an ocean after flowing past a town in a channel?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a field"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a rock wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i3",
+      "type": "choose-one",
+      "prompt": "Which stretches between continents?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a wet patch"
+          },
+          {
+            "id": "o2",
+            "label": "a path to a pond"
+          },
+          {
+            "id": "o3",
+            "label": "the ocean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i4",
+      "type": "choose-one",
+      "prompt": "You see just a boat. What would help you name the water?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a wider view"
+          },
+          {
+            "id": "o2",
+            "label": "the boat name"
+          },
+          {
+            "id": "o3",
+            "label": "the sail color"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i5",
+      "type": "choose-one",
+      "prompt": "Can a river flow into a lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "only at night"
+          },
+          {
+            "id": "o2",
+            "label": "never"
+          },
+          {
+            "id": "o3",
+            "label": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "i6",
+      "type": "choose-one",
+      "prompt": "Which can have waves when wind blows?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "both lake and ocean"
+          },
+          {
+            "id": "o2",
+            "label": "only a lake"
+          },
+          {
+            "id": "o3",
+            "label": "only an ocean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show",
+      "type": "written",
+      "prompt": "Draw or describe a river going into a lake. What tells you which part is which? A helper can write.",
+      "data": {}
+    },
+    {
+      "id": "check-water-1",
+      "type": "choose-one",
+      "prompt": "On a model Pip spots flow past a town in a long channel. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a lake"
+          },
+          {
+            "id": "o3",
+            "label": "a river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-2",
+      "type": "choose-one",
+      "prompt": "In a book Pip spots a large pool inside a ring of hills. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a lake"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "an ocean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-3",
+      "type": "choose-one",
+      "prompt": "On a model Pip spots the vast salty stretch between Asia and North America. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a lake"
+          },
+          {
+            "id": "o2",
+            "label": "an ocean"
+          },
+          {
+            "id": "o3",
+            "label": "a river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-4",
+      "type": "choose-one",
+      "prompt": "In a photo Pip spots the huge water between Africa and South America. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-5",
+      "type": "choose-one",
+      "prompt": "On a map Pip spots vast salt water between continents. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a lake"
+          },
+          {
+            "id": "o3",
+            "label": "a river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-6",
+      "type": "choose-one",
+      "prompt": "On a model Pip spots a wide inland pool with land all around. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a river"
+          },
+          {
+            "id": "o2",
+            "label": "an ocean"
+          },
+          {
+            "id": "o3",
+            "label": "a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-7",
+      "type": "choose-one",
+      "prompt": "On a map Pip spots a broad pool ringed by land. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-8",
+      "type": "choose-one",
+      "prompt": "In a book Pip spots the huge salty expanse between Australia and Africa. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-9",
+      "type": "choose-one",
+      "prompt": "In a photo Pip spots water running from a mountain between banks. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "a lake"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-10",
+      "type": "choose-one",
+      "prompt": "In a book Pip spots a winding flow along a narrow bed. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a lake"
+          },
+          {
+            "id": "o3",
+            "label": "a river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-11",
+      "type": "choose-one",
+      "prompt": "On a map Pip spots a twisting channel between banks. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a lake"
+          },
+          {
+            "id": "o2",
+            "label": "a river"
+          },
+          {
+            "id": "o3",
+            "label": "an ocean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-water-12",
+      "type": "choose-one",
+      "prompt": "In a photo Pip spots an inland basin filled with water. What is it?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "an ocean"
+          },
+          {
+            "id": "o2",
+            "label": "a lake"
+          },
+          {
+            "id": "o3",
+            "label": "a river"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-1",
+      "type": "choose-one",
+      "prompt": "What could we use to find an ocean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "huge waters separating continents"
+          },
+          {
+            "id": "o2",
+            "label": "water flowing through a winding channel"
+          },
+          {
+            "id": "o3",
+            "label": "a large pool enclosed by land"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-2",
+      "type": "choose-one",
+      "prompt": "What would help us spot an ocean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a channel running to a bay"
+          },
+          {
+            "id": "o2",
+            "label": "a broad basin of water inland"
+          },
+          {
+            "id": "o3",
+            "label": "the vast salty water around continents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-3",
+      "type": "choose-one",
+      "prompt": "Which clue points to a river?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a bowl of water inland"
+          },
+          {
+            "id": "o2",
+            "label": "a current confined by two banks"
+          },
+          {
+            "id": "o3",
+            "label": "the wide sea between two continents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-4",
+      "type": "choose-one",
+      "prompt": "What would help us spot a river?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "the vast salty water around continents"
+          },
+          {
+            "id": "o2",
+            "label": "a channel running to a bay"
+          },
+          {
+            "id": "o3",
+            "label": "a broad basin of water inland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-5",
+      "type": "choose-one",
+      "prompt": "What could we use to find a river?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a large pool enclosed by land"
+          },
+          {
+            "id": "o2",
+            "label": "huge waters separating continents"
+          },
+          {
+            "id": "o3",
+            "label": "water flowing through a winding channel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-6",
+      "type": "choose-one",
+      "prompt": "What could we use to find a lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "water flowing through a winding channel"
+          },
+          {
+            "id": "o2",
+            "label": "a large pool enclosed by land"
+          },
+          {
+            "id": "o3",
+            "label": "huge waters separating continents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-7",
+      "type": "choose-one",
+      "prompt": "Which clue points to an ocean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a bowl of water inland"
+          },
+          {
+            "id": "o2",
+            "label": "the wide sea between two continents"
+          },
+          {
+            "id": "o3",
+            "label": "a current confined by two banks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-8",
+      "type": "choose-one",
+      "prompt": "Which detail shows a lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a round pool among hills"
+          },
+          {
+            "id": "o2",
+            "label": "a long bend between two banks"
+          },
+          {
+            "id": "o3",
+            "label": "salt water spanning a gap between continents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-9",
+      "type": "choose-one",
+      "prompt": "Which detail shows an ocean?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "salt water spanning a gap between continents"
+          },
+          {
+            "id": "o2",
+            "label": "a long bend between two banks"
+          },
+          {
+            "id": "o3",
+            "label": "a round pool among hills"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-10",
+      "type": "choose-one",
+      "prompt": "Which clue points to a lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a current confined by two banks"
+          },
+          {
+            "id": "o2",
+            "label": "the wide sea between two continents"
+          },
+          {
+            "id": "o3",
+            "label": "a bowl of water inland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-11",
+      "type": "choose-one",
+      "prompt": "What would help us spot a lake?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a broad basin of water inland"
+          },
+          {
+            "id": "o2",
+            "label": "the vast salty water around continents"
+          },
+          {
+            "id": "o3",
+            "label": "a channel running to a bay"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-evidence-12",
+      "type": "choose-one",
+      "prompt": "Which detail shows a river?",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "a round pool among hills"
+          },
+          {
+            "id": "o2",
+            "label": "salt water spanning a gap between continents"
+          },
+          {
+            "id": "o3",
+            "label": "a long bend between two banks"
+          }
+        ]
+      }
+    }
+  ],
+  "families": [],
+  "pools": {
+    "water": [
+      "check-water-1",
+      "check-water-2",
+      "check-water-3",
+      "check-water-4",
+      "check-water-5",
+      "check-water-6",
+      "check-water-7",
+      "check-water-8",
+      "check-water-9",
+      "check-water-10",
+      "check-water-11",
+      "check-water-12"
+    ],
+    "evidence": [
+      "check-evidence-1",
+      "check-evidence-2",
+      "check-evidence-3",
+      "check-evidence-4",
+      "check-evidence-5",
+      "check-evidence-6",
+      "check-evidence-7",
+      "check-evidence-8",
+      "check-evidence-9",
+      "check-evidence-10",
+      "check-evidence-11",
+      "check-evidence-12"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "g1",
+      "g2",
+      "g3",
+      "g4"
+    ],
+    "independent": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "apply": [
+      "show"
+    ]
+  },
+  "stages": [],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "water",
+          "count": 4
+        },
+        {
+          "pool": "evidence",
+          "count": 4
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 80,
+      "draws": [
+        {
+          "pool": "water",
+          "count": 2
+        },
+        {
+          "pool": "evidence",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}
