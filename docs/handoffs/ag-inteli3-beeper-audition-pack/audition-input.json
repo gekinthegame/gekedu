@@ -1,0 +1,127 @@
+{
+  "schema": 2,
+  "status": "ready-for-inteli3-multi-voice-staging",
+  "lessonId": "grade-2/math/m2-l04",
+  "storyId": "beeper-gear-dispatch",
+  "sourceScript": "docs/handoffs/clapp-story-p1-beeper-script/script.json",
+  "sourceScriptSha256": "5cee77e85b1f7c877868be353039576c2d7ee6b2c3914df11623e31759340a15",
+  "scriptApprovedBy": "owner",
+  "scriptApprovedOn": "2026-12-28",
+  "stagingBranch": "voice-offload-staging/beeper-p1",
+  "defaultVoice": "af_heart",
+  "audioBaseline": {
+    "sampleRate": 24000,
+    "channels": 1,
+    "masterFormat": "16-bit PCM WAV",
+    "deliveryFormat": "mono MP3 (64-96 kbps, recommended per #4181)"
+  },
+  "defaultSpeedCandidates": [
+    0.95,
+    1
+  ],
+  "starterVoices": [
+    {
+      "voiceId": "af_heart",
+      "displayName": "Heart",
+      "kokoroVoice": "af_heart",
+      "displayNameNote": "Editable friendly child-facing label — never show Kokoro or preset IDs in UI"
+    },
+    {
+      "voiceId": "af_bella",
+      "displayName": "Bella",
+      "kokoroVoice": "af_bella",
+      "displayNameNote": "Editable friendly child-facing label — never show Kokoro or preset IDs in UI"
+    },
+    {
+      "voiceId": "am_michael",
+      "displayName": "Michael",
+      "kokoroVoice": "am_michael",
+      "displayNameNote": "Editable friendly child-facing label — never show Kokoro or preset IDs in UI"
+    },
+    {
+      "voiceId": "bf_emma",
+      "displayName": "Emma",
+      "kokoroVoice": "bf_emma",
+      "displayNameNote": "Editable friendly child-facing label — never show Kokoro or preset IDs in UI"
+    }
+  ],
+  "extensibleRosterNote": "Append unlimited additional voice entries + audio/<voiceId>/ subfolders freely. NEVER hardcode a 4-voice cap.",
+  "heldVoices": [
+    {
+      "kokoroVoice": "ef_dora",
+      "language": "es",
+      "status": "HELD — awaiting Jay Spanish quality verdict (#4194/#4195)"
+    }
+  ],
+  "audioRules": [
+    "Generate ALL 6 approved #4188 clips per voice in full from spokenText — never splice words or numbers.",
+    "Save lossless mono WAV masters (24 kHz 16-bit PCM). Transcode delivery copies to mono MP3 (64-96 kbps) per #4181 / publish/allowlist.json.",
+    "Do NOT commit secrets, tokens, child names, or local user paths with personal data.",
+    "Push ONLY to voice-offload-staging/beeper-p1 — never push to main.",
+    "Owner pre-approved Ace pushing voice-offload-staging/beeper-p1 ONLY after [AG-Games] + [AG-SS] sync hits 0 mismatches."
+  ],
+  "clips": [
+    {
+      "id": "scene-1",
+      "script": "Uh-oh! The paint station needs 20 gears, and my bench is empty! Can you call the gear cart?",
+      "spokenText": "Uh-oh! The paint station needs twenty gears, and my bench is empty! Can you call the gear cart?",
+      "listenFor": [
+        "Uh-oh",
+        "twenty gears",
+        "warm energy",
+        "rising closing question"
+      ]
+    },
+    {
+      "id": "scene-2",
+      "script": "Here they come! First, 46 gears. Then, 37 more. How many gears do I have now?",
+      "spokenText": "Here they come! First, forty-six gears. Then, thirty-seven more. How many gears do I have now?",
+      "listenFor": [
+        "forty-six",
+        "thirty-seven",
+        "calm pacing between numbers",
+        "rising closing question"
+      ]
+    },
+    {
+      "id": "scene-2-hint",
+      "script": "Good try! Let's put the tens together first. Ten single gears fill one more tray. How many gears are there now?",
+      "spokenText": "Good try! Let's put the tens together first. Ten single gears fill one more tray. How many gears are there now?",
+      "listenFor": [
+        "calm encouraging tone after a miss",
+        "clear pause after tray",
+        "rising closing question"
+      ]
+    },
+    {
+      "id": "scene-3",
+      "script": "Yes, 83 gears! Now I'll send 20 to get painted. How many gears are left on my bench?",
+      "spokenText": "Yes, eighty-three gears! Now I'll send twenty to get painted. How many gears are left on my bench?",
+      "listenFor": [
+        "Yes, eighty-three",
+        "twenty",
+        "rising closing question"
+      ]
+    },
+    {
+      "id": "scene-3-hint",
+      "script": "Good try! Two trays of ten rolled away. Count the trays that stayed. Then count the single gears.",
+      "spokenText": "Good try! Two trays of ten rolled away. Count the trays that stayed. Then count the single gears.",
+      "listenFor": [
+        "calm encouraging tone",
+        "clear pause between steps"
+      ]
+    },
+    {
+      "id": "scene-4",
+      "script": "63! The paint station has its gears, and I have mine. First you found 83. Then you used 83 to find 63. That's a two-step problem!",
+      "spokenText": "Sixty-three! The paint station has its gears, and I have mine. First you found eighty-three. Then you used eighty-three to find sixty-three. That's a two-step problem!",
+      "listenFor": [
+        "Sixty-three",
+        "eighty-three",
+        "two-step problem clarity",
+        "celebratory payoff without shouting"
+      ]
+    }
+  ]
+}
