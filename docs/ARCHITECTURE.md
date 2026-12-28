@@ -27,7 +27,7 @@ when hosted. Hosting is **not** set up or tested; see "Not yet verified" at the 
 - **API** at `http://localhost:8787`: the private API.
 
 They are separate origins on purpose, because the hosted arrangement is too: the public site on
-`gekeducation.ninja` and the API on `api.gekeducation.ninja`. Cross-origin behaviour (cookies sent with
+`gekedu.com` and the API on `api.gekedu.com`. Cross-origin behaviour (cookies sent with
 credentials, CORS, the `Origin` check) is therefore exercised locally instead of being discovered at
 deployment. Both local servers refuse requests whose `Host` header is not their own name.
 
@@ -43,7 +43,7 @@ development server replaces that one file with its own address. Nothing else dif
 | Atomic writes | `batch()` wrapped in one SQLite transaction | D1 `batch()`, which is transactional |
 | Migrations | `tools/lib/migrate.mjs` applies `api/migrations/*.sql` once each and refuses edited files | `wrangler d1 migrations apply` on the same files |
 | Settings | `validateConfig()` on environment values | `validateConfig()` on Worker variables and secrets |
-| Site origin | `http://localhost:<port>` | `https://gekeducation.ninja` |
+| Site origin | `http://localhost:<port>` | `https://gekedu.com` |
 | Cookies | No `Secure` flag (plain http on localhost) | `Secure` set automatically when every site origin is https |
 | Setup code | Generated once into `.local-data-v2/setup-code.txt` and shown in the terminal | A Worker secret |
 | Files / media | Not built yet (Phase 3) | R2 (Phase 3 / Phase 9) |
@@ -189,12 +189,12 @@ These are assumptions about hosting. None has been tested, and Phase 9 owns them
 1. `api/src/worker.js` has never been run. D1's `batch()`, `RETURNING`, and `ON CONFLICT` are assumed
    to behave like the local SQLite stand-in.
 2. Passkeys are bound to the site's domain. Passkeys created on `localhost` will not work on
-   `gekeducation.ninja`; the parent re-registers there, and the recovery code path for a restored
+   `gekedu.com`; the parent re-registers there, and the recovery code path for a restored
    database on a new origin must be designed and tested (Phase 3 and Phase 9).
-3. Cookies between `gekeducation.ninja` and `api.gekeducation.ninja` are same-site, so SameSite=Lax
+3. Cookies between `gekedu.com` and `api.gekedu.com` are same-site, so SameSite=Lax
    cookies should be sent. This is believed true and is exercised locally across two ports, but not
    on the real domains.
-4. Whether a site published through UCP/IPFS gets a stable https origin on `gekeducation.ninja`, which
+4. Whether a site published through UCP/IPFS gets a stable https origin on `gekedu.com`, which
    passkeys and the service worker both require.
 5. The Content-Security-Policy in `site/index.html` allows `http://localhost:*` for local use; decide
    at Phase 9 whether the published file should drop it.
