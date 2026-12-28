@@ -109,7 +109,6 @@ Use **Curriculum Subscription / Family Pass** terminology strictly (never "Tuiti
 
 | Tier | Target Price | What’s Included | Strategic Role |
 | --- | --- | --- | --- |
-| **Free Ninja Starter Pack** *(Lead Magnet)* | **\$0** | 1 playable themed demo lesson + 3 downloadable themed printable worksheets + Florida Parent Portfolio Checklist | Zero-friction trust builder on `gekedu.com` |
 | **Founding Family Pass** *(First 50 families)* | **\$19/mo** or **\$149/yr** *(locked for life)* | Full access to live grade packs (starting with Grade 2, rolling out K–1, 3–5, and 6–8), all 19 themes, worksheets, and parent portfolio export | Generates testimonials, real family feedback, and early cash flow |
 | **Standard Family Curriculum Pass** *(Public Launch)* | **\$34/mo** or **\$299/yr** *(1st child; +\$12/mo per sibling, capped at \$58/mo or \$499/yr per family)* | Full K–8 curriculum across all 7 subjects, 19 story worlds, games, worksheets, phone photo capture, offline parent portfolio packets | Undercuts Miacademy (~\$48/mo *per kid*) & serves entire K–8 multi-sibling families |
 | **ESA Annual Curriculum License** *(Step Up EMA / MyScholarShop)* | **\$329/yr per student** *(or \$529/yr Multi-Sibling Family Curriculum Bundle)* | 12-month digital instructional curriculum license with itemized standards-alignment receipt for Student Learning Plans (SLPs) | **\$0 out of pocket** for Florida PEP & multi-state ESA families—highest retention channel |
