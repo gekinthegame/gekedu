@@ -152,6 +152,18 @@ test('F2-L2: the packs an install listed are taken in as drafts; a stage that wa
   assert.deepEqual(listed.packs.map((p) => [p.version, p.storyId, p.state, p.clipCount, p.forThisIdentity]), [[1, 'crate', 'draft', 3, true], [1, 'gears', 'draft', 7, true], [2, 'gears', 'draft', 7, true]]);
 });
 
+/**
+ * Make a pack's signature another one, every time: its first character becomes a different one, which
+ * changes the first byte whatever it was. (Setting the last characters to a fixed value left one
+ * signature in 256 as it was.)
+ */
+function spoilSignature(pack) {
+  const before = pack.signature;
+  pack.signature = `${before[0] === 'A' ? 'B' : 'A'}${before.slice(1)}`;
+  assert.notDeepEqual(Buffer.from(pack.signature, 'base64url'), Buffer.from(before, 'base64url'));
+  assert.equal(pack.signature.length, before.length);
+}
+
 test('F2-L3: one bad file is a problem that names it, and the others are still taken in', async (t) => {
   const world = await localWorld(t);
   const { db, keys, folder, dataDir } = world;
@@ -161,7 +173,7 @@ test('F2-L3: one bad file is a problem that names it, and the others are still t
     broken: voicePack(keys, folder, { voiceId: 'bf_emma' }),
     link: voicePack(keys, folder, { voiceId: 'bm_george' }),
     gone: voicePack(keys, folder, { voiceId: 'af_bella' }),
-    unsigned: voicePack(keys, folder, { voiceId: 'af_nicole', afterSigning: (p) => { p.signature = `${p.signature.slice(0, -2)}AA`; } }),
+    unsigned: voicePack(keys, folder, { voiceId: 'af_nicole', afterSigning: spoilSignature }),
     renamed: voicePack(keys, folder, { voiceId: 'af_sarah' }),
     sizes: voicePack(keys, folder, { voiceId: 'af_sky' }),
   };
