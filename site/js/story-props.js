@@ -329,10 +329,12 @@ export function clonePropsState(st) {
     unmatchedOn: Boolean(st.unmatchedOn),
     covered: new Set(st.covered),
     coveredSpots: new Set(st.coveredSpots ?? []),
+    coverSpotOf: new Map(st.coverSpotOf ?? []),
     layout: st.layout === 'apart' ? 'apart' : 'joined',
     overlays: st.overlays.map((pair) => [...pair]),
     overlayBaseId: st.overlayBaseId ?? null,
     overlayCompareId: st.overlayCompareId ?? null,
+    overlayNeedsCompare: Boolean(st.overlayNeedsCompare),
     lastMovedToOverlayId: st.lastMovedToOverlayId ?? null,
     selectedPieceId: st.selectedPieceId ?? null,
     seq: st.seq ?? 0,
@@ -349,10 +351,12 @@ export function propsStateSnapshotKey(st) {
     unmatchedOn: Boolean(st.unmatchedOn),
     covered: [...st.covered].sort(),
     coveredSpots: [...(st.coveredSpots ?? [])].sort(),
+    coverSpotOf: [...(st.coverSpotOf ?? new Map()).entries()].sort((a, b) => a[0].localeCompare(b[0])),
     layout: st.layout,
     overlays: st.overlays,
     overlayBaseId: st.overlayBaseId ?? null,
     overlayCompareId: st.overlayCompareId ?? null,
+    overlayNeedsCompare: Boolean(st.overlayNeedsCompare),
     lastMovedToOverlayId: st.lastMovedToOverlayId ?? null,
   });
 }
@@ -387,10 +391,12 @@ export function createPropsState(model) {
     unmatchedOn: false,
     covered: new Set(),
     coveredSpots: new Set(),
+    coverSpotOf: new Map(),
     layout: 'joined',
     overlays: [],
     overlayBaseId: initialWedges[0] ?? null,
     overlayCompareId: null,
+    overlayNeedsCompare: false,
     lastMovedToOverlayId: null,
     selectedPieceId: null,
     seq: 0,
@@ -438,8 +444,14 @@ export function applyPropsOp(st, model, action) {
     if (st.history.length === 0) return { ok: false, message: 'Nothing to undo.' };
     const prev = st.history.pop();
     const label = st.lastAction || 'last move';
-    Object.assign(st, prev);
-    return { ok: true, message: `Undid ${label}.`, focusPieceId: prev.selectedPieceId };
+    const { _undoMeta: meta, ...snapshot } = prev;
+    Object.assign(st, snapshot);
+    // PP5: Restore focus from explicit per-operation Undo metadata instead of prior UI selection.
+    const focusPieceId = meta?.affectedItemId && st.tokens.has(meta.affectedItemId)
+      ? meta.affectedItemId
+      : null;
+    const focusControlId = meta?.controlId ?? null;
+    return { ok: true, message: `Undid ${label}.`, focusPieceId, focusControlId };
   }
 
   if (action.op === 'reset') {
@@ -450,8 +462,10 @@ export function applyPropsOp(st, model, action) {
 
   if (!ops.has(action.op)) return { ok: false, message: 'That action is not ready here.' };
 
-  const pushUndo = () => {
-    st.history.push(clonePropsState(st));
+  const pushUndo = (meta = null) => {
+    const entry = clonePropsState(st);
+    if (meta) entry._undoMeta = meta;
+    st.history.push(entry);
   };
 
   if (action.op === 'move') {
@@ -460,13 +474,21 @@ export function applyPropsOp(st, model, action) {
     if (action.to === null) {
       const fromSpot = st.spotOf.get(action.itemId);
       if (!fromSpot) return { ok: false, message: `${tok.label} is already in the tray.` };
-      pushUndo();
+      pushUndo({ op: 'move', affectedItemId: action.itemId, source: fromSpot, dest: null });
       st.spotOf.set(action.itemId, null);
-      if (tok.kind === 'cover') st.coveredSpots.delete(fromSpot);
+      if (tok.kind === 'cover') {
+        const trackedSpot = st.coverSpotOf.get(action.itemId) ?? fromSpot;
+        if (trackedSpot) st.coveredSpots.delete(trackedSpot);
+        st.coveredSpots.delete(fromSpot);
+        st.coverSpotOf.delete(action.itemId);
+      }
       st.covered.delete(action.itemId);
       st.overlays = st.overlays.filter(([a, b]) => a !== action.itemId && b !== action.itemId);
       if (st.overlayBaseId === action.itemId) st.overlayBaseId = null;
-      if (st.overlayCompareId === action.itemId) st.overlayCompareId = null;
+      if (st.overlayCompareId === action.itemId) {
+        st.overlayCompareId = null;
+        st.overlayNeedsCompare = false;
+      }
       if (st.lastMovedToOverlayId === action.itemId) st.lastMovedToOverlayId = null;
       st.selectedPieceId = action.itemId;
       st.lastAction = `move ${tok.label}`;
@@ -485,9 +507,12 @@ export function applyPropsOp(st, model, action) {
     if (geo.errors.some((e) => e.startsWith('bracket-exceeds-host:') || e.startsWith('invalid-bracket-span:'))) {
       return { ok: false, reason: 'bounds', message: 'That marker does not fit inside this bar.' };
     }
-    pushUndo();
-    if (tok.kind === 'cover' && curSpot && st.covered.has(tok.id)) {
-      st.coveredSpots.delete(curSpot);
+    pushUndo({ op: 'move', affectedItemId: action.itemId, source: curSpot ?? null, dest: action.to });
+    // PP3: Migrate an active cover from its actual tracked group (even if started early from tray).
+    if (tok.kind === 'cover' && st.covered.has(tok.id)) {
+      const prevCoveredSpot = st.coverSpotOf.get(tok.id) ?? curSpot;
+      if (prevCoveredSpot) st.coveredSpots.delete(prevCoveredSpot);
+      st.coverSpotOf.set(tok.id, action.to);
       st.coveredSpots.add(action.to);
     }
     st.spotOf.set(action.itemId, action.to);
@@ -501,6 +526,7 @@ export function applyPropsOp(st, model, action) {
       if (tok.id !== st.overlayBaseId) {
         st.lastMovedToOverlayId = tok.id;
         st.overlayCompareId = tok.id;
+        st.overlayNeedsCompare = false;
       }
     }
     st.selectedPieceId = null;
@@ -517,7 +543,7 @@ export function applyPropsOp(st, model, action) {
   }
 
   if (action.op === 'align-start') {
-    pushUndo();
+    pushUndo({ op: 'align-start', controlId: 'story-op-align' });
     st.aligned = action.value !== undefined ? Boolean(action.value) : !st.aligned;
     if (!st.aligned) st.unmatchedOn = false;
     st.lastAction = st.aligned ? 'line up' : 'stop lining up';
@@ -528,7 +554,7 @@ export function applyPropsOp(st, model, action) {
     if (!st.aligned) return { ok: false, message: 'Line up the bars from the left edge first.' };
     const placedBars = [...st.tokens.values()].filter((t) => st.spotOf.get(t.id) && !t.masked && t.additive !== false && isFiniteNum(t.unitSize) && t.unitSize > 0);
     if (placedBars.length < 2) return { ok: false, message: 'Place both bars before highlighting the unmatched part.' };
-    pushUndo();
+    pushUndo({ op: 'compare-unmatched', controlId: 'story-op-unmatched' });
     st.unmatchedOn = action.value !== undefined ? Boolean(action.value) : !st.unmatchedOn;
     st.lastAction = 'unmatched highlight';
     return { ok: true, message: st.unmatchedOn ? 'Unmatched section highlighted.' : 'Unmatched highlight cleared.' };
@@ -543,7 +569,7 @@ export function applyPropsOp(st, model, action) {
     if (spotTokensIn(st, tensSpot.id).length >= tensSpot.capacity) {
       return { ok: false, reason: 'full', message: `${tensSpot.label} is full. Remove a piece or use Reset.` };
     }
-    pushUndo();
+    pushUndo({ op: 'trade-ten-to-one', affectedItemId: singles[0].id, controlId: 'story-op-trade' });
     const removeIds = new Set(singles.map((s) => s.id));
     for (const id of removeIds) { st.tokens.delete(id); st.spotOf.delete(id); }
     st.order = st.order.filter((id) => !removeIds.has(id));
@@ -570,7 +596,7 @@ export function applyPropsOp(st, model, action) {
     if (spotTokensIn(st, spotId).length - 1 + 10 > spot.capacity) {
       return { ok: false, reason: 'full', message: `${spot.label} needs room for ten single gears.` };
     }
-    pushUndo();
+    pushUndo({ op: 'open-ten-to-ones', affectedItemId: targetId, source: spotId });
     st.tokens.delete(targetId);
     st.spotOf.delete(targetId);
     st.order = st.order.filter((id) => id !== targetId);
@@ -592,18 +618,23 @@ export function applyPropsOp(st, model, action) {
       ? st.tokens.get(action.itemId)
       : [...st.tokens.values()].find((t) => t.kind === 'cover');
     if (!coverTok) return { ok: false, message: 'No cover piece is ready.' };
-    const coverSpotId = st.spotOf.get(coverTok.id)
-      ?? model.spots.find((s) => s.role === 'removed')?.id
-      ?? null;
-    pushUndo();
+    const wasCovered = st.covered.has(coverTok.id);
+    const coverSpotId = wasCovered
+      ? (st.coverSpotOf.get(coverTok.id) ?? st.spotOf.get(coverTok.id) ?? model.spots.find((s) => s.role === 'removed')?.id ?? null)
+      : (st.spotOf.get(coverTok.id) ?? model.spots.find((s) => s.role === 'removed')?.id ?? null);
+    pushUndo({ op: 'cover-toggle', controlId: 'story-op-cover' });
     let on;
-    if (st.covered.has(coverTok.id)) {
+    if (wasCovered) {
       st.covered.delete(coverTok.id);
       if (coverSpotId) st.coveredSpots.delete(coverSpotId);
+      st.coverSpotOf.delete(coverTok.id);
       on = false;
     } else {
       st.covered.add(coverTok.id);
-      if (coverSpotId) st.coveredSpots.add(coverSpotId);
+      if (coverSpotId) {
+        st.coverSpotOf.set(coverTok.id, coverSpotId);
+        st.coveredSpots.add(coverSpotId);
+      }
       on = true;
     }
     const spotLabel = coverSpotId ? (spotMap.get(coverSpotId)?.label ?? coverSpotId) : 'the group';
@@ -614,21 +645,30 @@ export function applyPropsOp(st, model, action) {
   if (action.op === 'compare-overlay') {
     const mat = model.spots.find((s) => s.role === 'overlay-stack');
     const wedges = mat ? spotTokensIn(st, mat.id).filter((t) => t.shape === 'wedge') : [];
+    if (action.baseItemId && action.overlayItemId && action.baseItemId === action.overlayItemId) {
+      return { ok: false, message: 'Pick two different pie pieces to compare.' };
+    }
     let baseTok = action.baseItemId ? st.tokens.get(action.baseItemId) : null;
     let overTok = action.overlayItemId ? st.tokens.get(action.overlayItemId) : null;
     if (!baseTok || !overTok) {
       if (wedges.length < 2) return { ok: false, message: 'Move two pie pieces onto the compare mat to overlay them.' };
-      const validOnMat = (id) => id && wedges.find((w) => w.id === id) || null;
+      const validOnMat = (id) => (id && wedges.find((w) => w.id === id)) || null;
       baseTok = validOnMat(st.overlayBaseId) ?? wedges[0];
-      // PP1: Prefer explicit selected comparison piece, else last-placed wedge other than base!
+      // PP1: Never silently substitute lastMovedToOverlayId after an explicit Base selection cleared Compare.
+      if (st.overlayNeedsCompare && !validOnMat(st.overlayCompareId)) {
+        return { ok: false, message: 'Pick a different compare piece first.' };
+      }
       overTok = (st.overlayCompareId !== baseTok.id ? validOnMat(st.overlayCompareId) : null)
         ?? (st.lastMovedToOverlayId !== baseTok.id ? validOnMat(st.lastMovedToOverlayId) : null)
         ?? [...wedges].reverse().find((w) => w.id !== baseTok.id);
-      if (!overTok) return { ok: false, message: 'Pick two different pie pieces to compare.' };
+      if (!overTok || overTok.id === baseTok.id) {
+        return { ok: false, message: 'Pick two different pie pieces to compare.' };
+      }
     }
-    pushUndo();
+    pushUndo({ op: 'compare-overlay', controlId: 'story-op-overlay' });
     st.overlayBaseId = baseTok.id;
     st.overlayCompareId = overTok.id;
+    st.overlayNeedsCompare = false;
     st.overlays.push([baseTok.id, overTok.id]);
     st.lastAction = 'overlay pieces';
     const bSize = isFiniteNum(baseTok.unitSize) ? baseTok.unitSize : (baseTok.value ?? 0);
@@ -638,7 +678,7 @@ export function applyPropsOp(st, model, action) {
   }
 
   if (action.op === 'separate-join') {
-    pushUndo();
+    pushUndo({ op: 'separate-join', controlId: 'story-op-separate-join' });
     st.layout = action.state === 'apart' || action.state === 'joined'
       ? action.state
       : (st.layout === 'apart' ? 'joined' : 'apart');
@@ -661,9 +701,9 @@ export function applyPropsOp(st, model, action) {
     if (spotTokensIn(st, spot.id).length >= spot.capacity) {
       return { ok: false, reason: 'full', message: `${spot.label} is full. Remove a piece or use Reset.` };
     }
-    pushUndo();
     const nextNum = used + 1;
     const cid = `${tpl.id}-c${nextNum}`;
+    pushUndo({ op: 'add-copy', templateId: tpl.id, controlId: `story-add-${tpl.id}` });
     st.copies.set(tpl.id, nextNum);
     st.tokens.set(cid, { ...tpl, id: cid, label: `${tpl.label} ${nextNum}`, reusable: false, templateId: tpl.id });
     st.order.push(cid);
@@ -678,7 +718,7 @@ export function applyPropsOp(st, model, action) {
     const used = st.copies.get(tpl.id) ?? 0;
     if (used < 1) return { ok: false, message: `No ${tpl.label} copies to remove.` };
     const cid = `${tpl.id}-c${used}`;
-    pushUndo();
+    pushUndo({ op: 'remove-copy', affectedItemId: cid, templateId: tpl.id, controlId: `story-remove-${tpl.id}` });
     st.tokens.delete(cid);
     st.spotOf.delete(cid);
     st.order = st.order.filter((id) => id !== cid);
@@ -734,7 +774,8 @@ function buildWedgeOverlaySvg(doc, baseTok, overTok, scaleMax) {
   pBase.setAttribute('class', 'story-wedge-base');
   svg.append(pBase);
   const pOver = make('path');
-  pOver.setAttribute('d', wedgePath(60, 60, 48, oSize / denom));
+  // PP1: Equal apex (60,60), starting edge (60,8), and radius (52); distinguish via fill/stroke, never size!
+  pOver.setAttribute('d', wedgePath(60, 60, 52, oSize / denom));
   pOver.setAttribute('class', 'story-wedge-compare');
   svg.append(pOver);
   return svg;
@@ -775,6 +816,14 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
   tray.setAttribute('class', 'story-movable-tray');
   tray.setAttribute('role', 'group');
   tray.setAttribute('aria-label', 'Moveable pieces');
+  const isTrayGearCompare = model.interactionMode === 'place-value-align'
+    && model.spots.some((s) => s.role === 'aligned-row' && isFiniteNum(s.scaleMax) && s.scaleMax > 0);
+  const compareRows = isTrayGearCompare ? doc.createElement('div') : null;
+  if (compareRows) {
+    compareRows.setAttribute('class', 'story-compare-rows');
+    compareRows.setAttribute('role', 'group');
+    compareRows.setAttribute('aria-label', 'Side-by-side scaled rows');
+  }
   const board = doc.createElement('div');
   board.setAttribute('class', 'story-movable-board');
   board.setAttribute('role', 'group');
@@ -871,8 +920,13 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           pressed: state.overlayBaseId === w.id,
           onClick: () => {
             state.overlayBaseId = w.id;
-            if (state.overlayCompareId === w.id) state.overlayCompareId = null;
-            announce(`Base piece set to ${w.label}.`);
+            if (state.overlayCompareId === w.id) {
+              state.overlayCompareId = null;
+              state.overlayNeedsCompare = true;
+              announce(`Base piece set to ${w.label}. Pick a different piece to compare.`);
+            } else {
+              announce(`Base piece set to ${w.label}.`);
+            }
             redraw({ type: 'custom', id: bId });
           },
         });
@@ -882,10 +936,18 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         opNodes.push(bBtn);
 
         const cId = `story-ov-cmp-${w.id}`;
+        const sameAsBase = state.overlayBaseId === w.id;
         const cBtn = makeCtrl(cId, `Compare: ${w.label}`, {
-          pressed: state.overlayCompareId === w.id,
+          pressed: !sameAsBase && state.overlayCompareId === w.id,
+          ariaDisabled: sameAsBase,
           onClick: () => {
+            if (state.overlayBaseId === w.id) {
+              announce(`${w.label} is already the base piece. Pick a different piece to compare.`);
+              redraw({ type: 'custom', id: cId });
+              return;
+            }
             state.overlayCompareId = w.id;
+            state.overlayNeedsCompare = false;
             announce(`Compare piece set to ${w.label}.`);
             redraw({ type: 'custom', id: cId });
           },
@@ -896,7 +958,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         opNodes.push(cBtn);
       }
       opNodes.push(makeCtrl('story-op-overlay', 'Overlay on compare mat', {
-        ariaDisabled: !ready,
+        ariaDisabled: !ready || Boolean(state.overlayNeedsCompare && !state.overlayCompareId),
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'compare-overlay' });
           announce(r.message);
@@ -965,6 +1027,8 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         announce(r.message);
         if (r.focusPieceId && state.tokens.has(r.focusPieceId)) {
           redraw({ type: state.spotOf.get(r.focusPieceId) ? 'placed' : 'piece', id: r.focusPieceId });
+        } else if (r.focusControlId) {
+          redraw({ type: 'id', el: r.focusControlId });
         } else if (state.history.length === 0) {
           // PP5: Last Undo disables Undo button — move focus cleanly to Reset or first piece, never BODY!
           const firstUnplaced = state.order.find((id) => state.tokens.has(id) && !state.spotOf.get(id));
@@ -1015,7 +1079,17 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
     const refUnits = findReferenceBarUnits(state);
     board.setAttribute('data-aligned', String(state.aligned));
     board.setAttribute('data-layout', state.layout);
-    if (state.aligned) board.classList?.add?.('is-aligned');
+    // PP2: Clear .is-aligned whenever alignment is inactive (Stop, Undo, Reset).
+    if (board.classList?.toggle) board.classList.toggle('is-aligned', state.aligned);
+    else if (state.aligned) board.classList?.add?.('is-aligned');
+    else board.classList?.remove?.('is-aligned');
+    if (compareRows) {
+      compareRows.setAttribute('data-aligned', String(state.aligned));
+      if (compareRows.classList?.toggle) compareRows.classList.toggle('is-aligned', state.aligned);
+      else if (state.aligned) compareRows.classList?.add?.('is-aligned');
+      else compareRows.classList?.remove?.('is-aligned');
+    }
+    const compareRowNodes = [];
     const spotNodes = [];
     for (const s of model.spots) {
       const box = doc.createElement('div');
@@ -1047,16 +1121,24 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         box.append(covNote);
       }
 
-      // PP2: more-1a comparable Blue/Red tray+gear rows on common scaled track (60 units)
-      const isTrayGearRow = model.interactionMode === 'place-value-align' && s.role === 'aligned-row' && isFiniteNum(s.scaleMax) && s.scaleMax > 0 && holders.length > 0;
+      // PP2: more-1a comparable Blue/Red tray+gear rows kept adjacent in dedicated compareRows strip
+      const isTrayGearRow = isTrayGearCompare && s.role === 'aligned-row' && isFiniteNum(s.scaleMax) && s.scaleMax > 0;
       // PP2: more-money-1 cumulative $54 price bar fill across bills + added $10/$1 outlines
       const moneyTokens = s.role === 'scaled-track' && isFiniteNum(s.scaleMax) && s.scaleMax > 0
         ? holders.filter((t) => (t.kind === 'bill' || t.kind === 'outline') && t.additive !== false && isFiniteNum(t.value) && t.value > 0)
         : [];
       const isSeparateJoinSpot = model.interactionMode === 'separate-join' && holders.some((t) => t.shape === 'rect');
       const isWedgeSpot = holders.length > 0 && holders.every((t) => t.shape === 'wedge');
+      const isAreaFillMode = model.interactionMode === 'area-outline-fill';
 
-      if (isTrayGearRow) {
+      if (isTrayGearRow && compareRows) {
+        const rowWrap = doc.createElement('div');
+        rowWrap.setAttribute('class', 'story-compare-row');
+        rowWrap.setAttribute('data-compare-spot', s.id);
+        const rowLbl = doc.createElement('span');
+        rowLbl.setAttribute('class', 'story-compare-row-label');
+        rowLbl.textContent = s.label;
+        rowWrap.append(rowLbl);
         const track = doc.createElement('div');
         track.setAttribute('class', `story-bar-track${s.scaleMax === 60 ? ' story-scale-ticks' : ''}`);
         track.setAttribute('data-scale-max', String(s.scaleMax));
@@ -1071,7 +1153,8 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           rowFill.append(seg);
         }
         track.append(rowFill);
-        box.append(track);
+        rowWrap.append(track);
+        compareRowNodes.push(rowWrap);
       } else if (moneyTokens.length > 0) {
         const track = doc.createElement('div');
         track.setAttribute('class', 'story-bar-track');
@@ -1110,7 +1193,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           row.append(pieceEl);
         }
         box.append(row);
-      } else if (!isWedgeSpot && (geo.hostUnits || geo.hasMaskedBase)) {
+      } else if (!isWedgeSpot && !isAreaFillMode && (geo.hostUnits || geo.hasMaskedBase)) {
         // PP2: Scaled bar, cloth-covered base with EXTERNAL +29 tag sibling, and contained bracket visual
         const track = doc.createElement('div');
         track.setAttribute('class', `story-bar-track${geo.scaleMax === 60 ? ' story-scale-ticks' : ''}`);
@@ -1285,33 +1368,54 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           redraw({ type: 'piece', id: selectedId });
           return;
         }
-        const nextPiece = state.order.find((id) => state.tokens.has(id) && !state.spotOf.get(id));
-        redraw(nextPiece ? { type: 'piece', id: nextPiece } : { type: 'placed', id: r.movedId });
+        // PP5: On structured props, focus the moved piece itself (CONTRACT.md §5.2 & #5112).
+        // Keep legacy next-unplaced behavior only for unstructured string-cue trays.
+        if (isStructured) {
+          redraw({ type: 'placed', id: r.movedId });
+        } else {
+          const nextPiece = state.order.find((id) => state.tokens.has(id) && !state.spotOf.get(id));
+          redraw(nextPiece ? { type: 'piece', id: nextPiece } : { type: 'placed', id: r.movedId });
+        }
       });
       spotBtns.set(s.id, spotBtn);
       if (!full) openSpotBtns.push(spotBtn);
       box.append(spotBtn);
       spotNodes.push(box);
     }
+    if (compareRows) compareRows.replaceChildren(...compareRowNodes);
     board.replaceChildren(...spotNodes);
 
-    if (focusTarget?.type === 'piece') trayBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'placed') placedBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'spot') spotBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'first-spot') openSpotBtns[0]?.focus?.();
-    else if (focusTarget?.type === 'add-tpl') tplAddBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'rem-tpl') tplRemBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'custom') customBtns.get(focusTarget.id)?.focus?.();
-    else if (focusTarget?.type === 'undo') undoBtn?.focus?.();
-    else if (focusTarget?.type === 'reset') resetBtn?.focus?.();
+    const resolveFallback = () => {
+      const firstUnplaced = state.order.find((id) => state.tokens.has(id) && !state.spotOf.get(id));
+      const firstPlaced = state.order.find((id) => state.tokens.has(id) && state.spotOf.get(id));
+      const el = (firstUnplaced && trayBtns.get(firstUnplaced))
+        || (firstPlaced && placedBtns.get(firstPlaced))
+        || (resetBtn && !resetBtn.disabled ? resetBtn : null);
+      el?.focus?.();
+    };
+    let focused = null;
+    if (focusTarget?.type === 'piece') focused = trayBtns.get(focusTarget.id);
+    else if (focusTarget?.type === 'placed') focused = placedBtns.get(focusTarget.id);
+    else if (focusTarget?.type === 'spot') focused = spotBtns.get(focusTarget.id);
+    else if (focusTarget?.type === 'first-spot') focused = openSpotBtns[0];
+    else if (focusTarget?.type === 'add-tpl') focused = tplAddBtns.get(focusTarget.id);
+    else if (focusTarget?.type === 'rem-tpl') focused = tplRemBtns.get(focusTarget.id);
+    else if (focusTarget?.type === 'custom') focused = customBtns.get(focusTarget.id);
+    else if (focusTarget?.type === 'undo') focused = undoBtn;
+    else if (focusTarget?.type === 'reset') focused = resetBtn;
     else if (focusTarget?.type === 'id' && focusTarget.el) {
-      [...opNodes, ...ctrlNodes].find((n) => n.getAttribute?.('id') === focusTarget.el)?.focus?.();
+      focused = [...opNodes, ...ctrlNodes].find((n) => n.getAttribute?.('id') === focusTarget.el);
+    }
+    if (focusTarget) {
+      if (focused && !focused.disabled) focused.focus?.();
+      else resolveFallback();
     }
   };
 
   redraw();
   wrap.append(tray);
   if (opsBar.children.length > 0) wrap.append(opsBar);
+  if (compareRows) wrap.append(compareRows);
   wrap.append(board);
   if (isStructured || model.pieces.length > 0) wrap.append(controlsBar);
   wrap.append(status);

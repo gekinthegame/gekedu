@@ -492,6 +492,8 @@ body.reduced-motion .ambient-critter {
 }
 
 .story-movable-spot {
+  box-sizing: border-box;
+  min-width: 0;
   min-height: 3.75rem;
   border: 2px dashed var(--navy);
   border-radius: 12px;
@@ -533,6 +535,34 @@ body.reduced-motion .ambient-critter {
   min-height: 44px;
   font-size: 0.875rem;
   padding: 0.25rem 0.6rem;
+}
+
+/* PP2: Keep Blue & Red scaled comparison rows immediately adjacent on every viewport */
+.story-compare-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  padding: 0.5rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--page);
+}
+
+.story-compare-rows.is-aligned {
+  border-color: var(--navy);
+}
+
+.story-compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.story-compare-row-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--navy);
 }
 
 /* PP2: Common-origin alignment stack (identical left x coordinate across rows) */
@@ -745,17 +775,22 @@ body.reduced-motion .ambient-critter {
   color: var(--navy);
 }
 
-/* PP1: Real non-zero SVG wedge overlay sharing apex & starting edge */
+/* PP1: Real non-zero SVG wedge overlay sharing apex, starting edge & equal radius */
 .story-wedge-overlay {
   display: flex;
   justify-content: center;
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .story-wedge-svg {
-  width: 120px;
-  height: 120px;
-  flex: 0 0 auto;
+  width: min(120px, 100%);
+  max-width: 120px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+  flex: 0 1 auto;
 }
 
 .story-wedge-ring {
@@ -771,10 +806,10 @@ body.reduced-motion .ambient-critter {
 }
 
 .story-wedge-compare {
-  fill: oklch(0.85 0.16 80 / 0.65);
+  fill: oklch(0.85 0.16 80 / 0.55);
   stroke: var(--navy);
-  stroke-width: 2;
-  stroke-dasharray: 4 2;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
 }
 
 /* PP3: Whole-group cover on covered-end container and every piece inside */

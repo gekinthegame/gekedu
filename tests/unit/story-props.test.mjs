@@ -88,6 +88,8 @@ function makeDom() {
       if (sel.startsWith('.')) return this.classes.has(sel.slice(1));
       const am = /^\[([^=\]]+)="([^"]*)"\]$/.exec(sel);
       if (am) return this.getAttribute(am[1]) === am[2];
+      const ae = /^\[([^=\]]+)\]$/.exec(sel);
+      if (ae) return this.getAttribute(ae[1]) !== null;
       return this.tagName === sel.toUpperCase();
     }
     querySelectorAll(sel) { return this.all().filter((n) => n !== this && n.matches(sel)); }
@@ -537,13 +539,41 @@ test('PP1: equal-2 Overlay compares last-placed and explicitly selected wedges w
   tray.querySelector('#story-op-overlay').click();
   assert.match(tray.querySelector('#story-movable-status').textContent, /Piece D .* stops short of Piece A/);
 
-  // Explicit equal comparison (Base: B, Compare: A)
+  // Explicit equal comparison (Base: B, Compare: A) — exact same radius 52, apex (60,60), starting edge (60,8)!
   tray.querySelector('#story-ov-base-slice-b').click();
   tray.querySelector('#story-ov-cmp-slice-a').click();
   tray.querySelector('#story-op-overlay').click();
   assert.match(tray.querySelector('#story-movable-status').textContent, /Piece A .* edges line up with Piece B/);
+  const eqSvg = tray.querySelector('.story-wedge-svg');
+  const eqPaths = eqSvg.querySelectorAll('path').map((p) => p.getAttribute('d'));
+  assert.equal(eqPaths[0], 'M 60 60 L 60 8 A 52 52 0 0 1 112.00 60.00 Z');
+  assert.equal(eqPaths[1], eqPaths[0], 'equal wedges A and B must share identical radius 52, apex, and start edge');
 
-  // Reversal (Base: C, Compare: A)
+  // Identical selection refusal (Base: A then Compare: A) must NEVER leave both pressed or silently draw D vs A!
+  tray.querySelector('#story-ov-base-slice-a').click();
+  assert.equal(tray.querySelector('#story-ov-base-slice-a').getAttribute('aria-pressed'), 'true');
+  assert.equal(tray.querySelector('#story-ov-cmp-slice-a').getAttribute('aria-pressed'), 'false');
+  assert.equal(tray.querySelector('#story-ov-cmp-slice-a').getAttribute('aria-disabled'), 'true');
+  tray.querySelector('#story-ov-cmp-slice-a').click();
+  assert.equal(tray.querySelector('#story-ov-cmp-slice-a').getAttribute('aria-pressed'), 'false');
+  assert.match(tray.querySelector('#story-movable-status').textContent, /already the base piece/i);
+  const pressedOverlay = tray.querySelectorAll('[data-overlay-role]').filter((b) => b.getAttribute('aria-pressed') === 'true');
+  assert.deepEqual(pressedOverlay.map((b) => b.getAttribute('id')), ['story-ov-base-slice-a']);
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(tray.querySelector('#story-movable-status').textContent, /Pick a different compare piece first\./);
+  // Prior valid SVG (B vs A) stays untouched — never silently substitutes D vs A!
+  assert.equal(tray.querySelector('.story-wedge-svg').getAttribute('data-base-piece'), 'slice-b');
+  assert.equal(tray.querySelector('.story-wedge-svg').getAttribute('data-overlay-piece'), 'slice-a');
+  // Direct op call also refuses identical base and compare items
+  const eqModel = deriveMovableModel(buildHelp(equal2));
+  const eqSt = createPropsState(eqModel);
+  const selfRes = applyPropsOp(eqSt, eqModel, { op: 'compare-overlay', baseItemId: 'slice-a', overlayItemId: 'slice-a' });
+  assert.equal(selfRes.ok, false);
+  // Responsive CSS rule avoids phone mat overflow
+  const css = fs.readFileSync(path.join(REPO_ROOT, 'site/css/story-player.css'), 'utf8');
+  assert.match(css, /\.story-wedge-svg\s*\{[^}]*width:\s*min\(120px,\s*100%\)/s);
+
+  // Explicit distinct reversal (Base: C, Compare: A)
   tray.querySelector('#story-ov-base-slice-c').click();
   tray.querySelector('#story-ov-cmp-slice-a').click();
   tray.querySelector('#story-op-overlay').click();
@@ -563,13 +593,37 @@ test('PP2: more-1a scaled rows, external +29 tag outside cloth, more-3a bracket 
   assert.match(css, /\.story-movable-board\[data-aligned="true"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
 
   const { doc } = makeDom();
-  // more-1a common-scale tray+gear rows (60 units)
+  // more-1a common-scale tray+gear rows (60 units) kept adjacent in .story-compare-rows with zero tokens between them
   const more1a = map.questions.find((q) => q.questionId === 'story-more-1a');
   const t1a = buildMovableTray(buildHelp(more1a), doc);
-  const rows = t1a.querySelectorAll('.story-unit-row');
-  assert.equal(rows.length, 2, 'Blue and Red scaled unit rows rendered');
+  const cmpStrip = t1a.querySelector('.story-compare-rows');
+  assert.ok(cmpStrip, 'dedicated adjacent comparison strip rendered for more-1a');
+  assert.equal(cmpStrip.querySelectorAll('.story-token').length, 0, 'no token buttons placed between Blue and Red rows');
+  const rows = cmpStrip.querySelectorAll('.story-unit-row');
+  assert.equal(rows.length, 2, 'Blue and Red scaled unit rows rendered adjacently');
   assert.equal(rows[0].querySelectorAll('.story-unit-seg').length, 12);
   assert.equal(rows[1].querySelectorAll('.story-unit-seg').length, 7);
+  // Stop, Undo, and Reset MUST clear .is-aligned on all 4 alignable scenes (more-1a, more-1b, more-2a, more-3a)!
+  for (const qid of ['story-more-1a', 'story-more-1b', 'story-more-2a', 'story-more-3a']) {
+    const q = map.questions.find((x) => x.questionId === qid);
+    const t = buildMovableTray(buildHelp(q), doc);
+    const boardEl = t.querySelector('.story-movable-board');
+    assert.equal(boardEl.classes.has('is-aligned'), false, `${qid} initially unaligned`);
+    t.querySelector('#story-op-align').click();
+    assert.equal(boardEl.classes.has('is-aligned'), true, `${qid} aligned ON`);
+    assert.equal(boardEl.getAttribute('data-aligned'), 'true');
+    t.querySelector('#story-op-align').click();
+    assert.equal(boardEl.classes.has('is-aligned'), false, `${qid} Stop clears .is-aligned`);
+    assert.equal(boardEl.getAttribute('data-aligned'), 'false');
+    t.querySelector('#story-movable-undo').click();
+    assert.equal(boardEl.classes.has('is-aligned'), true, `${qid} Undo restores aligned ON`);
+    t.querySelector('#story-movable-undo').click();
+    assert.equal(boardEl.classes.has('is-aligned'), false, `${qid} Undo clears .is-aligned`);
+    t.querySelector('#story-op-align').click();
+    t.querySelector('#story-movable-reset').click();
+    assert.equal(boardEl.classes.has('is-aligned'), false, `${qid} Reset clears .is-aligned`);
+    assert.equal(boardEl.getAttribute('data-aligned'), 'false');
+  }
 
   // more-2a: +29 tag is a SIBLING strictly OUTSIDE .story-bar-cloth (NOT nested inside cloth!)
   const more2a = map.questions.find((q) => q.questionId === 'story-more-2a');
@@ -633,6 +687,49 @@ test('PP3: more-3b grouped cover covers whole covered-end + future moves; name-1
   assert.equal(covSpot().getAttribute('data-covered'), null);
   assert.ok(covSpot().querySelectorAll('.story-token').every((b) => !b.classes.has('is-covered')));
 
+  // PP3: Early cover toggle BEFORE placing cloth -> place cloth on Red bench -> Lift clears ALL spots!
+  const te = buildMovableTray(buildHelp(more3b), doc);
+  te.querySelector('#story-op-cover').click();
+  assert.equal(te.querySelector('[data-spot-id="covered-end"]').getAttribute('data-covered'), 'true');
+  te.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'cover-25').click();
+  te.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'red-bench').click();
+  assert.equal(te.querySelector('[data-spot-id="covered-end"]').getAttribute('data-covered'), null, 'cover migrated off covered-end');
+  assert.equal(te.querySelector('[data-spot-id="red-bench"]').getAttribute('data-covered'), 'true', 'cover followed cloth to red-bench');
+  te.querySelector('#story-op-cover').click();
+  assert.equal(te.querySelectorAll('.is-covered').length, 0, 'Lift clears every covered spot and token after early toggle');
+  assert.equal(te.querySelector('#story-op-cover').textContent, 'Slide cover on');
+  // Undo restores red-bench cover, Undo again restores tray + covered-end cover, Reset clears all
+  te.querySelector('#story-movable-undo').click();
+  assert.equal(te.querySelector('[data-spot-id="red-bench"]').getAttribute('data-covered'), 'true');
+  assert.equal(te.querySelector('[data-spot-id="covered-end"]').getAttribute('data-covered'), null);
+  te.querySelector('#story-movable-undo').click();
+  assert.equal(te.querySelector('[data-spot-id="covered-end"]').getAttribute('data-covered'), 'true');
+  assert.equal(te.querySelector('[data-spot-id="red-bench"]').getAttribute('data-covered'), null);
+  te.querySelector('#story-movable-reset').click();
+  assert.equal(te.querySelectorAll('.is-covered').length, 0);
+  // Returning covered cloth to tray clears cover cleanly
+  te.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'cover-25').click();
+  te.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'red-bench').click();
+  te.querySelector('#story-op-cover').click();
+  assert.equal(te.querySelector('[data-spot-id="red-bench"]').getAttribute('data-covered'), 'true');
+  te.querySelectorAll('.story-token').find((b) => b.getAttribute('data-placed-spot') === 'red-bench' && b.getAttribute('data-piece-id') === 'cover-25').click();
+  assert.equal(te.querySelectorAll('.is-covered').length, 0, 'returning covered cloth lifts cover with no ghost group');
+
+  // PP3: whole-1 & whole-2 render ZERO unrelated 1/4 .story-bar-track elements before or after moves!
+  for (const wqId of ['story-whole-1', 'story-whole-2']) {
+    const wq = map.questions.find((x) => x.questionId === wqId);
+    const tw = buildMovableTray(buildHelp(wq), doc);
+    assert.equal(tw.querySelectorAll('.story-bar-track').length, 0, `${wqId} initial has no stray bar track`);
+    if (wqId === 'story-whole-1') {
+      for (const pid of ['piece-1', 'piece-2', 'piece-3']) {
+        tw.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === pid).click();
+        tw.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'outline').click();
+      }
+      assert.equal(tw.querySelectorAll('.story-bar-track').length, 0, `${wqId} after moves has no stray bar track`);
+    }
+    assert.equal(tw.querySelectorAll('.story-grid-unit').length, 16);
+  }
+
   // name-1 & name-2 flush / separated cracker rectangles with inner square units (4+4 and 2+2+2)
   for (const [qid, expectedUnits] of [['story-name-1', [4, 4]], ['story-name-2', [2, 2, 2]]]) {
     const q = map.questions.find((x) => x.questionId === qid);
@@ -681,9 +778,36 @@ test('PP4 & PP5: non-full accessible names omit computed counts after moves; foc
   th.querySelector('#story-add-block-h').click();
   th.querySelector('#story-remove-block-h').click();
   assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-remove-block-h', 'Remove keeps focus');
-  // Undo back to empty history -> focus moves off disabled Undo onto Reset or a valid piece!
+  // Undo back to empty history -> focus moves off disabled Undo onto Reset or an enabled control!
   th.querySelector('#story-movable-undo').click();
   th.querySelector('#story-movable-undo').click();
   assert.equal(th.querySelector('#story-movable-undo').disabled, true);
   assert.ok(doc.activeElement && doc.activeElement.disabled !== true, 'last Undo moves focus to enabled control');
+
+  // PP5: Moving a structured piece focuses the MOVED piece itself (never unrelated loose piece!)
+  const zero1 = map.questions.find((q) => q.questionId === 'story-zero-1');
+  const tz = buildMovableTray(buildHelp(zero1), doc);
+  tz.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'digit-4').click();
+  tz.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'hundreds').click();
+  assert.equal(doc.activeElement?.getAttribute?.('data-piece-id'), 'digit-4', 'zero-1 placing 4 focuses 4, not 0');
+  assert.equal(doc.activeElement?.getAttribute?.('data-placed-spot'), 'hundreds');
+  tz.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'digit-0').click();
+  tz.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'tens').click();
+  assert.equal(doc.activeElement?.getAttribute?.('data-piece-id'), 'digit-0');
+
+  const coins1 = map.questions.find((q) => q.questionId === 'story-coins-1');
+  const tc = buildMovableTray(buildHelp(coins1), doc);
+  tc.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'q-1').click();
+  tc.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'slot-1').click();
+  assert.equal(doc.activeElement?.getAttribute?.('data-piece-id'), 'q-1', 'coins-1 placing Quarter focuses Quarter');
+
+  // PP5: more-2a Undo after selecting note-card and returning blue-cloth focuses blue-cloth (NOT note-card!)
+  const more2a = map.questions.find((q) => q.questionId === 'story-more-2a');
+  const t2a = buildMovableTray(buildHelp(more2a), doc);
+  t2a.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'note-card').click();
+  t2a.querySelectorAll('.story-token').find((b) => b.getAttribute('data-placed-spot') === 'bench-blue' && b.getAttribute('data-piece-id') === 'blue-cloth').click();
+  assert.equal(doc.activeElement?.getAttribute?.('data-piece-id'), 'blue-cloth', 'returning cloth focuses cloth');
+  t2a.querySelector('#story-movable-undo').click();
+  assert.equal(doc.activeElement?.getAttribute?.('data-piece-id'), 'blue-cloth', 'Undo restores focus to blue-cloth, not old note-card selection');
+  assert.equal(doc.activeElement?.getAttribute?.('data-placed-spot'), 'bench-blue');
 });
