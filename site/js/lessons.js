@@ -11,6 +11,7 @@ import { sheetView } from './sheet-view.js';
 import { childWorkScreen } from './child-work.js';
 import { printScreen } from './print-view.js';
 import { lessonGamesCard, gameChooser, parentPlayLines, savedGameLines } from './games.js';
+import { recordingsCard, recordingImportProblems } from './recordings.js';
 
 const enc = encodeURIComponent;
 const lessonUrl = (base, lesson) => `${base}/${enc(lesson.lessonId)}/${lesson.version}`;
@@ -57,6 +58,7 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions, print
     files ? h('section', { class: 'card' },
       h('h2', {}, 'Files'),
       h('p', { class: 'muted', id: 'lesson-identity' }, `Identity of these files: ${lesson.sha256}`),
+      typeof lesson.changeId === 'string' && lesson.changeId ? h('p', { class: 'muted', id: 'lesson-change-id' }, `Change id: ${lesson.changeId}`) : null,
       h('ul', { class: 'list', id: 'lesson-files' }, files.map((file) => h('li', {}, h('span', {}, file.path), h('span', { class: 'muted' }, ` ${file.bytes} bytes`)))),
       h('p', { class: 'muted' }, 'The checker holds the words and drawings of the print pages to the lesson.')) : null,
     h('section', { class: 'card', id: 'lesson-print-card' },
@@ -70,7 +72,7 @@ function sheetScreen({ lesson, sheet, files }, render, stateText, actions, print
 
 /** `loaded` is the lesson list when the page has already asked for it, so two cards share one request. */
 export async function operatorLessonsCard(render, loaded = api('GET', '/api/operator/lessons')) {
-  const { lessons, importProblems } = await loaded;
+  const [{ lessons, importProblems }, recProblems] = await Promise.all([loaded, recordingImportProblems()]);
   const error = h('p', { class: 'error', id: 'lessons-error', role: 'alert' });
   const showLesson = async (lesson) => {
     const data = await api('GET', lessonUrl('/api/operator/lessons', lesson));
@@ -78,6 +80,7 @@ export async function operatorLessonsCard(render, loaded = api('GET', '/api/oper
     const reason = h('input', { type: 'text', id: 'withdraw-lesson-reason', maxlength: '200', autocomplete: 'off' });
     const playedGame = h('input', { type: 'checkbox', id: 'lesson-game-played' });
     const actions = [await lessonGamesCard(data.lesson, () => showLesson(lesson))];
+    if (data.lesson.format === 2) actions.push(await recordingsCard(data.lesson));
     if (data.lesson.state === 'draft') {
       actions.push(h('section', { class: 'card' },
         h('h2', {}, 'Release this version'),
@@ -111,6 +114,7 @@ export async function operatorLessonsCard(render, loaded = api('GET', '/api/oper
     h('h2', {}, 'Lessons in the new format'),
     h('p', { class: 'muted' }, 'Lesson folders in content/lessons on this computer are checked each time the server starts. The ones the checker accepts arrive here as drafts. Nothing here says anything about any family.'),
     importProblems.length ? h('ul', { class: 'problems', id: 'lesson-import-problems' }, importProblems.map((p) => h('li', {}, p))) : null,
+    recProblems,
     lessons.length === 0 ? h('p', { class: 'muted', id: 'no-lessons' }, 'No lessons in the new format yet.') : null,
     h('ul', { class: 'list', id: 'lessons-list' }, lessons.map((lesson) => h('li', { 'data-lesson': lesson.lessonId, 'data-version': String(lesson.version), 'data-state': lesson.state },
       h('span', {}, h('strong', {}, lesson.title), h('span', { class: 'muted' }, ` — ${line(lesson)}. ${STATE[lesson.state]}.`),
