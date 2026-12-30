@@ -14,6 +14,7 @@ import { migrate, upgradeFailureText } from '../../tools/lib/migrate.mjs';
 const PREVIEWS = '0015_game_previews.sql';
 const SAFETY = '0016_data_safety.sql';
 const SITTINGS = '0017_child_game_sittings.sql';
+const STORIES = '0018_stories.sql';   // the newest step there is
 
 /** The newest migration a database file has. */
 function newestStep(file) {
@@ -68,10 +69,10 @@ test('I41-1: a two-step upgrade that fails says truthfully what was kept, and st
     // Starting again goes on with the remaining steps only, backs up first, and leaves the first backup alone.
     const server = await runServer({ args });
     try {
-      assert.deepEqual(server.migrationsApplied, [SAFETY, SITTINGS]);
+      assert.deepEqual(server.migrationsApplied, [SAFETY, SITTINGS, STORIES]);
       assert.match(server.backup.file, /before-0016_data_safety\.sqlite$/);
     } finally { await server.stop(); }
-    assert.equal(newestStep(file), SITTINGS);
+    assert.equal(newestStep(file), STORIES);
     assert.equal(newestStep(firstBackup), '0014_games.sql');
     assert.ok(existsSync(path.join(dataDir, 'backups', 'before-0016_data_safety.sqlite')));
   } finally {
@@ -152,10 +153,10 @@ test('I41-1: an upgrade whose deletion record check then refuses names the kept 
     const first = await startAndExit(args);
     assert.notEqual(first.code, 0);
     assert.match(first.output, /checkpoint is missing while deletion history exists/);
-    assert.match(first.output, /these upgrade steps were finished and kept: 0015_game_previews\.sql, 0016_data_safety\.sql, 0017_child_game_sittings\.sql\. The deletion record file was changed: one deletion that had been started was marked as finished\. The check of the deletion record then refused/);
+    assert.match(first.output, /these upgrade steps were finished and kept: 0015_game_previews\.sql, 0016_data_safety\.sql, 0017_child_game_sittings\.sql, 0018_stories\.sql\. The deletion record file was changed: one deletion that had been started was marked as finished\. The check of the deletion record then refused/);
     assert.match(first.output, /A checked backup from before all of them is at .*before-0015_game_previews\.sqlite/);
     assert.doesNotMatch(first.output, /Starting again is safe|Nothing was changed/);
-    assert.equal(newestStep(path.join(dataDir, 'gek.sqlite')), SITTINGS);
+    assert.equal(newestStep(path.join(dataDir, 'gek.sqlite')), STORIES);
     const again = await startAndExit(args);
     assert.notEqual(again.code, 0);
     assert.doesNotMatch(again.output, /GEK_READY/);

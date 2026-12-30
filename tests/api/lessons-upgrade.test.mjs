@@ -76,7 +76,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
 
     const server = await runServer({ args, env });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']);
       assert.ok(server.backup && existsSync(server.backup.file), 'a backup was taken before the change');
       // The notices are separate writes: wait for this very one, not for words an earlier notice also has (audit finding L3b-T1).
       for (let i = 0; i < 100 && !server.output().includes('can now hold lessons in the new format'); i += 1) await sleep(50);
@@ -85,7 +85,7 @@ test('K12: the upgrade adds the lesson tables, keeps a checked backup, and chang
       server.child.kill('SIGTERM');
       await server.exited;
     }
-    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge', 'deletion_ledger_meta'].sort());
+    assert.deepEqual(tableNames(file), [...tables, ...NEW_TABLES, ...BILLING_TABLES, 'record_entry', 'record_zone', ...GAME_TABLES, 'deletion_auth', 'delete_challenge', 'deletion_ledger_meta', 'story_voice_pack', 'story_progress', 'story_scene_tries'].sort());
     assert.equal(earlierRows(file, tables, cols), before, 'every earlier row is as it was');
     const drafts = readDatabase(file, (all) => all('SELECT lesson_id, version, state FROM library_lesson'));
     assert.deepEqual(drafts, [{ lesson_id: LESSON, version: 1, state: 'draft' }], 'the lesson folder arrived as a draft');

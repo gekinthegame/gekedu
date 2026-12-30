@@ -36,7 +36,7 @@ test('X9: the existing family carries over: sign-ins, pictures, computer, lesson
   let server;
   try {
     server = await runServer({ args: old.args });
-    assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
+    assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']);
     assert.equal(server.operatorSetUp, false);
     // A checked backup of the pre-upgrade database was taken first, and it is the old database.
     assert.equal(server.backup.kept, false);
@@ -186,7 +186,7 @@ test('X9a: if the upgrade fails partway, nothing is changed, the server refuses 
     // Without the fault, starting again completes the upgrade, still keeping that first backup.
     const server = await runServer({ args: old.args });
     try {
-      assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
+      assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']);
       assert.deepEqual([server.backup.kept, sha(backup)], [true, backupHash]);
       assert.equal((await parentLogin(new Browser(server), old.passkeys.discoverable)).status, 200);
     } finally { server.child.kill('SIGTERM'); await server.exited; }
@@ -201,7 +201,7 @@ test('X9a: if the upgrade fails partway, nothing is changed, the server refuses 
     // The restored database is one the upgrade can be run on again.
     const rerun = await runServer({ args: old.args });
     try {
-      assert.deepEqual(rerun.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']);
+      assert.deepEqual(rerun.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']);
       assert.equal((await new Browser(rerun).post('/api/parent/recover', { recoveryCode: old.recoveryCode })).status, 200);
     } finally { rerun.child.kill('SIGTERM'); await rerun.exited; }
   } finally {
@@ -291,7 +291,7 @@ test('F1-I3: when a port is already in use (the earlier version still running), 
     // With the port free again the upgrade runs.
     await new Promise((resolve) => { occupied.close(resolve); });
     const server = await runServer({ args: old.args });
-    try { assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']); } finally { await server.stop(); }
+    try { assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']); } finally { await server.stop(); }
   } finally {
     if (occupied.listening) await new Promise((resolve) => { occupied.close(resolve); });
     old.remove();
@@ -314,7 +314,7 @@ test('F1-I3: when another program has the database open (on any ports), the upgr
     elsewhere.close();
     assertUntouched(old);
     const server = await runServer({ args: old.args });
-    try { assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql']); } finally { await server.stop(); }
+    try { assert.deepEqual(server.migrationsApplied, ['0006_families.sql', '0007_library.sql', '0008_lessons.sql', '0009_child_lessons.sql', '0010_worksheet_work.sql', '0011_session_active.sql', '0012_billing.sql', '0013_learning_record.sql', '0014_games.sql', '0015_game_previews.sql', '0016_data_safety.sql', '0017_child_game_sittings.sql', '0018_stories.sql']); } finally { await server.stop(); }
   } finally {
     try { elsewhere.close(); } catch { /* already closed */ }
     old.remove();
