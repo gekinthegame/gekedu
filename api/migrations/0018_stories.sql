@@ -91,9 +91,9 @@ CREATE TABLE story_scene_tries (
   round_misses INTEGER NOT NULL CHECK (round_misses >= 0),
   solved       INTEGER NOT NULL CHECK (solved IN (0, 1)),
   last_try_id  TEXT    NOT NULL,                      -- the last press, so the same press sent again is not counted twice
-  -- The presses already counted this time through (ids only, never an answer; at most 64, newest last),
-  -- so a press that arrives again late, after another press, is not counted twice.
-  round_try_ids TEXT   NOT NULL DEFAULT '[]' CHECK (json_valid(round_try_ids) AND json_type(round_try_ids) = 'array'),
+  -- Names the last counted press of this time through. It is sent to the page and must come back with
+  -- the next answer, so a press that arrives late is known and not counted again. Not an answer.
+  press_token  TEXT    NOT NULL,
   last_result  TEXT    NOT NULL CHECK (last_result IN ('right', 'not-yet')),
   first_at     INTEGER NOT NULL,
   last_at      INTEGER NOT NULL,

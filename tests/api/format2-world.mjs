@@ -216,8 +216,18 @@ export function stranger(world) {
 }
 
 export const scene = (child, story = 'gears', query = '') => child.get(`${STORIES}/${story}/scene${query}`);
-export const answer = (child, sceneId, value, { story = 'gears', tryId = randomUUID() } = {}) => child.post(`${STORIES}/${story}/answer`, { tryId, sceneId, answer: value });
-export const next = (child, sceneId, story = 'gears') => child.post(`${STORIES}/${story}/next`, { sceneId });
+/** What the page holds of the scene it shows: the time through and the scene's latest press. */
+export async function held(child, story = 'gears') {
+  const at = (await scene(child, story)).json;
+  return { play: at?.play ?? 1, press: at?.scene?.action?.press ?? null };
+}
+/** One press. Like the page, it names the time through and the latest press it was sent, unless the test gives them. */
+export async function answer(child, sceneId, value, { story = 'gears', tryId = randomUUID(), play, press } = {}) {
+  const now = play === undefined || press === undefined ? await held(child, story) : {};
+  return child.post(`${STORIES}/${story}/answer`, { tryId, sceneId, play: play ?? now.play, press: press === undefined ? now.press : press, answer: value });
+}
+export const next = async (child, sceneId, story = 'gears', play) => child.post(`${STORIES}/${story}/next`, { sceneId, play: play ?? (await held(child, story)).play });
+export const again = async (child, story = 'gears', play) => child.post(`${STORIES}/${story}/again`, { play: play ?? (await held(child, story)).play });
 export const stop = (parent, childId) => parent.post(`/api/parent/children/${childId}/child-lessons/${L}/1/stop`, {});
 /** Every text anywhere in a reply, to look for words that must not be there. */
 export const textsOf = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(textsOf) : []);

@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LESSON, L, STORIES, RIGHT, WRONG, storyWorld, scene, answer, next, stop, rows, reply, textsOf, randomUUID, testStories, stranger,
+  LESSON, L, STORIES, RIGHT, WRONG, storyWorld, scene, answer, next, again, held, stop, rows, reply, textsOf, randomUUID, testStories, stranger,
 } from './format2-world.mjs';
 import { deleteChildWithKey, deleteFamilyWithKey } from '../helpers/data-safety-world.mjs';
 import { withdraw } from '../helpers/lesson-library.mjs';
@@ -74,7 +74,7 @@ test('F2-S2: a wrong answer keeps the child on the scene; the help grows for thr
   assert.deepEqual(seen[2].scene.controls, ['hearAgain', 'goToCheck', 'takeBreak', 'askGrownUp']);
   assert.deepEqual(seen.map((r) => r.scene.grownupTip ?? null), [null, null, 'TEST TIP FOR THE GROWN-UP: use sticks in bundles of ten.', 'TEST TIP FOR THE GROWN-UP: use sticks in bundles of ten.', 'TEST TIP FOR THE GROWN-UP: use sticks in bundles of ten.']);
   // The page is never told the answer, the explanation, or how many tries there have been.
-  const words = JSON.stringify(seen);
+  const words = JSON.stringify(seen, (name, value) => (name === 'press' ? undefined : value));   // a press's name is random letters and digits
   for (const hidden of ['83', 'EXPLANATION', '"tries"', '"misses"', 'tryNumber']) assert.equal(words.includes(hidden), false, hidden);
 
   // Coming back: the same scene, the whole question again, the same help, and nothing said anew.
@@ -121,16 +121,22 @@ test('F2-S4: the same press sent again is one try; what is not an answer is not 
   assert.deepEqual(reply(await answer(fresh, 'scene-1', RIGHT['scene-2'])), [422, 'no_question']);
 });
 
-test('F2-S5: answers that arrive together are each counted, and the same press arriving twice is counted once', async () => {
+test('F2-S5: of presses that arrive together for the same scene as it was, one is counted, and the same press arriving twice is counted once', async () => {
   const { db, a } = await storyWorld();
   ok(await next(a, 'scene-1'));
+  const at = await held(a);
   const tryId = randomUUID();
   const all = await Promise.all([
-    answer(a, 'scene-2', WRONG['scene-2']), answer(a, 'scene-2', WRONG['scene-2']), answer(a, 'scene-2', WRONG['scene-2']),
-    answer(a, 'scene-2', WRONG['scene-2'], { tryId }), answer(a, 'scene-2', WRONG['scene-2'], { tryId }),
+    answer(a, 'scene-2', WRONG['scene-2'], at), answer(a, 'scene-2', WRONG['scene-2'], at), answer(a, 'scene-2', WRONG['scene-2'], at),
+    answer(a, 'scene-2', WRONG['scene-2'], { ...at, tryId }), answer(a, 'scene-2', WRONG['scene-2'], { ...at, tryId }),
   ]);
-  for (const res of all) assert.equal(res.status, 200);
-  assert.deepEqual(tries(db).map((t) => [t.tries, t.misses, t.round_misses]), [[4, 4, 4]]);
+  for (const res of all) assert.deepEqual([res.status, res.json.result, res.json.scene.help.level], [200, 'not-yet', 1]);
+  assert.deepEqual(tries(db).map((t) => [t.tries, t.misses, t.round_misses]), [[1, 1, 1]]);
+  assert.equal(all.filter((res) => res.json.scene.help.say === 'hint').length >= 1, true, 'the press that was counted is told to say the hint');
+  // Every reply names the scene's latest press, so the next press from any of them is counted.
+  assert.equal(new Set(all.map((res) => res.json.scene.action.press)).size, 1);
+  ok(await answer(a, 'scene-2', WRONG['scene-2'], { play: 1, press: all[0].json.scene.action.press }));
+  assert.deepEqual(tries(db).map((t) => [t.tries, t.misses]), [[2, 2]]);
 });
 
 test('F2-S6: the place is kept; the last scene finishes the story; hearing it again asks the questions again and keeps the counts', async () => {
@@ -142,7 +148,7 @@ test('F2-S6: the place is kept; the last scene finishes the story; hearing it ag
   assert.equal(ok(await next(a, 'scene-2')).scene.id, 'scene-3', 'the same press sent again moves nothing');
   assert.deepEqual(places(db), [{ child_id: ada, story_id: 'gears', kind: 'story', round: 1, scene_index: 2, done: 0, times_finished: 0 }]);
   assert.deepEqual(ok(await a.get(STORIES)).stories.map((s) => [s.storyId, s.sceneIndex, s.done]), [['gears', 2, false], ['crate', 0, false]]);
-  assert.deepEqual(reply(await a.post(`${STORIES}/gears/again`, {})), [200, null]);
+  assert.deepEqual(reply(await again(a)), [200, null]);
   assert.equal(ok(await scene(a)).scene.id, 'scene-3', 'a story that is not finished is not started again');
 
   const done = await finishGears(a);
@@ -151,7 +157,7 @@ test('F2-S6: the place is kept; the last scene finishes the story; hearing it ag
   assert.deepEqual(places(db).map((p) => [p.round, p.scene_index, p.done, p.times_finished]), [[1, 3, 1, 1]]);
   assert.deepEqual(ok(await a.get(STORIES)).stories[0], { storyId: 'gears', title: 'TEST STORY: the gear cart', sceneCount: 4, sceneIndex: 3, done: true, finishedBefore: true, voices: [] });
 
-  const anew = ok(await a.post(`${STORIES}/gears/again`, {}));
+  const anew = ok(await again(a));
   assert.deepEqual([anew.sceneIndex, anew.done, anew.scene.id], [0, false, 'scene-1']);
   const asked = ok(await next(a, 'scene-1'));
   assert.deepEqual([asked.scene.action.solved, asked.scene.help], [false, null], 'the question is asked again, with no help showing');
@@ -201,7 +207,7 @@ test('F2-S8: each child has their own place; a stopped or withdrawn lesson, anot
   assert.deepEqual(reply(await scene(a, 'no-such-story')), [404, 'not_found']);
 
   assert.equal((await stop(parent, ada)).status, 200);
-  const calls = [() => a.get(STORIES), () => scene(a), () => answer(a, 'scene-2', RIGHT['scene-2']), () => next(a, 'scene-2'), () => a.post(`${STORIES}/gears/again`, {})];
+  const calls = [() => a.get(STORIES), () => scene(a), () => answer(a, 'scene-2', RIGHT['scene-2']), () => next(a, 'scene-2'), () => again(a)];
   for (const call of calls) assert.deepEqual(reply(await call()), [404, 'not_found'], 'stopped by the parent');
   assert.deepEqual(tries(db).map((t) => [t.tries, t.solved]), [[1, 0]], 'nothing is counted after the lesson is stopped');
   assert.throws(() => db.sqlite.prepare('UPDATE story_scene_tries SET tries = tries + 1 WHERE child_id = ?').run(ada), /a story needs a lesson/);
@@ -292,52 +298,124 @@ test('F2-S12: the family\'s export holds each child\'s place and counts, and no 
   } finally { world.cleanup(); }
 });
 
+/** A press as the page sends it, kept so that the very same request can be delivered again later. */
+async function pressOf(child, sceneId, value) {
+  const body = { tryId: randomUUID(), sceneId, ...(await held(child)), answer: value };
+  return { body, send: () => child.post(`${STORIES}/gears/answer`, body) };
+}
+const countsOf = async (parent, childId) => { const s = ok(await parent.get(`/api/parent/children/${childId}/child-lessons/${L}/1/stories`)).stories[0].scenes[0]; return [s.tries, s.misses]; };
+
 test('F2-S13: a press that arrives again late, after another press, is one try: A, A, B, A is two tries, and the calm line waits for a real third miss', async () => {
   const { db, a, parent, ada } = await storyWorld();
   ok(await next(a, 'scene-1'));
-  const [A, B, C] = [randomUUID(), randomUUID(), randomUUID()];
-  const seen = [];
-  for (const tryId of [A, A, B, A, B]) seen.push(ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId })));
-  assert.deepEqual(seen.map((r) => [r.result, r.scene.help.level, r.scene.help.say]), [['not-yet', 1, 'hint'], ['not-yet', 1, 'hint'], ['not-yet', 2, 'hint'], ['not-yet', 2, null], ['not-yet', 2, 'hint']]);
+  const A = await pressOf(a, 'scene-2', WRONG['scene-2']);
+  const seen = [ok(await A.send()), ok(await A.send())];
+  const B = await pressOf(a, 'scene-2', WRONG['scene-2']);
+  seen.push(ok(await B.send()), ok(await A.send()), ok(await B.send()));
+  assert.deepEqual(seen.map((r) => [r.saved, r.stale ?? false, r.result, r.scene.help.level, r.scene.help.say]), [
+    [true, false, 'not-yet', 1, 'hint'], [true, false, 'not-yet', 1, 'hint'], [true, false, 'not-yet', 2, 'hint'],
+    [false, true, 'not-yet', 2, null],   // A, late: counted already, and told so
+    [true, false, 'not-yet', 2, 'hint'], // B, the latest press, sent again: the same reply as before
+  ]);
+  assert.deepEqual(seen[1], seen[0]);
+  assert.deepEqual(seen[4], seen[2]);
   assert.equal(seen.some((r) => 'calmLine' in r.scene.help || r.scene.help.canMove), false);
-  const counts = async () => { const s = ok(await parent.get(`/api/parent/children/${ada}/child-lessons/${L}/1/stories`)).stories[0].scenes[0]; return [s.tries, s.misses]; };
-  assert.deepEqual(await counts(), [2, 2]);
+  assert.deepEqual(await countsOf(parent, ada), [2, 2]);
   // Late and together: still one try each.
-  await Promise.all([A, B, A, B].map((tryId) => answer(a, 'scene-2', WRONG['scene-2'], { tryId })));
-  assert.deepEqual(await counts(), [2, 2]);
+  await Promise.all([A, B, A, B].map((press) => press.send()));
+  assert.deepEqual(await countsOf(parent, ada), [2, 2]);
   // A third press of its own is the third miss, and that is when the calm line is said.
-  const third = ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: C }));
+  const C = await pressOf(a, 'scene-2', WRONG['scene-2']);
+  const third = ok(await C.send());
   assert.deepEqual([third.scene.help.level, third.scene.help.say, third.scene.help.calmLine.text], [3, 'calm', 'TEST CALM LINE: take all the time you need.']);
-  const late = ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: A }));
-  assert.deepEqual([late.result, late.scene.help.level, late.scene.help.say, 'calmLine' in late.scene.help], ['not-yet', 3, null, false], 'a late press does not say the calm line again');
-  assert.deepEqual(await counts(), [3, 3]);
-  // What is remembered is the presses' ids, and no answer.
+  for (const late of [ok(await A.send()), ok(await B.send())]) {
+    assert.deepEqual([late.stale, late.result, late.scene.help.level, late.scene.help.say, 'calmLine' in late.scene.help], [true, 'not-yet', 3, null, false], 'a late press does not say the calm line again');
+  }
+  assert.deepEqual(await countsOf(parent, ada), [3, 3]);
+  // What is kept names the latest press, and holds no answer and no list of presses.
   const kept = db.sqlite.prepare('SELECT * FROM story_scene_tries').get();
-  assert.deepEqual(JSON.parse(kept.round_try_ids), [A, B, C]);
-  assert.deepEqual(Object.keys(kept).filter((name) => /answer|value|given/i.test(name)), []);
-  assert.equal(JSON.stringify(kept).includes('"number"'), false);
+  assert.deepEqual(Object.keys(kept).sort(), ['child_id', 'family_id', 'first_at', 'kind', 'last_at', 'last_result', 'last_try_id', 'lesson_id', 'misses', 'press_token', 'round', 'round_misses', 'scene_id', 'sha256', 'solved', 'story_id', 'tries', 'version']);
+  assert.deepEqual([kept.last_try_id, kept.press_token], [C.body.tryId, third.scene.action.press]);
 
   // Right holds the scene until the child goes on; a late wrong press after it changes nothing.
   const right = ok(await answer(a, 'scene-2', RIGHT['scene-2']));
-  assert.deepEqual([right.result, right.scene.id, right.scene.action.solved], ['right', 'scene-2', true]);
-  assert.deepEqual([ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: B })).result, await counts()], ['right', [4, 3]]);
-  // The next time through starts its own list: the questions are asked again and help starts again.
-  await finishGears(a);
-  ok(await a.post(`${STORIES}/gears/again`, {}));
-  ok(await next(a, 'scene-1'));
-  const anew = ok(await answer(a, 'scene-2', WRONG['scene-2']));
-  assert.deepEqual([anew.scene.help.level, anew.scene.help.say, JSON.parse(db.sqlite.prepare("SELECT round_try_ids AS ids FROM story_scene_tries WHERE scene_id = 'scene-2'").get().ids).length, await counts()], [1, 'hint', 1, [5, 4]]);
+  assert.deepEqual([right.result, right.scene.id, right.scene.action.solved, right.scene.action.press], ['right', 'scene-2', true, null]);
+  const after = ok(await B.send());
+  assert.deepEqual([after.stale, after.result, after.scene.action.solved, await countsOf(parent, ada)], [true, 'right', true, [4, 3]]);
 });
 
-test('F2-S14: only the newest presses of one time through are remembered, and each press past that is still counted once', async () => {
+test('F2-S14: there is no limit on real tries, and a press from any time before is never counted again', async () => {
   const { db, a } = await storyWorld();
   ok(await next(a, 'scene-1'));
-  const ids = Array.from({ length: 70 }, () => randomUUID());
-  for (const tryId of ids) ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId }));
-  ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: ids[40] }));
-  const kept = db.sqlite.prepare('SELECT tries, misses, round_try_ids FROM story_scene_tries').get();
-  assert.deepEqual([kept.tries, kept.misses, JSON.parse(kept.round_try_ids)], [70, 70, ids.slice(6)]);
-  assert.throws(() => db.sqlite.prepare("UPDATE story_scene_tries SET round_try_ids = 'x'").run(), /constraint/i);
+  const presses = [];
+  for (let n = 0; n < 70; n += 1) { presses.push(await pressOf(a, 'scene-2', WRONG['scene-2'])); assert.equal(ok(await presses[n].send()).saved, true); }
+  const count = () => db.sqlite.prepare('SELECT tries, misses FROM story_scene_tries').get();
+  assert.deepEqual({ ...count() }, { tries: 70, misses: 70 });
+  // Chad's case: the oldest press, after 64 and more newer ones, and others from the middle.
+  for (const n of [0, 1, 5, 6, 40, 68]) assert.deepEqual([ok(await presses[n].send()).stale, { ...count() }], [true, { tries: 70, misses: 70 }]);
+  assert.equal(ok(await (await pressOf(a, 'scene-2', WRONG['scene-2'])).send()).saved, true);
+  assert.deepEqual([ok(await presses[0].send()).stale, { ...count() }], [true, { tries: 71, misses: 71 }]);
+});
+
+test('F2-S16: an answer from an earlier time through the story changes nothing in a later one, whenever it arrives', async () => {
+  const world = await storyWorld();
+  const { a, b, parent, ada, ben } = world;
+  // Both children hear the story once, the same way. The sister's right answer R is kept.
+  ok(await next(a, 'scene-1'));
+  ok(await next(b, 'scene-1'));
+  const R = await pressOf(a, 'scene-2', RIGHT['scene-2']);
+  assert.equal(ok(await R.send()).result, 'right');
+  const oldNext = { sceneId: 'scene-2', play: 1 };
+  ok(await answer(b, 'scene-2', RIGHT['scene-2']));
+  for (const child of [a, b]) { await finishGears(child); ok(await again(child)); ok(await next(child, 'scene-1')); }
+  assert.deepEqual([ok(await scene(a)).play, R.body.play], [2, 1]);
+
+  // R arrives before any fresh press: not right, not solved, not counted, and the scene does not let go.
+  const early = ok(await R.send());
+  assert.deepEqual([early.saved, early.stale, early.result, early.play, early.scene.id, early.scene.action.solved, early.scene.help], [false, true, 'not-yet', 2, 'scene-2', false, null]);
+  assert.deepEqual(reply(await next(a, 'scene-2')), [409, 'not_yet']);
+  assert.deepEqual(await countsOf(parent, ada), await countsOf(parent, ben));
+  // One fresh miss each, then R again for the sister only.
+  ok(await answer(a, 'scene-2', WRONG['scene-2']));
+  ok(await answer(b, 'scene-2', WRONG['scene-2']));
+  const lateR = ok(await R.send());
+  assert.deepEqual([lateR.saved, lateR.stale, lateR.result, lateR.scene.action.solved, lateR.scene.help.level, lateR.scene.help.say], [false, true, 'not-yet', false, 1, null]);
+  // R with the present time through written over it is still not the present press.
+  assert.equal(ok(await a.post(`${STORIES}/gears/answer`, { ...R.body, play: 2 })).stale, true);
+  // The sister is where her brother is: same counts, same scene, and Next refuses both.
+  assert.deepEqual(await countsOf(parent, ada), [2, 1]);
+  assert.deepEqual(await countsOf(parent, ada), await countsOf(parent, ben));
+  const strip = (r) => JSON.stringify(r, (name, value) => (name === 'press' ? undefined : value));
+  assert.equal(strip(ok(await scene(a))), strip(ok(await scene(b))));
+  assert.deepEqual([reply(await next(a, 'scene-2')), reply(await next(b, 'scene-2'))], [[409, 'not_yet'], [409, 'not_yet']]);
+
+  // "Next" and "again" from the earlier time through change nothing either.
+  ok(await answer(a, 'scene-2', RIGHT['scene-2']));
+  const stale = ok(await a.post(`${STORIES}/gears/next`, oldNext));
+  assert.deepEqual([stale.stale, stale.saved, stale.scene.id, ok(await scene(a)).scene.id], [true, false, 'scene-2', 'scene-2']);
+  await finishGears(a);
+  assert.deepEqual([ok(await again(a, 'gears', 1)).done, ok(await scene(a)).play], [true, 2], 'an old "again" does not start a third time');
+  assert.deepEqual([ok(await again(a, 'gears', 2)).play, ok(await again(a, 'gears', 2)).play], [3, 3], 'and the same "again" twice starts one');
+  // What the page must send is checked.
+  for (const body of [{ sceneId: 'scene-1' }, { sceneId: 'scene-1', play: 0 }, { sceneId: 'scene-1', play: '3' }]) assert.deepEqual(reply(await a.post(`${STORIES}/gears/next`, body)), [400, 'invalid_request']);
+  assert.deepEqual(reply(await a.post(`${STORIES}/gears/again`, {})), [400, 'invalid_request']);
+  assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, { ...R.body, press: 'not-a-press' })), [400, 'invalid_request']);
+});
+
+test('F2-S17: a press whose reply was lost is sent again and gets its reply; a page that comes back fresh goes on from there', async () => {
+  const { a, parent, ada } = await storyWorld();
+  ok(await next(a, 'scene-1'));
+  const X = await pressOf(a, 'scene-2', WRONG['scene-2']);
+  const first = ok(await X.send());           // counted; say the page never saw this reply
+  const retry = ok(await X.send());
+  assert.deepEqual(retry, first, 'the retry gets the whole reply, with the line to say: the page says a line once for each press');
+  assert.equal(retry.scene.help.say, 'hint');
+  // A press made without knowing of X (the page still holds the scene as it was) is told how things are, and not marked.
+  const blind = ok(await a.post(`${STORIES}/gears/answer`, { ...X.body, tryId: randomUUID(), answer: RIGHT['scene-2'] }));
+  assert.deepEqual([blind.saved, blind.stale, blind.result, blind.scene.action.solved, blind.scene.action.press], [false, true, 'not-yet', false, first.scene.action.press]);
+  // With what that reply holds, the child's next press is counted.
+  const now = ok(await a.post(`${STORIES}/gears/answer`, { tryId: randomUUID(), sceneId: 'scene-2', play: blind.play, press: blind.scene.action.press, answer: RIGHT['scene-2'] }));
+  assert.deepEqual([now.saved, now.result, await countsOf(parent, ada)], [true, 'right', [2, 1]]);
 });
 
 test('F2-S15: the help a lesson writes for a miss reaches the child at its level, in the reply and on coming back, and the parent reads all of it', async () => {

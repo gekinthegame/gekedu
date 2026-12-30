@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LESSON, L, STORIES, storyWorld, scene, stop, rows, reply, sha, voicePack, releasePack, withdrawPack, fetchBytes, stranger, importStoryLesson, mediaStore, signer,
+  LESSON, L, STORIES, storyWorld, scene, next, held, stop, rows, reply, sha, voicePack, releasePack, withdrawPack, fetchBytes, stranger, importStoryLesson, mediaStore, signer,
 } from './format2-world.mjs';
 import { withdraw, release } from '../helpers/lesson-library.mjs';
 import { memoryDatabase, config as baseConfig } from '../helpers/direct.mjs';
@@ -222,9 +222,9 @@ test('F2-M6: the voice asked for is played if it is released, else the default v
   assert.match(await urlOf(a, '?voice=am_adam'), /\/am_adam\/r1\/gears\.scene-1\./);
   assert.deepEqual(ok(await a.get(STORIES)).stories[0].voices.map((v) => v.voiceId), ['af_heart', 'am_adam', 'bm_george']);
   // The hint and the calm line come in the same voice as the scene.
-  ok(await a.post(`${STORIES}/gears/next`, { sceneId: 'scene-1' }));
+  ok(await next(a, 'scene-1'));
   let res;
-  for (let i = 0; i < 3; i += 1) res = ok(await a.post(`${STORIES}/gears/answer?voice=am_adam`, { tryId: crypto.randomUUID(), sceneId: 'scene-2', answer: { number: 1 } }));
+  for (let i = 0; i < 3; i += 1) res = ok(await a.post(`${STORIES}/gears/answer?voice=am_adam`, { tryId: crypto.randomUUID(), sceneId: 'scene-2', ...(await held(a)), answer: { number: 1 } }));
   assert.match(res.scene.help.hint.clipUrl, /\/am_adam\/r1\/gears\.scene-2-hint\.[0-9a-f]{64}\.mp3$/);
   assert.match(res.scene.help.calmLine.clipUrl, /\/am_adam\/r1\/gears\.calm\.[0-9a-f]{64}\.mp3$/);
   assert.equal((await fetchBytes(a, res.scene.help.hint.clipUrl)).status, 200);

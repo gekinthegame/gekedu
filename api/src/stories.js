@@ -25,7 +25,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** The kinds of question a story scene may ask (spec section 4, rule 5). */
 export const STORY_TYPES = ['number-entry', 'choose-one'];
 /** From this many misses the child may move the pieces, take a break and ask a grown-up. */
-const SEEN_PRESSES = 64;   // how many presses of one time through are remembered, to count a late retry once
 const CALM_FROM = 3;
 
 const files = new Map(); // identity + path -> parsed JSON; the files of an identity never change
@@ -103,7 +102,8 @@ function sceneForChild(pack, lesson, story, scene, tries, round, justMissed = fa
   const mine = tries && tries.round === round ? tries : null;
   const misses = mine?.round_misses ?? 0;
   const out = { id: scene.id, art: artOf(scene.art), narration: spokenOf('student', pack, scene.narration) };
-  if (scene.action.kind === 'question') out.action = { kind: 'question', question: questionOf(lesson, scene.action.questionId), solved: mine?.solved === 1 };
+  // `press` names the scene's latest counted press. The page sends it back with the next answer. Null: none yet, or none needed.
+  if (scene.action.kind === 'question') out.action = { kind: 'question', question: questionOf(lesson, scene.action.questionId), solved: mine?.solved === 1, press: mine && mine.solved !== 1 ? mine.press_token : null };
   else out.action = { kind: scene.action.kind, label: scene.action.label };
   out.help = scene.action.kind === 'question' ? helpOf('student', pack, story, scene, misses, justMissed) : null;
   // Always there: hear it again, and go to the check. From the third miss: a break, and a grown-up.
@@ -127,7 +127,8 @@ async function placeForChild(c, row, lesson, story, { justMissed = false } = {})
   const pack = chooseVoice(await releasedPacks(c.db, row.lesson_id, row.version, row.sha256), story.id, askedVoice(c));
   return {
     lessonId: row.lesson_id, version: row.version, storyId: story.id, title: story.title, kind: 'story',
-    sceneIndex: index, sceneCount: story.scenes.length, done: place.done === 1,
+    // `play` names this time through the story. The page sends it back with every answer, next and again.
+    play: place.round, sceneIndex: index, sceneCount: story.scenes.length, done: place.done === 1,
     canAnswer: Boolean(c.env.lessonMarking),
     voiceId: pack?.voiceId ?? null,
     // No released recording: the page shows the captions and asks for no sound.
@@ -167,25 +168,49 @@ async function sceneNamed(c, row, story) {
   return { place, scene, same: scene.id === c.body.sceneId };
 }
 
-// One answer to the scene's question. Body: { tryId, sceneId, answer }.
+/** What the page says it is answering: the time through (`play`) and the scene's latest press (`press`). */
+function namedPlay(c) {
+  const { play } = c.body;
+  if (!Number.isInteger(play) || play < 1) throw new HttpError(400, 'invalid_request');
+  return play;
+}
+/**
+ * The reply to a request that is out of date: one from an earlier time through, a press sent again
+ * after a newer one, or anything after the scene is right. Nothing is written or marked; the page
+ * is told how things are now, and nothing is said aloud.
+ */
+async function outOfDate(c, row, lesson, story) {
+  const now = await placeForChild(c, row, lesson, story);
+  const out = { saved: false, stale: true, kind: 'story', ...now };
+  if (now.scene.action.kind === 'question') out.result = now.scene.action.solved ? 'right' : 'not-yet';
+  return out;
+}
+
+// One answer to the scene's question. Body: { tryId, sceneId, play, press, answer }.
+// `play` and `press` are the two values the scene was sent with. A press is counted only if both
+// are still the present ones, and that is checked inside the write: so each press is counted once
+// however late or often it arrives, with no list of presses kept and no limit on tries. The page
+// sends one press at a time; of two different presses sent for the same `press`, one is counted.
 // The reply says right or not yet, with the help that now shows. It never holds the answer.
 async function answerScene(c) {
-  const { tryId, answer } = c.body;
+  const { tryId, answer, press = null } = c.body;
   if (typeof tryId !== 'string' || !UUID.test(tryId)) throw new HttpError(400, 'invalid_request');
+  if (press !== null && (typeof press !== 'string' || !UUID.test(press))) throw new HttpError(400, 'invalid_request');
+  const play = namedPlay(c);
   const row = await openRow(c);
   const { lesson, story } = await storyOf(c, row);
   const { place, scene, same } = await sceneNamed(c, row, story);
+  if (play !== place.round) return outOfDate(c, row, lesson, story);
   if (!same) throw new HttpError(409, 'scene_changed');
   if (scene.action.kind !== 'question') throw new HttpError(422, 'no_question');
   const reply = async (result, justMissed) => ({ saved: true, kind: 'story', result, ...(await placeForChild(c, row, lesson, story, { justMissed })) });
 
   const held = await triesOf(c, row, story.id, scene.id);
-  // The same press sent again (a retry after a lost reply) is the same try, counted once.
-  if (held?.last_try_id === tryId) return reply(held.last_result, held.last_result === 'not-yet');
-  // Already right this time through: nothing more is counted, whatever is sent.
-  if (held && held.round === place.round && held.solved === 1) return reply('right', false);
-  // An earlier press of this time through that arrives again late: counted already, and nothing is said anew.
-  if (held && held.round === place.round && JSON.parse(held.round_try_ids).includes(tryId)) return reply('not-yet', false);
+  const mine = held && held.round === place.round ? held : null;
+  // The same press sent again (a retry after a lost reply) is the same try, with the same reply.
+  if (mine?.last_try_id === tryId) return reply(mine.last_result, mine.last_result === 'not-yet');
+  // Already right this time through, or not sent for the scene as it is now: nothing is counted.
+  if (mine?.solved === 1 || press !== (mine?.press_token ?? null)) return outOfDate(c, row, lesson, story);
 
   if (!c.env.lessonMarking) throw new HttpError(409, 'answering_unavailable');
   const question = questionOf(lesson, scene.action.questionId);
@@ -196,40 +221,48 @@ async function answerScene(c) {
   if (!out.ok || !out.marked) throw new HttpError(422, 'invalid_answer');
   const miss = out.correct ? 0 : 1;
   const result = out.correct ? 'right' : 'not-yet';
+  const index = Math.min(place.scene_index, story.scenes.length - 1);
   let made;
   try {
-    // The counts are added inside the write, so two presses arriving together are both counted.
+    // One statement decides and writes. It writes only if the child is still on this time through
+    // and this scene, and the scene's latest press is still the one the page named.
     // The database refuses the row if the lesson was stopped or withdrawn a moment ago.
     made = await c.q.first(
-      `INSERT INTO story_scene_tries (family_id, child_id, lesson_id, version, sha256, story_id, scene_id, tries, misses, round, round_misses, solved, last_try_id, round_try_ids, last_result, first_at, last_at)
-         VALUES (@family, @child, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, json_array(?), ?, ?, ?)
+      `INSERT INTO story_scene_tries (family_id, child_id, lesson_id, version, sha256, story_id, scene_id, tries, misses, round, round_misses, solved, last_try_id, press_token, last_result, first_at, last_at)
+         SELECT @family, @child, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?
+         WHERE COALESCE((SELECT p.round FROM story_progress p WHERE p.child_id = @child AND p.lesson_id = ? AND p.version = ? AND p.story_id = ?), 1) = ?
+           AND COALESCE((SELECT p.scene_index FROM story_progress p WHERE p.child_id = @child AND p.lesson_id = ? AND p.version = ? AND p.story_id = ?), 0) = ?
+           AND (? IS NULL OR EXISTS (SELECT 1 FROM story_scene_tries t WHERE t.child_id = @child AND t.lesson_id = ? AND t.version = ? AND t.story_id = ? AND t.scene_id = ?))
        ON CONFLICT (child_id, lesson_id, version, story_id, scene_id) DO UPDATE SET
          tries = tries + 1, misses = misses + excluded.misses,
          round_misses = (CASE WHEN round = excluded.round THEN round_misses ELSE 0 END) + excluded.misses,
-         solved = excluded.solved, round = excluded.round, last_try_id = excluded.last_try_id, last_result = excluded.last_result, last_at = excluded.last_at,
-         round_try_ids = CASE WHEN round = excluded.round
-           THEN json_insert(CASE WHEN json_array_length(round_try_ids) >= ${SEEN_PRESSES} THEN json_remove(round_try_ids, '$[0]') ELSE round_try_ids END, '$[#]', excluded.last_try_id)
-           ELSE excluded.round_try_ids END
-         WHERE last_try_id <> excluded.last_try_id AND excluded.round >= round AND NOT (solved = 1 AND round = excluded.round)
-           AND NOT (round = excluded.round AND EXISTS (SELECT 1 FROM json_each(story_scene_tries.round_try_ids) WHERE value = excluded.last_try_id))
+         solved = excluded.solved, round = excluded.round, last_try_id = excluded.last_try_id, press_token = excluded.press_token,
+         last_result = excluded.last_result, last_at = excluded.last_at
+         WHERE (round = excluded.round AND solved = 0 AND press_token = ?) OR (round < excluded.round AND ? IS NULL)
        RETURNING last_result`,
-      row.lesson_id, row.version, row.sha256, story.id, scene.id, miss, place.round, miss, 1 - miss, tryId, tryId, result, c.now, c.now);
+      // The values, in the order the statement names them.
+      row.lesson_id, row.version, row.sha256, story.id, scene.id, miss, place.round, miss, 1 - miss, tryId, crypto.randomUUID(), result, c.now, c.now,
+      row.lesson_id, row.version, story.id, place.round,
+      row.lesson_id, row.version, story.id, index,
+      press, row.lesson_id, row.version, story.id, scene.id,
+      press, press);
   } catch (err) { stopped(err); }
-  // Nothing written: the same press, or a right answer, arrived a moment before this one.
-  if (!made) {
-    const now = await triesOf(c, row, story.id, scene.id);
-    if (now?.last_try_id === tryId) return reply(now.last_result, false);
-    return reply(now?.solved === 1 ? 'right' : 'not-yet', false);
-  }
-  return reply(result, miss === 1);
+  if (made) return reply(result, miss === 1);
+  // Nothing written. The same press arrived a moment before this one: the same try, said once.
+  const now = await triesOf(c, row, story.id, scene.id);
+  if (now?.last_try_id === tryId && now.round === place.round) return reply(now.last_result, false);
+  return outOfDate(c, row, lesson, story);
 }
 
-// Go on from the scene. Body: { sceneId }. A scene with a question lets go only once it is right;
+// Go on from the scene. Body: { sceneId, play }. A request from an earlier time through changes nothing.
+// Go on from the scene. A scene with a question lets go only once it is right;
 // the last scene finishes the story. Sent again after it worked, it changes nothing.
 async function advance(c) {
   const row = await openRow(c);
   const { lesson, story } = await storyOf(c, row);
+  const play = namedPlay(c);
   const { place, scene, same } = await sceneNamed(c, row, story);
+  if (play !== place.round) return outOfDate(c, row, lesson, story);
   const last = story.scenes.length - 1;
   const index = Math.min(place.scene_index, last);
   if (!same) {
@@ -261,8 +294,10 @@ async function advance(c) {
 async function again(c) {
   const row = await openRow(c);
   const { lesson, story } = await storyOf(c, row);
+  const play = namedPlay(c);
   try {
-    await c.q.run(`UPDATE story_progress SET round = round + 1, scene_index = 0, done = 0, updated_at = ? WHERE ${WHERE_STORY} AND done = 1`, c.now, row.lesson_id, row.version, story.id);
+    // Only for the time through the page finished: the same press arriving again starts nothing new.
+    await c.q.run(`UPDATE story_progress SET round = round + 1, scene_index = 0, done = 0, updated_at = ? WHERE ${WHERE_STORY} AND done = 1 AND round = ?`, c.now, row.lesson_id, row.version, story.id, play);
   } catch (err) { stopped(err); }
   return placeForChild(c, row, lesson, story);
 }
