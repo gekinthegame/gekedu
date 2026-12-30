@@ -58,13 +58,34 @@ const artOf = (art) => {
   for (const name of ['backdrop', 'layers', 'motion', 'description']) if (name in art) out[name] = art[name];
   return out;
 };
+// The public part of a lesson's pins: what a page needs to find a picture's file. The hash of a pin
+// stays with the lesson: a version of a kit or of a pack never changes, so its id and version say which.
+const themeOf = (lesson) => {
+  const pin = lesson.theme;
+  return pin && typeof pin.themeId === 'string' && Number.isInteger(pin.version) ? { themeId: pin.themeId, version: pin.version } : null;
+};
+const packOf = (lesson) => {
+  const pin = lesson.choicePictures;
+  return pin && typeof pin.packId === 'string' && Number.isInteger(pin.version) ? { packId: pin.packId, version: pin.version } : null;
+};
 const spokenOf = (who, pack, narration) => ({ speaker: narration.speaker, text: narration.text, clipUrl: clipAddress(who, pack, narration.clip) });
 function questionOf(lesson, id) {
   const q = lesson.questions.find((item) => item.id === id);
   if (!q || !STORY_TYPES.includes(q.type)) throw new HttpError(409, 'content_unavailable');
   const out = { id: q.id, type: q.type, prompt: q.prompt, data: q.data };
   if ('figure' in q) out.figure = q.figure;
-  if (Array.isArray(q.optionPictures)) out.optionPictures = q.optionPictures;   // in the order of the options
+  if (Array.isArray(q.optionPictures)) {
+    out.optionPictures = q.optionPictures;   // in the order of the options
+    // The same keys, each beside the id of its choice, so a page that shows the choices in another
+    // order keeps every picture with its own. `from` says where a key is looked up: the lesson's
+    // picture pack when it pins one, its theme kit when it does not.
+    const options = Array.isArray(q.data?.options) ? q.data.options : [];
+    if (options.length === q.optionPictures.length) {
+      const pack = packOf(lesson);
+      out.pictures = options.map((option, i) => ({ optionId: option.id, from: pack ? 'pack' : 'theme', key: q.optionPictures[i] }));
+      if (pack) out.choicePictures = pack;
+    }
+  }
   return out;
 }
 
@@ -133,6 +154,8 @@ async function placeForChild(c, row, lesson, story, { justMissed = false } = {})
     voiceId: pack?.voiceId ?? null,
     // No released recording: the page shows the captions and asks for no sound.
     clipsPending: pack === null,
+    // The kit the scene's picture keys, and those of its help, are looked up in.
+    theme: themeOf(lesson),
     scene: sceneForChild(pack, lesson, story, scene, await triesOf(c, row, story.id, scene.id), place.round, justMissed),
   };
 }
@@ -140,7 +163,7 @@ async function placeForChild(c, row, lesson, story, { justMissed = false } = {})
 // The stories of one lesson, and where this child is in each. No scene is in this list.
 async function storyList(c) {
   const row = await openRow(c);
-  const { stories } = await storiesOf(c, row);
+  const { lesson, stories } = await storiesOf(c, row);
   const packs = await releasedPacks(c.db, row.lesson_id, row.version, row.sha256);
   const list = [];
   for (const story of stories) {
@@ -151,7 +174,7 @@ async function storyList(c) {
       voices: packs.filter((p) => p.storyId === story.id).map((p) => ({ voiceId: p.voiceId, displayName: p.displayName })),
     });
   }
-  return { lessonId: row.lesson_id, version: row.version, kind: 'story', stories: list };
+  return { lessonId: row.lesson_id, version: row.version, kind: 'story', theme: themeOf(lesson), stories: list };
 }
 
 async function currentScene(c) {
@@ -353,7 +376,7 @@ async function previewStories(c) {
   const { lesson, stories } = await storiesOf(c, row);
   const key = stories.length > 0 ? await fileOf(c, row, 'key.json') : {};
   const packs = await releasedPacks(c.db, row.lesson_id, row.version, row.sha256);
-  return { lessonId: row.lesson_id, version: row.version, sha256: row.sha256, stories: stories.map((story) => storyForParent(c, lesson, key, story, packs)) };
+  return { lessonId: row.lesson_id, version: row.version, sha256: row.sha256, theme: themeOf(lesson), choicePictures: packOf(lesson), stories: stories.map((story) => storyForParent(c, lesson, key, story, packs)) };
 }
 
 // A parent reads where one child is in each story of a lesson version, and the count of tries for

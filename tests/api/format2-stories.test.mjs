@@ -470,14 +470,14 @@ test('F2-S15: the help a lesson writes for a miss reaches the child at its level
   // A scene whose lesson writes no staying picture, labels or pieces: the first cue stays, labels are kept as they are.
   ok(await answer(a, 'scene-2', RIGHT['scene-2']));
   const three = ok(await next(a, 'scene-2'));
-  assert.deepEqual(three.scene.action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
+  assert.deepEqual(three.scene.action.question.optionPictures, ['test-bin-a', 'test-bin-b']);
   assert.deepEqual(three.scene.action.question.data.options.map((o) => o.id), ['o1', 'o2'], 'the pictures are in the order of the options');
   let h;
   for (let miss = 1; miss <= 3; miss += 1) {
     h = ok(await answer(a, 'scene-3', WRONG['scene-3'])).scene.help;
     assert.deepEqual([h.level, h.picture, h.labels, h.canMove, 'movable' in h], [miss, 'TEST PICTURE AFTER A MISS: the bins line up.', null, miss === 3, false]);
   }
-  assert.deepEqual(ok(await scene(a)).scene.action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
+  assert.deepEqual(ok(await scene(a)).scene.action.question.optionPictures, ['test-bin-a', 'test-bin-b']);
 
   const [gears] = ok(await parent.get(`/api/parent/lesson-library/${L}/1/stories`)).stories;
   const { narration, art, ...cues } = gears.scenes[1].miss;
@@ -485,7 +485,7 @@ test('F2-S15: the help a lesson writes for a miss reaches the child at its level
   assert.deepEqual([narration.text, art.description], [hint.text, 'TEST MISS ART: the guide beside the gears.']);
   const { narration: n3, art: a3, ...cues3 } = gears.scenes[2].miss;
   assert.deepEqual(cues3, { pictureAfterMiss: 'TEST PICTURE AFTER A MISS: the bins line up.', pictureThatStays: null, labels: null, childCanMove: null });
-  assert.deepEqual(gears.scenes[2].action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
+  assert.deepEqual(gears.scenes[2].action.question.optionPictures, ['test-bin-a', 'test-bin-b']);
   void n3; void a3;
 });
 
@@ -557,4 +557,81 @@ test('F2-S20: of two of the same "next" that overlap, the child moves once, and 
     assert.deepEqual([gate.changes, same.play, same.scene.id, same.stale ?? false, 'saved' in same], [[1, 0], 1, 'scene-2', false, false]);
     assert.deepEqual(places(db).map((p) => [p.round, p.scene_index]), [[1, 1]]);
   } finally { gate.release(); gate.restore(); }
+});
+
+// Where a page finds a picture's file, from what a reply sends and nothing else (the picture spec, section 5.3).
+const KIT_FILES = { backdrop: 'backdrop.webp', cardBanner: 'card-banner.webp', guideIdle: 'guide-idle.png', guideEncourage: 'guide-encourage.png', guideCelebrate: 'guide-celebrate.png', badge: 'badge.svg', counterToken: 'counter-token.svg' };
+const kitFile = (theme, role) => `themes/${theme.themeId}/v${theme.version}/${KIT_FILES[role]}`;
+const choiceFile = (question, picture) => (picture.from === 'pack'
+  ? `choice-icons/${question.choicePictures.packId}/v${question.choicePictures.version}/${picture.key}.svg`
+  : null);
+/** Each choice as a page shows it: its label, its picture's key and that picture's file, found by the choice's id. */
+const shownChoices = (question, order = question.data.options) => order.map((option) => {
+  const picture = question.pictures.find((p) => p.optionId === option.id);
+  return [option.label, picture.key, choiceFile(question, picture)];
+});
+
+test('F2-S21: every reply names the lesson\'s kit, and a pictured question pairs each picture with its choice and names the pack, on a start, on coming back and after a miss', async () => {
+  const { a, parent } = await storyWorld();
+  const theme = { themeId: 'test-theme', version: 1 };
+  const pack = { packId: '2-math', version: 3 };
+  const want = [['TEST BIN A', 'test-bin-a', 'choice-icons/2-math/v3/test-bin-a.svg'], ['TEST BIN B', 'test-bin-b', 'choice-icons/2-math/v3/test-bin-b.svg']];
+
+  const list = ok(await a.get(STORIES));
+  const first = ok(await scene(a));
+  assert.deepEqual([list.theme, first.theme], [theme, theme]);
+  assert.equal(kitFile(first.theme, first.scene.art.backdrop), 'themes/test-theme/v1/backdrop.webp');
+  assert.deepEqual(first.scene.art.layers.map((role) => kitFile(first.theme, role)), ['themes/test-theme/v1/guide-idle.png']);
+
+  ok(await next(a, 'scene-1'));
+  ok(await answer(a, 'scene-2', RIGHT['scene-2']));
+  const third = ok(await next(a, 'scene-2'));
+  const sent = [list, first, third];
+  for (const [name, res] of [['a start', third], ['coming back', ok(await scene(a))]]) {
+    const q = res.scene.action.question;
+    assert.deepEqual([res.theme, q.choicePictures, q.optionPictures], [theme, pack, ['test-bin-a', 'test-bin-b']], name);
+    assert.deepEqual(q.pictures, [{ optionId: 'o1', from: 'pack', key: 'test-bin-a' }, { optionId: 'o2', from: 'pack', key: 'test-bin-b' }], name);
+    assert.deepEqual(shownChoices(q), want, name);
+    assert.deepEqual(shownChoices(q, [...q.data.options].reverse()), [...want].reverse(), `${name}: shown the other way round, each picture stays with its choice`);
+  }
+
+  const missed = ok(await answer(a, 'scene-3', WRONG['scene-3']));
+  sent.push(missed);
+  for (const [name, res] of [['after a miss', missed], ['coming back after a miss', ok(await scene(a))]]) {
+    assert.deepEqual([res.theme, res.scene.help.level], [theme, 1], name);
+    assert.deepEqual(res.scene.help.art.layers.map((role) => kitFile(res.theme, role)), ['themes/test-theme/v1/guide-encourage.png'], name);
+    assert.deepEqual(shownChoices(res.scene.action.question), want, name);
+  }
+  // A pin's hash is the lesson's own business, and no reply to a child carries an answer.
+  const all = JSON.stringify(sent);
+  for (const hidden of ['manifestSha256', 'a'.repeat(64), 'b'.repeat(64), '"answer']) assert.equal(all.includes(hidden), false, hidden);
+
+  const preview = ok(await parent.get(`/api/parent/lesson-library/${L}/1/stories`));
+  assert.deepEqual([preview.theme, preview.choicePictures], [theme, pack]);
+  const three = preview.stories[0].scenes[2];
+  assert.deepEqual(shownChoices(three.action.question), want);
+  assert.deepEqual(three.action.answers, [{ text: 'TEST BIN B' }]);
+  assert.deepEqual(three.miss.art.layers.map((role) => kitFile(preview.theme, role)), ['themes/test-theme/v1/guide-encourage.png']);
+  assert.equal(JSON.stringify(preview).includes('manifestSha256'), false);
+});
+
+test('F2-S22: a lesson with no picture pack sends its choice pictures as kit roles; a lesson with no pins sends none; a list of the wrong length is not paired', async () => {
+  const kitKeys = (lesson) => ({ ...lesson, questions: lesson.questions.map((q) => (q.id === 'story-gears-2' ? { ...q, optionPictures: ['guideIdle', 'counterToken'] } : q)) });
+  const toThird = async (a) => { ok(await next(a, 'scene-1')); ok(await answer(a, 'scene-2', RIGHT['scene-2'])); return ok(await next(a, 'scene-2')); };
+
+  const kit = await storyWorld({ changeLesson: (lesson) => { const out = kitKeys(lesson); delete out.choicePictures; return out; } });
+  const third = await toThird(kit.a);
+  const q = third.scene.action.question;
+  assert.deepEqual(q.pictures, [{ optionId: 'o1', from: 'theme', key: 'guideIdle' }, { optionId: 'o2', from: 'theme', key: 'counterToken' }]);
+  assert.equal('choicePictures' in q, false);
+  assert.deepEqual(q.pictures.map((p) => kitFile(third.theme, p.key)), ['themes/test-theme/v1/guide-idle.png', 'themes/test-theme/v1/counter-token.svg']);
+  const preview = ok(await kit.parent.get(`/api/parent/lesson-library/${L}/1/stories`));
+  assert.deepEqual([preview.theme, preview.choicePictures], [{ themeId: 'test-theme', version: 1 }, null]);
+
+  const bare = await storyWorld({ changeLesson: (lesson) => { const out = { ...lesson }; delete out.theme; delete out.choicePictures; return out; } });
+  assert.deepEqual([ok(await bare.a.get(STORIES)).theme, ok(await scene(bare.a)).theme], [null, null]);
+
+  const short = await storyWorld({ changeLesson: (lesson) => ({ ...lesson, questions: lesson.questions.map((x) => (x.id === 'story-gears-2' ? { ...x, optionPictures: ['test-bin-a'] } : x)) }) });
+  const odd = (await toThird(short.a)).scene.action.question;
+  assert.deepEqual([odd.optionPictures, 'pictures' in odd, 'choicePictures' in odd], [['test-bin-a'], false, false]);
 });

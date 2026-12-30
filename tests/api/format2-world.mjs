@@ -74,9 +74,13 @@ export function testStories() {
 }
 const STORY_QUESTIONS = [
   { id: 'story-gears-1', type: 'number-entry', prompt: 'TEST STORY QUESTION: 46 gears and 37 gears. How many?', data: { maxDigits: 3 } },
-  { id: 'story-gears-2', type: 'choose-one', prompt: 'TEST STORY QUESTION: which bin?', optionPictures: ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B'], data: { options: [{ id: 'o1', label: 'TEST BIN A' }, { id: 'o2', label: 'TEST BIN B' }] } },
+  // Two choices, each with its picture in the TEST picture pack, as a pinned lesson writes them.
+  { id: 'story-gears-2', type: 'choose-one', prompt: 'TEST STORY QUESTION: which bin?', optionPictures: ['test-bin-a', 'test-bin-b'], data: { options: [{ id: 'o1', label: 'TEST BIN A' }, { id: 'o2', label: 'TEST BIN B' }] } },
   { id: 'story-crate-1', type: 'number-entry', prompt: 'TEST STORY QUESTION: 100 take away 36?', data: { maxDigits: 3 } },
 ];
+/** The pins of the TEST lesson: an invented kit and an invented picture pack. No file of either exists. */
+export const TEST_THEME = { themeId: 'test-theme', version: 1, manifestSha256: 'a'.repeat(64) };
+export const TEST_PACK = { packId: '2-math', version: 3, manifestSha256: 'b'.repeat(64) };
 const STORY_KEY = {
   'story-gears-1': { answer: { is: 83 }, explanation: 'TEST STORY EXPLANATION: 46 + 37 = 83.' },
   'story-gears-2': { answer: 'o2', explanation: 'TEST STORY EXPLANATION: bin B.' },
@@ -91,15 +95,17 @@ const text = (value) => new TextEncoder().encode(`${JSON.stringify(value, null, 
  * Bring the TEST lesson into the library as a draft. With `format2`, its files carry the stories.
  * @returns {Promise<object>} the checked folder: { identity, lesson, files, … }
  */
-export async function importStoryLesson(db, { format2 = true, version = 1, changeStories = (stories) => stories } = {}) {
+export async function importStoryLesson(db, { format2 = true, version = 1, changeStories = (stories) => stories, changeLesson = (lesson) => lesson } = {}) {
   const root = lessonRoot(versioned(version));
   let folder;
   try { [folder] = checkedLessonFolders(root); } finally { rmSync(root, { recursive: true, force: true }); }
   assert.deepEqual(folder.problems, []);
   if (format2) {
     const read = (name) => JSON.parse(new TextDecoder().decode(folder.files.find((f) => f.path === name).bytes));
-    const lesson = { ...read('lesson.json'), format: 2, stories: changeStories(testStories()) };
+    let lesson = { ...read('lesson.json'), format: 2, theme: TEST_THEME, choicePictures: TEST_PACK, stories: changeStories(testStories()) };
+    delete lesson.themeExempt;
     lesson.questions = [...lesson.questions, ...STORY_QUESTIONS];
+    lesson = changeLesson(lesson);
     const key = read('key.json');
     key.format = 2;
     Object.assign(key.entries, STORY_KEY);
@@ -161,7 +167,7 @@ export const withdrawPack = (world, made) => world.desk.post('/api/operator/stor
  * their own, on a server with the marking rules, a clip store and the pack key.
  * `onDisk` keeps the database in a folder with a deletion record, so deletes can be made.
  */
-export async function storyWorld({ format2 = true, marking = true, onDisk = false, changeStories } = {}) {
+export async function storyWorld({ format2 = true, marking = true, onDisk = false, changeStories, changeLesson } = {}) {
   let db;
   let dataDir = null;
   const extra = {};
@@ -182,7 +188,7 @@ export async function storyWorld({ format2 = true, marking = true, onDisk = fals
   Object.assign(desk.env, env);
   const family = await directFamily(db, null, { children: ['Adabelle', 'Benedikt'], approve: false, bystander: false });
   const [ada, ben] = family.children;
-  const folder = await importStoryLesson(db, { format2, changeStories });
+  const folder = await importStoryLesson(db, { format2, changeStories, changeLesson });
   assert.deepEqual(reply(await release(desk, folder.identity)), [200, null]);
   assert.equal((await family.parent.post('/api/parent/child-lessons/give', { lessonId: LESSON, version: 1, sha256: folder.identity, childIds: [ada, ben] })).status, 200);
   const a = await family.studentFor(ada);
