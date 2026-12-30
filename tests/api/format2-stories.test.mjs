@@ -61,8 +61,12 @@ test('F2-S2: a wrong answer keeps the child on the scene; the help grows for thr
     [3, null, true, ['TEST LABEL tens', 'TEST LABEL ones']],
     [3, null, true, ['TEST LABEL tens', 'TEST LABEL ones']],
   ]);
-  assert.equal(help[0].art.description, 'TEST PICTURE AFTER A MISS: the gears slide into trays of ten.');
-  for (const h of help.slice(1)) assert.equal(h.art.description, 'TEST PICTURE THAT STAYS: trays in a row.');
+  assert.equal(help[0].picture, 'TEST PICTURE AFTER A MISS: the gears slide into trays of ten.');
+  for (const h of help.slice(1)) assert.equal(h.picture, 'TEST PICTURE THAT STAYS: trays in a row.');
+  for (const h of help) assert.equal(h.art.description, 'TEST MISS ART: the guide beside the gears.');
+  // The hint and the calm line are narration as the scene's is: speaker, text and an address, and no spoken form.
+  for (const h of help) assert.deepEqual(h.hint, { speaker: 'guide', text: 'TEST HINT 2: put the tens together first.', clipUrl: null });
+  assert.deepEqual(Object.keys(help[2].calmLine).sort(), ['clipUrl', 'speaker', 'text']);
   for (const h of help) assert.equal(h.hint.text, 'TEST HINT 2: put the tens together first.');
   assert.deepEqual(help.map((h) => h.calmLine?.text ?? null), [null, null, 'TEST CALM LINE: take all the time you need.', null, null], 'the calm line is said once');
   assert.deepEqual(help.map((h) => h.movable ?? null), [null, null, 'TEST PIECES: single gears into a tray', 'TEST PIECES: single gears into a tray', 'TEST PIECES: single gears into a tray']);
@@ -223,7 +227,7 @@ test('F2-S9: the parent reads every scene with its words, spoken form, answer an
   const two = gears.scenes[1];
   assert.deepEqual(two.narration, { speaker: 'guide', text: 'TEST SCENE 2: 46 and 37. How many now?', clipUrl: null, spoken: 'TEST SCENE 2: forty-six and thirty-seven. How many now?' });
   assert.deepEqual([two.action.answers, two.action.explanation], [[{ text: '83' }], 'TEST STORY EXPLANATION: 46 + 37 = 83.']);
-  assert.deepEqual([two.miss.narration.text, two.miss.stays.labels, two.miss.stays.movable], ['TEST HINT 2: put the tens together first.', ['TEST LABEL tens', 'TEST LABEL ones'], 'TEST PIECES: single gears into a tray']);
+  assert.deepEqual([two.miss.narration.text, two.miss.pictureAfterMiss, two.miss.pictureThatStays, two.miss.labels, two.miss.childCanMove], ['TEST HINT 2: put the tens together first.', 'TEST PICTURE AFTER A MISS: the gears slide into trays of ten.', 'TEST PICTURE THAT STAYS: trays in a row.', ['TEST LABEL tens', 'TEST LABEL ones'], 'TEST PIECES: single gears into a tray']);
   assert.deepEqual(gears.scenes[2].action.answers, [{ text: 'TEST BIN B' }]);
 
   ok(await next(a, 'scene-1'));

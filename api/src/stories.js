@@ -64,11 +64,13 @@ function questionOf(lesson, id) {
   if (!q || !STORY_TYPES.includes(q.type)) throw new HttpError(409, 'content_unavailable');
   const out = { id: q.id, type: q.type, prompt: q.prompt, data: q.data };
   if ('figure' in q) out.figure = q.figure;
+  if (Array.isArray(q.optionPictures)) out.optionPictures = q.optionPictures;   // in the order of the options
   return out;
 }
 
 /**
  * The help a scene shows after `misses` wrong answers this time through (design section 1).
+ * A lesson writes scene.miss as { art, narration, pictureAfterMiss, pictureThatStays, labels, childCanMove }.
  *   1  the hint, with the picture after a miss
  *   2  the hint once more, with the picture that stays and its labels
  *   3  the calm line, once; from here the child can move the pieces
@@ -78,16 +80,19 @@ function questionOf(lesson, id) {
 function helpOf(who, pack, story, scene, misses, justMissed) {
   if (misses < 1 || !scene.miss) return null;
   const level = Math.min(misses, CALM_FROM);
-  const stays = level >= 2 && scene.miss.stays ? scene.miss.stays : null;
+  const miss = scene.miss;
+  const text = (value) => (typeof value === 'string' && value ? value : null);
   const help = {
     level,
     hint: spokenOf(who, pack, scene.miss.narration),
     say: justMissed && misses <= 2 ? 'hint' : null,
-    art: artOf(stays?.art ?? scene.miss.art),
-    labels: stays?.labels ?? null,
+    art: artOf(miss.art),
+    // The cue for the picture: the one after a miss, then from the second miss the one that stays.
+    picture: (level >= 2 && text(miss.pictureThatStays)) || text(miss.pictureAfterMiss),
+    labels: level >= 2 && Array.isArray(miss.labels) ? miss.labels : null,
     canMove: level >= CALM_FROM,
   };
-  if (help.canMove && stays?.movable) help.movable = stays.movable;
+  if (help.canMove && text(miss.childCanMove)) help.movable = miss.childCanMove;
   if (justMissed && misses === CALM_FROM && story.calmLine) Object.assign(help, { say: 'calm', calmLine: spokenOf(who, pack, story.calmLine) });
   return help;
 }
@@ -269,8 +274,8 @@ function storyForParent(c, lesson, key, story, packs) {
     if (c.env.lessonMarking && 'answer' in entry) out.action.answers = c.env.lessonMarking.TYPES[question.type].answers(question, entry);
     if ('explanation' in entry) out.action.explanation = entry.explanation;
     if (scene.miss) {
-      out.miss = { narration: said(scene.miss.narration), art: artOf(scene.miss.art) };
-      if (scene.miss.stays) out.miss.stays = { art: artOf(scene.miss.stays.art), labels: scene.miss.stays.labels ?? null, movable: scene.miss.stays.movable ?? null };
+      const { pictureAfterMiss = null, pictureThatStays = null, labels = null, childCanMove = null } = scene.miss;
+      out.miss = { narration: said(scene.miss.narration), art: artOf(scene.miss.art), pictureAfterMiss, pictureThatStays, labels, childCanMove };
     }
     return out;
   });
