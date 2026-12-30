@@ -394,12 +394,44 @@ test('F2-S16: an answer from an earlier time through the story changes nothing i
   const stale = ok(await a.post(`${STORIES}/gears/next`, oldNext));
   assert.deepEqual([stale.stale, stale.saved, stale.scene.id, ok(await scene(a)).scene.id], [true, false, 'scene-2', 'scene-2']);
   await finishGears(a);
-  assert.deepEqual([ok(await again(a, 'gears', 1)).done, ok(await scene(a)).play], [true, 2], 'an old "again" does not start a third time');
-  assert.deepEqual([ok(await again(a, 'gears', 2)).play, ok(await again(a, 'gears', 2)).play], [3, 3], 'and the same "again" twice starts one');
+  const oldAgain = ok(await again(a, 'gears', 1));
+  assert.deepEqual([oldAgain.stale, oldAgain.saved, oldAgain.done, oldAgain.play, 'result' in oldAgain], [true, false, true, 2, false], 'an old "again" does not start a third time, and says so');
+  const [started, twice] = [ok(await again(a, 'gears', 2)), ok(await again(a, 'gears', 2))];
+  assert.deepEqual([started.play, started.stale ?? false, started.scene.id, twice.play, twice.stale, twice.saved, twice.scene.id], [3, false, 'scene-1', 3, true, false, 'scene-1'], 'the same "again" twice starts one');
+  // Chad's case: on a question with a miss showing, an "again" from before is silent and says how things are.
+  ok(await next(a, 'scene-1'));
+  const missed = ok(await answer(a, 'scene-2', WRONG['scene-2']));
+  for (const play of [1, 2]) {
+    const old = ok(await again(a, 'gears', play));
+    assert.deepEqual([old.stale, old.saved, old.result, old.play, old.scene.id, old.scene.action.solved, old.scene.action.press, old.scene.help.level, old.scene.help.say], [true, false, 'not-yet', 3, 'scene-2', false, missed.scene.action.press, 1, null]);
+  }
+  assert.deepEqual(await countsOf(parent, ada), [4, 2]);
+  // "Again" for the present time through, which is not finished: nothing to do, and nothing out of date.
+  const notDone = ok(await again(a, 'gears', 3));
+  assert.deepEqual([notDone.stale ?? false, notDone.play, notDone.scene.id], [false, 3, 'scene-2']);
   // What the page must send is checked.
   for (const body of [{ sceneId: 'scene-1' }, { sceneId: 'scene-1', play: 0 }, { sceneId: 'scene-1', play: '3' }]) assert.deepEqual(reply(await a.post(`${STORIES}/gears/next`, body)), [400, 'invalid_request']);
   assert.deepEqual(reply(await a.post(`${STORIES}/gears/again`, {})), [400, 'invalid_request']);
   assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, { ...R.body, press: 'not-a-press' })), [400, 'invalid_request']);
+});
+
+test('F2-S18: an answer must say which press it follows; leaving that out is refused and nothing is written', async () => {
+  const { db, a } = await storyWorld();
+  ok(await next(a, 'scene-1'));
+  const body = (extra) => ({ tryId: randomUUID(), sceneId: 'scene-2', play: 1, answer: WRONG['scene-2'], ...extra });
+  // Before any press, and after one: left out is refused both times.
+  assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, body({}))), [400, 'invalid_request']);
+  assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, body({ press: undefined }))), [400, 'invalid_request']);
+  assert.deepEqual(tries(db), []);
+  const first = ok(await a.post(`${STORIES}/gears/answer`, body({ press: null })));
+  assert.deepEqual([first.saved, tries(db).map((t) => [t.tries, t.misses])], [true, [[1, 1]]], 'null, said outright, is "no press yet"');
+  assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, body({}))), [400, 'invalid_request']);
+  assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, { ...body({ press: first.scene.action.press }), play: undefined })), [400, 'invalid_request']);
+  for (const press of ['', 0, false, [], {}]) assert.deepEqual(reply(await a.post(`${STORIES}/gears/answer`, body({ press }))), [400, 'invalid_request']);
+  assert.equal(ok(await a.post(`${STORIES}/gears/answer`, body({ press: null }))).stale, true, 'null once there has been a press is out of date');
+  assert.deepEqual(tries(db).map((t) => [t.tries, t.misses]), [[1, 1]]);
+  assert.equal(ok(await a.post(`${STORIES}/gears/answer`, body({ press: first.scene.action.press }))).saved, true);
+  assert.deepEqual(tries(db).map((t) => [t.tries, t.misses]), [[2, 2]]);
 });
 
 test('F2-S17: a press whose reply was lost is sent again and gets its reply; a page that comes back fresh goes on from there', async () => {

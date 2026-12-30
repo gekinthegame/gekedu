@@ -193,7 +193,9 @@ async function outOfDate(c, row, lesson, story) {
 // sends one press at a time; of two different presses sent for the same `press`, one is counted.
 // The reply says right or not yet, with the help that now shows. It never holds the answer.
 async function answerScene(c) {
-  const { tryId, answer, press = null } = c.body;
+  const { tryId, answer, press } = c.body;
+  // `press` must be sent, as null or a name: leaving it out is not a way to say "no press yet".
+  if (press === undefined) throw new HttpError(400, 'invalid_request');
   if (typeof tryId !== 'string' || !UUID.test(tryId)) throw new HttpError(400, 'invalid_request');
   if (press !== null && (typeof press !== 'string' || !UUID.test(press))) throw new HttpError(400, 'invalid_request');
   const play = namedPlay(c);
@@ -295,6 +297,8 @@ async function again(c) {
   const row = await openRow(c);
   const { lesson, story } = await storyOf(c, row);
   const play = namedPlay(c);
+  // From an earlier time through (or this press already landed): told how things are, and nothing is said.
+  if (play !== (await placeOf(c, row, story.id)).round) return outOfDate(c, row, lesson, story);
   try {
     // Only for the time through the page finished: the same press arriving again starts nothing new.
     await c.q.run(`UPDATE story_progress SET round = round + 1, scene_index = 0, done = 0, updated_at = ? WHERE ${WHERE_STORY} AND done = 1 AND round = ?`, c.now, row.lesson_id, row.version, story.id, play);
