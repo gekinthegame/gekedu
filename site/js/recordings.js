@@ -2,7 +2,7 @@
 // Reads only the bounded operator summary and one-pack routes; sends only release/withdraw actions.
 // Never plays recordings, never serves clips, never mutates local state optimistically after an action.
 import { api, ApiError, isSuperseded } from './api.js';
-import { h, when, act } from './ui.js';
+import { h, when } from './ui.js';
 
 const enc = encodeURIComponent;
 const STATE_LABEL = { draft: 'Draft', released: 'Released', withdrawn: 'Withdrawn' };
@@ -35,6 +35,29 @@ export function refusalText(err) {
 const packKey = (p) => `${p.lessonId}\0${p.version}\0${p.storyId}\0${p.voiceId}\0${p.revision}`;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
+/** Project only summary fields from a one-pack response so `clips` is never stored in summaries. */
+function summaryFromPack(p, fallback = {}) {
+  return {
+    lessonId: p.lessonId ?? fallback.lessonId,
+    version: p.version ?? fallback.version,
+    identity: p.identity ?? fallback.identity,
+    storyId: p.storyId ?? fallback.storyId,
+    voiceId: p.voiceId ?? fallback.voiceId,
+    revision: p.revision ?? fallback.revision,
+    state: p.state ?? fallback.state,
+    displayName: p.displayName ?? fallback.displayName,
+    listenedBy: p.listenedBy !== undefined ? p.listenedBy : fallback.listenedBy,
+    listenedOn: p.listenedOn !== undefined ? p.listenedOn : fallback.listenedOn,
+    clipCount: typeof p.clipCount === 'number'
+      ? p.clipCount
+      : (Array.isArray(p.clips) ? p.clips.length : fallback.clipCount),
+    forThisIdentity: typeof p.forThisIdentity === 'boolean' ? p.forThisIdentity : fallback.forThisIdentity,
+    ingestedAt: p.ingestedAt !== undefined ? p.ingestedAt : fallback.ingestedAt,
+    releasedAt: p.releasedAt !== undefined ? p.releasedAt : fallback.releasedAt,
+    withdrawnAt: p.withdrawnAt !== undefined ? p.withdrawnAt : fallback.withdrawnAt,
+  };
+}
+
 function listUrl(lesson, cursor) {
   const params = new URLSearchParams();
   if (lesson) {
@@ -59,13 +82,24 @@ function onePackUrl(p) {
 
 function sortPacks(packs) {
   return [...packs].sort((a, b) => {
+    if (a.storyId !== b.storyId) return a.storyId.localeCompare(b.storyId);
     if (a.voiceId !== b.voiceId) return a.voiceId.localeCompare(b.voiceId);
     return b.revision - a.revision;
   });
 }
 
-function releaseBlocker(pack, opened, lessonState) {
+function groupByStory(packs) {
+  const groups = new Map();
+  for (const p of sortPacks(packs)) {
+    if (!groups.has(p.storyId)) groups.set(p.storyId, []);
+    groups.get(p.storyId).push(p);
+  }
+  return [...groups.entries()];
+}
+
+function releaseBlocker(pack, opened, lessonState, unlisted) {
   if (!pack.forThisIdentity) return 'Made for earlier files of this lesson.';
+  if (unlisted) return 'This story is not listed in these lesson files.';
   if (lessonState === 'withdrawn') return 'This lesson version was withdrawn.';
   if (!pack.listenedBy || !pack.listenedOn) return 'Nobody has recorded listening to this. It cannot be released.';
   if (!opened) return 'Open this pack first to check whether its recordings have arrived.';
@@ -74,7 +108,7 @@ function releaseBlocker(pack, opened, lessonState) {
   return null;
 }
 
-function renderOpenedDetails(pack, opened, lessonState, onAction) {
+function renderOpenedDetails(pack, opened, { lessonState, unlisted, locked, storyName, onAction }) {
   const store = opened.store;
   let arrivalLine;
   if (!store?.available) {
@@ -88,13 +122,15 @@ function renderOpenedDetails(pack, opened, lessonState, onAction) {
       `${store.missingCount} of ${pack.clipCount} have not arrived${missing.length ? `: ${missing.join(', ')}` : ''}`);
   }
 
-  const blocker = pack.state === 'draft' ? releaseBlocker(pack, opened, lessonState) : null;
+  const blocker = pack.state === 'draft' ? releaseBlocker(pack, opened, lessonState, unlisted) : null;
+  const desc = `${storyName} — ${pack.displayName} (${pack.voiceId}), revision ${pack.revision}`;
   const controls = [];
   if (pack.state === 'draft') {
     controls.push(h('div', { class: 'recording-action' },
       h('button', {
         class: 'small recording-release',
-        disabled: Boolean(blocker),
+        'aria-label': `Release ${desc}`,
+        disabled: locked || Boolean(blocker),
         onclick: (e) => onAction(e.currentTarget, 'release', pack),
       }, 'Release'),
       h('p', { class: 'muted' }, RELEASE_COPY),
@@ -104,6 +140,8 @@ function renderOpenedDetails(pack, opened, lessonState, onAction) {
     controls.push(h('div', { class: 'recording-action' },
       h('button', {
         class: 'plain small recording-withdraw',
+        'aria-label': `Withdraw ${desc}`,
+        disabled: locked,
         onclick: (e) => onAction(e.currentTarget, 'withdraw', pack),
       }, 'Withdraw'),
       h('p', { class: 'muted' }, WITHDRAW_COPY)));
@@ -112,13 +150,14 @@ function renderOpenedDetails(pack, opened, lessonState, onAction) {
   return h('div', { class: 'recording-details', 'data-pack': packKey(pack) }, arrivalLine, controls);
 }
 
-function renderPackItem(pack, { opened, lessonState, earlier, onOpen, onAction }) {
+function renderPackItem(pack, { opened, lessonState, earlier, unlisted, locked, storyName, showStory, onOpen, onAction }) {
   const listened = pack.listenedBy && pack.listenedOn
     ? `Listened to by ${pack.listenedBy} on ${pack.listenedOn}`
     : 'Nobody has recorded listening to this. It cannot be released.';
   const times = [`Taken in ${when(pack.ingestedAt)}`];
   if (pack.releasedAt) times.push(`Released ${when(pack.releasedAt)}`);
   if (pack.withdrawnAt) times.push(`Withdrawn ${when(pack.withdrawnAt)}`);
+  const desc = `${storyName} — ${pack.displayName} (${pack.voiceId}), revision ${pack.revision}`;
 
   return h('li', {
     class: 'recording-pack',
@@ -128,6 +167,7 @@ function renderPackItem(pack, { opened, lessonState, earlier, onOpen, onAction }
     'data-state': pack.state,
   },
   h('div', { class: 'recording-summary' },
+    showStory ? h('p', { class: 'recording-story-label' }, `Story: ${storyName}`) : null,
     h('p', {},
       h('strong', {}, `${pack.displayName} (${pack.voiceId}), revision ${pack.revision}`),
       ' — ',
@@ -139,9 +179,11 @@ function renderPackItem(pack, { opened, lessonState, earlier, onOpen, onAction }
   h('div', { class: 'recording-controls' },
     h('button', {
       class: 'plain small recording-open',
+      'aria-label': `${opened ? 'Check again' : 'Open'} ${desc}`,
+      disabled: locked,
       onclick: (e) => onOpen(e.currentTarget, pack),
     }, opened ? 'Check again' : 'Open')),
-  opened ? renderOpenedDetails(pack, opened, lessonState, onAction) : null);
+  opened ? renderOpenedDetails(pack, opened, { lessonState, unlisted, locked, storyName, onAction }) : null);
 }
 
 /**
@@ -174,71 +216,157 @@ export async function recordingImportProblems() {
 export async function recordingsCard(lesson) {
   const card = h('section', { class: 'card', id: 'lesson-recordings' });
   const status = h('p', { class: 'error', id: 'recordings-error', role: 'alert' });
+  const refreshWrap = h('p', { id: 'recordings-refresh-wrap' });
   const body = h('div', { id: 'recordings-body' });
+
+  const stories = Array.isArray(lesson.stories) ? lesson.stories : [];
+  const storyTitles = new Map(stories.map((s) => [s.storyId, s.title || s.storyId]));
+  const storyLabel = (storyId) => {
+    const title = storyTitles.get(storyId);
+    return title && title !== storyId ? `${title} (${storyId})` : storyId;
+  };
 
   let summaries = [];
   let nextCursor = null;
   let openedMap = new Map();
+  let openSeq = new Map();
   let gen = 0;
+  let inFlight = false;
+  let unresolved = false;
+
+  const isLocked = () => inFlight || unresolved;
+
+  function renderRefreshControl() {
+    if (!unresolved) {
+      refreshWrap.replaceChildren();
+      return;
+    }
+    refreshWrap.replaceChildren(h('button', {
+      class: 'small',
+      id: 'recordings-refresh',
+      disabled: inFlight,
+      onclick: async (e) => {
+        if (inFlight) return;
+        inFlight = true;
+        e.currentTarget.disabled = true;
+        draw();
+        try {
+          await reloadAll('');
+        } catch (err) {
+          if (isSuperseded(err)) return;
+          unresolved = true;
+          status.textContent = `Could not confirm the latest list from the server (${refusalText(err)}). Refresh before trying again.`;
+        } finally {
+          inFlight = false;
+          draw();
+        }
+      },
+    }, 'Refresh recordings'));
+  }
 
   async function reloadAll(keepAlert = '') {
     const mine = ++gen;
+    openSeq = new Map();
     // Only fetch the first page on initial load/reload (<= 50 summaries); operator can page forward explicitly.
     const page = await api('GET', listUrl(lesson, null));
-    if (mine !== gen) return;
+    if (mine !== gen) return false;
     summaries = Array.isArray(page?.packs) ? page.packs : [];
     nextCursor = typeof page?.next === 'string' && page.next ? page.next : null;
     openedMap = new Map();
+    unresolved = false;
     status.textContent = keepAlert || '';
     draw();
+    return true;
   }
 
   async function loadMore(button) {
-    if (!nextCursor) return;
+    if (!nextCursor || isLocked()) return;
     const cursor = nextCursor;
     const mine = gen;
-    await act(button, status, async () => {
+    status.textContent = '';
+    button.disabled = true;
+    try {
       const page = await api('GET', listUrl(lesson, cursor));
       if (mine !== gen) return;
       if (Array.isArray(page?.packs)) {
         const seen = new Set(summaries.map(packKey));
         for (const p of page.packs) {
-          if (!seen.has(packKey(p))) {
+          const k = packKey(p);
+          if (!seen.has(k)) {
             summaries.push(p);
-            seen.add(packKey(p));
+            seen.add(k);
           }
         }
       }
       nextCursor = typeof page?.next === 'string' && page.next ? page.next : null;
       draw();
-    });
+    } catch (err) {
+      if (isSuperseded(err) || mine !== gen) return;
+      // Preserve loaded rows and cursor; use exact SPEC A.5 refusal wording.
+      status.textContent = refusalText(err);
+    } finally {
+      button.disabled = isLocked();
+    }
   }
 
   async function openPack(button, pack) {
-    const mine = gen;
+    if (isLocked()) return;
+    const key = packKey(pack);
+    const mineGen = gen;
+    const seq = (openSeq.get(key) ?? 0) + 1;
+    openSeq.set(key, seq);
     status.textContent = '';
     button.disabled = true;
     try {
       const res = await api('GET', onePackUrl(pack));
-      if (mine !== gen) return;
-      openedMap.set(packKey(pack), res);
+      if (mineGen !== gen || openSeq.get(key) !== seq) return;
+      // Reconcile summary fields directly from the fresh pack returned by Open / Check again.
+      if (res?.pack) {
+        const idx = summaries.findIndex((s) => packKey(s) === key);
+        const fresh = summaryFromPack(res.pack, idx >= 0 ? summaries[idx] : pack);
+        if (idx >= 0) summaries[idx] = fresh;
+        else summaries.push(fresh);
+        openedMap.set(key, { pack: fresh, store: res.store });
+      } else {
+        openedMap.set(key, res);
+      }
       draw();
     } catch (err) {
-      if (isSuperseded(err)) return;
+      if (isSuperseded(err) || mineGen !== gen || openSeq.get(key) !== seq) return;
       const msg = refusalText(err);
       if (err instanceof ApiError && err.code === 'not_found') {
-        try { await reloadAll(msg); } catch (reErr) { if (!isSuperseded(reErr)) status.textContent = msg; }
+        openedMap.delete(key);
+        inFlight = true;
+        draw();
+        try {
+          await reloadAll(msg);
+        } catch (reErr) {
+          if (isSuperseded(reErr)) return;
+          unresolved = true;
+          status.textContent = `${msg} Could not confirm the latest list from the server (${refusalText(reErr)}). Refresh before trying again.`;
+        } finally {
+          inFlight = false;
+          draw();
+        }
       } else {
         status.textContent = msg;
       }
     } finally {
-      button.disabled = false;
+      button.disabled = isLocked();
     }
   }
 
   async function doAction(button, kind, pack) {
+    if (isLocked()) return;
     status.textContent = '';
+    // Immediately invalidate stale opened state and lock controls before sending the action.
+    inFlight = true;
+    gen += 1;
+    openSeq = new Map();
+    openedMap = new Map();
     button.disabled = true;
+    draw();
+
     const endpoint = `/api/operator/story-packs/${enc(kind)}`;
     const payload = {
       lessonId: pack.lessonId,
@@ -247,32 +375,79 @@ export async function recordingsCard(lesson) {
       voiceId: pack.voiceId,
       revision: pack.revision,
     };
+
+    let actionAlert = '';
+    let confirmedRefusal = false;
+    let ambiguousOutcome = false;
     try {
       await api('POST', endpoint, payload);
-      // Always re-read from the server instead of mutating local state.
-      await reloadAll('');
     } catch (err) {
-      if (isSuperseded(err)) return;
-      const msg = refusalText(err);
-      if (err instanceof ApiError && (err.code === 'pack_changed' || err.code === 'not_found' || err.code === 'pack_withdrawn')) {
-        try { await reloadAll(msg); } catch (reErr) { if (!isSuperseded(reErr)) status.textContent = msg; }
+      if (isSuperseded(err)) {
+        inFlight = false;
+        return;
+      }
+      if (err instanceof ApiError && (err.code === 'clip_missing' || Object.hasOwn(REFUSALS, err.code))) {
+        confirmedRefusal = true;
+        actionAlert = refusalText(err);
       } else {
-        status.textContent = msg;
+        ambiguousOutcome = true;
+        actionAlert = 'The reply was lost, so this change may already have been saved. Check the refreshed list before trying again.';
+      }
+    }
+
+    // SPEC A.5: Always re-read summaries from the server after ANY action outcome.
+    try {
+      await reloadAll(actionAlert);
+    } catch (reErr) {
+      if (isSuperseded(reErr)) {
+        inFlight = false;
+        return;
+      }
+      unresolved = true;
+      const reMsg = refusalText(reErr);
+      if (confirmedRefusal) {
+        status.textContent = `${actionAlert} Could not confirm the latest list from the server (${reMsg}). Refresh before trying again.`;
+      } else if (ambiguousOutcome) {
+        status.textContent = `Could not confirm whether that change saved or read the latest list from the server (${reMsg}). Do not repeat the action yet — refresh first.`;
+      } else {
+        status.textContent = `The action reply arrived, but the latest list could not be confirmed from the server (${reMsg}). Do not repeat the action yet — refresh first.`;
       }
     } finally {
-      button.disabled = false;
+      inFlight = false;
+      draw();
     }
   }
 
+  function renderAggregateGroups(packs, { earlier, unlisted }) {
+    return groupByStory(packs).map(([storyId, groupPacks]) => {
+      const name = storyLabel(storyId);
+      return h('div', { class: 'recording-story-group', 'data-story': storyId },
+        h('h4', { class: 'recording-story-heading' }, name),
+        h('ul', { class: 'list' }, groupPacks.map((p) => renderPackItem(p, {
+          opened: openedMap.get(packKey(p)) ?? null,
+          lessonState: lesson.state,
+          earlier,
+          unlisted,
+          locked: isLocked(),
+          storyName: name,
+          showStory: true,
+          onOpen: openPack,
+          onAction: doAction,
+        }))));
+    });
+  }
+
   function draw() {
-    const stories = Array.isArray(lesson.stories) ? lesson.stories : [];
+    renderRefreshControl();
     const currentStoryIds = new Set(stories.map((s) => s.storyId));
     const currentPacks = summaries.filter((p) => p.forThisIdentity);
     const earlierPacks = summaries.filter((p) => !p.forThisIdentity);
     const emptyText = nextCursor ? 'No recording on this page' : 'No recording yet';
+    const locked = isLocked();
 
     const sections = [];
     for (const st of stories) {
+      const name = storyLabel(st.storyId);
       const groupPacks = sortPacks(currentPacks.filter((p) => p.storyId === st.storyId));
       sections.push(h('div', { class: 'recording-story', 'data-story': st.storyId },
         h('h3', {}, st.title || st.storyId),
@@ -281,41 +456,34 @@ export async function recordingsCard(lesson) {
             opened: openedMap.get(packKey(p)) ?? null,
             lessonState: lesson.state,
             earlier: false,
+            unlisted: false,
+            locked,
+            storyName: name,
+            showStory: false,
             onOpen: openPack,
             onAction: doAction,
           })))
           : h('p', { class: 'muted recording-empty' }, emptyText)));
     }
 
-    const otherCurrent = sortPacks(currentPacks.filter((p) => !currentStoryIds.has(p.storyId)));
+    const otherCurrent = currentPacks.filter((p) => !currentStoryIds.has(p.storyId));
     if (otherCurrent.length) {
-      sections.push(h('div', { class: 'recording-story', 'data-story': '__other__' },
+      sections.push(h('div', { class: 'recording-story', id: 'recordings-other', 'data-story': '__other__' },
         h('h3', {}, 'Other recordings for these files'),
-        h('ul', { class: 'list' }, otherCurrent.map((p) => renderPackItem(p, {
-          opened: openedMap.get(packKey(p)) ?? null,
-          lessonState: lesson.state,
-          earlier: false,
-          onOpen: openPack,
-          onAction: doAction,
-        })))));
+        ...renderAggregateGroups(otherCurrent, { earlier: false, unlisted: true })));
     }
 
     if (earlierPacks.length) {
       sections.push(h('div', { class: 'recording-earlier', id: 'recordings-earlier' },
         h('h3', {}, 'Recordings for earlier files of this lesson'),
-        h('ul', { class: 'list' }, sortPacks(earlierPacks).map((p) => renderPackItem(p, {
-          opened: openedMap.get(packKey(p)) ?? null,
-          lessonState: lesson.state,
-          earlier: true,
-          onOpen: openPack,
-          onAction: doAction,
-        })))));
+        ...renderAggregateGroups(earlierPacks, { earlier: true, unlisted: false })));
     }
 
     if (nextCursor) {
       sections.push(h('p', {}, h('button', {
         class: 'plain small',
         id: 'recordings-load-more',
+        disabled: locked,
         onclick: (e) => loadMore(e.currentTarget),
       }, 'Load more recordings')));
     }
@@ -327,13 +495,18 @@ export async function recordingsCard(lesson) {
     h('h2', {}, 'Recordings'),
     h('p', { class: 'muted', id: 'recordings-three-acts' }, THREE_ACTS),
     status,
+    refreshWrap,
     body,
   );
 
   try {
     await reloadAll('');
   } catch (err) {
-    if (!isSuperseded(err)) status.textContent = refusalText(err);
+    if (!isSuperseded(err)) {
+      unresolved = true;
+      status.textContent = refusalText(err);
+      draw();
+    }
   }
   return card;
 }

@@ -218,9 +218,9 @@ test('SPEC A.3/A.4/A.6: paging empty wording, earlier-files group, Not checked y
       return { status: 200, json: { packs: [], importProblems: [] } };
     }
     if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
-      if (storeMode === 'unavailable') return { status: 200, json: { pack: basePack(), store: { available: false } } };
-      if (storeMode === 'missing') return { status: 200, json: { pack: basePack(), store: { available: true, missing: ['s1.c2'], missingCount: 1 } } };
-      return { status: 200, json: { pack: basePack(), store: { available: true, missing: [], missingCount: 0 } } };
+      if (storeMode === 'unavailable') return { status: 200, json: { pack: basePack({ state: stateAfterRelease }), store: { available: false } } };
+      if (storeMode === 'missing') return { status: 200, json: { pack: basePack({ state: stateAfterRelease }), store: { available: true, missing: ['s1.c2'], missingCount: 1 } } };
+      return { status: 200, json: { pack: basePack({ state: stateAfterRelease }), store: { available: true, missing: [], missingCount: 0 } } };
     }
     if (method === 'POST' && url.endsWith('/api/operator/story-packs/release')) {
       assert.equal(body.revision, 2);
@@ -308,6 +308,8 @@ test('Release disabled reasons: not listened, earlier files, withdrawn lesson; p
     }
     if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
       const rev = Number(new URL(url, 'http://localhost').searchParams.get('revision'));
+      if (rev === 3) return { status: 200, json: { pack: basePack({ revision: 3, listenedBy: null, listenedOn: null }), store: { available: true, missing: [], missingCount: 0 } } };
+      if (rev === 2) return { status: 200, json: { pack: basePack({ revision: 2, forThisIdentity: false, identity: '9988776655443322' }), store: { available: true, missing: [], missingCount: 0 } } };
       return { status: 200, json: { pack: basePack({ revision: rev }), store: { available: true, missing: [], missingCount: 0 } } };
     }
     if (method === 'POST' && url.endsWith('/release')) {
@@ -342,4 +344,237 @@ test('Release disabled reasons: not listened, earlier files, withdrawn lesson; p
   const getsAfter = calls.filter((c) => c.method === 'GET' && c.url.includes('/api/operator/story-packs?')).length;
   assert.equal(getsAfter, getsBefore + 1);
   assert.equal(textOf(byId(dCard, 'recordings-error')), 'Someone else changed this at the same moment. Look again.');
+});
+
+test('REC-1: Open and Check again reconcile fresh pack state/identity and discard out-of-order replies', async () => {
+  let oneMode = 'withdrawn';
+  let slowResolve = null;
+  let callNum = 0;
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?')) {
+      return {
+        status: 200,
+        json: {
+          packs: [
+            basePack({ storyId: 's1', revision: 1, state: 'draft', forThisIdentity: true }),
+            basePack({ storyId: 's1', revision: 2, state: 'draft', forThisIdentity: true }),
+          ],
+          importProblems: [],
+        },
+      };
+    }
+    if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
+      const rev = Number(new URL(url, 'http://localhost').searchParams.get('revision'));
+      if (rev === 1 && oneMode === 'withdrawn') {
+        return { status: 200, json: { pack: basePack({ storyId: 's1', revision: 1, state: 'withdrawn', withdrawnAt: 1700000050000 }), store: { available: true, missing: [], missingCount: 0 } } };
+      }
+      if (rev === 2 && oneMode === 'draft') {
+        return { status: 200, json: { pack: basePack({ storyId: 's1', revision: 2, state: 'draft', forThisIdentity: true }), store: { available: true, missing: [], missingCount: 0 } } };
+      }
+      if (rev === 2 && oneMode === 'replaced') {
+        return { status: 200, json: { pack: basePack({ storyId: 's1', revision: 2, state: 'draft', forThisIdentity: false, identity: 'deadbeef1234567890' }), store: { available: true, missing: [], missingCount: 0 } } };
+      }
+      if (rev === 2 && oneMode === 'ooo') {
+        callNum += 1;
+        if (callNum === 1) {
+          return new Promise((resolve) => { slowResolve = resolve; });
+        }
+        return { status: 200, json: { pack: basePack({ storyId: 's1', revision: 2, state: 'withdrawn', forThisIdentity: false, identity: 'deadbeef1234567890' }), store: { available: true, missing: [], missingCount: 0 } } };
+      }
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  const row = (rev) => findOne(card, (n) => n.getAttribute?.('data-revision') === String(rev) && n.getAttribute?.('data-story') === 's1');
+
+  // Withdrawn before Open -> state flips to Withdrawn, no Release or Withdraw buttons
+  await byClass(row(1), 'recording-open')[0].click();
+  assert.equal(row(1).getAttribute('data-state'), 'withdrawn');
+  assert.match(textOf(row(1)), /Withdrawn/);
+  assert.equal(byClass(row(1), 'recording-release').length, 0);
+  assert.equal(byClass(row(1), 'recording-withdraw').length, 0);
+
+  // Open draft rev 2, then Check again sees forThisIdentity: false -> moved to #recordings-earlier, Release disabled
+  oneMode = 'draft';
+  await byClass(row(2), 'recording-open')[0].click();
+  assert.equal(byClass(row(2), 'recording-release')[0].disabled, false);
+
+  oneMode = 'replaced';
+  await byClass(row(2), 'recording-open')[0].click();
+  const earlier = byId(card, 'recordings-earlier');
+  assert(earlier && findOne(earlier, (n) => n.getAttribute?.('data-revision') === '2'));
+  assert.match(textOf(earlier), /deadbeef1234/);
+  assert.equal(byClass(row(2), 'recording-release')[0].disabled, true);
+  assert.match(textOf(row(2)), /Made for earlier files of this lesson\./);
+
+  // Out-of-order Check again: slow stale draft arrives AFTER fast withdrawn reply -> discarded
+  oneMode = 'ooo';
+  const pSlow = byClass(row(2), 'recording-open')[0].click();
+  const pFast = byClass(row(2), 'recording-open')[0].click();
+  await pFast;
+  assert.equal(row(2).getAttribute('data-state'), 'withdrawn');
+  slowResolve({ status: 200, json: { pack: basePack({ storyId: 's1', revision: 2, state: 'draft', forThisIdentity: true }), store: { available: true, missing: [], missingCount: 0 } } });
+  await pSlow;
+  assert.equal(row(2).getAttribute('data-state'), 'withdrawn');
+});
+
+test('REC-2: always re-read after lesson_changed, clip_missing, lost reply, and lock controls on failed refresh', async () => {
+  calls.length = 0;
+  let postMode = 'lesson_changed';
+  let getMode = 'ok';
+  let serverState = 'draft';
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?')) {
+      if (getMode === 'fail') return { status: 500, json: { error: 'down' } };
+      return { status: 200, json: { packs: [basePack({ state: serverState })], importProblems: [] } };
+    }
+    if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
+      return { status: 200, json: { pack: basePack({ state: serverState }), store: { available: true, missing: [], missingCount: 0 } } };
+    }
+    if (method === 'POST' && url.endsWith('/release')) {
+      if (postMode === 'lesson_changed') return { status: 409, json: { error: 'lesson_changed' } };
+      if (postMode === 'clip_missing') return { status: 409, json: { error: 'clip_missing', clipId: 's1.bad' } };
+      if (postMode === 'lost_after_commit') {
+        serverState = 'released';
+        throw new TypeError('network dropped');
+      }
+      serverState = 'released';
+      return { status: 200, json: { ok: true, state: 'released', changed: true } };
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  const row = () => findOne(card, (n) => n.getAttribute?.('data-revision') === '2');
+  const getCount = () => calls.filter((c) => c.method === 'GET' && c.url.includes('/api/operator/story-packs?')).length;
+
+  // 1) lesson_changed -> rereads server, invalidates stale Release button, keeps verbatim alert
+  await byClass(row(), 'recording-open')[0].click();
+  let g0 = getCount();
+  await byClass(row(), 'recording-release')[0].click();
+  assert.equal(getCount(), g0 + 1);
+  assert.equal(byClass(row(), 'recording-release').length, 0);
+  assert.equal(textOf(byId(card, 'recordings-error')), "This lesson's files changed after these recordings were made. They need a new pack for the files as they are now.");
+
+  // 2) clip_missing -> rereads server, invalidates stale Release button, preserves clipId
+  postMode = 'clip_missing';
+  await byClass(row(), 'recording-open')[0].click();
+  g0 = getCount();
+  await byClass(row(), 'recording-release')[0].click();
+  assert.equal(getCount(), g0 + 1);
+  assert.equal(byClass(row(), 'recording-release').length, 0);
+  assert.equal(textOf(byId(card, 'recordings-error')), 'A recording has not arrived, or is not the one the pack names: s1.bad.');
+
+  // 3) Lost reply after commit + working refresh -> shows true Released state with lost-reply notice
+  postMode = 'lost_after_commit';
+  await byClass(row(), 'recording-open')[0].click();
+  g0 = getCount();
+  await byClass(row(), 'recording-release')[0].click();
+  assert.equal(getCount(), g0 + 1);
+  assert.equal(row().getAttribute('data-state'), 'released');
+  assert.match(textOf(byId(card, 'recordings-error')), /reply was lost/i);
+
+  // 4) Failed refresh after action -> locks Open control, displays unconfirmed-refresh message + recoverable Refresh button
+  serverState = 'draft';
+  const card2 = await recordingsCard(f2Lesson());
+  const row2 = () => findOne(card2, (n) => n.getAttribute?.('data-revision') === '2');
+  await byClass(row2(), 'recording-open')[0].click();
+  postMode = 'ok';
+  getMode = 'fail';
+  await byClass(row2(), 'recording-release')[0].click();
+  assert.match(textOf(byId(card2, 'recordings-error')), /could not be confirmed/i);
+  assert.equal(byClass(row2(), 'recording-open')[0].disabled, true);
+  assert.equal(byClass(row2(), 'recording-release').length, 0);
+  const refreshBtn = byId(card2, 'recordings-refresh');
+  assert(refreshBtn, 'expected recoverable Refresh button');
+
+  // Recover via Refresh button once server answers
+  getMode = 'ok';
+  await refreshBtn.click();
+  assert.equal(byId(card2, 'recordings-refresh'), null);
+  assert.equal(row2().getAttribute('data-state'), 'released');
+  assert.equal(byClass(row2(), 'recording-open')[0].disabled, false);
+});
+
+test('REC-3: earlier and unlisted aggregate groups identify stories visually and accessibly before Withdraw and ban Release', async () => {
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?')) {
+      return {
+        status: 200,
+        json: {
+          packs: [
+            basePack({ storyId: 'zeta-retired', state: 'released', forThisIdentity: false, identity: '1122334455667788', voiceId: 'af_heart', revision: 1 }),
+            basePack({ storyId: 'alpha-retired', state: 'released', forThisIdentity: false, identity: '1122334455667788', voiceId: 'af_heart', revision: 1 }),
+            basePack({ storyId: 'unlisted-b', state: 'draft', forThisIdentity: true, voiceId: 'af_heart', revision: 1 }),
+            basePack({ storyId: 'unlisted-a', state: 'draft', forThisIdentity: true, voiceId: 'af_heart', revision: 1 }),
+          ],
+          importProblems: [],
+        },
+      };
+    }
+    if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
+      const qs = new URL(url, 'http://localhost').searchParams;
+      const storyId = qs.get('story');
+      const earlier = storyId.endsWith('retired');
+      return {
+        status: 200,
+        json: {
+          pack: basePack({ storyId, state: earlier ? 'released' : 'draft', forThisIdentity: !earlier, identity: earlier ? '1122334455667788' : basePack().identity, revision: 1 }),
+          store: { available: true, missing: [], missingCount: 0 },
+        },
+      };
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  const earlier = byId(card, 'recordings-earlier');
+  const earlierGroups = byClass(earlier, 'recording-story-group');
+  assert.deepEqual(earlierGroups.map((g) => g.getAttribute('data-story')), ['alpha-retired', 'zeta-retired']);
+  assert.match(textOf(earlierGroups[0]), /Story: alpha-retired/);
+  assert.match(textOf(earlierGroups[1]), /Story: zeta-retired/);
+  assert.match(textOf(earlierGroups[0]), /112233445566/);
+
+  await byClass(earlierGroups[0], 'recording-open')[0].click();
+  await byClass(earlierGroups[1], 'recording-open')[0].click();
+  const wA = byClass(byId(card, 'recordings-earlier'), 'recording-withdraw')[0].getAttribute('aria-label');
+  const wZ = byClass(byId(card, 'recordings-earlier'), 'recording-withdraw')[1].getAttribute('aria-label');
+  assert.match(wA, /alpha-retired/);
+  assert.match(wZ, /zeta-retired/);
+
+  const other = byId(card, 'recordings-other');
+  const otherGroups = byClass(other, 'recording-story-group');
+  assert.deepEqual(otherGroups.map((g) => g.getAttribute('data-story')), ['unlisted-a', 'unlisted-b']);
+  await byClass(otherGroups[0], 'recording-open')[0].click();
+  assert.equal(byClass(byId(card, 'recordings-other'), 'recording-release')[0].disabled, true);
+  assert.match(textOf(byId(card, 'recordings-other')), /This story is not listed in these lesson files\./);
+});
+
+test('REC-4: Load more uses exact A.5 refusal wording and preserves loaded rows and cursor for retry', async () => {
+  let failPage2 = true;
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?') && !url.includes('cursor=')) {
+      return { status: 200, json: { packs: [basePack({ storyId: 's1', revision: 2 })], importProblems: [], next: 'cur-2' } };
+    }
+    if (method === 'GET' && url.includes('cursor=cur-2')) {
+      if (failPage2) return { status: 400, json: { error: 'invalid_request' } };
+      return { status: 200, json: { packs: [basePack({ storyId: 's1', revision: 1 })], importProblems: [] } };
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  assert.equal(byClass(card, 'recording-pack').length, 1);
+
+  await byId(card, 'recordings-load-more').click();
+  assert.equal(textOf(byId(card, 'recordings-error')), 'The page sent something this server did not accept. Load the page again.');
+  assert.equal(byClass(card, 'recording-pack').length, 1);
+  assert(byId(card, 'recordings-load-more'), 'cursor button must stay available for retry');
+
+  failPage2 = false;
+  await byId(card, 'recordings-load-more').click();
+  assert.equal(textOf(byId(card, 'recordings-error')), '');
+  assert.equal(byClass(card, 'recording-pack').length, 2);
+  assert.equal(byId(card, 'recordings-load-more'), null);
 });
