@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { ROOT } from '../../tools/check-publishable.mjs';
 import { contentFingerprint } from '../../tools/lib/backup.mjs';
-import { runServer, OPERATOR_CODE, sleep, takeStartSlot, withStartSlot } from '../helpers/server.mjs';
+import { runServer, OPERATOR_CODE, START_LIMIT_MS, sleep, takeStartSlot, withStartSlot } from '../helpers/server.mjs';
 import { Browser, parentLogin, setupOperator, signUp, studentLogin, approveAndSetPictures } from '../helpers/client.mjs';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 import { preUpgradeFamily, OLD_PACK } from '../helpers/pre-upgrade.mjs';
@@ -381,7 +381,7 @@ test('F1-I3: simultaneous starts reclaiming a dead PID have one owner, including
       const state = { child, exited, output: '' };
       children.push(state);
       return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error(`start hung: ${state.output}`)), 30000);
+        const timer = setTimeout(() => reject(new Error(`start hung: ${state.output}`)), START_LIMIT_MS);
         const done = (value) => { clearTimeout(timer); resolve({ ...state, ...value }); };
         child.stdout.on('data', (chunk) => {
           state.output += chunk;

@@ -16,7 +16,7 @@ import { HttpError } from './http.js';
 import { scoped, shared } from './scope.js';
 import { canonical } from './canonical.js';
 import { fromBase64 } from './lessons.js';
-import { fromB64url, sha256Hex, utf8 } from './util.js';
+import { b64url, fromB64url, sha256Hex, utf8 } from './util.js';
 import { openRow, versionOf } from './child-lessons.js';
 
 export const DEFAULT_VOICE = 'af_heart';
@@ -226,6 +226,84 @@ async function withdrawPack(c) {
   return { ok: true, state: 'withdrawn', changed: true };
 }
 
+const PAGE = 50;
+const SUMMARY_COLUMNS = `p.lesson_id, p.version, p.lesson_sha256, p.story_id, p.voice_id, p.revision, p.state, p.display_name, p.listened_by, p.listened_on,
+  p.ingested_at, p.released_at, p.withdrawn_at, json_array_length(p.clips) AS clip_count, l.sha256 AS lesson_now`;
+const times = (row) => ({ ingestedAt: row.ingested_at, releasedAt: row.released_at, withdrawnAt: row.withdrawn_at });
+
+/** Where a page of summaries stopped: the last pack on it, in the order of the list. Null if it is not one. */
+function cursorOf(text) {
+  try {
+    const at = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(fromB64url(text)));
+    const ok = Array.isArray(at) && at.length === 5 && typeof at[0] === 'string' && at[0].length <= 200 && Number.isInteger(at[1]) && PART.test(at[2]) && VOICE_ID.test(at[3]) && Number.isInteger(at[4]);
+    return ok ? at : null;
+  } catch {
+    return null;
+  }
+}
+
+// The operator's list of packs, at most PAGE a reading, of every lesson or of one lesson version.
+// A summary names a pack and counts its clips. No clip list is read and the clip store is not
+// touched: whether a pack's recordings are here is asked for one pack at a time (onePack).
+// The order is lesson, version, story, voice, then revision with the newest first.
+async function packSummaries(c) {
+  const asked = (name) => c.url.searchParams.get(name);
+  const where = [];
+  const values = [];
+  if (asked('lesson') !== null || asked('version') !== null) {
+    const version = Number(asked('version'));
+    if (asked('lesson') === null || asked('lesson').length > 200 || !/^[1-9][0-9]{0,6}$/.test(asked('version') ?? '')) throw new HttpError(400, 'invalid_request');
+    where.push('p.lesson_id = ? AND p.version = ?');
+    values.push(asked('lesson'), version);
+  }
+  if (asked('cursor') !== null) {
+    const at = cursorOf(asked('cursor'));
+    if (!at) throw new HttpError(400, 'invalid_request');
+    where.push('((p.lesson_id, p.version, p.story_id, p.voice_id) > (?, ?, ?, ?) OR ((p.lesson_id, p.version, p.story_id, p.voice_id) = (?, ?, ?, ?) AND p.revision < ?))');
+    values.push(...at.slice(0, 4), ...at.slice(0, 4), at[4]);
+  }
+  const rows = await shared(c.db).all(
+    `SELECT ${SUMMARY_COLUMNS} FROM story_voice_pack p LEFT JOIN library_lesson l ON l.lesson_id = p.lesson_id AND l.version = p.version
+      ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
+      ORDER BY p.lesson_id, p.version, p.story_id, p.voice_id, p.revision DESC LIMIT ${PAGE + 1}`, ...values);
+  const page = rows.slice(0, PAGE);
+  const last = page.at(-1);
+  return {
+    packs: page.map((row) => ({
+      lessonId: row.lesson_id, version: row.version, identity: row.lesson_sha256, storyId: row.story_id, voiceId: row.voice_id, revision: row.revision,
+      state: row.state, displayName: row.display_name, listenedBy: row.listened_by, listenedOn: row.listened_on,
+      clipCount: row.clip_count, forThisIdentity: row.lesson_now === row.lesson_sha256, ...times(row),
+    })),
+    // What this start could not take in (tools/lib/story-media-local.mjs). Always a list.
+    importProblems: c.env.storyPackImportProblems ?? [],
+    ...(rows.length > PAGE ? { next: b64url(utf8(JSON.stringify([last.lesson_id, last.version, last.story_id, last.voice_id, last.revision]))) } : {}),
+  };
+}
+
+// One pack in full, and whether each of its recordings is in the clip store: at most 40 looks.
+// "This server has no clip store" and "a recording is not here" are different answers.
+async function onePack(c) {
+  const asked = (name) => c.url.searchParams.get(name) ?? '';
+  const whole = /^[1-9][0-9]{0,6}$/;
+  if (asked('lesson') === '' || asked('lesson').length > 200 || !whole.test(asked('version')) || !PART.test(asked('story')) || !VOICE_ID.test(asked('voice')) || !whole.test(asked('revision'))) throw new HttpError(400, 'invalid_request');
+  const row = await shared(c.db).first(
+    `SELECT p.*, l.sha256 AS lesson_now FROM story_voice_pack p LEFT JOIN library_lesson l ON l.lesson_id = p.lesson_id AND l.version = p.version
+      WHERE p.lesson_id = ? AND p.version = ? AND p.story_id = ? AND p.voice_id = ? AND p.revision = ?`,
+    asked('lesson'), Number(asked('version')), asked('story'), asked('voice'), Number(asked('revision')));
+  if (!row) throw new HttpError(404, 'not_found');
+  const pack = describePack(row);
+  let store = { available: false };
+  if (c.env.storyMedia) {
+    const missing = [];
+    for (const clip of pack.clips) {
+      const bytes = await c.env.storyMedia.get(clip.sha256);
+      if (!(bytes instanceof Uint8Array) || bytes.length !== clip.bytes) missing.push(clip.clipId);
+    }
+    store = { available: true, missing, missingCount: missing.length };
+  }
+  return { pack: { ...pack, clipCount: pack.clips.length, forThisIdentity: row.lesson_now === row.lesson_sha256, ...times(row) }, store };
+}
+
 export function registerStoryMedia({ route, PARENT, STUDENT, OPERATOR }) {
   const MEDIA = 'story-media/:lesson/v:version/:identity/:voice/r:revision/:file';
   // A child: the lesson is theirs now, approved and not stopped, and still released (child-lessons.js).
@@ -237,9 +315,8 @@ export function registerStoryMedia({ route, PARENT, STUDENT, OPERATOR }) {
   // A parent: any released lesson version, by its identity, to hear it before approving it.
   route('GET', `/api/parent/${MEDIA}`, PARENT, async (c) => sendClip(c, await releasedLessonRow(c)));
 
-  route('GET', '/api/operator/story-packs', OPERATOR, async (c) => ({
-    packs: (await shared(c.db).all('SELECT * FROM story_voice_pack ORDER BY lesson_id, version, story_id, voice_id, revision')).map((row) => ({ ...describePack(row), ingestedAt: row.ingested_at, releasedAt: row.released_at, withdrawnAt: row.withdrawn_at })),
-  }));
+  route('GET', '/api/operator/story-packs', OPERATOR, packSummaries);
+  route('GET', '/api/operator/story-packs/one', OPERATOR, onePack);
   route('POST', '/api/operator/story-packs/release', OPERATOR, releasePack);
   route('POST', '/api/operator/story-packs/withdraw', OPERATOR, withdrawPack);
 }

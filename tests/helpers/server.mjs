@@ -10,7 +10,22 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OPERATOR_CODE = 'test-operator-code-0123456789';
-const START_LIMIT_MS = 30000;
+
+/**
+ * How long one server start may take before the test gives up on it, in milliseconds, counted from
+ * when the test holds a start slot. GEK_TEST_START_LIMIT_MS sets it; anything but a whole number
+ * from 1,000 to 600,000 is refused. The limit catches a start that hangs. It says nothing about
+ * whether the suite is sound.
+ */
+export function startLimitFrom(value) {
+  if (value === undefined || value === '') return 120000;
+  const n = Number(value);
+  if (!/^[0-9]{1,7}$/.test(String(value)) || !Number.isInteger(n) || n < 1000 || n > 600000) {
+    throw new Error(`GEK_TEST_START_LIMIT_MS must be a whole number of milliseconds from 1000 to 600000 (got "${value}"). Nothing was started.`);
+  }
+  return n;
+}
+export const START_LIMIT_MS = startLimitFrom(process.env.GEK_TEST_START_LIMIT_MS);
 
 // Every test file is its own process, and the test runner starts as many as the computer has cores. A first
 // start checks and stores every lesson folder, so many starts at once starve each other past the limit.
@@ -62,8 +77,11 @@ export async function withStartSlot(start) {
 }
 
 // With GEK_TEST_START_LOG set to a file, every start through runServer adds one line to it: how long it
-// waited for a slot (waitedMs), how long the server then took to be ready (startMs, the wait not
-// included), and whether there was a database in its data folder before it started (hadDatabase).
+// waited for a slot (waitedMs); how long the start then took (startMs, the wait not included); how it
+// ended (outcome: "ready", "timeout", "exit" for a server that ended before it was ready, or "error");
+// whether there was a database in its data folder before it started (hadDatabase); the limit in
+// force (limitMs); and, only when the server printed its ready line, the time of each part of its
+// start as the server measured it (steps).
 function logStart(entry) {
   const file = process.env.GEK_TEST_START_LOG;
   if (!file) return;
@@ -74,7 +92,7 @@ function logStart(entry) {
 
 // Only watch a successfully spawned process. A failed spawn reports 'error' and may
 // never emit 'exit', so the caller first awaits 'spawn' with events.once.
-function watchServer(child, dataDir) {
+function watchServer(child, dataDir, limitMs) {
   let output = '';
   const exited = new Promise((resolve) => child.once('exit', resolve));
   let timer;
@@ -91,8 +109,8 @@ function watchServer(child, dataDir) {
       }
     });
     child.stderr.on('data', (chunk) => { output += chunk; });
-    exited.then((code) => reject(new Error(`server exited with code ${code}\n${output}`)));
-    timer = setTimeout(() => reject(new Error(`server did not start in time\n${output}`)), START_LIMIT_MS).unref();
+    exited.then((code) => reject(Object.assign(new Error(`server exited with code ${code}\n${output}`), { startOutcome: 'exit' })));
+    timer = setTimeout(() => reject(Object.assign(new Error(`server did not start in time (${limitMs} ms)\n${output}`), { startOutcome: 'timeout' })), limitMs).unref();
   }).finally(() => clearTimeout(timer));
 
   // A wait:false caller may stop the server while its failed start is being cleaned up.
@@ -107,7 +125,7 @@ function watchServer(child, dataDir) {
   return { ready, handle: { child, dataDir, exited, stop, setControl, output: () => output } };
 }
 
-export async function runServer({ env = {}, args, root = ROOT, wait = true } = {}) {
+export async function runServer({ env = {}, args, root = ROOT, wait = true, limitMs = START_LIMIT_MS } = {}) {
   const asked = Date.now();
   const early = wait ? null : Promise.withResolvers();
   const startup = withStartSlot(async () => {
@@ -116,6 +134,8 @@ export async function runServer({ env = {}, args, root = ROOT, wait = true } = {
     let stop;
     let hadDatabase = false;
     let ok = false;
+    let outcome = 'error';
+    let steps;
     try {
       dataDir = mkdtempSync(path.join(tmpdir(), 'gek-test-'));
       const given = args?.includes('--data') ? args[args.indexOf('--data') + 1] : null;
@@ -127,13 +147,16 @@ export async function runServer({ env = {}, args, root = ROOT, wait = true } = {
         stdio: ['ignore', 'pipe', 'pipe'],
       });
       await once(child, 'spawn');
-      const { handle, ready } = watchServer(child, dataDir);
+      const { handle, ready } = watchServer(child, dataDir, limitMs);
       stop = handle.stop;
       early?.resolve(handle);
       const info = await ready;
       ok = true;
+      outcome = 'ready';
+      steps = info.steps;
       return { ...handle, ...info };
     } catch (error) {
+      outcome = error?.startOutcome ?? 'error';
       // Only the directory created here belongs to the helper. Never remove --data.
       try {
         if (stop) await stop();
@@ -141,7 +164,7 @@ export async function runServer({ env = {}, args, root = ROOT, wait = true } = {
       } catch (cleanupError) { error.cleanupError = cleanupError; }
       throw error;
     } finally {
-      logStart({ ok, waitedMs: begun - asked, startMs: Date.now() - begun, hadDatabase, ownArguments: Boolean(args), pid: process.pid });
+      logStart({ ok, outcome, waitedMs: begun - asked, startMs: Date.now() - begun, limitMs, hadDatabase, ownArguments: Boolean(args), pid: process.pid, ...(steps ? { steps } : {}) });
     }
   });
   if (wait) return startup;

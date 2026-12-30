@@ -170,7 +170,7 @@ const WHO = {
   'GET /api/parent/lesson-library/:lesson/:version/stories': ['parent'], 'GET /api/parent/children/:id/child-lessons/:lesson/:version/stories': ['parent'],
   'GET /api/student/story-media/:lesson/v:version/:identity/:voice/r:revision/:file': ['student'],
   'GET /api/parent/story-media/:lesson/v:version/:identity/:voice/r:revision/:file': ['parent'],
-  'GET /api/operator/story-packs': ['operator'], 'POST /api/operator/story-packs/release': ['operator'], 'POST /api/operator/story-packs/withdraw': ['operator'],
+  'GET /api/operator/story-packs': ['operator'], 'GET /api/operator/story-packs/one': ['operator'], 'POST /api/operator/story-packs/release': ['operator'], 'POST /api/operator/story-packs/withdraw': ['operator'],
   'GET /api/parent/children/:id/record': ['parent'],
   'POST /api/parent/children/:id/record/packet': ['parent'],
   'POST /api/parent/children/:id/record/entries': ['parent'],

@@ -171,9 +171,9 @@ const pinIn = ({ game: { bundleId, version, manifestSha256, itemTypes, roles } }
  * screen needs the names to play each stage before releasing or choosing a game.
  * @returns {Promise<{ pin: object | null, stages: { name: string, roles: string[] }[] }>}
  */
-export async function gamePartsOf(c, row) {
+export async function gamePartsOf(c, row, held) {
   if (row.has_game !== 1) return { pin: null, stages: [] };
-  const json = await lessonJsonOf(shared(c.db), row);
+  const json = held ?? await lessonJsonOf(shared(c.db), row);
   // The lesson file keeps its stages and its checks apart; a segment that names no part plays "main".
   return { pin: pinIn(json), stages: json.stages.map((stage) => ({ name: stage.name, roles: [...new Set(stage.segments.map((segment) => segment.role ?? 'main'))] })) };
 }
@@ -214,9 +214,13 @@ export function registerLessons({ route, OPERATOR }) {
   const filesOf = (c, row) => shared(c.db).all('SELECT path, bytes, content FROM library_lesson_file WHERE lesson_id = ? AND version = ? ORDER BY path', row.lesson_id, row.version);
   // `game` is the game version the lesson's own file names, or null: the operator's screens list a
   // game's lessons by it. `stages` are that lesson's practice stages, each of which can be played.
-  const forOperator = async (c, row) => {
-    const { pin, stages } = await gamePartsOf(c, row);
-    return { ...describeLesson(row), checker: row.checker, notes: JSON.parse(row.notes), game: pin, stages, blockers: row.state === 'draft' ? (await releaseState(c, row, pin)).blockers : [] };
+  // `changeId` is the row's write token: every write to the row renews it, and the operator's upload
+  // tool names it to replace only the draft it looked at. It is added here and nowhere else:
+  // describeLesson also feeds what a parent reads, and no family needs it.
+  // `json` is the lesson's own file when the caller has already read it.
+  const forOperator = async (c, row, json) => {
+    const { pin, stages } = await gamePartsOf(c, row, json);
+    return { ...describeLesson(row), changeId: row.change_id, checker: row.checker, notes: JSON.parse(row.notes), game: pin, stages, blockers: row.state === 'draft' ? (await releaseState(c, row, pin)).blockers : [] };
   };
 
   // The library says nothing about any family.
@@ -228,7 +232,13 @@ export function registerLessons({ route, OPERATOR }) {
   route('GET', '/api/operator/lessons/:lesson/:version', OPERATOR, async (c) => {
     const row = await lessonRow(c);
     if (!row) throw new HttpError(404, 'not_found');
-    return { lesson: await forOperator(c, row), sheet: row.sheet, files: (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: file.bytes })) };
+    // The format and the stories are the lesson file's own, read once here and used for the game too.
+    const json = await lessonJsonOf(shared(c.db), row);
+    const stories = json.format === 2 && Array.isArray(json.stories) ? json.stories.map((story) => ({ storyId: story.id, title: story.title })) : [];
+    return {
+      lesson: { ...(await forOperator(c, row, json)), format: json.format === 2 ? 2 : 1, stories },
+      sheet: row.sheet, files: (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: file.bytes })),
+    };
   });
 
   // A release names the exact files the operator read about. Four things are bound together: the
