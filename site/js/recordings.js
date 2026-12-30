@@ -150,7 +150,7 @@ function renderOpenedDetails(pack, opened, { lessonState, unlisted, locked, stor
   return h('div', { class: 'recording-details', 'data-pack': packKey(pack) }, arrivalLine, controls);
 }
 
-function renderPackItem(pack, { opened, lessonState, earlier, unlisted, locked, storyName, showStory, onOpen, onAction }) {
+function renderPackItem(pack, { opened, checking, lessonState, earlier, unlisted, locked, storyName, showStory, onOpen, onAction }) {
   const listened = pack.listenedBy && pack.listenedOn
     ? `Listened to by ${pack.listenedBy} on ${pack.listenedOn}`
     : 'Nobody has recorded listening to this. It cannot be released.';
@@ -175,12 +175,12 @@ function renderPackItem(pack, { opened, lessonState, earlier, unlisted, locked, 
     earlier && pack.identity ? h('p', { class: 'muted' }, `For earlier files: ${String(pack.identity).slice(0, 12)}…`) : null,
     h('p', { class: 'muted' }, `${plural(pack.clipCount, 'recording', 'recordings')} · ${listened}`),
     h('p', { class: 'muted' }, times.join(' · ')),
-    !opened ? h('p', { class: 'muted recording-unchecked' }, 'Not checked yet') : null),
+    !opened ? h('p', { class: 'muted recording-unchecked' }, checking ? 'Checking…' : 'Not checked yet') : null),
   h('div', { class: 'recording-controls' },
     h('button', {
       class: 'plain small recording-open',
       'aria-label': `${opened ? 'Check again' : 'Open'} ${desc}`,
-      disabled: locked,
+      disabled: locked || checking,
       onclick: (e) => onOpen(e.currentTarget, pack),
     }, opened ? 'Check again' : 'Open')),
   opened ? renderOpenedDetails(pack, opened, { lessonState, unlisted, locked, storyName, onAction }) : null);
@@ -229,8 +229,13 @@ export async function recordingsCard(lesson) {
   let summaries = [];
   let nextCursor = null;
   let openedMap = new Map();
+  let checkingSet = new Set();
   let openSeq = new Map();
   let gen = 0;
+  let pageSeq = 0;
+  let paging = false;
+  const spentCursors = new Set();
+  let firstReadOk = false;
   let inFlight = false;
   let unresolved = false;
 
@@ -266,6 +271,10 @@ export async function recordingsCard(lesson) {
 
   async function reloadAll(keepAlert = '') {
     const mine = ++gen;
+    pageSeq += 1;
+    paging = false;
+    spentCursors.clear();
+    checkingSet = new Set();
     openSeq = new Map();
     // Only fetch the first page on initial load/reload (<= 50 summaries); operator can page forward explicitly.
     const page = await api('GET', listUrl(lesson, null));
@@ -273,21 +282,25 @@ export async function recordingsCard(lesson) {
     summaries = Array.isArray(page?.packs) ? page.packs : [];
     nextCursor = typeof page?.next === 'string' && page.next ? page.next : null;
     openedMap = new Map();
+    firstReadOk = true;
     unresolved = false;
     status.textContent = keepAlert || '';
     draw();
     return true;
   }
 
-  async function loadMore(button) {
-    if (!nextCursor || isLocked()) return;
+  async function loadMore() {
+    if (!nextCursor || isLocked() || paging || spentCursors.has(nextCursor)) return;
     const cursor = nextCursor;
     const mine = gen;
+    const minePage = ++pageSeq;
+    paging = true;
     status.textContent = '';
-    button.disabled = true;
+    draw();
     try {
       const page = await api('GET', listUrl(lesson, cursor));
-      if (mine !== gen) return;
+      if (mine !== gen || minePage !== pageSeq || spentCursors.has(cursor)) return;
+      spentCursors.add(cursor);
       if (Array.isArray(page?.packs)) {
         const seen = new Set(summaries.map(packKey));
         for (const p of page.packs) {
@@ -299,27 +312,32 @@ export async function recordingsCard(lesson) {
         }
       }
       nextCursor = typeof page?.next === 'string' && page.next ? page.next : null;
+      paging = false;
       draw();
     } catch (err) {
-      if (isSuperseded(err) || mine !== gen) return;
+      if (isSuperseded(err) || mine !== gen || minePage !== pageSeq || spentCursors.has(cursor)) return;
       // Preserve loaded rows and cursor; use exact SPEC A.5 refusal wording.
+      paging = false;
       status.textContent = refusalText(err);
-    } finally {
-      button.disabled = isLocked();
+      draw();
     }
   }
 
-  async function openPack(button, pack) {
+  async function openPack(_button, pack) {
     if (isLocked()) return;
     const key = packKey(pack);
     const mineGen = gen;
     const seq = (openSeq.get(key) ?? 0) + 1;
     openSeq.set(key, seq);
+    // Invalidate any prior presence check immediately while Open / Check again is pending (and if it fails).
+    openedMap.delete(key);
+    checkingSet.add(key);
     status.textContent = '';
-    button.disabled = true;
+    draw();
     try {
       const res = await api('GET', onePackUrl(pack));
       if (mineGen !== gen || openSeq.get(key) !== seq) return;
+      checkingSet.delete(key);
       // Reconcile summary fields directly from the fresh pack returned by Open / Check again.
       if (res?.pack) {
         const idx = summaries.findIndex((s) => packKey(s) === key);
@@ -333,9 +351,10 @@ export async function recordingsCard(lesson) {
       draw();
     } catch (err) {
       if (isSuperseded(err) || mineGen !== gen || openSeq.get(key) !== seq) return;
+      checkingSet.delete(key);
+      openedMap.delete(key);
       const msg = refusalText(err);
       if (err instanceof ApiError && err.code === 'not_found') {
-        openedMap.delete(key);
         inFlight = true;
         draw();
         try {
@@ -350,9 +369,8 @@ export async function recordingsCard(lesson) {
         }
       } else {
         status.textContent = msg;
+        draw();
       }
-    } finally {
-      button.disabled = isLocked();
     }
   }
 
@@ -362,6 +380,9 @@ export async function recordingsCard(lesson) {
     // Immediately invalidate stale opened state and lock controls before sending the action.
     inFlight = true;
     gen += 1;
+    pageSeq += 1;
+    paging = false;
+    checkingSet = new Set();
     openSeq = new Map();
     openedMap = new Map();
     button.disabled = true;
@@ -425,6 +446,7 @@ export async function recordingsCard(lesson) {
         h('h4', { class: 'recording-story-heading' }, name),
         h('ul', { class: 'list' }, groupPacks.map((p) => renderPackItem(p, {
           opened: openedMap.get(packKey(p)) ?? null,
+          checking: checkingSet.has(packKey(p)),
           lessonState: lesson.state,
           earlier,
           unlisted,
@@ -442,7 +464,9 @@ export async function recordingsCard(lesson) {
     const currentStoryIds = new Set(stories.map((s) => s.storyId));
     const currentPacks = summaries.filter((p) => p.forThisIdentity);
     const earlierPacks = summaries.filter((p) => !p.forThisIdentity);
-    const emptyText = nextCursor ? 'No recording on this page' : 'No recording yet';
+    const emptyText = !firstReadOk
+      ? 'Could not check recordings yet'
+      : (nextCursor ? 'No recording on this page' : 'No recording yet');
     const locked = isLocked();
 
     const sections = [];
@@ -454,6 +478,7 @@ export async function recordingsCard(lesson) {
         groupPacks.length
           ? h('ul', { class: 'list' }, groupPacks.map((p) => renderPackItem(p, {
             opened: openedMap.get(packKey(p)) ?? null,
+            checking: checkingSet.has(packKey(p)),
             lessonState: lesson.state,
             earlier: false,
             unlisted: false,
@@ -483,9 +508,9 @@ export async function recordingsCard(lesson) {
       sections.push(h('p', {}, h('button', {
         class: 'plain small',
         id: 'recordings-load-more',
-        disabled: locked,
-        onclick: (e) => loadMore(e.currentTarget),
-      }, 'Load more recordings')));
+        disabled: locked || paging,
+        onclick: () => loadMore(),
+      }, paging ? 'Loading…' : 'Load more recordings')));
     }
 
     body.replaceChildren(...sections.filter(Boolean));

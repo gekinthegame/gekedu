@@ -578,3 +578,122 @@ test('REC-4: Load more uses exact A.5 refusal wording and preserves loaded rows 
   assert.equal(byClass(card, 'recording-pack').length, 2);
   assert.equal(byId(card, 'recordings-load-more'), null);
 });
+
+test('REC-1 v3: pending and failed Check again invalidate prior presence check and Release eligibility', async () => {
+  let resolveRecheck = null;
+  let mode = 'ok';
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?')) {
+      return { status: 200, json: { packs: [basePack({ revision: 1, clipCount: 1 })], importProblems: [] } };
+    }
+    if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
+      if (mode === 'ok') return { status: 200, json: { pack: basePack({ revision: 1, clipCount: 1 }), store: { available: true, missing: [], missingCount: 0 } } };
+      if (mode === 'hold') return new Promise((resolve) => { resolveRecheck = resolve; });
+      if (mode === 'fail503') return { status: 503, json: { error: 'unavailable' } };
+      return { status: 200, json: { pack: basePack({ revision: 1, clipCount: 1 }), store: { available: true, missing: ['c1'], missingCount: 1 } } };
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  const row = () => findOne(card, (n) => n.getAttribute?.('data-revision') === '1');
+  await byClass(row(), 'recording-open')[0].click();
+  assert.match(textOf(row()), /All 1 recording is here/);
+  assert.equal(byClass(row(), 'recording-release')[0].disabled, false);
+
+  // While Check again is pending -> old availability & Release are gone immediately
+  mode = 'hold';
+  const p = byClass(row(), 'recording-open')[0].click();
+  assert.equal(byClass(row(), 'recording-store-status').length, 0);
+  assert.equal(byClass(row(), 'recording-release').length, 0);
+  assert.match(textOf(row()), /Checking…/);
+  assert.equal(byClass(row(), 'recording-open')[0].disabled, true);
+  resolveRecheck({ status: 200, json: { pack: basePack({ revision: 1, clipCount: 1 }), store: { available: true, missing: ['c1'], missingCount: 1 } } });
+  await p;
+  assert.equal(byClass(row(), 'recording-release')[0].disabled, true);
+
+  // Re-open ok, then fail Check again with 503 -> old availability & Release cleared, retry via Open available
+  mode = 'ok';
+  await byClass(row(), 'recording-open')[0].click();
+  assert.equal(byClass(row(), 'recording-release')[0].disabled, false);
+  mode = 'fail503';
+  await byClass(row(), 'recording-open')[0].click();
+  assert.equal(byClass(row(), 'recording-store-status').length, 0);
+  assert.equal(byClass(row(), 'recording-release').length, 0);
+  assert.match(textOf(row()), /Not checked yet/);
+  assert.equal(byClass(row(), 'recording-open')[0].disabled, false);
+  assert.equal(textOf(byId(card, 'recordings-error')), 'That did not work. Look again, and try once more.');
+
+  // Retry succeeds cleanly and restores availability
+  mode = 'ok';
+  await byClass(row(), 'recording-open')[0].click();
+  assert.match(textOf(row()), /All 1 recording is here/);
+  assert.equal(byClass(row(), 'recording-release')[0].disabled, false);
+});
+
+test('REC-4 v3: paging lock survives Open redraw and prevents duplicate page-2 requests / stale rewind', async () => {
+  let resolveP2 = null;
+  let page2Hits = 0;
+  const page1Packs = Array.from({ length: 50 }, (_, i) => basePack({ revision: 101 - i }));
+  const page2Packs = Array.from({ length: 50 }, (_, i) => basePack({ revision: 51 - i }));
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?') && !url.includes('cursor=')) {
+      return { status: 200, json: { packs: page1Packs, importProblems: [], next: 'cur-2' } };
+    }
+    if (method === 'GET' && url.includes('cursor=cur-2')) {
+      page2Hits += 1;
+      return new Promise((resolve) => { resolveP2 = resolve; });
+    }
+    if (method === 'GET' && url.includes('cursor=cur-3')) {
+      return { status: 200, json: { packs: [basePack({ revision: 1 })], importProblems: [] } };
+    }
+    if (method === 'GET' && url.includes('/api/operator/story-packs/one?')) {
+      return { status: 200, json: { pack: basePack({ revision: 101 }), store: { available: true, missing: [], missingCount: 0 } } };
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  const p2Promise = byId(card, 'recordings-load-more').click();
+  assert.equal(byId(card, 'recordings-load-more').disabled, true);
+  // Open rev 101 triggers redraw while page 2 is still in flight -> Load more MUST stay disabled!
+  const rev101 = findOne(card, (n) => n.getAttribute?.('data-revision') === '101');
+  await byClass(rev101, 'recording-open')[0].click();
+  assert.equal(byId(card, 'recordings-load-more').disabled, true);
+  // Clicking disabled guard path does nothing
+  await byId(card, 'recordings-load-more').click();
+  assert.equal(page2Hits, 1);
+
+  resolveP2({ status: 200, json: { packs: page2Packs, importProblems: [], next: 'cur-3' } });
+  await p2Promise;
+  assert.equal(byClass(card, 'recording-pack').length, 100);
+  await byId(card, 'recordings-load-more').click();
+  assert.equal(byClass(card, 'recording-pack').length, 101);
+  assert.equal(byId(card, 'recordings-load-more'), null);
+  const s2 = findOne(card, (n) => n.getAttribute?.('data-story') === 's2' && (n.getAttribute?.('class') || '').includes('recording-story'));
+  assert.equal(textOf(byClass(s2, 'recording-empty')[0]), 'No recording yet');
+});
+
+test('SPEC A.4 v3: initial list GET failure shows unknown status (never No recording yet) and recovers via Refresh', async () => {
+  let failFirst = true;
+  mockHandler = async (url, method) => {
+    if (method === 'GET' && url.includes('/api/operator/story-packs?')) {
+      if (failFirst) return { status: 400, json: { error: 'invalid_request' } };
+      return { status: 200, json: { packs: [basePack({ revision: 1 })], importProblems: [] } };
+    }
+    return { status: 404, json: { error: 'not_found' } };
+  };
+
+  const card = await recordingsCard(f2Lesson());
+  const empties = byClass(card, 'recording-empty').map(textOf);
+  assert(empties.length >= 2 && empties.every((t) => !/No recording yet/i.test(t) && /Could not check/i.test(t)), `unexpected empty text: ${empties}`);
+  assert.equal(textOf(byId(card, 'recordings-error')), 'The page sent something this server did not accept. Load the page again.');
+  assert(byId(card, 'recordings-refresh'), 'expected Refresh button');
+
+  failFirst = false;
+  await byId(card, 'recordings-refresh').click();
+  assert.equal(byClass(card, 'recording-pack').length, 1);
+  const s2 = findOne(card, (n) => n.getAttribute?.('data-story') === 's2' && (n.getAttribute?.('class') || '').includes('recording-story'));
+  assert.equal(textOf(byClass(s2, 'recording-empty')[0]), 'No recording yet');
+  assert.equal(byId(card, 'recordings-refresh'), null);
+});
