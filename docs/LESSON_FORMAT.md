@@ -12,6 +12,8 @@ findings LF-P1 to LF-P5); section 9 lists what changed. Draft 4 answers the revi
 changes only section 3.8 rules 3 and 4 and check F8; section 10 lists it. The parent said directly "Yes" to
 writing these deliverables. Building any part needs the parent's word at that time.
 
+The Format 2 checker and reading sheet are under review. Section 3.10 records the story, teaching and voice pack contract for those tools.
+
 Sources: [NEW_PLAN.md](../NEW_PLAN.md) build order step 4; decisions D1, D13 to D17, D21 and
 D24 to D26 in [PLAN_DECISIONS.md](PLAN_DECISIONS.md); [WORKSHEET_DESIGN.md](WORKSHEET_DESIGN.md);
 [GAME_INTEGRATION_CONTRACT.md](GAME_INTEGRATION_CONTRACT.md) sections 2, 7, 9 and 11; the
@@ -175,7 +177,7 @@ its data rules, its description rule, and a **print verifier** (section 4).
    order changes the file, so it is a new lesson version with a new hash (F9) and may draw
    differently. Sittings already begun stay on the version they started with.
 5. **Checks do not reuse taught questions.** An identity used by a check may not be used by
-   the worksheet or by a game stage of the same lesson. The mastery check and the review may
+   the worksheet, a story or a game stage of the same lesson. The mastery check and the review may
    share a pool.
 6. **Retakes are not promised to be different.** A new sitting has a new seed, but a pool of
    10 asked 10 at a time gives the same questions. The reading sheet states, for each check,
@@ -188,9 +190,215 @@ written question or a written row that a reviewer can read.
 manifest hash. If absent, the lesson is a worksheet-and-check lesson. Adding the game later is
 a new lesson version.
 
-**3.10 Video.** One optional reference field that must be empty in this version. That is a
-placeholder only. The requirement that every lesson has a video (D13 to D16) is not met by
-it and waits on D14 and D15.
+**3.10 Story and cartoon.** The story lessons plan of December 28, 2026 supersedes
+the earlier video requirement in D13 to D16. Format 1 keeps its optional, empty
+`video` field. In Format 2 a narrated story teaches the Learn step. The optional
+`cartoon` field must be omitted or null until Phase 3 passes. A future cartoon
+runs 60 to 90 seconds and is always optional. Kokoro narration is prepared from
+approved scripts ahead of time. Nothing generates speech during a child's session.
+
+### Format 2 authoring and review
+
+Use a new version folder. Keep the earlier approved version intact. Set `format`
+to `2` in **both** `lesson.json` and `key.json`, with the same lesson ID and new
+version in each. Keep the other Format 1 requirements, including a pinned theme,
+answer rules, questions, worksheet, checks, game pins and print parity. Remove
+`video`. Add `stories`. The checker reads the exact theme manifest in
+`assets/themes/<themeId>/v<version>/theme.json`. Test exemptions cannot supply art.
+
+```sh
+npm run lesson:check -- <v3-folder> --draft-unheard
+npm run lesson:sheet -- <v3-folder> --draft-unheard
+npm run lesson:check -- <v3-folder> --release --voice-pack <external-pack-folder>
+```
+
+Both commands accept `--baseline <Format-1-folder>` for a source elsewhere
+(default sibling `v<version-1>`) and `--bundle <game-folder>`. Use exactly one
+audio mode for Format 2. From Node use `checkLesson(dir, { draftUnheard: true })`
+or `checkLesson(dir, { release: true, voicePack })`, with optional `baseline`
+and `bundle`. The default import path cannot silently accept an unheard draft.
+`--release` checks the files locally. It grants no permission to sign, upload,
+approve, publish or change a family's selected version.
+
+**Q1.** Keep the shortened teaching blocks for print and parent review. Count
+whitespace-separated words in `text`, each `items` entry, or `term` and `meaning`
+in goal, teach and worked. The total must be at most half the earlier Format 1
+count. There is no separate 100-word ceiling. Keep all three arrays. A worked
+example may sit in teach with `worked: []`. Update every student print page
+to match the new blocks. The parent guide still covers worksheet answers only.
+
+On the blocks that prepare the child, use `covers` to name worksheet identities
+(including extension), named check identities and check pool names. A family
+row uses `family/row`. Across blocks cover every item and group at least once.
+For worked number examples give `examples` as lists of numbers that appear in
+the block, including results. The checker also scans written addition and
+subtraction equalities. Use fresh examples. Compare the coverage links and the
+actual tasks, numbers, pictures and wording in the reading sheet. The checker
+can detect repeated prompts and matching number sets. It cannot certify that
+a paraphrase is fresh or that the explanation teaches the skill. Disclose
+unavoidable small fact echoes for review. A repeated full check task fails.
+
+```json
+{"id":"sample","kind":"step","text":"We put 35 and 26 together. 35 + 26 = 61.","examples":[[35,26,61]],"covers":["compare-add","gp1"]}
+```
+
+**S1 to S5, S8, S11 to S14 and S17.** A lesson has one to three stories
+with different short ids. Each has two to eight scenes in order. This example
+shows one story and its separate question. The asset names use the robots and
+inventors kit. Use the appropriate keys for each theme.
+
+```json
+{
+  "id": "gear-cart",
+  "title": "The cart",
+  "skill": "Find one more by adding a single object",
+  "namedIdea": "counting on",
+  "grownupTip": "Move a button onto the tray and say the next number together.",
+  "calmLine": {
+    "speaker": "narrator", "clip": "calm",
+    "text": "Take all the time you need. Now you can move things in the picture."
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "art": {"backdrop":"backdrop","layers":["guideIdle"],"description":"Two gears sit on the tray. One more rolls over."},
+      "narration": {"speaker":"guide","clip":"scene-1","text":"2 gears sit here. One rolls over. How many now?","spoken":"Two gears sit here. One rolls over. How many now?"},
+      "action": {"kind":"question","questionId":"story-gears"},
+      "miss": {
+        "art": {"backdrop":"backdrop","layers":["guideEncourage"],"description":"The new gear glows beside the tray."},
+        "narration": {"speaker":"guide","clip":"scene-1-hint","text":"Touch each gear once."},
+        "pictureAfterMiss": "The new gear glows.",
+        "pictureThatStays": "Keep the tray beside the new gear.",
+        "labels": ["Tray", "New gear"],
+        "childCanMove": "Slide the new gear onto the tray."
+      }
+    },
+    {
+      "id": "scene-2",
+      "art": {"backdrop":"backdrop","layers":["guideCelebrate"],"motion":"gentle-hop","description":"Three gears sit on the tray together."},
+      "narration": {"speaker":"guide","clip":"scene-2","text":"Three gears! You tried counting on."},
+      "action": {"kind":"continue","label":"Go to practice"}
+    }
+  ]
+}
+```
+
+```json
+{"id":"story-gears","type":"number-entry","prompt":"How many gears are on the tray now?","data":{"maxDigits":2}}
+```
+
+Put the question in `questions`. Only `key.json` holds its answer, here
+`"story-gears":{"answer":{"is":3},"explanation":"Two and one make three."}`
+inside `entries`. Every story has a question. Each scene has one action.
+`{"kind":"tap","label":"Call the cart"}` may precede a question. Never put two
+taps together. Only the final scene uses `continue` and it must do so.
+
+* Scene IDs are `scene-1` through `scene-N`. Clip IDs match them, with `-hint`
+  for a miss and `calm` for the shared cue. In a multi-story lesson prefix
+  **every clip** with the story ID and a dot, e.g. `gear-cart.scene-1-hint`.
+  The local scene ID stays `scene-1`. Use `narrator` or `guide`.
+* The caption is `narration.text`. An optional `spoken` records the exact
+  approved expansion for speech, including pronunciation changes. The caption
+  and spoken form are both part of the lesson identity. Each scene or hint
+  caption has at most 40 words. Each story has at most 250 main words,
+  excluding hints and the calm cue (Q6). The sheet also counts each scene
+  with its hint and flags combined counts above 40. A lone word or formatted
+  number cannot be a clip.
+* Save the named idea for the final narration in both forms. Match complete
+  words after Unicode, case, dash and space normalization. Keep adult terms
+  and standard codes out of child copy, including `pictureAfterMiss`,
+  `pictureThatStays` and `childCanMove` in retry help. `skill` and `grownupTip`
+  are adult text. Art uses theme asset keys. Optional `roll-in`, `roll-away`
+  and `gentle-hop` use the same static layers with motion off. Each description
+  needs at least 20 characters. Compare quantities, groupings and direction
+  against the picture and caption. A quantity mismatch is advisory. A1 and A2
+  flag possible answer cues and scenes without a clear quantity for review.
+
+**Q2, S9 and S10.** Practice questions are direct `number-entry` or `choose-one`
+items. Reserve them for the story. The checker compares normalized prompts
+with all worksheet, stage, bonus, mastery and review draws, expanding family
+rows and pools. Changing ids, punctuation or the order of alternatives does
+not make a task fresh. The parent sheet identifies where each question appears.
+
+**Q3.** Keep the question open until right. On miss one, play the hint over
+`pictureAfterMiss`. On miss two, replay it with `pictureThatStays` and `labels`, an array of short strings
+(null retains the picture's existing labels). On miss three, enable
+`childCanMove` and play `story.calmLine` once. On later misses keep the support
+and add no new line. The approved six caption and spoken pairs for
+`grade-2/math/m2-l04`, story `two-step` or `beeper-gear-dispatch`, use
+`"calmLine": null` and unlock the pieces silently. Never fill in the answer, auto-skip,
+lock, impose a wait, reorder or remove choices, show a try count, or use story
+tries for mastery. Keep **Hear it again** and **Go to the check** available
+throughout. From miss three offer **Take a break** and **Ask a grown-up**.
+The player and API handle this behavior, account save and resume of position
+and try counts, and family export and deletion (Q7). The checker validates
+the data they receive.
+
+**S18 and S19.** Mark independent reading with a teaching block such as
+`{"id":"bird","kind":"passage","text":"A small bird flew."}` and use
+`data-part="passage"` in print. A question or family may name that
+`passageId`. Never use it in a story question. A protected passage or any
+sentence of it in a clip, spoken override or option label fails. This includes
+sentences inside quotation marks or brackets. Decimal points stay inside a
+number. A sentence split across successive reachable clips is flagged for human
+review, checking captions and spoken forms separately.
+
+For K
+and Grade 1 require `choose-one` and add `optionPictures` on the question,
+an array of theme keys in `data.options` order. Each option still has `id`
+and `label`. Speak every complete label in the scene. The checker uses
+`spoken` when present and falls back to `text`. Arithmetic choices must be
+distinguishable by ear. For example, for `2 + 1` and `2 − 1`, “Is it two plus
+one or two minus one?” covers both. Saying only “two plus one” fails even if
+both choices are in the caption. Whole numbers can use English number words.
+Use “times” for `×` and “divided by” for `÷`. Check with a person that the
+child can choose, retry and finish without reading.
+
+### Narration packs and release checks
+
+**Q4, Q5, S6, S7, S15 and S16.** Leave the lesson folder at 40 files or
+fewer. No audio file or manifest goes inside. Its SHA-256 identity covers the
+authored lesson, key and print bytes. A separate pack pins that identity.
+One story uses `<pack>/narration-manifest.json`. For several stories, each
+uses `<pack>/<storyId>/narration-manifest.json`. Paths below are relative to
+the manifest directory.
+
+* Use `schema: 2`, `lessonId`, `version`, `identity` (lesson folder hash),
+  `storyId`, `engine: "kokoro"`, `defaultVoice`, `voices[]` and optional
+  `clipsPending`. For finished recordings include `kokoroVersion`,
+  `modelSha256`, `lexiconSha256` and `generatedOn`.
+* Each voice has a unique `voiceId`, unique `displayName`, `kokoroVoice`
+  and `clips[]`. Each finished voice requires positive integer `revision`,
+  positive `speed`, `listenedBy` and `listenedOn` covering the entire story
+  and hints. Dates use YYYY-MM-DD or UTC timestamps. Every submitted voice
+  must include the default or accompany it in the same manifest.
+* Every voice has exactly one clip per scene, hint and applicable calm cue.
+  Each clip has `id`, exact `script` matching `text` and exact `spokenText`
+  matching `spoken` (otherwise `text`). Optional `phoneticOverrides` record
+  word and spokenAs pairs already in those strings. Finished clips require
+  `scriptApprovedBy: "owner"`, `file: "audio/<voiceId>/<clipId>.mp3"`,
+  `sha256`, `bytes`, `durationMs`, `sampleRate`, `channels: 1` and the
+  external WAV `masterSha256`. Use plain files up to 1,000,000 bytes each.
+  No links, missing clips, extra files or unused clips. Limit each clip
+  to 30 seconds and each voice's story to five minutes including hints.
+* In `--draft-unheard` mode a pack may be absent. The result has
+  `clipsPending: true` and uses captions. Keep the 40 pinned English slots
+  (default `af_heart`), or `ef_dora` for Spanish. An optional draft manifest
+  lists every slot. It may use `voice: "OWNER_PENDING"` in place of a preset.
+  Omit or null out generation, recording, revision and listening fields.
+  A draft may reserve the corresponding MP3 or WAV filename. No actual media
+  belongs there. Time estimates use 2.5 spoken words per second.
+* The release check compares files, metadata, frame lengths, script pairs
+  and pins. The parent reading sheet includes each manifest digest and voice
+  review record. A person must listen to the recordings, check the external
+  masters and review phonics and Spanish with the owner. The operator signs
+  each voice revision separately. For the operator payload strip the story prefix from each clip id. The API prefixes the local clip id once with the story id in the media route. The signed-in API serves the approved
+  revision and digest with private, no-store caching. Neither signing nor
+  serving occurs in these commands.
+
+**S20.** A theme marked `requiresAccuracyReview` needs
+`accuracyReview: { reviewedBy, reviewedOn, manifestSha256 }` in the lesson,
+bound to the pinned theme manifest, before release checks can pass.
 
 **3.11 Not decided here.** Map and reward completion (D1), race time (D2), certificates
 (D19), the release system for game bundles, and how the on-device worksheet looks.
@@ -310,7 +518,7 @@ question.
 | LF-P5 several standards under one pass mark | 3.2 and F6: exactly one assessed standard per lesson; more is refused until its own rules are written |
 | Sections 3.2 and 3.5 disagreed about the first three worksheet sections | 3.3 and 3.7: they are teaching blocks; the last three are question lists |
 | Accessible position for a figure's point | 3.6 and section 4: a required description in words, verified on the print page |
-| Empty video field | 3.10 says it does not meet the video requirement |
+| Empty video field | The original placeholder is retained for Format 1. Section 3.10 records the later story decision. |
 | "Nothing approved" | The header separates D24 to D26 (decided) from building (not approved) |
 
 ## 10. What changed from draft 3 (answers to Codex's second review)

@@ -9,10 +9,11 @@ import { itemsOf } from './draws.mjs';
 import { isObject } from './shapes.mjs';
 import { SHAPE_RULES, TEST_EXEMPTION } from './rules-shape.mjs';
 import { MEANING_RULES, ANSWER_RULES } from './rules-meaning.mjs';
+import { checkStories } from './stories.mjs';
 import { PRINT_RULES } from './print.mjs';
 
 /** Names this set of rules. It changes whenever a rule changes what is accepted, so a draft accepted earlier is checked again. */
-export const CHECKER = 'gek-lesson-check/3';
+export const CHECKER = 'gek-lesson-check/5';
 /**
  * The fingerprint (SHA-256) of site/js/print-rules.js as CHECKER knows it. That file is what a
  * print page may hold, shared with the print screen; it is part of this set of rules. A test fails
@@ -83,12 +84,19 @@ export const JSON_RULES = [
   ['json-files', jsonFiles],
 ];
 
+// The story checks need expanded family rows. Run them before the common
+// duplicate check so a repeated assessment task names the protected draw.
+function prepareItems(ctx, report) {
+  ctx.items = itemsOf(ctx.lesson);
+  if (ctx.lesson.format === 2) checkStories(ctx, report);
+}
+
 /** What each tier may rely on is built just before it runs. */
 const TIERS = [
   { rules: FILE_RULES, before: () => {} },
   { rules: JSON_RULES, before: () => {} },
   { rules: SHAPE_RULES, before: () => {} },
-  { rules: MEANING_RULES, before: (ctx) => { ctx.items = itemsOf(ctx.lesson); } },
+  { rules: MEANING_RULES, before: prepareItems },
   { rules: ANSWER_RULES, before: () => {} },
   { rules: PRINT_RULES, before: (ctx) => { ctx.pages = pagesOf(ctx); } },
 ];
@@ -100,7 +108,7 @@ function pagesOf({ lesson, files }) {
 }
 
 function notesOf(ctx) {
-  const notes = [];
+  const notes = [...(ctx.storyNotes ?? [])];
   if (ctx.lesson.themeExempt === TEST_EXEMPTION) notes.push('This is a TEST lesson (themeExempt). The application will refuse to import it.');
   if (ctx.lesson.game !== null && !ctx.options.bundle) notes.push('The game bundle itself was not looked at: its item types and roles are the copies written in lesson.json. Give --bundle <folder> to hold them to the real manifest.');
   return notes;
@@ -108,18 +116,20 @@ function notesOf(ctx) {
 
 /**
  * @param {string} dir the folder of one lesson version
- * @param {{ standards?: Map<string, object>, bundle?: string }} [options]
+ * @param {{ standards?: Map<string, object>, bundle?: string, baseline?: string, voicePack?: string, draftUnheard?: boolean, release?: boolean }} [options]
  * @returns {{ problems: { rule: string, message: string }[], notes: string[], identity: string|null,
- *   lesson?: object, key?: object, items?: Map<string, object>, pages?: object[] }} `identity` and the
+ *   lesson?: object, key?: object, items?: Map<string, object>, pages?: object[], audio?: object, clipsPending?: boolean }} `identity` and the
  *   read lesson are given only when there are no problems
  */
 export function checkLesson(dir, options = {}) {
   const ctx = { dir, options, ...readFolder(dir), standards: options.standards ?? loadStandards() };
   const problems = [];
   for (const tier of TIERS) {
-    tier.before(ctx);
+    tier.before(ctx, (rule, message) => problems.push({ rule, message }));
+    if (problems.length) return { problems, notes: [], identity: null };
     for (const [rule, run] of tier.rules) run(ctx, (message) => problems.push({ rule, message }));
     if (problems.length > 0) return { problems, notes: [], identity: null };
   }
-  return { problems, notes: notesOf(ctx), identity: identityOf(ctx.files), lesson: ctx.lesson, key: ctx.key, items: ctx.items, pages: ctx.pages };
+  const result = { problems, notes: notesOf(ctx), identity: identityOf(ctx.files), lesson: ctx.lesson, key: ctx.key, items: ctx.items, pages: ctx.pages };
+  return ctx.audio ? { ...result, audio: ctx.audio, clipsPending: ctx.audio.clipsPending } : result;
 }
