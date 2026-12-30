@@ -232,12 +232,14 @@ export function registerLessons({ route, OPERATOR }) {
   route('GET', '/api/operator/lessons/:lesson/:version', OPERATOR, async (c) => {
     const row = await lessonRow(c);
     if (!row) throw new HttpError(404, 'not_found');
-    // The format and the stories are the lesson file's own, read once here and used for the game too.
-    const json = await lessonJsonOf(shared(c.db), row);
+    // One reading of the lesson's files serves everything here: the list of files, and the lesson's
+    // own file, which gives the format, the stories and the game.
+    const files = await filesOf(c, row);
+    const json = JSON.parse(new TextDecoder().decode(fromBase64(files.find((file) => file.path === 'lesson.json').content)));
     const stories = json.format === 2 && Array.isArray(json.stories) ? json.stories.map((story) => ({ storyId: story.id, title: story.title })) : [];
     return {
       lesson: { ...(await forOperator(c, row, json)), format: json.format === 2 ? 2 : 1, stories },
-      sheet: row.sheet, files: (await filesOf(c, row)).map((file) => ({ path: file.path, bytes: file.bytes })),
+      sheet: row.sheet, files: files.map((file) => ({ path: file.path, bytes: file.bytes })),
     };
   });
 

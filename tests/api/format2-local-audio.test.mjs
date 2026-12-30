@@ -435,6 +435,20 @@ test('F2-L9: the operator reads a lesson\'s change id, format and stories; the i
   const plain = ok(await old.desk.get(`/api/operator/lessons/${L}/1`)).lesson;
   assert.deepEqual([plain.format, plain.stories], [1, []]);
 
+  // One lesson's reading reads the lesson's files once, in either format (a lesson without a game here).
+  const readsFor = async (w, lessonId, version) => {
+    const calls = [];
+    const prepare = w.db.prepare.bind(w.db);
+    w.db.prepare = (sql) => { if (/\bfrom\s+library_lesson_file\b/i.test(sql)) calls.push(sql); return prepare(sql); };
+    try { return { detail: ok(await w.desk.get(`/api/operator/lessons/${lessonId}/${version}`)), calls }; } finally { w.db.prepare = prepare; }
+  };
+  for (const [w, format] of [[world, 2], [old, 1]]) {
+    const { detail, calls } = await readsFor(w, L, 1);
+    assert.equal(calls.length, 1, calls.join('\n'));
+    assert.deepEqual([detail.lesson.format, detail.lesson.hasGame, detail.files.filter((file) => file.path === 'lesson.json').length], [format, false, 1]);
+    assert.ok(detail.files.every((file) => Object.keys(file).join() === 'path,bytes'), 'a file is listed by path and size, without its content');
+  }
+
   // Nothing a parent or a child reads names it, by key or by value.
   const ids = rows(db, 'SELECT change_id FROM library_lesson').map((r) => r.change_id);
   const keysOf = (value) => (value && typeof value === 'object' ? [...(Array.isArray(value) ? [] : Object.keys(value)), ...Object.values(value).flatMap(keysOf)] : []);

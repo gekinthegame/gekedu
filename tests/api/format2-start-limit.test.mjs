@@ -68,11 +68,7 @@ async function mustFail(start, pattern) {
 test('F2-T2: a start that is ready after the limit fails at the limit; within it, it passes; one that never says ready fails at the limit; one that ends early is an early exit', async (t) => {
   const root = standIn(t);
   const lines = await logged(t, async () => {
-    const began = Date.now();
     await mustFail(runServer({ root, limitMs: 1000, env: { STAND_IN_DELAY_MS: '30000' } }), /server did not start in time \(1000 ms\)/);
-    const took = Date.now() - began;
-    // Generous on the far side: with every test file running, starting and stopping a process can itself take seconds.
-    assert.ok(took >= 1000 && took < 25000, `gave up after ${took} ms, at the limit and before the stand-in would have been ready`);
 
     const server = await runServer({ root, limitMs: 120000, env: { STAND_IN_DELAY_MS: '300' } });
     assert.equal(server.standIn, true);
@@ -88,6 +84,10 @@ test('F2-T2: a start that is ready after the limit fails at the limit; within it
     assert.ok(Number.isInteger(line.waitedMs) && line.waitedMs >= 0 && Number.isInteger(line.startMs) && line.startMs >= 0);
     assert.equal(line.pid, process.pid);
   }
+  // Measured from the start itself (the log's startMs), not from the call: with every test file running,
+  // a start first waits its turn, and that wait is not the limit's. Generous on the far side, since
+  // stopping a process on a busy computer can itself take seconds.
+  assert.ok(lines[0].startMs >= 1000 && lines[0].startMs < 25000, `gave up ${lines[0].startMs} ms into the start: at the limit, and before the stand-in would have been ready`);
   assert.ok(lines[3].startMs < 60000, 'an early exit is reported when it happens, not at the limit');
 });
 
