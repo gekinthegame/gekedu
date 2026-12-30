@@ -186,6 +186,16 @@ async function outOfDate(c, row, lesson, story) {
   return out;
 }
 
+/**
+ * The reply after a write to the child's place. If the write changed nothing because another request
+ * moved the child to a later time through in the moment between the check and the write, this request
+ * is out of date and is told so, like one that arrived after.
+ */
+async function afterWrite(c, row, lesson, story, play, wrote) {
+  if (wrote?.changes === 0 && (await placeOf(c, row, story.id)).round !== play) return outOfDate(c, row, lesson, story);
+  return placeForChild(c, row, lesson, story);
+}
+
 // One answer to the scene's question. Body: { tryId, sceneId, play, press, answer }.
 // `play` and `press` are the two values the scene was sent with. A press is counted only if both
 // are still the present ones, and that is checked inside the write: so each press is counted once
@@ -279,8 +289,9 @@ async function advance(c) {
   }
   const finishing = index === last ? 1 : 0;
   const next = finishing ? last : index + 1;
+  let wrote;
   try {
-    await c.q.run(
+    wrote = await c.q.run(
       `INSERT INTO story_progress (family_id, child_id, lesson_id, version, sha256, story_id, round, scene_index, done, times_finished, finished_at, started_at, updated_at)
          VALUES (@family, @child, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (child_id, lesson_id, version, story_id) DO UPDATE SET
@@ -289,7 +300,7 @@ async function advance(c) {
          WHERE scene_index = ? AND round = ? AND done = 0`,
       row.lesson_id, row.version, row.sha256, story.id, next, finishing, finishing, finishing ? c.now : null, c.now, c.now, index, place.round);
   } catch (err) { stopped(err); }
-  return placeForChild(c, row, lesson, story);
+  return afterWrite(c, row, lesson, story, play, wrote);
 }
 
 // Hear a finished story again from its first scene. Its questions are asked again; the counts stay.
@@ -299,11 +310,12 @@ async function again(c) {
   const play = namedPlay(c);
   // From an earlier time through (or this press already landed): told how things are, and nothing is said.
   if (play !== (await placeOf(c, row, story.id)).round) return outOfDate(c, row, lesson, story);
+  let wrote;
   try {
     // Only for the time through the page finished: the same press arriving again starts nothing new.
-    await c.q.run(`UPDATE story_progress SET round = round + 1, scene_index = 0, done = 0, updated_at = ? WHERE ${WHERE_STORY} AND done = 1 AND round = ?`, c.now, row.lesson_id, row.version, story.id, play);
+    wrote = await c.q.run(`UPDATE story_progress SET round = round + 1, scene_index = 0, done = 0, updated_at = ? WHERE ${WHERE_STORY} AND done = 1 AND round = ?`, c.now, row.lesson_id, row.version, story.id, play);
   } catch (err) { stopped(err); }
-  return placeForChild(c, row, lesson, story);
+  return afterWrite(c, row, lesson, story, play, wrote);
 }
 
 // ---- the parent ----

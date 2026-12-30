@@ -488,3 +488,73 @@ test('F2-S15: the help a lesson writes for a miss reaches the child at its level
   assert.deepEqual(gears.scenes[2].action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
   void n3; void a3;
 });
+
+/**
+ * Hold the first database write whose statement matches, until `release` is called: a slow write in
+ * one tab, while another tab's request gets in first. `changes` lists what each such write changed.
+ */
+function holdFirstWrite(db, matches) {
+  const prepare = db.prepare;
+  const changes = [];
+  let reached; let release; let first = true;
+  const paused = new Promise((resolve) => { reached = resolve; });
+  const hold = new Promise((resolve) => { release = resolve; });
+  db.prepare = function held(sql) {
+    const stmt = prepare.call(this, sql);
+    if (!matches.test(sql)) return stmt;
+    const bind = stmt.bind.bind(stmt);
+    stmt.bind = (...args) => {
+      const bound = bind(...args);
+      const run = bound.run.bind(bound);
+      bound.run = async () => {
+        if (first) { first = false; reached(); await hold; }
+        const out = await run();
+        changes.push(out.meta.changes);
+        return out;
+      };
+      return bound;
+    };
+    return stmt;
+  };
+  // If no such write is ever made the test fails; it does not wait for ever.
+  const inTime = Promise.race([paused, new Promise((_, reject) => { setTimeout(() => reject(new Error('the write to hold was never made')), 5000).unref(); })]);
+  return { paused: inTime, release, changes, restore: () => { db.prepare = prepare; } };
+}
+const flags = (r) => [r.stale ?? false, r.saved ?? null, r.result ?? null, r.scene.help?.say ?? null];
+
+test('F2-S19: of two "again" presses that overlap, one starts the story again and the other is told it is out of date, as if it had come after', async () => {
+  for (const goOn of [false, true]) {
+    const { db, a } = await storyWorld();
+    await finishGears(a);
+    const gate = holdFirstWrite(db, /UPDATE story_progress SET round = round \+ 1/);
+    try {
+      const slow = again(a, 'gears', 1);
+      await gate.paused;
+      const fast = ok(await again(a, 'gears', 1));
+      assert.deepEqual([fast.play, fast.scene.id, fast.stale ?? false], [2, 'scene-1', false]);
+      if (goOn) { ok(await next(a, 'scene-1')); ok(await answer(a, 'scene-2', WRONG['scene-2'])); }
+      const before = [ok(await scene(a)), places(db), tries(db)];
+      gate.release();
+      const lost = ok(await slow);
+      assert.deepEqual(gate.changes, [1, 0]);
+      assert.deepEqual([ok(await scene(a)), places(db), tries(db)], before, 'the losing press changed nothing');
+      assert.deepEqual([lost.play, lost.scene.id], [2, goOn ? 'scene-2' : 'scene-1']);
+      assert.deepEqual(flags(lost), goOn ? [true, false, 'not-yet', null] : [true, false, null, null]);
+      assert.deepEqual(flags(lost), flags(ok(await again(a, 'gears', 1))), 'the same as that press arriving later');
+    } finally { gate.release(); gate.restore(); }
+  }
+});
+
+test('F2-S20: of two of the same "next" that overlap, the child moves once, and neither reply is out of date', async () => {
+  const { db, a } = await storyWorld();
+  const gate = holdFirstWrite(db, /INSERT INTO story_progress/);
+  try {
+    const slow = next(a, 'scene-1', 'gears', 1);
+    await gate.paused;
+    assert.equal(ok(await next(a, 'scene-1', 'gears', 1)).scene.id, 'scene-2');
+    gate.release();
+    const same = ok(await slow);
+    assert.deepEqual([gate.changes, same.play, same.scene.id, same.stale ?? false, 'saved' in same], [[1, 0], 1, 'scene-2', false, false]);
+    assert.deepEqual(places(db).map((p) => [p.round, p.scene_index]), [[1, 1]]);
+  } finally { gate.release(); gate.restore(); }
+});
