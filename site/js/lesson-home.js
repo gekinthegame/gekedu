@@ -8,7 +8,7 @@ import { hush } from './lesson-pictures.js';
 import { STAGE_NAME, uuid, waitingNote, queueNotes, runSession, quietly } from './lesson-session.js';
 import { worksheetScreen } from './worksheet.js';
 import { printScreen } from './print-view.js';
-import { fetchLessonStories, openStoryLesson, openLessonCheckScreen } from './story-player.js';
+import { fetchLessonStories, openStoryLesson } from './story-player.js';
 
 const NOT_SIGNED_OUT = 'Signing out did not work: the server cannot be reached and this computer cannot remember it. Close this window, and tell your grown-up.';
 let leaving = null;   // the "I'm done" under way: a function that says whether this page still waits for it
@@ -292,10 +292,7 @@ function worksheetCard(render, error, sheet) {
           supersede();
           return act(e.currentTarget, error, () => openStoryLesson(sheet, render, {
             listData: data,
-            onGoToCheck: () => openLessonCheckScreen(sheet, render, {
-              startWork: (btn, errEl, lesson, stage, sessionId) => act(btn, errEl, () => startWork({ render, error: errEl }, lesson, stage, sessionId)),
-              onOpenWorksheet: () => worksheetScreen(render, sheet),
-            }),
+            onGoToCheck: () => act(null, error, () => worksheetScreen(render, sheet)),
           }));
         },
       }, data.stories.length === 1 ? 'Open story' : `Open stories (${data.stories.length})`));

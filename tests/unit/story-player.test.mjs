@@ -53,6 +53,11 @@ class FakeElement extends FakeNode {
     this.playCalls = 0;
     this.pauseCalls = 0;
     this.playReject = false;
+    this.focusCalls = 0;
+  }
+  focus() {
+    this.focusCalls += 1;
+    if (globalThis.document) globalThis.document.activeElement = this;
   }
   setAttribute(name, value) {
     const str = String(value);
@@ -1012,7 +1017,7 @@ test('Chad #4839 regressions: voice persists across actions, out-of-order switch
   }
 });
 
-test('Chad #4839 regressions: ordered art layers with repeats, accessible piece/spot tray, and direct Go to the check routing', async () => {
+test('Chad #4839/#4863 regressions: ordered art layers with repeats, accessible multi-capacity bins with focus, Option B text-only cues, and worksheet check route', async () => {
   const payload = sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Move two cards into the two spots.' } });
   payload.scene.art.layers = ['counterToken', 'counterToken', 'badge'];
   let exits = 0;
@@ -1024,12 +1029,10 @@ test('Chad #4839 regressions: ordered art layers with repeats, accessible piece/
       ok: true,
       headers: { get: () => 'family01.student1' },
       json: async () => ({
-        lessons: [{
-          lessonId: payload.lessonId,
-          version: payload.version,
-          packId: 'p1',
-          check: { kind: 'mastery', action: 'start', triesLeft: 2 },
-        }],
+        lessonId: payload.lessonId,
+        version: payload.version,
+        title: 'Meet the Parts',
+        sections: [{ id: 's1', items: [{ id: 'q1' }, { id: 'q2' }] }],
       }),
     };
   };
@@ -1045,34 +1048,123 @@ test('Chad #4839 regressions: ordered art layers with repeats, accessible piece/
       'themes/robots-and-inventors/v1/guide-encourage.png',
     ], 'renders every ordered art layer including repeats');
 
-    // Exact two cards & two spots (not 5 generic Piece buttons) with accessible move & return.
+    // Exact two cards & two spots with focus restoration on select -> spot, place -> next piece, return -> piece.
     const pieces = boot.appEl.querySelectorAll('.story-token');
     assert.deepEqual(pieces.map((b) => b.textContent), ['Card 1', 'Card 2']);
     pieces[0].click();
     assert.equal(boot.appEl.querySelector('.story-token').getAttribute('aria-pressed'), 'true');
+    assert.equal(boot.doc.activeElement.getAttribute('data-spot-id'), 'spot-1', 'selecting piece focuses first open spot');
     boot.appEl.querySelectorAll('.story-spot-btn')[1].click();
     assert.ok(boot.appEl.querySelector('#story-movable-status').textContent.includes('Placed Card 1 in Spot 2'));
+    assert.equal(boot.doc.activeElement.getAttribute('data-piece-id'), 'piece-2', 'placing piece focuses next unplaced piece');
     const placedBtn = boot.appEl.querySelectorAll('.story-token').find((b) => b.getAttribute('data-placed-spot') === 'spot-2');
     assert.ok(placedBtn, 'piece visibly moved into destination spot');
     placedBtn.click();
     assert.ok(boot.appEl.querySelector('#story-movable-status').textContent.includes('Returned Card 1 from Spot 2'));
+    assert.equal(boot.doc.activeElement.getAttribute('data-piece-id'), 'piece-1', 'returning piece focuses returned piece');
 
-    // Go to the check routes to this lesson's check screen without calling generic render or spending an attempt.
+    // Go to the check routes to this lesson version's own worksheet endpoint (never /today, /sessions, /tries, or generic render).
     boot.appEl.querySelector('#story-go-check').click();
     await flushMicrotasks();
     assert.equal(exits, 0, 'Go to the check does not route to generic lesson list');
     assert.ok(boot.appEl.querySelector('#story-check-screen'));
-    assert.ok(boot.appEl.querySelector('#story-check-start'));
-    assert.ok(boot.appEl.textContent.includes('2 more times today'));
-    assert.equal(apiCalls.some((u) => u.includes('/sessions')), false, 'does not spend an attempt automatically');
+    assert.ok(boot.appEl.textContent.includes('2 questions in this lesson.'));
+    assert.ok(apiCalls.some((u) => u.includes(`/api/student/worksheets/${payload.lessonId}/${payload.version}`)));
+    assert.equal(apiCalls.some((u) => u.includes('/today') || u.includes('/sessions') || u.includes('/tries')), false);
     p.destroy();
 
-    // Text-only movable cue with no explicit count or layers renders zero fabricated buttons.
-    const pText = playerMod.createStoryPlayer(sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Slide the marker along the picture.' } }));
-    assert.equal(boot.appEl.querySelectorAll('.story-token').length, 0);
-    assert.ok(boot.appEl.textContent.includes('Slide the marker along the picture.'));
-    pText.destroy();
+    // Multi-capacity bins: "Move four counters into two bins." places ALL 4 counters without stalling after 2.
+    const pBins = playerMod.createStoryPlayer(sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Move four counters into two bins.' } }));
+    assert.equal(boot.appEl.querySelectorAll('.story-token').length, 4);
+    for (let i = 0; i < 4; i += 1) {
+      const nextToken = boot.appEl.querySelector('.story-movable-tray').querySelectorAll('.story-token')[0];
+      assert.ok(nextToken, `counter ${i + 1} still in tray`);
+      nextToken.click();
+      const bins = boot.appEl.querySelectorAll('.story-spot-btn');
+      assert.ok(bins.length === 2, 'both bins stay open as multi-capacity destinations');
+      bins[i % 2].click();
+    }
+    assert.equal(boot.appEl.querySelector('.story-movable-tray').querySelectorAll('.story-token').length, 0, 'all 4 counters placed');
+    assert.equal(boot.appEl.querySelector('.story-movable-board').querySelectorAll('.story-token').length, 4, 'all 4 counters visible in bins');
+    assert.equal(boot.doc.activeElement.getAttribute('data-piece-id'), 'piece-4', 'final placement focuses placed piece');
+    pBins.destroy();
+
+    // Option B (Ace #4921): unstructured text-only cues with guide-only art render guidance only (zero fabricated buttons).
+    for (const cue of ['Slide gears onto the tray.', 'the bars, to line them up.', 'Slide the marker along the picture.']) {
+      const pText = playerMod.createStoryPlayer(sampleChoiceScene({
+        help: { level: 3, canMove: true, movable: cue, art: { backdrop: 'backdrop', layers: ['guideEncourage'], description: 'Guide only.' } },
+      }));
+      assert.equal(boot.appEl.querySelectorAll('.story-token').length, 0, cue);
+      assert.ok(boot.appEl.textContent.includes(cue), cue);
+      pText.destroy();
+    }
   } finally {
     globalThis.fetch = savedFetch;
   }
+});
+
+test('Chad #4863 3a regression: late rejection of earlier voice play() leaves newer voice blob alive and Pause enabled', async () => {
+  const identity = await import('../../site/js/identity.js');
+  const actor = 'family01.student1';
+  identity.setIdentity({ family: 'family01', child: 'student1' });
+  const env = createFakeEnv();
+  const audioEnv = createFakeAudioEnv();
+  const pendingPlays = [];
+  let audioCreated = 0;
+  const origCreate = env.doc.createElement;
+  env.doc.createElement = (tag) => {
+    const el = origCreate(tag);
+    if (String(tag).toLowerCase() === 'audio') {
+      audioCreated += 1;
+      el.play = () => {
+        el.playCalls += 1;
+        return new Promise((resolve, reject) => pendingPlays.push({ resolve, reject }));
+      };
+    }
+    return el;
+  };
+  const clip1 = '/api/student/story-media/l1/v1/abc/af_heart/r1/s2.main.1111.mp3';
+  const clip2 = '/api/student/story-media/l1/v1/abc/am_adam/r1/s2.main.2222.mp3';
+  const initial = sampleChoiceScene({ clipsPending: false, clipUrl: clip1 });
+  const p = playerMod.createStoryPlayer(initial, {
+    doc: env.doc,
+    win: env.win,
+    storage: env.storage,
+    urlApi: audioEnv.urlApi,
+    voices: [{ voiceId: 'af_heart', displayName: 'Heart' }, { voiceId: 'am_adam', displayName: 'Adam' }],
+    fetch: async () => audioEnv.makeResponse({ actor }),
+    transport: {
+      getScene: async (_l, _v, _s, voiceId) => ({
+        ...initial,
+        voiceId,
+        scene: { ...initial.scene, narration: { ...initial.scene.narration, clipUrl: clip2 } },
+      }),
+      answer: async () => initial,
+      next: async () => initial,
+      again: async () => initial,
+      resolveClip: (c) => (c ? `https://api.gekedu.com${c}` : null),
+    },
+  });
+  await flushMicrotasks();
+  assert.equal(audioCreated, 1);
+  assert.equal(pendingPlays.length, 1);
+
+  // Switch voice while first play() promise is still pending; let second voice succeed.
+  await p.switchVoice('am_adam');
+  await flushMicrotasks();
+  assert.equal(pendingPlays.length, 2);
+  pendingPlays[1].resolve();
+  await flushMicrotasks();
+  assert.equal(audioEnv.created.length, 2);
+  assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1']);
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, false);
+
+  // Late rejection of the first play() promise must NOT revoke voice 2 or disable Pause.
+  pendingPlays[0].reject(new Error('interrupted by new load'));
+  await flushMicrotasks();
+  assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1'], 'newer voice blob stays alive');
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, false, 'Pause stays enabled for active voice');
+  assert.equal(boot.appEl.querySelector('#story-audio-status').textContent, '', 'active voice status stays clear');
+  p.destroy();
+  assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1', 'blob:gek-test-2']);
 });

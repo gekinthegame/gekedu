@@ -289,11 +289,12 @@ const roleLabel = (role) => {
   return id.split('-').map(titleCase).join(' ');
 };
 const GUIDE_OR_BG_ROLES = new Set(['backdrop', 'cardBanner', 'guideIdle', 'guideEncourage', 'guideCelebrate']);
+const CONTAINER_NOUN = /^(?:bins?|box(?:es)?|trays?|columns?|circles?|groups?|baskets?|bags?|jars?|cups?|buckets?|piles?|sides?)$/i;
 
 /**
  * Derive honest movable pieces and destination spots from structured fields, explicit cue counts,
  * or non-guide `art.layers`. Returns null when the cue is text-only with no explicit piece count,
- * so the UI never fabricates unrelated generic buttons.
+ * so the UI never fabricates unrelated generic buttons (Ace #4921 Option B).
  */
 export function deriveMovableModel(help) {
   if (!help) return null;
@@ -304,12 +305,17 @@ export function deriveMovableModel(help) {
         : { id: String(item.id ?? `piece-${i + 1}`), label: String(item.label ?? `Piece ${i + 1}`) }
     ));
     const spots = Array.isArray(help.spots) && help.spots.length > 0
-      ? help.spots.map((spot, i) => (
-        typeof spot === 'string'
-          ? { id: `spot-${i + 1}`, label: spot }
-          : { id: String(spot.id ?? `spot-${i + 1}`), label: String(spot.label ?? `Spot ${i + 1}`) }
-      ))
-      : pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}` }));
+      ? help.spots.map((spot, i) => {
+        if (typeof spot === 'string') return { id: `spot-${i + 1}`, label: spot, capacity: pieces.length > help.spots.length || CONTAINER_NOUN.test(spot) ? pieces.length : 1 };
+        const rawCap = Number(spot.capacity);
+        const defaultCap = pieces.length > help.spots.length || CONTAINER_NOUN.test(String(spot.label ?? '')) ? pieces.length : 1;
+        return {
+          id: String(spot.id ?? `spot-${i + 1}`),
+          label: String(spot.label ?? `Spot ${i + 1}`),
+          capacity: Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : defaultCap,
+        };
+      })
+      : pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}`, capacity: 1 }));
     return { pieces, spots };
   }
   const text = typeof help.movable === 'string' ? help.movable : '';
@@ -322,7 +328,8 @@ export function deriveMovableModel(help) {
       const spotMatch = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+(spots?|slots?|box(?:es)?|bins?|spaces?|places?|circles?|trays?|columns?)\b/i.exec(text);
       const spotCount = spotMatch ? (parseCount(spotMatch[1]) ?? count) : count;
       const spotNoun = spotMatch ? titleCase(singularize(spotMatch[2])) : 'Spot';
-      const spots = Array.from({ length: spotCount }, (_, i) => ({ id: `spot-${i + 1}`, label: `${spotNoun} ${i + 1}` }));
+      const capacity = spotCount < count || CONTAINER_NOUN.test(spotNoun) ? count : 1;
+      const spots = Array.from({ length: spotCount }, (_, i) => ({ id: `spot-${i + 1}`, label: `${spotNoun} ${i + 1}`, capacity }));
       return { pieces, spots };
     }
   }
@@ -339,7 +346,7 @@ export function deriveMovableModel(help) {
       const suffix = counts.get(r) > 1 ? ` ${next}` : '';
       return { id: `layer-${i + 1}`, label: `${roleLabel(r)}${suffix}` };
     });
-    const spots = pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}` }));
+    const spots = pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}`, capacity: 1 }));
     return { pieces, spots };
   }
   return null;
@@ -374,7 +381,10 @@ function buildMovableTray(help, doc) {
   const spotMap = new Map(model.spots.map((s) => [s.id, s]));
 
   const announce = (msg) => { status.textContent = msg; };
-  const redraw = () => {
+  const redraw = (focusTarget = null) => {
+    const trayBtns = new Map();
+    const placedBtns = new Map();
+    const openSpotBtns = [];
     const trayNodes = [];
     for (const p of model.pieces) {
       if (placed.has(p.id)) continue;
@@ -388,8 +398,9 @@ function buildMovableTray(help, doc) {
       btn.addEventListener('click', () => {
         selectedPieceId = selectedPieceId === p.id ? null : p.id;
         announce(selectedPieceId ? `Selected ${p.label}. Pick a spot to place it.` : `Unselected ${p.label}.`);
-        redraw();
+        redraw(selectedPieceId ? { type: 'first-spot' } : { type: 'piece', id: p.id });
       });
+      trayBtns.set(p.id, btn);
       trayNodes.push(btn);
     }
     tray.replaceChildren(...trayNodes);
@@ -400,52 +411,67 @@ function buildMovableTray(help, doc) {
       box.setAttribute('class', 'story-movable-spot');
       box.setAttribute('data-spot-id', s.id);
       if (box.dataset) box.dataset.spotId = s.id;
-      const holder = [...placed.entries()].find(([, spotId]) => spotId === s.id);
-      if (holder) {
+      const holders = model.pieces.filter((p) => placed.get(p.id) === s.id);
+      const capacity = Number.isInteger(s.capacity) && s.capacity >= 1 ? s.capacity : 1;
+      if (holders.length > 0) {
         box.classList.add('has-piece');
-        const piece = pieceMap.get(holder[0]);
         const lbl = doc.createElement('span');
         lbl.setAttribute('class', 'story-movable-spot-label');
         lbl.textContent = s.label;
-        const placedBtn = doc.createElement('button');
-        placedBtn.setAttribute('type', 'button');
-        placedBtn.setAttribute('class', 'plain story-token');
-        placedBtn.setAttribute('data-piece-id', piece.id);
-        placedBtn.setAttribute('data-placed-spot', s.id);
-        if (placedBtn.dataset) { placedBtn.dataset.pieceId = piece.id; placedBtn.dataset.placedSpot = s.id; }
-        placedBtn.setAttribute('aria-label', `${piece.label} in ${s.label}. Activate to put back.`);
-        placedBtn.textContent = piece.label;
-        placedBtn.addEventListener('click', () => {
-          placed.delete(piece.id);
-          selectedPieceId = piece.id;
-          announce(`Returned ${piece.label} from ${s.label}.`);
-          redraw();
-        });
-        box.append(lbl, placedBtn);
-      } else {
+        box.append(lbl);
+        for (const piece of holders) {
+          const placedBtn = doc.createElement('button');
+          placedBtn.setAttribute('type', 'button');
+          placedBtn.setAttribute('class', 'plain story-token');
+          placedBtn.setAttribute('data-piece-id', piece.id);
+          placedBtn.setAttribute('data-placed-spot', s.id);
+          if (placedBtn.dataset) { placedBtn.dataset.pieceId = piece.id; placedBtn.dataset.placedSpot = s.id; }
+          placedBtn.setAttribute('aria-label', `${piece.label} in ${s.label}. Activate to put back.`);
+          placedBtn.textContent = piece.label;
+          placedBtn.addEventListener('click', () => {
+            placed.delete(piece.id);
+            selectedPieceId = piece.id;
+            announce(`Returned ${piece.label} from ${s.label}.`);
+            redraw({ type: 'piece', id: piece.id });
+          });
+          placedBtns.set(piece.id, placedBtn);
+          box.append(placedBtn);
+        }
+      }
+      if (holders.length < capacity) {
         const spotBtn = doc.createElement('button');
         spotBtn.setAttribute('type', 'button');
         spotBtn.setAttribute('class', 'plain story-spot-btn');
         spotBtn.setAttribute('data-spot-id', s.id);
         if (spotBtn.dataset) spotBtn.dataset.spotId = s.id;
-        spotBtn.setAttribute('aria-label', selectedPieceId ? `Place ${pieceMap.get(selectedPieceId).label} in ${s.label}` : `${s.label} (empty)`);
-        spotBtn.textContent = s.label;
+        const countNote = holders.length > 0 ? ` (${holders.length} here)` : '';
+        spotBtn.setAttribute('aria-label', selectedPieceId
+          ? `Place ${pieceMap.get(selectedPieceId).label} in ${s.label}${countNote}`
+          : `${s.label}${holders.length > 0 ? countNote : ' (empty)'}`);
+        spotBtn.textContent = holders.length > 0 ? `Add to ${s.label}` : s.label;
         spotBtn.addEventListener('click', () => {
           if (!selectedPieceId) {
             announce(`Pick a piece first, then choose ${s.label}.`);
             return;
           }
-          placed.set(selectedPieceId, s.id);
-          const moved = pieceMap.get(selectedPieceId);
+          const movedId = selectedPieceId;
+          placed.set(movedId, s.id);
+          const moved = pieceMap.get(movedId);
           selectedPieceId = null;
           announce(`Placed ${moved.label} in ${spotMap.get(s.id).label}.`);
-          redraw();
+          const nextPiece = model.pieces.find((p) => !placed.has(p.id));
+          redraw(nextPiece ? { type: 'piece', id: nextPiece.id } : { type: 'placed', id: movedId });
         });
+        openSpotBtns.push(spotBtn);
         box.append(spotBtn);
       }
       spotNodes.push(box);
     }
     board.replaceChildren(...spotNodes);
+
+    if (focusTarget?.type === 'piece') trayBtns.get(focusTarget.id)?.focus?.();
+    else if (focusTarget?.type === 'placed') placedBtns.get(focusTarget.id)?.focus?.();
+    else if (focusTarget?.type === 'first-spot') openSpotBtns[0]?.focus?.();
   };
 
   redraw();
@@ -560,9 +586,13 @@ export function createStoryPlayer(initialPayload, options = {}) {
       audioEl.setAttribute('preload', 'none');
       // Plays local blob: URLs only (media-src blob:, Ace #4820 Option B); never set crossorigin.
       audioEl.addEventListener('error', () => {
+        if (destroyed || !activeBlobUrl) return;
+        if (audioEl.getAttribute('data-clip-seq') !== String(audioSeq)) return;
         fallBackToCaptions();
       });
       audioEl.addEventListener('ended', () => {
+        if (destroyed || !activeBlobUrl) return;
+        if (audioEl.getAttribute('data-clip-seq') !== String(audioSeq)) return;
         isPaused = false;
         syncPauseButton();
       });
@@ -598,17 +628,21 @@ export function createStoryPlayer(initialPayload, options = {}) {
     syncPauseButton();
   }
 
-  async function startPlayback(audio) {
+  async function startPlayback(audio, mySeq = audioSeq, myBlobUrl = activeBlobUrl) {
+    const stillActive = () => !destroyed && mySeq === audioSeq && Boolean(myBlobUrl) && myBlobUrl === activeBlobUrl;
     try {
       const p = audio.play?.();
       if (p && typeof p.then === 'function') {
         await p;
       }
+      // Drop stale play() resolutions after a voice, scene, or replay switch (#4863 3a).
+      if (!stillActive()) return false;
       isPaused = false;
       syncPauseButton();
       return true;
     } catch {
-      if (!destroyed) fallBackToCaptions();
+      if (!stillActive()) return false;
+      fallBackToCaptions();
       return false;
     }
   }
@@ -618,7 +652,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
     if (isPaused) {
       isPaused = false;
       syncPauseButton();
-      startPlayback(audioEl);
+      startPlayback(audioEl, audioSeq, activeBlobUrl);
       return true;
     }
     try { audioEl.pause?.(); } catch { /* ignore */ }
@@ -655,10 +689,12 @@ export function createStoryPlayer(initialPayload, options = {}) {
     }
     // Replay of the already-fetched active clip rewinds and plays without re-fetching.
     if (replay && activeBlobUrl && activeClipKey === url && audioEl) {
+      audioSeq += 1;
+      audioEl.setAttribute('data-clip-seq', String(audioSeq));
       try { audioEl.currentTime = 0; } catch { /* ignore */ }
       audioStatus = '';
       syncAudioNote();
-      return startPlayback(audioEl);
+      return startPlayback(audioEl, audioSeq, activeBlobUrl);
     }
 
     stopAudio({ revoke: true });
@@ -729,9 +765,10 @@ export function createStoryPlayer(initialPayload, options = {}) {
     syncAudioNote();
     syncCaptionsVisibility();
     syncWordsButton();
+    audio.setAttribute('data-clip-seq', String(seq));
     audio.setAttribute('src', objectUrl);
     if ('src' in audio) audio.src = objectUrl;
-    return startPlayback(audio);
+    return startPlayback(audio, seq, objectUrl);
   }
 
   function formatAudioStatus() {
@@ -1434,84 +1471,50 @@ export async function fetchLessonStories(lessonId, version) {
 }
 
 /**
- * Route "Go to the check" directly to this lesson's eligible check/review state (start, resume,
- * or wait) without spending an attempt automatically or crediting mastery by leaving the story.
+ * Route "Go to the check" directly to this lesson version's own worksheet screen
+ * (`GET /api/student/worksheets/:lesson/:version`, Ace #4921 Item 5 / Claude #4870).
+ * Format 2 lessons have no `/api/student/today` pack ID; opening the worksheet spends zero attempts
+ * (tries are recorded only by `POST /tries`) and never credits mastery.
  */
 export async function openLessonCheckScreen(ref, render, options = {}) {
+  if (typeof options.onOpenWorksheet === 'function') {
+    return options.onOpenWorksheet(ref);
+  }
   const apiFn = options.apiFn ?? api;
   const still = (options.checkpoint ?? checkpoint)();
   const errorEl = h('p', { class: 'error', id: 'story-check-error', role: 'alert' });
-  let lesson = null;
-  try {
-    const todayData = await apiFn('GET', '/api/student/today');
-    still();
-    const lessons = Array.isArray(todayData?.lessons) ? todayData.lessons : [];
-    lesson = lessons.find((l) => (
-      (l.lessonId && l.lessonId === ref?.lessonId && (l.version == null || l.version === ref?.version))
-      || (l.packId && (l.packId === ref?.packId || l.packId === ref?.lessonId))
-    )) ?? null;
-  } catch (err) {
-    if (isSuperseded(err)) return;
-    errorEl.textContent = err instanceof ApiError ? explain(err) : 'Could not check your lesson status right now.';
+  let sheet = null;
+  if (ref?.lessonId && Number.isInteger(ref?.version) && ref.version >= 1) {
+    try {
+      sheet = await apiFn('GET', `/api/student/worksheets/${enc(ref.lessonId)}/${ref.version}`);
+      still();
+    } catch (err) {
+      if (isSuperseded(err)) return;
+      errorEl.textContent = err instanceof ApiError ? explain(err) : 'Could not open this lesson’s worksheet right now.';
+    }
   }
-  const startFn = options.startWork ?? ((btn, errEl, found, stage, sessionId) => act(btn, errEl, async () => {
-    const res = await apiFn('POST', '/api/student/sessions', { sessionId, packId: found.packId, stage, switchId: uuid() });
-    if (options.onSession) return options.onSession(res);
-    return render();
-  }));
   const parts = [];
-  if (lesson) {
-    const check = lesson.check ?? {};
-    const stage = check.kind === 'review' ? 'review' : 'mastery';
-    const action = check.action ?? (lesson.stage === stage ? lesson.action : null);
-    const sessionId = check.sessionId ?? (lesson.stage === stage ? lesson.sessionId : null);
-    if (action === 'start') {
-      parts.push(
-        h('p', {}, stage === 'review' ? 'Your review is ready.' : 'The check is ready when you are.'),
-        check.triesLeft != null && stage === 'mastery'
-          ? h('p', { class: 'muted check-tries' }, check.triesLeft === 1 ? 'You can start the check 1 more time today.' : `You can start the check ${check.triesLeft} more times today.`)
-          : null,
-        h('button', {
+  if (sheet) {
+    const sections = Array.isArray(sheet.sections) ? sheet.sections : [];
+    const checkCount = sections.reduce((sum, sec) => sum + (Array.isArray(sec?.items) ? sec.items.length : 0), 0);
+    parts.push(
+      h('p', { id: 'story-check-ready' }, 'The worksheet and check for this lesson are ready. Leaving the story never spends a try or counts toward mastery.'),
+      checkCount > 0 ? h('p', { class: 'muted', id: 'story-check-count' }, `${checkCount} questions in this lesson.`) : null,
+      options.openSheet
+        ? h('button', {
           type: 'button',
           class: 'check-go',
-          id: 'story-check-start',
-          'data-stage': stage,
-          'data-action': 'start',
-          onclick: (e) => startFn(e.currentTarget, errorEl, lesson, stage, uuid()),
-        }, stage === 'review' ? 'Do your review' : 'Try the check'),
-      );
-    } else if (action === 'resume') {
-      parts.push(
-        h('p', {}, stage === 'review' ? 'You have a review waiting.' : 'You have a check waiting.'),
-        h('button', {
-          type: 'button',
-          class: 'check-go',
-          id: 'story-check-resume',
-          'data-stage': stage,
-          'data-action': 'resume',
-          onclick: (e) => startFn(e.currentTarget, errorEl, lesson, stage, sessionId ?? uuid()),
-        }, stage === 'review' ? 'Go back to your review' : 'Go back to the check'),
-      );
-    } else if (action === 'wait') {
-      const reason = check.reason ?? lesson.reason;
-      const waitText = reason === 'tries-used-today'
-        ? 'You have used today’s two tries at the check. It opens again tomorrow.'
-        : reason === 'next-check-another-day'
-          ? 'You passed today’s check. The next one opens on another day.'
-          : 'The check is not open right now. Come back later.';
-      parts.push(h('p', { class: 'muted check-wait', id: 'story-check-wait' }, waitText));
-    } else {
-      parts.push(h('p', { class: 'muted check-wait', id: 'story-check-wait' }, 'The check is not ready for this lesson right now.'));
-    }
+          id: 'story-check-open-sheet',
+          onclick: () => options.openSheet(sheet),
+        }, 'Open the worksheet')
+        : null,
+    );
   } else {
-    parts.push(h('p', { class: 'muted check-wait', id: 'story-check-unavailable' }, 'The check for this lesson is not open right now. Leaving the story does not count as a check try or mastery.'));
-    if (options.onOpenWorksheet) {
-      parts.push(h('button', { type: 'button', class: 'plain', id: 'story-check-worksheet', onclick: () => options.onOpenWorksheet() }, 'Open the worksheet'));
-    }
+    parts.push(h('p', { class: 'muted check-wait', id: 'story-check-unavailable' }, 'This lesson’s worksheet is not open right now. Leaving the story does not count as a try or mastery.'));
   }
-  show(h('section', { class: 'story-check-screen', id: 'story-check-screen', 'data-lesson': ref?.lessonId ?? '' },
+  show(h('section', { class: 'story-check-screen', id: 'story-check-screen', 'data-lesson': ref?.lessonId ?? '', 'data-version': String(ref?.version ?? '') },
     h('div', { class: 'row spread' },
-      h('h1', { id: 'story-check-title' }, ref?.title ?? 'Check'),
+      h('h1', { id: 'story-check-title' }, sheet?.title ?? ref?.title ?? 'Worksheet and check'),
       h('button', { type: 'button', class: 'plain', id: 'story-check-back', onclick: () => render() }, 'Back to lessons')),
     ...parts,
     errorEl));
