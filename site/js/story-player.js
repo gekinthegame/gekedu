@@ -347,6 +347,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
   let rootEl = null;
   let destroyed = false;
   let traySession = { key: null, state: null, initialStatus: '' };
+  let pendingRetryFocus = false;
 
   const currentMotionOn = () => isMotionAllowed({ motionPref: prefs.motionPref, win });
   const canUseSound = (narration) => {
@@ -673,6 +674,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
         feedbackText = 'Not yet. Take your time and try again.';
         feedbackKind = 'not-yet';
         pendingPress = null;
+        pendingRetryFocus = true;
         if (state.scene?.help?.canMove && traySession.state) {
           // §5.2 wrong retry (level >= 3): preserve local piece placements across same-scene retries.
           traySession.initialStatus = 'Still here — your pieces stayed where you put them.';
@@ -1156,6 +1158,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
         fb.setAttribute('class', 'story-feedback');
         fb.setAttribute('id', 'story-feedback');
         fb.setAttribute('role', 'status');
+        fb.setAttribute('tabindex', '-1');
         const kind = solved ? 'right' : feedbackKind;
         if (fb.dataset) fb.dataset.kind = kind;
         fb.textContent = feedbackText || (solved ? 'Yes, that is right.' : '');
@@ -1265,6 +1268,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
     rootEl = root;
     syncAudioNote();
     mount(root);
+    if (pendingRetryFocus) {
+      pendingRetryFocus = false;
+      const focusEl = root.querySelector?.('#story-feedback') ?? root.querySelector?.('#story-number-input') ?? null;
+      focusEl?.focus?.();
+    }
     return root;
   }
 

@@ -298,7 +298,8 @@ test('Chad #5075 geometry: numeric unitSize drives 25-within-62 bracket, rejects
   assert.equal(cloth.getAttribute('data-masked'), 'true');
   assert.equal(cloth.getAttribute('data-covered-base-units'), '54', 'nonzero covered base matches Red 54');
   assert.equal(cloth.style.width, `${((54 / 90) * 100).toFixed(4)}%`);
-  assert.ok(cloth.querySelector('.story-bar-extra-tag'));
+  assert.equal(cloth.querySelector('.story-bar-extra-tag'), null, '+29 tag sits strictly outside .story-bar-cloth');
+  assert.ok(tray2a.querySelector('.story-bar-cloth-group').querySelector('.story-bar-extra-tag'));
   assert.equal(/\b83\b/.test(tray2a.fullText() + ' ' + tray2a.allAria()), false);
   // Alternative bench choice works too
   tray2a.querySelectorAll('.story-token').find((b) => b.getAttribute('data-placed-spot') === 'bench-blue').click();
@@ -386,8 +387,14 @@ test('whole-1/2 4x4 grid keeps Add/Place open at 3/4, shows uncovered area witho
   }
   const grid = tray.querySelector('.story-area-grid');
   assert.equal(grid.getAttribute('data-grid'), '4x4');
-  assert.equal(grid.querySelectorAll('.is-filled').length, 3);
-  assert.equal(grid.querySelectorAll('.is-empty').length, 1);
+  assert.equal(grid.getAttribute('data-unit-count'), '16');
+  assert.equal(grid.getAttribute('data-region-count'), '4');
+  assert.equal(grid.querySelectorAll('.story-grid-region').length, 4);
+  assert.equal(grid.querySelectorAll('.story-grid-unit').length, 16, 'renders 16 underlying square units');
+  assert.equal(grid.querySelectorAll('.is-filled').filter((n) => n.classes.has('story-grid-region')).length, 3);
+  assert.equal(grid.querySelectorAll('.is-empty').filter((n) => n.classes.has('story-grid-region')).length, 1);
+  assert.equal(grid.querySelectorAll('.is-empty').filter((n) => n.classes.has('story-grid-unit')).length, 4);
+  assert.match(tray.querySelector('#story-movable-status').textContent, /Uncovered area remains inside the outline\./, 'live status announces uncovered area on placement');
   const outlineBtn = tray.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'outline');
   assert.equal(outlineBtn.getAttribute('aria-disabled'), null, 'Add/Place button stays open at 3/4');
   const txt = tray.fullText();
@@ -472,14 +479,16 @@ test('§5.2 player integration: wrong retry (3->4) keeps tray placements, silent
   mounted.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'out-bin').click();
   assert.equal(mounted.querySelector('[data-spot-id="out-bin"]').querySelectorAll('.story-token').length, 1);
 
-  // Wrong retry (3 -> 4): placement MUST stay preserved with no extra calm line!
+  // Wrong retry (3 -> 4): placement MUST stay preserved with no extra calm line and focus restored (never BODY)!
   const input = mounted.querySelector('#story-number-input');
   input.value = '99';
   for (const fn of input.listeners.get('input') || []) fn({ target: input });
+  doc.activeElement = null;
   await p.submitAnswer();
   assert.equal(mounted.querySelector('#story-calm-line'), null, 'no extra calm line at miss 4');
   assert.equal(mounted.querySelector('[data-spot-id="out-bin"]').querySelectorAll('.story-token').length, 1, 'placement preserved on wrong retry');
   assert.match(mounted.querySelector('#story-movable-status').textContent, /stayed where you put them/);
+  assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-feedback', 'wrong retry restores focus to feedback heading');
   // Native button types and §5.2 Tab order: tray -> board -> controls (Undo/Reset) -> status
   const movable = mounted.querySelector('.story-movable');
   const orderClasses = movable.children.map((c) => c.getAttribute('class'));
@@ -500,4 +509,181 @@ test('Open ten-tray button on placed tray splits into 10 single gears and Undo r
   assert.equal(tray.querySelectorAll('.story-token').length, 18, '5 trays + 12 singles + 1 cover = 18 tokens');
   tray.querySelector('#story-movable-undo').click();
   assert.equal(tray.querySelectorAll('.story-token').length, 9, 'Undo restores original 6 trays + 2 singles + 1 cover');
+});
+
+test('PP1: equal-2 Overlay compares last-placed and explicitly selected wedges with real SVG paths, reversal, equality, and Undo', () => {
+  const equal2 = map.questions.find((q) => q.questionId === 'story-equal-2');
+  const { doc } = makeDom();
+  const tray = buildMovableTray(buildHelp(equal2), doc);
+
+  // Move C onto compare-mat -> Overlay compares C against A (NOT hardcoded B vs A!)
+  tray.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'slice-c').click();
+  tray.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'compare-mat').click();
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(tray.querySelector('#story-movable-status').textContent, /Piece C .* extends past Piece A/);
+  let svg = tray.querySelector('.story-wedge-svg');
+  assert.ok(svg, 'real SVG wedge overlay rendered');
+  assert.equal(svg.getAttribute('width'), '120');
+  assert.equal(svg.getAttribute('height'), '120');
+  assert.equal(svg.getAttribute('data-base-piece'), 'slice-a');
+  assert.equal(svg.getAttribute('data-overlay-piece'), 'slice-c');
+  assert.equal(svg.querySelectorAll('path').length, 2);
+  assert.match(svg.getAttribute('aria-label'), /Piece C .* extends past Piece A/);
+  assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-op-overlay', 'focus stays on Overlay');
+
+  // Move D onto compare-mat -> Overlay compares D against A while A & B remain available!
+  tray.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'slice-d').click();
+  tray.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'compare-mat').click();
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(tray.querySelector('#story-movable-status').textContent, /Piece D .* stops short of Piece A/);
+
+  // Explicit equal comparison (Base: B, Compare: A)
+  tray.querySelector('#story-ov-base-slice-b').click();
+  tray.querySelector('#story-ov-cmp-slice-a').click();
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(tray.querySelector('#story-movable-status').textContent, /Piece A .* edges line up with Piece B/);
+
+  // Reversal (Base: C, Compare: A)
+  tray.querySelector('#story-ov-base-slice-c').click();
+  tray.querySelector('#story-ov-cmp-slice-a').click();
+  tray.querySelector('#story-op-overlay').click();
+  assert.match(tray.querySelector('#story-movable-status').textContent, /Piece A .* stops short of Piece C/);
+
+  // Undo restores previous overlay (A edges line up with B)
+  tray.querySelector('#story-movable-undo').click();
+  svg = tray.querySelector('.story-wedge-svg');
+  assert.equal(svg.getAttribute('data-base-piece'), 'slice-b');
+  assert.equal(svg.getAttribute('data-overlay-piece'), 'slice-a');
+  // Never announce a count of unequal pieces
+  assert.equal(/2\s+(?:pieces?|slices?)\s+do\s+not\s+match/i.test(tray.fullText()), false);
+});
+
+test('PP2: more-1a scaled rows, external +29 tag outside cloth, more-3a bracket ARIA, more-money-1 cumulative price bar, CSS common-origin rule', () => {
+  const css = fs.readFileSync(path.join(REPO_ROOT, 'site/css/story-player.css'), 'utf8');
+  assert.match(css, /\.story-movable-board\[data-aligned="true"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+
+  const { doc } = makeDom();
+  // more-1a common-scale tray+gear rows (60 units)
+  const more1a = map.questions.find((q) => q.questionId === 'story-more-1a');
+  const t1a = buildMovableTray(buildHelp(more1a), doc);
+  const rows = t1a.querySelectorAll('.story-unit-row');
+  assert.equal(rows.length, 2, 'Blue and Red scaled unit rows rendered');
+  assert.equal(rows[0].querySelectorAll('.story-unit-seg').length, 12);
+  assert.equal(rows[1].querySelectorAll('.story-unit-seg').length, 7);
+
+  // more-2a: +29 tag is a SIBLING strictly OUTSIDE .story-bar-cloth (NOT nested inside cloth!)
+  const more2a = map.questions.find((q) => q.questionId === 'story-more-2a');
+  const t2a = buildMovableTray(buildHelp(more2a), doc);
+  t2a.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'extra-badge').click();
+  t2a.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'bench-blue').click();
+  const cloth = t2a.querySelector('.story-bar-cloth');
+  assert.equal(cloth.querySelector('.story-bar-extra-tag'), null, '+29 tag must NOT be nested inside .story-bar-cloth');
+  const clothGroup = t2a.querySelector('.story-bar-cloth-group');
+  assert.ok(clothGroup.querySelector('.story-bar-cloth') && clothGroup.querySelector('.story-bar-extra-tag'), 'cloth and +29 tag are siblings');
+
+  // more-3a bracket accessible text exposes inside relationship without 37/87
+  const more3a = map.questions.find((q) => q.questionId === 'story-more-3a');
+  const items3a = more3a.movableItems.map((it) => (it.id === 'extra-marker' ? { ...it, unitSize: 25 } : it));
+  const t3a = buildMovableTray(buildHelp({ ...more3a, movableItems: items3a }), doc);
+  t3a.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'extra-marker').click();
+  t3a.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'bench-red').click();
+  const br = t3a.querySelector('.story-bar-bracket');
+  assert.match(br.getAttribute('aria-label'), /inside the 62 bar/);
+  assert.equal(/\b(37|87)\b/.test(t3a.fullText() + ' ' + t3a.allAria()), false);
+
+  // more-money-1 cumulative $54 price bar fill across Add, Remove, Undo, Reset
+  const money1 = map.questions.find((q) => q.questionId === 'story-more-money-1');
+  const tm = buildMovableTray(buildHelp(money1), doc);
+  assert.equal(tm.querySelector('.story-price-fill').style.width, `${((30 / 54) * 100).toFixed(4)}%`);
+  tm.querySelector('#story-add-outline-10').click();
+  tm.querySelector('#story-add-outline-10').click();
+  for (let i = 0; i < 4; i += 1) tm.querySelector('#story-add-outline-1').click();
+  assert.equal(tm.querySelector('.story-price-fill').style.width, '100.0000%');
+  assert.equal(/\b24\b/.test(tm.fullText() + ' ' + tm.allAria()), false);
+  tm.querySelector('#story-remove-outline-1').click();
+  assert.equal(tm.querySelector('.story-price-fill').style.width, `${((53 / 54) * 100).toFixed(4)}%`);
+  tm.querySelector('#story-movable-undo').click();
+  assert.equal(tm.querySelector('.story-price-fill').style.width, '100.0000%');
+  tm.querySelector('#story-movable-reset').click();
+  assert.equal(tm.querySelector('.story-price-fill').style.width, `${((30 / 54) * 100).toFixed(4)}%`);
+});
+
+test('PP3: more-3b grouped cover covers whole covered-end + future moves; name-1/2 draw flush/spaced cracker rectangles with subordinate units', () => {
+  const { doc } = makeDom();
+  const more3b = map.questions.find((q) => q.questionId === 'story-more-3b');
+  const t3b = buildMovableTray(buildHelp(more3b), doc);
+  // Move cover-25 and rt-1 into covered-end, slide cover ON, then move rt-2 in -> entire group covered!
+  for (const id of ['cover-25', 'rt-1']) {
+    t3b.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === id).click();
+    t3b.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'covered-end').click();
+  }
+  t3b.querySelector('#story-op-cover').click();
+  assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-op-cover', 'focus restored on Cover');
+  const covSpot = () => t3b.querySelector('[data-spot-id="covered-end"]');
+  assert.equal(covSpot().getAttribute('data-covered'), 'true');
+  assert.match(covSpot().fullText(), /Covered group/);
+  assert.ok(covSpot().querySelectorAll('.story-token').every((b) => b.classes.has('is-covered')));
+  // Moving another piece in later inherits covered styling & text
+  t3b.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === 'rt-2').click();
+  t3b.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'covered-end').click();
+  assert.ok(covSpot().querySelectorAll('.story-token').every((b) => b.classes.has('is-covered')));
+  assert.match(covSpot().querySelectorAll('.story-token')[0].getAttribute('aria-label'), /under cover/);
+  // Lift cover restores entire group
+  t3b.querySelector('#story-op-cover').click();
+  assert.equal(covSpot().getAttribute('data-covered'), null);
+  assert.ok(covSpot().querySelectorAll('.story-token').every((b) => !b.classes.has('is-covered')));
+
+  // name-1 & name-2 flush / separated cracker rectangles with inner square units (4+4 and 2+2+2)
+  for (const [qid, expectedUnits] of [['story-name-1', [4, 4]], ['story-name-2', [2, 2, 2]]]) {
+    const q = map.questions.find((x) => x.questionId === qid);
+    const tn = buildMovableTray(buildHelp(q), doc);
+    assert.equal(tn.querySelector('.story-cracker-row').getAttribute('data-layout'), 'joined');
+    assert.deepEqual(
+      tn.querySelectorAll('.story-cracker-piece').map((p) => p.querySelectorAll('.story-cracker-unit').length),
+      expectedUnits,
+    );
+    tn.querySelector('#story-op-separate-join').click();
+    assert.equal(tn.querySelector('.story-cracker-row').getAttribute('data-layout'), 'apart');
+    assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-op-separate-join', 'focus restored on Space apart');
+  }
+});
+
+test('PP4 & PP5: non-full accessible names omit computed counts after moves; focus restored across refused clicks, Remove, and last Undo', () => {
+  const { doc } = makeDom();
+  const start1 = map.questions.find((q) => q.questionId === 'story-start-1');
+  const ts = buildMovableTray(buildHelp(start1), doc);
+  for (let i = 1; i <= 8; i += 1) {
+    ts.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === `g-${i}`).click();
+    ts.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'out-bin').click();
+  }
+  const axStart = ts.querySelectorAll('.story-spot-btn').map((b) => b.getAttribute('aria-label'));
+  assert.ok(axStart.every((lbl) => !/\(\d+ here\)/.test(lbl)), `computed count leaked in AX: ${axStart}`);
+  assert.equal(/\b7\b/.test(axStart.join(' ')), false, 'answer 7 must not appear in accessible spot names');
+
+  const build1 = map.questions.find((q) => q.questionId === 'story-build-1');
+  const tb = buildMovableTray(buildHelp(build1), doc);
+  for (let i = 1; i <= 4; i += 1) {
+    tb.querySelectorAll('.story-token').find((b) => b.getAttribute('data-piece-id') === `h-${i}`).click();
+    tb.querySelectorAll('.story-spot-btn').find((b) => b.getAttribute('data-spot-id') === 'hundreds').click();
+  }
+  const axBuild = tb.querySelectorAll('.story-spot-btn').map((b) => b.getAttribute('aria-label'));
+  assert.ok(axBuild.every((lbl) => !/\(\d+ here\)/.test(lbl)), `computed count leaked in AX: ${axBuild}`);
+  assert.equal(/\b4\b/.test(axBuild.join(' ')), false, 'answer 4 must not appear in accessible spot names');
+
+  // PP5: Refused Highlight click, Remove click, and last Undo keep focus on valid interactive controls (never null/BODY!)
+  const more1b = map.questions.find((q) => q.questionId === 'story-more-1b');
+  const t1b = buildMovableTray(buildHelp(more1b), doc);
+  t1b.querySelector('#story-op-unmatched').click();
+  assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-op-unmatched', 'refused Highlight keeps focus');
+
+  const hear1 = map.questions.find((q) => q.questionId === 'story-hear-1');
+  const th = buildMovableTray(buildHelp(hear1), doc);
+  th.querySelector('#story-add-block-h').click();
+  th.querySelector('#story-remove-block-h').click();
+  assert.equal(doc.activeElement?.getAttribute?.('id'), 'story-remove-block-h', 'Remove keeps focus');
+  // Undo back to empty history -> focus moves off disabled Undo onto Reset or a valid piece!
+  th.querySelector('#story-movable-undo').click();
+  th.querySelector('#story-movable-undo').click();
+  assert.equal(th.querySelector('#story-movable-undo').disabled, true);
+  assert.ok(doc.activeElement && doc.activeElement.disabled !== true, 'last Undo moves focus to enabled control');
 });

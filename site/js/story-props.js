@@ -328,8 +328,12 @@ export function clonePropsState(st) {
     aligned: Boolean(st.aligned),
     unmatchedOn: Boolean(st.unmatchedOn),
     covered: new Set(st.covered),
+    coveredSpots: new Set(st.coveredSpots ?? []),
     layout: st.layout === 'apart' ? 'apart' : 'joined',
     overlays: st.overlays.map((pair) => [...pair]),
+    overlayBaseId: st.overlayBaseId ?? null,
+    overlayCompareId: st.overlayCompareId ?? null,
+    lastMovedToOverlayId: st.lastMovedToOverlayId ?? null,
     selectedPieceId: st.selectedPieceId ?? null,
     seq: st.seq ?? 0,
     lastAction: st.lastAction ?? '',
@@ -344,8 +348,12 @@ export function propsStateSnapshotKey(st) {
     aligned: Boolean(st.aligned),
     unmatchedOn: Boolean(st.unmatchedOn),
     covered: [...st.covered].sort(),
+    coveredSpots: [...(st.coveredSpots ?? [])].sort(),
     layout: st.layout,
     overlays: st.overlays,
+    overlayBaseId: st.overlayBaseId ?? null,
+    overlayCompareId: st.overlayCompareId ?? null,
+    lastMovedToOverlayId: st.lastMovedToOverlayId ?? null,
   });
 }
 
@@ -366,6 +374,10 @@ export function createPropsState(model) {
   for (const pl of model.initialPlacements ?? []) {
     if (spotOf.has(pl.itemId)) spotOf.set(pl.itemId, pl.spotId);
   }
+  const overlayMat = model.spots.find((s) => s.role === 'overlay-stack');
+  const initialWedges = overlayMat
+    ? order.filter((id) => spotOf.get(id) === overlayMat.id && tokens.get(id)?.shape === 'wedge')
+    : [];
   return {
     tokens,
     order,
@@ -374,8 +386,12 @@ export function createPropsState(model) {
     aligned: false,
     unmatchedOn: false,
     covered: new Set(),
+    coveredSpots: new Set(),
     layout: 'joined',
     overlays: [],
+    overlayBaseId: initialWedges[0] ?? null,
+    overlayCompareId: null,
+    lastMovedToOverlayId: null,
     selectedPieceId: null,
     seq: 0,
     lastAction: '',
@@ -446,8 +462,12 @@ export function applyPropsOp(st, model, action) {
       if (!fromSpot) return { ok: false, message: `${tok.label} is already in the tray.` };
       pushUndo();
       st.spotOf.set(action.itemId, null);
+      if (tok.kind === 'cover') st.coveredSpots.delete(fromSpot);
       st.covered.delete(action.itemId);
       st.overlays = st.overlays.filter(([a, b]) => a !== action.itemId && b !== action.itemId);
+      if (st.overlayBaseId === action.itemId) st.overlayBaseId = null;
+      if (st.overlayCompareId === action.itemId) st.overlayCompareId = null;
+      if (st.lastMovedToOverlayId === action.itemId) st.lastMovedToOverlayId = null;
       st.selectedPieceId = action.itemId;
       st.lastAction = `move ${tok.label}`;
       return { ok: true, message: `Returned ${tok.label} from ${spotMap.get(fromSpot)?.label ?? fromSpot}.`, focus: { type: 'piece', id: action.itemId } };
@@ -466,11 +486,34 @@ export function applyPropsOp(st, model, action) {
       return { ok: false, reason: 'bounds', message: 'That marker does not fit inside this bar.' };
     }
     pushUndo();
+    if (tok.kind === 'cover' && curSpot && st.covered.has(tok.id)) {
+      st.coveredSpots.delete(curSpot);
+      st.coveredSpots.add(action.to);
+    }
     st.spotOf.set(action.itemId, action.to);
     st.overlays = st.overlays.filter(([a, b]) => a !== action.itemId && b !== action.itemId);
+    // PP1: Track last-placed wedge on compare mat so Overlay compares the piece the child just moved!
+    if (spot.role === 'overlay-stack' && tok.shape === 'wedge') {
+      if (!st.overlayBaseId || st.spotOf.get(st.overlayBaseId) !== spot.id) {
+        const firstOther = spotTokensIn(st, spot.id).find((w) => w.shape === 'wedge' && w.id !== tok.id);
+        st.overlayBaseId = firstOther ? firstOther.id : tok.id;
+      }
+      if (tok.id !== st.overlayBaseId) {
+        st.lastMovedToOverlayId = tok.id;
+        st.overlayCompareId = tok.id;
+      }
+    }
     st.selectedPieceId = null;
     st.lastAction = `move ${tok.label}`;
-    return { ok: true, message: `Placed ${tok.label} in ${spot.label}.`, movedId: action.itemId };
+    let msg = `Placed ${tok.label} in ${spot.label}.`;
+    // PP3: Carry neutral uncovered-area cue into live status on placement (no missing count).
+    const nextCount = current.length + 1;
+    if (model.interactionMode === 'area-outline-fill' && spot.role === 'area-grid' && nextCount < spot.capacity) {
+      msg += ' Uncovered area remains inside the outline.';
+    } else if (st.coveredSpots.has(action.to)) {
+      msg += ' Under cover.';
+    }
+    return { ok: true, message: msg, movedId: action.itemId };
   }
 
   if (action.op === 'align-start') {
@@ -549,29 +592,43 @@ export function applyPropsOp(st, model, action) {
       ? st.tokens.get(action.itemId)
       : [...st.tokens.values()].find((t) => t.kind === 'cover');
     if (!coverTok) return { ok: false, message: 'No cover piece is ready.' };
+    const coverSpotId = st.spotOf.get(coverTok.id)
+      ?? model.spots.find((s) => s.role === 'removed')?.id
+      ?? null;
     pushUndo();
     let on;
     if (st.covered.has(coverTok.id)) {
       st.covered.delete(coverTok.id);
+      if (coverSpotId) st.coveredSpots.delete(coverSpotId);
       on = false;
     } else {
       st.covered.add(coverTok.id);
+      if (coverSpotId) st.coveredSpots.add(coverSpotId);
       on = true;
     }
+    const spotLabel = coverSpotId ? (spotMap.get(coverSpotId)?.label ?? coverSpotId) : 'the group';
     st.lastAction = on ? 'slide cover on' : 'lift cover';
-    return { ok: true, message: on ? 'Cover placed over moved piece.' : 'Cover lifted.' };
+    return { ok: true, message: on ? `Cover placed over ${spotLabel}.` : `Cover lifted from ${spotLabel}.` };
   }
 
   if (action.op === 'compare-overlay') {
+    const mat = model.spots.find((s) => s.role === 'overlay-stack');
+    const wedges = mat ? spotTokensIn(st, mat.id).filter((t) => t.shape === 'wedge') : [];
     let baseTok = action.baseItemId ? st.tokens.get(action.baseItemId) : null;
     let overTok = action.overlayItemId ? st.tokens.get(action.overlayItemId) : null;
     if (!baseTok || !overTok) {
-      const mat = model.spots.find((s) => s.role === 'overlay-stack');
-      const wedges = mat ? spotTokensIn(st, mat.id).filter((t) => t.shape === 'wedge') : [];
       if (wedges.length < 2) return { ok: false, message: 'Move two pie pieces onto the compare mat to overlay them.' };
-      [baseTok, overTok] = wedges;
+      const validOnMat = (id) => id && wedges.find((w) => w.id === id) || null;
+      baseTok = validOnMat(st.overlayBaseId) ?? wedges[0];
+      // PP1: Prefer explicit selected comparison piece, else last-placed wedge other than base!
+      overTok = (st.overlayCompareId !== baseTok.id ? validOnMat(st.overlayCompareId) : null)
+        ?? (st.lastMovedToOverlayId !== baseTok.id ? validOnMat(st.lastMovedToOverlayId) : null)
+        ?? [...wedges].reverse().find((w) => w.id !== baseTok.id);
+      if (!overTok) return { ok: false, message: 'Pick two different pie pieces to compare.' };
     }
     pushUndo();
+    st.overlayBaseId = baseTok.id;
+    st.overlayCompareId = overTok.id;
     st.overlays.push([baseTok.id, overTok.id]);
     st.lastAction = 'overlay pieces';
     const bSize = isFiniteNum(baseTok.unitSize) ? baseTok.unitSize : (baseTok.value ?? 0);
@@ -641,6 +698,48 @@ function setWidth(el, pct) {
   }
 }
 
+function wedgePath(cx, cy, r, frac) {
+  const f = Math.max(0.01, Math.min(0.9999, frac));
+  const angle = f * Math.PI * 2;
+  const x = cx + r * Math.sin(angle);
+  const y = cy - r * Math.cos(angle);
+  const largeArc = f > 0.5 ? 1 : 0;
+  return `M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 ${largeArc} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`;
+}
+
+function buildWedgeOverlaySvg(doc, baseTok, overTok, scaleMax) {
+  const make = (tag) => (doc.createElementNS ? doc.createElementNS('http://www.w3.org/2000/svg', tag) : doc.createElement(tag));
+  const bSize = isFiniteNum(baseTok.unitSize) ? baseTok.unitSize : (baseTok.value ?? 0);
+  const oSize = isFiniteNum(overTok.unitSize) ? overTok.unitSize : (overTok.value ?? 0);
+  const denom = isFiniteNum(scaleMax) && scaleMax > 0 ? scaleMax : 12;
+  const fit = oSize > bSize ? 'extends past' : oSize < bSize ? 'stops short of' : 'edges line up with';
+  const desc = `${overTok.label} ${fit} ${baseTok.label}.`;
+  const svg = make('svg');
+  svg.setAttribute('class', 'story-wedge-svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.setAttribute('width', '120');
+  svg.setAttribute('height', '120');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', desc);
+  svg.setAttribute('data-base-piece', baseTok.id);
+  svg.setAttribute('data-overlay-piece', overTok.id);
+  svg.setAttribute('data-base-units', String(bSize));
+  svg.setAttribute('data-overlay-units', String(oSize));
+  const ring = make('circle');
+  ring.setAttribute('cx', '60'); ring.setAttribute('cy', '60'); ring.setAttribute('r', '52');
+  ring.setAttribute('class', 'story-wedge-ring');
+  svg.append(ring);
+  const pBase = make('path');
+  pBase.setAttribute('d', wedgePath(60, 60, 52, bSize / denom));
+  pBase.setAttribute('class', 'story-wedge-base');
+  svg.append(pBase);
+  const pOver = make('path');
+  pOver.setAttribute('d', wedgePath(60, 60, 48, oSize / denom));
+  pOver.setAttribute('class', 'story-wedge-compare');
+  svg.append(pOver);
+  return svg;
+}
+
 export function buildMovableTray(help, doc = globalThis.document, session = null) {
   const wrap = doc.createElement('div');
   wrap.setAttribute('class', 'story-movable');
@@ -693,7 +792,10 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
     const spotBtns = new Map();
     const openSpotBtns = [];
     const tplAddBtns = new Map();
+    const tplRemBtns = new Map();
+    const customBtns = new Map();
     let undoBtn = null;
+    let resetBtn = null;
     let firstTrayPieceId = null;
 
     // 1. Operation controls (Undo, Reset, plus declared ops)
@@ -730,7 +832,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'compare-unmatched' });
           announce(r.message);
-          redraw();
+          redraw({ type: 'id', el: 'story-op-unmatched' });
         },
       }));
     }
@@ -742,7 +844,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'trade-ten-to-one' });
           announce(r.message);
-          redraw(r.focusPieceId ? { type: 'placed', id: r.focusPieceId } : null);
+          redraw(r.focusPieceId ? { type: 'placed', id: r.focusPieceId } : { type: 'id', el: 'story-op-trade' });
         },
       }));
     }
@@ -754,19 +856,51 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'cover-toggle' });
           announce(r.message);
-          redraw();
+          redraw({ type: 'id', el: 'story-op-cover' });
         },
       }));
     }
     if (ops.has('compare-overlay')) {
       const mat = model.spots.find((s) => s.role === 'overlay-stack');
-      const ready = mat && spotTokensIn(state, mat.id).filter((t) => t.shape === 'wedge').length >= 2;
+      const wedges = mat ? spotTokensIn(state, mat.id).filter((t) => t.shape === 'wedge') : [];
+      const ready = wedges.length >= 2;
+      // PP1: Let child pick explicit base & comparison wedges directly from available controls.
+      for (const w of wedges) {
+        const bId = `story-ov-base-${w.id}`;
+        const bBtn = makeCtrl(bId, `Base: ${w.label}`, {
+          pressed: state.overlayBaseId === w.id,
+          onClick: () => {
+            state.overlayBaseId = w.id;
+            if (state.overlayCompareId === w.id) state.overlayCompareId = null;
+            announce(`Base piece set to ${w.label}.`);
+            redraw({ type: 'custom', id: bId });
+          },
+        });
+        bBtn.setAttribute('data-overlay-role', 'base');
+        bBtn.setAttribute('data-wedge-id', w.id);
+        customBtns.set(bId, bBtn);
+        opNodes.push(bBtn);
+
+        const cId = `story-ov-cmp-${w.id}`;
+        const cBtn = makeCtrl(cId, `Compare: ${w.label}`, {
+          pressed: state.overlayCompareId === w.id,
+          onClick: () => {
+            state.overlayCompareId = w.id;
+            announce(`Compare piece set to ${w.label}.`);
+            redraw({ type: 'custom', id: cId });
+          },
+        });
+        cBtn.setAttribute('data-overlay-role', 'compare');
+        cBtn.setAttribute('data-wedge-id', w.id);
+        customBtns.set(cId, cBtn);
+        opNodes.push(cBtn);
+      }
       opNodes.push(makeCtrl('story-op-overlay', 'Overlay on compare mat', {
         ariaDisabled: !ready,
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'compare-overlay' });
           announce(r.message);
-          redraw();
+          redraw({ type: 'id', el: 'story-op-overlay' });
         },
       }));
     }
@@ -776,7 +910,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         onClick: () => {
           const r = applyPropsOp(state, model, { op: 'separate-join' });
           announce(r.message);
-          redraw();
+          redraw({ type: 'id', el: 'story-op-separate-join' });
         },
       }));
     }
@@ -811,10 +945,11 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           onClick: () => {
             const r = applyPropsOp(state, model, { op: 'remove-copy', itemId: tpl.id });
             announce(r.message);
-            redraw();
+            redraw({ type: 'rem-tpl', id: tpl.id });
           },
         });
         remBtn.setAttribute('data-template-remove', tpl.id);
+        tplRemBtns.set(tpl.id, remBtn);
         opNodes.push(remBtn);
       }
     }
@@ -830,12 +965,17 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         announce(r.message);
         if (r.focusPieceId && state.tokens.has(r.focusPieceId)) {
           redraw({ type: state.spotOf.get(r.focusPieceId) ? 'placed' : 'piece', id: r.focusPieceId });
+        } else if (state.history.length === 0) {
+          // PP5: Last Undo disables Undo button — move focus cleanly to Reset or first piece, never BODY!
+          const firstUnplaced = state.order.find((id) => state.tokens.has(id) && !state.spotOf.get(id));
+          const firstPlaced = state.order.find((id) => state.tokens.has(id) && state.spotOf.get(id));
+          redraw(firstUnplaced ? { type: 'piece', id: firstUnplaced } : (firstPlaced ? { type: 'placed', id: firstPlaced } : { type: 'reset' }));
         } else {
           redraw({ type: 'undo' });
         }
       },
     });
-    const resetBtn = makeCtrl('story-movable-reset', 'Reset', {
+    resetBtn = makeCtrl('story-movable-reset', 'Reset', {
       ariaLabel: 'Reset pieces',
       onClick: () => {
         const r = applyPropsOp(state, model, { op: 'reset' });
@@ -886,20 +1026,94 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
       const holders = spotTokensIn(state, s.id);
       const capacity = s.capacity;
       const full = holders.length >= capacity;
+      const spotIsCovered = Boolean(state.coveredSpots?.has(s.id));
       const geo = computeBarGeometry(holders, s, { referenceUnits: refUnits });
 
+      if (spotIsCovered) {
+        box.classList?.add?.('is-covered');
+        box.setAttribute('data-covered', 'true');
+      }
       if (holders.length > 0) {
         box.classList?.add?.('has-piece');
         const lbl = doc.createElement('span');
         lbl.setAttribute('class', 'story-movable-spot-label');
-        lbl.textContent = s.label;
+        lbl.textContent = spotIsCovered ? `${s.label} (covered)` : s.label;
         box.append(lbl);
       }
+      if (spotIsCovered) {
+        const covNote = doc.createElement('span');
+        covNote.setAttribute('class', 'story-cover-note');
+        covNote.textContent = 'Covered group';
+        box.append(covNote);
+      }
 
-      // Scaled bar, cloth-covered base, and in-bounds bracket visual (#5075)
-      if (geo.hostUnits || geo.hasMaskedBase) {
+      // PP2: more-1a comparable Blue/Red tray+gear rows on common scaled track (60 units)
+      const isTrayGearRow = model.interactionMode === 'place-value-align' && s.role === 'aligned-row' && isFiniteNum(s.scaleMax) && s.scaleMax > 0 && holders.length > 0;
+      // PP2: more-money-1 cumulative $54 price bar fill across bills + added $10/$1 outlines
+      const moneyTokens = s.role === 'scaled-track' && isFiniteNum(s.scaleMax) && s.scaleMax > 0
+        ? holders.filter((t) => (t.kind === 'bill' || t.kind === 'outline') && t.additive !== false && isFiniteNum(t.value) && t.value > 0)
+        : [];
+      const isSeparateJoinSpot = model.interactionMode === 'separate-join' && holders.some((t) => t.shape === 'rect');
+      const isWedgeSpot = holders.length > 0 && holders.every((t) => t.shape === 'wedge');
+
+      if (isTrayGearRow) {
+        const track = doc.createElement('div');
+        track.setAttribute('class', `story-bar-track${s.scaleMax === 60 ? ' story-scale-ticks' : ''}`);
+        track.setAttribute('data-scale-max', String(s.scaleMax));
+        const rowFill = doc.createElement('div');
+        rowFill.setAttribute('class', 'story-unit-row');
+        for (const t of holders) {
+          const seg = doc.createElement('span');
+          const u = isFiniteNum(t.value) && t.value > 0 ? t.value : 1;
+          seg.setAttribute('class', `story-unit-seg ${u >= 10 ? 'is-ten' : 'is-one'}`);
+          seg.setAttribute('aria-hidden', 'true');
+          setWidth(seg, (u / s.scaleMax) * 100);
+          rowFill.append(seg);
+        }
+        track.append(rowFill);
+        box.append(track);
+      } else if (moneyTokens.length > 0) {
         const track = doc.createElement('div');
         track.setAttribute('class', 'story-bar-track');
+        track.setAttribute('data-scale-max', String(s.scaleMax));
+        const totalMoney = moneyTokens.reduce((sum, t) => sum + t.value, 0);
+        const fill = doc.createElement('div');
+        fill.setAttribute('class', 'story-bar-fill story-price-fill');
+        fill.setAttribute('data-price-scale', String(s.scaleMax));
+        setWidth(fill, Math.min(100, (totalMoney / s.scaleMax) * 100));
+        for (const t of moneyTokens) {
+          const seg = doc.createElement('span');
+          seg.setAttribute('class', `story-price-seg ${t.kind === 'bill' ? 'is-bill' : 'is-outline'}`);
+          seg.setAttribute('aria-hidden', 'true');
+          setWidth(seg, Math.min(100, (t.value / Math.max(totalMoney, 1)) * 100));
+          fill.append(seg);
+        }
+        track.append(fill);
+        box.append(track);
+      } else if (isSeparateJoinSpot) {
+        // PP3: Flush / separated cracker rectangles with strong outer borders & subordinate inner unit squares!
+        const row = doc.createElement('div');
+        row.setAttribute('class', 'story-cracker-row');
+        row.setAttribute('data-layout', state.layout);
+        for (const t of holders) {
+          if (t.shape !== 'rect') continue;
+          const pieceEl = doc.createElement('div');
+          pieceEl.setAttribute('class', 'story-cracker-piece');
+          pieceEl.setAttribute('data-piece-units', String(t.unitSize ?? 1));
+          const units = Math.max(1, Math.min(12, t.unitSize ?? 1));
+          for (let u = 0; u < units; u += 1) {
+            const sq = doc.createElement('span');
+            sq.setAttribute('class', 'story-cracker-unit');
+            sq.setAttribute('aria-hidden', 'true');
+            pieceEl.append(sq);
+          }
+          row.append(pieceEl);
+        }
+        box.append(row);
+      } else if (!isWedgeSpot && (geo.hostUnits || geo.hasMaskedBase)) {
+        // PP2: Scaled bar, cloth-covered base with EXTERNAL +29 tag sibling, and contained bracket visual
+        const track = doc.createElement('div');
+        track.setAttribute('class', `story-bar-track${geo.scaleMax === 60 ? ' story-scale-ticks' : ''}`);
         if (geo.scaleMax) track.setAttribute('data-scale-max', String(geo.scaleMax));
         if (geo.hostUnits) {
           const bar = doc.createElement('div');
@@ -909,6 +1123,8 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           for (const br of geo.brackets) {
             const bracket = doc.createElement('div');
             bracket.setAttribute('class', 'story-bar-bracket');
+            bracket.setAttribute('role', 'img');
+            bracket.setAttribute('aria-label', `Extra segment marker sits inside the ${br.hostUnits} bar.`);
             bracket.setAttribute('data-bracket-item', br.itemId);
             bracket.setAttribute('data-bracket-span', String(br.spanUnits));
             bracket.setAttribute('data-host-units', String(br.hostUnits));
@@ -931,34 +1147,49 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
           track.append(bar);
         }
         if (geo.hasMaskedBase) {
+          // PP2 more-2a: Place external +29 tag as a SIBLING strictly OUTSIDE the cloth-covered matching base!
+          const clothGroup = doc.createElement('div');
+          clothGroup.setAttribute('class', 'story-bar-cloth-group');
           const cloth = doc.createElement('div');
           cloth.setAttribute('class', 'story-bar-cloth');
           cloth.setAttribute('data-masked', 'true');
           if (geo.coveredBaseUnits) cloth.setAttribute('data-covered-base-units', String(geo.coveredBaseUnits));
           setWidth(cloth, geo.coveredBaseWidthPct);
+          clothGroup.append(cloth);
           for (const tag of geo.appendedTags) {
             const ext = doc.createElement('span');
             ext.setAttribute('class', 'story-bar-extra-tag');
             ext.setAttribute('data-extra-item', tag.itemId);
             ext.textContent = '+ extra';
-            cloth.append(ext);
+            clothGroup.append(ext);
           }
-          track.append(cloth);
+          track.append(clothGroup);
         }
         box.append(track);
       }
 
-      // Area-outline 4x4 grid (whole-1/2): keep uncovered slot visible without announcing "1 missing"
+      // PP3 whole-1/2: 4x4 grid = 4 selectable 2x2 regions holding 16 underlying square units!
       if (model.interactionMode === 'area-outline-fill' && s.role === 'area-grid') {
+        const cols = s.gridCols ?? 4;
+        const rows = s.gridRows ?? 4;
+        const totalUnits = cols * rows;
+        const unitsPerRegion = Math.max(1, Math.floor(totalUnits / capacity));
         const grid = doc.createElement('div');
         grid.setAttribute('class', 'story-area-grid');
-        grid.setAttribute('data-grid', `${s.gridCols ?? 2}x${s.gridRows ?? 2}`);
+        grid.setAttribute('data-grid', `${cols}x${rows}`);
+        grid.setAttribute('data-unit-count', String(totalUnits));
+        grid.setAttribute('data-region-count', String(capacity));
         for (let slotIdx = 0; slotIdx < capacity; slotIdx += 1) {
-          const cell = doc.createElement('span');
+          const region = doc.createElement('div');
           const filled = slotIdx < holders.length;
-          cell.setAttribute('class', `story-grid-slot${filled ? ' is-filled' : ' is-empty'}`);
-          cell.setAttribute('aria-hidden', 'true');
-          grid.append(cell);
+          region.setAttribute('class', `story-grid-slot story-grid-region${filled ? ' is-filled' : ' is-empty'}`);
+          region.setAttribute('aria-hidden', 'true');
+          for (let u = 0; u < unitsPerRegion; u += 1) {
+            const unit = doc.createElement('span');
+            unit.setAttribute('class', `story-grid-unit${filled ? ' is-filled' : ' is-empty'}`);
+            region.append(unit);
+          }
+          grid.append(region);
         }
         box.append(grid);
         if (holders.length > 0 && holders.length < capacity) {
@@ -969,18 +1200,23 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         }
       }
 
-      // Geometric overlay wedges indicator (equal-1/2)
+      // PP1 equal-1/2: Real non-zero SVG wedge overlay sharing apex & starting edge!
       if (s.role === 'overlay-stack' && state.overlays.length > 0) {
-        const ovWrap = doc.createElement('div');
-        ovWrap.setAttribute('class', 'story-wedge-overlay');
-        ovWrap.setAttribute('data-overlay-count', String(state.overlays.length));
-        ovWrap.setAttribute('aria-hidden', 'true');
-        box.append(ovWrap);
+        const [lastBaseId, lastOverId] = state.overlays[state.overlays.length - 1];
+        const baseTok = state.tokens.get(lastBaseId);
+        const overTok = state.tokens.get(lastOverId);
+        if (baseTok && overTok) {
+          const ovWrap = doc.createElement('div');
+          ovWrap.setAttribute('class', 'story-wedge-overlay');
+          ovWrap.setAttribute('data-overlay-count', String(state.overlays.length));
+          ovWrap.append(buildWedgeOverlaySvg(doc, baseTok, overTok, s.scaleMax ?? 12));
+          box.append(ovWrap);
+        }
       }
 
       // Placed tokens inside spot
       for (const piece of holders) {
-        const isCovered = state.covered.has(piece.id);
+        const isCovered = spotIsCovered || state.covered.has(piece.id);
         const placedBtn = doc.createElement('button');
         placedBtn.setAttribute('type', 'button');
         placedBtn.setAttribute('class', `plain story-token${isCovered ? ' is-covered' : ''}`);
@@ -991,7 +1227,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         if (canSelectOpen) {
           placedBtn.setAttribute('aria-pressed', String(state.selectedPieceId === piece.id));
         }
-        placedBtn.setAttribute('aria-label', `${piece.label} in ${s.label}. Activate to put back.`);
+        placedBtn.setAttribute('aria-label', `${piece.label} in ${s.label}${spotIsCovered ? ' (under cover)' : ''}. Activate to put back.`);
         placedBtn.textContent = piece.label;
         placedBtn.addEventListener('click', () => {
           const r = applyPropsOp(state, model, { op: 'move', itemId: piece.id, to: null });
@@ -1016,19 +1252,18 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         }
       }
 
-      // Spot button: ALWAYS stays in DOM! Full spots carry aria-disabled="true" & (full, N of N).
+      // PP4: Spot button omits computed "(<N> here)" counts on non-full spots; keeps full-spot guard & announcement!
       const spotBtn = doc.createElement('button');
       spotBtn.setAttribute('type', 'button');
       spotBtn.setAttribute('class', 'plain story-spot-btn');
       spotBtn.setAttribute('data-spot-id', s.id);
       if (spotBtn.dataset) spotBtn.dataset.spotId = s.id;
-      const countNote = full
-        ? ` (full, ${holders.length} of ${capacity})`
-        : (holders.length > 0 ? ` (${holders.length} here)` : '');
+      const fullNote = full ? ` (full, ${holders.length} of ${capacity})` : '';
+      const coverNote = spotIsCovered ? ' (covered)' : '';
       if (full) spotBtn.setAttribute('aria-disabled', 'true');
       spotBtn.setAttribute('aria-label', state.selectedPieceId && !full && state.tokens.has(state.selectedPieceId)
-        ? `Place ${state.tokens.get(state.selectedPieceId).label} in ${s.label}${countNote}`
-        : `${s.label}${holders.length > 0 ? countNote : ' (empty)'}`);
+        ? `Place ${state.tokens.get(state.selectedPieceId).label} in ${s.label}${coverNote}`
+        : `${s.label}${full ? fullNote : (holders.length === 0 ? ' (empty)' : '')}${coverNote}`);
       spotBtn.textContent = full ? `${s.label} (full)` : (holders.length > 0 ? `Add to ${s.label}` : s.label);
       spotBtn.addEventListener('click', () => {
         if (full) {
@@ -1040,6 +1275,7 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
         }
         if (!state.selectedPieceId || !state.tokens.has(state.selectedPieceId)) {
           announce(`Pick a piece first, then choose ${s.label}.`);
+          redraw({ type: 'spot', id: s.id });
           return;
         }
         const selectedId = state.selectedPieceId;
@@ -1064,7 +1300,10 @@ export function buildMovableTray(help, doc = globalThis.document, session = null
     else if (focusTarget?.type === 'spot') spotBtns.get(focusTarget.id)?.focus?.();
     else if (focusTarget?.type === 'first-spot') openSpotBtns[0]?.focus?.();
     else if (focusTarget?.type === 'add-tpl') tplAddBtns.get(focusTarget.id)?.focus?.();
+    else if (focusTarget?.type === 'rem-tpl') tplRemBtns.get(focusTarget.id)?.focus?.();
+    else if (focusTarget?.type === 'custom') customBtns.get(focusTarget.id)?.focus?.();
     else if (focusTarget?.type === 'undo') undoBtn?.focus?.();
+    else if (focusTarget?.type === 'reset') resetBtn?.focus?.();
     else if (focusTarget?.type === 'id' && focusTarget.el) {
       [...opNodes, ...ctrlNodes].find((n) => n.getAttribute?.('id') === focusTarget.el)?.focus?.();
     }
