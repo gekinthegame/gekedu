@@ -25,6 +25,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** The kinds of question a story scene may ask (spec section 4, rule 5). */
 export const STORY_TYPES = ['number-entry', 'choose-one'];
 /** From this many misses the child may move the pieces, take a break and ask a grown-up. */
+const SEEN_PRESSES = 64;   // how many presses of one time through are remembered, to count a late retry once
 const CALM_FROM = 3;
 
 const files = new Map(); // identity + path -> parsed JSON; the files of an identity never change
@@ -183,6 +184,8 @@ async function answerScene(c) {
   if (held?.last_try_id === tryId) return reply(held.last_result, held.last_result === 'not-yet');
   // Already right this time through: nothing more is counted, whatever is sent.
   if (held && held.round === place.round && held.solved === 1) return reply('right', false);
+  // An earlier press of this time through that arrives again late: counted already, and nothing is said anew.
+  if (held && held.round === place.round && JSON.parse(held.round_try_ids).includes(tryId)) return reply('not-yet', false);
 
   if (!c.env.lessonMarking) throw new HttpError(409, 'answering_unavailable');
   const question = questionOf(lesson, scene.action.questionId);
@@ -198,20 +201,25 @@ async function answerScene(c) {
     // The counts are added inside the write, so two presses arriving together are both counted.
     // The database refuses the row if the lesson was stopped or withdrawn a moment ago.
     made = await c.q.first(
-      `INSERT INTO story_scene_tries (family_id, child_id, lesson_id, version, sha256, story_id, scene_id, tries, misses, round, round_misses, solved, last_try_id, last_result, first_at, last_at)
-         VALUES (@family, @child, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO story_scene_tries (family_id, child_id, lesson_id, version, sha256, story_id, scene_id, tries, misses, round, round_misses, solved, last_try_id, round_try_ids, last_result, first_at, last_at)
+         VALUES (@family, @child, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, json_array(?), ?, ?, ?)
        ON CONFLICT (child_id, lesson_id, version, story_id, scene_id) DO UPDATE SET
          tries = tries + 1, misses = misses + excluded.misses,
          round_misses = (CASE WHEN round = excluded.round THEN round_misses ELSE 0 END) + excluded.misses,
-         solved = excluded.solved, round = excluded.round, last_try_id = excluded.last_try_id, last_result = excluded.last_result, last_at = excluded.last_at
+         solved = excluded.solved, round = excluded.round, last_try_id = excluded.last_try_id, last_result = excluded.last_result, last_at = excluded.last_at,
+         round_try_ids = CASE WHEN round = excluded.round
+           THEN json_insert(CASE WHEN json_array_length(round_try_ids) >= ${SEEN_PRESSES} THEN json_remove(round_try_ids, '$[0]') ELSE round_try_ids END, '$[#]', excluded.last_try_id)
+           ELSE excluded.round_try_ids END
          WHERE last_try_id <> excluded.last_try_id AND excluded.round >= round AND NOT (solved = 1 AND round = excluded.round)
+           AND NOT (round = excluded.round AND EXISTS (SELECT 1 FROM json_each(story_scene_tries.round_try_ids) WHERE value = excluded.last_try_id))
        RETURNING last_result`,
-      row.lesson_id, row.version, row.sha256, story.id, scene.id, miss, place.round, miss, 1 - miss, tryId, result, c.now, c.now);
+      row.lesson_id, row.version, row.sha256, story.id, scene.id, miss, place.round, miss, 1 - miss, tryId, tryId, result, c.now, c.now);
   } catch (err) { stopped(err); }
   // Nothing written: the same press, or a right answer, arrived a moment before this one.
   if (!made) {
     const now = await triesOf(c, row, story.id, scene.id);
-    return reply(now?.last_try_id === tryId ? now.last_result : 'right', false);
+    if (now?.last_try_id === tryId) return reply(now.last_result, false);
+    return reply(now?.solved === 1 ? 'right' : 'not-yet', false);
   }
   return reply(result, miss === 1);
 }

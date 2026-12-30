@@ -74,7 +74,7 @@ export function testStories() {
 }
 const STORY_QUESTIONS = [
   { id: 'story-gears-1', type: 'number-entry', prompt: 'TEST STORY QUESTION: 46 gears and 37 gears. How many?', data: { maxDigits: 3 } },
-  { id: 'story-gears-2', type: 'choose-one', prompt: 'TEST STORY QUESTION: which bin?', data: { options: [{ id: 'o1', label: 'TEST BIN A' }, { id: 'o2', label: 'TEST BIN B' }] } },
+  { id: 'story-gears-2', type: 'choose-one', prompt: 'TEST STORY QUESTION: which bin?', optionPictures: ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B'], data: { options: [{ id: 'o1', label: 'TEST BIN A' }, { id: 'o2', label: 'TEST BIN B' }] } },
   { id: 'story-crate-1', type: 'number-entry', prompt: 'TEST STORY QUESTION: 100 take away 36?', data: { maxDigits: 3 } },
 ];
 const STORY_KEY = {

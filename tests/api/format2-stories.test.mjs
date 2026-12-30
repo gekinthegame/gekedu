@@ -291,3 +291,90 @@ test('F2-S12: the family\'s export holds each child\'s place and counts, and no 
     assert.deepEqual([tries(db), places(db)], [[], []]);
   } finally { world.cleanup(); }
 });
+
+test('F2-S13: a press that arrives again late, after another press, is one try: A, A, B, A is two tries, and the calm line waits for a real third miss', async () => {
+  const { db, a, parent, ada } = await storyWorld();
+  ok(await next(a, 'scene-1'));
+  const [A, B, C] = [randomUUID(), randomUUID(), randomUUID()];
+  const seen = [];
+  for (const tryId of [A, A, B, A, B]) seen.push(ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId })));
+  assert.deepEqual(seen.map((r) => [r.result, r.scene.help.level, r.scene.help.say]), [['not-yet', 1, 'hint'], ['not-yet', 1, 'hint'], ['not-yet', 2, 'hint'], ['not-yet', 2, null], ['not-yet', 2, 'hint']]);
+  assert.equal(seen.some((r) => 'calmLine' in r.scene.help || r.scene.help.canMove), false);
+  const counts = async () => { const s = ok(await parent.get(`/api/parent/children/${ada}/child-lessons/${L}/1/stories`)).stories[0].scenes[0]; return [s.tries, s.misses]; };
+  assert.deepEqual(await counts(), [2, 2]);
+  // Late and together: still one try each.
+  await Promise.all([A, B, A, B].map((tryId) => answer(a, 'scene-2', WRONG['scene-2'], { tryId })));
+  assert.deepEqual(await counts(), [2, 2]);
+  // A third press of its own is the third miss, and that is when the calm line is said.
+  const third = ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: C }));
+  assert.deepEqual([third.scene.help.level, third.scene.help.say, third.scene.help.calmLine.text], [3, 'calm', 'TEST CALM LINE: take all the time you need.']);
+  const late = ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: A }));
+  assert.deepEqual([late.result, late.scene.help.level, late.scene.help.say, 'calmLine' in late.scene.help], ['not-yet', 3, null, false], 'a late press does not say the calm line again');
+  assert.deepEqual(await counts(), [3, 3]);
+  // What is remembered is the presses' ids, and no answer.
+  const kept = db.sqlite.prepare('SELECT * FROM story_scene_tries').get();
+  assert.deepEqual(JSON.parse(kept.round_try_ids), [A, B, C]);
+  assert.deepEqual(Object.keys(kept).filter((name) => /answer|value|given/i.test(name)), []);
+  assert.equal(JSON.stringify(kept).includes('"number"'), false);
+
+  // Right holds the scene until the child goes on; a late wrong press after it changes nothing.
+  const right = ok(await answer(a, 'scene-2', RIGHT['scene-2']));
+  assert.deepEqual([right.result, right.scene.id, right.scene.action.solved], ['right', 'scene-2', true]);
+  assert.deepEqual([ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: B })).result, await counts()], ['right', [4, 3]]);
+  // The next time through starts its own list: the questions are asked again and help starts again.
+  await finishGears(a);
+  ok(await a.post(`${STORIES}/gears/again`, {}));
+  ok(await next(a, 'scene-1'));
+  const anew = ok(await answer(a, 'scene-2', WRONG['scene-2']));
+  assert.deepEqual([anew.scene.help.level, anew.scene.help.say, JSON.parse(db.sqlite.prepare("SELECT round_try_ids AS ids FROM story_scene_tries WHERE scene_id = 'scene-2'").get().ids).length, await counts()], [1, 'hint', 1, [5, 4]]);
+});
+
+test('F2-S14: only the newest presses of one time through are remembered, and each press past that is still counted once', async () => {
+  const { db, a } = await storyWorld();
+  ok(await next(a, 'scene-1'));
+  const ids = Array.from({ length: 70 }, () => randomUUID());
+  for (const tryId of ids) ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId }));
+  ok(await answer(a, 'scene-2', WRONG['scene-2'], { tryId: ids[40] }));
+  const kept = db.sqlite.prepare('SELECT tries, misses, round_try_ids FROM story_scene_tries').get();
+  assert.deepEqual([kept.tries, kept.misses, JSON.parse(kept.round_try_ids)], [70, 70, ids.slice(6)]);
+  assert.throws(() => db.sqlite.prepare("UPDATE story_scene_tries SET round_try_ids = 'x'").run(), /constraint/i);
+});
+
+test('F2-S15: the help a lesson writes for a miss reaches the child at its level, in the reply and on coming back, and the parent reads all of it', async () => {
+  const { a, parent } = await storyWorld();
+  ok(await next(a, 'scene-1'));
+  const cue = { after: 'TEST PICTURE AFTER A MISS: the gears slide into trays of ten.', stays: 'TEST PICTURE THAT STAYS: trays in a row.', labels: ['TEST LABEL tens', 'TEST LABEL ones'], move: 'TEST PIECES: single gears into a tray' };
+  const shown = (h) => [h.level, h.art.description, h.picture, h.labels, h.canMove, h.movable ?? null, h.hint];
+  const hint = { speaker: 'guide', text: 'TEST HINT 2: put the tens together first.', clipUrl: null };
+  const want = [
+    [1, 'TEST MISS ART: the guide beside the gears.', cue.after, null, false, null, hint],
+    [2, 'TEST MISS ART: the guide beside the gears.', cue.stays, cue.labels, false, null, hint],
+    [3, 'TEST MISS ART: the guide beside the gears.', cue.stays, cue.labels, true, cue.move, hint],
+    [3, 'TEST MISS ART: the guide beside the gears.', cue.stays, cue.labels, true, cue.move, hint],
+  ];
+  for (const level of want) {
+    assert.deepEqual(shown(ok(await answer(a, 'scene-2', WRONG['scene-2'])).scene.help), level);
+    const back = ok(await scene(a)).scene.help;
+    assert.deepEqual([shown(back), back.say, 'calmLine' in back], [level, null, false], 'coming back shows the same help and says nothing');
+  }
+  // A scene whose lesson writes no staying picture, labels or pieces: the first cue stays, labels are kept as they are.
+  ok(await answer(a, 'scene-2', RIGHT['scene-2']));
+  const three = ok(await next(a, 'scene-2'));
+  assert.deepEqual(three.scene.action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
+  assert.deepEqual(three.scene.action.question.data.options.map((o) => o.id), ['o1', 'o2'], 'the pictures are in the order of the options');
+  let h;
+  for (let miss = 1; miss <= 3; miss += 1) {
+    h = ok(await answer(a, 'scene-3', WRONG['scene-3'])).scene.help;
+    assert.deepEqual([h.level, h.picture, h.labels, h.canMove, 'movable' in h], [miss, 'TEST PICTURE AFTER A MISS: the bins line up.', null, miss === 3, false]);
+  }
+  assert.deepEqual(ok(await scene(a)).scene.action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
+
+  const [gears] = ok(await parent.get(`/api/parent/lesson-library/${L}/1/stories`)).stories;
+  const { narration, art, ...cues } = gears.scenes[1].miss;
+  assert.deepEqual(cues, { pictureAfterMiss: cue.after, pictureThatStays: cue.stays, labels: cue.labels, childCanMove: cue.move });
+  assert.deepEqual([narration.text, art.description], [hint.text, 'TEST MISS ART: the guide beside the gears.']);
+  const { narration: n3, art: a3, ...cues3 } = gears.scenes[2].miss;
+  assert.deepEqual(cues3, { pictureAfterMiss: 'TEST PICTURE AFTER A MISS: the bins line up.', pictureThatStays: null, labels: null, childCanMove: null });
+  assert.deepEqual(gears.scenes[2].action.question.optionPictures, ['TEST OPTION PICTURE: bin A', 'TEST OPTION PICTURE: bin B']);
+  void n3; void a3;
+});
