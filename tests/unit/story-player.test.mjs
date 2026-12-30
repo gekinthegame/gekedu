@@ -180,6 +180,7 @@ function createFakeEnv({ reducedMotion = false } = {}) {
   };
   const win = {
     matchMedia: (q) => ({ matches: q.includes('reduce') ? reducedMotion : false }),
+    scrollTo: () => {},
     addEventListener: (t, fn) => {
       if (!winListeners.has(t)) winListeners.set(t, []);
       winListeners.get(t).push(fn);
@@ -1017,24 +1018,44 @@ test('Chad #4839 regressions: voice persists across actions, out-of-order switch
   }
 });
 
-test('Chad #4839/#4863 regressions: ordered art layers with repeats, accessible multi-capacity bins with focus, Option B text-only cues, and worksheet check route', async () => {
+test('Chad #4839/#4863/#4928 regressions: ordered art layers with repeats, multi-capacity bins with focus, Option B text-only cues, and shared worksheet check route with recovery', async () => {
   const payload = sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Move two cards into the two spots.' } });
   payload.scene.art.layers = ['counterToken', 'counterToken', 'badge'];
+  const realSheet = (canAnswer = false) => ({
+    lessonId: payload.lessonId,
+    version: payload.version,
+    title: 'Meet the Parts',
+    canAnswer,
+    teaching: {
+      goal: [{ kind: 'text', text: 'Name parts.' }],
+      teach: [{ kind: 'text', text: 'A keyboard types.' }],
+      worked: [{ kind: 'text', text: 'Tap keys.' }],
+    },
+    worksheet: {
+      guided: [{ id: 'g1', type: 'number-entry', prompt: 'How many parts are on the desk?', data: {} }],
+    },
+  });
   let exits = 0;
   const savedFetch = globalThis.fetch;
   const apiCalls = [];
+  let mode = 'read-only';
+  let deferredSheet = null;
   globalThis.fetch = async (url) => {
-    apiCalls.push(String(url));
-    return {
-      ok: true,
-      headers: { get: () => 'family01.student1' },
-      json: async () => ({
-        lessonId: payload.lessonId,
-        version: payload.version,
-        title: 'Meet the Parts',
-        sections: [{ id: 's1', items: [{ id: 'q1' }, { id: 'q2' }] }],
-      }),
-    };
+    const u = String(url);
+    apiCalls.push(u);
+    if (mode === 'sheet-deferred' && !u.endsWith('/work')) {
+      return new Promise((resolve) => { deferredSheet = resolve; });
+    }
+    if (mode === 'sheet-fail' && !u.endsWith('/work')) {
+      return { ok: false, status: 503, headers: { get: () => 'family01.student1' }, json: async () => ({ error: 'offline' }) };
+    }
+    if (mode === 'work-fail' && u.endsWith('/work')) {
+      return { ok: false, status: 503, headers: { get: () => 'family01.student1' }, json: async () => ({ error: 'offline' }) };
+    }
+    if (u.endsWith('/work')) {
+      return { ok: true, headers: { get: () => 'family01.student1' }, json: async () => ({ drafts: {}, last: {} }) };
+    }
+    return { ok: true, headers: { get: () => 'family01.student1' }, json: async () => realSheet(mode === 'work-fail' || mode === 'answerable') };
   };
   try {
     const p = playerMod.runStoryPlayer(payload, () => { exits += 1; });
@@ -1063,15 +1084,61 @@ test('Chad #4839/#4863 regressions: ordered art layers with repeats, accessible 
     assert.ok(boot.appEl.querySelector('#story-movable-status').textContent.includes('Returned Card 1 from Spot 2'));
     assert.equal(boot.doc.activeElement.getAttribute('data-piece-id'), 'piece-1', 'returning piece focuses returned piece');
 
-    // Go to the check routes to this lesson version's own worksheet endpoint (never /today, /sessions, /tries, or generic render).
+    // Direct runStoryPlayer -> Go to the check mounts the REAL worksheet question (never summary-only, never /today, /sessions, /tries, or generic render).
     boot.appEl.querySelector('#story-go-check').click();
     await flushMicrotasks();
+    await flushMicrotasks();
     assert.equal(exits, 0, 'Go to the check does not route to generic lesson list');
-    assert.ok(boot.appEl.querySelector('#story-check-screen'));
-    assert.ok(boot.appEl.textContent.includes('2 questions in this lesson.'));
+    assert.ok(boot.appEl.querySelector('#worksheet'), 'real worksheet screen mounted');
+    assert.ok(boot.appEl.textContent.includes('How many parts are on the desk?'));
     assert.ok(apiCalls.some((u) => u.includes(`/api/student/worksheets/${payload.lessonId}/${payload.version}`)));
     assert.equal(apiCalls.some((u) => u.includes('/today') || u.includes('/sessions') || u.includes('/tries')), false);
     p.destroy();
+
+    // Failing worksheet GET keeps reachable screen with live alert, Back, and Retry -> Retry succeeds.
+    mode = 'sheet-fail';
+    const pFail1 = playerMod.runStoryPlayer(payload, () => { exits += 1; });
+    boot.appEl.querySelector('#story-go-check').click();
+    await flushMicrotasks();
+    await flushMicrotasks();
+    assert.ok(boot.appEl.querySelector('#story-check-screen'));
+    assert.ok(boot.appEl.querySelector('#story-check-back'));
+    assert.equal(boot.appEl.querySelector('#story-check-retry').hidden, false);
+    assert.ok(boot.appEl.querySelector('#story-check-error').textContent.length > 0);
+    mode = 'answerable';
+    boot.appEl.querySelector('#story-check-retry').click();
+    await flushMicrotasks();
+    await flushMicrotasks();
+    assert.ok(boot.appEl.querySelector('#worksheet'), 'Retry recovers to real answerable worksheet');
+    assert.ok(boot.appEl.textContent.includes('How many parts are on the desk?'));
+    pFail1.destroy();
+
+    // Failing /work GET after canAnswer:true worksheet GET keeps reachable screen with Back and Retry.
+    mode = 'work-fail';
+    const pFail2 = playerMod.runStoryPlayer(payload, () => { exits += 1; });
+    boot.appEl.querySelector('#story-go-check').click();
+    await flushMicrotasks();
+    await flushMicrotasks();
+    assert.ok(boot.appEl.querySelector('#story-check-screen'));
+    assert.ok(boot.appEl.querySelector('#story-check-back'));
+    assert.equal(boot.appEl.querySelector('#story-check-retry').hidden, false);
+    assert.ok(boot.appEl.querySelector('#story-check-error').textContent.length > 0);
+    pFail2.destroy();
+
+    // Pressing Back while worksheet GET is pending invalidates the late reply.
+    mode = 'sheet-deferred';
+    const pBack = playerMod.runStoryPlayer(payload, () => { exits += 1; });
+    boot.appEl.querySelector('#story-go-check').click();
+    await flushMicrotasks();
+    assert.ok(boot.appEl.querySelector('#story-check-back'));
+    boot.appEl.querySelector('#story-check-back').click();
+    const exitsAfterBack = exits;
+    assert.equal(exitsAfterBack, 1);
+    deferredSheet({ ok: true, headers: { get: () => 'family01.student1' }, json: async () => realSheet(false) });
+    await flushMicrotasks();
+    await flushMicrotasks();
+    assert.equal(boot.appEl.querySelector('#worksheet'), null, 'late reply after Back never overwrites screen');
+    pBack.destroy();
 
     // Multi-capacity bins: "Move four counters into two bins." places ALL 4 counters without stalling after 2.
     const pBins = playerMod.createStoryPlayer(sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Move four counters into two bins.' } }));
@@ -1103,19 +1170,27 @@ test('Chad #4839/#4863 regressions: ordered art layers with repeats, accessible 
   }
 });
 
-test('Chad #4863 3a regression: late rejection of earlier voice play() leaves newer voice blob alive and Pause enabled', async () => {
+test('Chad #4863/#4928 3a regressions: late voice rejection, interrupted resume abort, and stale reused-element callbacks', async () => {
   const identity = await import('../../site/js/identity.js');
   const actor = 'family01.student1';
   identity.setIdentity({ family: 'family01', child: 'student1' });
   const env = createFakeEnv();
   const audioEnv = createFakeAudioEnv();
   const pendingPlays = [];
+  const savedListeners = [];
+  let audioElRef = null;
   let audioCreated = 0;
   const origCreate = env.doc.createElement;
   env.doc.createElement = (tag) => {
     const el = origCreate(tag);
     if (String(tag).toLowerCase() === 'audio') {
       audioCreated += 1;
+      audioElRef = el;
+      const origAdd = el.addEventListener.bind(el);
+      el.addEventListener = (type, fn) => {
+        savedListeners.push({ type, fn, loadCount: pendingPlays.length });
+        origAdd(type, fn);
+      };
       el.play = () => {
         el.playCalls += 1;
         return new Promise((resolve, reject) => pendingPlays.push({ resolve, reject }));
@@ -1148,23 +1223,52 @@ test('Chad #4863 3a regression: late rejection of earlier voice play() leaves ne
   await flushMicrotasks();
   assert.equal(audioCreated, 1);
   assert.equal(pendingPlays.length, 1);
+  pendingPlays[0].resolve();
+  await flushMicrotasks();
 
-  // Switch voice while first play() promise is still pending; let second voice succeed.
+  // Order 1: Pause -> Resume (pending) -> Pause -> earlier Resume rejects AbortError.
+  p.togglePauseResume(); // Pause
+  p.togglePauseResume(); // Resume (pendingPlays[1])
+  p.togglePauseResume(); // Pause again
+  pendingPlays[1].reject(Object.assign(new Error('aborted'), { name: 'AbortError' }));
+  await flushMicrotasks();
+  assert.deepEqual(audioEnv.revoked, [], 'interrupted resume never revokes active clip');
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, false);
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').textContent, 'Resume');
+  assert.equal(boot.appEl.querySelector('#story-audio-status').textContent, '');
+
+  // Order 2: Pause -> Resume (pending) -> Pause -> Resume succeeds -> earlier Resume rejects AbortError.
+  p.togglePauseResume(); // Resume (pendingPlays[2])
+  p.togglePauseResume(); // Pause
+  p.togglePauseResume(); // Resume again (pendingPlays[3])
+  pendingPlays[3].resolve();
+  await flushMicrotasks();
+  pendingPlays[2].reject(Object.assign(new Error('aborted'), { name: 'AbortError' }));
+  await flushMicrotasks();
+  assert.deepEqual(audioEnv.revoked, [], 'late abort after newer resume keeps blob alive');
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, false);
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').textContent, 'Pause');
+
+  // Switch voice; save voice-1 callbacks and invoke them after voice 2 is paused.
+  const v1Callbacks = savedListeners.filter((l) => l.loadCount === 0);
   await p.switchVoice('am_adam');
   await flushMicrotasks();
-  assert.equal(pendingPlays.length, 2);
-  pendingPlays[1].resolve();
+  pendingPlays[pendingPlays.length - 1].resolve();
   await flushMicrotasks();
-  assert.equal(audioEnv.created.length, 2);
   assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1']);
-  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, false);
-
-  // Late rejection of the first play() promise must NOT revoke voice 2 or disable Pause.
-  pendingPlays[0].reject(new Error('interrupted by new load'));
+  p.togglePauseResume(); // Pause voice 2
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').textContent, 'Resume');
+  for (const cb of v1Callbacks) cb.fn();
   await flushMicrotasks();
-  assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1'], 'newer voice blob stays alive');
-  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, false, 'Pause stays enabled for active voice');
-  assert.equal(boot.appEl.querySelector('#story-audio-status').textContent, '', 'active voice status stays clear');
-  p.destroy();
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').textContent, 'Resume', 'voice-1 ended callback ignored');
+  assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1'], 'voice-1 error callback ignored');
+  assert.equal(boot.appEl.querySelector('#story-audio-status').textContent, '');
+
+  // Genuine active media error on voice 2 still falls back to captions cleanly.
+  audioElRef.dispatch('error');
+  await flushMicrotasks();
   assert.deepEqual(audioEnv.revoked, ['blob:gek-test-1', 'blob:gek-test-2']);
+  assert.equal(boot.appEl.querySelector('#story-audio-status').textContent, playerMod.VOICE_OFF_TEXT);
+  assert.equal(boot.appEl.querySelector('#story-pause-resume').disabled, true);
+  p.destroy();
 });

@@ -290,10 +290,7 @@ function worksheetCard(render, error, sheet) {
         'data-lesson': sheet.lessonId,
         onclick: (e) => {
           supersede();
-          return act(e.currentTarget, error, () => openStoryLesson(sheet, render, {
-            listData: data,
-            onGoToCheck: () => act(null, error, () => worksheetScreen(render, sheet)),
-          }));
+          return act(e.currentTarget, error, () => openStoryLesson(sheet, render, { listData: data }));
         },
       }, data.stories.length === 1 ? 'Open story' : `Open stories (${data.stories.length})`));
     }).catch((err) => { if (!isSuperseded(err)) { /* keep Format 1 card untouched */ } });

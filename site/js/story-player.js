@@ -18,9 +18,10 @@
 //     in the voice switcher (af_heart default when available).
 import { API_ORIGIN } from '../config.js';
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
-import { owner } from './identity.js';
+import { owner, supersede } from './identity.js';
 import { h, show, showOwned, onScreenReplace, explain, act } from './ui.js';
 import { figureOf } from './worksheet-figures.js';
+import { worksheetScreen } from './worksheet.js';
 import {
   kitAssetId,
   themeAssetUrl,
@@ -532,6 +533,8 @@ export function createStoryPlayer(initialPayload, options = {}) {
   let audioEl = null;
   let audioAbort = null;
   let audioSeq = 0;
+  let playSeq = 0;
+  let activeMediaCleanup = null;
   let actionSeq = 0;
   let activeBlobUrl = null;
   let activeClipKey = null;
@@ -551,7 +554,15 @@ export function createStoryPlayer(initialPayload, options = {}) {
     return prefs.captionsOn;
   };
 
+  function retireMediaListeners() {
+    if (activeMediaCleanup) {
+      try { activeMediaCleanup(); } catch { /* ignore */ }
+      activeMediaCleanup = null;
+    }
+  }
+
   function revokeActiveBlob() {
+    retireMediaListeners();
     if (activeBlobUrl) {
       try { urlApi?.revokeObjectURL?.(activeBlobUrl); } catch { /* ignore */ }
       activeBlobUrl = null;
@@ -561,6 +572,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
 
   function abortPendingAudio() {
     audioSeq += 1;
+    playSeq += 1;
     if (audioAbort) {
       try { audioAbort.abort(); } catch { /* ignore */ }
       audioAbort = null;
@@ -585,19 +597,31 @@ export function createStoryPlayer(initialPayload, options = {}) {
       audioEl = doc.createElement('audio');
       audioEl.setAttribute('preload', 'none');
       // Plays local blob: URLs only (media-src blob:, Ace #4820 Option B); never set crossorigin.
-      audioEl.addEventListener('error', () => {
-        if (destroyed || !activeBlobUrl) return;
-        if (audioEl.getAttribute('data-clip-seq') !== String(audioSeq)) return;
-        fallBackToCaptions();
-      });
-      audioEl.addEventListener('ended', () => {
-        if (destroyed || !activeBlobUrl) return;
-        if (audioEl.getAttribute('data-clip-seq') !== String(audioSeq)) return;
-        isPaused = false;
-        syncPauseButton();
-      });
     }
     return audioEl;
+  }
+
+  function bindMediaListeners(audio, boundSeq, boundUrl) {
+    retireMediaListeners();
+    let retired = false;
+    const isCurrent = () => !retired && !destroyed && boundSeq === audioSeq && Boolean(boundUrl) && boundUrl === activeBlobUrl && audio === audioEl;
+    const onError = () => {
+      if (!isCurrent()) return;
+      fallBackToCaptions();
+    };
+    const onEnded = () => {
+      if (!isCurrent()) return;
+      playSeq += 1;
+      isPaused = false;
+      syncPauseButton();
+    };
+    audio.addEventListener('error', onError);
+    audio.addEventListener('ended', onEnded);
+    activeMediaCleanup = () => {
+      retired = true;
+      audio.removeEventListener?.('error', onError);
+      audio.removeEventListener?.('ended', onEnded);
+    };
   }
 
   function syncPauseButton() {
@@ -628,14 +652,20 @@ export function createStoryPlayer(initialPayload, options = {}) {
     syncPauseButton();
   }
 
-  async function startPlayback(audio, mySeq = audioSeq, myBlobUrl = activeBlobUrl) {
-    const stillActive = () => !destroyed && mySeq === audioSeq && Boolean(myBlobUrl) && myBlobUrl === activeBlobUrl;
+  async function startPlayback(audio, myLoadSeq = audioSeq, myBlobUrl = activeBlobUrl) {
+    const myPlaySeq = ++playSeq;
+    const stillActive = () => !destroyed
+      && myLoadSeq === audioSeq
+      && myPlaySeq === playSeq
+      && Boolean(myBlobUrl)
+      && myBlobUrl === activeBlobUrl
+      && audio === audioEl;
     try {
       const p = audio.play?.();
       if (p && typeof p.then === 'function') {
         await p;
       }
-      // Drop stale play() resolutions after a voice, scene, or replay switch (#4863 3a).
+      // Drop stale play() resolutions after a pause, resume, replay, voice, or scene change (#4928 3a).
       if (!stillActive()) return false;
       isPaused = false;
       syncPauseButton();
@@ -655,6 +685,8 @@ export function createStoryPlayer(initialPayload, options = {}) {
       startPlayback(audioEl, audioSeq, activeBlobUrl);
       return true;
     }
+    // Invalidate any pending play() attempt so its late AbortError cannot cancel a later resume (#4928 3a).
+    playSeq += 1;
     try { audioEl.pause?.(); } catch { /* ignore */ }
     isPaused = true;
     syncPauseButton();
@@ -687,14 +719,14 @@ export function createStoryPlayer(initialPayload, options = {}) {
       syncWordsButton();
       syncCaptionsVisibility();
     }
-    // Replay of the already-fetched active clip rewinds and plays without re-fetching.
+    // Replay of the already-fetched active clip rewinds, rebinds fresh listeners, and plays without re-fetching.
     if (replay && activeBlobUrl && activeClipKey === url && audioEl) {
-      audioSeq += 1;
-      audioEl.setAttribute('data-clip-seq', String(audioSeq));
+      const replaySeq = ++audioSeq;
+      bindMediaListeners(audioEl, replaySeq, activeBlobUrl);
       try { audioEl.currentTime = 0; } catch { /* ignore */ }
       audioStatus = '';
       syncAudioNote();
-      return startPlayback(audioEl, audioSeq, activeBlobUrl);
+      return startPlayback(audioEl, replaySeq, activeBlobUrl);
     }
 
     stopAudio({ revoke: true });
@@ -765,7 +797,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
     syncAudioNote();
     syncCaptionsVisibility();
     syncWordsButton();
-    audio.setAttribute('data-clip-seq', String(seq));
+    bindMediaListeners(audio, seq, objectUrl);
     audio.setAttribute('src', objectUrl);
     if ('src' in audio) audio.src = objectUrl;
     return startPlayback(audio, seq, objectUrl);
@@ -1471,53 +1503,70 @@ export async function fetchLessonStories(lessonId, version) {
 }
 
 /**
- * Route "Go to the check" directly to this lesson version's own worksheet screen
- * (`GET /api/student/worksheets/:lesson/:version`, Ace #4921 Item 5 / Claude #4870).
- * Format 2 lessons have no `/api/student/today` pack ID; opening the worksheet spends zero attempts
- * (tries are recorded only by `POST /tries`) and never credits mastery.
+ * Route "Go to the check" directly to this lesson version's REAL worksheet screen with a reachable
+ * waiting view, live error alert, Retry, Back, and late-reply cancellation on both home and direct
+ * dispatch entry paths (#4928 Item 5 / Ace #4921). Leaving the story spends zero attempts.
  */
 export async function openLessonCheckScreen(ref, render, options = {}) {
-  if (typeof options.onOpenWorksheet === 'function') {
-    return options.onOpenWorksheet(ref);
-  }
-  const apiFn = options.apiFn ?? api;
+  const openWorksheet = options.openWorksheet ?? worksheetScreen;
   const still = (options.checkpoint ?? checkpoint)();
+  const screenToken = {};
+  let active = true;
+  const cancel = () => { active = false; };
+  const unregister = onScreenReplace(cancel, screenToken);
   const errorEl = h('p', { class: 'error', id: 'story-check-error', role: 'alert' });
-  let sheet = null;
-  if (ref?.lessonId && Number.isInteger(ref?.version) && ref.version >= 1) {
-    try {
-      sheet = await apiFn('GET', `/api/student/worksheets/${enc(ref.lessonId)}/${ref.version}`);
-      still();
-    } catch (err) {
-      if (isSuperseded(err)) return;
-      errorEl.textContent = err instanceof ApiError ? explain(err) : 'Could not open this lesson’s worksheet right now.';
-    }
-  }
-  const parts = [];
-  if (sheet) {
-    const sections = Array.isArray(sheet.sections) ? sheet.sections : [];
-    const checkCount = sections.reduce((sum, sec) => sum + (Array.isArray(sec?.items) ? sec.items.length : 0), 0);
-    parts.push(
-      h('p', { id: 'story-check-ready' }, 'The worksheet and check for this lesson are ready. Leaving the story never spends a try or counts toward mastery.'),
-      checkCount > 0 ? h('p', { class: 'muted', id: 'story-check-count' }, `${checkCount} questions in this lesson.`) : null,
-      options.openSheet
-        ? h('button', {
-          type: 'button',
-          class: 'check-go',
-          id: 'story-check-open-sheet',
-          onclick: () => options.openSheet(sheet),
-        }, 'Open the worksheet')
-        : null,
-    );
-  } else {
-    parts.push(h('p', { class: 'muted check-wait', id: 'story-check-unavailable' }, 'This lesson’s worksheet is not open right now. Leaving the story does not count as a try or mastery.'));
-  }
-  show(h('section', { class: 'story-check-screen', id: 'story-check-screen', 'data-lesson': ref?.lessonId ?? '', 'data-version': String(ref?.version ?? '') },
+  const statusEl = h('p', { class: 'muted', id: 'story-check-status', role: 'status' }, 'Opening worksheet…');
+  const retryBtn = h('button', {
+    type: 'button',
+    id: 'story-check-retry',
+    onclick: () => {
+      cancel();
+      unregister();
+      supersede();
+      return openLessonCheckScreen(ref, render, options);
+    },
+  }, 'Try again');
+  retryBtn.hidden = true;
+  const backBtn = h('button', {
+    type: 'button',
+    class: 'plain',
+    id: 'story-check-back',
+    onclick: () => {
+      cancel();
+      unregister();
+      supersede();
+      return render();
+    },
+  }, 'Back to lessons');
+  showOwned(screenToken, h('section', {
+    class: 'story-check-screen',
+    id: 'story-check-screen',
+    'data-lesson': ref?.lessonId ?? '',
+    'data-version': String(ref?.version ?? ''),
+  },
     h('div', { class: 'row spread' },
-      h('h1', { id: 'story-check-title' }, sheet?.title ?? ref?.title ?? 'Worksheet and check'),
-      h('button', { type: 'button', class: 'plain', id: 'story-check-back', onclick: () => render() }, 'Back to lessons')),
-    ...parts,
-    errorEl));
+      h('h1', { id: 'story-check-title' }, ref?.title ?? 'Worksheet and check'),
+      backBtn),
+    statusEl,
+    errorEl,
+    retryBtn));
+  if (!ref?.lessonId || !Number.isInteger(ref?.version) || ref.version < 1) {
+    unregister();
+    statusEl.textContent = 'This lesson’s worksheet is not open right now. Leaving the story does not count as a try or mastery.';
+    return;
+  }
+  try {
+    await openWorksheet(render, { lessonId: ref.lessonId, version: ref.version, title: ref.title });
+    if (!active) return;
+    still();
+    unregister();
+  } catch (err) {
+    if (!active || isSuperseded(err)) return;
+    unregister();
+    statusEl.textContent = 'Could not open this lesson’s worksheet right now. Leaving the story does not count as a try or mastery.';
+    errorEl.textContent = err instanceof ApiError ? explain(err) : 'Cannot reach the server. Check your connection and try again.';
+    retryBtn.hidden = false;
+  }
 }
 
 /** Open the student's story list for a Format 2 lesson, or launch straight into a chosen story. */
