@@ -88,6 +88,8 @@ function buildQueries(q, s) {
          FROM child_game_try
         WHERE family_id = @family ORDER BY sitting_id, item_id, try_number`,
     ),
+    q.stmt('SELECT child_id, lesson_id, version, sha256, story_id, kind, round, scene_index, done, times_finished, finished_at, started_at, updated_at FROM story_progress WHERE family_id = @family ORDER BY child_id, lesson_id, version, story_id'),
+    q.stmt('SELECT child_id, lesson_id, version, sha256, story_id, scene_id, kind, tries, misses, last_result, first_at, last_at FROM story_scene_tries WHERE family_id = @family ORDER BY child_id, lesson_id, version, story_id, scene_id'),
   ];
 }
 
@@ -153,7 +155,7 @@ function shapeExport(c, results) {
   const [
     famR, zoneR, parR, keyCountR, devR, childR, packR, clR, cllR, appR,
     sessR, attR, swAppR, swRefR, mastR, mdayR, revR, actR, wtryR, wdraftR, recR, billR,
-    gsitR, gitemR, ghintR, gtryR,
+    gsitR, gitemR, ghintR, gtryR, splaceR, striesR,
   ] = results.map((r) => r.results);
   const family = famR[0];
   if (!family) throw new HttpError(404, 'not_found');
@@ -216,6 +218,15 @@ function shapeExport(c, results) {
       readings: tryJson(r.readings), note: r.note, lessonId: r.lesson_id, version: r.version, revision: r.revision, createdAt: r.created_at, changedAt: r.changed_at,
     })),
     gameSittings: shapeGameSittings(gsitR, gitemR, ghintR, gtryR),
+    // Lesson Format 2 stories: the child's place in each, and a count of tries for each scene. No answer is kept.
+    storyProgress: splaceR.map((r) => ({
+      childId: r.child_id, lessonId: r.lesson_id, version: r.version, sha256: r.sha256, storyId: r.story_id, kind: r.kind,
+      timesThrough: r.round, sceneIndex: r.scene_index, done: r.done === 1, timesFinished: r.times_finished, finishedAt: r.finished_at, startedAt: r.started_at, updatedAt: r.updated_at,
+    })),
+    storySceneTries: striesR.map((r) => ({
+      childId: r.child_id, lessonId: r.lesson_id, version: r.version, sha256: r.sha256, storyId: r.story_id, sceneId: r.scene_id, kind: r.kind,
+      tries: r.tries, misses: r.misses, lastResult: r.last_result, firstAt: r.first_at, lastAt: r.last_at,
+    })),
     billing: {
       access: hasAccess(c, billingRow),
       freeAccess: billingRow?.free_access === 1,

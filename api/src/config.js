@@ -102,6 +102,11 @@ export function validateConfig(raw) {
 
   const billing = billingFrom(raw, problems);
 
+  // The public half of the key that voice packs are signed with (Lesson Format 2). Without it no
+  // voice pack is taken in, and stories are read from their captions.
+  const storyPackKey = String(raw.STORY_PACK_KEY ?? '').trim();
+  if (storyPackKey !== '' && !/^[A-Za-z0-9_-]{43}$/.test(storyPackKey)) problems.push('STORY_PACK_KEY must be an Ed25519 public key: 32 bytes in base64url, with no padding');
+
   if (problems.length) throw new ConfigError(problems);
   return Object.freeze({
     siteOrigins: Object.freeze(siteOrigins),
@@ -116,5 +121,6 @@ export function validateConfig(raw) {
     cookieSecure: secure,
     allowTestPacks,
     billing,
+    storyPackKey: storyPackKey === '' ? null : storyPackKey,
   });
 }
