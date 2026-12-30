@@ -143,6 +143,23 @@
   pointer-events: none;
 }
 
+.story-art-layers {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.4rem;
+  max-width: min(22rem, 100%);
+}
+
+.story-layer-img {
+  width: clamp(2.5rem, 8vw, 4.25rem);
+  height: clamp(2.5rem, 8vw, 4.25rem);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px oklch(0.2 0.04 250 / 0.2));
+}
+
 .story-guide {
   position: relative;
   z-index: 2;
@@ -465,6 +482,54 @@ body.reduced-motion .ambient-critter {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.5rem;
+}
+
+.story-movable-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.story-movable-spot {
+  min-height: 3.75rem;
+  border: 2px dashed var(--navy);
+  border-radius: 12px;
+  background: var(--page);
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.story-movable-spot.has-piece {
+  border-style: solid;
+  background: var(--sun-soft);
+}
+
+.story-movable-spot-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.story-movable-status {
+  margin: 0.45rem 0 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.story-check-screen {
+  text-align: left;
+  background: var(--card);
+  border: 3px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--navy);
+  padding: 1.25rem;
+  margin-top: 1rem;
 }
 
 .story-player button.story-token {

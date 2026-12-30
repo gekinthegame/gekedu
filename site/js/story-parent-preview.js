@@ -3,7 +3,7 @@
 import { API_ORIGIN } from '../config.js';
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { signInChangedElsewhere } from './identity.js';
-import { when } from './ui.js';
+import { when, onNodeRemoved } from './ui.js';
 import { resolveClipUrl } from './story-ambient.js';
 import { joinOptionsWithPictures, createChoicePictureElement, VOICE_OFF_TEXT } from './story-player.js';
 
@@ -224,6 +224,13 @@ export function buildParentStoriesCard(data, { apiOrigin = API_ORIGIN, doc = glo
     });
     section.append(card);
   }
+  const stopAll = () => {
+    for (const fn of audioOpts.cleanup) {
+      try { fn(); } catch { /* ignore */ }
+    }
+  };
+  section.storyCleanup = stopAll;
+  onNodeRemoved(section, stopAll);
   return section;
 }
 

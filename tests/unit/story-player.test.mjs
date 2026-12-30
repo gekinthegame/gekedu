@@ -802,3 +802,277 @@ test('parent preview and child story progress cards render pins, auto voices, pi
   assert.ok(progress.textContent.includes('s1: 2 tries, 1 misses'));
   assert.equal(parentMod.buildParentStoriesCard({ stories: [] }, { doc: env.doc }), null);
 });
+
+test('Chad #4839 regressions: host screen transition stops audio, aborts fetch, removes key handlers, and revokes parent preview URLs', async () => {
+  const identity = await import('../../site/js/identity.js');
+  const ui = await import('../../site/js/ui.js');
+  const actor = 'family01.student1';
+  const signIn = () => identity.setIdentity({ family: 'family01', child: 'student1' });
+  const clip = '/api/student/story-media/l1/v1/abc/af_heart/r1/s2.main.1111.mp3';
+  const audible = () => sampleChoiceScene({ clipsPending: false, clipUrl: clip });
+  const make = (env, audio, options = {}) => playerMod.createStoryPlayer(audible(), {
+    doc: env.doc, win: env.win, storage: env.storage, urlApi: audio.urlApi,
+    fetch: async () => audio.makeResponse({ actor }), ...options,
+  });
+
+  // 1. Live player torn down automatically when someoneElseScreen replaces #app.
+  signIn();
+  {
+    const env = createFakeEnv();
+    const audio = createFakeAudioEnv();
+    const p = make(env, audio);
+    await p.readyAudio();
+    const a = env.createdAudio[0];
+    const pauses = a.pauseCalls;
+    identity.forgetPageIdentity();
+    ui.someoneElseScreen(() => {});
+    assert.ok(boot.appEl.querySelector('#someone-else-title'));
+    assert.ok(a.pauseCalls - pauses >= 1, 'audio paused on host screen transition');
+    assert.equal(audio.revoked.length, 1, 'blob URL revoked on host screen transition');
+    assert.equal(env.win.listenerCount('keydown'), 0, 'keydown listener removed on host screen transition');
+    env.win.dispatchKey('r');
+    await flushMicrotasks();
+    assert.equal(a.playCalls, 1, 'pressing R after sign-in screen cannot replay prior child clip');
+    signIn();
+  }
+
+  // 2. Pending audio fetch aborted on host screen transition (zero late blobs).
+  {
+    const env = createFakeEnv();
+    const audio = createFakeAudioEnv();
+    let signal = null;
+    let resolve = null;
+    const p = make(env, audio, {
+      fetch: (_url, init) => { signal = init.signal; return new Promise((r) => { resolve = r; }); },
+    });
+    identity.forgetPageIdentity();
+    ui.someoneElseScreen(() => {});
+    assert.equal(signal.aborted, true, 'pending fetch aborted on screen switch');
+    resolve(audio.makeResponse({ actor }));
+    await p.readyAudio();
+    assert.equal(audio.created.length, 0, 'zero late blobs created');
+    signIn();
+  }
+
+  // 3. Parent preview blob URL revoked when ui.show replaces the screen.
+  {
+    const env = createFakeEnv();
+    const audio = createFakeAudioEnv();
+    const card = parentMod.buildParentStoriesCard({
+      stories: [{
+        storyId: 's',
+        title: 'Story',
+        voices: [],
+        scenes: [{ id: 's1', narration: { speaker: 'beeper', text: 'Hi', clipUrl: clip.replace('/student/', '/parent/') }, action: { kind: 'next', label: 'Next' } }],
+      }],
+    }, { doc: env.doc, urlApi: audio.urlApi, fetchFn: async () => audio.makeResponse() });
+    ui.show(card);
+    card.querySelector('.parent-story-audio-btn').click();
+    await flushMicrotasks();
+    assert.equal(audio.created.length, 1);
+    identity.supersede();
+    ui.show(boot.doc.createElement('p'));
+    assert.equal(audio.revoked.length, 1, 'parent preview blob URL revoked on screen replacement');
+  }
+});
+
+test('Chad #4839 regressions: strict x-gek-as tag and forced visible captions on error with saved captions off', async () => {
+  const identity = await import('../../site/js/identity.js');
+  const actor = 'family01.student1';
+  const clip = '/api/student/story-media/l1/v1/abc/af_heart/r1/s2.main.2222.mp3';
+  identity.setIdentity({ family: 'family01', child: 'student1' });
+
+  // Missing x-gek-as tag must refuse playback and keep captions visible.
+  {
+    const env = createFakeEnv();
+    const audio = createFakeAudioEnv();
+    env.storage.setItem(playerMod.CAPTIONS_PREF_KEY, 'off');
+    const p = playerMod.createStoryPlayer(sampleChoiceScene({ clipsPending: false, clipUrl: clip }), {
+      doc: env.doc, win: env.win, storage: env.storage, urlApi: audio.urlApi,
+      fetch: async () => audio.makeResponse({ actor: null }),
+    });
+    await p.readyAudio();
+    assert.equal(env.createdAudio.length, 0);
+    assert.equal(audio.created.length, 0);
+    assert.equal(boot.appEl.querySelector('#story-caption-text').hidden, false);
+    assert.equal(boot.appEl.querySelector('#story-words-toggle').disabled, true);
+    assert.equal(boot.appEl.querySelector('#story-words-toggle').getAttribute('aria-pressed'), 'true');
+    p.destroy();
+  }
+
+  // Missing captured child identity must refuse playback.
+  {
+    identity.forgetPageIdentity();
+    const env = createFakeEnv();
+    const audio = createFakeAudioEnv();
+    const p = playerMod.createStoryPlayer(sampleChoiceScene({ clipsPending: false, clipUrl: clip }), {
+      doc: env.doc, win: env.win, storage: env.storage, urlApi: audio.urlApi,
+      fetch: async () => audio.makeResponse({ actor }),
+    });
+    await p.readyAudio();
+    assert.equal(audio.created.length, 0);
+    identity.setIdentity({ family: 'family01', child: 'student1' });
+    p.destroy();
+  }
+
+  // 401, network error, and play() rejection all force captions visible when saved pref was off.
+  for (const mode of ['401', 'network', 'play-reject']) {
+    const env = createFakeEnv();
+    const audio = createFakeAudioEnv();
+    env.storage.setItem(playerMod.CAPTIONS_PREF_KEY, 'off');
+    const p = playerMod.createStoryPlayer(sampleChoiceScene({ clipsPending: false, clipUrl: clip }), {
+      doc: env.doc, win: env.win, storage: env.storage, urlApi: audio.urlApi,
+      fetch: async () => {
+        if (mode === '401') return audio.makeResponse({ ok: false, status: 401 });
+        if (mode === 'network') throw new Error('offline');
+        return audio.makeResponse({ actor });
+      },
+      mount: (node) => {
+        if (mode === 'play-reject') {
+          const orig = env.doc.createElement;
+          env.doc.createElement = (tag) => {
+            const el = orig(tag);
+            if (String(tag).toLowerCase() === 'audio') el.playReject = true;
+            return el;
+          };
+        }
+        boot.appEl.replaceChildren(node);
+      },
+    });
+    await p.readyAudio();
+    assert.equal(boot.appEl.textContent.includes(playerMod.VOICE_OFF_TEXT), true, mode);
+    assert.equal(boot.appEl.querySelector('#story-caption-text').hidden, false, `${mode} forces caption visible`);
+    assert.equal(boot.appEl.querySelector('#story-words-toggle').disabled, true, `${mode} locks words toggle`);
+    p.destroy();
+  }
+});
+
+test('Chad #4839 regressions: voice persists across actions, out-of-order switchVoice discarded, stale retires pendingPress', async () => {
+  const identity = await import('../../site/js/identity.js');
+  const actor = 'family01.student1';
+  identity.setIdentity({ family: 'family01', child: 'student1' });
+  const savedFetch = globalThis.fetch;
+  try {
+    // 1. Voice query sent on scene, answer, next, and again.
+    const initial = sampleChoiceScene();
+    const voices = ['af_heart', 'am_adam', 'bf_emma'].map((voiceId) => ({ voiceId, displayName: voiceId }));
+    const requests = [];
+    globalThis.fetch = async (url) => {
+      const u = new URL(url, 'https://example.invalid');
+      const voiceId = u.searchParams.get('voice') ?? 'af_heart';
+      requests.push([u.pathname.split('/').pop(), voiceId]);
+      return { ok: true, headers: { get: () => actor }, json: async () => ({ ...initial, voiceId, clipsPending: false }) };
+    };
+    const p = playerMod.createStoryPlayer(initial, { voices });
+    await p.switchVoice('am_adam');
+    boot.appEl.querySelector('.story-choice').click();
+    await p.submitAnswer();
+    await p.goNext();
+    await p.readAgain();
+    assert.deepEqual(requests.map((pair) => pair[1]), ['am_adam', 'am_adam', 'am_adam', 'am_adam']);
+
+    // Out-of-order slow switchVoice cannot overwrite a newer switchVoice.
+    const pending = [];
+    globalThis.fetch = (url) => {
+      const u = new URL(url, 'https://example.invalid');
+      const voiceId = u.searchParams.get('voice');
+      return new Promise((resolve) => {
+        pending.push({ voiceId, resolve: () => resolve({ ok: true, headers: { get: () => actor }, json: async () => ({ ...initial, voiceId, clipsPending: false }) }) });
+      });
+    };
+    const slow = p.switchVoice('af_heart');
+    const fast = p.switchVoice('bf_emma');
+    pending[1].resolve();
+    await fast;
+    pending[0].resolve();
+    await slow;
+    assert.equal(p.getState().voiceId, 'bf_emma', 'out-of-order earlier voice reply discarded');
+    p.destroy();
+
+    // 2. Definitive stale reply retires pendingPress so next submit uses new server press token and fresh tryId.
+    const replies = [];
+    const calls = [];
+    globalThis.fetch = async (_url, init) => {
+      calls.push(JSON.parse(init.body));
+      return { ok: true, headers: { get: () => actor }, json: async () => replies.shift() };
+    };
+    const p2 = playerMod.createStoryPlayer(sampleChoiceScene());
+    const newer = '00000000-0000-4000-8000-000000000001';
+    boot.appEl.querySelector('.story-choice').click();
+    for (let i = 0; i < 2; i += 1) {
+      replies.push({ ...sampleChoiceScene({ press: newer }), stale: true, saved: false, result: 'not-yet' });
+      await p2.submitAnswer();
+    }
+    assert.equal(p2.getState().scene.action.press, newer);
+    assert.equal(calls[1].press, newer, 'second submission uses new server press token');
+    assert.notEqual(calls[1].tryId, calls[0].tryId, 'second submission uses a fresh tryId');
+    p2.destroy();
+  } finally {
+    globalThis.fetch = savedFetch;
+  }
+});
+
+test('Chad #4839 regressions: ordered art layers with repeats, accessible piece/spot tray, and direct Go to the check routing', async () => {
+  const payload = sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Move two cards into the two spots.' } });
+  payload.scene.art.layers = ['counterToken', 'counterToken', 'badge'];
+  let exits = 0;
+  const savedFetch = globalThis.fetch;
+  const apiCalls = [];
+  globalThis.fetch = async (url) => {
+    apiCalls.push(String(url));
+    return {
+      ok: true,
+      headers: { get: () => 'family01.student1' },
+      json: async () => ({
+        lessons: [{
+          lessonId: payload.lessonId,
+          version: payload.version,
+          packId: 'p1',
+          check: { kind: 'mastery', action: 'start', triesLeft: 2 },
+        }],
+      }),
+    };
+  };
+  try {
+    const p = playerMod.runStoryPlayer(payload, () => { exits += 1; });
+    const stage = boot.appEl.querySelector('.story-stage');
+    const sources = stage.querySelectorAll('img').map((img) => img.getAttribute('src'));
+    assert.deepEqual(sources, [
+      'themes/robots-and-inventors/v1/backdrop.webp',
+      'themes/robots-and-inventors/v1/counter-token.svg',
+      'themes/robots-and-inventors/v1/counter-token.svg',
+      'themes/robots-and-inventors/v1/badge.svg',
+      'themes/robots-and-inventors/v1/guide-encourage.png',
+    ], 'renders every ordered art layer including repeats');
+
+    // Exact two cards & two spots (not 5 generic Piece buttons) with accessible move & return.
+    const pieces = boot.appEl.querySelectorAll('.story-token');
+    assert.deepEqual(pieces.map((b) => b.textContent), ['Card 1', 'Card 2']);
+    pieces[0].click();
+    assert.equal(boot.appEl.querySelector('.story-token').getAttribute('aria-pressed'), 'true');
+    boot.appEl.querySelectorAll('.story-spot-btn')[1].click();
+    assert.ok(boot.appEl.querySelector('#story-movable-status').textContent.includes('Placed Card 1 in Spot 2'));
+    const placedBtn = boot.appEl.querySelectorAll('.story-token').find((b) => b.getAttribute('data-placed-spot') === 'spot-2');
+    assert.ok(placedBtn, 'piece visibly moved into destination spot');
+    placedBtn.click();
+    assert.ok(boot.appEl.querySelector('#story-movable-status').textContent.includes('Returned Card 1 from Spot 2'));
+
+    // Go to the check routes to this lesson's check screen without calling generic render or spending an attempt.
+    boot.appEl.querySelector('#story-go-check').click();
+    await flushMicrotasks();
+    assert.equal(exits, 0, 'Go to the check does not route to generic lesson list');
+    assert.ok(boot.appEl.querySelector('#story-check-screen'));
+    assert.ok(boot.appEl.querySelector('#story-check-start'));
+    assert.ok(boot.appEl.textContent.includes('2 more times today'));
+    assert.equal(apiCalls.some((u) => u.includes('/sessions')), false, 'does not spend an attempt automatically');
+    p.destroy();
+
+    // Text-only movable cue with no explicit count or layers renders zero fabricated buttons.
+    const pText = playerMod.createStoryPlayer(sampleChoiceScene({ help: { level: 3, canMove: true, movable: 'Slide the marker along the picture.' } }));
+    assert.equal(boot.appEl.querySelectorAll('.story-token').length, 0);
+    assert.ok(boot.appEl.textContent.includes('Slide the marker along the picture.'));
+    pText.destroy();
+  } finally {
+    globalThis.fetch = savedFetch;
+  }
+});

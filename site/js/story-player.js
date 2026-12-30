@@ -19,7 +19,7 @@
 import { API_ORIGIN } from '../config.js';
 import { api, ApiError, checkpoint, isSuperseded } from './api.js';
 import { owner } from './identity.js';
-import { h, show, explain, act } from './ui.js';
+import { h, show, showOwned, onScreenReplace, explain, act } from './ui.js';
 import { figureOf } from './worksheet-figures.js';
 import {
   kitAssetId,
@@ -227,6 +227,27 @@ function buildStageVisual(payload, motionOn, doc) {
 
   const guideRole = guideRoleFor(payload);
   const guideUrl = themeAssetUrl(theme, guideRole);
+  const layers = Array.isArray(art?.layers) ? art.layers : [];
+  if (layers.length > 0) {
+    const layerWrap = doc.createElement('div');
+    layerWrap.setAttribute('class', 'story-art-layers');
+    layerWrap.setAttribute('aria-hidden', 'true');
+    layers.forEach((role, index) => {
+      const layerUrl = themeAssetUrl(theme, role);
+      if (!layerUrl) return;
+      const img = doc.createElement('img');
+      img.setAttribute('src', layerUrl);
+      img.setAttribute('alt', '');
+      img.setAttribute('aria-hidden', 'true');
+      img.setAttribute('class', 'story-layer-img');
+      img.setAttribute('data-layer-role', role);
+      img.setAttribute('data-layer-id', kitAssetId(role) ?? '');
+      img.setAttribute('data-layer-index', String(index));
+      img.addEventListener('error', () => { img.remove?.(); });
+      layerWrap.append(img);
+    });
+    if (layerWrap.children.length > 0) stage.append(layerWrap);
+  }
   if (guideUrl) {
     const guide = doc.createElement('img');
     guide.setAttribute('src', guideUrl);
@@ -246,42 +267,199 @@ function buildStageVisual(payload, motionOn, doc) {
   return stage;
 }
 
-function buildMovableTray(movableText, doc) {
+const NUMBER_WORDS = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
+  seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+};
+const parseCount = (raw) => {
+  const k = String(raw ?? '').toLowerCase();
+  if (Object.hasOwn(NUMBER_WORDS, k)) return NUMBER_WORDS[k];
+  const n = Number(k);
+  return Number.isInteger(n) && n >= 1 && n <= 12 ? n : null;
+};
+const titleCase = (word) => (word ? `${word[0].toUpperCase()}${word.slice(1)}` : '');
+const singularize = (word) => {
+  const w = String(word ?? '').toLowerCase();
+  if (w === 'boxes') return 'box';
+  if (w.endsWith('s') && w.length > 1) return w.slice(0, -1);
+  return w;
+};
+const roleLabel = (role) => {
+  const id = kitAssetId(role) ?? role;
+  return id.split('-').map(titleCase).join(' ');
+};
+const GUIDE_OR_BG_ROLES = new Set(['backdrop', 'cardBanner', 'guideIdle', 'guideEncourage', 'guideCelebrate']);
+
+/**
+ * Derive honest movable pieces and destination spots from structured fields, explicit cue counts,
+ * or non-guide `art.layers`. Returns null when the cue is text-only with no explicit piece count,
+ * so the UI never fabricates unrelated generic buttons.
+ */
+export function deriveMovableModel(help) {
+  if (!help) return null;
+  if (Array.isArray(help.movableItems) && help.movableItems.length > 0) {
+    const pieces = help.movableItems.map((item, i) => (
+      typeof item === 'string'
+        ? { id: `piece-${i + 1}`, label: item }
+        : { id: String(item.id ?? `piece-${i + 1}`), label: String(item.label ?? `Piece ${i + 1}`) }
+    ));
+    const spots = Array.isArray(help.spots) && help.spots.length > 0
+      ? help.spots.map((spot, i) => (
+        typeof spot === 'string'
+          ? { id: `spot-${i + 1}`, label: spot }
+          : { id: String(spot.id ?? `spot-${i + 1}`), label: String(spot.label ?? `Spot ${i + 1}`) }
+      ))
+      : pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}` }));
+    return { pieces, spots };
+  }
+  const text = typeof help.movable === 'string' ? help.movable : '';
+  const pieceMatch = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+(cards?|pieces?|counters?|tokens?|tiles?|blocks?|bars?|bolts?|events?|dots?|items?|stickers?|numbers?|shapes?|buttons?)\b/i.exec(text);
+  if (pieceMatch) {
+    const count = parseCount(pieceMatch[1]);
+    if (count) {
+      const noun = titleCase(singularize(pieceMatch[2]));
+      const pieces = Array.from({ length: count }, (_, i) => ({ id: `piece-${i + 1}`, label: `${noun} ${i + 1}` }));
+      const spotMatch = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d{1,2})\s+(spots?|slots?|box(?:es)?|bins?|spaces?|places?|circles?|trays?|columns?)\b/i.exec(text);
+      const spotCount = spotMatch ? (parseCount(spotMatch[1]) ?? count) : count;
+      const spotNoun = spotMatch ? titleCase(singularize(spotMatch[2])) : 'Spot';
+      const spots = Array.from({ length: spotCount }, (_, i) => ({ id: `spot-${i + 1}`, label: `${spotNoun} ${i + 1}` }));
+      return { pieces, spots };
+    }
+  }
+  const layers = Array.isArray(help.art?.layers)
+    ? help.art.layers.filter((r) => typeof r === 'string' && !GUIDE_OR_BG_ROLES.has(r) && Boolean(kitAssetId(r)))
+    : [];
+  if (layers.length > 0) {
+    const counts = new Map();
+    for (const r of layers) counts.set(r, (counts.get(r) ?? 0) + 1);
+    const seen = new Map();
+    const pieces = layers.map((r, i) => {
+      const next = (seen.get(r) ?? 0) + 1;
+      seen.set(r, next);
+      const suffix = counts.get(r) > 1 ? ` ${next}` : '';
+      return { id: `layer-${i + 1}`, label: `${roleLabel(r)}${suffix}` };
+    });
+    const spots = pieces.map((_, i) => ({ id: `spot-${i + 1}`, label: `Spot ${i + 1}` }));
+    return { pieces, spots };
+  }
+  return null;
+}
+
+function buildMovableTray(help, doc) {
   const wrap = doc.createElement('div');
   wrap.setAttribute('class', 'story-movable');
   const note = doc.createElement('p');
   note.setAttribute('class', 'story-help-movable-note');
-  note.textContent = movableText || 'You can tap these pieces to move them around as you think.';
+  note.textContent = help?.movable || 'You can move things in the picture as you think.';
   wrap.append(note);
+  const model = deriveMovableModel(help);
+  if (!model) return wrap;
+
+  const status = doc.createElement('p');
+  status.setAttribute('class', 'story-movable-status');
+  status.setAttribute('id', 'story-movable-status');
+  status.setAttribute('role', 'status');
   const tray = doc.createElement('div');
   tray.setAttribute('class', 'story-movable-tray');
   tray.setAttribute('role', 'group');
   tray.setAttribute('aria-label', 'Moveable pieces');
-  for (let i = 1; i <= 5; i += 1) {
-    const token = doc.createElement('button');
-    token.setAttribute('type', 'button');
-    token.setAttribute('class', 'plain story-token');
-    token.setAttribute('aria-pressed', 'false');
-    token.textContent = `Piece ${i}`;
-    token.addEventListener('click', () => {
-      const next = token.getAttribute('aria-pressed') !== 'true';
-      token.setAttribute('aria-pressed', String(next));
-    });
-    tray.append(token);
-  }
-  wrap.append(tray);
+  const board = doc.createElement('div');
+  board.setAttribute('class', 'story-movable-board');
+  board.setAttribute('role', 'group');
+  board.setAttribute('aria-label', 'Spots');
+
+  let selectedPieceId = null;
+  const placed = new Map(); // pieceId -> spotId
+  const pieceMap = new Map(model.pieces.map((p) => [p.id, p]));
+  const spotMap = new Map(model.spots.map((s) => [s.id, s]));
+
+  const announce = (msg) => { status.textContent = msg; };
+  const redraw = () => {
+    const trayNodes = [];
+    for (const p of model.pieces) {
+      if (placed.has(p.id)) continue;
+      const btn = doc.createElement('button');
+      btn.setAttribute('type', 'button');
+      btn.setAttribute('class', 'plain story-token');
+      btn.setAttribute('data-piece-id', p.id);
+      if (btn.dataset) btn.dataset.pieceId = p.id;
+      btn.setAttribute('aria-pressed', String(selectedPieceId === p.id));
+      btn.textContent = p.label;
+      btn.addEventListener('click', () => {
+        selectedPieceId = selectedPieceId === p.id ? null : p.id;
+        announce(selectedPieceId ? `Selected ${p.label}. Pick a spot to place it.` : `Unselected ${p.label}.`);
+        redraw();
+      });
+      trayNodes.push(btn);
+    }
+    tray.replaceChildren(...trayNodes);
+
+    const spotNodes = [];
+    for (const s of model.spots) {
+      const box = doc.createElement('div');
+      box.setAttribute('class', 'story-movable-spot');
+      box.setAttribute('data-spot-id', s.id);
+      if (box.dataset) box.dataset.spotId = s.id;
+      const holder = [...placed.entries()].find(([, spotId]) => spotId === s.id);
+      if (holder) {
+        box.classList.add('has-piece');
+        const piece = pieceMap.get(holder[0]);
+        const lbl = doc.createElement('span');
+        lbl.setAttribute('class', 'story-movable-spot-label');
+        lbl.textContent = s.label;
+        const placedBtn = doc.createElement('button');
+        placedBtn.setAttribute('type', 'button');
+        placedBtn.setAttribute('class', 'plain story-token');
+        placedBtn.setAttribute('data-piece-id', piece.id);
+        placedBtn.setAttribute('data-placed-spot', s.id);
+        if (placedBtn.dataset) { placedBtn.dataset.pieceId = piece.id; placedBtn.dataset.placedSpot = s.id; }
+        placedBtn.setAttribute('aria-label', `${piece.label} in ${s.label}. Activate to put back.`);
+        placedBtn.textContent = piece.label;
+        placedBtn.addEventListener('click', () => {
+          placed.delete(piece.id);
+          selectedPieceId = piece.id;
+          announce(`Returned ${piece.label} from ${s.label}.`);
+          redraw();
+        });
+        box.append(lbl, placedBtn);
+      } else {
+        const spotBtn = doc.createElement('button');
+        spotBtn.setAttribute('type', 'button');
+        spotBtn.setAttribute('class', 'plain story-spot-btn');
+        spotBtn.setAttribute('data-spot-id', s.id);
+        if (spotBtn.dataset) spotBtn.dataset.spotId = s.id;
+        spotBtn.setAttribute('aria-label', selectedPieceId ? `Place ${pieceMap.get(selectedPieceId).label} in ${s.label}` : `${s.label} (empty)`);
+        spotBtn.textContent = s.label;
+        spotBtn.addEventListener('click', () => {
+          if (!selectedPieceId) {
+            announce(`Pick a piece first, then choose ${s.label}.`);
+            return;
+          }
+          placed.set(selectedPieceId, s.id);
+          const moved = pieceMap.get(selectedPieceId);
+          selectedPieceId = null;
+          announce(`Placed ${moved.label} in ${spotMap.get(s.id).label}.`);
+          redraw();
+        });
+        box.append(spotBtn);
+      }
+      spotNodes.push(box);
+    }
+    board.replaceChildren(...spotNodes);
+  };
+
+  redraw();
+  wrap.append(tray, board, status);
   return wrap;
 }
 
 function makeHttpTransport(apiOrigin) {
+  const withVoice = (path, voiceId) => (voiceId ? `${path}?voice=${enc(voiceId)}` : path);
   return {
-    getScene: (lessonId, version, storyId, voiceId) => {
-      const qs = voiceId ? `?voice=${enc(voiceId)}` : '';
-      return api('GET', `/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/scene${qs}`);
-    },
-    answer: (lessonId, version, storyId, body) => api('POST', `/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/answer`, body),
-    next: (lessonId, version, storyId, body) => api('POST', `/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/next`, body),
-    again: (lessonId, version, storyId, body) => api('POST', `/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/again`, body),
+    getScene: (lessonId, version, storyId, voiceId) => api('GET', withVoice(`/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/scene`, voiceId)),
+    answer: (lessonId, version, storyId, body, voiceId) => api('POST', withVoice(`/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/answer`, voiceId), body),
+    next: (lessonId, version, storyId, body, voiceId) => api('POST', withVoice(`/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/next`, voiceId), body),
+    again: (lessonId, version, storyId, body, voiceId) => api('POST', withVoice(`/api/student/stories/${enc(lessonId)}/${version}/${enc(storyId)}/again`, voiceId), body),
     resolveClip: (clipUrl) => resolveClipUrl(clipUrl, apiOrigin),
   };
 }
@@ -299,16 +477,23 @@ export function createStoryPlayer(initialPayload, options = {}) {
   const transport = options.transport ?? makeHttpTransport(apiOrigin);
   const onExit = options.onExit ?? (() => {});
   const onGoToCheck = options.onGoToCheck ?? onExit;
-  const mount = options.mount ?? ((node) => show(node));
+  const screenToken = {};
+  const usesHostShow = !options.mount;
+  const mount = options.mount ?? ((node) => showOwned(screenToken, node));
   const checkLive = options.checkpoint ?? checkpoint;
   const fetchFn = options.fetch ?? ((...args) => globalThis.fetch(...args));
   const urlApi = options.urlApi ?? globalThis.URL;
   const currentActor = options.getActor ?? owner;
+  const requireChildTag = options.requireChildTag !== false;
   const onForeign = options.onForeignReply ?? (() => {});
 
   const prefs = readStoryPrefs(storage);
+  const hasSavedVoice = (() => {
+    try { return Boolean(storage?.getItem?.(VOICE_PREF_KEY)); } catch { return false; }
+  })();
   let state = initialPayload;
   let voices = Array.isArray(options.voices) ? options.voices : (Array.isArray(initialPayload?.voices) ? initialPayload.voices : []);
+  let desiredVoiceId = hasSavedVoice ? prefs.voiceId : (initialPayload?.voiceId ?? prefs.voiceId);
   let selectedChoiceId = null;
   let numberDraft = '';
   let pendingPress = null;
@@ -317,9 +502,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
   let feedbackText = '';
   let feedbackKind = '';
   let audioStatus = '';
+  let clipUnavailable = false;
   let audioEl = null;
   let audioAbort = null;
   let audioSeq = 0;
+  let actionSeq = 0;
   let activeBlobUrl = null;
   let activeClipKey = null;
   let isPaused = false;
@@ -329,7 +516,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
   const currentMotionOn = () => isMotionAllowed({ motionPref: prefs.motionPref, win });
   const canUseSound = (narration) => {
     if (isSilentCheckedText(state?.scene, narration)) return false;
-    if (!prefs.soundOn || state?.clipsPending) return false;
+    if (!prefs.soundOn || state?.clipsPending || clipUnavailable) return false;
     return Boolean(transport.resolveClip(narration?.clipUrl));
   };
   const captionsVisible = (narration) => {
@@ -373,12 +560,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
       audioEl.setAttribute('preload', 'none');
       // Plays local blob: URLs only (media-src blob:, Ace #4820 Option B); never set crossorigin.
       audioEl.addEventListener('error', () => {
-        revokeActiveBlob();
-        isPaused = false;
-        audioStatus = VOICE_OFF_TEXT;
-        syncAudioNote();
-        syncCaptionsVisibility();
-        syncPauseButton();
+        fallBackToCaptions();
       });
       audioEl.addEventListener('ended', () => {
         isPaused = false;
@@ -397,12 +579,22 @@ export function createStoryPlayer(initialPayload, options = {}) {
     btn.textContent = isPaused ? 'Resume' : 'Pause';
   }
 
+  function syncWordsButton() {
+    const btn = rootEl?.querySelector?.('#story-words-toggle');
+    if (!btn) return;
+    const allowed = canUseSound(state?.scene?.narration);
+    btn.disabled = !allowed;
+    btn.setAttribute('aria-pressed', String(captionsVisible(state?.scene?.narration)));
+  }
+
   function fallBackToCaptions() {
+    clipUnavailable = true;
     revokeActiveBlob();
     isPaused = false;
     audioStatus = VOICE_OFF_TEXT;
     syncAudioNote();
     syncCaptionsVisibility();
+    syncWordsButton();
     syncPauseButton();
   }
 
@@ -456,6 +648,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
       return false;
     }
 
+    if (replay) {
+      clipUnavailable = false;
+      syncWordsButton();
+      syncCaptionsVisibility();
+    }
     // Replay of the already-fetched active clip rewinds and plays without re-fetching.
     if (replay && activeBlobUrl && activeClipKey === url && audioEl) {
       try { audioEl.currentTime = 0; } catch { /* ignore */ }
@@ -490,11 +687,11 @@ export function createStoryPlayer(initialPayload, options = {}) {
       fallBackToCaptions();
       return false;
     }
-    // Verify the child response tag matches the child shown on this page (#4815 / #4820).
+    // Require captured child identity and matching response tag on authenticated student audio (#4839).
     const replyFor = res.headers?.get?.('x-gek-as') ?? null;
-    if (replyFor && actor && replyFor !== actor) {
+    if (requireChildTag && (!actor || !replyFor || replyFor !== actor)) {
       stopAudio({ revoke: true });
-      onForeign();
+      if (replyFor && actor && replyFor !== actor) onForeign();
       fallBackToCaptions();
       return false;
     }
@@ -524,11 +721,14 @@ export function createStoryPlayer(initialPayload, options = {}) {
       try { urlApi?.revokeObjectURL?.(objectUrl); } catch { /* ignore */ }
       return false;
     }
+    clipUnavailable = false;
     revokeActiveBlob();
     activeBlobUrl = objectUrl;
     activeClipKey = url;
     audioStatus = '';
     syncAudioNote();
+    syncCaptionsVisibility();
+    syncWordsButton();
     audio.setAttribute('src', objectUrl);
     if ('src' in audio) audio.src = objectUrl;
     return startPlayback(audio);
@@ -576,12 +776,18 @@ export function createStoryPlayer(initialPayload, options = {}) {
       grownupOpen = false;
       feedbackText = '';
       feedbackKind = '';
+      clipUnavailable = false;
+      audioStatus = '';
     }
-    if (isAnswerReply) {
-      if (state.stale) {
+    if (state.stale) {
+      // Any definitive stale reply retires pendingPress so the next submission uses the new token (#4839).
+      pendingPress = null;
+      if (isAnswerReply) {
         feedbackText = '';
         feedbackKind = '';
-      } else if (state.result === 'right') {
+      }
+    } else if (isAnswerReply) {
+      if (state.result === 'right') {
         feedbackText = 'Yes, that is right.';
         feedbackKind = 'right';
         pendingPress = null;
@@ -645,10 +851,12 @@ export function createStoryPlayer(initialPayload, options = {}) {
       press: pendingPress.press,
       answer: pendingPress.answer,
     };
+    const mySeq = ++actionSeq;
     const still = checkLive();
     const run = async () => {
-      const reply = await transport.answer(state.lessonId, state.version, state.storyId, body);
+      const reply = await transport.answer(state.lessonId, state.version, state.storyId, body, desiredVoiceId);
       still();
+      if (destroyed || mySeq !== actionSeq) return;
       applyState(reply, { isAnswerReply: true });
     };
     if (buttonEl && problemEl) return act(buttonEl, problemEl, run);
@@ -661,13 +869,15 @@ export function createStoryPlayer(initialPayload, options = {}) {
   }
 
   async function goNext(problemEl, buttonEl) {
+    const mySeq = ++actionSeq;
     const still = checkLive();
     const run = async () => {
       const reply = await transport.next(state.lessonId, state.version, state.storyId, {
         sceneId: state.scene.id,
         play: state.play,
-      });
+      }, desiredVoiceId);
       still();
+      if (destroyed || mySeq !== actionSeq) return;
       applyState(reply, { isSceneChange: true });
     };
     if (buttonEl && problemEl) return act(buttonEl, problemEl, run);
@@ -680,10 +890,12 @@ export function createStoryPlayer(initialPayload, options = {}) {
   }
 
   async function readAgain(problemEl, buttonEl) {
+    const mySeq = ++actionSeq;
     const still = checkLive();
     const run = async () => {
-      const reply = await transport.again(state.lessonId, state.version, state.storyId, { play: state.play });
+      const reply = await transport.again(state.lessonId, state.version, state.storyId, { play: state.play }, desiredVoiceId);
       still();
+      if (destroyed || mySeq !== actionSeq) return;
       applyState(reply, { isSceneChange: true });
     };
     if (buttonEl && problemEl) return act(buttonEl, problemEl, run);
@@ -696,16 +908,22 @@ export function createStoryPlayer(initialPayload, options = {}) {
   }
 
   async function switchVoice(voiceId, problemEl) {
+    const mySeq = ++actionSeq;
+    desiredVoiceId = voiceId;
     prefs.voiceId = voiceId;
+    clipUnavailable = false;
+    audioStatus = '';
     writeStoryPrefs({ voiceId }, storage);
     const still = checkLive();
     try {
       const reply = await transport.getScene(state.lessonId, state.version, state.storyId, voiceId);
       still();
+      if (destroyed || mySeq !== actionSeq) return;
       applyState(reply, { isSceneChange: false });
       playClip(reply?.scene?.narration);
     } catch (err) {
       if (isSuperseded(err)) return;
+      if (destroyed || mySeq !== actionSeq) return;
       if (problemEl) problemEl.textContent = err instanceof ApiError ? explain(err) : 'Could not switch voice right now.';
     }
   }
@@ -778,7 +996,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
       panel.append(ul);
     }
     if (help.canMove) {
-      panel.append(buildMovableTray(help.movable, doc));
+      panel.append(buildMovableTray(help, doc));
     }
     if (controlsSet.has('askGrownUp') && grownupOpen && scene.grownupTip) {
       const tip = doc.createElement('div');
@@ -803,7 +1021,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
     const controlsSet = new Set(controlsList);
     const problemEl = h('p', { class: 'error', id: 'story-error', role: 'alert' });
     const motionOn = currentMotionOn();
-    const { options: voiceList, selected: selectedVoice } = voiceOptionsFor(voices, state.voiceId ?? prefs.voiceId);
+    const { options: voiceList, selected: selectedVoice } = voiceOptionsFor(voices, desiredVoiceId ?? state.voiceId ?? prefs.voiceId);
     const soundAllowed = canUseSound(narration);
     const isSilent = isSilentCheckedText(scene, narration);
 
@@ -875,6 +1093,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
       prefs.soundOn = !prefs.soundOn;
       writeStoryPrefs({ soundOn: prefs.soundOn }, storage);
       if (!prefs.soundOn) stopAudio();
+      else { clipUnavailable = false; audioStatus = ''; }
       render();
     });
     toolbar.append(soundBtn);
@@ -1163,12 +1382,18 @@ export function createStoryPlayer(initialPayload, options = {}) {
     return root;
   }
 
+  const handlePageHide = () => { destroy(); };
+  const unregisterScreen = usesHostShow ? onScreenReplace(destroy, screenToken) : null;
+
   function destroy() {
     if (destroyed) return;
     destroyed = true;
+    actionSeq += 1;
+    unregisterScreen?.();
     stopAudio({ revoke: true });
     audioEl = null;
     try { win?.removeEventListener?.('keydown', handleKeydown); } catch { /* ignore */ }
+    try { win?.removeEventListener?.('pagehide', handlePageHide); } catch { /* ignore */ }
     if (rootEl) {
       rootEl.replaceChildren?.();
       rootEl.hidden = true;
@@ -1177,6 +1402,7 @@ export function createStoryPlayer(initialPayload, options = {}) {
   }
 
   try { win?.addEventListener?.('keydown', handleKeydown); } catch { /* ignore */ }
+  try { win?.addEventListener?.('pagehide', handlePageHide); } catch { /* ignore */ }
   render();
   const initialAudio = !state?.stale ? playClip(state?.scene?.narration) : Promise.resolve(false);
 
@@ -1207,6 +1433,90 @@ export async function fetchLessonStories(lessonId, version) {
   }
 }
 
+/**
+ * Route "Go to the check" directly to this lesson's eligible check/review state (start, resume,
+ * or wait) without spending an attempt automatically or crediting mastery by leaving the story.
+ */
+export async function openLessonCheckScreen(ref, render, options = {}) {
+  const apiFn = options.apiFn ?? api;
+  const still = (options.checkpoint ?? checkpoint)();
+  const errorEl = h('p', { class: 'error', id: 'story-check-error', role: 'alert' });
+  let lesson = null;
+  try {
+    const todayData = await apiFn('GET', '/api/student/today');
+    still();
+    const lessons = Array.isArray(todayData?.lessons) ? todayData.lessons : [];
+    lesson = lessons.find((l) => (
+      (l.lessonId && l.lessonId === ref?.lessonId && (l.version == null || l.version === ref?.version))
+      || (l.packId && (l.packId === ref?.packId || l.packId === ref?.lessonId))
+    )) ?? null;
+  } catch (err) {
+    if (isSuperseded(err)) return;
+    errorEl.textContent = err instanceof ApiError ? explain(err) : 'Could not check your lesson status right now.';
+  }
+  const startFn = options.startWork ?? ((btn, errEl, found, stage, sessionId) => act(btn, errEl, async () => {
+    const res = await apiFn('POST', '/api/student/sessions', { sessionId, packId: found.packId, stage, switchId: uuid() });
+    if (options.onSession) return options.onSession(res);
+    return render();
+  }));
+  const parts = [];
+  if (lesson) {
+    const check = lesson.check ?? {};
+    const stage = check.kind === 'review' ? 'review' : 'mastery';
+    const action = check.action ?? (lesson.stage === stage ? lesson.action : null);
+    const sessionId = check.sessionId ?? (lesson.stage === stage ? lesson.sessionId : null);
+    if (action === 'start') {
+      parts.push(
+        h('p', {}, stage === 'review' ? 'Your review is ready.' : 'The check is ready when you are.'),
+        check.triesLeft != null && stage === 'mastery'
+          ? h('p', { class: 'muted check-tries' }, check.triesLeft === 1 ? 'You can start the check 1 more time today.' : `You can start the check ${check.triesLeft} more times today.`)
+          : null,
+        h('button', {
+          type: 'button',
+          class: 'check-go',
+          id: 'story-check-start',
+          'data-stage': stage,
+          'data-action': 'start',
+          onclick: (e) => startFn(e.currentTarget, errorEl, lesson, stage, uuid()),
+        }, stage === 'review' ? 'Do your review' : 'Try the check'),
+      );
+    } else if (action === 'resume') {
+      parts.push(
+        h('p', {}, stage === 'review' ? 'You have a review waiting.' : 'You have a check waiting.'),
+        h('button', {
+          type: 'button',
+          class: 'check-go',
+          id: 'story-check-resume',
+          'data-stage': stage,
+          'data-action': 'resume',
+          onclick: (e) => startFn(e.currentTarget, errorEl, lesson, stage, sessionId ?? uuid()),
+        }, stage === 'review' ? 'Go back to your review' : 'Go back to the check'),
+      );
+    } else if (action === 'wait') {
+      const reason = check.reason ?? lesson.reason;
+      const waitText = reason === 'tries-used-today'
+        ? 'You have used today’s two tries at the check. It opens again tomorrow.'
+        : reason === 'next-check-another-day'
+          ? 'You passed today’s check. The next one opens on another day.'
+          : 'The check is not open right now. Come back later.';
+      parts.push(h('p', { class: 'muted check-wait', id: 'story-check-wait' }, waitText));
+    } else {
+      parts.push(h('p', { class: 'muted check-wait', id: 'story-check-wait' }, 'The check is not ready for this lesson right now.'));
+    }
+  } else {
+    parts.push(h('p', { class: 'muted check-wait', id: 'story-check-unavailable' }, 'The check for this lesson is not open right now. Leaving the story does not count as a check try or mastery.'));
+    if (options.onOpenWorksheet) {
+      parts.push(h('button', { type: 'button', class: 'plain', id: 'story-check-worksheet', onclick: () => options.onOpenWorksheet() }, 'Open the worksheet'));
+    }
+  }
+  show(h('section', { class: 'story-check-screen', id: 'story-check-screen', 'data-lesson': ref?.lessonId ?? '' },
+    h('div', { class: 'row spread' },
+      h('h1', { id: 'story-check-title' }, ref?.title ?? 'Check'),
+      h('button', { type: 'button', class: 'plain', id: 'story-check-back', onclick: () => render() }, 'Back to lessons')),
+    ...parts,
+    errorEl));
+}
+
 /** Open the student's story list for a Format 2 lesson, or launch straight into a chosen story. */
 export async function openStoryLesson(sheet, render, options = {}) {
   const still = checkpoint();
@@ -1215,6 +1525,7 @@ export async function openStoryLesson(sheet, render, options = {}) {
   const stories = Array.isArray(listData?.stories) ? listData.stories : [];
   if (stories.length === 0) return render();
   const errorEl = h('p', { class: 'error', id: 'story-list-error', role: 'alert' });
+  const goToCheck = options.onGoToCheck ?? (() => openLessonCheckScreen(sheet, render, options));
   const startStory = async (story, btn) => act(btn, errorEl, async () => {
     const sCheck = checkpoint();
     const prefs = readStoryPrefs();
@@ -1224,7 +1535,7 @@ export async function openStoryLesson(sheet, render, options = {}) {
     createStoryPlayer(scenePayload, {
       voices: story.voices ?? [],
       onExit: () => render(),
-      onGoToCheck: () => render(),
+      onGoToCheck: goToCheck,
     });
   });
 
@@ -1248,5 +1559,14 @@ export async function openStoryLesson(sheet, render, options = {}) {
 
 /** Direct dispatch hook used by lesson-session.js when payload.kind === 'story'. */
 export function runStoryPlayer(payload, render, options = {}) {
-  return createStoryPlayer(payload, { ...options, onExit: () => render(), onGoToCheck: () => render() });
+  return createStoryPlayer(payload, {
+    ...options,
+    onExit: options.onExit ?? (() => render()),
+    onGoToCheck: options.onGoToCheck ?? (() => openLessonCheckScreen({
+      lessonId: payload?.lessonId,
+      version: payload?.version,
+      packId: payload?.packId,
+      title: payload?.title,
+    }, render, options)),
+  });
 }
