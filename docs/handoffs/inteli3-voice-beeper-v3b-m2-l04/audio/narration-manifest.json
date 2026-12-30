@@ -1,0 +1,110 @@
+{
+  "schema": 2,
+  "lessonId": "grade-2/math/m2-l04",
+  "storyId": "beeper-gear-dispatch",
+  "scriptSha256": "5cee77e85b1f7c877868be353039576c2d7ee6b2c3914df11623e31759340a15",
+  "engine": "orpheus-3b-ft",
+  "engineVersion": "orpheus-3b-0.1-ft-Q4_K_M-GGUF (Apache-2.0) + snac_24khz (MIT) + soxr_vhq x1.18",
+  "modelSha256": "18284d3efd9831d0a8409f5f5877c84bff69009df7c3db818e904dccea6b6c55",
+  "snacSha256": "4b8164cc6606bfa627f1a784734c1e539891518f1191ed9194fe1e3b9b4bff40",
+  "lexiconSha256": "5986e2981e011f27f7ba8faac6b42f3f5ec995bbfd49d934362c2e144d9cca8d",
+  "generatedOn": "2026-12-30",
+  "defaultVoice": "beeper",
+  "voices": [
+    {
+      "voiceId": "beeper",
+      "displayName": "Beeper",
+      "performer": "zilly",
+      "recipe": "orpheus-3b-ft + 1shot-snac(unpitched pure-male reference) + post-render soxr_vhq x1.18",
+      "speed": 1.18,
+      "listenedBy": null,
+      "listenedOn": null,
+      "clips": [
+        {
+          "id": "scene-1",
+          "file": "audio/beeper/scene-1.mp3",
+          "sha256": "c4ecbd37279093b9d02e7d0328604b84e34c9f7536e28ff14e3f706e9668dedf",
+          "bytes": 109920,
+          "durationMs": 10920,
+          "sampleRate": 24000,
+          "channels": 1,
+          "mimeType": "audio/mpeg",
+          "script": "Uh-oh! The paint station needs 20 gears, and my bench is empty! Can you call the gear cart?",
+          "spokenText": "<gasp> Oh no! Uh-oh, uh-oh! The paint station needs twenty gears \u2014 twenty! \u2014 and my bench is... empty. Empty! Quick, quick, quick \u2014 can you call the gear cart? Pleeeease?",
+          "phoneticOverrides": [],
+          "scriptApprovedBy": "owner"
+        },
+        {
+          "id": "scene-2",
+          "file": "audio/beeper/scene-2.mp3",
+          "sha256": "b85214ef55f83c5fbd9cb0f1ac163abcad5533783c221d6da3b4321954bf2f67",
+          "bytes": 128160,
+          "durationMs": 12728,
+          "sampleRate": 24000,
+          "channels": 1,
+          "mimeType": "audio/mpeg",
+          "script": "Here they come! First, 46 gears. Then, 37 more. How many gears do I have now?",
+          "spokenText": "<laugh> Here they come! Beep-beep! First \u2014 forty-six gears. Whoa. Then \u2014 hold on to your trays \u2014 thirty-seven more! <gasp> My counters are spinning... how many gears do I have now?",
+          "phoneticOverrides": [],
+          "scriptApprovedBy": "owner"
+        },
+        {
+          "id": "scene-2-hint",
+          "file": "audio/beeper/scene-2-hint.mp3",
+          "sha256": "e020f5c1e7a22b0fa67769fb03533322eb92740e71a681bcbdaeae3a6209144c",
+          "bytes": 137520,
+          "durationMs": 13668,
+          "sampleRate": 24000,
+          "channels": 1,
+          "mimeType": "audio/mpeg",
+          "script": "Good try! Let's put the tens together first. Ten single gears fill one more tray. How many gears are there now?",
+          "spokenText": "Good try, gear-friend. <sigh> Okay. Deep robot breath... Let's put the tens together first. See? Ten little single gears... click... fill one more tray! Now \u2014 how many gears are there?",
+          "phoneticOverrides": [],
+          "scriptApprovedBy": "owner"
+        },
+        {
+          "id": "scene-3",
+          "file": "audio/beeper/scene-3.mp3",
+          "sha256": "082997acc26d00493653e1036b8ebe164cc34682923f2faa5df307996f25d894",
+          "bytes": 128880,
+          "durationMs": 12800,
+          "sampleRate": 24000,
+          "channels": 1,
+          "mimeType": "audio/mpeg",
+          "script": "Yes, 83 gears! Now I'll send 20 to get painted. How many gears are left on my bench?",
+          "spokenText": "Yes! Eighty-three gears \u2014 you got it! <chuckle> Beep-beep-woo! Okay, okay, okay... now I'll send twenty off to get painted. Byeee, gears! ... Hmm. How many are left on my bench?",
+          "phoneticOverrides": [],
+          "scriptApprovedBy": "owner"
+        },
+        {
+          "id": "scene-3-hint",
+          "file": "audio/beeper/scene-3-hint.mp3",
+          "sha256": "850e5c79bb2568121b5e5420dd2f476355a1f52f118ae258504587087781b172",
+          "bytes": 93360,
+          "durationMs": 9256,
+          "sampleRate": 24000,
+          "channels": 1,
+          "mimeType": "audio/mpeg",
+          "script": "Good try! Two trays of ten rolled away. Count the trays that stayed. Then count the single gears.",
+          "spokenText": "Good try! Let's look together. Two trays of ten rolled away... bye, trays. Now \u2014 count the trays that stayed. One by one. Then count the little single gears.",
+          "phoneticOverrides": [],
+          "scriptApprovedBy": "owner"
+        },
+        {
+          "id": "scene-4",
+          "file": "audio/beeper/scene-4.mp3",
+          "sha256": "282ff2aecf940b4247e96517ebec6dabfb7e764c7734f0708fcbc5cf1e681f87",
+          "bytes": 163440,
+          "durationMs": 16271,
+          "sampleRate": 24000,
+          "channels": 1,
+          "mimeType": "audio/mpeg",
+          "script": "63! The paint station has its gears, and I have mine. First you found 83. Then you used 83 to find 63. That's a two-step problem!",
+          "spokenText": "Sixty-three! <chuckle> Gear-tastic! The paint station has its gears... and I have mine! Whoa, and look what you did: first, you found eighty-three. Then \u2014 you used that eighty-three to find sixty-three! Two steps! You just solved a two-step problem! Beep-beep-woo!",
+          "phoneticOverrides": [],
+          "scriptApprovedBy": "owner"
+        }
+      ]
+    }
+  ]
+}
