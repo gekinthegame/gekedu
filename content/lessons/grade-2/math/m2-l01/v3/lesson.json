@@ -1,0 +1,1318 @@
+{
+  "format": 2,
+  "lessonId": "grade-2/math/m2-l01",
+  "version": 3,
+  "grade": 2,
+  "subject": "math",
+  "map": 2,
+  "position": 1,
+  "title": "Sprocket Lab Gear Bins: Adding & Subtracting Whole Numbers Within 100",
+  "skillId": "g2.math.nso.add_sub_within_100",
+  "standard": "math/MA.2.NSO.2.3",
+  "prerequisites": [
+    "math/MA.2.NSO.2.1",
+    "math/MA.2.NSO.1.2"
+  ],
+  "habits": [
+    "math/MA.K12.MTR.3.1",
+    "math/MA.K12.MTR.6.1"
+  ],
+  "theme": {
+    "themeId": "robots-and-inventors",
+    "version": 1,
+    "manifestSha256": "2b1a01fa9e86ffde457fdd99f8d8ee7aae53827337a2150c23313d1fd0aaf5d2"
+  },
+  "game": {
+    "bundleId": "skybridge-drone-drop",
+    "version": 1,
+    "manifestSha256": "8ed7650454c944bd8c8f39dfffd3c668419d269e3df9f4ad976ae6c75e3de597",
+    "itemTypes": [
+      "build-number",
+      "number-entry",
+      "choose-one"
+    ],
+    "roles": [
+      "tutorial",
+      "main",
+      "bonus",
+      "boss"
+    ]
+  },
+  "teaching": {
+    "goal": [
+      {
+        "id": "goal",
+        "kind": "text",
+        "text": "I can add and subtract numbers up to 100."
+      },
+      {
+        "id": "world",
+        "kind": "text",
+        "text": "Beeper counts gears at Sprocket Lab. Ten single gears make one tray of ten. Ten trays fill a crate of 100.",
+        "covers": [
+          "gp4"
+        ]
+      }
+    ],
+    "teach": [
+      {
+        "id": "add",
+        "kind": "text",
+        "text": "To add, put tens with tens and ones with ones. If there are 10 or more ones, make a new ten.",
+        "covers": [
+          "add",
+          "gp1",
+          "ip1",
+          "ip2",
+          "ip3",
+          "ip7"
+        ]
+      },
+      {
+        "id": "subtract",
+        "kind": "text",
+        "text": "To subtract, look at the ones. If there are too few, open (unbundle) a ten. Do not flip the ones around.",
+        "covers": [
+          "subtract",
+          "gp2",
+          "ip4",
+          "ip5",
+          "ae1",
+          "ip7"
+        ]
+      },
+      {
+        "id": "hundred",
+        "kind": "text",
+        "text": "100 is the same as 9 tens and 10 ones. Open it that way before you take anything away.",
+        "covers": [
+          "from-100",
+          "gp3",
+          "ip6",
+          "ip7"
+        ]
+      },
+      {
+        "id": "check",
+        "kind": "text",
+        "text": "Adding checks subtracting. Add your answer to the number you took away. You should get the number you started with.",
+        "covers": [
+          "solve-and-check",
+          "ip8"
+        ]
+      }
+    ],
+    "worked": [
+      {
+        "id": "w-add",
+        "kind": "step",
+        "text": "27 + 45: 2 tens and 4 tens are 6 tens. 7 ones and 5 ones are 12 ones, which is 1 ten and 2 ones. The sum is 72.",
+        "examples": [
+          [
+            27,
+            45,
+            72
+          ]
+        ],
+        "covers": [
+          "add",
+          "ext1"
+        ]
+      },
+      {
+        "id": "w-subtract",
+        "kind": "step",
+        "text": "72 - 45: open a ten, so 72 is 6 tens and 12 ones. Take away 4 tens and 5 ones. That leaves 27. Check: 27 + 45 = 72.",
+        "examples": [
+          [
+            72,
+            45,
+            27
+          ]
+        ],
+        "covers": [
+          "subtract",
+          "solve-and-check"
+        ]
+      },
+      {
+        "id": "w-hundred",
+        "kind": "step",
+        "text": "100 - 45: 9 tens and 10 ones, take away 4 tens and 5 ones. That leaves 55.",
+        "examples": [
+          [
+            100,
+            45,
+            55
+          ]
+        ],
+        "covers": [
+          "from-100",
+          "ext1"
+        ]
+      },
+      {
+        "id": "w-missing",
+        "kind": "step",
+        "text": "45 + ? = 72: start with 72 and take away 45. The missing number is 27.",
+        "examples": [
+          [
+            45,
+            72,
+            27
+          ]
+        ],
+        "covers": [
+          "missing-addend",
+          "gp4"
+        ]
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "new-ten",
+      "title": "Gears for an Arm and a Leg",
+      "skill": "Add two-digit numbers within 100 by making a new ten",
+      "namedIdea": "make a new ten",
+      "grownupTip": "Use sticks in bundles of ten and single sticks. Whenever there are ten singles, tie a new bundle.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "new-ten.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "Beeper stands by a robot with no arm and no leg. An order pad waits on the bench beside empty ten-trays."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "new-ten.scene-1",
+            "text": "I am building a new robot! Its arm and its leg both need gears. I must order the right number. Can you open the order pad?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the order pad"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The arm part is tagged 36, with 3 trays of ten and 6 single gears. The leg part is tagged 28, with 2 trays of ten and 8 single gears. No total is shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "new-ten.scene-2",
+            "text": "The arm needs 36 gears. The leg needs 28. How many gears is that in all?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-new-ten-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "The single gears slide together. Ten of them fill a new tray."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "new-ten.scene-2-hint",
+              "text": "Put all the single gears together first. Ten of them fill a tray. Then count the trays and the single gears."
+            },
+            "pictureAfterMiss": "The single gears slide together. Ten of them fill a new tray.",
+            "pictureThatStays": "The trays stand in a row beside the single gears that are left",
+            "labels": [
+              "6 tens",
+              "4 ones"
+            ],
+            "childCanMove": "Single gears into a tray, and trays into a row"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The bench shows 6 trays of ten and 4 single gears, tagged 64. One tray glows as the new one. Beeper cheers.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "new-ten.scene-3",
+            "text": "64 gears! The 6 and the 8 single gears made 14. Ten of them filled a tray, and 4 stayed. When single gears fill a tray, you make a new ten."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-3"
+        }
+      ]
+    },
+    {
+      "id": "open-ten",
+      "title": "Not Enough Singles",
+      "skill": "Subtract two-digit numbers within 100 by opening a ten",
+      "namedIdea": "open a ten",
+      "grownupTip": "Start with bundles and single sticks. When there are too few singles to take, untie a bundle.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "open-ten.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A robot stands half built on the bench. A sign on its chest shows a gear with a question mark."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "open-ten.scene-1",
+            "text": "The robot is almost done, but some gears are still missing. I must find out how many more to bring. Can you check the robot?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Check the robot"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A sign shows that the robot needs 65 gears, drawn as 6 trays of ten and 5 single gears. A tag shows that it has 27. How many more is not shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "open-ten.scene-2",
+            "text": "The robot needs 65 gears. It has 27. How many more does it need?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-open-ten-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "A tray opens into ten single gears. The gears the robot has move to one side."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "open-ten.scene-2-hint",
+              "text": "There are not enough single gears yet. Open a tray of ten. Then move away the gears the robot already has."
+            },
+            "pictureAfterMiss": "A tray opens into ten single gears. The gears the robot has move to one side.",
+            "pictureThatStays": "The gears still needed stand alone, in trays and single gears",
+            "labels": [
+              "3 tens",
+              "8 ones"
+            ],
+            "childCanMove": "A tray, to open it, and gears to one side"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The robot is finished and waves. Beside it stand 3 trays of ten and 8 single gears, tagged 38. One opened tray lies empty.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "open-ten.scene-3",
+            "text": "38 more gears! There were only 5 single gears, and you had to move 7. So you opened a tray. When there are not enough single gears, open a ten."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-3"
+        }
+      ]
+    },
+    {
+      "id": "crate",
+      "title": "The Sealed Crate",
+      "skill": "Subtract from 100 by opening it into 9 tens and 10 ones",
+      "namedIdea": "open a ten",
+      "grownupTip": "Make ten bundles of ten. Untie one of them before you take anything away.",
+      "calmLine": {
+        "speaker": "guide",
+        "clip": "crate.calm",
+        "text": "Take all the time you need. Now you can move things in the picture."
+      },
+      "scenes": [
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "A closed crate tagged 100 sits on the bench. The paint station waits at the side with an empty tray."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "crate.scene-1",
+            "text": "Here is a sealed crate of 100 gears. The paint station needs some, but I cannot take gears out of a closed crate. Can you open the crate?"
+          },
+          "action": {
+            "kind": "tap",
+            "label": "Open the crate"
+          },
+          "id": "scene-1"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideIdle"
+            ],
+            "description": "The open crate holds 9 trays of ten and 10 single gears, 100 in all. A tag shows that 38 go to the paint station. What stays is not shown."
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "crate.scene-2",
+            "text": "The open crate holds 9 trays of ten and 10 single gears. 38 gears go to the paint station. How many stay?"
+          },
+          "action": {
+            "kind": "question",
+            "questionId": "story-crate-1"
+          },
+          "miss": {
+            "art": {
+              "backdrop": "backdrop",
+              "layers": [
+                "guideEncourage"
+              ],
+              "description": "Three trays roll away. Then eight single gears roll away."
+            },
+            "narration": {
+              "speaker": "guide",
+              "clip": "crate.scene-2-hint",
+              "text": "Move the trays first. Then move the single gears. Count what stays in the crate."
+            },
+            "pictureAfterMiss": "Three trays roll away. Then eight single gears roll away.",
+            "pictureThatStays": "The gears that stay stand alone, in trays and single gears",
+            "labels": [
+              "6 tens",
+              "2 ones"
+            ],
+            "childCanMove": "Trays and single gears, out of the crate"
+          },
+          "id": "scene-2"
+        },
+        {
+          "art": {
+            "backdrop": "backdrop",
+            "layers": [
+              "guideCelebrate"
+            ],
+            "description": "The crate holds 6 trays of ten and 2 single gears, tagged 62. The paint station has 3 trays of ten and 8 single gears, tagged 38. Beeper cheers.",
+            "motion": "gentle-hop"
+          },
+          "narration": {
+            "speaker": "guide",
+            "clip": "crate.scene-3",
+            "text": "62 gears stay! The crate held 100, so first one tray became 10 single gears. Then you could take 38. To take from 100, open a ten first."
+          },
+          "action": {
+            "kind": "continue",
+            "label": "Keep going"
+          },
+          "id": "scene-3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gp1",
+      "type": "number-entry",
+      "prompt": "Add 47 + 26 by breaking into tens and ones: write the final sum.",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "40 + 20 = 60, and 7 + 6 = 13 (1 new ten and 3 ones). Combine 60 + 13!"
+    },
+    {
+      "id": "gp2",
+      "type": "number-entry",
+      "prompt": "Unbundle 1 ten to subtract: 74 - 38 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Trade 7 tens 4 ones into 6 tens and 14 ones. Then find (6 tens - 3 tens) and (14 ones - 8 ones)."
+    },
+    {
+      "id": "gp3",
+      "type": "number-entry",
+      "prompt": "Unbundle 100 into 9 tens and 10 ones to solve: 100 - 58 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "9 tens - 5 tens = 4 tens, and 10 ones - 8 ones = 2 ones."
+    },
+    {
+      "id": "gp4",
+      "type": "number-entry",
+      "prompt": "Missing Gear Load: 39 + [ ? ] = 85. Find the missing number of gears!",
+      "data": {
+        "maxDigits": 3
+      },
+      "hint": "Count up from 39 to 85 (39 + 1 -> 40, then + 45 -> 85) or subtract 85 - 39."
+    },
+    {
+      "id": "ip1",
+      "type": "number-entry",
+      "prompt": "Solve: 58 + 35 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip2",
+      "type": "number-entry",
+      "prompt": "Exact-Ten Sum! Solve: 29 + 41 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip3",
+      "type": "number-entry",
+      "prompt": "Full-Crate Sum! Solve: 64 + 36 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip4",
+      "type": "number-entry",
+      "prompt": "Solve: 91 - 46 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip5",
+      "type": "number-entry",
+      "prompt": "Subtracting From a Decade! Solve: 70 - 27 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip6",
+      "type": "number-entry",
+      "prompt": "Subtracting From 100! Solve: 100 - 73 = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "ip7",
+      "type": "choose-many",
+      "prompt": "Gear Check! Circle or select ALL expressions below that equal 64:",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "38 + 26"
+          },
+          {
+            "id": "o2",
+            "label": "92 - 28"
+          },
+          {
+            "id": "o3",
+            "label": "47 + 27"
+          },
+          {
+            "id": "o4",
+            "label": "100 - 36"
+          },
+          {
+            "id": "o5",
+            "label": "81 - 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ip8",
+      "type": "multi-field",
+      "prompt": "Solve & Check With Addition! (a) Find 82 - 49 = [ ? ], and (b) write the addition equation that proves your answer is right.",
+      "data": {
+        "fields": [
+          {
+            "id": "difference",
+            "label": "(a) The difference",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "check",
+            "label": "(b) The addition equation (part + part = whole)",
+            "kind": "equation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae1",
+      "type": "value-and-written",
+      "prompt": "Spot the Mistake! Young inventor Sam tried to solve 72 - 38. He did 7 tens - 3 tens = 4 tens and flipped the ones to 8 - 2 = 6, writing 46. Find the true answer to 72 - 38, and explain using tens and ones why flipping 2 - 8 into 8 - 2 does not work.",
+      "data": {
+        "maxDigits": 3,
+        "valueLabel": "The true answer to 72 - 38",
+        "writtenLabel": "Explain with tens and ones why flipping 2 - 8 into 8 - 2 does not work"
+      }
+    },
+    {
+      "id": "ext1",
+      "type": "written",
+      "prompt": "Optional Workshop Challenge: Find two different 2-digit numbers that are NOT multiples of 10 (no 0 in the ones place!) whose sum is exactly 100!",
+      "data": {}
+    },
+    {
+      "id": "play-crate",
+      "type": "number-entry",
+      "prompt": "Beeper counts 3 full bundles of ten and 7 loose gears. How many gears is that?",
+      "hint": "Find the value of the full bundles before joining the loose gears.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-ones",
+      "type": "number-entry",
+      "prompt": "To add 24 + 33, Beeper joins the tens and then the ones. What is the sum?",
+      "hint": "Put the tens together and the loose gears together.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-pick",
+      "type": "choose-one",
+      "prompt": "Each tray has as many full tens as possible. Which pair has enough loose ones to form a new ten when joined?",
+      "hint": "Check the ones digits of each pair.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "31 and 25"
+          },
+          {
+            "id": "o2",
+            "label": "43 and 14"
+          },
+          {
+            "id": "o3",
+            "label": "28 and 16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-carry",
+      "type": "number-entry",
+      "prompt": "The gears in two bags total 35 + 27. How many gears is that?",
+      "hint": "If the loose gears fill a bundle, count that bundle too.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-open",
+      "type": "number-entry",
+      "prompt": "Beeper has 5 full tens and 2 loose gears. After opening one ten, how many loose ones are there?",
+      "hint": "Count the loose ones from before and after the trade.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-route",
+      "type": "number-entry",
+      "prompt": "Beeper takes 28 gears out of 65. How many stay in the tray?",
+      "hint": "Can you take eight ones from five ones without a trade?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-double",
+      "type": "choose-one",
+      "prompt": "Which sum is exactly 80?",
+      "hint": "Check the ones total and the number of tens it makes.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "47 + 34"
+          },
+          {
+            "id": "o2",
+            "label": "46 + 34"
+          },
+          {
+            "id": "o3",
+            "label": "46 + 24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-parts",
+      "type": "number-entry",
+      "prompt": "A tray starts with 97 gears. Beeper uses 32. How many are left?",
+      "hint": "Try taking away the tens and then the ones.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-fix",
+      "type": "choose-one",
+      "prompt": "To solve 81 − 26, which trade keeps the value of 81 and gives enough ones?",
+      "hint": "Check the value after trading and whether six ones can come out.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "7 tens and 11 ones"
+          },
+          {
+            "id": "o2",
+            "label": "8 tens and 11 ones"
+          },
+          {
+            "id": "o3",
+            "label": "7 tens and 10 ones"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-hundred",
+      "type": "number-entry",
+      "prompt": "A crate of 100 gears is packed in tens. Beeper takes out 6 full tens. How many gears are left?",
+      "hint": "How many tens did the crate hold at the start?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-middle",
+      "type": "number-entry",
+      "prompt": "Beeper has 32 gears and needs 75 in all. How many more does Beeper need?",
+      "hint": "Find the gap between the amount in the bin and its goal.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-extra",
+      "type": "number-entry",
+      "prompt": "What is 43 + 29?",
+      "hint": "Nine is close to ten. Keep track of the extra one if you use ten.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-decade",
+      "type": "number-entry",
+      "prompt": "What is 90 − 35?",
+      "hint": "Think of 90 as tens. How could you make loose ones?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-check",
+      "type": "choose-one",
+      "prompt": "Beeper found 78 − 36 = 42. Which sum checks that difference?",
+      "hint": "Use the part that was taken and the part that stayed.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "42 + 26"
+          },
+          {
+            "id": "o2",
+            "label": "32 + 36"
+          },
+          {
+            "id": "o3",
+            "label": "42 + 36"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-choose",
+      "type": "choose-one",
+      "prompt": "Which expression has a value of 51?",
+      "hint": "Compare the tens and ones of each result.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "86 − 35"
+          },
+          {
+            "id": "o2",
+            "label": "86 − 25"
+          },
+          {
+            "id": "o3",
+            "label": "76 − 35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "play-result",
+      "type": "number-entry",
+      "prompt": "A box holds 100 gears. A helper takes 8 gears. How many stay in the box?",
+      "hint": "Open a bundle of ten and leave the other bundles closed.",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "play-last",
+      "type": "choose-one",
+      "prompt": "Which number can fill the gap in 38 + ? = 91?",
+      "hint": "Try joining each possible part to 38. Count the new ten.",
+      "data": {
+        "options": [
+          {
+            "id": "o1",
+            "label": "63"
+          },
+          {
+            "id": "o2",
+            "label": "53"
+          },
+          {
+            "id": "o3",
+            "label": "57"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-new-ten-1",
+      "type": "number-entry",
+      "prompt": "The arm needs 36 gears. The leg needs 28. How many gears is that in all?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-open-ten-1",
+      "type": "number-entry",
+      "prompt": "The robot needs 65 gears. It has 27. How many more does it need?",
+      "data": {
+        "maxDigits": 3
+      }
+    },
+    {
+      "id": "story-crate-1",
+      "type": "number-entry",
+      "prompt": "The open crate holds 9 trays of ten and 10 single gears. 38 gears go to the paint station. How many stay?",
+      "data": {
+        "maxDigits": 3
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "add",
+      "type": "number-entry",
+      "prompt": "Solve: {a} + {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 37,
+            "b": 15
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 59,
+            "b": 16
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 57,
+            "b": 37
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 48,
+            "b": 48
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 18,
+            "b": 59
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 79,
+            "b": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "subtract",
+      "type": "number-entry",
+      "prompt": "Solve: {a} - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 61,
+            "b": 24
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 71,
+            "b": 55
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 94,
+            "b": 79
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 86,
+            "b": 18
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 62,
+            "b": 44
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 95,
+            "b": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-100",
+      "type": "number-entry",
+      "prompt": "Solve: 100 - {b} = [ ? ]",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "b": 21
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "b": 32
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "b": 63
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "b": 24
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "b": 48
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "b": 77
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-addend",
+      "type": "number-entry",
+      "prompt": "Find the missing number: {a} + [ ? ] = {c}",
+      "data": {
+        "maxDigits": 3
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 15,
+            "c": 63
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 48,
+            "c": 71
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 57,
+            "c": 75
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 16,
+            "c": 94
+          }
+        },
+        {
+          "id": "r5",
+          "values": {
+            "a": 59,
+            "c": 96
+          }
+        },
+        {
+          "id": "r6",
+          "values": {
+            "a": 37,
+            "c": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "solve-and-check",
+      "type": "multi-field",
+      "prompt": "Solve {a} - {b}. Then write the addition equation that checks your answer.",
+      "data": {
+        "fields": [
+          {
+            "id": "difference",
+            "label": "(a) The difference",
+            "kind": "number",
+            "maxDigits": 3
+          },
+          {
+            "id": "check",
+            "label": "(b) The addition equation (part + part = whole)",
+            "kind": "equation"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "r1",
+          "values": {
+            "a": 66,
+            "b": 48
+          }
+        },
+        {
+          "id": "r2",
+          "values": {
+            "a": 87,
+            "b": 69
+          }
+        },
+        {
+          "id": "r3",
+          "values": {
+            "a": 97,
+            "b": 18
+          }
+        },
+        {
+          "id": "r4",
+          "values": {
+            "a": 31,
+            "b": 16
+          }
+        }
+      ]
+    }
+  ],
+  "pools": {
+    "add": [
+      "add/r1",
+      "add/r2",
+      "add/r3",
+      "add/r4",
+      "add/r5",
+      "add/r6"
+    ],
+    "subtract": [
+      "subtract/r1",
+      "subtract/r2",
+      "subtract/r3",
+      "subtract/r4",
+      "subtract/r5",
+      "subtract/r6"
+    ],
+    "from-100": [
+      "from-100/r1",
+      "from-100/r2",
+      "from-100/r3",
+      "from-100/r4",
+      "from-100/r5",
+      "from-100/r6"
+    ],
+    "missing-addend": [
+      "missing-addend/r1",
+      "missing-addend/r2",
+      "missing-addend/r3",
+      "missing-addend/r4",
+      "missing-addend/r5",
+      "missing-addend/r6"
+    ],
+    "solve-and-check": [
+      "solve-and-check/r1",
+      "solve-and-check/r2",
+      "solve-and-check/r3",
+      "solve-and-check/r4"
+    ],
+    "gear-bundles-bonus": [
+      "play-extra",
+      "play-decade",
+      "play-check",
+      "play-choose"
+    ]
+  },
+  "worksheet": {
+    "guided": [
+      "gp1",
+      "gp2",
+      "gp3",
+      "gp4"
+    ],
+    "independent": [
+      "ip1",
+      "ip2",
+      "ip3",
+      "ip4",
+      "ip5",
+      "ip6",
+      "ip7",
+      "ip8"
+    ],
+    "apply": [
+      "ae1"
+    ],
+    "extension": [
+      "ext1"
+    ]
+  },
+  "stages": [
+    {
+      "name": "gear-bundles-1",
+      "segments": [
+        {
+          "role": "tutorial",
+          "draw": {
+            "named": [
+              "play-crate"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-ones",
+              "play-pick"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-carry",
+              "play-open"
+            ]
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-route",
+              "play-double"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "gear-bundles-2",
+      "segments": [
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-parts",
+              "play-fix"
+            ]
+          }
+        },
+        {
+          "role": "main",
+          "draw": {
+            "named": [
+              "play-hundred",
+              "play-middle"
+            ]
+          }
+        },
+        {
+          "role": "bonus",
+          "draw": {
+            "pool": "gear-bundles-bonus",
+            "count": 2
+          }
+        },
+        {
+          "role": "boss",
+          "draw": {
+            "named": [
+              "play-result",
+              "play-last"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "mastery": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add",
+          "count": 2
+        },
+        {
+          "pool": "subtract",
+          "count": 2
+        },
+        {
+          "pool": "from-100",
+          "count": 1
+        },
+        {
+          "pool": "missing-addend",
+          "count": 2
+        },
+        {
+          "pool": "solve-and-check",
+          "count": 1
+        }
+      ]
+    },
+    "review": {
+      "passPercent": 75,
+      "draws": [
+        {
+          "pool": "add",
+          "count": 1
+        },
+        {
+          "pool": "from-100",
+          "count": 1
+        },
+        {
+          "pool": "missing-addend",
+          "count": 1
+        },
+        {
+          "pool": "solve-and-check",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "print": {
+    "student": [
+      "print/student.html"
+    ],
+    "guide": "print/parent-guide.html"
+  }
+}
