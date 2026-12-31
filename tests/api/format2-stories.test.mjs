@@ -481,10 +481,11 @@ test('F2-S15: the help a lesson writes for a miss reaches the child at its level
 
   const [gears] = ok(await parent.get(`/api/parent/lesson-library/${L}/1/stories`)).stories;
   const { narration, art, ...cues } = gears.scenes[1].miss;
-  assert.deepEqual(cues, { pictureAfterMiss: cue.after, pictureThatStays: cue.stays, labels: cue.labels, childCanMove: cue.move });
+  // A lesson that writes no pieces to move: the parent reads how the picture is shown, and nothing more is added.
+  assert.deepEqual(cues, { pictureAfterMiss: cue.after, pictureThatStays: cue.stays, labels: cue.labels, childCanMove: cue.move, stageMode: 'preserve-givens' });
   assert.deepEqual([narration.text, art.description], [hint.text, 'TEST MISS ART: the guide beside the gears.']);
   const { narration: n3, art: a3, ...cues3 } = gears.scenes[2].miss;
-  assert.deepEqual(cues3, { pictureAfterMiss: 'TEST PICTURE AFTER A MISS: the bins line up.', pictureThatStays: null, labels: null, childCanMove: null });
+  assert.deepEqual(cues3, { pictureAfterMiss: 'TEST PICTURE AFTER A MISS: the bins line up.', pictureThatStays: null, labels: null, childCanMove: null, stageMode: 'preserve-givens' });
   assert.deepEqual(gears.scenes[2].action.question.optionPictures, ['test-bin-a', 'test-bin-b']);
   void n3; void a3;
 });

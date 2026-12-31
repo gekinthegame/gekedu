@@ -58,6 +58,48 @@ const artOf = (art) => {
   for (const name of ['backdrop', 'layers', 'motion', 'description']) if (name in art) out[name] = art[name];
   return out;
 };
+
+// The pieces a lesson writes for a child to move after a miss (FORMAT2-PILOT-INTERACTIVE-PROPS-SPEC,
+// sections 2.1 and 2.3). Each list below names a field that may leave and the plain kind of value it
+// must be. Nothing else of scene.miss leaves here: a field that is not named, or is not that kind of
+// value, is left out. So no answer, key, score or hint a lesson might hold beside a piece is sent.
+// Whether the values make sense together is the lesson checker's work (rules P-M1 to P-M5).
+const STAGE_MODES = ['preserve-givens', 'replace-after-trade'];
+const isText = (value) => typeof value === 'string' && value.length > 0;
+const isFlag = (value) => typeof value === 'boolean';
+const ITEM_FIELDS = [['id', isText], ['label', isText], ['kind', isText], ['value', Number.isFinite], ['unitSize', Number.isFinite], ['group', isText], ['shape', isText],
+  ['reusable', isFlag], ['maxCopies', Number.isInteger], ['masked', isFlag], ['overlayMode', isText], ['additive', isFlag]];
+const SPOT_FIELDS = [['id', isText], ['label', isText], ['capacity', Number.isInteger], ['role', isText], ['scaleMax', Number.isFinite], ['gridCols', Number.isInteger], ['gridRows', Number.isInteger]];
+const PLACEMENT_FIELDS = [['itemId', isText], ['spotId', isText]];
+const VIEW_FIELDS = [['announceMode', isText], ['neverAnnounceTotals', isFlag]];
+const MOST_ITEMS = 24;
+const MOST_SPOTS = 8;
+const plain = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+const named = (from, fields) => {
+  const out = {};
+  for (const [name, fits] of fields) if (Object.hasOwn(from, name) && fits(from[name])) out[name] = from[name];
+  return out;
+};
+const listOf = (value, fields, most) => (Array.isArray(value) ? value.filter(plain).slice(0, most).map((one) => named(one, fields)) : []);
+/**
+ * What is sent of the pieces of one scene.miss. The child's help and the parent's preview both call
+ * this, so the two can never differ. `stageMode` is always there. The rest is there only when the
+ * lesson writes both pieces and spots: one without the other is not sent.
+ */
+export function projectMovableProps(miss) {
+  const from = plain(miss) ? miss : {};
+  const out = { stageMode: STAGE_MODES.includes(from.stageMode) ? from.stageMode : STAGE_MODES[0] };
+  const movableItems = listOf(from.movableItems, ITEM_FIELDS, MOST_ITEMS);
+  const spots = listOf(from.spots, SPOT_FIELDS, MOST_SPOTS);
+  if (movableItems.length === 0 || spots.length === 0) return out;
+  if (isText(from.interactionMode)) out.interactionMode = from.interactionMode;
+  Object.assign(out, { movableItems, spots });
+  // A placement names a piece and a spot. One that names only one of them, or neither, places nothing.
+  if (Array.isArray(from.initialPlacements)) out.initialPlacements = listOf(from.initialPlacements, PLACEMENT_FIELDS, MOST_ITEMS).filter((place) => 'itemId' in place && 'spotId' in place);
+  if (Array.isArray(from.operations)) out.operations = from.operations.filter(isText);
+  if (plain(from.accessibleView)) out.accessibleView = named(from.accessibleView, VIEW_FIELDS);
+  return out;
+}
 // The public part of a lesson's pins: what a page needs to find a picture's file. The hash of a pin
 // stays with the lesson: a version of a kit or of a pack never changes, so its id and version say which.
 const themeOf = (lesson) => {
@@ -91,11 +133,13 @@ function questionOf(lesson, id) {
 
 /**
  * The help a scene shows after `misses` wrong answers this time through (design section 1).
- * A lesson writes scene.miss as { art, narration, pictureAfterMiss, pictureThatStays, labels, childCanMove }.
+ * A lesson writes scene.miss as { art, narration, pictureAfterMiss, pictureThatStays, labels, childCanMove },
+ * and may write the pieces to move beside them (see projectMovableProps).
  *   1  the hint, with the picture after a miss
  *   2  the hint once more, with the picture that stays and its labels
- *   3  the calm line, once; from here the child can move the pieces
+ *   3  the calm line, once; from here the child can move the pieces, and the pieces are sent
  *   4+ nothing new
+ * `stageMode` says how the picture is shown and is sent at every level. No piece is sent before the third.
  * `justMissed` is true only in the reply to the answer that made this miss: that is when a line is said.
  */
 function helpOf(who, pack, story, scene, misses, justMissed) {
@@ -103,6 +147,7 @@ function helpOf(who, pack, story, scene, misses, justMissed) {
   const level = Math.min(misses, CALM_FROM);
   const miss = scene.miss;
   const text = (value) => (typeof value === 'string' && value ? value : null);
+  const props = projectMovableProps(miss);
   const help = {
     level,
     hint: spokenOf(who, pack, scene.miss.narration),
@@ -112,8 +157,10 @@ function helpOf(who, pack, story, scene, misses, justMissed) {
     picture: (level >= 2 && text(miss.pictureThatStays)) || text(miss.pictureAfterMiss),
     labels: level >= 2 && Array.isArray(miss.labels) ? miss.labels : null,
     canMove: level >= CALM_FROM,
+    stageMode: props.stageMode,
   };
   if (help.canMove && text(miss.childCanMove)) help.movable = miss.childCanMove;
+  if (help.canMove) Object.assign(help, props);
   if (justMissed && misses === CALM_FROM && story.calmLine) Object.assign(help, { say: 'calm', calmLine: spokenOf(who, pack, story.calmLine) });
   return help;
 }
@@ -357,7 +404,8 @@ function storyForParent(c, lesson, key, story, packs) {
     if ('explanation' in entry) out.action.explanation = entry.explanation;
     if (scene.miss) {
       const { pictureAfterMiss = null, pictureThatStays = null, labels = null, childCanMove = null } = scene.miss;
-      out.miss = { narration: said(scene.miss.narration), art: artOf(scene.miss.art), pictureAfterMiss, pictureThatStays, labels, childCanMove };
+      // The pieces, by the same list of names as the child's help at the third miss.
+      out.miss = { narration: said(scene.miss.narration), art: artOf(scene.miss.art), pictureAfterMiss, pictureThatStays, labels, childCanMove, ...projectMovableProps(scene.miss) };
     }
     return out;
   });
